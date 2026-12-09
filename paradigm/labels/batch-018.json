@@ -1,0 +1,1196 @@
+{
+ "decks": [
+  {
+   "talk_id": "iclr2025-oral-31789",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "A video of a robot performing a novel task instantly after a single human demonstration, robust to perturbations.",
+   "takeaway": "Treating demonstrations as graph-structured context for a diffusion model trained only on procedurally generated pseudo-demonstrations lets robots learn new skills in-context from one or a few demos without training.",
+   "topics": [
+    "robot manipulation",
+    "imitation learning",
+    "in-context learning",
+    "graph diffusion",
+    "sim-to-real"
+   ],
+   "n_slides": 21,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Instant Policy performs in-context imitation learning via graph diffusion.",
+     "summary": "Title slide with authors, lab logos and a project QR code; speaker promises the name will make sense.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "hook",
+     "headline": "A robot can solve a novel task instantly from one demonstration, with no training.",
+     "summary": "Video of the speaker demonstrating a novel task and the robot repeating it in a new configuration under perturbations; speaker contrasts this with data-hungry behaviour cloning.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Robot learning lacks the right inductive biases and enough robotics data to brute-force a solution.",
+     "summary": "'Two Main Hurdles' built up: naive image-to-action mapping is hard, and robotics data is scarce compared to web-scale vision/language data.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "insight",
+     "headline": "Treating demonstrations as model input lets a policy be acquired instantly without memorising tasks.",
+     "summary": "Schematic: a few demonstrations of a novel task define the context and the robot executes a closed-loop policy right after.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "context",
+     "headline": "In-context imitation learning has three components: demonstrations, current state and future actions.",
+     "summary": "Three panels name the components that must be integrated.",
+     "devices": [
+      "parallel_columns",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "method",
+     "headline": "Point-cloud observations become a joint graph over demonstrations, current state and future actions.",
+     "summary": "State is encoded as a segmented point cloud and structured graph; the full graph links two demos, current state and future action nodes.",
+     "devices": [
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "In-context imitation becomes graph generation, trained by denoising action nodes with a graph transformer.",
+     "summary": "Training diagram: noisy action nodes are denoised in graph space.",
+     "devices": []
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "At test time actions are sampled from noise and iteratively refined in graph space.",
+     "summary": "Animation of action nodes being refined toward the target object.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "signpost",
+     "headline": "The representation addresses the first hurdle; the data hurdle remains.",
+     "summary": "The two-hurdles slide returns with the first and then the second hurdle highlighted while the other is dimmed.",
+     "devices": [
+      "checklist_callback",
+      "spotlight_dim",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 15,
+     "role": "insight",
+     "headline": "In-context learning needs only semantically consistent trajectories, not realistic data.",
+     "summary": "Behaviour cloning network must memorise all tasks and needs realistic data; the in-context version interprets context and needs only consistent trajectories.",
+     "devices": [
+      "question_slide",
+      "side_by_side",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "method",
+     "headline": "Procedurally generated pseudo-demonstrations in simulation provide virtually unlimited training data.",
+     "summary": "Video of pseudo-demonstrations, followed by the robot instantly solving a novel task from one real demonstration.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "analysis",
+     "headline": "Attention shifts over the demonstration as the task progresses, explaining robustness.",
+     "summary": "Attention weights from the current state to demonstration waypoints visualised for a phone-placing task.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "demo",
+     "headline": "Adding a second demonstration lets the robot generalise to an unseen object geometry.",
+     "summary": "Video: one demo with a big box fails on a medium box; adding a small-box demo succeeds; speaker also mentions favourable scaling with compute.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 20,
+     "role": "extension",
+     "headline": "Demonstrations given by human hands transfer directly to the robot.",
+     "summary": "Cross-embodiment: hand point cloud mapped to gripper, then video of hand demo executed by the robot.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 23,
+     "role": "extension",
+     "headline": "Approximating the information bottleneck with language enables zero-shot task execution from text.",
+     "summary": "Bottleneck node highlighted on the graph, a language adapter trained contrastively, and a video of language-specified tasks.",
+     "devices": [
+      "annotated_image",
+      "recurring_motif",
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "closing",
+     "headline": "Visit the poster.",
+     "summary": "Title slide repeated with poster location and QR code.",
+     "devices": [
+      "qr_link",
+      "bookend"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR bumper during Q&A.",
+     "devices": []
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "backup",
+     "headline": "The language adapter takes the current observation and language to approximate the bottleneck.",
+     "summary": "Modality-change slide revisited during Q&A.",
+     "devices": []
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR bumper during Q&A.",
+     "devices": []
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "backup",
+     "headline": "Actions are represented as graph nodes and edges.",
+     "summary": "Representation slide revisited during Q&A.",
+     "devices": []
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR bumper during Q&A.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31824",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "archetype_secondary": "problem_gap_fix",
+   "hook": "Introduces LiDAR 3D detection and the domain shifts that break deployed detectors.",
+   "takeaway": "Weighting saved checkpoints by their unique knowledge (via an inverse Gram matrix) into a super-model gives stable pseudo-labels for test-time adaptation of 3D detectors.",
+   "topics": [
+    "3d object detection",
+    "lidar",
+    "test-time adaptation",
+    "domain shift",
+    "model ensemble"
+   ],
+   "n_slides": 15,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "MOS: model synergy for test-time adaptation of LiDAR 3D detection.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "3D detectors map point clouds to labelled boxes but degrade under domain shift.",
+     "summary": "Task definition diagram from point cloud through detector to boxes; speaker introduces domain shift.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Datasets differ in object size, beam count and country.",
+     "summary": "Cross-dataset shift with bullets on car length, LiDAR beams and locations.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Weather and sensor failures cause corruption shifts.",
+     "summary": "Eight Robo3D corruption types shown as point-cloud thumbnails.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "context",
+     "headline": "Combined location and weather changes form the hardest cross-corruption shift.",
+     "summary": "Third shift type with a question about a detector in a new location during snow.",
+     "devices": [
+      "question_slide",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "gap",
+     "headline": "UDA adapts offline over many epochs and cannot react to shifts that occur at test time.",
+     "summary": "ST3D diagram with bullets on offline self-training and a question about dynamic shifts.",
+     "devices": [
+      "progressive_build",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 13,
+     "role": "motivating_evidence",
+     "headline": "A pilot study shows mean-teacher TTA works best, but it naively averages all checkpoints.",
+     "summary": "TTA defined, a pilot scatter of TTA methods added, then mean-teacher strength, its uniform averaging, and the question of reusing only informative checkpoints.",
+     "devices": [
+      "progressive_build",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 16,
+     "role": "insight",
+     "headline": "Assemble the checkpoints that best fit the current batch, weighting those with unique knowledge.",
+     "summary": "Core idea bullets, then a diagram walking two LiDAR frames through a model bank with per-checkpoint weights.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 21,
+     "role": "method",
+     "headline": "Optimal ensemble weights come from the inverse of a generalised Gram matrix of detector similarities.",
+     "summary": "Equations built up: super-model goal, Gram matrix inverse, feature- and box-level similarity, linear ensemble producing pseudo-labels.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 24,
+     "role": "overview",
+     "headline": "The TTA framework alternates warm-up, model synergy and model-bank updates.",
+     "summary": "Framework diagram with phase bullets added one at a time.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 26,
+     "role": "results",
+     "headline": "MOS beats the best TTA baseline by 81.6% AP3D and matches offline UDA on cross-dataset shift.",
+     "summary": "Table of Waymo/nuScenes to KITTI transfer with summary bullets added.",
+     "devices": [
+      "progressive_build",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "results",
+     "headline": "MOS gains most on the hardest cross-corruption cases.",
+     "summary": "Heatmap of AP3D across corruptions and difficulty levels with the hardest columns circled.",
+     "devices": [
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 30,
+     "role": "qualitative",
+     "headline": "MOS produces fewer false positives and tighter boxes.",
+     "summary": "Box predictions of SAR, CoTTA and MOS with circled regions and bullets added.",
+     "devices": [
+      "progressive_build",
+      "qualitative_grid",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 31,
+     "role": "recap",
+     "headline": "MOS pioneers TTA for 3D detection; inference over many checkpoints adds latency and memory cost.",
+     "summary": "Contributions, limitations and future directions with latency/memory plots.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 32,
+     "role": "closing",
+     "headline": "Thank you; questions welcome.",
+     "summary": "Thanks slide with poster time and contact.",
+     "devices": []
+    },
+    {
+     "page_start": 33,
+     "page_end": 33,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR bumper at start of Q&A.",
+     "devices": []
+    },
+    {
+     "page_start": 34,
+     "page_end": 37,
+     "role": "backup",
+     "headline": "Earlier slides revisited to answer questions on the Gram matrix and EMA.",
+     "summary": "Method, TTA, core idea and conclusion slides shown again during Q&A.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31827",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "A demo video of online 3D scene perception plus the requirements an embodied agent's perception must meet.",
+   "takeaway": "Lifting SAM masks into 3D instance queries and merging queries by matrix operations gives online, real-time, fine-grained 3D instance segmentation.",
+   "topics": [
+    "3d instance segmentation",
+    "embodied perception",
+    "vision foundation models",
+    "online perception",
+    "real-time"
+   ],
+   "n_slides": 15,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "EmbodiedSAM segments any 3D thing online in real time.",
+     "summary": "Title slide with authors and code link.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "hook",
+     "headline": "Embodied agents need high-quality, online and efficient 3D perception.",
+     "summary": "Video of streaming 3D perception while the speaker states the goals of accuracy, online inference and real-time speed and introduces ESAM.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Training generalised 3D perception from pure 3D data is infeasible, so recent work leverages 2D VFMs like SAM.",
+     "summary": "Literature review bullets with thumbnails of SAM3D, Open3DIS and SAI3D.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 8,
+     "role": "gap",
+     "headline": "SAM-based 3D methods lack temporal modelling, merge slowly by hand-crafted rules and require offline video; ESAM fixes all three.",
+     "summary": "Challenges added one by one on a prior-pipeline diagram; the last click places ESAM's streaming pipeline beside it.",
+     "devices": [
+      "progressive_build",
+      "side_by_side",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "context",
+     "headline": "Online setting: RGB-D stream with poses, predict instance masks of the scene observed so far.",
+     "summary": "Video of the online perception setting.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "overview",
+     "headline": "ESAM predicts per-frame masks and merges them incrementally.",
+     "summary": "Overall framework diagram with query lifting, refinement and merging, bullets added.",
+     "devices": [
+      "progressive_build",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 15,
+     "role": "method",
+     "headline": "SAM masks are lifted to 3D superpoint queries and refined with a dual-level transformer.",
+     "summary": "Query lifting diagram built stage by stage: projection, temporal 3D U-Net, geometric-aware pooling, refinement.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 17,
+     "role": "method",
+     "headline": "Merging instance queries replaces slow pairwise mask traversal with one matrix multiplication.",
+     "summary": "Problem of serial traversal in red, then query merging as the parallel remedy.",
+     "devices": [
+      "progressive_build",
+      "problem_solution_pair",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 21,
+     "role": "method",
+     "headline": "Auxiliary geometric, contrastive and semantic attributes make query similarity accurate.",
+     "summary": "Similarity matrix diagram filled step by step with auxiliary tasks, bipartite matching and merging.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "results",
+     "headline": "ESAM is state of the art on ScanNet200 and transfers zero-shot to SceneNN and 3RScan.",
+     "summary": "Comparison tables with speed column and qualitative thumbnails.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "results",
+     "headline": "ESAM leads online 3D instance segmentation on ScanNet and SceneNN.",
+     "summary": "Table of online methods.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "results",
+     "headline": "Query merging takes under 5 ms; the 3D backbone dominates latency.",
+     "summary": "Latency decomposition table and visualisation of merging criteria.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "demo",
+     "headline": "ESAM merges partial segments into fine-grained masks while reconstructing a ScanNet scene.",
+     "summary": "Video demo with zoom into a bathroom.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "demo",
+     "headline": "ESAM runs on a real robot in an unseen office without fine-tuning.",
+     "summary": "Video of on-device deployment.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "closing",
+     "headline": "Thank you; visit the poster.",
+     "summary": "Thanks slide with paper, code and page QR codes.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR bumper at start of Q&A.",
+     "devices": []
+    },
+    {
+     "page_start": 29,
+     "page_end": 30,
+     "role": "backup",
+     "headline": "Real-world deployment details.",
+     "summary": "Video demo backup slides shown during Q&A.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31829",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "archetype_secondary": "problem_gap_fix",
+   "hook": "Pixel-level autoregressive generation is introduced and then stamped as too slow.",
+   "takeaway": "A holistic query-based video tokenizer trained jointly with a learned autoregressive prior aligns the latent space with AR generation and reaches state-of-the-art FVD.",
+   "topics": [
+    "video generation",
+    "visual tokenization",
+    "autoregressive models",
+    "vector quantization"
+   ],
+   "n_slides": 21,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "LARP tokenizes videos with a learned autoregressive generative prior.",
+     "summary": "Title slide with authors and project QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Pixel-by-pixel autoregressive generation is too slow as resolution grows.",
+     "summary": "AR generation schematic, then dimmed with a large SLOW! stamp.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Latent AR models tokenize visuals first, then train an AR model on tokens; this work targets the tokenizer.",
+     "summary": "Two-stage pipeline with a VQGAN figure.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Patchwise tokenization ties tokens to local patches and forces flattening into a 1D order.",
+     "summary": "Prior patchwise tokenizer diagram, then its limitations listed beside it.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 9,
+     "role": "overview",
+     "headline": "LARP combines a holistic tokenizer with a learned AR prior.",
+     "summary": "Full LARP diagram with a box moving from the tokenizer to the prior.",
+     "devices": [
+      "moving_highlight",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 14,
+     "role": "method",
+     "headline": "Holistic queries encode the video and patch queries decode it.",
+     "summary": "Query-based transformer diagram with parts dimmed and lit as holistic and patch queries are explained.",
+     "devices": [
+      "spotlight_dim",
+      "keyword_color",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 18,
+     "role": "method",
+     "headline": "Stochastic vector quantization samples codes from cosine-similarity logits to make the codebook semantic.",
+     "summary": "Goal of semantically rich codes, then SVQ bullets and formulas with the quantizer lit on the dimmed diagram.",
+     "devices": [
+      "spotlight_dim",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 21,
+     "role": "gap",
+     "headline": "The autoencoder alone has no AR order and optimises reconstruction, not generation.",
+     "summary": "Remaining issues revealed: AR modeling order and training objective.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 23,
+     "role": "method",
+     "headline": "A continuous AR prior trained with the tokenizer aligns the latent space and defines a token order.",
+     "summary": "Goal bullets and AR prior model description beside its diagram.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 26,
+     "role": "method",
+     "headline": "The prior dequantizes tokens as input and predicts code distributions via cosine similarities.",
+     "summary": "Continuous AR transformer bullets with a box moving over input and output parts of the diagram.",
+     "devices": [
+      "progressive_build",
+      "moving_highlight"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "method",
+     "headline": "Scheduled sampling mixing reduces exposure bias.",
+     "summary": "Second-round forward pass with mixed tokens, highlighted on the diagram.",
+     "devices": [
+      "moving_highlight"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "results",
+     "headline": "Reconstruction and generation FVD improve with tokenizer size and token count.",
+     "summary": "Two scaling line charts on UCF101.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 30,
+     "role": "results",
+     "headline": "LARP achieves state-of-the-art FVD on UCF101 and leads on K600 frame prediction.",
+     "summary": "Comparison table with LARP rows shaded, then a takeaway banner.",
+     "devices": [
+      "table_highlight",
+      "takeaway_line",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 33,
+     "role": "analysis",
+     "headline": "The AR prior boosts generation and LARP narrows the reconstruction-generation gap.",
+     "summary": "Bar charts of with/without prior and rFVD vs gFVD across tokenizers, each with a takeaway pill.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 34,
+     "role": "ablation",
+     "headline": "Removing the prior, scheduled sampling, stochastic quantization or CFG hurts generation FVD.",
+     "summary": "Ablation table.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 35,
+     "role": "qualitative",
+     "headline": "LARP reconstructs videos comparably to OmniTokenizer.",
+     "summary": "Frame rows for GT, OmniTokenizer and LARP.",
+     "devices": [
+      "qualitative_grid"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 36,
+     "role": "qualitative",
+     "headline": "LARP generates class-conditional videos and frame predictions.",
+     "summary": "Video samples on UCF101 and K600.",
+     "devices": [
+      "video_grid"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 37,
+     "role": "recap",
+     "headline": "LARP enables holistic tokenization, aligns latents with AR generation and achieves SOTA FVD.",
+     "summary": "Summary bullets with training diagram, poster info and QR code.",
+     "devices": [
+      "qr_link",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 38,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR bumper during Q&A.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31830",
+   "contribution": "method",
+   "archetype": "diagnosis_then_fix",
+   "hook": "Defines spatio-temporal video grounding with a question-titled task example.",
+   "takeaway": "Initialising object queries with target-aware cues mined from the video and text, instead of zeros, makes Transformer-based STVG markedly better.",
+   "topics": [
+    "video grounding",
+    "vision-language",
+    "transformers",
+    "object queries"
+   ],
+   "n_slides": 15,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Target-aware Transformer makes better spatio-temporal video grounding.",
+     "summary": "Title slide with authors, code link and institution logos.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "STVG localises a spatio-temporal tube for a free-form text query in an untrimmed video.",
+     "summary": "Task definition with an example query and boxed frames forming a tube.",
+     "devices": [
+      "question_slide",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Existing DETR-style STVG methods initialise queries with zeros, which lack target-specific cues.",
+     "summary": "Encoder-decoder diagram, then zero query generation and a problem callout added.",
+     "devices": [
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 7,
+     "role": "motivating_evidence",
+     "headline": "Oracle experiments show ground-truth-initialised queries improve STVG by 12-36 points.",
+     "summary": "Hypothesis of target-aware queries, oracle pipeline with GT boxes, and bar charts annotated with gains plus observation and motivation boxes.",
+     "devices": [
+      "chart_annotation",
+      "takeaway_line",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "insight",
+     "headline": "Learn target-aware queries directly from the video-text pair instead of zeros.",
+     "summary": "Existing and proposed pipelines side by side, then the existing one dimmed with a 'Core' callout.",
+     "devices": [
+      "side_by_side",
+      "spotlight_dim",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "overview",
+     "headline": "TA-STVG adds target-aware query generation with TTS and ASA between encoder and decoder.",
+     "summary": "Full architecture figure with component bullets.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "method",
+     "headline": "Text-guided temporal sampling selects target-relevant frames.",
+     "summary": "TTS module figure with bullets and a relevance score visualisation.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "method",
+     "headline": "Attribute-aware spatial activation mines fine-grained target attributes.",
+     "summary": "ASA module figure with bullets and attribute activation maps.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "analysis",
+     "headline": "Target-aware queries attend to the target region better than zero queries.",
+     "summary": "Attention maps of zero-initialised vs target-aware queries for three clips with a takeaway box.",
+     "devices": [
+      "side_by_side",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "results",
+     "headline": "TA-STVG is state of the art on HCSTVG-v1/v2 and VidSTG.",
+     "summary": "Three comparison tables with our rows boxed and observation callouts.",
+     "devices": [
+      "table_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "ablation",
+     "headline": "TTS and ASA each help and also improve TubeDETR and STCAT.",
+     "summary": "Ablation tables and generality table with an observation box.",
+     "devices": [
+      "paper_table_paste",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "qualitative",
+     "headline": "Predicted boxes match ground truth on example clips.",
+     "summary": "Two video frames with red predicted and green ground-truth boxes.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "closing",
+     "headline": "Thank you.",
+     "summary": "Title repeated with code link and thanks.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31836",
+   "contribution": "theory",
+   "contribution_secondary": "method",
+   "archetype": "theory_first",
+   "hook": "A video of a cat tracking a ball under shuffled cups illustrates state tracking.",
+   "takeaway": "Linear RNNs whose state-transition eigenvalues are restricted to [0,1] cannot track state; extending the range to [-1,1] (a one-line change for DeltaNet) unlocks parity, permutations and regular languages.",
+   "topics": [
+    "linear rnns",
+    "state space models",
+    "state tracking",
+    "expressivity",
+    "formal languages"
+   ],
+   "n_slides": 19,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Unlocking state tracking in linear RNNs through negative eigenvalues.",
+     "summary": "Title slide with authors and logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "hook",
+     "headline": "A cat following a ball under swapped cups is doing state tracking.",
+     "summary": "Video of the cup game.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 5,
+     "role": "context",
+     "headline": "State tracking means mimicking a finite state automaton mapping transition sequences to states.",
+     "summary": "Cup game drawn as a 3-state automaton with a cartoon cat, then the formal FSA definition.",
+     "devices": [
+      "metaphor_figure",
+      "running_example",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "context",
+     "headline": "Tracking chess moves, code evaluation and entity tracking require state tracking.",
+     "summary": "Chessboard with move notation, then code and entity tracking examples added.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 12,
+     "role": "context",
+     "headline": "Linear RNNs like Mamba, GLA and DeltaNet use structured transition matrices for parallel training; transformers fit the same form.",
+     "summary": "Recurrence equation with labelled terms, a table of models' A and B added row by row, then transformers noted with the table dimmed.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 14,
+     "role": "context",
+     "headline": "Parity and modular addition are the simple automata studied.",
+     "summary": "Parity and modulo-3 automata diagrams with an input/state bit table.",
+     "devices": [
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 17,
+     "role": "insight",
+     "headline": "A scalar linear RNN solves parity without blow-up only with a negative transition value.",
+     "summary": "Two solutions to parity: summing inputs (state blows up) and a=-1 (oscillating state, requires negative values).",
+     "devices": [
+      "toy_example",
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 20,
+     "role": "gap",
+     "headline": "Current linear RNNs only allow eigenvalues in [0,1], so diagonal ones cannot solve parity.",
+     "summary": "Table of transition-matrix constraints, then the positive-eigenvalue statement and the known impossibility result.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 23,
+     "role": "gap",
+     "headline": "Transformers and diagonal linear RNNs fail at state tracking while full RNNs cannot be parallelised.",
+     "summary": "Literature bullets built up, ending with the question about scalable non-diagonal RNNs like DeltaNet.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 26,
+     "role": "theory",
+     "headline": "Linear RNNs with only non-negative real eigenvalues cannot solve parity, and real-eigenvalue ones cannot count modulo m.",
+     "summary": "Theorems 1 and 2 in boxes, followed by two implications.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 30,
+     "role": "method",
+     "headline": "Products of rank-one updates trade computation for expressivity and remain stable under norm constraints.",
+     "summary": "Diagonal, rank-1 (DeltaNet) and rank-2 (DeltaProduct) structures drawn as matrix cartoons, then a stability condition boxed.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 34,
+     "role": "method",
+     "headline": "Generalised Householder products include orthogonal swaps only if -1 is in the eigenvalue range.",
+     "summary": "Definition of the GH product class, DeltaNet's setting, the orthogonality condition and a permutation-matrix example.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 37,
+     "role": "theory",
+     "headline": "With eigenvalues in [-1,1], one layer models permutation automata and multiple layers model any FSA.",
+     "summary": "Theorems 3 and 4 boxed, then the implication for DeltaNet.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 38,
+     "role": "method",
+     "headline": "Extending the eigenvalue range is a one-line change for DeltaNet.",
+     "summary": "Table of Mamba and DeltaNet transition matrices for both ranges and a code diff.",
+     "devices": [
+      "side_by_side",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 39,
+     "role": "results",
+     "headline": "With eigenvalues in [-1,1], Mamba and DeltaNet solve parity and length-generalise.",
+     "summary": "Accuracy table and training/length-generalisation curves.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 40,
+     "page_end": 40,
+     "role": "results",
+     "headline": "Only non-diagonal DeltaNet with [-1,1] solves modular arithmetic.",
+     "summary": "Accuracy table and length-generalisation plot.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 41,
+     "page_end": 41,
+     "role": "results",
+     "headline": "At 1.3B parameters the extended range improves perplexity on state-tracking-heavy data without instability.",
+     "summary": "Perplexity curves on CodeParrot, Math-Hard and TriviaQA with a note.",
+     "devices": [
+      "paper_figure_paste",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 42,
+     "page_end": 42,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR bumper during Q&A.",
+     "devices": []
+    },
+    {
+     "page_start": 43,
+     "page_end": 45,
+     "role": "backup",
+     "headline": "Experiment slides revisited during Q&A.",
+     "summary": "Modular arithmetic and language modelling slides shown again.",
+     "devices": []
+    },
+    {
+     "page_start": 46,
+     "page_end": 46,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR bumper at end.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

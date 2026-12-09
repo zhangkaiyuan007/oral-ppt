@@ -1,0 +1,1115 @@
+{
+ "decks": [
+  {
+   "talk_id": "iclr2025-oral-31730",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Opens directly on the node-classification setting, building a toy citation graph with adjacency, features and labels.",
+   "takeaway": "Jointly denoising graph and features by aligning their leading spectral subspaces (JDR) rewires graphs so that downstream GNNs approach the optimal classifier.",
+   "topics": [
+    "graph neural networks",
+    "graph rewiring",
+    "spectral methods",
+    "node classification",
+    "denoising"
+   ],
+   "n_slides": 15,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents joint graph rewiring and feature denoising via spectral resonance.",
+     "summary": "Title slide with authors, affiliations and ICLR session details.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 10,
+     "role": "context",
+     "headline": "Transductive node classification takes a graph, node features and training labels and predicts the remaining labels, e.g. with a GNN.",
+     "summary": "A small graph is built up click by click with adjacency definition, features, labels and the classification task, ending with a GNN arrow.",
+     "devices": [
+      "progressive_build",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "gap",
+     "headline": "Existing rewiring methods target message-passing bottlenecks, whereas this work treats rewiring as denoising a graph whose clusters should match the labels.",
+     "summary": "Curvature-based rewiring from prior work is shown; the speaker contrasts it with a denoising view based on spectral clustering intuition.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 17,
+     "role": "insight",
+     "headline": "Graph and features are two independent noisy channels of the same labels, so they can be combined like averaging two noisy measurements of one signal.",
+     "summary": "A channel diagram (labels to A and X via noise) is built next to a scalar Gaussian analogy whose optimal estimate is the mean of two samples.",
+     "devices": [
+      "progressive_build",
+      "toy_example",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 24,
+     "role": "context",
+     "headline": "The contextual stochastic block model generates a graph with signal strength lambda and Gaussian-mixture features with strength mu.",
+     "summary": "The cSBM is introduced with its edge probabilities, the meaning of lambda (random, homophilic, heterophilic) and the GMM feature model.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 33,
+     "role": "gap",
+     "headline": "In the cSBM both A and X are a label spike plus noise, but naively averaging their leading eigenvectors fails because SNRs are unknown, a graph is needed and there may be more than two classes.",
+     "summary": "Expected matrices are derived as rank-one spikes plus noise, an average of leading vectors is proposed, and three obstacles are added as bullets.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 38,
+     "role": "method",
+     "headline": "For K classes, denoising means maximizing the alignment between the top eigenvectors of A and top singular vectors of X.",
+     "summary": "Graph-feature alignment is defined via a spectral norm of subspace products and illustrated with angles between two planes.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 46,
+     "role": "method",
+     "headline": "JDR decomposes A and X, interpolates each leading vector toward its best match in the other source, resynthesizes both and iterates.",
+     "summary": "The three-box algorithm diagram (analysis, interpolation, synthesis) is filled step by step with colored eigenvector blocks.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 47,
+     "page_end": 48,
+     "role": "theory",
+     "headline": "Under a cSBM-like model and for large graphs, JDR's interpolation provably increases alignment.",
+     "summary": "An informal proposition is shown in a box; the proof via random-matrix theory is deferred to the paper.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 49,
+     "page_end": 50,
+     "role": "analysis",
+     "headline": "On synthetic cSBM graphs JDR strongly increases graph-feature alignment across all regimes.",
+     "summary": "A single parameter phi spanning heterophilic to homophilic is defined, then a plot shows alignment before and after JDR.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 51,
+     "page_end": 52,
+     "role": "results",
+     "headline": "On cSBM, GCN and GPRGNN with JDR nearly match the optimal belief-propagation classifier.",
+     "summary": "Accuracy curves over phi compare MLP, GCN, AMP-BP and JDR variants, with a second panel added for GPRGNN.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 53,
+     "page_end": 54,
+     "role": "setup",
+     "headline": "JDR is evaluated on 17 real-world datasets with several downstream models, splits and three SOTA rewiring baselines.",
+     "summary": "A dataset statistics table is shown and a bullet list of evaluation dimensions is added.",
+     "devices": [
+      "paper_table_paste",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 55,
+     "page_end": 56,
+     "role": "results",
+     "headline": "JDR outperforms other rewiring methods on most homophilic datasets and especially on heterophilic ones with GPRGNN.",
+     "summary": "Accuracy tables for homophilic and then heterophilic datasets with the JDR rows highlighted.",
+     "devices": [
+      "table_highlight",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 57,
+     "page_end": 57,
+     "role": "closing",
+     "headline": "The speaker thanks the audience and points to the poster and links.",
+     "summary": "Thank-you slide with QR codes for paper, code and lab.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 58,
+     "page_end": 58,
+     "role": "non_content",
+     "headline": "The venue bumper is shown during Q&A.",
+     "summary": "ICLR bumper frame with audience questions in the speech.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31731",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Opens on the evolution of language agents and argues that manually designing agents for ever more environments is impractical.",
+   "takeaway": "Representing agentic workflows as code and searching them with MCTS lets AFlow find workflows that beat hand-designed ones and let cheap models outperform GPT-4o.",
+   "topics": [
+    "llm agents",
+    "agentic workflows",
+    "automated design",
+    "monte carlo tree search",
+    "code generation"
+   ],
+   "n_slides": 21,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "AFlow automates agentic workflow generation.",
+     "summary": "Title slide with logos, authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "gap",
+     "headline": "Manually designing agents across a growing number of environments is practically impossible, motivating automated agent generation.",
+     "summary": "A diagram of agent generations (workflow, autonomous, foundation agents) under 'Dawn of automating agent generation'.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Agentic workflows have a much clearer definition than autonomous agents, which makes them easier to formalize and automate.",
+     "summary": "Autonomous agent architectures are contrasted with workflow implementations from MetaGPT and AlphaCodium.",
+     "devices": [
+      "section_tag",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "question",
+     "headline": "The paper asks how to represent an agentic workflow and how to optimize it automatically.",
+     "summary": "A 'Key Question' slide with two bulleted questions.",
+     "devices": [
+      "text_slide",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "context",
+     "headline": "An agentic workflow is a graph of LLM-invoking nodes and code edges, and optimizing it is a search over this space for the best evaluation score.",
+     "summary": "Node and edge definitions with a figure, then the formal search space and optimization objective.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "method",
+     "headline": "AFlow restricts the search to prompts and code-represented edges and adds reusable operators such as Ensemble and Review to make search efficient.",
+     "summary": "Search-space figure with bullets, then the operator set illustrated by node/operator/edge panels.",
+     "devices": [
+      "section_tag",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "example",
+     "headline": "A self-consistency ensemble operator and the best GSM8K workflow show what code-represented operators and workflows look like.",
+     "summary": "Two code listings side by side: an operator and a discovered workflow.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "overview",
+     "headline": "AFlow uses MCTS where each tree node is a complete workflow rather than a single LLM call.",
+     "summary": "Overall figure from search space through MCTS search to results, with bullets on the key idea.",
+     "devices": [
+      "section_tag",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 14,
+     "role": "method",
+     "headline": "The search starts from a template workflow, selects by soft mixed probability, expands with an LLM optimizer, evaluates five times and backpropagates experience.",
+     "summary": "Three slides walk through initialization, selection/expansion and evaluation/backpropagation with code snippets.",
+     "devices": [
+      "section_tag",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "results",
+     "headline": "AFlow workflows outperform manually designed methods by 5.7% on average and automated workflow optimization by 19.5%.",
+     "summary": "Main results table over six benchmarks with the 'Ours' row bold.",
+     "devices": [
+      "section_tag",
+      "takeaway_line",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "results",
+     "headline": "AFlow works with different optimizer and executor models, but the best workflow differs by model.",
+     "summary": "Table of executor models versus methods with a caption on cross-model generalization.",
+     "devices": [
+      "section_tag",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "results",
+     "headline": "AFlow workflows let cheaper models such as GPT-4o-mini surpass GPT-4o at about 4% of the cost.",
+     "summary": "Cost-versus-pass@1 scatter plot with a Pareto front on HumanEval.",
+     "devices": [
+      "section_tag",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "recap",
+     "headline": "Automating agent generation has great potential, but AFlow needs a search process and struggles with open-ended tasks.",
+     "summary": "Conclusion bullets mixing the lesson learned with limitations.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "outlook",
+     "headline": "Open questions include single-query workflow generation, the nature of automated workflows, open-ended tasks and autonomous agent generation.",
+     "summary": "Takeaways/future-work slide with four question bullets.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "closing",
+     "headline": "The speaker thanks the audience and points to the organization and code.",
+     "summary": "Thanks slide with two QR codes.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "non_content",
+     "headline": "The venue bumper is shown during Q&A.",
+     "summary": "ICLR bumper frame with audience questions in the speech.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31732",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Opens with the many kinds of signals (static analysis, tests, simulators, chemistry) one may want to use to guide LM generation.",
+   "takeaway": "Framing controlled generation as probabilistic inference and sampling with sequential Monte Carlo fixes the cost and bias of sample-rank and locally constrained decoding.",
+   "topics": [
+    "large language models",
+    "controlled generation",
+    "sequential monte carlo",
+    "probabilistic inference",
+    "constrained decoding"
+   ],
+   "n_slides": 29,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents syntactic and semantic control of LLMs via sequential Monte Carlo.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 7,
+     "role": "context",
+     "headline": "Signals for guiding LMs range from linters and tests to simulators, and they vary in being continuous or binary, cheap or expensive, dense or sparse.",
+     "summary": "Bullets for code, robotics and chemistry signals are added with code snippets, then colored labels show their dimensions of variation.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "context",
+     "headline": "All such signals are represented as potentials phi mapping a context to a nonnegative score, generalizing verifiers and reward models.",
+     "summary": "The potential definition is set above the code snippets from the previous slides.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 13,
+     "role": "insight",
+     "headline": "Controlled generation is inference: the LM is a prior over strings and potentials are likelihoods that reshape it into a posterior.",
+     "summary": "A string cloud for a PyTorch prompt is reweighted first by a linter potential and then by a test potential.",
+     "devices": [
+      "progressive_build",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 28,
+     "role": "gap",
+     "headline": "Sample-rank samples from the right distribution with few potential calls, but needs a number of LM samples exponential in the KL to the prior.",
+     "summary": "A comparison table is filled in row by row between walkthroughs of sample-rank and the importance-sampling argument.",
+     "devices": [
+      "checklist_callback",
+      "assertion_title",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 36,
+     "role": "gap",
+     "headline": "Locally constrained decoding needs only one LM sample but calls the potentials on the whole vocabulary at every step.",
+     "summary": "The table gains an LCD column; token-masking is illustrated with next-token bars and the ~100k potential calls per step.",
+     "devices": [
+      "checklist_callback",
+      "assertion_title",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 44,
+     "role": "gap",
+     "headline": "Locally constrained decoding samples from the wrong distribution, over-representing greedy continuations.",
+     "summary": "A worked example of an LM wanting to write English under a Python grammar shows forced tokens, followed by the local-product distribution formula and the completed table.",
+     "devices": [
+      "running_example",
+      "assertion_title",
+      "checklist_callback"
+     ]
+    },
+    {
+     "page_start": 45,
+     "page_end": 46,
+     "role": "question",
+     "headline": "Can an algorithm get the right distribution with few potential calls and few LM samples?",
+     "summary": "The comparison table gains an empty question-mark column for a better approach.",
+     "devices": [
+      "question_slide",
+      "checklist_callback"
+     ]
+    },
+    {
+     "page_start": 47,
+     "page_end": 52,
+     "role": "method",
+     "headline": "Importance weights equal to the local constrained mass correct the greediness of locally constrained decoding and recover the target distribution.",
+     "summary": "The earlier example step is reused with a weight term, then the weight product formula; the table's output-distribution cell is ticked.",
+     "devices": [
+      "running_example",
+      "progressive_build",
+      "checklist_callback"
+     ]
+    },
+    {
+     "page_start": 53,
+     "page_end": 60,
+     "role": "method",
+     "headline": "Splitting potentials into efficient ones used in decoding and expensive ones applied in the weights cuts potential calls while keeping a KL-to-LCD sample cost.",
+     "summary": "Efficient and expensive potentials are listed, the sampling and weighting steps added, and the table column for the importance sampler is completed.",
+     "devices": [
+      "progressive_build",
+      "checklist_callback",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 61,
+     "page_end": 66,
+     "role": "method",
+     "headline": "Sequential Monte Carlo uses incremental weights and resampling to focus computation on promising partial generations.",
+     "summary": "Three particles are extended, weighted and resampled step by step, then the final table adds the SMC column.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram",
+      "checklist_callback"
+     ]
+    },
+    {
+     "page_start": 67,
+     "page_end": 67,
+     "role": "results",
+     "headline": "SMC and each of its ingredients boost accuracy across data science, goal inference, molecular synthesis and text-to-SQL.",
+     "summary": "Bar charts per domain comparing the LM, LCD, greediness correction, expensive potentials and full SMC.",
+     "devices": [
+      "assertion_title",
+      "semantic_color",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 68,
+     "page_end": 68,
+     "role": "results",
+     "headline": "SMC reaches importance-sampling performance with about 10x fewer particles in domains with informative potentials.",
+     "summary": "Bar charts comparing importance sampling and SMC at different particle counts.",
+     "devices": [
+      "assertion_title",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 69,
+     "page_end": 69,
+     "role": "results",
+     "headline": "With SMC, Llama 3.1 8B outperforms Llama 3.1 70B and a larger code-tuned model on data science.",
+     "summary": "Bar chart of base LM, corrections and SMC across model sizes.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 70,
+     "page_end": 70,
+     "role": "recap",
+     "headline": "Controlled generation is framed as probabilistic inference and solved with sequential Monte Carlo, available in an open library.",
+     "summary": "TL;DR slide with QR code, library link and a recruiting note.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 71,
+     "page_end": 71,
+     "role": "non_content",
+     "headline": "The venue bumper is shown during Q&A.",
+     "summary": "ICLR bumper frame with audience questions in the speech.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31733",
+   "contribution": "theory",
+   "contribution_secondary": "method",
+   "archetype": "question_driven",
+   "hook": "Opens with a demo of a robot arm learning unsupervised skills, then frames it as RL's version of unsupervised pre-training.",
+   "takeaway": "METRA can be explained within mutual-information skill learning as contrastive representation learning plus an information bottleneck, which yields the simpler CSF algorithm.",
+   "topics": [
+    "reinforcement learning",
+    "unsupervised skill discovery",
+    "mutual information",
+    "contrastive learning",
+    "successor features"
+   ],
+   "n_slides": 16,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk asks whether mutual-information skill learning can work and what its ingredients are.",
+     "summary": "Title slide with authors and affiliation.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "hook",
+     "headline": "The work learns robot skills through unsupervised pre-training for RL.",
+     "summary": "Two frames of a robot arm demo pushing a block on a two-colored table.",
+     "devices": [
+      "video_grid"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Unsupervised pre-training succeeded in vision and language, and MISL learns diverse, distinguishable skills by maximizing mutual information.",
+     "summary": "An icon diagram links pre-training in CV/NLP to skill learning, then the MISL objective is shown with a cartoon state space and skill distribution.",
+     "devices": [
+      "metaphor_figure",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "question",
+     "headline": "Can effective skill learning algorithms be built within the MISL framework, given that METRA left it?",
+     "summary": "A map of methods inside a MISL circle with METRA outside, overlaid by the central question.",
+     "devices": [
+      "question_slide",
+      "field_map"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 8,
+     "role": "method",
+     "headline": "METRA's representation objective is a second-order approximation of an InfoNCE contrastive loss.",
+     "summary": "METRA's objective is annotated, related term by term to InfoNCE via a Taylor approximation, and summarized in an overlay sentence.",
+     "devices": [
+      "equation_annotation",
+      "takeaway_line",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 11,
+     "role": "method",
+     "headline": "METRA's intrinsic reward keeps only positive pairs, so its policy objective is a lower bound on an information bottleneck rather than plain MI.",
+     "summary": "The reward is shown with ticked positives and crossed negatives, a coverage plot shows maximizing MI is not enough, and a communication-channel cartoon explains the bottleneck.",
+     "devices": [
+      "metaphor_figure",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "gap",
+     "headline": "The reinterpretation places a new method, CSF, back inside the MISL family alongside prior skill-learning methods.",
+     "summary": "The MISL map returns with CSF (Ours) inside the circle and METRA pointed to it.",
+     "devices": [
+      "field_map",
+      "recurring_motif",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "method",
+     "headline": "CSF learns representations with InfoNCE, successor features of the representation difference, and a policy from those successor features.",
+     "summary": "Three colored steps in a loop describe the contrastive successor features algorithm.",
+     "devices": [
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "results",
+     "headline": "CSF matches or exceeds prior skill-learning methods in state coverage from pixels, with 1.5x higher coverage in some tasks.",
+     "summary": "Task images and coverage curves on Humanoid and Kitchen with a large callout.",
+     "devices": [
+      "big_number"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "demo",
+     "headline": "CSF learns manipulation skills without a reward function.",
+     "summary": "Three frames of the robot arm executing learned skills.",
+     "devices": [
+      "assertion_title",
+      "video_grid"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "recap",
+     "headline": "Explaining METRA within MISL gives contrastive representation learning, an information-bottleneck policy objective and the simpler CSF, with links to other areas.",
+     "summary": "Summary bullets with a QR code to video, code and paper.",
+     "devices": [
+      "qr_link",
+      "text_slide"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31734",
+   "contribution": "method",
+   "archetype": "demo_first",
+   "archetype_secondary": "paper_order",
+   "hook": "Opens with a three-part agenda and the claim that OLMoE is the first fully open mixture-of-experts language model.",
+   "takeaway": "OLMoE is a fully open, best-in-class 1B-active/7B-total MoE whose design choices for stability and load balancing, and whose expert specialization, are documented and released.",
+   "topics": [
+    "large language models",
+    "mixture of experts",
+    "open source models",
+    "pretraining",
+    "expert specialization"
+   ],
+   "n_slides": 21,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents OLMoE, open mixture-of-experts language models.",
+     "summary": "Title slide with logo, many authors and institution logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "signpost",
+     "headline": "The talk has three parts: a summary of OLMoE and MoEs, the experiments behind it, and an analysis of its inner workings.",
+     "summary": "Agenda with three numbered parts, the first highlighted.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "contributions",
+     "headline": "OLMoE is the first MoE to release model, data, code and logs with 244 checkpoints.",
+     "summary": "A table of open MoEs with ticks and crosses for model, data, code and logs, OLMoE at the bottom.",
+     "devices": [
+      "field_map",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "results",
+     "headline": "OLMoE sits on the MMLU-versus-active-parameters efficiency frontier with 1B active and 7B total parameters.",
+     "summary": "Scatter plot of performance against active parameters with a shaded frontier and OLMoE marked.",
+     "devices": [
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "context",
+     "headline": "OLMoE replaces the dense feed-forward block with 64 small experts and a router that selects 8.",
+     "summary": "Side-by-side architecture diagrams of a dense LM and OLMoE.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "motivating_evidence",
+     "headline": "In the authors' experiments, MoEs reach the same performance with about 3x fewer FLOPs than dense models.",
+     "summary": "Training loss, validation loss and HellaSwag curves for MoE versus dense with an arrow marking the gap.",
+     "devices": [
+      "chart_annotation",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "OLMoE is trained on about 5 trillion tokens from open datasets such as DataComp-LM and Dolma.",
+     "summary": "Big numbers for tokens and epochs above dataset logos.",
+     "devices": [
+      "big_number"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "results",
+     "headline": "The OLMoE base model outperforms other models with around 1B active parameters.",
+     "summary": "Benchmark table of base models with the OLMoE row highlighted.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "results",
+     "headline": "The OLMoE instruct model outperforms the larger Qwen1.5 chat model at the time.",
+     "summary": "Benchmark table of instruct models with the OLMoE rows highlighted.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "signpost",
+     "headline": "The second part covers the experiments behind the final model.",
+     "summary": "Agenda with the second part highlighted.",
+     "devices": [
+      "agenda_progress",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 13,
+     "role": "ablation",
+     "headline": "Initialization, normalization choices, load balancing loss and fine-grained experts each make MoE training more stable or effective.",
+     "summary": "A ticked list of design choices grows while plots show gradient spikes, routing collapse without load balancing, and effects of expert count.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "analysis",
+     "headline": "Thanks to these changes, the final 5T-token training run has smooth training and validation losses.",
+     "summary": "Grid of training and validation loss curves for the final model.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "signpost",
+     "headline": "The third part analyzes the inner workings of OLMoE.",
+     "summary": "Agenda with the third part highlighted.",
+     "devices": [
+      "agenda_progress",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "analysis",
+     "headline": "Routing differs across domains, suggesting some experts specialize, e.g. on GitHub code.",
+     "summary": "Per-layer histograms of tokens routed to each of 64 experts for five data domains.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 18,
+     "role": "analysis",
+     "headline": "Individual experts specialize on token types such as family terms in books or measurement units in arXiv.",
+     "summary": "Arrows point from routing spikes to boxes listing the tokens routed to that expert with percentages.",
+     "devices": [
+      "annotated_image",
+      "zoom_inset",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "extension",
+     "headline": "A newer OLMoE released in January 2025 improves on nearly all metrics and is fully open.",
+     "summary": "Benchmark tables comparing the new and previous OLMoE versions.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "extension",
+     "headline": "An open-source iOS app runs OLMoE fully on device at over 10 tokens per second.",
+     "summary": "App description with QR code and a phone screenshot.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "closing",
+     "headline": "The work was enabled by many partner organizations.",
+     "summary": "Logo wall of partner institutions.",
+     "devices": []
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "closing",
+     "headline": "OLMoE is fully open-source with paper, code, models, data and logs linked.",
+     "summary": "Thanks slide with links and a QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "non_content",
+     "headline": "The venue bumper is shown during Q&A.",
+     "summary": "ICLR bumper frame with audience questions in the speech.",
+     "devices": []
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "backup",
+     "headline": "The MoE architecture slide is revisited to answer a question about the router.",
+     "summary": "The 'What are Mixture-of-Experts' slide shown again during Q&A.",
+     "devices": [
+      "side_by_side"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31735",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Opens with Flux images showing that 30 optimized steps look as good as 70 default steps at less than half the time.",
+   "takeaway": "Learning only the solver timesteps with a teacher-student objective gives high-quality few-step diffusion sampling with minutes of training.",
+   "topics": [
+    "diffusion models",
+    "ode solvers",
+    "fast sampling",
+    "image generation",
+    "distillation"
+   ],
+   "n_slides": 24,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents LD3, learning to discretize denoising diffusion ODEs.",
+     "summary": "Title slide with authors on a black background.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "hook",
+     "headline": "With optimized timesteps, Flux at 30 steps matches the quality of 70 default steps in 3 instead of 7 seconds.",
+     "summary": "The same prompt's image is shown for 70 default, 30 default and 30 optimized steps, added one at a time with colored frames.",
+     "devices": [
+      "progressive_build",
+      "side_by_side",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Diffusion models learn to reverse a noising process, so sampling amounts to solving an ODE from a prior.",
+     "summary": "Forward and reverse process diagram with images and bullets on training and sampling.",
+     "devices": []
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Diffusion sampling is slow because the denoiser is called many times.",
+     "summary": "Reverse process with the denoiser boxed and labelled 1000x.",
+     "devices": [
+      "keyword_color",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "question",
+     "headline": "The goal is fewer sampling steps while preserving quality.",
+     "summary": "A goal slide with one green sentence and a flag.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 10,
+     "role": "gap",
+     "headline": "Denoiser distillation reaches few-step quality but costs days of training, while LD3 reaches the goal with minutes of training.",
+     "summary": "A mountain metaphor places distillation and LD3 as routes to the goal; distillation is shown with its 8-day cost, then LD3 with 5 minutes.",
+     "devices": [
+      "metaphor_figure",
+      "recurring_motif",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 14,
+     "role": "insight",
+     "headline": "With few steps, the choice of timesteps decides how closely the numerical solution follows the true ODE trajectory.",
+     "summary": "A cartoon trajectory is discretized uniformly and then with shifted timesteps, showing the numerical solution move closer to the ground truth.",
+     "devices": [
+      "toy_example",
+      "before_after",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "overview",
+     "headline": "LD3 is a teacher-student approach: the same denoiser in a many-step teacher and a few-step student, with timesteps learned to align their outputs.",
+     "summary": "Overview bullets for teacher, student and objective with colored keywords.",
+     "devices": [
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 17,
+     "role": "method",
+     "headline": "LD3 backpropagates through the student solver to learn timesteps that make its endpoint match the teacher's, minimizing global discretization error.",
+     "summary": "Teacher trajectory with fixed timesteps above student trajectory with learnable timesteps, then the two overlaid with the objective.",
+     "devices": [
+      "semantic_color",
+      "toy_example",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "gap",
+     "headline": "Optimizing only a few timestep parameters risks underfitting.",
+     "summary": "A single red-keyword sentence on a black slide.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 21,
+     "role": "method",
+     "headline": "Soft teacher forcing only requires the student to reach a ball around the teacher's endpoint, by also optimizing a nearby starting noise.",
+     "summary": "Hard teacher forcing trajectories are contrasted with soft teacher forcing balls and a perturbed start point.",
+     "devices": [
+      "side_by_side",
+      "toy_example",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "signpost",
+     "headline": "The talk turns to experimental results.",
+     "summary": "Section divider titled Experimental Results.",
+     "devices": []
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "results",
+     "headline": "LD3 attains the lowest FID at few NFEs on CIFAR10 and latent ImageNet-256 against other timestep schedules.",
+     "summary": "Two compact FID tables with best numbers in bold.",
+     "devices": [
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "results",
+     "headline": "LD3 solutions are closer to the teacher solver than other schedules across NFEs.",
+     "summary": "RMSE versus NFE line plot with LD3 lowest.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 26,
+     "role": "qualitative",
+     "headline": "On Flux, LD3's 30-step discretization produces a more detailed image than the default 30-step schedule.",
+     "summary": "A 'Flux & LD3' title card leads to a dragon image pair with default versus LD3 timesteps.",
+     "devices": [
+      "side_by_side",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "extension",
+     "headline": "LD3 also improves sampling beyond images, e.g. molecular docking with DiffDock.",
+     "summary": "A docked molecule pose from default and LD3 DiffDock against the ground truth.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "recap",
+     "headline": "LD3 is a lightweight framework that learns time discretization for few-step, high-quality sampling with minimal training overhead.",
+     "summary": "Conclusion bullet list.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "closing",
+     "headline": "The speaker thanks the collaborators.",
+     "summary": "Photos and names of collaborators with institution logos.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

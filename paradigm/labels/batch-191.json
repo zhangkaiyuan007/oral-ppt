@@ -1,0 +1,1045 @@
+{
+ "decks": [
+  {
+   "talk_id": "icml2025-oral-47188",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "archetype_secondary": "contribution_walkthrough",
+   "hook": "Diffusion models dominate visual generation, shown with text-to-image samples and Luma text-to-video clips.",
+   "takeaway": "Inductive Moment Matching gets high-quality samples, few-step inference and stable single-stage training at once by injecting the target time into the network and matching moments against the model's own nearby distribution.",
+   "topics": [
+    "generative models",
+    "diffusion",
+    "few-step sampling",
+    "moment matching",
+    "image generation"
+   ],
+   "n_slides": 17,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents Inductive Moment Matching, joint work from Stanford and Luma AI.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Diffusion and flow matching dominate visual generation and power photorealistic text-to-image and text-to-video models.",
+     "summary": "Sample images from DALLE-3, Midjourney and FLUX, followed by a video clip of Luma text-to-video results.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 11,
+     "role": "gap",
+     "headline": "Every existing generative family covers at most two of high quality, fast inference and stable training.",
+     "summary": "A three-circle Venn diagram of the generative trilemma is built up click by click, placing diffusion, GANs/distillation and VAEs/flows in pairwise overlaps and marking the empty centre as 'need something here'.",
+     "devices": [
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 13,
+     "role": "signpost",
+     "headline": "IMM aims to solve the trilemma at once, starting with efficient inference.",
+     "summary": "The empty trilemma diagram is retitled with IMM's goal, then the efficient-inference circle is boxed to announce the first part.",
+     "devices": [
+      "recurring_motif",
+      "checklist_callback"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 18,
+     "role": "gap",
+     "headline": "Diffusion and flow matching under-use network capacity because they must simulate an ODE over many steps.",
+     "summary": "The probability-flow ODE is shown with the claim that it is not optimal in using network capacity, leading to ODE simulation error and slow inference, versus an ideal one- or few-step mapping plotted against steps.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 24,
+     "role": "method",
+     "headline": "Injecting the target time s into the network lets one DDIM step represent jumps from any t to any s.",
+     "summary": "Bullets build up the large-jump requirement and the DDIM/Euler update; the speaker shows that one DDIM step is linear in s (a capacity issue) and fixes it by conditioning the network on s.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 26,
+     "role": "signpost",
+     "headline": "With efficient inference solved, the talk turns to a stable single-stage training objective.",
+     "summary": "The trilemma diagram returns with a check on efficient inference, then training stability is boxed.",
+     "devices": [
+      "checklist_callback",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 28,
+     "role": "overview",
+     "headline": "IMM consists of a sample-based distribution matching objective and an inductive training target.",
+     "summary": "Two coloured boxes appear in turn: training objective (MMD-based distribution matching) and training target (inductive learning).",
+     "devices": [
+      "progressive_build",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 32,
+     "role": "method",
+     "headline": "The objective matches the one-step DDIM model distribution at s to the marginal q_s using MMD.",
+     "summary": "A data-to-prior strip of images and marginals is built up with a DDIM arrow from q_t to the model distribution and a naive 'match in distribution' arrow to q_s.",
+     "devices": [
+      "progressive_build",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 35,
+     "role": "method",
+     "headline": "MMD gives GAN-like matching without adversarial training and matches all moments, estimated with multiple particles.",
+     "summary": "Boxes list MMD's advantages (fixed optimal discriminator in RKHS, kernels matching all moments) and its particle-based implementation.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 44,
+     "role": "method",
+     "headline": "Matching against the model's own output from a nearby time r makes the target easy, anchored by a base case where the model equals q_s.",
+     "summary": "The same strip diagram shows direct matching marked 'Hard!', then adds an intermediate r, the inductive assumption and the base case so matching becomes 'Easy!'; a video clip states training is stable with more than four particles and that consistency training is a single-particle special case.",
+     "devices": [
+      "progressive_build",
+      "running_example",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 45,
+     "page_end": 46,
+     "role": "signpost",
+     "headline": "Stable single-stage training is checked off and sample quality comes next.",
+     "summary": "The trilemma diagram gains a second check, then high-quality samples is boxed.",
+     "devices": [
+      "checklist_callback",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 47,
+     "page_end": 47,
+     "role": "results",
+     "headline": "IMM reaches 1.99 FID on ImageNet-256 with 8 steps from scratch, beating diffusion and flow-matching baselines and VAR.",
+     "summary": "Video clip of the ImageNet result table with sample images.",
+     "devices": []
+    },
+    {
+     "page_start": 48,
+     "page_end": 49,
+     "role": "results",
+     "headline": "IMM's quality improves with both training compute and sampling compute.",
+     "summary": "Two scaling plots of FID against training and sampling compute, then a sample grid ordered by sampling steps and model size.",
+     "devices": [
+      "progressive_build",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 50,
+     "page_end": 51,
+     "role": "recap",
+     "headline": "Step-by-step design places IMM at the intersection of all three trilemma properties, alongside newer work such as MeanFlow.",
+     "summary": "The trilemma diagram with all three circles checked and annotated, then IMM marked in the centre.",
+     "devices": [
+      "checklist_callback",
+      "bookend"
+     ]
+    },
+    {
+     "page_start": 52,
+     "page_end": 52,
+     "role": "closing",
+     "headline": "Thanks; visit the poster and the blog post.",
+     "summary": "Thanks slide with poster location and QR codes for the blog post and a happy hour.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 53,
+     "page_end": 65,
+     "role": "backup",
+     "headline": "Questions on why inductive matching beats direct moment matching, its relation to the probability-flow ODE and comparison to VAR are answered by revisiting slides.",
+     "summary": "Q&A frames revisit the inductive learning diagram and the ImageNet result table.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2025-oral-47190",
+   "contribution": "theory",
+   "archetype": "theory_first",
+   "archetype_secondary": "paper_order",
+   "hook": "Background on LoRA fine-tuning and its formulation for transformers.",
+   "takeaway": "If a low-rank global minimizer exists, LoRA training with zero initialization and weight decay converges to it, and any spurious solution would have high rank and large magnitude, so it fails loudly.",
+   "topics": [
+    "lora",
+    "fine-tuning",
+    "loss landscape",
+    "non-convex optimization",
+    "optimization theory"
+   ],
+   "n_slides": 19,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "LoRA training provably converges to a low-rank global minimum or fails loudly.",
+     "summary": "Title slide with author photos, affiliations and a note that the first author is applying for PhD programs.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "LoRA trains a low-rank update AB^T on frozen weights, initialised so that AB^T = 0, and is placed on QKV and FFN layers.",
+     "summary": "LoRA's parametrisation and initialisation with the original LoRA figure, then full versus LoRA fine-tuning objectives.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "signpost",
+     "headline": "The first part covers background and prior work.",
+     "summary": "Outline slide with the background section highlighted.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Weight decay on the LoRA factors is equivalent to nuclear-norm regularisation, which induces low-rank updates.",
+     "summary": "Equivalence of the factor weight-decay objective and a nuclear-norm regularised rank-constrained problem, with a one-line insight.",
+     "devices": [
+      "text_slide",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "context",
+     "headline": "Prior analyses assume training stays in the NTK (linearised) regime.",
+     "summary": "Definition of the first-order Taylor approximation regime with a citation.",
+     "devices": [
+      "text_slide",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "context",
+     "headline": "SGD avoids strict saddles and converges to second-order stationary points.",
+     "summary": "Definitions of stationary points, SOSPs and strict saddles with a 3D saddle surface, then the SGD saddle-avoidance result.",
+     "devices": [
+      "text_slide",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "context",
+     "headline": "Prior work showed LoRA in the NTK regime has no spurious local minima when the rank is large relative to the data size.",
+     "summary": "Theorem from the authors' earlier ICML paper with interpretation bullets.",
+     "devices": [
+      "text_slide",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "signpost",
+     "headline": "The second part presents this paper's result.",
+     "summary": "Outline slide with the main-result section highlighted.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "gap",
+     "headline": "Prior theory of LoRA relies on small N, linearisation or other highly simplified setups.",
+     "summary": "Bulleted list of strong assumptions in prior work, with the claim that this work relaxes them.",
+     "devices": [
+      "text_slide",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "context",
+     "headline": "The analysis assumes a rank-r* global minimizer of the full fine-tuning loss exists and the LoRA rank exceeds r*.",
+     "summary": "Statement of the low-rank minimizer assumption and its justification.",
+     "devices": [
+      "text_slide",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "context",
+     "headline": "Restricted strong convexity and smoothness, required only locally and for low-rank deviations, replace linearisation.",
+     "summary": "Formal definitions of restricted strong convexity and restricted smoothness, compared with the NTK assumption.",
+     "devices": [
+      "text_slide",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "insight",
+     "headline": "Spurious minima may exist but sit at high rank and large magnitude, far from the zero initialisation.",
+     "summary": "A nested-disc schematic of rank regions with X* near the origin, a trajectory from 0 and spurious points in the outer ring.",
+     "devices": [
+      "toy_example",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "theory",
+     "headline": "Every SOSP near X* is either a global minimizer or a spurious solution with large rank and magnitude.",
+     "summary": "Main theorem with two cases on singular values and a footnote explaining 'failing loudly' from programming.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "method",
+     "headline": "Zero initialisation and weight decay bias training away from the spurious high-rank, large-magnitude solutions.",
+     "summary": "Two bullets on implicit biases beside the rank-region schematic.",
+     "devices": [
+      "recurring_motif",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "analysis",
+     "headline": "Measured restricted strong convexity and smoothness constants are plausible for small LoRA ranks.",
+     "summary": "Table of estimated alpha and beta for ranks 8-64 with a findings line.",
+     "devices": [
+      "minimal_table",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "results",
+     "headline": "Zero-initialised LoRA converges to a global minimum while random non-zero initialisation reaches spurious minima.",
+     "summary": "Four plots of loss, accuracy, rank and norm under zero versus random initialisation, with findings bullets.",
+     "devices": [
+      "paper_figure_paste",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "recap",
+     "headline": "Low-rank matrix-sensing tools yield a new landscape result for LoRA.",
+     "summary": "Conclusion sentence with the rank-region schematic.",
+     "devices": [
+      "recurring_motif"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2025-oral-47192",
+   "contribution": "method",
+   "contribution_secondary": "theory",
+   "archetype": "paper_order",
+   "hook": "A CPDAG learned from observational data represents a Markov equivalence class of DAGs whose size matters.",
+   "takeaway": "Transferring super cliques between rooted clique trees lets Clique-Picking compute all needed UCCG components in O(m^2) instead of regenerating each one, which makes counting Markov equivalent DAGs much faster.",
+   "topics": [
+    "causal discovery",
+    "markov equivalence class",
+    "graph algorithms",
+    "chordal graphs",
+    "counting"
+   ],
+   "n_slides": 18,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "An improved Clique-Picking algorithm counts Markov equivalent DAGs via super clique transfer.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "The size of a Markov equivalence class is needed for causal effect estimation and intervention design and can reach 10^130 DAGs.",
+     "summary": "A CPDAG learned from data is mapped to its MEC with the true DAG marked, then bullets cite uses of the MEC size.",
+     "devices": [
+      "annotated_image",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "context",
+     "headline": "The MEC size is the product of UCCG sizes, which Clique-Picking computes by picking each clique as a root.",
+     "summary": "Formula for the size of a CPDAG via its chain components, then the Clique-Picking procedure illustrated on an example graph.",
+     "devices": [
+      "section_tag",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Generating the subproblem components for every root costs O(m(|V|+|E|)) in Clique-Picking, versus O(m^2) in this work.",
+     "summary": "Algorithm box of Clique-Picking with its step 2 highlighted, then cost bullets ending with 'Our work: O(m^2)!'.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "method",
+     "headline": "Clique headers and clique tails are defined on a rooted clique tree.",
+     "summary": "Definitions with a rooted clique tree whose headers and tails are marked in red.",
+     "devices": [
+      "running_example",
+      "annotated_image",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 10,
+     "role": "method",
+     "headline": "Super cliques group a header with its tails, and super residuals are their residual sets.",
+     "summary": "Boxed definitions of super clique and super residual with the same tree circled by groups.",
+     "devices": [
+      "boxed_formula",
+      "running_example",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "theory",
+     "headline": "The UCCG components for a root are exactly the subgraphs induced by its super residuals.",
+     "summary": "The four components of the example tree are listed, then a theorem box states the general result.",
+     "devices": [
+      "running_example",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 15,
+     "role": "method",
+     "headline": "Moving the root to a child clique splits or merges only the affected super cliques and leaves all others unchanged.",
+     "summary": "Super clique transfer from one rooted tree to its child is walked through on the example subtrees with circled changes.",
+     "devices": [
+      "running_example",
+      "annotated_image",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "theory",
+     "headline": "The algorithm correctly returns all component sets in O(m^2) time.",
+     "summary": "Two theorem boxes on correctness and running time.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 18,
+     "role": "results",
+     "headline": "The improved Clique-Picking is faster than the original across graph sizes and densities.",
+     "summary": "Runtime tables for random graphs of increasing size and density with plots of the runtime difference.",
+     "devices": [
+      "paper_table_paste",
+      "paper_figure_paste",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICML logo frame after the talk.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2025-oral-47194",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "archetype_secondary": "paper_order",
+   "hook": "A brief introduction to score matching and its applications.",
+   "takeaway": "Score matching can be adapted to missing data by matching marginal scores, with the hard marginalisation handled by importance weighting (with finite-sample guarantees) or by variational imputation.",
+   "topics": [
+    "score matching",
+    "missing data",
+    "density estimation",
+    "variational inference",
+    "graphical models"
+   ],
+   "n_slides": 16,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents score matching with missing data.",
+     "summary": "Title slide; a co-author presents for the absent first author after an award announcement.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Score matching fits an unnormalised model by minimising the Fisher divergence and underlies EBMs, diffusion models and graphical model estimation.",
+     "summary": "Score function, score model and the tractable score matching objective, then a list of applications with sample images.",
+     "devices": [
+      "equation_annotation",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "context",
+     "headline": "The goal is to learn the full score from samples with entries missing completely at random.",
+     "summary": "Problem set-up with ground-truth and corrupted variables and observed index set, then a grid of observed (green) and missing (red) entries feeding a full score estimate.",
+     "devices": [
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "method",
+     "headline": "Marginal score matching fits the score of the marginalised model to the score of the observed entries.",
+     "summary": "Definitions of the marginal score and the marginal score matching objective, then a pipeline diagram marginalising, differentiating and evaluating on the observed entries.",
+     "devices": [
+      "semantic_color",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "gap",
+     "headline": "Marginalising a high-dimensional density model is intractable.",
+     "summary": "The marginal integral is shown with 'The marginalisation of density model is hard!' and a promise of two solutions.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "The first solution approximates the marginal density by importance weighting and plugs it into the objective.",
+     "summary": "Importance-weighted expression of the marginal score model with bullets on sampling and plugging back in.",
+     "devices": [
+      "equation_annotation",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "theory",
+     "headline": "The importance-weighting estimator has finite-sample bounds on the marginal Fisher divergence, but is not effective in high dimensions.",
+     "summary": "Boxed finite-sample bound followed by an 'Issue' line.",
+     "devices": [
+      "boxed_formula",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "method",
+     "headline": "The second solution writes the objective gradient as an expectation under the imputation model.",
+     "summary": "Derivation of the marginal score as a conditional expectation and the resulting gradient, generalising Vertes and Sahani.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 13,
+     "role": "method",
+     "headline": "A variational imputation model is fitted by Fisher divergence and alternated with score model updates.",
+     "summary": "Variational objective for the imputation model, then the marginal variational score matching algorithm with coloured variational-inference and score-matching steps.",
+     "devices": [
+      "keyword_color",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "results",
+     "headline": "Both proposed methods achieve the highest AUC for Gaussian graphical model estimation under missingness.",
+     "summary": "AUC curves against missingness probability on toy and S&P500 data comparing the two methods with zero-filling and EM.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "recap",
+     "headline": "Score matching is adapted to missing data via marginal score matching with importance-weighting and variational solutions.",
+     "summary": "Bulleted conclusion.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "closing",
+     "headline": "Visit the poster for more experiments.",
+     "summary": "Poster pointer and a list of references.",
+     "devices": []
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICML logo frame.",
+     "devices": []
+    },
+    {
+     "page_start": 18,
+     "page_end": 19,
+     "role": "backup",
+     "headline": "Questions about missingness levels and the variational approach are answered by revisiting the method slides.",
+     "summary": "Q&A frames showing the algorithm and gradient-first slides again.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2025-oral-47195",
+   "contribution": "method",
+   "contribution_secondary": "empirical_study",
+   "archetype": "question_driven",
+   "hook": "A toy LLM query (what is 1+1+1?) shows that sampling gives a distribution over answers.",
+   "takeaway": "Existing process reward models help only on math because they are trained only on math data; fine-tuning on diverse, LLM-labelled multi-domain reasoning data yields VersaPRM that helps across domains.",
+   "topics": [
+    "process reward models",
+    "llm reasoning",
+    "test-time compute",
+    "synthetic data",
+    "multi-domain generalization"
+   ],
+   "n_slides": 13,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "VersaPRM is a multi-domain process reward model trained on synthetic reasoning data.",
+     "summary": "Title slide with authors and institution logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 7,
+     "role": "example",
+     "headline": "Decoding randomness induces a distribution over answers in which the correct answer may be the most likely one.",
+     "summary": "Cartoon dialogue of a user asking an LLM 1+1+1 gets different answers on resampling, then a probability table with the correct answer highlighted.",
+     "devices": [
+      "progressive_build",
+      "running_example",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 11,
+     "role": "context",
+     "headline": "Majority voting over sampled responses returns the most frequent answer.",
+     "summary": "The same question is answered by four sampled responses, and the counted majority is highlighted.",
+     "devices": [
+      "progressive_build",
+      "running_example",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 13,
+     "role": "gap",
+     "headline": "Majority voting fails when an incorrect answer is the most likely one.",
+     "summary": "The probability table is redrawn with the wrong answer most likely, and a thought bubble asks for a way to upweight plausible answers.",
+     "devices": [
+      "running_example",
+      "question_slide",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 17,
+     "role": "context",
+     "headline": "A process reward model scores each reasoning step and aggregates them into a plausibility score.",
+     "summary": "The example response is passed through a PRM producing per-step scores and a minimum-score plausibility value.",
+     "devices": [
+      "progressive_build",
+      "running_example",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 23,
+     "role": "example",
+     "headline": "Weighting votes by PRM scores lets the correct answer win where majority voting fails.",
+     "summary": "On the toy distribution, four responses are scored by the PRM and the weighted count picks the correct answer.",
+     "devices": [
+      "progressive_build",
+      "running_example",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 38,
+     "role": "motivating_evidence",
+     "headline": "Existing open-source PRMs add almost nothing over majority voting outside math.",
+     "summary": "OpenAI's PRM result on MATH500 is shown, then the authors test open PRMs on MMLU-Pro: a 4.8% gain on math versus about 0.3% on law, philosophy and biology, ending with question bubbles about why and how to fix it.",
+     "devices": [
+      "progressive_build",
+      "chart_annotation",
+      "takeaway_line",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 43,
+     "role": "gap",
+     "headline": "PRM literature focuses almost entirely on math and coding tasks.",
+     "summary": "Bullets on prior PRM uses with a list of references, a callout that the literature focuses on math, and a note on the one other non-math work.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 44,
+     "page_end": 48,
+     "role": "gap",
+     "headline": "Existing PRMs fail beyond math most likely because they are trained only on math data.",
+     "summary": "Under the question title, two candidate explanations appear in turn: an algorithmic/architectural problem and a data problem.",
+     "devices": [
+      "question_slide",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 49,
+     "page_end": 53,
+     "role": "insight",
+     "headline": "A diverse multi-domain dataset, cheaply labelled by an LLM, should make a PRM generalise.",
+     "summary": "Under the question 'How to create a multidomain PRM?', two key ideas appear with explanations: diverse data and LLM synthetic labelling.",
+     "devices": [
+      "question_slide",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 54,
+     "page_end": 59,
+     "role": "method",
+     "headline": "Questions and reasoning traces are easy to obtain, and the hard step-correctness labels are annotated by an LLM.",
+     "summary": "Three ingredient boxes appear with happy or sad icons for difficulty, ending with a callout to annotate labels synthetically.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 60,
+     "page_end": 60,
+     "role": "results",
+     "headline": "VersaPRM improves over majority voting in every domain, not only math.",
+     "summary": "Stacked bar chart of gains over majority vote for math, law, philosophy and biology with VersaPRM versus the existing PRM.",
+     "devices": []
+    },
+    {
+     "page_start": 61,
+     "page_end": 66,
+     "role": "recap",
+     "headline": "Majority voting is limited, existing PRMs help only on math, and diverse synthetic data yields VersaPRM that works beyond math.",
+     "summary": "Numbered final remarks build up, plus a callout about other test-time methods, technical contributions and open-sourcing.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 67,
+     "page_end": 67,
+     "role": "closing",
+     "headline": "Thank you.",
+     "summary": "Thanks slide with a QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2025-oral-47196",
+   "contribution": "theory",
+   "contribution_secondary": "method",
+   "archetype": "theory_first",
+   "hook": "Gradient descent works best under global Lipschitz smoothness, an assumption often too restrictive in modern machine learning.",
+   "takeaway": "Gradient clipping and related methods arise from majorization-minimization with non-quadratic upper bounds, and anisotropic smoothness gives them convergence guarantees beyond Lipschitz smoothness.",
+   "topics": [
+    "optimization",
+    "gradient clipping",
+    "generalized smoothness",
+    "preconditioning",
+    "convergence analysis"
+   ],
+   "n_slides": 16,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents nonlinearly preconditioned gradient methods under generalized smoothness.",
+     "summary": "Title slide.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "gap",
+     "headline": "Gradient descent needs global Lipschitz smoothness, otherwise tiny step sizes or costly line search.",
+     "summary": "Problem box and the GD update with bullets on the Lipschitz requirement and its costs.",
+     "devices": [
+      "keyword_color",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "contributions",
+     "headline": "Passing the gradient through a nonlinear map aims to cover more general problems and adapt to the cost function.",
+     "summary": "The NPGM update in a box with the aims listed in coloured text.",
+     "devices": [
+      "keyword_color",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 7,
+     "role": "insight",
+     "headline": "Like inverting a linear system, one can invert the optimality condition with the gradient of a convex dual reference function.",
+     "summary": "Two columns build up linear and nonlinear systems in parallel, ending with the choice G = gradient of a dual reference function.",
+     "devices": [
+      "progressive_build",
+      "parallel_columns",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "Normalized GD and gradient clipping are isotropic instances with a scalar adaptive step size.",
+     "summary": "Updates of normalized GD and clipping written as NPGM instances with their dual reference functions.",
+     "devices": [
+      "equation_annotation",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "Memoryless Adagrad and Adam are anisotropic instances with coordinate-wise step sizes.",
+     "summary": "Coordinate-wise updates of simplified Adagrad and Adam with separable reference functions.",
+     "devices": [
+      "equation_annotation",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "context",
+     "headline": "The framework was introduced for convex functions and extended to nonconvex problems under anisotropic smoothness.",
+     "summary": "Two prior works listed under the NPGM update box.",
+     "devices": [
+      "text_slide",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "method",
+     "headline": "Gradient descent is majorization-minimization of the quadratic descent lemma, and swapping the quadratic for phi gives other descent inequalities.",
+     "summary": "Descent lemma with a plot of quadratic upper bounds, then the inequality regrouped with an epi-scaled reference function.",
+     "devices": [
+      "toy_example",
+      "keyword_color",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "method",
+     "headline": "Anisotropic smoothness is a non-quadratic descent inequality whose minimisation yields NPGM.",
+     "summary": "Definition of anisotropic smoothness with NPGM written as minimisation of a non-quadratic upper bound.",
+     "devices": [
+      "equation_annotation",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 16,
+     "role": "method",
+     "headline": "Reference functions growing faster than a quadratic give a larger function class than L-smooth, interpolating toward gradient clipping.",
+     "summary": "Bullets build up with plots of bounded-domain and fast-growing reference-function gradients.",
+     "devices": [
+      "progressive_build",
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 19,
+     "role": "method",
+     "headline": "Anisotropic smoothness is tied to Phi-convexity and naturally generalises Lipschitz smoothness.",
+     "summary": "Phi-convexity defined with plots of linear versus nonlinear minorants, then Lipschitz smoothness shown as a supremum of concave quadratics.",
+     "devices": [
+      "progressive_build",
+      "toy_example",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "method",
+     "headline": "A second-order condition certifies anisotropic smoothness, e.g. for (L0,L1)-smooth functions.",
+     "summary": "Sufficient Hessian condition and its (L0,L1) example yielding smoothed normalized GD.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "theory",
+     "headline": "In the nonconvex setting NPGM converges with step sizes up to 2/L for even reference functions.",
+     "summary": "Boxed nonconvex convergence result and its translation for the cosh reference function.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 23,
+     "role": "theory",
+     "headline": "In the convex setting NPGM achieves sublinear rates for isotropic and for general 2-subhomogeneous reference functions.",
+     "summary": "Two boxed convex convergence results, one for isotropic reference functions and one via a nonlinear proximal-point view.",
+     "devices": [
+      "boxed_formula",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "recap",
+     "headline": "Gradient clipping methods are tied to generalized convexity through a simple majorization-minimization principle.",
+     "summary": "Two takeaway boxes and a 'Questions?' line.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML logo frame with audience question.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1114 @@
+{
+ "decks": [
+  {
+   "talk_id": "neurips2025-oral-116595",
+   "contribution": "empirical_study",
+   "contribution_secondary": "benchmark_dataset",
+   "archetype": "problem_gap_fix",
+   "archetype_secondary": "empirical_study",
+   "hook": "Announces that the talk revisits one of the most influential claims in computer vision, that CNNs are biased towards texture, under the question 'How do neural networks see the world?'.",
+   "takeaway": "Measured by suppressing one feature at a time, ImageNet CNNs rely on local shape rather than texture, and feature reliance is shaped by data domain and training rather than fixed by architecture.",
+   "topics": [
+    "shape-texture bias",
+    "feature reliance",
+    "cnn interpretability",
+    "human-model comparison",
+    "image classification"
+   ],
+   "n_slides": 24,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "ImageNet-trained CNNs are not biased towards texture, revisited through controlled feature suppression.",
+     "summary": "Title slide with authors, affiliations and speaker photos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "hook",
+     "headline": "The widely held claim that CNNs are texture-biased rests on one experiment with flaws, and suppressing features one at a time shows it does not hold.",
+     "summary": "A cartoon of a cat, a texture patch and a robot saying CAT under the question how networks see the world; the speaker previews the whole argument.",
+     "devices": [
+      "question_slide",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "context",
+     "headline": "In the cue-conflict experiment humans follow shape while CNNs follow texture on style-transferred hybrid images.",
+     "summary": "The cue-conflict stimulus construction is shown, then the paper's plot of human vs CNN shape/texture decisions is added.",
+     "devices": [
+      "progressive_build",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 9,
+     "role": "context",
+     "headline": "Visual features can be operationally separated into global shape, local shape, texture and colour.",
+     "summary": "Four feature definitions are added one per click with a cat silhouette, cat-ear drawing, texture patch and colour histogram.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "gap",
+     "headline": "A shape-versus-texture dichotomy cannot test reliance on local shape or colour.",
+     "summary": "Shape vs texture icons, then local shape and colour icons appear with question marks.",
+     "devices": [
+      "progressive_build",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "gap",
+     "headline": "Preferring a cue in conflict does not show that a model relies on it.",
+     "summary": "The cue-conflict result plot is shown next to the statement 'Preference ≠ Reliance'.",
+     "devices": [
+      "assertion_title",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "gap",
+     "headline": "The cue-conflict test cannot evaluate models trained on flowers, medical or satellite data.",
+     "summary": "A grid of example images from other domains under a question title.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 16,
+     "role": "gap",
+     "headline": "The cue-conflict stimuli conflate features, put texture in the background and bias humans through silhouette icons.",
+     "summary": "Three stimulus-construction problems are added one at a time with example images and the human response icons.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 23,
+     "role": "gap",
+     "headline": "The cue-conflict experiment has three conceptual and three methodological limitations.",
+     "summary": "A bullet list of the six limitations is built one per click as a summary of the critique.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "insight",
+     "headline": "Feature reliance can be measured by suppressing one feature at a time and measuring the performance change.",
+     "summary": "A single 'Idea' line states the suppression principle.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 29,
+     "role": "method",
+     "headline": "Patch shuffling, bilateral filtering and grayscale conversion each target one feature type.",
+     "summary": "A list of the four suppressions with a parrot image; a red box moves down the list while the image shows the matching transformation.",
+     "devices": [
+      "moving_highlight",
+      "before_after"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 32,
+     "role": "setup",
+     "headline": "Twenty humans and an ImageNet-16 ResNet-50 are tested under five suppression conditions, scored by chance-normalised accuracy ratio.",
+     "summary": "Experimental setup bullets with the human interface, then a boxed metric formula, then a note on the 2019 ResNet-50 training recipe.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 36,
+     "role": "results",
+     "headline": "The 2019 ResNet-50 drops most under local shape suppression and only moderately under texture suppression.",
+     "summary": "Per-class dot plots of humans vs ResNet-50 are added one suppression type at a time.",
+     "devices": [
+      "progressive_build",
+      "small_multiples",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 41,
+     "role": "results",
+     "headline": "Modern training recipes and architectures close most of the gap to humans, with CLIP closest under local shape suppression.",
+     "summary": "SOTA ResNet and ConvNeXt are overlaid on the dot plots, then bar charts add ViT and CLIP one at a time.",
+     "devices": [
+      "progressive_build",
+      "semantic_color",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 42,
+     "page_end": 42,
+     "role": "setup",
+     "headline": "Five computer-vision datasets are compared with suppression strength varied per feature.",
+     "summary": "Text slide listing datasets and the varied-strength protocol.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 43,
+     "page_end": 45,
+     "role": "results",
+     "headline": "Shape is the dominant cue across computer-vision datasets, while texture and colour matter more for flowers.",
+     "summary": "Accuracy-vs-strength curves per dataset are added for shape, texture and colour suppression.",
+     "devices": [
+      "progressive_build",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 46,
+     "page_end": 46,
+     "role": "setup",
+     "headline": "Reliance profiles are averaged over five datasets each for computer vision, medical imaging and remote sensing.",
+     "summary": "Text slide describing the cross-domain comparison.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 47,
+     "page_end": 49,
+     "role": "results",
+     "headline": "Computer-vision models rely most on shape, medical-imaging models on colour and remote-sensing models on texture.",
+     "summary": "Domain-averaged curves are added for shape, texture and colour suppression.",
+     "devices": [
+      "progressive_build",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 50,
+     "page_end": 54,
+     "role": "recap",
+     "headline": "CNNs are not inherently texture-biased, and feature reliance differs systematically across training and domains.",
+     "summary": "Four numbered takeaways are added one per click.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 55,
+     "page_end": 55,
+     "role": "closing",
+     "headline": "Thanks with links to the paper and code.",
+     "summary": "Thank-you slide with QR codes and acknowledgements.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 56,
+     "page_end": 56,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "NeurIPS bumper frame; the attached speech is audience Q&A.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2025-oral-116693",
+   "contribution": "theory",
+   "archetype": "paper_order",
+   "archetype_secondary": "theory_first",
+   "hook": "Introduces Bayesian optimisation and GP-UCB, then asks whether GP-UCB can get improved regret bounds.",
+   "takeaway": "Without changing the algorithm, GP-UCB attains roughly sqrt(T) regret because its realised information gain is far smaller than the worst case.",
+   "topics": [
+    "bayesian optimization",
+    "gaussian processes",
+    "regret bounds",
+    "bandits",
+    "learning theory"
+   ],
+   "n_slides": 21,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Improved regret bounds for GP-UCB in Bayesian optimisation.",
+     "summary": "Title slide with author and affiliation.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "signpost",
+     "headline": "The talk has four sections: introduction, preliminaries, improved bounds, future directions.",
+     "summary": "Outline slide with the current section highlighted.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Bayesian optimisation sequentially queries an expensive black-box function, aiming for efficient GP-based query rules.",
+     "summary": "A BO illustration with bullets, then a goal line is added.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 8,
+     "role": "gap",
+     "headline": "GP-UCB is simple and central but algorithms with stronger regret guarantees already exist, raising whether GP-UCB's bounds can be improved.",
+     "summary": "GP-UCB's rule is defined, its importance listed, then the existence of stronger algorithms and a red question are added.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 11,
+     "role": "contributions",
+     "headline": "The improved analysis gives sqrt(T)-type regret for the original GP-UCB, strictly better than Srinivas et al. and comparable to the state of the art.",
+     "summary": "Summary of results built up with a small table of prior vs new bounds and the key technical idea.",
+     "devices": [
+      "progressive_build",
+      "minimal_table",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "signpost",
+     "headline": "Moving to preliminaries.",
+     "summary": "Outline slide with Preliminaries highlighted.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 16,
+     "role": "context",
+     "headline": "The setting is Bayesian: f is a GP sample with known SE or Matérn kernel and Gaussian noise.",
+     "summary": "Notation, assumptions and kernel definitions are added step by step.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 19,
+     "role": "context",
+     "headline": "The classical analysis bounds regret by the worst-case maximum information gain, giving the existing rates.",
+     "summary": "The information gain is defined, the regret-to-information-gain chain is added, then the resulting kernel-specific bounds.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "signpost",
+     "headline": "Moving to the improved regret bounds.",
+     "summary": "Outline slide with section 3 highlighted.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 22,
+     "role": "theory",
+     "headline": "GP-UCB satisfies O(sqrt(T) ln^2 T) regret for SE and Õ(sqrt(T)) for Matérn kernels with high probability.",
+     "summary": "An informal theorem in a box, then a comparison with the prior bounds and remarks that the algorithm and confidence widths are unchanged.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 26,
+     "role": "insight",
+     "headline": "The information gain actually realised by GP-UCB is much smaller than the worst case because its queries concentrate near the optimum.",
+     "summary": "The idea line, then the key observation with intuition, then plots of query concentration and information-gain growth.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 29,
+     "role": "method",
+     "headline": "Splitting regret at a fixed threshold leaves a polylog lenient term and a dominant small-gap term to bound.",
+     "summary": "The regret decomposition is built with underbraces labelling each term.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 32,
+     "role": "method",
+     "headline": "Near the maximiser the GP sample is locally quadratic, so small sub-optimality gaps confine inputs to a small ball.",
+     "summary": "Two facts are added with a 1-D illustration of the quadratic upper bound.",
+     "devices": [
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 36,
+     "role": "method",
+     "headline": "A sequence of shrinking thresholds bounds the dominant regret term by information gain over shrinking balls.",
+     "summary": "Thresholds and index sets are defined while a diagram of nested balls around the optimum is built up.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 37,
+     "role": "method",
+     "headline": "Because the input radius shrinks, the maximum local information gain is polylogarithmic, giving the claimed rates.",
+     "summary": "The derived bound and the final rate chain on one slide.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 38,
+     "role": "signpost",
+     "headline": "Moving to future directions and conclusion.",
+     "summary": "Outline slide with section 4 highlighted.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 43,
+     "role": "outlook",
+     "headline": "The analysis may extend to settings where the objective, the information gain or the algorithm differs.",
+     "summary": "Bullets listing candidate settings are added one group per click.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 44,
+     "page_end": 46,
+     "role": "outlook",
+     "headline": "Frequentist worst-case regret likely cannot be improved this way, but instance-dependent analysis is promising.",
+     "summary": "A question, a conjecture of impossibility and a growth-condition direction are added in turn.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 47,
+     "page_end": 47,
+     "role": "recap",
+     "headline": "Considering non-worst-case information gain yields improved regret bounds for GP-UCB.",
+     "summary": "Conclusion bullets.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 48,
+     "page_end": 49,
+     "role": "non_content",
+     "headline": "Reference list.",
+     "summary": "Two bibliography pages.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2025-oral-116803",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Title followed by a contents slide and an overview listing the method and its two components.",
+   "takeaway": "Interactive questioning plus adaptation of static retrievers to interaction text improves text-to-3D-scene retrieval over static and 2D interactive methods.",
+   "topics": [
+    "text-3d scene retrieval",
+    "cross-modal retrieval",
+    "interactive retrieval",
+    "llm agents",
+    "domain adaptation"
+   ],
+   "n_slides": 20,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Interactive cross-modal learning for text-3D scene retrieval.",
+     "summary": "Title slide with authors, affiliations and session time.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "signpost",
+     "headline": "The talk covers overview, background, method and experiments.",
+     "summary": "Contents slide, then the same with the first item highlighted.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "contributions",
+     "headline": "IDeal adds interactive retrieval refinement and interaction adaptation tuning and outperforms existing methods.",
+     "summary": "Four contribution bullets with thumbnails of the paper's figures.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "signpost",
+     "headline": "Moving to background.",
+     "summary": "Contents slide with Background highlighted.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "context",
+     "headline": "Text-3D scene retrieval matches text queries to 3D scenes, with uses in content creation, robot navigation and 3D indexing.",
+     "summary": "Task definition with three application images on a current-trend-future arrow.",
+     "devices": []
+    },
+    {
+     "page_start": 7,
+     "page_end": 11,
+     "role": "gap",
+     "headline": "One-shot queries are incomplete and ambiguous and static models do not generalise under domain shift.",
+     "summary": "Four obstacle cartoons, then each is highlighted in turn while the others dim, ending with a red verdict line.",
+     "devices": [
+      "spotlight_dim",
+      "metaphor_figure",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 14,
+     "role": "gap",
+     "headline": "Interactive retrieval could help, but existing interactive methods and static retrievers both face a challenge in T3SR.",
+     "summary": "A motivation statement, then two challenge panels are added.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "gap",
+     "headline": "Existing interactive methods ask limited questions instead of diverging to explore the whole scene.",
+     "summary": "Existing vs ideal multi-round descriptions in two columns around a 3D scene.",
+     "devices": [
+      "side_by_side",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "motivating_evidence",
+     "headline": "Injecting interaction into a static retriever without adaptation gives only a small gain compared with training on interactive text.",
+     "summary": "Recall numbers for a static method, with interaction and with adaptation, with a 'suboptimal performance gain' label.",
+     "devices": [
+      "side_by_side",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "signpost",
+     "headline": "Moving to the method.",
+     "summary": "Contents slide with Method highlighted.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 20,
+     "role": "overview",
+     "headline": "IRR runs rounds of questioner, answerer and retriever, starting from a single-round retrieval and then asking adaptive questions.",
+     "summary": "The full pipeline and framework diagram, then the initial round and the questioning stage are highlighted while the rest is dimmed.",
+     "devices": [
+      "spotlight_dim",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "method",
+     "headline": "A router chooses between probing for details and diverging to explore other objects.",
+     "summary": "Questioner detail with the router formula and two example question lists around a 3D scene.",
+     "devices": [
+      "zoom_inset",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 23,
+     "role": "method",
+     "headline": "The answerer replies from memory and the retriever matches the result against the multi-round descriptions.",
+     "summary": "The framework diagram with the answerer, then the retriever, highlighted.",
+     "devices": [
+      "spotlight_dim",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 27,
+     "role": "method",
+     "headline": "The retriever combines initial, feature-level-fused and semantic-level-fused similarity scores.",
+     "summary": "The three-perspective score formula, then each retrieval perspective is added with equations and a diagram.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 30,
+     "role": "method",
+     "headline": "IAT adapts a static retriever to interaction-style text through generated target-domain data and source-free domain adaptation losses.",
+     "summary": "Motivation line, then the two steps and the loss terms with labelled risks are added.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 31,
+     "role": "signpost",
+     "headline": "Moving to experiments.",
+     "summary": "Contents slide with Experiments highlighted.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 32,
+     "role": "results",
+     "headline": "IDeal surpasses static retrieval methods and 2D interactive retrieval methods on ScanRefer, Nr3D and Sr3D.",
+     "summary": "Two pasted result tables with highlighted rows and red verdict lines.",
+     "devices": [
+      "table_highlight",
+      "takeaway_line",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 33,
+     "role": "ablation",
+     "headline": "Each component of IDeal contributes and the retriever must be adapted to exploit interaction.",
+     "summary": "Ablation table with annotations and parameter-analysis plots.",
+     "devices": [
+      "table_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 34,
+     "role": "qualitative",
+     "headline": "Case analyses show performance improving over rounds with memory and divergent questions.",
+     "summary": "Recall-over-rounds bar charts and two multi-round case examples with numbered notes.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 35,
+     "role": "closing",
+     "headline": "Thanks for watching.",
+     "summary": "Thank-you slide with session time and location.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2025-oral-117276",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Starts from the basics of why infrared and visible images are fused and where it is used.",
+   "takeaway": "Physics-based degradation simulation and language-vision degradation prompts let one fusion network handle composite real-world degradations with controllable type and level.",
+   "topics": [
+    "infrared-visible image fusion",
+    "image restoration",
+    "degradation prompts",
+    "vision-language",
+    "low-level vision"
+   ],
+   "n_slides": 29,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "ControlFusion: a controllable image fusion network with language-vision degradation prompts.",
+     "summary": "Title slide with authors, affiliations and GitHub link; presented on behalf of the authors.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Fusion combines visible textures with infrared thermal targets to get the strengths of both.",
+     "summary": "Comparison of visible and infrared modalities in three columns with a goal line.",
+     "devices": [
+      "parallel_columns",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Infrared-visible fusion matters for military, security, driving and industrial inspection in complex environments.",
+     "summary": "Four application photos with a side panel of requirements.",
+     "devices": []
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "State-of-the-art fusion methods break down in real degradation scenarios.",
+     "summary": "High-quality vs degraded inputs, and EMMA's result against ours under rain, with a red verdict bar.",
+     "devices": [
+      "side_by_side",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "motivating_evidence",
+     "headline": "Without guidance degradation and semantic features are entangled, causing degradation-aware models to fail.",
+     "summary": "A latent-space visualisation of entangled degradation types next to fusion results under composite degradation.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "motivating_evidence",
+     "headline": "Fusion quality peaks only when the prompt level matches the true degradation level.",
+     "summary": "A schematic of guided optimisation and a degree-sensitivity analysis with images at low, matched and high prompt levels.",
+     "devices": [
+      "takeaway_line",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "Existing methods overlook the domain gap, handle only single degradations and lack degradation-level modelling.",
+     "summary": "Summary figure with three icon-marked pain points.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "A physics-driven imaging model simulates stripe noise, blur, weather and illumination degradations.",
+     "summary": "Physical imaging diagram with the degradation equations.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "overview",
+     "headline": "ControlFusion pairs a visual adapter that predicts degradation prompts with a prompt-modulated restoration and fusion network.",
+     "summary": "The full architecture with a caption bar.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "The spatial-frequency visual adapter aligns image embeddings with text degradation prompts.",
+     "summary": "Adapter diagram with frequency feature visualisations per degradation type and the fusion formula.",
+     "devices": [
+      "zoom_inset"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "method",
+     "headline": "Prompt-modulated modules scale and shift fusion features according to the degradation prompt.",
+     "summary": "Restoration and fusion network diagram with feature aggregation and modulation formulas.",
+     "devices": [
+      "zoom_inset"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "method",
+     "headline": "Training uses a contrastive alignment stage and a fusion stage with intensity, gradient, SSIM and colour losses.",
+     "summary": "Two framed loss-function panels.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 14,
+     "role": "qualitative",
+     "headline": "ControlFusion removes haze and composite degradations where other fusion methods leave low contrast.",
+     "summary": "Rows of fused outputs from baselines and ours with zoom boxes.",
+     "devices": [
+      "qualitative_grid",
+      "zoom_inset"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "qualitative",
+     "headline": "ControlFusion generalises to real captured degraded images.",
+     "summary": "Infrared, visible, Text-DiFuse and ours with circled regions.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "results",
+     "headline": "ControlFusion achieves the best metrics under four single-degradation scenarios.",
+     "summary": "Results table with highlighted best cells and a conclusion box.",
+     "devices": [
+      "table_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "results",
+     "headline": "ControlFusion stays best under composite dual-modality degradations.",
+     "summary": "Composite-degradation table with highlighted cells and an observation box.",
+     "devices": [
+      "table_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "qualitative",
+     "headline": "Varying the prompt level lets ControlFusion adapt to different degradation severities.",
+     "summary": "Three feature callouts above image rows for low-light and over-exposure at different prompt levels.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "results",
+     "headline": "Training with more degradation levels consistently improves scores.",
+     "summary": "Scaling table with highlighted columns and an observation box.",
+     "devices": [
+      "table_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "results",
+     "headline": "ControlFusion leads across four practical-scenario datasets.",
+     "summary": "Dataset description, a large results table and a 'dominating performance' box.",
+     "devices": [
+      "table_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "qualitative",
+     "headline": "ControlFusion fusion results yield fewer missed detections.",
+     "summary": "Detection boxes on infrared, visible, baseline and ours outputs.",
+     "devices": [
+      "qualitative_grid"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "results",
+     "headline": "ControlFusion fusion gives the best detection precision and mAP on LLVIP.",
+     "summary": "Detection metrics table with bullets and a core-value box.",
+     "devices": [
+      "table_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 24,
+     "role": "ablation",
+     "headline": "Removing any loss, the prompt-modulated module or the frequency branch degrades fusion quality.",
+     "summary": "Visual ablation results with t-SNE plots, then the quantitative ablation table.",
+     "devices": [
+      "qualitative_grid",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "recap",
+     "headline": "The work contributes a physics-driven model, the controllable ControlFusion framework and an automatic visual adapter.",
+     "summary": "Three coloured columns of contributions.",
+     "devices": [
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "outlook",
+     "headline": "Future work will extend fusion to video with temporal consistency.",
+     "summary": "Diagram contrasting single-frame and proposed video fusion.",
+     "devices": []
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "outlook",
+     "headline": "Future work will distil the model for real-time edge deployment.",
+     "summary": "Diagram of teacher-student distillation and pruning for edge devices.",
+     "devices": []
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "outlook",
+     "headline": "Future work will combine thermal heat priors and visible edge guidance for super-resolved fusion.",
+     "summary": "Cross-resolution fusion system diagram.",
+     "devices": []
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "closing",
+     "headline": "Thanks, with code and models on GitHub.",
+     "summary": "Thank-you slide with GitHub link and QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2025-oral-117477",
+   "contribution": "theory",
+   "contribution_secondary": "method",
+   "archetype": "paper_order",
+   "hook": "Introduces domain adaptation and the role of distribution-distance losses such as MMD variants.",
+   "takeaway": "A concise JMMD unifies MMD variants, explains why JMMD harms discriminability, and a JMMD-HSIC loss fixes it in subspace learning.",
+   "topics": [
+    "domain adaptation",
+    "maximum mean discrepancy",
+    "kernel methods",
+    "subspace learning",
+    "transfer learning"
+   ],
+   "n_slides": 12,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Rethinking joint maximum mean discrepancy for visual domain adaptation.",
+     "summary": "Title slide with authors, photos and university logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Domain adaptation learns features that align source and target distributions with MMD-type metrics while staying discriminative.",
+     "summary": "Domain-shift illustration and a framework diagram of feature learning with distribution-distance metrics.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "question",
+     "headline": "How do MMD variants relate, how can JMMD be used in subspace learning, and why does JMMD hurt discriminability?",
+     "summary": "Definitions of MMD variants and cited difficulties, ending in three question bullets.",
+     "devices": [
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "theory",
+     "headline": "A concise JMMD derived via the representer theorem unifies MMD, CMMD and WMMD and reveals why JMMD degrades discriminability.",
+     "summary": "Formulas for the concise JMMD, its special cases and the HSIC graph-embedding view with the new loss.",
+     "devices": [
+      "equation_annotation",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "overview",
+     "headline": "The JMMD-HSIC loss aligns distributions while HSIC pulls same-class samples together.",
+     "summary": "Four-panel pipeline figure from RKHS mapping to graph embeddings.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "setup",
+     "headline": "Experiments use Office-31, Office-Home and ImageCLEF-DA adaptation tasks.",
+     "summary": "Dataset image grids with bullets.",
+     "devices": []
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "results",
+     "headline": "Plugging the loss into SPL and OGL2P beats the second-best methods and both baselines on all benchmarks.",
+     "summary": "Pasted accuracy tables with the last rows boxed and improvement bullets.",
+     "devices": [
+      "table_highlight",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "analysis",
+     "headline": "t-SNE shows JMMD aligns but harms discrimination, HSIC discriminates but misaligns, and the combined loss balances both.",
+     "summary": "Four t-SNE panels with four observations.",
+     "devices": [
+      "small_multiples",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "analysis",
+     "headline": "The proposed loss balances JMMD distance and feature-label dependence and is robust to classifiers and the trade-off weight.",
+     "summary": "Bar charts of the two metrics and a sensitivity curve with four observations.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "recap",
+     "headline": "A concise JMMD enables subspace learning, explains discriminability loss and reveals the uniformity of MMD variants.",
+     "summary": "Three conclusion paragraphs.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "closing",
+     "headline": "Thanks with contact details.",
+     "summary": "Thank-you slide with email addresses.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

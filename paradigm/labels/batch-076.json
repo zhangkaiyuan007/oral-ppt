@@ -1,0 +1,910 @@
+{
+ "decks": [
+  {
+   "talk_id": "iclr2023-oral-12567",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Drops a household robot into an unfamiliar kitchen to set up unsupervised task discovery.",
+   "takeaway": "Choosing goals that maximise the exploration value of the states a goal-conditioned policy reaches, planned inside a world model, makes goal-conditioned agents generalists without supervision.",
+   "topics": [
+    "reinforcement learning",
+    "exploration",
+    "goal-conditioned rl",
+    "world models",
+    "model-based rl"
+   ],
+   "n_slides": 13,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Planning Goals for Exploration is presented by its four authors from the GRASP Lab.",
+     "summary": "Title page with author names, affiliation and photos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 5,
+     "role": "context",
+     "headline": "In unsupervised task discovery, more diverse exploration experience yields more generalist agents.",
+     "summary": "A kitchen photo is built up with bullets defining the exploration and evaluation phases of the setting, ending in a highlighted takeaway box.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 9,
+     "role": "context",
+     "headline": "Go-Explore style episodes switch from a goal-conditioned policy to an exploration policy, so the choice of goal decides what data is collected.",
+     "summary": "The goal-conditioned RL setting and Go-Explore episodes are drawn as diagrams; overlays then state that diverse goals are needed and pose the question of how an agent should choose goals to maximise exploration.",
+     "devices": [
+      "progressive_build",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 16,
+     "role": "insight",
+     "headline": "Goals should be chosen to maximise the exploration reward the exploration policy collects from where the goal-conditioned policy ends up.",
+     "summary": "A highlighted key-insight box is followed by a sketch of the terminal state and an objective whose terms are labelled, concluding that a world model is needed to foresee where the goal policy ends up.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 23,
+     "role": "method",
+     "headline": "PEG samples candidate goals, imagines goal-conditioned rollouts in the world model, and scores each goal by the exploration value of its predicted terminal state.",
+     "summary": "A four-stage diagram is revealed step by step with later stages ghosted, including an enlarged inset of imagined trajectories and thumbs-up/down scoring of goals.",
+     "devices": [
+      "step_synced_diagram",
+      "spotlight_dim",
+      "zoom_inset"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 27,
+     "role": "overview",
+     "headline": "PEG goal generation, Go-Explore data collection and model-based RL updates form a self-reinforcing training loop.",
+     "summary": "The training loop diagram is completed box by box: goal generation, exploration episode stored in a replay buffer, and model-based RL improving the world model, policies and value functions.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "setup",
+     "headline": "PEG is compared with four exploration baselines that differ in whether they use Go-Explore and in their goal objective.",
+     "summary": "A table lists P2E, LEXA, Skewfit, MEGA and PEG by Go-Explore use and goal objective, with references.",
+     "devices": [
+      "field_map"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 30,
+     "role": "results",
+     "headline": "PEG outperforms all baselines across four environments and is the only method with non-zero success on 3-block stacking.",
+     "summary": "The four environments (point maze, walker, ant maze, block stacking) are shown first, then success-rate curves over training appear beneath each.",
+     "devices": [
+      "progressive_build",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 31,
+     "role": "demo",
+     "headline": "The trained PEG agent reaches hard evaluation goals in each environment, including stacking two blocks at once.",
+     "summary": "A video of evaluation episodes across the environments, narrated environment by environment.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 33,
+     "role": "analysis",
+     "headline": "PEG picks goals that can be physically implausible or beyond the frontier as long as they induce high-value exploration.",
+     "summary": "Explored states and chosen goals of PEG, MEGA and Skewfit are plotted in the ant maze, followed by a video of PEG's exploration episodes such as building a tower and knocking it over.",
+     "devices": [
+      "small_multiples",
+      "keyword_color",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 34,
+     "role": "recap",
+     "headline": "PEG lets goal-conditioned policies become generalists in a novel environment by planning goals that maximise exploration value in a world model.",
+     "summary": "Conclusion text with limitations and future work (temporally abstract world models, task-relevant exploration), a QR code to the website and the poster location.",
+     "devices": [
+      "qr_link",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 35,
+     "role": "non_content",
+     "headline": "The ICLR bumper closes the recording.",
+     "summary": "Venue bumper frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12569",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Opens directly with the distributed finite-sum optimisation problem and its notation.",
+   "takeaway": "A momentum correction lets DASHA send only compressed vectors and reach a new state-of-the-art communication complexity, improving MARINA by a factor of sqrt(1+omega).",
+   "topics": [
+    "distributed optimization",
+    "communication compression",
+    "nonconvex optimization",
+    "federated learning",
+    "variance reduction"
+   ],
+   "n_slides": 16,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 2,
+     "role": "title",
+     "headline": "DASHA is presented by Alexander Tyurin, joint work with Peter Richtarik at KAUST.",
+     "summary": "Title page followed by a slide with the co-author's photo.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 6,
+     "role": "context",
+     "headline": "The problem is to minimise an average of n worker functions whose local datasets can be arbitrarily heterogeneous.",
+     "summary": "The finite-sum objective is annotated click by click with coloured callouts for dimension, number of workers and local losses.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "context",
+     "headline": "In the nonconvex setting the goal is to find a point with expected squared gradient norm below epsilon.",
+     "summary": "Title-only page then the stationarity goal stated as one inequality.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 11,
+     "role": "context",
+     "headline": "Clients and server must exchange gradients every step, and communication is the bottleneck.",
+     "summary": "A client-server network diagram gains local datasets and functions, ending with a bottom line naming communication as the bottleneck.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 14,
+     "role": "context",
+     "headline": "Unbiased compressors such as RandK let each worker send a sparse vector whose variance is bounded by omega.",
+     "summary": "The definition of unbiased compression is boxed, a RandK example with d=5, K=1 is worked through, then clients send compressed vectors to the server.",
+     "devices": [
+      "boxed_formula",
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 20,
+     "role": "gap",
+     "headline": "The previous method MARINA still sends non-compressed gradients with probability p.",
+     "summary": "MARINA's update is built up term by term with callouts for server and node computations and its communication rounds, ending with the uncompressed branch boxed and the question whether only compressed vectors can be sent.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 25,
+     "role": "method",
+     "headline": "DASHA uses a specially designed momentum correction so that workers send only compressed vectors, with partial participation supported.",
+     "summary": "The MARINA update morphs into the DASHA update with the momentum term boxed and green callouts answering the earlier question, plus the communication-rounds formula.",
+     "devices": [
+      "diagram_morph",
+      "equation_annotation",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "context",
+     "headline": "The stochastic and finite-sum settings cover problems where full gradients are too expensive to compute.",
+     "summary": "Definitions of the stochastic and finite-sum settings as formulas.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 28,
+     "role": "method",
+     "headline": "DASHA-MVR combines DASHA's momentum correction with momentum variance reduction for the stochastic setting.",
+     "summary": "The DASHA-MVR updates are shown with callouts labelling DASHA's momentum correction and the momentum variance reduction of Cutkosky and Orabona.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 31,
+     "role": "context",
+     "headline": "The analysis relies on standard lower-boundedness and smoothness assumptions, plus setting-specific ones.",
+     "summary": "Assumptions 1-5 are added one group at a time with the finite-sum and stochastic settings highlighted.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 35,
+     "role": "results",
+     "headline": "DASHA-MVR and DASHA-PAGE improve the communication complexity of VR-MARINA by a factor of sqrt(1+omega).",
+     "summary": "A table of communication rounds per setting and method is annotated step by step: the new finite-sum method is boxed, then the sqrt(1+omega) improvement is called out with omega defined as compression error.",
+     "devices": [
+      "table_highlight",
+      "chart_annotation",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 36,
+     "role": "results",
+     "headline": "DASHA-PAGE converges faster than VR-MARINA in a finite-sum classification task under RandK.",
+     "summary": "Convergence plots for three compression levels taken from the paper with its caption.",
+     "devices": [
+      "paper_figure_paste",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 37,
+     "role": "closing",
+     "headline": "Thanks and pointer to poster #107.",
+     "summary": "Thank-you slide with poster number.",
+     "devices": []
+    },
+    {
+     "page_start": 38,
+     "page_end": 38,
+     "role": "non_content",
+     "headline": "The ICLR bumper ends the recording.",
+     "summary": "Venue bumper frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12572",
+   "contribution": "empirical_study",
+   "archetype": "question_driven",
+   "hook": "States the key claim that mechanistic understanding of neural networks is possible, with an xkcd cartoon, then previews the setup, the found algorithm and the grokking mystery.",
+   "takeaway": "Fully reverse-engineering a small transformer on modular addition reveals a Fourier-based algorithm and progress measures that split grokking into memorisation, circuit formation and cleanup.",
+   "topics": [
+    "mechanistic interpretability",
+    "grokking",
+    "transformers",
+    "generalization",
+    "science of deep learning"
+   ],
+   "n_slides": 20,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Progress measures for grokking via mechanistic interpretability, by Nanda, Chan, Lieberum, Smith and Steinhardt.",
+     "summary": "Title page with links to slides and paper.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "hook",
+     "headline": "Mechanistic understanding of neural networks is possible.",
+     "summary": "A 'Key Claim' slide with an xkcd comic about piling data into linear algebra.",
+     "devices": [
+      "assertion_title",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "contributions",
+     "headline": "A one-layer transformer trained on modular addition learns a Fourier multiplication algorithm.",
+     "summary": "The model setup on (a+b) mod 113 is drawn, then the learned algorithm is previewed as three trig-identity steps beside the architecture.",
+     "devices": []
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "question",
+     "headline": "Why do models grok, i.e. generalise long after memorising?",
+     "summary": "'Mystery' slide with train/test loss and accuracy curves showing delayed generalisation.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 11,
+     "role": "context",
+     "headline": "Mechanistic interpretability hypothesises that models learn human-comprehensible algorithms that can be reverse-engineered, and it is a growing research area.",
+     "summary": "Bullets on the hypothesis and goal of mechanistic interpretability are built beside a circuit figure, followed by a collage of recent papers in the area.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "question",
+     "headline": "The proposal is to apply mechanistic interpretability to reverse-engineer modular addition and thereby understand grokking.",
+     "summary": "Proposal statement above the grokking loss and accuracy curves.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 14,
+     "role": "analysis",
+     "headline": "Prior work already found circular structure in the embedding, and activations are strikingly periodic.",
+     "summary": "Architecture diagram with the embedding highlighted, prior t-SNE/PCA embedding plots, then periodic neuron activation and attention maps.",
+     "devices": [
+      "recurring_motif",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 17,
+     "role": "insight",
+     "headline": "Applying the Fourier transform reveals that the grokked embedding is sparse in a few key frequencies, unlike at initialisation.",
+     "summary": "The embedding is again highlighted; the Fourier components of the grokked model's embedding show a few spikes, then the initialisation's flat spectrum is added for contrast.",
+     "devices": [
+      "recurring_motif",
+      "side_by_side",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 21,
+     "role": "analysis",
+     "headline": "The logits are sums of cosines of w(a+b-c) that explain 95% of the variance and peak at the correct answer by constructive interference.",
+     "summary": "With the unembed highlighted, the logits are characterised as a sum of cosines over key frequencies, a 2D Fourier norm map, and a plot of constructive interference explaining why cosines yield a+b mod n.",
+     "devices": [
+      "recurring_motif",
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "signpost",
+     "headline": "Section: the learned algorithm.",
+     "summary": "Section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 23,
+     "page_end": 26,
+     "role": "analysis",
+     "headline": "Four lines of evidence confirm the Fourier multiplication algorithm: periodicity, weight composition, sine/cosine neuron fits and ablations.",
+     "summary": "The algorithm is restated, then a numbered list of evidence grows with a plot per item: neuron weight components, variance explained by degree-2 polynomials, loss after ablating frequencies.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "signpost",
+     "headline": "Section: understanding grokking.",
+     "summary": "Section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 28,
+     "page_end": 29,
+     "role": "gap",
+     "headline": "Existing explanations of grokking (random walk, slow representation learning, double descent, slingshot, weight norm) leave open whether mechanistic understanding helps.",
+     "summary": "The grokking curves return with the question whether mechanistic understanding is useful, then a list of prior hypotheses appears.",
+     "devices": [
+      "question_slide",
+      "recurring_motif",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "results",
+     "headline": "Training splits into three phases: memorisation, circuit formation and cleanup.",
+     "summary": "Text listing memorising and Fourier circuits and the three phases beside a video panel.",
+     "devices": []
+    },
+    {
+     "page_start": 31,
+     "page_end": 32,
+     "role": "results",
+     "headline": "Excluded and restricted loss show the Fourier circuit forms well before grokking and that test loss drops when memorisation is cleaned up.",
+     "summary": "Bullets define progress measures beside loss curves with phase boundaries; the excluded-loss curve is replaced by the restricted-loss curve.",
+     "devices": [
+      "chart_annotation",
+      "moving_highlight"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 34,
+     "role": "recap",
+     "headline": "Mechanistic understanding can resolve mysteries of deep learning, and it is possible.",
+     "summary": "Key takeaway 1 with the grokking curve gaining the progress measures, then key takeaway 2 with the learned algorithm figure.",
+     "devices": [
+      "assertion_title",
+      "before_after",
+      "bookend"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12573",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Walks through the active-learning loop with icons (unlabeled pool, selection, human labelling, training).",
+   "takeaway": "Balanced entropy, built from a Beta approximation of BNN softmax marginals, is a linear-time acquisition score that balances model confidence and label uncertainty and outperforms existing active-learning baselines.",
+   "topics": [
+    "active learning",
+    "bayesian neural networks",
+    "uncertainty estimation",
+    "information theory"
+   ],
+   "n_slides": 11,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Active Learning in Bayesian Neural Networks with Balanced Entropy Learning Principle, by Jae Oh Woo, Samsung SDS America.",
+     "summary": "Title page with ICLR and Samsung SDS logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 9,
+     "role": "context",
+     "headline": "Active learning repeatedly selects points from an unlabeled pool for human annotation and retraining, and this work focuses on the selection step.",
+     "summary": "Icons for pool, selection, annotation and training are added one per click with the current step highlighted, the loop is drawn, and finally the selection step is ticked with a digging-figure cartoon.",
+     "devices": [
+      "progressive_build",
+      "moving_highlight",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 17,
+     "role": "gap",
+     "headline": "Existing acquisition functions each trade off information gain, computational cost and diversity, and BalEntAcq is positioned in the middle of this triangle.",
+     "summary": "A triangle of three objectives is highlighted corner by corner, then BALD/Entropy, BADGE/BatchBALD/CoreSet and PowerBALD are placed on it, and finally BalEntAcq appears in the centre.",
+     "devices": [
+      "field_map",
+      "moving_highlight",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 24,
+     "role": "method",
+     "headline": "BNN softmax outputs from dropout sampling are approximated with a Beta distribution for each marginal.",
+     "summary": "Data, network and output distribution icons are built up with dropout or Laplace approximation, then a Beta-distribution approximation is added with go/stop icons.",
+     "devices": [
+      "progressive_build",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 26,
+     "role": "method",
+     "headline": "Matching mean and variance gives Beta approximations that fit MNIST marginals.",
+     "summary": "MNIST digits beside histograms of softmax marginals with fitted Beta curves, then the moment-matching definition is called out.",
+     "devices": [
+      "small_multiples",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 34,
+     "role": "method",
+     "headline": "Balanced entropy balances model confidence (a differential entropy term) against label uncertainty (Shannon entropy), and BalEnt near zero corresponds to the expected estimation error after acquisition.",
+     "summary": "The normalised formula is shown with a tug-of-war cartoon between the two terms; highlights move across each term, then a colour bar marks BalEnt=0 and its interpretation.",
+     "devices": [
+      "boxed_formula",
+      "metaphor_figure",
+      "moving_highlight"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 35,
+     "role": "method",
+     "headline": "Balanced entropy has a closed form in the Beta parameters.",
+     "summary": "An 'FYI' slide with the full closed-form expression.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 38,
+     "role": "method",
+     "headline": "The balanced entropy learning principle selects points near BalEnt=0, a band around the decision boundary.",
+     "summary": "A 2D toy cartoon of a decision boundary with a band of BalEnt>=0 and points inside it, with arrows marking the BalEnt=0 lines.",
+     "devices": [
+      "toy_example",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 42,
+     "role": "results",
+     "headline": "BalEntAcq matches or exceeds random, BALD, Entropy, MeanSD, PowerBALD and BADGE accuracy on MNIST, SVHN, CIFAR-100 and Tiny-ImageNet.",
+     "summary": "Accuracy-vs-acquisition curves for two dataset pairs, each shown first plain and then with arrows and circles pointing at BalEntAcq's lead.",
+     "devices": [
+      "chart_then_claim",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 43,
+     "page_end": 43,
+     "role": "recap",
+     "headline": "Balanced entropy is a novel, linear-time, diversity-aware uncertainty measure for active learning derived from a joint entropy formulation.",
+     "summary": "Conclusion bullets with highlighted phrases and a thank-you graphic.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12574",
+   "contribution": "system",
+   "contribution_secondary": "method",
+   "archetype": "paper_order",
+   "hook": "Surveys the rise of foundation models trained on internet-scale data, then contrasts them with multimodal domains that lack such data.",
+   "takeaway": "Using language as a common interface, pretrained foundation models can be composed through prompts into zero-shot multimodal systems without any multimodal training.",
+   "topics": [
+    "foundation models",
+    "multimodal reasoning",
+    "zero-shot learning",
+    "large language models",
+    "egocentric perception",
+    "robot planning"
+   ],
+   "n_slides": 12,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Socratic Models: Composing Zero-Shot Multimodal Reasoning with Language, Google Research.",
+     "summary": "Title page with authors and project link.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Foundation models are powerful, but multimodal domains like robotics and egocentric perception lack the data to train their own.",
+     "summary": "Venn circles of language, visual and audio models gain example applications, then robotics, assistant and egocentric photos are added as data-poor domains.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 10,
+     "role": "insight",
+     "headline": "Language can serve as AI middleware through which foundation models and tools talk to each other, forming computation graphs for different applications.",
+     "summary": "LLM, VLM, ALM, search, OCR and robot nodes are added one by one around a statement of the key idea, then example graphs for video captioning and robot planning appear.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 17,
+     "role": "example",
+     "headline": "For an egocentric image, VLMs, LMs and audio models take turns in a prompted dialogue to arrive at the caption 'I am most likely climbing a staircase'.",
+     "summary": "An egocentric frame and sound are processed step by step with each model's text contribution appended to a growing prompt box.",
+     "devices": [
+      "running_example",
+      "step_synced_diagram",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 19,
+     "role": "method",
+     "headline": "Video understanding becomes reading comprehension: key frames are captioned into a timestamped language event log that an LM answers questions about.",
+     "summary": "Properties of language as intermediate representation are ticked, then key frames, an event log and a short-story Q&A are shown side by side with labels.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 25,
+     "role": "demo",
+     "headline": "A live demo answers free-form questions about a day of first-person video from its event log.",
+     "summary": "Video clips followed by screen captures of a Colab notebook answering 'where did I leave my mug?', 'did I drive today?' and similar questions.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 32,
+     "role": "demo",
+     "headline": "A Socratic robot system follows natural-language instructions, including undo and sorting, by chaining a VLM, an LM planner and a learned pick-and-place policy.",
+     "summary": "Robot demo videos interleaved with the Experiments overview slide; the speaker also points to a browser Colab running the simulation.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 33,
+     "role": "results",
+     "headline": "Socratic Models are competitive with zero-shot state of the art on MSR-VTT, MS-COCO captioning and Concadia.",
+     "summary": "A video-clip keyframe during which the speaker summarises the benchmark numbers shown on the Experiments slide tables.",
+     "devices": []
+    },
+    {
+     "page_start": 34,
+     "page_end": 34,
+     "role": "results",
+     "headline": "Within a year others have built chatbots, assistants and academic follow-ups on Socratic Models.",
+     "summary": "A collage of follow-up papers and apps.",
+     "devices": []
+    },
+    {
+     "page_start": 35,
+     "page_end": 35,
+     "role": "closing",
+     "headline": "Links to paper, code and videos on the project website.",
+     "summary": "The title page returns with the project link.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 36,
+     "role": "non_content",
+     "headline": "The ICLR bumper ends the recording.",
+     "summary": "Venue bumper frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12576",
+   "contribution": "theory",
+   "contribution_secondary": "method",
+   "archetype": "theory_first",
+   "hook": "Shows how widely cited and effective sharpness-aware minimisation has been across architectures and metrics.",
+   "takeaway": "SAM's objective is an optimal convex relaxation of the Bayesian objective obtained via the Fenchel biconjugate, which yields Bayesian-SAM that adds uncertainty and improves accuracy for free.",
+   "topics": [
+    "sharpness-aware minimization",
+    "bayesian deep learning",
+    "variational inference",
+    "convex duality",
+    "uncertainty estimation"
+   ],
+   "n_slides": 14,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Sharpness-Aware Minimization as an Optimal Relaxation of Bayes, by Thomas Moellenhoff and Mohammad Emtiyaz Khan.",
+     "summary": "Title page with RIKEN AIP logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "context",
+     "headline": "SAM is widely adopted and improves test accuracy, robustness, calibration and transfer across many architectures.",
+     "summary": "A Google Scholar snippet of the SAM paper with citation count, then bullets listing its benefits with references.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 7,
+     "role": "contributions",
+     "headline": "SAM is an optimal relaxation of the Bayesian objective via the Fenchel biconjugate, which yields a new algorithm that adds uncertainty for free.",
+     "summary": "Three contribution bullets appear one by one.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 11,
+     "role": "insight",
+     "headline": "SAM considers only a worst-case perturbation while Bayes averages over random perturbations, and the Fenchel biconjugate bridges the two.",
+     "summary": "A loss-landscape sketch with a ball around theta shows the SAM max point, then the Bayes expectation is added below and an arrow labelled Fenchel biconjugate links them.",
+     "devices": [
+      "progressive_build",
+      "side_by_side",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "example",
+     "headline": "On a 1D loss with two sharp minima and one flat minimum, both the expected loss and its optimal upper bound smooth out the sharp minima as the variance grows.",
+     "summary": "An animated toy illustration of the loss, expected loss and relaxed upper bound across variances.",
+     "devices": [
+      "toy_example",
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 15,
+     "role": "context",
+     "headline": "The Fenchel biconjugate represents a function by its supporting hyperplanes and gives the optimal convex lower bound of a nonconvex function.",
+     "summary": "Fenchel conjugate and biconjugate definitions are built up with hand-drawn sketches of convex and nonconvex functions and their epigraphs.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 18,
+     "role": "method",
+     "headline": "In the expectation parameters of Gaussians, the biconjugate of the expected negative loss is an optimal convex relaxation that retains all information of the original loss.",
+     "summary": "Expectation parameters are annotated as mean and variance, then a 1D loss and the 3D surface of the expected loss with its biconjugate are shown.",
+     "devices": [
+      "equation_annotation",
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 22,
+     "role": "method",
+     "headline": "Replacing the expected loss by its biconjugate bounds the Bayesian objective by a difference-of-convex problem whose dual simplifies to a SAM-like objective.",
+     "summary": "The Bayesian objective is rewritten and bounded line by line with highlighted terms, then the DC dual and its isotropic-Gaussian simplification are boxed.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 25,
+     "role": "method",
+     "headline": "The optimal relaxation of the Bayesian objective recovers a SAM-like objective, with posterior variance playing the role of SAM's rho.",
+     "summary": "The SAM objective and the relaxed Bayes objective are stacked, with bullets on the correspondence and the hard- versus soft-constraint difference.",
+     "devices": [
+      "side_by_side",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 27,
+     "role": "method",
+     "headline": "Bayesian-SAM is SAM with RMSprop plus small changes: sample weights from the Gaussian and interpret the scaling vector as posterior precision.",
+     "summary": "The natural-gradient update is shown above SAM with RMSprop, then the bSAM version is added alongside with the differences in red.",
+     "devices": [
+      "side_by_side",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "qualitative",
+     "headline": "On a low-dimensional classification example SAM is overconfident while Bayesian-SAM blurs the boundary away from the data.",
+     "summary": "Two decision-region plots, SAM and bSAM, with captions.",
+     "devices": [
+      "side_by_side",
+      "before_after"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "results",
+     "headline": "bSAM matches or improves accuracy and improves NLL, ECE and AUROC over SGD, Adam and SAM on CIFAR-10, CIFAR-100 and TinyImageNet.",
+     "summary": "A results table with bSAM rows shaded.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 33,
+     "role": "recap",
+     "headline": "SAM and Bayes differ in worst-case versus averaged perturbations, the Fenchel biconjugate bridges them, and the bridge gives bSAM with better uncertainty and accuracy.",
+     "summary": "Conclusion bullets are revealed one at a time, ending with a thank-you and poster pointer.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 34,
+     "role": "non_content",
+     "headline": "The ICLR bumper ends the recording.",
+     "summary": "Venue bumper frame.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

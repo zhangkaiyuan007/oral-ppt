@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+# otk — oral talks kit. Uses the project venv (model2vec, numpy, pillow, python-pptx, pyyaml, qrcode, yt-dlp).
+set -euo pipefail
+
+SOURCE="${BASH_SOURCE[0]}"
+ROOT="$(python3 -c 'import os,sys; print(os.path.dirname(os.path.dirname(os.path.realpath(sys.argv[1]))))' "$SOURCE")"
+PY="$ROOT/.venv/bin/python"
+
+if [ ! -x "$PY" ]; then
+  echo "otk: Python virtualenv missing at $ROOT/.venv" >&2
+  echo "Run: cd \"$ROOT\" && ./install.sh" >&2
+  exit 1
+fi
+
+if [ "${1:-}" = "deck" ]; then
+  shift
+  ORIG_PWD="$(pwd)"
+  # Resolve talk_dir argument relative to caller's working directory before cd'ing into ROOT
+  ARGS=()
+  for arg in "$@"; do
+    if [ -e "$ORIG_PWD/$arg" ] && [[ "$arg" != /* ]]; then
+      ARGS+=("$ORIG_PWD/$arg")
+    elif [[ "$arg" != -* ]] && [[ "$arg" != "build" ]] && [[ "$arg" != "render" ]] && [[ "$arg" != "gate" ]] && [[ "$arg" != "all" ]] && [[ "$arg" != /* ]]; then
+      ARGS+=("$ORIG_PWD/$arg")
+    else
+      ARGS+=("$arg")
+    fi
+  done
+  cd "$ROOT" && exec "$PY" -m otk.deck "${ARGS[@]}"
+elif [ "${1:-}" = "measure" ]; then
+  shift
+  ORIG_PWD="$(pwd)"
+  ARGS=()
+  for arg in "$@"; do
+    if [ -e "$ORIG_PWD/$arg" ] && [[ "$arg" != /* ]]; then
+      ARGS+=("$ORIG_PWD/$arg")
+    else
+      ARGS+=("$arg")
+    fi
+  done
+  cd "$ROOT" && exec "$PY" -m otk.measure "${ARGS[@]}"
+fi
+
+cd "$ROOT" && exec "$PY" -m otk.cli "$@"

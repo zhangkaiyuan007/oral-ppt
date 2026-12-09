@@ -1,0 +1,1465 @@
+{
+ "decks": [
+  {
+   "talk_id": "iclr2025-oral-31819",
+   "contribution": "method",
+   "contribution_secondary": "theory",
+   "archetype": "paper_order",
+   "archetype_secondary": "problem_gap_fix",
+   "hook": "Introduces the federated learning setup and FedAvg, stressing that step-size choice is crucial.",
+   "takeaway": "Normalized momentum plus control variates give federated learning step sizes computable from system constants alone, with state-of-the-art convergence and no heterogeneity bound.",
+   "topics": [
+    "federated learning",
+    "optimization",
+    "step size tuning",
+    "convergence analysis"
+   ],
+   "n_slides": 18,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents Problem-Parameter-Free Federated Learning.",
+     "summary": "Title slide with author and affiliation; speaker introduces herself and co-authors.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "In federated learning, clients run local updates that a server aggregates, and the step size governs performance.",
+     "summary": "Problem formulation of FL with a client/server diagram, FedAvg update equations and a loss-vs-epoch sketch for different learning rates.",
+     "devices": [
+      "section_tag",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Federated step sizes depend on problem-specific constants that are hard to estimate under privacy constraints and in dynamic environments.",
+     "summary": "Lists the assumptions (L-smoothness, gradient variance, gradient dissimilarity) and the constants step sizes depend on, then overlays a warning box on the dimmed slide.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "Existing methods also require a data-heterogeneity bound that cannot be quantified under privacy and breaks when data distributions drift.",
+     "summary": "Highlights the bounded-gradient-dissimilarity assumption and client drift, then overlays a warning box listing why the bound is impractical.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "question",
+     "headline": "The goal is an FL algorithm independent of all problem-specific parameters and free of the data-heterogeneity bound.",
+     "summary": "Same layout with only L-smoothness and variance assumptions kept, stating the two design goals: tuning-free and no heterogeneity bound.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "Normalizing the gradient makes the admissible step size independent of the smoothness constant.",
+     "summary": "Contrasts traditional and normalized gradient descent and their step-size constraints, with a bar stating how NGD behaves in steep and flat regions.",
+     "devices": [
+      "side_by_side",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "gap",
+     "headline": "Plain normalization fails for stochastic gradients because it discards magnitude information.",
+     "summary": "Two toy examples show normalized stochastic gradients cancelling out or being dominated by the majority direction.",
+     "devices": [
+      "toy_example",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "method",
+     "headline": "A momentum term accumulating past gradients across iterations and clients keeps normalized SGD on a descent direction.",
+     "summary": "Local update and global aggregation equations with momentum, plus vector diagrams of gradient, movement and momentum.",
+     "devices": [
+      "equation_annotation",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 13,
+     "role": "method",
+     "headline": "SCAFFOLD-style control variates remove the need for a heterogeneity bound under partial participation.",
+     "summary": "Recalls client drift under non-IID data, then shows the local update with local and global control variates for full and partial participation.",
+     "devices": [
+      "equation_annotation",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "overview",
+     "headline": "The full PAdaMFed algorithm combines normalization, momentum and control variates.",
+     "summary": "Algorithm box of the complete method.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "theory",
+     "headline": "PAdaMFed's step sizes are set from K, T and S alone and achieve the state-of-the-art convergence rate with linear speedup.",
+     "summary": "Theorem 1 with the step-size choices boxed and a remark that all hyperparameters are set by system-predefined constants.",
+     "devices": [
+      "table_highlight",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "theory",
+     "headline": "Adding STORM variance reduction improves the rate from T^{-1/4} to T^{-1/3} while staying problem-parameter-free.",
+     "summary": "Variance-reduced update and Theorem 2 with boxed step sizes.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "results",
+     "headline": "Among representative FL algorithms, PAdaMFed needs the fewest assumptions, no problem parameters in its step size, and matches the best rate.",
+     "summary": "Comparison table of assumptions, step-size restrictions, related parameters and convergence rates against prior algorithms.",
+     "devices": [
+      "paper_table_paste",
+      "field_map"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "results",
+     "headline": "With theory-set step sizes PAdaMFed matches or beats grid-tuned FedAvg and SCAFFOLD baselines on CIFAR-10.",
+     "summary": "Test accuracy versus communication rounds for IID and non-IID data, with a takeaway bar.",
+     "devices": [
+      "paper_figure_paste",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "results",
+     "headline": "PAdaMFed keeps higher accuracy than baselines across a wide range of learning rates.",
+     "summary": "Test accuracy versus learning rate on EMNIST, with a takeaway bar; speaker closes the talk.",
+     "devices": [
+      "paper_figure_paste",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "non_content",
+     "headline": "Venue bumper frame during Q&A.",
+     "summary": "ICLR bumper frame; Q&A begins.",
+     "devices": []
+    },
+    {
+     "page_start": 21,
+     "page_end": 25,
+     "role": "backup",
+     "headline": "Earlier slides are revisited to answer audience questions on why problem parameters are needed and where heterogeneity gains come from.",
+     "summary": "Comparison table, Theorem 1, momentum and control-variate slides shown again during Q&A.",
+     "devices": [
+      "recurring_motif"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31820",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Explains Bayesian optimization of an expensive black-box function with an animated surrogate and acquisition function.",
+   "takeaway": "An autoregressive normalizing flow with an invertible token embedding reconstructs sequences perfectly, removing the value discrepancy problem in latent Bayesian optimization.",
+   "topics": [
+    "bayesian optimization",
+    "normalizing flows",
+    "molecular design",
+    "latent space optimization"
+   ],
+   "n_slides": 20,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents latent Bayesian optimization via autoregressive normalizing flows.",
+     "summary": "Title slide with authors and lab logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 12,
+     "role": "context",
+     "headline": "Bayesian optimization finds the maximizer of an expensive black-box function by iterating a surrogate model and an acquisition function.",
+     "summary": "Goal and applications, then the BO loop built click by click on one plot: surrogate with uncertainty, acquisition function, chosen point, evaluation, with short animations.",
+     "devices": [
+      "progressive_build",
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 18,
+     "role": "context",
+     "headline": "For structured or discrete inputs, latent BO runs the optimization in the latent space of an encoder-decoder model.",
+     "summary": "Notes complex feasible sets, then builds the LBO pipeline: encoder, BO over latent space, decoder, function evaluation loop.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 28,
+     "role": "gap",
+     "headline": "Imperfect encoder-decoder reconstruction makes a decoded input score very differently from the original: the value discrepancy problem.",
+     "summary": "Molecule pairs that look alike but score differently, a zoom on the changed atoms, one molecule passed through encoder and decoder dropping in score, and objective-score distributions before and after reconstruction; ends with a pointer that normalizing flows can resolve it.",
+     "devices": [
+      "progressive_build",
+      "zoom_inset",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "overview",
+     "headline": "NF-BO replaces the VAE with a SeqFlow encoder and decoder around BO in latent space.",
+     "summary": "Block diagram of the NF-BO loop.",
+     "devices": []
+    },
+    {
+     "page_start": 30,
+     "page_end": 34,
+     "role": "method",
+     "headline": "SeqFlow, an autoregressive normalizing flow for discrete sequences, encodes and decodes so that the decoded tokens equal the input.",
+     "summary": "Encode path through the flow built step by step, then the inverse decode path, ending with the input and output marked as the same.",
+     "devices": [
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 37,
+     "role": "theory",
+     "headline": "If the flow is invertible and the token embedding is injective, the full encoder is left-invertible, so sequences are reconstructed exactly.",
+     "summary": "Redrawn flow/inverse diagram with the embedding h and its left inverse, then Proposition 1 and its consequence.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 41,
+     "role": "overview",
+     "headline": "The NF-BO loop maps a token sequence through a dictionary embedding and flow to latent space and back to tokens by nearest embedding.",
+     "summary": "Overview diagram rebuilt stage by stage with a concrete atom sequence passing through embedding, flow, inverse flow and embedding-to-token.",
+     "devices": [
+      "progressive_build",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 42,
+     "page_end": 45,
+     "role": "theory",
+     "headline": "With L2-normalized embeddings, the token-to-embedding map is injective and its nearest-embedding left inverse guarantees perfect reconstruction.",
+     "summary": "The embedding block is spotlighted on the dimmed overview, then isolated with Proposition 2 and its implication.",
+     "devices": [
+      "spotlight_dim",
+      "zoom_inset",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 46,
+     "page_end": 48,
+     "role": "method",
+     "headline": "Token-level adaptive candidate sampling perturbs latent tokens with probability set by their pointwise mutual information with the sequence.",
+     "summary": "BO block spotlighted on the dimmed overview, then the TACS diagram with the PMI and sampling-probability equations in a zoomed box.",
+     "devices": [
+      "spotlight_dim",
+      "zoom_inset"
+     ]
+    },
+    {
+     "page_start": 49,
+     "page_end": 49,
+     "role": "results",
+     "headline": "NF-BO outperforms existing methods on the PMO and Guacamol molecular design benchmarks.",
+     "summary": "Pasted results table with the NF-BO row boxed and optimization curves.",
+     "devices": [
+      "paper_table_paste",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 50,
+     "page_end": 52,
+     "role": "ablation",
+     "headline": "Swapping SeqFlow for TextFlow loses perfect reconstruction and with it the optimization gain, despite TextFlow having more parameters.",
+     "summary": "Compares the base flow on reconstruction error ratio across tasks and on optimization scores and parameter count.",
+     "devices": [
+      "progressive_build",
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 53,
+     "page_end": 54,
+     "role": "analysis",
+     "headline": "Earlier tokens carry higher PMI, and TACS yields a higher ratio of distinct candidates.",
+     "summary": "PMI per token index, then a bar chart of distinct-sample ratio with and without TACS.",
+     "devices": [
+      "progressive_build",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 55,
+     "page_end": 55,
+     "role": "recap",
+     "headline": "NF-BO achieves perfect reconstruction with invertible flows, resolves value discrepancy, and TACS improves local search.",
+     "summary": "Checklist of conclusions.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 56,
+     "page_end": 56,
+     "role": "non_content",
+     "headline": "Venue bumper frame during Q&A.",
+     "summary": "ICLR bumper; speaker thanks the audience and Q&A follows.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31821",
+   "contribution": "benchmark_dataset",
+   "archetype": "artifact_tour",
+   "hook": "Argues coding benchmarks are saturating and algorithm-centric, asking whether LLMs can be benchmarked on programming to automate diverse tasks.",
+   "takeaway": "BigCodeBench evaluates LLMs on 1,140 practical tasks requiring diverse library calls and complex instructions, and even top models still struggle.",
+   "topics": [
+    "code generation",
+    "benchmark",
+    "large language models",
+    "tool use"
+   ],
+   "n_slides": 16,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents BigCodeBench, a code generation benchmark with diverse function calls and complex instructions.",
+     "summary": "Title slide with the long author list.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "gap",
+     "headline": "Existing code benchmarks saturate quickly, focus on algorithms or on agents, and do not test programming to automate varied tasks.",
+     "summary": "Bullet list of limitations of current code evaluation ending with the question the benchmark addresses.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "example",
+     "headline": "An HTTPS GET request task shows the tool calls and the complex input, output and intermediate instructions such a task involves.",
+     "summary": "One example question broken into diverse function calls and complex instructions.",
+     "devices": [
+      "running_example",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "method",
+     "headline": "Each task is a function prompt with docstring sections for parameters, returns, raises, requirements and examples, plus a test class.",
+     "summary": "The same HTTP example rendered as a full BigCodeBench task with labelled parts.",
+     "devices": [
+      "running_example",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "method",
+     "headline": "Tasks are built by LLM-human collaboration: data synthesis from ODEX seeds, agentic refinement with tests, and human curation.",
+     "summary": "Three-stage construction pipeline diagram.",
+     "devices": []
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "method",
+     "headline": "Every task comes in a complete prompt and an instruct prompt.",
+     "summary": "Side-by-side complete and instruct prompts for one task.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "Tasks span 139 libraries across domains such as computation, visualization, system, network and cryptography.",
+     "summary": "Table of domains, libraries and function calls.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "BigCodeBench has more tasks, longer prompts and broader tool use than prior code benchmarks.",
+     "summary": "Statistics table with highlighted cells and a scatter of benchmarks by depth and breadth with BigCodeBench marked.",
+     "devices": [
+      "field_map",
+      "table_highlight",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "results",
+     "headline": "Across 56 models, instruction tuning helps follow constraints, models are sensitive to instruction verbosity, and tool-level performance varies.",
+     "summary": "Bar charts of model scores on complete and instruct splits, setup notes and a tool-level radar plot.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "A MixEval-style pipeline retrieves BigCodeBench-Hard, a 148-task subset aligned with real StackOverflow queries.",
+     "summary": "Limitations of the full set and the retrieval pipeline for the hard subset.",
+     "devices": []
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "results",
+     "headline": "Scores on the hard subset reveal that some models overfit the imbalanced full set.",
+     "summary": "Scatter of full-set versus hard-subset scores with a bottom caption.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 13,
+     "role": "results",
+     "headline": "On the live leaderboard of 186 models, open-source LLMs are improving faster than closed-source ones.",
+     "summary": "Leaderboard screenshots over time with caption statements.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "results",
+     "headline": "BigCodeBench is used by major LLM teams and widely downloaded.",
+     "summary": "Logos of adopting teams, download counts and before/after evaluation pipeline.",
+     "devices": [
+      "big_number"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "closing",
+     "headline": "The speaker thanks the open-source community behind the project.",
+     "summary": "World map of contributor locations.",
+     "devices": []
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "non_content",
+     "headline": "Venue bumper frame during Q&A.",
+     "summary": "ICLR bumper while the audience asks about efficiency evaluation.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31822",
+   "contribution": "method",
+   "archetype": "diagnosis_then_fix",
+   "archetype_secondary": "paper_order",
+   "hook": "Asks how far an LLM can improve its reasoning by self-generating reasoning paths without supervision beyond final answers.",
+   "takeaway": "Self-synthesizing reasoning paths from abstract, task-agnostic guidelines lets LLMs improve both in-domain and out-of-domain reasoning.",
+   "topics": [
+    "large language models",
+    "reasoning",
+    "self-improvement",
+    "chain of thought",
+    "post-training"
+   ],
+   "n_slides": 19,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents ReGenesis, self-improvement that makes LLMs reasoning generalists.",
+     "summary": "Title slide with mascots and QR codes.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "question",
+     "headline": "Can an LLM improve its reasoning by self-generating reasoning paths with no supervision beyond final answers?",
+     "summary": "Motivation paragraph on costly human-written CoT data, ending in a boxed research question.",
+     "devices": [
+      "question_slide",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Existing self-improvement methods such as STaR prompt the model for CoT and keep paths that reach the correct answer.",
+     "summary": "Description and figure of the STaR loop.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "motivating_evidence",
+     "headline": "Training with STaR-generated paths often hurts out-of-domain performance, so such methods do not create reasoning generalists.",
+     "summary": "Authors' table of OOD results after STaR training, then a callout stating the conclusion.",
+     "devices": [
+      "paper_table_paste",
+      "takeaway_line",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "insight",
+     "headline": "Guiding generation with task-agnostic reasoning guidelines, adapted to each task, avoids paths that are too task-specific.",
+     "summary": "Hypothesis that STaR paths are overly task-specific, followed by the ReGenesis figure going from general guidelines to task-specific structures and paths.",
+     "devices": [
+      "paper_figure_paste",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "Seed guidelines are adapted to each instruction to form task-specific reasoning structures.",
+     "summary": "Prompt adaptation pipeline with example seed prompts.",
+     "devices": [
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "Generated paths are filtered with ground-truth answers or majority vote.",
+     "summary": "Filtering step shown on the Santa Claus example.",
+     "devices": [
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "When no path is correct, the ground truth is given as a hint to regenerate the reasoning structure.",
+     "summary": "Pipeline diagram with the hint step.",
+     "devices": []
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "setup",
+     "headline": "Baselines are fine-tuning with ground truth, LMSI, LMSI with ground truth and STaR on Mistral-7B-Instruct.",
+     "summary": "Numbered list of baselines.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "results",
+     "headline": "In domain, ReGenesis outperforms STaR, the strongest prior method, by a large margin.",
+     "summary": "Pasted in-domain table with STaR rows highlighted, then the ReGenesis row.",
+     "devices": [
+      "paper_table_paste",
+      "moving_highlight",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "results",
+     "headline": "Out of domain, ReGenesis improves on all six held-out tasks where prior methods decline.",
+     "summary": "Pasted out-of-domain table with ours rows boxed.",
+     "devices": [
+      "paper_table_paste",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "results",
+     "headline": "Without ground-truth labels, using majority vote, ReGenesis still beats baselines.",
+     "summary": "Small table of majority-vote filtering results.",
+     "devices": [
+      "minimal_table",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "analysis",
+     "headline": "Different models prefer different reasoning guidelines.",
+     "summary": "Bar chart of normalized guideline utilization for two models.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "analysis",
+     "headline": "ReGenesis preserves more diverse task-agnostic reasoning patterns than STaR.",
+     "summary": "Clusters of reasoning guidelines in STaR versus ReGenesis paths, in two columns.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "recap",
+     "headline": "ReGenesis self-synthesizes reasoning data with or without ground truth and improves out-of-domain reasoning.",
+     "summary": "Numbered takeaways.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "closing",
+     "headline": "Code is open-sourced and linked by QR code.",
+     "summary": "Q&A graphic with QR codes.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICLR bumper frame.",
+     "devices": []
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "backup",
+     "headline": "The out-of-domain table is revisited to answer a question about expert domains.",
+     "summary": "Out-of-domain results slide shown during Q&A.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31823",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "archetype_secondary": "problem_gap_fix",
+   "hook": "Introduces electronic design automation and macro placement as the stage the work targets.",
+   "takeaway": "Learning a polynomial predictor of cross-stage PPA metrics offline and turning it into a per-step placement mask lets macro placement optimize the final chip metrics.",
+   "topics": [
+    "electronic design automation",
+    "macro placement",
+    "graph neural networks",
+    "chip design"
+   ],
+   "n_slides": 15,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents LaMPlace, learning to optimize cross-stage metrics in macro placement.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Macro placement places macros on a canvas, and its goal is final PPA, which is only measurable after later stages.",
+     "summary": "EDA flow from design to chip, then the macro placement formulation with surrogate rewards and PPA goal.",
+     "devices": [
+      "section_tag",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Prior work from AlphaChip onward solves macro placement by reinforcement learning or black-box optimization.",
+     "summary": "Timeline of prior methods by venue and year.",
+     "devices": [
+      "field_map",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Existing methods optimize intermediate surrogate metrics, not the cross-stage PPA that matters, a challenge known as shift-left.",
+     "summary": "Flow diagram of stages, available metrics and prior methods' objectives, then a large Shift-Left overlay on the dimmed figure.",
+     "devices": [
+      "spotlight_dim",
+      "takeaway_line",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "Online RL and BBO need many evaluations, while cross-stage metrics are too slow to evaluate, making online optimization impractical.",
+     "summary": "Two reasons in bullets ending in the question of how to optimize cross-stage metrics efficiently.",
+     "devices": [
+      "text_slide",
+      "keyword_color",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "insight",
+     "headline": "Train a predictor of the target metrics with supervised learning on offline data to avoid expensive online evaluations.",
+     "summary": "First principal insight with an offline dataset to predictor diagram.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "insight",
+     "headline": "Instead of a single value, learn to generate a mask that scores each position for the next macro, giving dense guidance.",
+     "summary": "Second principal insight with a placement step to mask to next step diagram.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "overview",
+     "headline": "LaMPlace trains a predictor and uses its mask to guide placement.",
+     "summary": "Full method figure with training, placement and performance panels.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "method",
+     "headline": "A GNN outputs pairwise flows that serve as coefficients of a polynomial in macro distances approximating cross-stage PPA.",
+     "summary": "The training panel of the overview is boxed.",
+     "devices": [
+      "moving_highlight",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "method",
+     "headline": "At inference the polynomial gives a mask of objective change per position, and the next macro is placed greedily.",
+     "summary": "The placement panel of the same figure is boxed.",
+     "devices": [
+      "moving_highlight",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "results",
+     "headline": "LaMPlace outperforms previous AI-based placers on cross-stage metrics across eight circuits.",
+     "summary": "Main results table with colored values.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "closing",
+     "headline": "Thanks and poster pointer.",
+     "summary": "Thank-you slide with an attention-formula pun and poster session.",
+     "devices": []
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICLR bumper frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31825",
+   "contribution": "method",
+   "contribution_secondary": "theory",
+   "archetype": "question_driven",
+   "hook": "Introduces place cells and grid cells with recording images and asks why grid cells fire in hexagonal patterns.",
+   "takeaway": "Hexagonal grid patterns emerge from requiring the position embedding to be conformally isometric, i.e. maximally distance-preserving.",
+   "topics": [
+    "grid cells",
+    "computational neuroscience",
+    "position embedding",
+    "representation learning"
+   ],
+   "n_slides": 18,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents a conformal isometry account of grid cells.",
+     "summary": "Title slide with authors and university logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Place cells fire at one location while grid cells fire on a regular hexagonal lattice across mammals.",
+     "summary": "Illustrations of single-cell recordings and firing maps for place and grid cells.",
+     "devices": []
+    },
+    {
+     "page_start": 4,
+     "page_end": 6,
+     "role": "question",
+     "headline": "Why do grid cells show hexagonal patterns, and what is the simplest hypothesis that explains them empirically and mathematically?",
+     "summary": "Motivation bullets on navigation built up to the question and the goal.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 9,
+     "role": "context",
+     "headline": "A population of grid cells forms a position embedding vector v(x), with each cell a response map.",
+     "summary": "Four response maps, then bullets defining the vector representation.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "context",
+     "headline": "Self-motion transforms the embedding by F, a rotation under constant norm, with non-negative activations.",
+     "summary": "Commutative diagram of self-motion in physical and neural space and the assumptions.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 15,
+     "role": "method",
+     "headline": "The key assumption is that the neural manifold is a conformal isometric embedding of 2D space with a scale factor s.",
+     "summary": "Title-only page, then the boxed conformal isometry equation, its meaning and a manifold sketch.",
+     "devices": [
+      "boxed_formula",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 18,
+     "role": "method",
+     "headline": "Grid representations are learned with a conformal isometry loss plus a transformation loss, with renormalization each step.",
+     "summary": "Two loss terms, normalization note, then advantages: no place cells, agnostic to F, explicit metric scale.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "method",
+     "headline": "The transformation F is parameterized as a linear model or two nonlinear recurrent models.",
+     "summary": "Equations of the three parameterizations.",
+     "devices": []
+    },
+    {
+     "page_start": 20,
+     "page_end": 21,
+     "role": "qualitative",
+     "headline": "With the linear model, clear hexagonal grid patterns emerge at every metric scale.",
+     "summary": "Grid of learned response maps by scale s.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "qualitative",
+     "headline": "Grid patterns also emerge with various nonlinear transformations and activations, less stably without non-negativity.",
+     "summary": "Rows of learned response maps for each nonlinear model.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 24,
+     "role": "analysis",
+     "headline": "Learned representations satisfy local conformal isometry for small displacements, with quadratic deviation for large ones.",
+     "summary": "Equation, then plot of neural versus physical distance with linear and quadratic fits.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "analysis",
+     "headline": "Real grid-cell recordings also show a linear local distance relation and a roughly constant vector norm.",
+     "summary": "Scatter of neural data distance versus displacement and histogram of vector norms.",
+     "devices": []
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "theory",
+     "headline": "The transformations form a group acting on the neural manifold, which has torus topology.",
+     "summary": "Proposition box with manifold and Fourier visualizations of learned representations.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 29,
+     "role": "theory",
+     "headline": "A hexagonal flat torus minimally deviates from conformal isometry, which explains the hexagonal grid pattern.",
+     "summary": "Fourth-order expansion of the deviation, then the theorem box and its consequences versus square or rectangular tori.",
+     "devices": [
+      "progressive_build",
+      "bookend"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "recap",
+     "headline": "Conformal isometry explains hexagonal grid patterns through numerics, neural data and theory, and matters for navigation.",
+     "summary": "Bulleted takeaways.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 31,
+     "role": "closing",
+     "headline": "The speaker thanks the collaborators.",
+     "summary": "Thanks slide with author photos.",
+     "devices": []
+    },
+    {
+     "page_start": 32,
+     "page_end": 32,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICLR bumper frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31826",
+   "contribution": "benchmark_dataset",
+   "archetype": "paper_order",
+   "archetype_secondary": "artifact_tour",
+   "hook": "Opens with an agenda, then frames automated code generation for data analysis.",
+   "takeaway": "Spider 2.0 shows that even the best LLM agents solve only about 23% of real-world enterprise text-to-SQL workflows.",
+   "topics": [
+    "text-to-sql",
+    "benchmark",
+    "code agents",
+    "large language models",
+    "databases"
+   ],
+   "n_slides": 21,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents Spider 2.0, a benchmark of real-world enterprise text-to-SQL workflows.",
+     "summary": "Title slide with lab logo and QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "signpost",
+     "headline": "The talk covers motivation, Spider 2.0 features, pipeline and statistics, experiments and analysis.",
+     "summary": "Agenda slide.",
+     "devices": [
+      "agenda_progress",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Users rely on code generation over databases for data analysis and business intelligence.",
+     "summary": "Diagram of users, generated SQL/Python, database and execution feedback.",
+     "devices": []
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Despite leaderboard records, prior text-to-SQL benchmarks differ from industrial use in databases, SQL complexity and context.",
+     "summary": "Spider 1.0 leaderboard with a 'resolved? Of course, NO!' bullet, then contrasts of previous benchmarks versus real industrial use.",
+     "devices": [
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "overview",
+     "headline": "Spider 2.0 combines real cloud databases, multi-dialect SQL and agentic coding workflows.",
+     "summary": "Three feature bullets and the task-environment figure.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "Spider 2.0 databases have complex cloud schemas with thousands of columns.",
+     "summary": "Screenshot of a cloud database schema.",
+     "devices": []
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "Tasks require complex SQL that depends on external documentation.",
+     "summary": "Example question, gold SQL and external document with highlights.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "Tasks span different database systems, dialects and advanced functions.",
+     "summary": "Database system logos and function documentation examples.",
+     "devices": []
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "Some tasks require writing multiple SQL files to complete DBT projects.",
+     "summary": "DBT project tree and DAG completion figure.",
+     "devices": []
+    },
+    {
+     "page_start": 11,
+     "page_end": 13,
+     "role": "method",
+     "headline": "Tasks are annotated through database collection, SQL gathering and rewriting, instruction writing, context setup and evaluation scripts.",
+     "summary": "Pipeline boxes with the current stage highlighted on each page, plus sources, examples and the execution-based evaluation.",
+     "devices": [
+      "moving_highlight",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "method",
+     "headline": "Spider 2.0 covers many database systems, industrial applications and large, complex schemas averaging 812 columns.",
+     "summary": "Statistics list, database pie chart and comparison table with prior datasets.",
+     "devices": [
+      "paper_table_paste",
+      "field_map"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "setup",
+     "headline": "Spider-Agent is a ReAct-based baseline agent operating in a Docker environment.",
+     "summary": "Bullets and action table.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "results",
+     "headline": "The best model with Spider-Agent solves only about 23% of tasks.",
+     "summary": "Bullets and results table for Spider 2.0-Lite and Snow.",
+     "devices": [
+      "keyword_color",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "results",
+     "headline": "Agents struggle with nested schemas, external documents and project-level tasks.",
+     "summary": "Bullets with small subset tables.",
+     "devices": [
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "results",
+     "headline": "Non-agent baselines with heuristic schema linking also achieve low accuracy.",
+     "summary": "Bar charts of non-agent baseline results.",
+     "devices": []
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "results",
+     "headline": "The public leaderboard tracks submissions up to April 2025.",
+     "summary": "Leaderboard screenshots.",
+     "devices": []
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "analysis",
+     "headline": "Failures stem from wrong schema linking, weak database agents, grounding errors and dialect hallucinations.",
+     "summary": "Bulleted error categories.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "recap",
+     "headline": "Spider 2.0 brings complex, agentic enterprise SQL tasks, with expensive annotation and models unable to handle the complexity.",
+     "summary": "Conclusion bullets with limitations, links and QR code.",
+     "devices": [
+      "text_slide",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 23,
+     "role": "closing",
+     "headline": "The authors thank funders and the audience.",
+     "summary": "Acknowledgement slide and thank-you slide with lab logos.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31828",
+   "contribution": "benchmark_dataset",
+   "archetype": "paper_order",
+   "archetype_secondary": "artifact_tour",
+   "hook": "States two challenges of current LVLM benchmarks: data contamination and static, fixed complexity.",
+   "takeaway": "Vision-language bootstrapping turns static benchmarks into dynamic variants with flexible complexity and less contamination, revealing that LVLMs struggle with varied user interactions.",
+   "topics": [
+    "vision-language models",
+    "evaluation",
+    "data contamination",
+    "benchmark"
+   ],
+   "n_slides": 17,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents dynamic multimodal evaluation by vision-language bootstrapping.",
+     "summary": "Title slide with authors and university.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Static LVLM benchmarks suffer from data contamination and fixed complexity.",
+     "summary": "Two numbered challenges, then a figure of benchmark images overlapping training data and static versus dynamic evaluation.",
+     "devices": [
+      "keyword_color",
+      "side_by_side",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "contributions",
+     "headline": "The work measures contamination, proposes the VLB dynamic protocol and evaluates many LVLMs.",
+     "summary": "Numbered contribution list.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "motivating_evidence",
+     "headline": "Existing benchmarks show pronounced image-only and image-text overlap with pretraining data.",
+     "summary": "Bar charts of contamination rates for three benchmarks against three training sets.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "overview",
+     "headline": "VLB has a multimodal bootstrapping module and a judge module that checks answer consistency.",
+     "summary": "Diagram of the two modules.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "Image strategies add, remove or expand objects; language strategies substitute words, rephrase or add context.",
+     "summary": "Figure of all bootstrapping strategies applied to one sample, ordered from easy to hard.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "Image bootstrapping uses GPT-4V, SAM and an image editing model to produce dynamic images.",
+     "summary": "Pipeline figure for image editing.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "example",
+     "headline": "Adding a distractor makes a question harder, while removing background clutter makes it easier.",
+     "summary": "Two annotated examples with original and new answers.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "results",
+     "headline": "Adding objects and expanding images lower LVLM accuracy, while removing objects slightly raises it.",
+     "summary": "Pasted table of image-strategy results with a results note.",
+     "devices": [
+      "paper_table_paste",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "results",
+     "headline": "Most language strategies lower accuracy, except adding relevant context.",
+     "summary": "Pasted table of language-strategy results with notes.",
+     "devices": [
+      "paper_table_paste",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "method",
+     "headline": "Strategies compose into paired multimodal and multi-strategy variants.",
+     "summary": "Text description of the two composition types.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "results",
+     "headline": "Twelve paired image-language variants produce varying accuracy, so they span different complexities.",
+     "summary": "Heat maps of accuracy per variant for three models.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "results",
+     "headline": "Stacking more hard strategies steadily lowers accuracy.",
+     "summary": "Line chart of accuracy against composed strategies.",
+     "devices": []
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "results",
+     "headline": "Dynamic variants have much lower contamination rates than the original benchmarks.",
+     "summary": "Question title with bar charts of contamination before and after VLB.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "results",
+     "headline": "Larger expansion ratios hurt accuracy more, and tasks with few objects change most.",
+     "summary": "Line plot over expanding ratio and radar plot by task.",
+     "devices": [
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "non_content",
+     "headline": "Venue bumper as Q&A begins.",
+     "summary": "ICLR bumper frame.",
+     "devices": []
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "backup",
+     "headline": "The contamination slide is revisited to answer a question about detection.",
+     "summary": "Contamination rate slide shown again in Q&A.",
+     "devices": []
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICLR bumper frame.",
+     "devices": []
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "backup",
+     "headline": "The introduction figure is revisited to explain the CLIP threshold.",
+     "summary": "Contamination example figure shown again in Q&A.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    }
+   ]
+  }
+ ]
+}

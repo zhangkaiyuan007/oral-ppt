@@ -1,0 +1,1248 @@
+{
+ "decks": [
+  {
+   "talk_id": "icml2023-oral-25530",
+   "contribution": "method",
+   "archetype": "demo_first",
+   "hook": "A three-column TL;DR (motivation, method, results) revealed one column at a time over a strip of task thumbnails.",
+   "takeaway": "Meta-RL at vast scale with attention-based memory and an automatic curriculum gives an agent that adapts to new 3D tasks as fast as humans.",
+   "topics": [
+    "reinforcement learning",
+    "meta-learning",
+    "in-context adaptation",
+    "scaling laws",
+    "open-ended environments"
+   ],
+   "n_slides": 26,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents AdA, an agent for human-timescale adaptation in an open-ended task space.",
+     "summary": "Title slide with the team's photos; the speaker introduces the work and the team.",
+     "devices": [
+      "teaser_on_title"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "contributions",
+     "headline": "A transformer agent pre-trained with large-scale meta-RL adapts to unseen tasks within minutes and shows scaling laws.",
+     "summary": "TL;DR slide whose Motivation, Methods and Results columns are highlighted one at a time while the others are dimmed.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "setup",
+     "headline": "The videos show a single agent on hand-crafted held-out tasks, attempting each task over several trials with memory kept across trials.",
+     "summary": "Two dark text slides explain that no training happens in the videos and define trials within an episode with a timeline graphic.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 12,
+     "role": "example",
+     "headline": "In the example task the goal object does not exist and must be created through hidden rules, one of which is a dead end.",
+     "summary": "One game frame stays fixed while callouts walk through the avatar, goal, missing black cube, the creation rule, the dead-end rule and the time limit.",
+     "devices": [
+      "annotated_image",
+      "moving_highlight",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 16,
+     "role": "demo",
+     "headline": "Over three trials AdA explores, triggers the dead end, then finds the rule and finally solves the task optimally.",
+     "summary": "Video clips of trials one to three with an annotated still between them; the speaker narrates the agent's exploration and refinement.",
+     "devices": [
+      "fullscreen_video",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 18,
+     "role": "demo",
+     "headline": "Two copies of AdA trained with cooperative self-play learn to divide labour on a held-out two-player task.",
+     "summary": "A task card explains the two-player variant, then a video shows the agents moving from uncoordinated exploration to division of labour.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "setup",
+     "headline": "XLand 2.0 procedurally generates on the order of 10^40 tasks covering many skills.",
+     "summary": "A collage of task thumbnails labelled with skill categories.",
+     "devices": []
+    },
+    {
+     "page_start": 20,
+     "page_end": 21,
+     "role": "results",
+     "headline": "AdA adapts at least as fast as experienced human players on 30 held-out tasks.",
+     "summary": "Median score versus number of trials for agent and humans, raw and renormalised, with callouts; the second state marks the training-distribution trial limit.",
+     "devices": [
+      "chart_annotation",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 25,
+     "role": "overview",
+     "headline": "The method combines a large task pool, a Transformer-XL agent, RL^2 episodes of repeated trials and an automatic curriculum.",
+     "summary": "One pipeline diagram where each component is highlighted in turn and its title word underlined, the rest greyed out.",
+     "devices": [
+      "spotlight_dim",
+      "moving_highlight",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 28,
+     "role": "results",
+     "headline": "Scaling network size increases median score following a power law, most strongly for few-shot adaptation and harder tasks.",
+     "summary": "A grid of factor icons with network size highlighted, then log-log plots of score versus transformer parameters per number of trials with callouts.",
+     "devices": [
+      "recurring_motif",
+      "spotlight_dim",
+      "assertion_title",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 30,
+     "role": "results",
+     "headline": "Longer memory context increases adaptation performance.",
+     "summary": "The factor grid with context length highlighted, then plots of score versus memory length.",
+     "devices": [
+      "recurring_motif",
+      "spotlight_dim",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 33,
+     "role": "ablation",
+     "headline": "An RNN agent does not adapt, while an RNN with attention adapts nearly as well as the transformer.",
+     "summary": "Factor grid with architecture highlighted, then a plot built up from RNN to RNN-with-attention and transformer.",
+     "devices": [
+      "recurring_motif",
+      "progressive_build",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 35,
+     "role": "ablation",
+     "headline": "Without the automatic curriculum the agent fails to learn to adapt.",
+     "summary": "Factor grid with curriculum highlighted, then score versus trials for PLR, no-op and uniform task sampling.",
+     "devices": [
+      "recurring_motif",
+      "spotlight_dim",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 36,
+     "role": "extension",
+     "headline": "AdA can be prompted zero-shot with a human demonstration and keeps outperforming the unprompted agent.",
+     "summary": "Score versus trials for baseline, prompted agent and the demonstration level.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 37,
+     "role": "recap",
+     "headline": "RL at vast scale yields foundation-model-like capabilities: in-context adaptation, scaling laws and emergent collaboration.",
+     "summary": "A video plays while the speaker summarises the findings and the importance of attention-based memory and curricula.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 38,
+     "role": "outlook",
+     "headline": "Next steps are scaling environment generation, learning general reward functions and adapting over longer horizons.",
+     "summary": "A 'What's next?' slide with three questions and a spectrum from zero-shot to training from scratch.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 39,
+     "role": "closing",
+     "headline": "The audience is invited to read the paper and contact the team.",
+     "summary": "Team photo slide with contact emails and a link.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2023-oral-25531",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Starts from the 1992 local-learning algorithm of Bottou and Vapnik, illustrated with a cloud of animal icons.",
+   "takeaway": "A diffusion model can learn to predict the weight change that overfits a network to each test sample, giving local learning without labels and ensembles for free.",
+   "topics": [
+    "meta-learning",
+    "local learning",
+    "diffusion models",
+    "hypernetworks",
+    "weight generation"
+   ],
+   "n_slides": 8,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "OCD learns to overfit with conditional diffusion models.",
+     "summary": "Dark title slide; the speaker names the authors.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Local learning trains a network on the few training examples nearest each test pattern.",
+     "summary": "The Bottou and Vapnik quote beside animal icons; the training set, a test sample and its selected neighbours are marked click by click.",
+     "devices": [
+      "progressive_build",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 8,
+     "role": "insight",
+     "headline": "Local learning can be modernised by fine-tuning, learning a mapping instead of test-time training, a tiny neighbourhood and a diffusion model for the mapping.",
+     "summary": "The quote is greyed while four modernisations are added in red, with the neighbourhood icon shrinking to a single sample.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 13,
+     "role": "method",
+     "headline": "Training fine-tunes the base model on each sample and learns a mapping g from input to the resulting weight difference, factored into scale and unit-norm output.",
+     "summary": "Equations are added line by line next to the animal icons, with the selected sample highlighted and terms annotated (no label, with label, scale factor).",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "method",
+     "headline": "The diffusion hypernetwork conditions on the input and encoded layer activations to generate the weight difference.",
+     "summary": "Architecture diagram of the network g with encoders, positional encoding and the denoiser, with a caption.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 16,
+     "role": "method",
+     "headline": "At inference the predicted weight offset is added to the base weights and applied to the test sample; different seeds give an ensemble for free.",
+     "summary": "Inference equations, then a red callout box noting that random diffusion seeds yield an ensemble.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "results",
+     "headline": "OCD improves over the state of the art in image classification, 3D reconstruction, tabular data, speech separation and NLP.",
+     "summary": "A list of domains beside several result tables taken from the paper.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "recap",
+     "headline": "OCD brings meta-learning to local learning with a diffusion hypernetwork, negligible extra parameters and free ensembles.",
+     "summary": "Summary bullets beside the animal icons.",
+     "devices": [
+      "text_slide",
+      "recurring_motif"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2023-oral-25533",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Opens with bullet-point background on semi-supervised learning and its reliance on matching distributions.",
+   "takeaway": "Decoupling the pseudo-label predictor from the target predictor and adapting in both directions makes semi-supervised learning robust to inconsistent distributions.",
+   "topics": [
+    "semi-supervised learning",
+    "distribution shift",
+    "domain adaptation",
+    "pseudo-labeling"
+   ],
+   "n_slides": 8,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents bidirectional adaptation for robust semi-supervised learning with inconsistent distributions.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Robust semi-supervised learning aims to use unlabeled data whose distribution differs from the labeled data.",
+     "summary": "Bulleted background on semi-supervised and robust semi-supervised learning.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Inconsistent distributions lower pseudo-label quality and weaken the learner on the target distribution.",
+     "summary": "Bullets decomposing feature-distribution inconsistency into class and intra-class shifts, with a figure from the paper.",
+     "devices": [
+      "text_slide",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "theory",
+     "headline": "A generalization bound decomposes the error into bias, variance and distribution distance of pseudo-label and target predictions, whose objectives conflict but can be decoupled.",
+     "summary": "Bullets beside a pasted theorem and bound from the paper.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Pseudo-labeling, consistency and mixed methods share three shortcomings: coupled predictors, biased pseudo-labels and ineffective weighting.",
+     "summary": "Each family of methods is written as a composition of predictors, followed by a list of three shortcomings.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "method",
+     "headline": "The bidirectional adaptation algorithm decouples the two predictors, adapts pseudo-labels by domain adaptation and reweights unlabeled samples to align the target distribution.",
+     "summary": "Bullets above the framework diagram from the paper.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "results",
+     "headline": "The method outperforms supervised and semi-supervised baselines across label budgets on VisDA-2017.",
+     "summary": "An accuracy-versus-labels plot and a results table taken from the paper.",
+     "devices": [
+      "paper_figure_paste",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "closing",
+     "headline": "The talk ends with thanks.",
+     "summary": "Thanks slide.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2023-oral-25534",
+   "contribution": "theory",
+   "archetype": "theory_first",
+   "hook": "A stick-figure backflip cartoon followed by Sutton and Littman's quote of the reward hypothesis.",
+   "takeaway": "The reward hypothesis holds exactly when goals satisfy the von Neumann-Morgenstern axioms plus a temporal gamma-indifference axiom.",
+   "topics": [
+    "reinforcement learning",
+    "reward hypothesis",
+    "utility theory",
+    "preferences",
+    "decision theory"
+   ],
+   "n_slides": 16,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk aims to settle the reward hypothesis.",
+     "summary": "Title slide with authors and institution logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "hook",
+     "headline": "All goals and purposes can supposedly be thought of as maximising cumulative scalar reward.",
+     "summary": "From a blank page a backflip cartoon appears, then the Sutton and Littman quote of the reward hypothesis.",
+     "devices": [
+      "progressive_build",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Prior work examined which tasks Markov reward can express.",
+     "summary": "Title block of the paper 'On the Expressivity of Markov Reward'.",
+     "devices": []
+    },
+    {
+     "page_start": 6,
+     "page_end": 12,
+     "role": "contributions",
+     "headline": "The paper settles the reward hypothesis by specifying the implicit requirements on goals needed for it to hold.",
+     "summary": "A one-sentence thesis, then a summary of five contributions revealed bullet by bullet.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "signpost",
+     "headline": "The talk first covers formalising the hypothesis and the conditions under which it holds.",
+     "summary": "The contribution list returns with the first two items coloured red.",
+     "devices": [
+      "checklist_callback"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 17,
+     "role": "context",
+     "headline": "Goals are formalised as a binary preference relation over distributions of finite histories.",
+     "summary": "The quote returns with 'goals and purposes' highlighted, then the subjective-goals assumption with a sketch comparing two history distributions.",
+     "devices": [
+      "recurring_motif",
+      "keyword_color",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 19,
+     "role": "context",
+     "headline": "Cumulative reward is formalised with a reward function and a transition-dependent discount.",
+     "summary": "The quote returns with the reward phrase highlighted, then the assumption with the generalised value equation boxed.",
+     "devices": [
+      "recurring_motif",
+      "keyword_color",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 21,
+     "role": "context",
+     "headline": "The hypothesis states that every preference relation over histories has a reward and discount that induce it.",
+     "summary": "The quote returns with 'well thought of' highlighted, then Assumption 4 as one centred equivalence.",
+     "devices": [
+      "recurring_motif",
+      "keyword_color",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 24,
+     "role": "context",
+     "headline": "A preference relation has a consistent utility function iff it satisfies the vNM rationality axioms.",
+     "summary": "vNM theorem with a photo of von Neumann and Morgenstern, the four axioms listed, then each axiom stated formally beside a plain-language gloss.",
+     "devices": [
+      "progressive_build",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "method",
+     "headline": "A further axiom, temporal gamma indifference, is required of preferences over histories.",
+     "summary": "Axiom 5 stated as a single equation.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "closing",
+     "headline": "The audience is invited to ask questions and read the paper.",
+     "summary": "Closing line with a QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2023-oral-25535",
+   "contribution": "theory",
+   "archetype": "theory_first",
+   "hook": "Opens with a primer on standard RL as a setting slide with game screenshots.",
+   "takeaway": "Pre-training cannot asymptotically reduce regret in RL generalization, but with fixed test episodes a policy-covering set removes the dependence on state and action counts.",
+   "topics": [
+    "reinforcement learning",
+    "generalization",
+    "pre-training",
+    "regret bounds",
+    "learning theory"
+   ],
+   "n_slides": 10,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk studies the provable benefits and hardness of pre-training for generalization in RL.",
+     "summary": "Title slide with poster location.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Generalization in RL asks agents trained on some environments to be robust on different test environments.",
+     "summary": "Standard RL setting with game images, then motivation for generalization with robot and driving photos.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Unlike supervised learning, RL generalization requires instance optimality on the test MDP.",
+     "summary": "Two mirrored columns compare setting, training, testing and measure for supervised versus RL generalization, ending in a red line.",
+     "devices": [
+      "side_by_side",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Without interacting with the test MDP, an instance-optimal policy is impossible.",
+     "summary": "A two-MDP Bernoulli example with a small state diagram shows the impossibility.",
+     "devices": [
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "context",
+     "headline": "The problem is reformulated as how much pre-training reduces K-episode regret during fine-tuning.",
+     "summary": "Bullets with measure, intuition and question beside boxes for setting, pre-training, fine-tuning and the regret measure.",
+     "devices": []
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "theory",
+     "headline": "Asymptotically, knowing the MDP distribution reduces regret by at most a constant factor.",
+     "summary": "An informal theorem with intuition bullets beside prior and posterior distribution plots linked by a fine-tuning arrow.",
+     "devices": []
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "The PCE algorithm pre-trains a policy covering set and eliminates policies at fine-tuning, reducing regret dependence to the set size.",
+     "summary": "Bullets on advantages beside boxes describing pre-training and fine-tuning stages.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "recap",
+     "headline": "Instance optimality is impossible without fine-tuning, asymptotic gains are bounded, and non-asymptotic gains are achievable with policy covering.",
+     "summary": "A summary table of regret bounds per setting above three takeaway bullets.",
+     "devices": [
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "closing",
+     "headline": "The talk ends with thanks and the poster location.",
+     "summary": "Thanks slide.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2023-oral-25539",
+   "contribution": "empirical_study",
+   "archetype": "empirical_study",
+   "hook": "Title slide asks whether machines are closing the gap with humans, beside a grid of hand-drawn sketches.",
+   "takeaway": "Diffusion models approximate non-original human drawings well but fail at original ones, and they rely on fewer localized features than humans.",
+   "topics": [
+    "diffusion models",
+    "one-shot generation",
+    "human vs machine",
+    "generalization",
+    "explainability"
+   ],
+   "n_slides": 11,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk asks whether diffusion models are closing the gap between human and machine drawing.",
+     "summary": "Title with sketch examples and a 'Machine? Human?' question graphic.",
+     "devices": [
+      "teaser_on_title"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 6,
+     "role": "context",
+     "headline": "In the one-shot drawing task a model sees one exemplar and must produce variations of a new concept, on Omniglot and Quick, Draw!.",
+     "summary": "Exemplars, training variations and test question marks appear step by step, then example grids from both datasets.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 10,
+     "role": "setup",
+     "headline": "Samples are evaluated by originality (distance to exemplar) and recognizability (one-shot classifier accuracy).",
+     "summary": "Empty axes are filled with the metric definitions and cartoon cases of good and bad generalization relative to a decision boundary.",
+     "devices": [
+      "progressive_build",
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 16,
+     "role": "results",
+     "headline": "Diffusion models come closer to humans in the originality-recognizability space than GANs and VAEs.",
+     "summary": "Scatter plots are populated model family by model family; an overlay explains VAE over-generalization and GAN mode dropping before diffusion models are added.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 20,
+     "role": "setup",
+     "headline": "Binning samples by originality turns each model into a generalization curve.",
+     "summary": "A cartoon builds from one model as a point, to sample bins per originality, to one model as a curve.",
+     "devices": [
+      "progressive_build",
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "results",
+     "headline": "Diffusion models' recognizability drops faster than humans' as originality grows.",
+     "summary": "Generalization curves for humans, DDPM and CFGDM with sample sketches at several originality levels.",
+     "devices": [
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 25,
+     "role": "setup",
+     "headline": "Human importance maps come from the ClickMe game and model maps from attribution methods.",
+     "summary": "Bullets build up with a screenshot of the ClickMe game and example human maps.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "analysis",
+     "headline": "The diffusion model relies on fewer, more localized features than humans.",
+     "summary": "Grids of importance maps for CFGDM and humans side by side.",
+     "devices": [
+      "side_by_side",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 29,
+     "role": "recap",
+     "headline": "Diffusion models approximate non-original drawing but fail at original drawing, and few localized features may leave room for creativity.",
+     "summary": "Three conclusion lines revealed one by one.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "closing",
+     "headline": "The talk ends with thanks, the team and the poster time.",
+     "summary": "Team photos, poster pointer and funders.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2023-oral-25540",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Shows high-quality face samples from diffusion and GAN models before turning to the cost of sampling.",
+   "takeaway": "Running MCMC jointly over data and diffusion time finds starting points near the data, so diffusion samplers reach state-of-the-art FID with far fewer function evaluations.",
+   "topics": [
+    "diffusion models",
+    "mcmc",
+    "fast sampling",
+    "generative models",
+    "langevin dynamics"
+   ],
+   "n_slides": 18,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents Denoising MCMC for accelerating diffusion-based generative models.",
+     "summary": "Title slide.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Diffusion models now produce sample quality rivalling GANs.",
+     "summary": "Face samples from StyleGAN, DDPM and score SDE.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Because the terminal Gaussian is far from the data, diffusion models must integrate over long time intervals and accumulate error on a small budget.",
+     "summary": "A 3D cartoon of densities over data space and diffusion time with reverse-SDE trajectories from noise.",
+     "devices": [
+      "progressive_build",
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "question",
+     "headline": "Is there an efficient way to generate samples in adjacent modes?",
+     "summary": "A single centred question with key words coloured.",
+     "devices": [
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 9,
+     "role": "insight",
+     "headline": "An MCMC chain over data and diffusion time adds only enough noise to hop between nearby modes, and its points are then denoised cheaply.",
+     "summary": "The same 3D cartoon now shows MCMC chain steps, an inset of noisy chain samples and the final denoised faces.",
+     "devices": [
+      "progressive_build",
+      "toy_example",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "method",
+     "headline": "DMCMC samples from a joint distribution of noisy data and diffusion time and then denoises each sample, but sampling the joint is difficult.",
+     "summary": "Two-step diagram with curved arrows from sampling to the diffusion model; 'Difficult!' appears in red.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 19,
+     "role": "method",
+     "headline": "Denoising Langevin Gibbs alternates Langevin MCMC on x using an off-the-shelf score model with time estimation by a pretrained noise-level classifier.",
+     "summary": "The two-step diagram turns into a Gibbs scheme whose terms are labelled and coloured step by step, followed by plots of estimated time trajectories.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "setup",
+     "headline": "DLG is combined with deterministic and stochastic samplers from EDM, probability flow, RK45, DDPM and Euler-Maruyama integrators.",
+     "summary": "A bullet list of samplers.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 22,
+     "role": "results",
+     "headline": "DLG greatly accelerates all six samplers on CIFAR-10 and improves the FID lower bound of some deterministic samplers.",
+     "summary": "FID-versus-NFE panels with and without DLG; a red box and label mark the improved lower bound.",
+     "devices": [
+      "small_multiples",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "results",
+     "headline": "DLG improves class-conditional CIFAR-10 FID by about 3 on average.",
+     "summary": "Two per-class tables with arrows to average-improvement labels.",
+     "devices": [
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "results",
+     "headline": "DLG with the EDM integrator outperforms recent fast samplers at limited NFE on CIFAR-10.",
+     "summary": "A comparison table from the paper.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 26,
+     "role": "results",
+     "headline": "On CelebA-256 DLG improves the previous best of 7.16 FID at 4000 NFE to 6.99 FID at 160 NFE.",
+     "summary": "FID-versus-NFE plots for deterministic and stochastic integrators, then a red line stating the record.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 28,
+     "role": "qualitative",
+     "headline": "Samples with DLG are visibly cleaner than without, also at 1024 resolution.",
+     "summary": "Image grids without and with DLG on CelebA-256 and FFHQ-1024.",
+     "devices": [
+      "side_by_side",
+      "qualitative_grid"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "recap",
+     "headline": "Combining MCMC with diffusion finds good initialisation points near the data and achieves state of the art at limited NFE.",
+     "summary": "Three conclusion bullets.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "non_content",
+     "headline": "The talk ends on the venue bumper during Q&A.",
+     "summary": "ICML logo frame while the speaker answers a question about intuition.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2023-oral-25541",
+   "contribution": "method",
+   "archetype": "diagnosis_then_fix",
+   "hook": "An overview slide states the information principle, the observed violation and the proposed fix in one view.",
+   "takeaway": "Multimodal models should not grow more confident when a modality is removed, and a simple regularizer enforcing this improves uncertainty estimation and robustness.",
+   "topics": [
+    "multimodal learning",
+    "calibration",
+    "uncertainty estimation",
+    "robustness"
+   ],
+   "n_slides": 11,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents calibrating multimodal learning.",
+     "summary": "Title slide with authors, affiliations and links.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "contributions",
+     "headline": "Current multimodal models violate the principle that information reduces uncertainty, and the paper proposes a criterion and a regularizer to calibrate them.",
+     "summary": "Principle, observation, problem and contribution bullets with confidence histograms from the paper.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Multimodal learning promises better performance, and calibrated uncertainty is essential in safety-critical uses.",
+     "summary": "Background on multimodal learning and uncertainty measures with robot, medical and cat/dog confidence examples.",
+     "devices": []
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "insight",
+     "headline": "A trustworthy model's confidence should decrease, or at least not increase, when a modality is removed.",
+     "summary": "An object seen through one, two or three modalities is compared with a proposition and a confidence scale bar.",
+     "devices": [
+      "metaphor_figure",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "motivating_evidence",
+     "headline": "Many current multimodal models counterintuitively become more confident when a modality is removed or corrupted.",
+     "summary": "A question band over histograms and pie charts for three methods, ending in a one-line verdict.",
+     "devices": [
+      "question_slide",
+      "takeaway_line",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "Confidence increment and violating ranking rate quantify violations of the information principle.",
+     "summary": "Diagram of samples with modality subsets ranked beside formal definitions of CI and VRR.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "A regularizer penalises confidence increases when modalities are removed, reducing violations.",
+     "summary": "Boxed loss equation with a table showing fewer violations for models trained with it.",
+     "devices": [
+      "boxed_formula",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "results",
+     "headline": "The regularizer improves accuracy, uncertainty estimation and robustness to noise simultaneously.",
+     "summary": "A results table and noise-robustness plots with a red takeaway line.",
+     "devices": [
+      "takeaway_line",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "theory",
+     "headline": "Non-negativity of conditional mutual information justifies the regularization.",
+     "summary": "Definition and Theorem 1 on conditional mutual information, with a concrete example.",
+     "devices": [
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "recap",
+     "headline": "The poster summarises motivation, the trustworthy classifier, method, observation, robustness and confidence results.",
+     "summary": "The full poster shown as the last slide.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2023-oral-25543",
+   "contribution": "theory",
+   "archetype": "theory_first",
+   "hook": "Opens directly with the matrix sensing problem formulation.",
+   "takeaway": "Lifting matrix sensing to a tensor space of sufficient order turns spurious second-order points into strict saddles regardless of the problem's conditioning.",
+   "topics": [
+    "non-convex optimization",
+    "matrix sensing",
+    "over-parametrization",
+    "tensor lifting",
+    "optimization landscape"
+   ],
+   "n_slides": 12,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk shows over-parametrization via lifting converts spurious solutions of matrix sensing into strict saddle points.",
+     "summary": "Beamer title slide.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Low-rank matrix sensing is a non-convex least-squares problem over a factorized matrix, equivalent to training a quadratic two-layer network.",
+     "summary": "Problem equation, then bullets defining the measurement operator and goal.",
+     "devices": [
+      "progressive_build",
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Under RSS/RSC geometric conditions with good constants every local solution is the ground truth; the talk asks what happens when they are not good.",
+     "summary": "Definition of restricted strong smoothness and convexity in a box.",
+     "devices": [
+      "agenda_progress",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "context",
+     "headline": "The dual sum-of-squares hierarchy optimises an inner product over a rank-1 moment matrix.",
+     "summary": "Bullets introduce SOS and its dual formulation.",
+     "devices": [
+      "progressive_build",
+      "agenda_progress",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 9,
+     "role": "insight",
+     "headline": "Monomials of a vector equal a symmetric rank-1 tensor, so one can optimise over tensors directly instead of a relaxed SOS matrix that scales poorly.",
+     "summary": "The SOS relaxation, then two drawbacks (scalability, unknown order), then the key observation are added in turn.",
+     "devices": [
+      "progressive_build",
+      "agenda_progress",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 12,
+     "role": "method",
+     "headline": "The rank-1 problem is lifted by repeated outer products into a tensor optimisation problem.",
+     "summary": "Equations for the lifted formulation are added step by step.",
+     "devices": [
+      "progressive_build",
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 14,
+     "role": "theory",
+     "headline": "Every first-order point of the unlifted problem lifts to a first-order point of the lifted problem.",
+     "summary": "Theorem 2 in a box, then bullets on the correspondence.",
+     "devices": [
+      "boxed_formula",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 19,
+     "role": "theory",
+     "headline": "Any spurious second-order point far enough from the ground truth becomes a strict saddle once the lifting order is large enough, whatever the conditioning.",
+     "summary": "Theorem 3 with its order bound, then bullets on its implications added one by one.",
+     "devices": [
+      "boxed_formula",
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "theory",
+     "headline": "If the ground truth is small, all spurious second-order points convert to strict saddles irrespective of distance.",
+     "summary": "Theorem 4 in a box with a lead-in sentence.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "qualitative",
+     "headline": "With lifting, gradient trajectories from small random initialisations reach the true solutions and avoid spurious ones.",
+     "summary": "Two 3D trajectory plots, unlifted versus lifted.",
+     "devices": [
+      "side_by_side",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "closing",
+     "headline": "The talk ends.",
+     "summary": "'The End' slide.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2023-oral-25544",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Shows charts of ever-growing model sizes under the title 'Today's AI is HUGE(R)'.",
+   "takeaway": "Instant Soup draws high-quality lottery tickets from large pretrained models cheaply by ensembling weak masks in a single pass.",
+   "topics": [
+    "pruning",
+    "lottery ticket hypothesis",
+    "sparse neural networks",
+    "model soups",
+    "efficiency"
+   ],
+   "n_slides": 8,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents Instant Soup pruning ensembles.",
+     "summary": "Title slide.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Models keep growing, and sparse networks have drawn rising attention as a response.",
+     "summary": "A model-size timeline and parameter-growth chart, then a literature chart on sparsity and the lottery ticket paper.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "question",
+     "headline": "Is there a principled and cheaper way to draw high-quality lottery tickets from large pretrained models within limited compute?",
+     "summary": "A question title with the question text beside small plots.",
+     "devices": [
+      "question_slide",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "overview",
+     "headline": "Instant Soup replaces repeated full-pass iterative magnitude pruning with a single pass that averages masks from cheap weak runs.",
+     "summary": "A diagram contrasting the iterative magnitude pruning pipeline with the Instant Soup pipeline.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "results",
+     "headline": "Instant Soup matches or beats iterative magnitude pruning and other pruning baselines on CLIP and BERT across sparsities.",
+     "summary": "Two full results tables from the paper.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "closing",
+     "headline": "The talk ends with Q&A and contact information.",
+     "summary": "Q&A slide with email.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

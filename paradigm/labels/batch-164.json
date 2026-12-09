@@ -1,0 +1,1325 @@
+{
+ "decks": [
+  {
+   "talk_id": "icml2023-oral-25545",
+   "contribution": "theory",
+   "archetype": "theory_first",
+   "hook": "Defines stochastic optimization, then points out that classic models assume the prior never changes although information can be acquired.",
+   "takeaway": "Buying information for stochastic optimization admits efficient learners with optimal competitive ratios offline and a 2-alpha reduction for adaptive problems with covering loss.",
+   "topics": [
+    "stochastic optimization",
+    "online learning",
+    "information acquisition",
+    "competitive analysis"
+   ],
+   "n_slides": 12,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk introduces buying information for stochastic optimization.",
+     "summary": "Title slide with authors and university logo.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Classic stochastic optimization assumes a fixed prior, yet a learner should also pay for acquiring information.",
+     "summary": "Bullet definition of stochastic optimization; red lines added per click note the fixed-prior assumption, the cost of information, and the question of how much to pay for each.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "example",
+     "headline": "Pricing an item to an unknown buyer shows why paying an information provider can be worthwhile.",
+     "summary": "A seller sets a price for a buyer with unknown value; the second click adds an information provider the seller can pay.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "context",
+     "headline": "Information arrives through an unknown sequence of costly signaling schemes that update the prior to a posterior.",
+     "summary": "Defines signaling schemes and the online feedback sequence with per-round cost.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "context",
+     "headline": "Buying information for offline optimization is a stopping problem equivalent to martingale stopping.",
+     "summary": "Formal statement of the offline version and its martingale-stopping equivalent formulation.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "theory",
+     "headline": "There is an efficient deterministic 2-competitive and randomized e/(e-1)-competitive learner, and both ratios are optimal.",
+     "summary": "Two theorems with matching lower bounds for the offline version.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 13,
+     "role": "context",
+     "headline": "The adaptive version is restricted to the broad class of optimization problems with covering loss.",
+     "summary": "Formal statement of buying information for adaptive optimization, then the definition of covering loss with examples such as optimal decision tree and min sum set cover.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "theory",
+     "headline": "An alpha-competitive learner with time-dependent feedback yields a 2-alpha-competitive learner for buying information.",
+     "summary": "Defines the time-dependent feedback model and states Theorem 3, the reduction.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "theory",
+     "headline": "A simple greedy algorithm is 4-competitive for min sum set cover with time-dependent feedback.",
+     "summary": "Case study on min sum set cover with Theorem 4 and hardness lower bounds.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 17,
+     "role": "recap",
+     "headline": "The paper proposes the problem, optimal offline learners, an adaptive framework and a learner for MSSC, leaving covering-loss generalisation open.",
+     "summary": "Conclusion bullets, with open questions added in red on the second click.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "closing",
+     "headline": "The talk ends with thanks.",
+     "summary": "Plain thanks slide.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2023-oral-25546",
+   "contribution": "method",
+   "archetype": "contribution_walkthrough",
+   "hook": "Opens with 'The Gist': 2-3x faster decoding with no retraining and identical output distribution.",
+   "takeaway": "Speculative decoding runs a cheap approximation model and verifies its tokens in parallel with the large model, giving 2-3x speedups with an identical output distribution.",
+   "topics": [
+    "large language models",
+    "inference acceleration",
+    "speculative decoding",
+    "transformers"
+   ],
+   "n_slides": 14,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents speculative decoding for fast transformer inference.",
+     "summary": "Title slide with authors and venue.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "contributions",
+     "headline": "Speculative decoding speeds up autoregressive decoding 2-3x without architecture changes, retraining or changing the output distribution.",
+     "summary": "Three-bullet gist slide with coloured keywords.",
+     "devices": [
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Decoding K tokens takes K serial runs, so the question is whether several tokens can be decoded in parallel.",
+     "summary": "Short slide stating the serial bottleneck and posing the parallel-decoding question.",
+     "devices": [
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "insight",
+     "headline": "Some tokens are easy enough to guess from just the last token.",
+     "summary": "Observation 1 with a Hebrew-to-English translation example, boxes marking a hard and an easy token.",
+     "devices": [
+      "annotated_image",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "insight",
+     "headline": "Decoding from large transformers is memory bound, leaving spare compute.",
+     "summary": "Observation 2 contrasts the floating-point operations per byte the hardware can do with what transformers need.",
+     "devices": [
+      "parallel_columns",
+      "big_number"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "signpost",
+     "headline": "The first contribution is speculative sampling, a stochastic generalization of speculative execution.",
+     "summary": "Section divider naming Contribution 1.",
+     "devices": []
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "context",
+     "headline": "Speculative execution computes f and g(f*) in parallel and rejects when the approximation is wrong.",
+     "summary": "Defines speculative execution with slow functions f and g and an approximation f*.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "Speculative sampling guarantees an identical distribution by rejecting approximate samples with some probability.",
+     "summary": "Same layout as the previous slide with the deterministic parts replaced by sampling, highlighted in green.",
+     "devices": [
+      "before_after",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "signpost",
+     "headline": "The second contribution applies speculative sampling to decoding from autoregressive models.",
+     "summary": "Section divider naming Contribution 2.",
+     "devices": []
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "Decoding the next token is f and decoding the following one is g, so speculative sampling applies directly.",
+     "summary": "Two lines of decoding pseudo-code mapped to f(X) and g(Y).",
+     "devices": []
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "theory",
+     "headline": "The latency improvement is predicted by how close (alpha) and how fast (c) the approximation model is.",
+     "summary": "Theoretical highlight 1 listing the two quantities that determine speedup.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "theory",
+     "headline": "Speculative decoding extends to several tokens in parallel with an optimal choice of gamma.",
+     "summary": "Theoretical highlight 2 on applying the scheme to sequences and choosing the number of speculative tokens.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "results",
+     "headline": "Even off-the-shelf small models or simple heuristics give 2-3.4x speedups on T5-XXL.",
+     "summary": "Assertion title above the paper's table of speedups for EnDe and CNNDM with different approximation models.",
+     "devices": [
+      "assertion_title",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "closing",
+     "headline": "The talk ends with thanks and an email address.",
+     "summary": "Thank-you slide with contact.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2023-oral-25547",
+   "contribution": "theory",
+   "archetype": "theory_first",
+   "hook": "Introduces sampling for empirical risk minimization and why compressing the training set matters.",
+   "takeaway": "Sensitivity sampling for lp regression needs fewer samples than the classic bound predicts, nearly tight for p <= 2.",
+   "topics": [
+    "sensitivity sampling",
+    "coresets",
+    "lp regression",
+    "randomized numerical linear algebra"
+   ],
+   "n_slides": 8,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents sharper bounds for lp sensitivity sampling.",
+     "summary": "Title slide with authors and affiliation.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 8,
+     "role": "context",
+     "headline": "Sampling seeks a small weighted subset of training examples that preserves the ERM objective up to 1+epsilon.",
+     "summary": "One slide built over seven clicks: ERM, the sampling guarantee with yellow callouts, reasons to sample, and a boxed question on how small the sample can be.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 13,
+     "role": "context",
+     "headline": "Sensitivity sampling samples each example in proportion to its worst-case share of the objective.",
+     "summary": "Builds the classic sensitivity-sampling technique with references and the definition of sensitivity scores.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 19,
+     "role": "gap",
+     "headline": "Sensitivity sampling is known to be optimal only for least squares, and its performance for lp regression is open.",
+     "summary": "Prior-work bullets with a boxed theorem of Feldman-Langberg, then a boxed question about lp regression and its definition.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 22,
+     "role": "gap",
+     "headline": "Applying the existing bound to lp regression is loose, since p = 2 is known to do better.",
+     "summary": "Shows the total sensitivity and the Feldman-Langberg bound for lp regression, then the tighter p = 2 result and the central question in a box.",
+     "devices": [
+      "progressive_build",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 26,
+     "role": "theory",
+     "headline": "The new theorem improves the sample bound for a wide range of p and is nearly tight for p <= 2.",
+     "summary": "Boxed theorem, then a plot comparing the old and new bounds over p, then remarks on looseness of prior analysis and a matching lower bound.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 31,
+     "role": "method",
+     "headline": "The key lemma relates lp sensitivities to l2 sensitivities, which gives better sampling for low-sensitivity instances.",
+     "summary": "Techniques bullet with a boxed lemma, then applications to low-rank plus sparse, polynomial features and noisy polynomial regression.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 35,
+     "role": "recap",
+     "headline": "The work gives a sharper analysis of sensitivity sampling for lp regression and asks whether other problems can be improved.",
+     "summary": "Conclusion built up with summary, open direction, poster time and thanks.",
+     "devices": [
+      "progressive_build"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2023-oral-25548",
+   "contribution": "method",
+   "contribution_secondary": "theory",
+   "archetype": "problem_gap_fix",
+   "hook": "Defines bilevel optimization and its applications in game theory, RL and hyperparameter tuning.",
+   "takeaway": "Bilevel optimization is possible using only first-order stochastic oracles through a penalty reformulation that globally approximates the hyper-objective.",
+   "topics": [
+    "bilevel optimization",
+    "stochastic optimization",
+    "first-order methods",
+    "convergence analysis"
+   ],
+   "n_slides": 11,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents a fully first-order method for stochastic bilevel optimization.",
+     "summary": "Title slide with authors and university logo.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Bilevel optimization seeks an epsilon-stationary point of the hyper-objective under standard smoothness assumptions.",
+     "summary": "Problem formulation, goal and assumptions, with the hyper-objective marked in red.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "The implicit hyper-gradient requires second-order derivatives and inverse Hessians that are costly with stochastic oracles.",
+     "summary": "Builds the closed-form hyper-gradient, the main challenges and recent methods, ending with a boxed question whether first-order derivatives suffice.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "context",
+     "headline": "Oracles return only unbiased, bounded-variance first-order gradients.",
+     "summary": "Defines the fully first-order stochastic oracle with no second-order access.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 10,
+     "role": "gap",
+     "headline": "The penalty method needs only first-order derivatives, but it is exact only as lambda goes to infinity.",
+     "summary": "Builds the penalty reformulation and its Lagrangian gradient, then the constraint-qualification obstacle and a red question whether finite lambda still optimizes F.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "method",
+     "headline": "The penalty formulation's value function approximates the hyper-objective gradient within O(1/lambda) everywhere and has a first-order gradient.",
+     "summary": "Defines L*_lambda, states the global O(1/lambda) gradient gap in red, then gives its first-order gradient.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "method",
+     "headline": "F2SA approximately solves two lower-level problems in an inner loop and updates x with the estimated gradient in an outer loop.",
+     "summary": "Algorithm steps of the fully first-order stochastic approximation method with growing lambda.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "theory",
+     "headline": "F2SA converges at K^-2/7 in the stochastic case and K^-2/3 in the deterministic case with a single-loop design.",
+     "summary": "Main convergence rates with notes on single-loop implementation and variance reduction.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "results",
+     "headline": "On MNIST data hyper-cleaning the first-order method is on par with second-order methods and more robust to noise.",
+     "summary": "Two validation-loss curves at 10% and 30% label corruption.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 17,
+     "role": "recap",
+     "headline": "Bilevel optimization works with first-order oracles alone and is empirically on par with second-order methods; tighter rates remain open.",
+     "summary": "Takeaways, then an open question on improving the stochastic rate.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "closing",
+     "headline": "The talk ends with thanks and contact.",
+     "summary": "Thank-you slide with email.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2023-oral-25549",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "A 'What is this work about' slide states the open-world data shift setting and the three contributions.",
+   "takeaway": "ODS lets test-time adaptation handle mixed covariate and label shift by tracking the label distribution and reweighting adaptation and predictions.",
+   "topics": [
+    "test-time adaptation",
+    "distribution shift",
+    "label shift",
+    "domain adaptation"
+   ],
+   "n_slides": 21,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents ODS for test-time adaptation under open-world data shift.",
+     "summary": "Title slide with authors, affiliation and lab banner.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "contributions",
+     "headline": "Current TTA fails under mixed and changing label shift, and ODS is a framework that handles both shifts and beats prior methods.",
+     "summary": "Overview slide with red failure bullets and a boxed list of three ticked contributions.",
+     "devices": [
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "signpost",
+     "headline": "The talk has four parts: background, framework, experiments, conclusions.",
+     "summary": "Outline slide with Background in bold.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Models degrade under covariate shift and label shift.",
+     "summary": "Illustrations of covariate shift with cat and dog images and label shift with pie charts.",
+     "devices": [
+      "side_by_side",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Test-time adaptation fails when label and covariate shift occur at the same time.",
+     "summary": "Diagram of source training and test-time adaptation with advantages, ending in a red statement of the failure.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "signpost",
+     "headline": "The talk moves to the ODS framework.",
+     "summary": "Outline slide with ODS Framework in bold.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "context",
+     "headline": "The generalized label shift assumption guarantees an invariant optimal feature representation.",
+     "summary": "States the assumption with a boxed definition from prior work.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "Logit adjustment with the true label distribution reduces classification error.",
+     "summary": "Adopts logit adjustment to correct predictions with a boxed equation.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "overview",
+     "headline": "ODS combines a distribution tracker that estimates label distribution with a prediction optimizer that uses it.",
+     "summary": "Pipeline figure with callouts for estimating the shifted label distribution, class-balanced adaptation and prediction optimization.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "The objective weights the entropy-minimization loss by the estimated label distribution.",
+     "summary": "Objective with labelled callouts on the weighting term and the entropy term.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "gap",
+     "headline": "Black box shift estimation does not work for test-time adaptation because its assumption fails.",
+     "summary": "Describes BBSE for the tracker, then red bullets stating why it fails here.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "method",
+     "headline": "The adapted feature representation lets the tracker estimate label distribution from optimized pseudo labels.",
+     "summary": "Objective for pseudo labels with instance-wise similarity annotated, highlighted in green.",
+     "devices": [
+      "equation_annotation",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "method",
+     "headline": "The prediction optimizer applies statistics and distribution optimization to the predictions.",
+     "summary": "Two equations for the prediction optimizer.",
+     "devices": []
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "signpost",
+     "headline": "The talk moves to experiments.",
+     "summary": "Outline slide with Experiments in bold.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "question",
+     "headline": "Three research questions organise the experiments.",
+     "summary": "Lists RQ1 to RQ3 on performance, generality and estimation accuracy.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "results",
+     "headline": "ODS gives the best results on the benchmark datasets in most cases.",
+     "summary": "RQ1 with comparison tables from the paper and a yellow takeaway bar.",
+     "devices": [
+      "paper_table_paste",
+      "takeaway_line",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "results",
+     "headline": "ODS improves several TTA methods across levels of label shift.",
+     "summary": "RQ2 with a table and a per-corruption line plot, plus a takeaway bar.",
+     "devices": [
+      "takeaway_line",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "analysis",
+     "headline": "ODS estimates the label distribution more accurately than LAME and NOTE.",
+     "summary": "RQ3 with a KL-divergence curve, an annotation callout and confusion matrices.",
+     "devices": [
+      "chart_annotation",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "results",
+     "headline": "Both components are needed, ODS beats combining NOTE and LAME, and it adds little computation.",
+     "summary": "Three small tables: ablation, comparison with LAME, and time consumption, each with a one-line verdict.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "signpost",
+     "headline": "The talk moves to conclusions.",
+     "summary": "Outline slide with Conclusions in bold.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "recap",
+     "headline": "ODS is a simple framework for the open-world data shift setting, with safety and VLM adaptation as future work.",
+     "summary": "Conclusions, future work, QR code for code, thanks and contact.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2023-oral-25550",
+   "contribution": "method",
+   "contribution_secondary": "theory",
+   "archetype": "question_driven",
+   "hook": "A one-line high-level summary: correlations between random features improve convergence.",
+   "takeaway": "Pointing random-feature frequencies at the vertices of a simplex lowers kernel-approximation error, is provably optimal among a broad class for PRFs, and costs one extra matrix projection.",
+   "topics": [
+    "random features",
+    "kernel methods",
+    "quasi monte carlo",
+    "efficient transformers"
+   ],
+   "n_slides": 12,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents simplex random features.",
+     "summary": "Title slide with institution logos and a QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "contributions",
+     "headline": "Inducing correlations between random features improves their convergence.",
+     "summary": "High-level summary sentence with bold keywords.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Random features give unbiased low-rank kernel estimates, for example random Fourier and positive random features.",
+     "summary": "Kernel as an expectation of feature dot products, then the RFF and PRF definitions.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "question",
+     "headline": "Can sample efficiency be improved by inducing correlations between features?",
+     "summary": "The central question alone on a slide titled 'An important question'.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "insight",
+     "headline": "Conditioning frequency vectors to point to the vertices of a simplex spreads them out.",
+     "summary": "Definition of SimRFs, then drawings of the simplex in 2, 3 and 4 dimensions.",
+     "devices": [
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 12,
+     "role": "method",
+     "headline": "For PRFs, SimRFs have lower MSE than orthogonal features, are optimal among a broad class, simple and cheap.",
+     "summary": "Numbered list of properties revealed one per click.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "setup",
+     "headline": "SimRFs are evaluated on kernel estimation, kernel regression classification and attention approximation.",
+     "summary": "Numbered list of downstream tasks with the transformer task in bold.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 16,
+     "role": "setup",
+     "headline": "SimRFs replace orthogonal random features in Performers that approximate softmax attention.",
+     "summary": "Builds exact attention, the ORF Performer and the SimRF Performer in coloured labels.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "results",
+     "headline": "SimRF Performers reach higher ImageNet accuracy than ORF Performers.",
+     "summary": "Training curves of classification accuracy for SimRFs and ORFs.",
+     "devices": []
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "outlook",
+     "headline": "Future work targets other stationary kernels and discrete spaces.",
+     "summary": "'What next?' list of two directions.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "non_content",
+     "headline": "The deck ends with a reference list.",
+     "summary": "Bibliography page, shown while the speaker thanks the audience.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2023-oral-25551",
+   "contribution": "theory",
+   "archetype": "theory_first",
+   "hook": "Background on mixture-of-experts scaling with sublinear training cost.",
+   "takeaway": "Patch-level routing provably sends class-discriminative patches to the right experts and reduces sample, iteration and model complexity polynomially compared with CNNs.",
+   "topics": [
+    "mixture of experts",
+    "learning theory",
+    "sample complexity",
+    "convolutional neural networks"
+   ],
+   "n_slides": 13,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk shows patch-level routing in MoE is provably sample-efficient for CNNs.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Mixture-of-experts scales models with only sublinear increase in training cost.",
+     "summary": "Background bullets on scaling costs.",
+     "devices": [
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "context",
+     "headline": "MoE routing can be done per sample or per patch.",
+     "summary": "Sample-level routing and patch-level expert-choice routing, each with a diagram from prior work.",
+     "devices": []
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "question",
+     "headline": "Why does pMoE generalize with low compute, and how much compute does it save?",
+     "summary": "Notes empirical success without theory, then two motivating questions.",
+     "devices": [
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "contributions",
+     "headline": "The paper gives the first convergence and generalization analysis of pMoE for CNNs, a router property and experiments.",
+     "summary": "Contributions bullet list with coloured keywords.",
+     "devices": [
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "context",
+     "headline": "The analysis studies a two-layer mixture of CNNs on binary classification with one discriminative patch per sample.",
+     "summary": "Model definition with diagram, training modes, loss, algorithm and data model with a figure.",
+     "devices": []
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "theory",
+     "headline": "The learned router sends similar discriminative patches to the same expert and drops irrelevant ones.",
+     "summary": "Proved router property with a diagram and the sample complexity for separate training.",
+     "devices": []
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "theory",
+     "headline": "pMoE saves polynomial factors in sample, iteration, model and computational complexity.",
+     "summary": "Complexity table of CNN versus pMoE with the savings columns; a coloured highlight moves from the sample-complexity row to the other rows.",
+     "devices": [
+      "table_highlight",
+      "moving_highlight"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "results",
+     "headline": "In a two-layer CNN pMoE saves about half of the training samples and verifies the poly(l) sample complexity.",
+     "summary": "MNIST-pattern data, accuracy versus samples, and a sample-complexity heat map.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "results",
+     "headline": "WRN-pMoE saves 60% of training samples and 50% of training FLOPs on CelebA.",
+     "summary": "Two plots comparing WRN and WRN-pMoE accuracy and FLOPs.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "non_content",
+     "headline": "The deck ends with a reference list.",
+     "summary": "Bibliography page.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2023-oral-25552",
+   "contribution": "method",
+   "contribution_secondary": "theory",
+   "archetype": "paper_order",
+   "hook": "Defines difference-of-submodular minimization with a cartoon of diminishing returns.",
+   "takeaway": "Applying DC programming to the Lovasz extension gives DS-minimization algorithms with local-minimum guarantees that match or beat existing methods.",
+   "topics": [
+    "submodular optimization",
+    "dc programming",
+    "discrete optimization",
+    "feature selection"
+   ],
+   "n_slides": 10,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents difference of submodular minimization via DC programming.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "DS minimization minimizes G - H where both are normalized submodular functions.",
+     "summary": "Problem definition with the submodularity inequality and burger-and-drink icons for diminishing returns.",
+     "devices": [
+      "keyword_color",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Many problems take the DS form, but it is very hard to approximate even with the decomposition.",
+     "summary": "Motivation: any set function fits, examples from speech corpus and feature selection, and a red hardness result.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Existing methods converge only to local minima or need approximate submodularity for guarantees.",
+     "summary": "Bullets on SubSup, SupSub, ModMod and the projected gradient method.",
+     "devices": [
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "method",
+     "headline": "DS minimization is equivalent to minimizing a difference of convex Lovasz extensions over the cube.",
+     "summary": "Continuous reformulation with properties and a Lovasz-extension surface plot.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "method",
+     "headline": "The DC algorithm alternates a subgradient of h with a convex minimization and generalizes SubSup.",
+     "summary": "DCA iteration with green notes on what is easy to compute.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "theory",
+     "headline": "DCA converges to a local minimum and CDCA to a strong local minimum at rate O(1/k).",
+     "summary": "Theoretical guarantees and the effect of regularization in coloured text.",
+     "devices": [
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "results",
+     "headline": "DCA variants reach lower objective faster than baselines on feature selection and speech corpus selection.",
+     "summary": "Two convergence plots with a note on the near-submodular special case.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "closing",
+     "headline": "The talk ends with thanks and links to paper and code.",
+     "summary": "Thank-you slide with paper and code links.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "non_content",
+     "headline": "The deck ends with a reference list.",
+     "summary": "Bibliography page.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2023-oral-25553",
+   "contribution": "method",
+   "contribution_secondary": "theory",
+   "archetype": "question_driven",
+   "archetype_secondary": "example_driven",
+   "hook": "Asks whether DAG knowledge can serve as an inductive bias the way periodicity or invariance do.",
+   "takeaway": "Collider structure in a causal graph constrains the regression function, and projecting onto that constraint provably improves generalisation.",
+   "topics": [
+    "causal inference",
+    "regression",
+    "kernel methods",
+    "inductive bias",
+    "semi-supervised learning"
+   ],
+   "n_slides": 13,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk shows when regression benefits from probabilistic causal knowledge.",
+     "summary": "Title slide with authors and university crest.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "question",
+     "headline": "Can causal DAG knowledge act as an inductive bias for learning f: X to Y?",
+     "summary": "Familiar inductive biases with illustrations, then a DAG in their place with a question mark.",
+     "devices": [
+      "progressive_build",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 11,
+     "role": "context",
+     "headline": "The Markov boundary of Y contains all information relevant to P(Y|X).",
+     "summary": "One DAG built up click by click: parents, children and spouses highlighted to form the Markov boundary, with irrelevant nodes marked red and pruned.",
+     "devices": [
+      "progressive_build",
+      "running_example",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 16,
+     "role": "insight",
+     "headline": "Colliders in the Markov boundary carry independence information about P(Y|X) that regression leaves unused.",
+     "summary": "The pruned DAG with collider paths coloured and independence statements added, ending in the unused-information claim.",
+     "devices": [
+      "progressive_build",
+      "running_example",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 19,
+     "role": "context",
+     "headline": "A simple collider Y to X1 from X2 gives Y independent of X2 but dependent given X1, in a squared-loss regression problem.",
+     "summary": "Simple collider graph, boxed independence statements, then the boxed regression objective.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 27,
+     "role": "method",
+     "headline": "The optimal regressor satisfies E[f(X1,X2)|X2] = 0, which defines the constrained hypothesis space.",
+     "summary": "Step-by-step derivation with the tower property, ending in a boxed objective.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 30,
+     "role": "insight",
+     "headline": "Projecting an estimator onto the subspace that contains the true function should help.",
+     "summary": "Schematic of the hypothesis space with the constrained subset and a projection P, built in three steps.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 35,
+     "role": "theory",
+     "headline": "In L2 the projection is orthogonal and never increases risk, by exactly the norm of the removed part.",
+     "summary": "Defines P, its properties, then a boxed proposition on the risk gap.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 39,
+     "role": "theory",
+     "headline": "In an RKHS the projected estimator has a strictly positive generalisation gain.",
+     "summary": "RKHS bullets followed by a boxed theorem lower-bounding the expected gap.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 40,
+     "page_end": 41,
+     "role": "method",
+     "headline": "Building the projection into the kernel gives a projected RKHS H_P.",
+     "summary": "The hypothesis-space schematic is redrawn with the original space ghosted and the projected kernel defined.",
+     "devices": [
+      "diagram_morph",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 42,
+     "page_end": 42,
+     "role": "results",
+     "headline": "Projected estimators lower test MSE in simulation across sample sizes and dimensions.",
+     "summary": "Paper figure of box plots and sweeps with full caption.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 43,
+     "page_end": 43,
+     "role": "results",
+     "headline": "On aerosol radiative forcing the projected methods improve MSE, SNR and correlation.",
+     "summary": "Paper table with caption.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 44,
+     "page_end": 47,
+     "role": "recap",
+     "headline": "Collider structures are a useful inductive bias with provable benefit from semi-supervised data.",
+     "summary": "Outlook bullets built one per click with a poster pointer.",
+     "devices": [
+      "progressive_build"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2023-oral-25554",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Irregularly-sampled time series are common in physical, biological and industrial systems.",
+   "takeaway": "NCDSSM models continuous-time latent dynamics from discrete observations with auxiliary variables and hybrid inference, and extrapolates better than ODE and SDE baselines.",
+   "topics": [
+    "time series",
+    "state space models",
+    "irregular sampling",
+    "bayesian filtering"
+   ],
+   "n_slides": 5,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents neural continuous-discrete state space models.",
+     "summary": "Title slide with authors and university logo, while the speaker starts the motivation.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Irregularly-sampled series arise from a continuous latent process observed at discrete times.",
+     "summary": "Motivation slide with domain images and a curve with discrete sample points; the attached speech also runs through requirements, contributions, related work and the generative model on slides not captured.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "method",
+     "headline": "Hybrid inference uses amortized inference for auxiliary variables and continuous-discrete Bayesian filtering for states.",
+     "summary": "Graphical model with predict and Kalman update equations; speech continues to the training objective, a stable implementation and results on slides not captured.",
+     "devices": []
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "results",
+     "headline": "On Pymunk Pong the model forecasts high-dimensional dynamics well beyond the training range.",
+     "summary": "Ground-truth versus predicted frames and an earth mover's distance plot over time against baselines; speech ends with takeaways.",
+     "devices": []
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "closing",
+     "headline": "The talk ends with a poster pointer, email and code QR.",
+     "summary": "Contact slide with QR code for the code.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  }
+ ]
+}

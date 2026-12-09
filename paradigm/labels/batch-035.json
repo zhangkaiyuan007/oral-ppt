@@ -1,0 +1,1457 @@
+{
+ "decks": [
+  {
+   "talk_id": "icml2026-oral-71040",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Opens with the motivation that physical fields must be reconstructed from sparse sensors, ending in a 'fundamental mismatch' callout.",
+   "takeaway": "Treating sensor locations as actions chosen by an RL policy inside a latent world model lets LASER adapt sensing online and reconstruct fields far more accurately than static layouts.",
+   "topics": [
+    "active sensing",
+    "field reconstruction",
+    "world models",
+    "reinforcement learning",
+    "scientific machine learning"
+   ],
+   "n_slides": 15,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "LASER learns active sensing for continuum field reconstruction.",
+     "summary": "Title slide with authors and affiliations; speaker introduces himself and the paper.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Sparse discrete measurements leave continuous physical fields only partially observable.",
+     "summary": "Motivation slide on the importance of field reconstruction and the sparse-sensing constraint, with a final red callout on the mismatch between continuous dynamics and sparse observations.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Field reconstruction and sensor placement form a twofold problem, and placement strongly determines accuracy.",
+     "summary": "Two-panel slide defining the forward reconstruction and inverse placement problems, then adds a key observation with random vs optimized placement figures from prior work.",
+     "devices": [
+      "progressive_build",
+      "parallel_columns",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Existing joint sensing-reconstruction methods use static offline layouts that cannot adapt to instance-specific dynamics.",
+     "summary": "Bulleted limitations with pasted architecture figures of AROMA and PhySense.",
+     "devices": [
+      "paper_figure_paste",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 9,
+     "role": "overview",
+     "headline": "LASER closes the loop between an agent that moves sensors and a world model that predicts the field and gives reward.",
+     "summary": "Closed-loop overview diagram built up with the three components and the reframing of sensor locations as controllable actions.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 13,
+     "role": "method",
+     "headline": "Active sensing is formulated as a POMDP whose policy conditions on current observations and the world model's predicted latent state.",
+     "summary": "Graphical model of the latent world model and POMDP with a red box moving down the bullet list (observation, prediction, action, reward, policy).",
+     "devices": [
+      "moving_highlight",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 15,
+     "role": "method",
+     "headline": "An encoder, latent transition model and decoder form the latent world model that serves as surrogate environment.",
+     "summary": "World-model architecture with numbered components; the relevant part is boxed on the second click.",
+     "devices": [
+      "moving_highlight",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "method",
+     "headline": "The policy is trained in imagination with GRPO plus dynamic group filtering and multi-step predictive rewards.",
+     "summary": "Algorithm box, key-insight panel and GRPO enhancements on one dense slide.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 18,
+     "role": "setup",
+     "headline": "LASER is compared with DiffusionPDE, AROMA and PhySense on reconstruction fidelity under sparsity.",
+     "summary": "Baseline list followed by the key evaluation question in red.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 22,
+     "role": "results",
+     "headline": "LASER beats all baselines on every dataset and budget, with the gap widening as sensors get fewer.",
+     "summary": "Full results table with red boxes moving across rows for active vs static methods and the low-sensor regime.",
+     "devices": [
+      "moving_highlight",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 25,
+     "role": "ablation",
+     "headline": "Dynamic group filtering and a longer predictive reward horizon both reduce reconstruction error.",
+     "summary": "Two ablation tables with callout boxes stating the verdict for each component.",
+     "devices": [
+      "takeaway_line",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "results",
+     "headline": "Iterative co-training helps on SST, and learned sensing beats heuristic placement by 10-100x under extreme sparsity.",
+     "summary": "Two small tables with verdict boxes, contrasting reactive heuristics (cross) with proactive sensing (check).",
+     "devices": [
+      "takeaway_line",
+      "problem_solution_pair"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "qualitative",
+     "headline": "LASER yields lower reconstruction error, especially where fields change rapidly.",
+     "summary": "Grid of reconstructions and error maps for DiffusionPDE, PhySense and LASER with boxed regions.",
+     "devices": [
+      "qualitative_grid",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "demo",
+     "headline": "Learned sensor trajectories converge toward regions of high gradient and rapid dynamics.",
+     "summary": "Video of sensors moving over the evolving field.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "recap",
+     "headline": "LASER proactively navigates sensors toward informative regions and outperforms prior sparse reconstruction methods.",
+     "summary": "Takeaway bullets with oral/poster info and a QR code.",
+     "devices": [
+      "qr_link",
+      "keyword_color"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2026-oral-71047",
+   "contribution": "empirical_study",
+   "contribution_secondary": "benchmark_dataset",
+   "archetype": "empirical_study",
+   "archetype_secondary": "diagnosis_then_fix",
+   "hook": "Shows a VLM writing 'wait, let me check the figure again' mid-reasoning and asks whether it actually looks.",
+   "takeaway": "VLMs say they re-examine the image but do not: a swapped image goes unnoticed, which is a failure of control rather than capacity and can be partly recovered by a user turn or attention amplification.",
+   "topics": [
+    "vision-language models",
+    "multimodal reasoning",
+    "visual grounding",
+    "evaluation",
+    "chain of thought"
+   ],
+   "n_slides": 15,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Are VLMs seeing or just saying when they re-examine images?",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Nobody has checked whether a VLM's 'check the figure again' triggers real visual re-examination.",
+     "summary": "Example reasoning chain with the self-check phrase; second click adds the red central question.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "example",
+     "headline": "Each test instance pairs two near-identical images whose key detail changes the correct answer.",
+     "summary": "A geometry question shown with image A and image B differing in one angle, to be reused in the protocol.",
+     "devices": [
+      "running_example",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 7,
+     "role": "method",
+     "headline": "VisualSwap swaps the image after the model's reasoning and checks whether the answer updates.",
+     "summary": "Protocol diagram built in stages: standard inference, reflection prompt with image swap, then the 'just saying' vs 'actually seeing' outcomes.",
+     "devices": [
+      "progressive_build",
+      "running_example",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "method",
+     "headline": "A large drop from base to probe accuracy signals that re-examination ignores the current image.",
+     "summary": "Definitions of base accuracy, probe accuracy and the degradation Delta, ending with a boxed interpretation.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "VS-Bench follows three design rules and draws 800 image pairs from four math-visual sources.",
+     "summary": "Design principles and data sources in two columns.",
+     "devices": [
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "method",
+     "headline": "Pairs are built with human-in-the-loop editing and verified to be visually similar yet semantically distinct.",
+     "summary": "Annotation steps and a CLIP/SSIM/LPIPS quality table with a verdict box.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 15,
+     "role": "results",
+     "headline": "All models fail to detect the swap, thinking models fail more, and scale does not help.",
+     "summary": "One grouped bar chart revisited with dimming and an arrow for model size, each finding in a red line under it, ending with a callout that VLMs say rather than see.",
+     "devices": [
+      "moving_highlight",
+      "spotlight_dim",
+      "takeaway_line",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "analysis",
+     "headline": "The failure is not explained by difficulty, similarity, reasoning length or prompt wording; models anchor to old reasoning.",
+     "summary": "Four boxes ruling out confounds plus a red 'smoking gun' bar.",
+     "devices": [
+      "keyword_color",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 19,
+     "role": "results",
+     "headline": "An explicit user instruction to re-check restores most of the lost accuracy, so the ability is there.",
+     "summary": "Multi-turn setting diagram built from the earlier protocol, then a bar chart of recovery with a red-highlighted conclusion.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "analysis",
+     "headline": "Self-reflection barely moves visual attention, while a user instruction causes a clear attention surge.",
+     "summary": "Attention-over-decoding plots for probe and multi-turn settings across layers.",
+     "devices": [
+      "small_multiples",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "results",
+     "headline": "Doubling attention to image tokens partially restores grounding without training.",
+     "summary": "Bar chart of base, probe and amplified accuracy with a red takeaway line.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "recap",
+     "headline": "VLMs say but do not see; it is a failure of control, not capability, and grounding can be recovered.",
+     "summary": "Three numbered conclusions, a 'why it matters' bar and a QR code.",
+     "devices": [
+      "qr_link",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "closing",
+     "headline": "Thank you.",
+     "summary": "Title banner repeated with thanks.",
+     "devices": []
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame while the chair asks a question.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2026-oral-71048",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Opens with a video of subtitle removal examples, original next to target result.",
+   "takeaway": "A two-stage training scheme lets a LoRA-tuned video diffusion model remove burned-in subtitles end to end without any masks at inference.",
+   "topics": [
+    "video inpainting",
+    "subtitle removal",
+    "diffusion models",
+    "video editing"
+   ],
+   "n_slides": 11,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "CLEAR performs mask-free adaptive video subtitle removal.",
+     "summary": "Title slide with authors.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Video subtitle removal must strip burned-in text, restore the background and stay temporally consistent.",
+     "summary": "Video of three examples with the original on the left and the desired result on the right.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Existing inpainting-based methods depend on masks from annotation and external detectors, which is costly and error-prone.",
+     "summary": "Left column lists limitations of existing methods; right column shows CLEAR's two-stage training and mask-free inference pipeline.",
+     "devices": [
+      "side_by_side",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "method",
+     "headline": "Stage I learns a subtitle prior self-supervised from pixel-difference pseudo-masks and disentangled dual encoders.",
+     "summary": "Equations for pseudo-labels, dual encoders, orthogonality and adversarial losses.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "method",
+     "headline": "Stage II predicts continuous weight maps that emphasise subtitle regions and hard-to-restore areas.",
+     "summary": "Weighting equation with underbraced terms next to predicted weight maps.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "Three context losses jointly train the weight head and LoRA so no prior is needed at inference.",
+     "summary": "Four loss equations on one slide.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "results",
+     "headline": "CLEAR outperforms video inpainting baselines on Chinese subtitle data in metrics and visual quality.",
+     "summary": "Results table above a grid of frames from each method.",
+     "devices": [
+      "paper_table_paste",
+      "qualitative_grid"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "qualitative",
+     "headline": "Trained only on Chinese, CLEAR removes subtitles in six other languages zero-shot.",
+     "summary": "Grid of input and output frames per language.",
+     "devices": [
+      "qualitative_grid"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "closing",
+     "headline": "Demos, code and models are open-sourced.",
+     "summary": "GitHub link and thank-you.",
+     "devices": []
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame with Q&A speech.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2026-oral-71049",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "archetype_secondary": "problem_gap_fix",
+   "hook": "A video montage of impressive generated videos ending with a coin that fails to spin, then the claim that training data is treated as a black box.",
+   "takeaway": "Motion-weighted, efficiently projected gradient attribution identifies which training clips shape generated motion, and fine-tuning on the top 10% beats full-data fine-tuning.",
+   "topics": [
+    "video generation",
+    "data attribution",
+    "influence functions",
+    "data curation",
+    "motion"
+   ],
+   "n_slides": 27,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "MOTIVE attributes motion in video generation to training data.",
+     "summary": "Title with author photos and project link/QR.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "hook",
+     "headline": "Video models can generate almost anything, yet we do not know which training data teaches them motion.",
+     "summary": "Video montage of generated clips, ending with a coin that does not spin.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "contributions",
+     "headline": "MOTIVE scores which training clips help or hurt a target motion, and fine-tuning on them improves motion.",
+     "summary": "Overview video showing a floating-cube query, positively and negatively influential clips and the improved result.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "question",
+     "headline": "Which training data influences the motion in generated videos?",
+     "summary": "The research question set large on its own slide.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "context",
+     "headline": "Motion captures the temporal dynamics of a scene and how objects interact over time.",
+     "summary": "Short video illustrating motion in videos.",
+     "devices": []
+    },
+    {
+     "page_start": 7,
+     "page_end": 11,
+     "role": "context",
+     "headline": "Data attribution measures how removing a training sample changes the model's loss on a target.",
+     "summary": "Background slide built up from the definition of influence to the loss-difference equation with labelled terms.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 15,
+     "role": "context",
+     "headline": "Leave-one-out is infeasible, so influence functions and Hessian-free TracIn approximate it with gradients.",
+     "summary": "Same layout reused to show LOO, the influence function and TracIn's gradient-similarity form.",
+     "devices": [
+      "recurring_motif",
+      "equation_annotation",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "gap",
+     "headline": "Attributing motion is hard because appearance and motion are entangled and naive influence does not scale.",
+     "summary": "Video example of clips with similar appearance but different motion, narrated with the two challenges.",
+     "devices": []
+    },
+    {
+     "page_start": 17,
+     "page_end": 18,
+     "role": "contributions",
+     "headline": "MOTIVE is a scalable, gradient-based, motion-centric attribution framework with two components.",
+     "summary": "Introduction statement followed by two boxes: motion attribution and efficient gradient computation.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 22,
+     "role": "method",
+     "headline": "Motion-magnitude patches from a tracker weight the flow-matching loss to give motion-aware gradients.",
+     "summary": "Tracker video, then a pipeline whose numbered steps are highlighted one at a time.",
+     "devices": [
+      "step_synced_diagram",
+      "progressive_build",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "signpost",
+     "headline": "The motion attribution component is done; efficient computation comes next.",
+     "summary": "The two component boxes with the first one ticked and filled.",
+     "devices": [
+      "checklist_callback"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 26,
+     "role": "gap",
+     "headline": "Computing, storing and comparing full gradients is too expensive at scale.",
+     "summary": "Two cost panels for computing and comparing gradients, each highlighted in turn.",
+     "devices": [
+      "moving_highlight",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "signpost",
+     "headline": "The second component, efficient gradient computation, is next.",
+     "summary": "Both component boxes now filled.",
+     "devices": [
+      "checklist_callback"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 31,
+     "role": "method",
+     "headline": "A single shared timestep/noise estimator and Fastfood projections make gradients cheap to compute and compare.",
+     "summary": "Gradient computation diagram with parts highlighted as the estimator and projection equations are added.",
+     "devices": [
+      "moving_highlight",
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 32,
+     "role": "method",
+     "headline": "Influence is the dot product of projected motion gradients, giving a motion ranking of training data.",
+     "summary": "Influence matrix to ranking diagram with the boxed influence formula.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 33,
+     "role": "qualitative",
+     "headline": "For a floating-cube query, fluid low-gravity clips rank as positive and stylised cartoons as negative.",
+     "summary": "Video of top positive and negative influential training samples.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 35,
+     "role": "method",
+     "headline": "The top 10% most influential clips are selected for fine-tuning.",
+     "summary": "Positive and negative sample boxes, then the negatives dimmed and the top 10% marked.",
+     "devices": [
+      "spotlight_dim",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 36,
+     "role": "qualitative",
+     "headline": "Fine-tuning on MOTIVE-selected data produces physically convincing motion where base and random selection fail.",
+     "summary": "Side-by-side videos for spinning coin, falling ball, sliding and compressing queries.",
+     "devices": [
+      "video_grid"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 40,
+     "role": "results",
+     "headline": "MOTIVE raises VBench dynamic degree to 47.6, beating full fine-tuning, other selection methods and its own no-mask variant.",
+     "summary": "Heat-coloured table built row group by row group, ending with the dynamic-degree column boxed.",
+     "devices": [
+      "progressive_build",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 41,
+     "page_end": 41,
+     "role": "results",
+     "headline": "Humans prefer MOTIVE's videos over the base model 74.1% of the time.",
+     "summary": "Stacked win-rate bars against base, random, full fine-tuning and the no-mask variant.",
+     "devices": []
+    },
+    {
+     "page_start": 42,
+     "page_end": 42,
+     "role": "results",
+     "headline": "Ten percent of carefully selected data can match or exceed full-dataset performance.",
+     "summary": "Verdict sentence over the dimmed results table.",
+     "devices": [
+      "spotlight_dim",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 43,
+     "page_end": 45,
+     "role": "recap",
+     "headline": "MOTIVE gives a scalable way to attribute motion and curate data that improves motion quality.",
+     "summary": "Summary banner, then team photos and poster information added.",
+     "devices": [
+      "progressive_build",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 46,
+     "page_end": 46,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame while questions are answered.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2026-oral-71050",
+   "contribution": "system",
+   "contribution_secondary": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "'Shoot for a second, retouch for two hours': photo editing is the time-consuming part of the workflow.",
+   "takeaway": "Treating photo editing as a closed-loop search, with perception, MCTS planning, tool routing and a learned aesthetic evaluator, lets an agent improve photos autonomously while preserving content.",
+   "topics": [
+    "image editing",
+    "agents",
+    "vision-language models",
+    "aesthetics",
+    "planning"
+   ],
+   "n_slides": 22,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "PhotoAgent plans exploratory aesthetic edits with large vision models.",
+     "summary": "Title slide with author photos and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "hook",
+     "headline": "Taking a photo takes a second, but retouching it takes hours.",
+     "summary": "Three-image strip shoot, edit, distribute with a boxed slogan.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Many powerful AI editing tools exist, but they are only tools that someone must direct.",
+     "summary": "Logo cloud of editing models next to a photo of kitchen tools.",
+     "devices": []
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Users lack the expertise, iteration and time to drive editing tools well.",
+     "summary": "Cartoon panels for expertise barrier, algorithm selection and interaction complexity next to frustrated faces.",
+     "devices": [
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 8,
+     "role": "gap",
+     "headline": "Given 'make this more beautiful', state-of-the-art models alter the subject or add stylised artifacts.",
+     "summary": "A pigeon photo edited by Nano-Banana and Grok, with notes on their problems, then PhotoAgent's result added.",
+     "devices": [
+      "progressive_build",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 10,
+     "role": "insight",
+     "headline": "Editing is a sequential search with rendering feedback, not a one-shot mapping.",
+     "summary": "Step-by-step edit chain with evaluation after each step and a feedback loop arrow.",
+     "devices": [
+      "progressive_build",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "overview",
+     "headline": "PhotoAgent loops through perception, planning, execution and evaluation.",
+     "summary": "Cartoon agent loop, then the full detailed architecture diagram with a red tagline.",
+     "devices": [
+      "metaphor_figure",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 14,
+     "role": "method",
+     "headline": "A VLM perceiver recognises the scene and proposes an action space from adjustments to semantic edits.",
+     "summary": "Overview diagram dimmed except the perceiver, with bullets.",
+     "devices": [
+      "spotlight_dim",
+      "recurring_motif",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "method",
+     "headline": "Editing strategies adapt to the scene type.",
+     "summary": "Grid of six scene categories with before/after examples.",
+     "devices": [
+      "small_multiples",
+      "before_after"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 19,
+     "role": "method",
+     "headline": "An MCTS planner simulates edit trajectories at low resolution to avoid greedy local optima and cut time from 20s to 8s.",
+     "summary": "Planner region of the diagram brought out step by step alongside bullets on greedy vs MCTS and top-K re-evaluation.",
+     "devices": [
+      "spotlight_dim",
+      "progressive_build",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 21,
+     "role": "method",
+     "headline": "The executor picks tools by benchmark and runs two candidate editors in parallel, keeping the better output.",
+     "summary": "Executor part of the diagram highlighted next to step bullets.",
+     "devices": [
+      "spotlight_dim",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "method",
+     "headline": "An evaluator scores aesthetics and content preservation to accept, revise or reject each edit.",
+     "summary": "Evaluator diagram part with bulleted rules and composite score.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 24,
+     "role": "method",
+     "headline": "A cleaned UGC photo dataset trains a GRPO-based reward model for the evaluator.",
+     "summary": "Dataset construction pipeline, then the reward-model training row highlighted.",
+     "devices": [
+      "spotlight_dim",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "method",
+     "headline": "A memory of edit history prevents conflicting adjustments.",
+     "summary": "Bullet with a cartoon memory illustration.",
+     "devices": [
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "qualitative",
+     "headline": "PhotoAgent delivers stronger aesthetic enhancement than other editors while preserving the scene.",
+     "summary": "Bullets next to a grid of a silhouette photo edited by several methods.",
+     "devices": [
+      "qualitative_grid"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 28,
+     "role": "qualitative",
+     "headline": "The agent blurs distracting backgrounds or removes people while keeping structure intact.",
+     "summary": "Before/after pairs of a speaker and a spiral staircase.",
+     "devices": [
+      "before_after"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 31,
+     "role": "analysis",
+     "headline": "The agent decomposes editing into global then local steps that build on each other.",
+     "summary": "Intermediate images of a tower photo revealed step by step.",
+     "devices": [
+      "progressive_build",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 32,
+     "role": "extension",
+     "headline": "The framework also follows abstract user style prompts for personalised edits.",
+     "summary": "Input photo and three outputs for different mood prompts.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 33,
+     "role": "outlook",
+     "headline": "Next-generation editing agents should self-improve, plan longer and edit more precisely.",
+     "summary": "Illustrations of future directions with thanks and a project QR code.",
+     "devices": [
+      "qr_link",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 34,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame with Q&A speech.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2026-oral-71071",
+   "contribution": "method",
+   "contribution_secondary": "theory",
+   "archetype": "contribution_walkthrough",
+   "archetype_secondary": "question_driven",
+   "hook": "Starts with a quick primer on reinforcement learning and points to the gap that even mountain car has no known optimal solution.",
+   "takeaway": "Mountain car's optimal policy is nearly trivial yet standard agents miss it by a tenfold regret, and Chebyshev polynomial policies close much of that gap as a drop-in replacement for MLPs.",
+   "topics": [
+    "reinforcement learning",
+    "control",
+    "policy parameterization",
+    "optimal control",
+    "sim-to-real"
+   ],
+   "n_slides": 11,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Chebyshev policies and the mountain car problem.",
+     "summary": "Title slide with authors, affiliations and sponsor logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "RL maximises return over policies, but theory lacks optimality results even for simple benchmarks.",
+     "summary": "Agent-environment diagram, example environments and a list of real-world challenges and theory gaps.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "contributions",
+     "headline": "The paper solves mountain car to optimality, introduces Chebyshev policies and shows they beat neural policies.",
+     "summary": "Three numbered columns for the contributions, doubling as outline.",
+     "devices": [
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Mountain car is restated as a continuous-time optimal control problem with a nonlinear ODE.",
+     "summary": "Problem description with a plot of the hill and the formal objective and constraints.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "method",
+     "headline": "An action-field reformulation yields an optimal policy proportional to velocity, with a two-phase solution under the wall constraint.",
+     "summary": "Three numbered steps of the derivation with the final optimal policy boxed.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "method",
+     "headline": "Multivariate Chebyshev polynomials give a universal, numerically efficient policy class used in place of MLPs.",
+     "summary": "Left: the optimal policy scores near 100 while SOTA agents lose tenfold more, plus an open question; right: construction of Chebyshev policies.",
+     "devices": [
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "results",
+     "headline": "Chebyshev policies improve regret for every RL algorithm on mountain car.",
+     "summary": "Question title over a mean-return table, bullets and a question band about what happens under the hood.",
+     "devices": [
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "analysis",
+     "headline": "Chebyshev policies are stable across starts and close to the analytic policy, while neural ARS degrades to bang-bang control.",
+     "summary": "Return vs starting-point plot and policy heatmaps with trajectories.",
+     "devices": [
+      "question_slide",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "results",
+     "headline": "Chebyshev policies generalise to pendulum and a real helicopter, retaining performance in sim-to-real.",
+     "summary": "Environment icons over a return table with bullet notes.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "recap",
+     "headline": "Mountain car is solved optimally and Chebyshev policies outperform MLPs, but scale exponentially with state dimension.",
+     "summary": "Takeaway bullets with QR code and boxes for open question, missing piece and follow-up.",
+     "devices": [
+      "qr_link",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "closing",
+     "headline": "Title slide shown again during questions.",
+     "summary": "Title slide repeated while Q&A runs.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2026-oral-71072",
+   "contribution": "method",
+   "archetype": "diagnosis_then_fix",
+   "archetype_secondary": "problem_gap_fix",
+   "hook": "A provocative question: are we optimizing the right objective in reinforcement learning?",
+   "takeaway": "Policy-gradient RL silently drops the log of maximum likelihood, and normalising the advantage by the pass rate (MaxRL) restores it, improving with compute and pass@k.",
+   "topics": [
+    "reinforcement learning",
+    "llm reasoning",
+    "maximum likelihood",
+    "policy gradient"
+   ],
+   "n_slides": 15,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Maximum Likelihood Reinforcement Learning.",
+     "summary": "Title slide with author photos and the question as subtitle.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "hook",
+     "headline": "Are we maximizing the right objective in RL for foundation models?",
+     "summary": "Question title over images of math reasoning, program synthesis and agentic tasks.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 6,
+     "role": "context",
+     "headline": "Reasoning tasks have binary terminal rewards, so maximizing expected return equals maximizing success probability.",
+     "summary": "Input, sampled attempts and binary rewards built up, ending with the RL objective.",
+     "devices": [
+      "progressive_build",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 10,
+     "role": "insight",
+     "headline": "LLM reasoning and image classification are the same problem, yet one uses maximum likelihood and the other RL.",
+     "summary": "Two parallel rows (LLM reasoning, image classification) built up to their distributions over outputs and their optimization principles.",
+     "devices": [
+      "progressive_build",
+      "side_by_side",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 13,
+     "role": "motivating_evidence",
+     "headline": "On ImageNet, REINFORCE fails to improve even with heavy tuning while maximum likelihood climbs.",
+     "summary": "Validation curve for maximum likelihood, then the flat REINFORCE curve with a callout, ending with the question of the culprit.",
+     "devices": [
+      "progressive_build",
+      "chart_annotation",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 18,
+     "role": "gap",
+     "headline": "Moving from backprop to policy gradients silently changes the objective by dropping the log.",
+     "summary": "Pass rate definition, then the two objectives side by side, a red conclusion line and a 'This work' band.",
+     "devices": [
+      "progressive_build",
+      "side_by_side",
+      "takeaway_line",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 20,
+     "role": "method",
+     "headline": "MaxRL only changes the advantage, normalising the REINFORCE advantage by the pass rate.",
+     "summary": "Policy-gradient formula with the REINFORCE advantage, then the MaxRL advantage added in a highlighted box.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 24,
+     "role": "method",
+     "headline": "With N rollouts MaxRL optimizes the first N terms of the likelihood's pass@k expansion, unlike REINFORCE's first term.",
+     "summary": "Harmonic expansion of log pass rate with underbraces added for REINFORCE, MaxRL and maximum likelihood, ending with key findings.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 26,
+     "role": "setup",
+     "headline": "MaxRL is studied in four regimes from ImageNet to large-scale reasoning.",
+     "summary": "Contrast of what more rollouts buy for REINFORCE vs MaxRL, then four experiment cards.",
+     "devices": [
+      "progressive_build",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 29,
+     "role": "results",
+     "headline": "On ImageNet, MaxRL approaches the cross-entropy curve as rollouts increase.",
+     "summary": "Learning curves revealed with 16, 128 and 1024 rollouts, ending with a takeaway bar.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "results",
+     "headline": "In infinite-data maze navigation, MaxRL gains more as compute grows.",
+     "summary": "Maze image and log-scale scaling plots for pass@1 and pass@1024.",
+     "devices": []
+    },
+    {
+     "page_start": 31,
+     "page_end": 31,
+     "role": "results",
+     "headline": "With scarce data, MaxRL overtakes GRPO in pass@1 and keeps pass@128 above the base model.",
+     "summary": "Example problem and two training curves over epochs.",
+     "devices": []
+    },
+    {
+     "page_start": 32,
+     "page_end": 33,
+     "role": "results",
+     "headline": "On Qwen3-4B math reasoning, MaxRL's pass@k gap widens with k, up to 19x test-time efficiency.",
+     "summary": "Four pass@k panels with efficiency labels, then a takeaway bar.",
+     "devices": [
+      "small_multiples",
+      "chart_annotation",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 34,
+     "role": "recap",
+     "headline": "Maximum likelihood is a principled objective for RL training.",
+     "summary": "Takeaway sentence with thanks and QR code.",
+     "devices": [
+      "assertion_title",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 35,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame with Q&A speech.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2026-oral-71073",
+   "contribution": "theory",
+   "archetype": "theory_first",
+   "hook": "States straight away that the work characterizes the minimax regret for RL with delayed state observations.",
+   "takeaway": "The minimax regret for delayed-observation MDPs is H*sqrt(DSAK): an extra sqrt(D) factor that a structured augmented-MDP UCBVI achieves and a new hard instance shows is necessary.",
+   "topics": [
+    "reinforcement learning theory",
+    "delayed observations",
+    "regret bounds",
+    "markov decision processes"
+   ],
+   "n_slides": 18,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Minimax optimal strategy for delayed observations in online RL.",
+     "summary": "Plain title slide.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "With delayed observations the agent must plan actions before seeing the current state.",
+     "summary": "Standard RL chain, then the delayed chain with unknown states and a red key-difficulty line.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "context",
+     "headline": "The delayed MDP is defined and the goal is to minimize cumulative regret against the delayed optimum.",
+     "summary": "Formal problem setting with the regret objective and the convergence question.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "context",
+     "headline": "The paper's results hold for stochastic, state-action-dependent delays, but the talk uses constant delay.",
+     "summary": "Definition of the stochastic delayed MDP.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "contributions",
+     "headline": "Matching upper and lower bounds show the minimax regret is H*sqrt(DSAK).",
+     "summary": "Bound comparison table with prior work and the no-delay case, this work in green, plus a green summary line.",
+     "devices": [
+      "field_map",
+      "table_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "overview",
+     "headline": "The upper-bound algorithm combines MDP augmentation with UCB optimism.",
+     "summary": "Two bullets naming the two main ideas.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "gap",
+     "headline": "Augmenting the state with the action queue removes the delay but makes the state space exponential in D.",
+     "summary": "Augmented MDP construction, then a red issue line about exponential regret.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "Only the base transition is unknown, so the augmented MDP has as many parameters as the base MDP.",
+     "summary": "Structural property with colour-coded state components and a green conclusion.",
+     "devices": [
+      "keyword_color",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "method",
+     "headline": "UCBVI on base-MDP estimates with a sqrt(D)-inflated confidence radius gives efficient optimism.",
+     "summary": "Algorithm bullets and the Q-update with underbraced estimation and bonus terms.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "theory",
+     "headline": "The algorithm achieves regret H*sqrt(DSAK), improving prior bounds by H^1.5 D^2.",
+     "summary": "Boxed theorem with explanatory bullets.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "theory",
+     "headline": "With a known small branching factor B, the sqrt(D) factor becomes sqrt(min(D,B)).",
+     "summary": "Branching-factor definition and a boxed theorem.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "gap",
+     "headline": "Showing that delay slows learning is non-trivial because no data is lost and standard hard instances have small B.",
+     "summary": "Three red bullets listing the obstacles to the lower bound.",
+     "devices": [
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "method",
+     "headline": "A tree-plus-chains hard instance forces the learner to plan blind action sequences.",
+     "summary": "Diagram of the CodeMDP hard instance.",
+     "devices": []
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "theory",
+     "headline": "Any algorithm suffers regret Omega(H*sqrt(min(D,B)SAK)), the first proof that longer delays raise regret.",
+     "summary": "Boxed informal lower-bound theorem with green bullets.",
+     "devices": [
+      "boxed_formula",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "theory",
+     "headline": "The hard instance encodes l1-norm estimation, whose sample complexity scales with dimension.",
+     "summary": "Boxed proposition and one bullet linking it to the lower bound.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "recap",
+     "headline": "The minimax regret is H*sqrt(DSAK) and the sqrt(D) factor is necessary.",
+     "summary": "Three takeaway bullets.",
+     "devices": [
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame while a question is asked.",
+     "devices": []
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "backup",
+     "headline": "Problem setting slide revisited to answer a Q&A question.",
+     "summary": "The delayed-MDP setting slide shown again during Q&A.",
+     "devices": []
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame with continued Q&A.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

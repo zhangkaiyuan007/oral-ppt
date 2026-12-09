@@ -1,0 +1,1442 @@
+{
+ "decks": [
+  {
+   "talk_id": "neurips2024-oral-98004",
+   "contribution": "method",
+   "archetype": "diagnosis_then_fix",
+   "hook": "Data is the oxygen of pretraining, and the field already filters noisy corpora at document and line level.",
+   "takeaway": "Not all tokens are equal: training only on the tokens with high excess loss over a reference model makes pretraining more data-efficient.",
+   "topics": [
+    "language model pretraining",
+    "data selection",
+    "token-level loss",
+    "math reasoning"
+   ],
+   "n_slides": 19,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Not All Tokens Are What You Need for Pretraining.",
+     "summary": "Title slide with affiliations; the presenter introduces himself and the student authors.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Pretraining corpora are noisy and are cleaned by filtering at document level.",
+     "summary": "A pretraining corpus diagram with noisy documents; the speaker says data quality matters and filtering is the main tool.",
+     "devices": [
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Document- and line-level filtering is not fine-grained enough.",
+     "summary": "Line-level filtering is shown on the example sentence; the speaker says this is still not fine-grained enough.",
+     "devices": [
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "Causal LM training treats every token alike, although some tokens are noise and others are highly uncertain.",
+     "summary": "Using one example sentence fed through causal language modeling, the speaker contrasts how humans read selectively and marks noisy tokens (date, name) and uncertain tokens (35, 12) in red.",
+     "devices": [
+      "progressive_build",
+      "annotated_image",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 10,
+     "role": "motivating_evidence",
+     "headline": "Tracking per-token loss every 1B tokens classifies tokens into four loss-trajectory types.",
+     "summary": "Setup of the authors' study: TinyLlama-1B on 15B OpenWebMath tokens, per-token loss fitted over checkpoints and classified into H->H, L->H, H->L, L->L.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "motivating_evidence",
+     "headline": "Only 26% of tokens show decreasing loss during pretraining; the rest stay flat or even rise.",
+     "summary": "Loss curves for the four token types with their proportions; the speaker expresses surprise that most tokens do not improve.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "motivating_evidence",
+     "headline": "Many tokens' losses fluctuate and resist convergence throughout training.",
+     "summary": "Example loss curves of individual L->L and H->H tokens show strong fluctuation, motivating a dynamic token selection.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "insight",
+     "headline": "Forward all tokens but backpropagate only through the top-k useful tokens in each batch.",
+     "summary": "The example sentence goes through 'Selective Language Modeling' with check marks and crosses on tokens; the speaker explains selecting the top 60% of tokens per batch.",
+     "devices": [
+      "question_slide",
+      "running_example",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "method",
+     "headline": "SLM scores tokens by excess loss over a reference model trained on high-quality data and trains only on the top-k% tokens.",
+     "summary": "Three-step pipeline (train reference model, score tokens, train with selected tokens) with color-coded equations for token scoring, selection and the SLM loss.",
+     "devices": [
+      "equation_annotation",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "results",
+     "headline": "SLM reaches baseline few-shot math accuracy 5-10x faster and ends 16% higher at 1B and 7B.",
+     "summary": "Two accuracy-vs-tokens curves for 1B and 7B models with arrows marking speed-up and final gain.",
+     "devices": [
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "results",
+     "headline": "Continual pretraining with SLM consistently improves math benchmarks for 1B and 7B models.",
+     "summary": "Large results table on math benchmarks with the SLM rows boxed, alongside the experimental setup.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "results",
+     "headline": "Selective training also improves SFT on math.",
+     "summary": "SFT results table for SLM-pretrained models compared with prior models.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "results",
+     "headline": "SLM also gives about 6% average improvement on general-domain benchmarks.",
+     "summary": "Bar charts across general benchmarks with gains annotated above bars.",
+     "devices": [
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 20,
+     "role": "results",
+     "headline": "SLM still helps without a high-quality corpus by using a self-reference model.",
+     "summary": "The speaker poses what happens without high-quality data, describes using the fully trained model or earlier checkpoints as reference, then shows a table where self-reference SLM beats the baseline.",
+     "devices": [
+      "question_slide",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "recap",
+     "headline": "Not all tokens are equal, and SLM improves data efficiency in pretraining and beyond.",
+     "summary": "Three summary bullets: token inequality, SLM's data efficiency, applicability to fine-tuning and alignment.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "outlook",
+     "headline": "Since compute grows faster than data, token-level techniques for data efficiency are a promising direction.",
+     "summary": "Titled 'Summary: A Higher View'; the speaker discusses the data bottleneck, related work on using data better, and the potential of token-level methods to mimic how humans read.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "closing",
+     "headline": "Thank you; find us at the poster.",
+     "summary": "Thank-you slide with poster location, workshop talk, GitHub, model and email links.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "non_content",
+     "headline": "NeurIPS venue bumper.",
+     "summary": "Venue bumper frame.",
+     "devices": []
+    },
+    {
+     "page_start": 25,
+     "page_end": 26,
+     "role": "backup",
+     "headline": "Answers in Q&A refer back to the SLM equations and the self-reference setup.",
+     "summary": "During Q&A the method and self-reference slides are revisited to answer questions on the scoring function and compute cost.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2024-oral-98016",
+   "contribution": "benchmark_dataset",
+   "contribution_secondary": "empirical_study",
+   "archetype": "artifact_tour",
+   "hook": "Machine learning models need orders of magnitude more language data than children receive (the data gap).",
+   "takeaway": "DevBench evaluates vision-language models against child and adult response distributions across lexicon, grammar and semantics, showing better models look more adult-like but still differ in handling ambiguity.",
+   "topics": [
+    "benchmark",
+    "language acquisition",
+    "vision-language models",
+    "cognitive science",
+    "model-human similarity"
+   ],
+   "n_slides": 20,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "DevBench: a multimodal developmental benchmark for language learning.",
+     "summary": "Title slide over a photo; the speaker frames the talk around benchmarking language learning differently.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Models need orders of magnitude more language input than humans receive.",
+     "summary": "Plot of words of language input by age with Chinchilla and GPT-3 far above human bounds.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Recent work studies small language models trained on developmentally plausible data.",
+     "summary": "Pasted paper headers of BabyBERTa, the BabyLM Challenge and a single-child grounded learning paper.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 8,
+     "role": "gap",
+     "headline": "Current evaluations are adult-level, ad hoc, have little task similarity with humans and are unimodal.",
+     "summary": "Under the question 'Do we really need another benchmark?' bullets build up how models are assessed now and what is missing.",
+     "devices": [
+      "question_slide",
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "question",
+     "headline": "A developmental benchmark should give dynamic range, direct child comparison, developmental analyses and multiple linguistic levels.",
+     "summary": "A list of four requirements/benefits for constructing a developmental benchmark.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 12,
+     "role": "method",
+     "headline": "DevBench covers lexicon, grammar and semantics across ages from infancy to adulthood, unlike prior adult-only work.",
+     "summary": "An age-axis chart lists the seven tasks; prior work is shaded at adult, then coloured bars show each task's age coverage.",
+     "devices": [
+      "progressive_build",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "method",
+     "headline": "DevBench comprises seven lexical, grammatical and semantic tasks with child and adult response data.",
+     "summary": "Grid of task examples colour-coded by domain with age ranges and response types.",
+     "devices": [
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 17,
+     "role": "method",
+     "headline": "DevBench scores models by the similarity of their response distribution to humans, not by accuracy.",
+     "summary": "Cartoon bar charts of a human and a model response distribution are overlaid and compared with KL divergence.",
+     "devices": [
+      "progressive_build",
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 21,
+     "role": "results",
+     "headline": "No single model dominates, and models remain far from human-to-human similarity on several tasks.",
+     "summary": "The full benchmark table is shown with successive highlights on OpenCLIP and on the human reference row.",
+     "devices": [
+      "moving_highlight",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "signpost",
+     "headline": "Three research questions follow: model features, training trajectories and item-level effects.",
+     "summary": "Video-clip keyframe while the speaker lays out three further research questions.",
+     "devices": []
+    },
+    {
+     "page_start": 23,
+     "page_end": 25,
+     "role": "results",
+     "headline": "Better models are more human-like: accuracy correlates most with model-human similarity, then size.",
+     "summary": "Bar chart of correlations of accuracy, size and training with similarity per task, built from empty axes, with one column boxed for zoom.",
+     "devices": [
+      "assertion_title",
+      "progressive_build",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 27,
+     "role": "results",
+     "headline": "Better models are more adult-like: accurate models match adults, weaker ones match younger children.",
+     "summary": "Zoom on the visual vocabulary task: dissimilarity versus accuracy with lines per child age group.",
+     "devices": [
+      "assertion_title",
+      "zoom_inset",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 30,
+     "role": "results",
+     "headline": "OpenCLIP's training trajectories are somewhat human-like on some tasks.",
+     "summary": "Dissimilarity over training epochs for three tasks is filled in panel by panel, with later checkpoints closer to adults.",
+     "devices": [
+      "assertion_title",
+      "progressive_build",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 37,
+     "role": "analysis",
+     "headline": "Models are most dissimilar to humans on items with genuine ambiguity.",
+     "summary": "Most-dissimilar items are listed and annotated as polysemous targets, alternative labels and hyponymy, with images for ambiguous Winoground items; video keyframes continue the examples.",
+     "devices": [
+      "assertion_title",
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 38,
+     "role": "recap",
+     "headline": "Better models are more adult-like, OpenCLIP trajectories roughly track development, and models handle ambiguity unlike humans.",
+     "summary": "Summary bullets of the three findings.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 41,
+     "role": "recap",
+     "headline": "DevBench answers each criticism of current evaluations: development-wide, multi-level, human-comparable and multimodal.",
+     "summary": "The earlier 'current' evaluation bullets return, each now paired with the DevBench answer in bold.",
+     "devices": [
+      "checklist_callback",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 42,
+     "page_end": 46,
+     "role": "recap",
+     "headline": "Future benchmarks should reuse cognitive-science data, compare response distributions, and analyse items and trajectories.",
+     "summary": "'Broader principles' bullets are revealed one at a time.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 47,
+     "page_end": 47,
+     "role": "outlook",
+     "headline": "More developmental data, systematic analyses and generative-model evaluation are next.",
+     "summary": "Ongoing and future work bullets.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 48,
+     "page_end": 48,
+     "role": "closing",
+     "headline": "Thanks to co-authors; paper and code via QR codes.",
+     "summary": "Co-author photos, contact and QR codes for arXiv and GitHub.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 49,
+     "page_end": 49,
+     "role": "non_content",
+     "headline": "NeurIPS venue bumper.",
+     "summary": "Venue bumper frame; Q&A speech is attached.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2024-oral-98017",
+   "contribution": "benchmark_dataset",
+   "contribution_secondary": "empirical_study",
+   "archetype": "artifact_tour",
+   "hook": "Search-interest curves show the rise of weather ML and climate ML.",
+   "takeaway": "ChaosBench shows that subseasonal-to-seasonal prediction remains hard: deterministic ML collapses after about 10 days, and even physics ensembles plateau, so ML-physics synthesis is needed.",
+   "topics": [
+    "climate prediction",
+    "weather forecasting",
+    "benchmark",
+    "subseasonal-to-seasonal",
+    "physics-based metrics"
+   ],
+   "n_slides": 17,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "ChaosBench: a multi-channel, physics-based benchmark for subseasonal-to-seasonal climate prediction.",
+     "summary": "Title slide with authors and a QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Weather ML for short-to-medium range forecasting has grown rapidly.",
+     "summary": "Definition of weather with a search-trend curve and examples (GraphCast, AIFS, FourCastNet).",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Climate ML for long-term states is also rising.",
+     "summary": "Definition of climate with a search-trend curve and examples (DYffusion, ClimateBench, ACE2).",
+     "devices": []
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Between WeatherBench and ClimateBench lies the subseasonal-to-seasonal range, hard yet critical, which no benchmark covers.",
+     "summary": "A timescale bar places WeatherBench (initial-condition sensitivity) and ClimateBench (boundary-condition sensitivity) at its ends with ChaosBench in the unknown middle.",
+     "devices": [
+      "field_map"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Weather forecasting is sensitive to initial conditions: get the IC right.",
+     "summary": "Schematic of diverging trajectories from perturbed initial states on the timescale bar.",
+     "devices": [
+      "recurring_motif",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "context",
+     "headline": "Climate forecasting is sensitive to boundary conditions: get the BC right.",
+     "summary": "Schematic of boundary conditions (air, land, ice, sea) driving climate states on the same timescale bar.",
+     "devices": [
+      "recurring_motif",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "There is a skill gap between weather and climate timescales where high-impact events occur.",
+     "summary": "A predictability-gap plot with a question mark and icons of high-impact S2S events.",
+     "devices": []
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "contributions",
+     "headline": "ChaosBench provides large physics and ML baselines, a coupled dataset, comprehensive metrics and forward-looking analyses.",
+     "summary": "Three columns of feature boxes (Get the IC right, Get the BC right, Get both right) with a project link.",
+     "devices": [
+      "parallel_columns",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "results",
+     "headline": "State-of-the-art deterministic weather ML has about a 10-day predictability range.",
+     "summary": "RMSE-vs-lead-time curves for PanguWeather, GraphCast and FourCastNetV2 against climatology, with a bottom verdict bar.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "analysis",
+     "headline": "Deterministic ML forecasts blur over time because distance losses double-penalise and smooth out extremes.",
+     "summary": "Day-1 vs day-44 fields and energy spectra show loss of high-frequency detail, then a schematic of the double penalty of L1/L2 losses.",
+     "devices": [
+      "annotated_image",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "results",
+     "headline": "Physics-based spectral metrics show ML models have higher spectral discrepancy than physics models.",
+     "summary": "Spectra plot with bar charts of spectral divergence for physics and ML models and a callout box.",
+     "devices": [
+      "takeaway_line",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "results",
+     "headline": "Physics models from weather centres are better but still plateau early.",
+     "summary": "RMSE curves of ECMWF, CMA, UKMO and NCEP ensembles across variables.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "results",
+     "headline": "Increasing the number of well-spread ensemble members improves skill, especially at long range.",
+     "summary": "Ensemble-scaling curves with an arrow and verdict box.",
+     "devices": [
+      "takeaway_line",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "results",
+     "headline": "A hybrid physics-informed ML model (FNO) shows promise for long-range forecasting.",
+     "summary": "Table comparing lagged AE, ResNet, UNet and FNO at 44 days with a callout.",
+     "devices": [
+      "takeaway_line",
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "results",
+     "headline": "Even the best physics model has a 15-20 day predictability limit.",
+     "summary": "CRPSS curves crossing zero with a challenge box asking whether ML can extend predictability.",
+     "devices": [
+      "takeaway_line",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "recap",
+     "headline": "Predictability can be extended through probabilistic ML ensembles, physics-based ML and error-propagation control.",
+     "summary": "Bullets of recommended strategies with a quickstart QR code and project link.",
+     "devices": [
+      "qr_link",
+      "text_slide"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2024-oral-98019",
+   "contribution": "empirical_study",
+   "archetype": "empirical_study",
+   "hook": "Headlines from 2018 to 2023 show machine-learning datasets repeatedly under scrutiny for bias and harm.",
+   "takeaway": "Interviews with 30 curators yield a taxonomy of challenges to fair dataset curation across the dataset lifecycle and the broader ecosystem, calling for both curator practices and systemic support.",
+   "topics": [
+    "fairness",
+    "dataset curation",
+    "qualitative interviews",
+    "responsible ai",
+    "data practices"
+   ],
+   "n_slides": 21,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "A Taxonomy of Challenges to Curating Fair Datasets.",
+     "summary": "Title slide; the speaker previews 30 interviews and the resulting taxonomy.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "hook",
+     "headline": "Dataset curation practices are under scrutiny.",
+     "summary": "Timeline of news headlines and papers on biased or harmful datasets from 2018 to 2023.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "question",
+     "headline": "How do you collect a fair dataset?",
+     "summary": "A full-slide question on a dark background.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 9,
+     "role": "example",
+     "headline": "Collecting even a simple fair dataset of buildings raises many questions about scope, sourcing, labor and licensing.",
+     "summary": "A curator icon and a dataset stack; speech bubbles with curation questions are added one per click along a winding path.",
+     "devices": [
+      "progressive_build",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "context",
+     "headline": "Many guidelines and documentation proposals exist for improving curation practices.",
+     "summary": "A collage of prior papers on ethical and transparent dataset curation.",
+     "devices": []
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "question",
+     "headline": "The goal is to understand practitioners' needs, formalize tacit challenges and support prior work empirically.",
+     "summary": "Three numbered goals overlaid on the dimmed collage of prior work.",
+     "devices": [
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 14,
+     "role": "setup",
+     "headline": "30 dataset curators who self-identified as having built a fair dataset were interviewed without a prescribed fairness definition.",
+     "summary": "Participant icon with criteria added per click; the speaker mentions semi-structured interviews and grounded theory.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 17,
+     "role": "results",
+     "headline": "Curators conceptualize dataset fairness along composition, process and release.",
+     "summary": "A Venn diagram builds up three circles: composition, process, release.",
+     "devices": [
+      "progressive_build",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 19,
+     "role": "contributions",
+     "headline": "The taxonomy has two levels: the curation process and the broader landscape.",
+     "summary": "A lifecycle icon labelled 'Curation Process' is then framed by 'Broader Landscape'.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "overview",
+     "headline": "Challenges arise at each of five dataset lifecycle stages.",
+     "summary": "A circular lifecycle diagram (requirements, design, implementation, testing, maintenance) with challenge labels per stage.",
+     "devices": []
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "results",
+     "headline": "In scoping, curators feel a tension between fairness and the demand for large datasets.",
+     "summary": "A photo and a participant quote about the age of scale.",
+     "devices": []
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "results",
+     "headline": "Curators must balance fair taxonomies against practical constraints and domain norms.",
+     "summary": "Hierarchy icon with examples of coarse geographic categories and binary gender norms.",
+     "devices": []
+    },
+    {
+     "page_start": 23,
+     "page_end": 24,
+     "role": "results",
+     "headline": "Obtaining diverse data and diverse annotators ethically and efficiently is hard.",
+     "summary": "Icons for skewed data sources and recruiting diverse annotators added in turn.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "results",
+     "headline": "Gold-standard annotation and quality-filtering paradigms can work against fairness goals.",
+     "summary": "Icons for majority-vote annotation schemas and quality filters biased against marginalized groups.",
+     "devices": []
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "results",
+     "headline": "Unstable infrastructure makes data disappear and datasets drift out of balance.",
+     "summary": "A 404 screen illustrates disappearing data instances.",
+     "devices": []
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "results",
+     "headline": "Curators lack robust mechanisms to track how released datasets are used.",
+     "summary": "Terms-and-conditions icon with the caption on tracking usage.",
+     "devices": []
+    },
+    {
+     "page_start": 28,
+     "page_end": 29,
+     "role": "results",
+     "headline": "Discipline, organization, regulation and socio-political context add challenges beyond the individual curator.",
+     "summary": "A single 'individual' circle grows into nested rings of discipline, organization, regulatory and socio-political levels with labelled challenges.",
+     "devices": [
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "results",
+     "headline": "Curators face a steep learning curve in interpreting legal requirements.",
+     "summary": "A Lady Justice photo with a text overlay on regulatory challenges.",
+     "devices": []
+    },
+    {
+     "page_start": 31,
+     "page_end": 31,
+     "role": "recap",
+     "headline": "Curators can design flexible taxonomies and engage communities, but organizations must provide support.",
+     "summary": "Three icon recommendations for supporting dataset curators.",
+     "devices": []
+    },
+    {
+     "page_start": 32,
+     "page_end": 32,
+     "role": "recap",
+     "headline": "The taxonomy surfaces hidden curation labor and offers a pathway to address each challenge.",
+     "summary": "Title, the nested-rings figure, paper QR code and poster location.",
+     "devices": [
+      "qr_link",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 33,
+     "role": "non_content",
+     "headline": "NeurIPS venue bumper.",
+     "summary": "Venue bumper frame; Q&A speech attached.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2024-oral-98020",
+   "contribution": "benchmark_dataset",
+   "archetype": "artifact_tour",
+   "hook": "How well do LLMs perform complex reasoning, given that reasoning benchmarks get contaminated and require memorization?",
+   "takeaway": "LingOly, built from linguistics olympiad puzzles in low-resource languages, shows that multi-step reasoning remains hard for state-of-the-art LLMs even after adjusting for memorization.",
+   "topics": [
+    "benchmark",
+    "reasoning",
+    "large language models",
+    "low-resource languages",
+    "linguistics puzzles"
+   ],
+   "n_slides": 14,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "LingOly: a benchmark of olympiad-level linguistic reasoning puzzles in low-resource and extinct languages.",
+     "summary": "Title slide with authors and logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "closing",
+     "headline": "Thanks to co-authors and the original puzzle authors.",
+     "summary": "An early acknowledgments slide listing co-authors and puzzle authors.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Benchmarking reasoning is hard because datasets saturate or get contaminated and memorization is both needed and misleading.",
+     "summary": "Bullets on contamination and memorization concluding that reasoning must be necessary and sufficient for a valid benchmark.",
+     "devices": [
+      "question_slide",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "insight",
+     "headline": "Logic puzzles in low-resource languages need reasoning but almost no prior knowledge or training-data exposure.",
+     "summary": "Two key ideas, then checks that reasoning is sufficient and necessary for these puzzles.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "example",
+     "headline": "A Guna language-game puzzle asks to derive and apply a syllable-moving rule.",
+     "summary": "Puzzle excerpt with a word grid and two blanks that the speaker walks through.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "method",
+     "headline": "Puzzles from the UK Linguistics Olympiad are parsed into structured JSON and a fixed prompt format.",
+     "summary": "Human puzzle sheet, parsed sheet (preamble, context, questions) and prompt template side by side.",
+     "devices": []
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "LingOly has 1,133 items across many languages, difficulty levels, formats and language families.",
+     "summary": "World map of covered languages and tables of item counts by difficulty, subject, format and family.",
+     "devices": []
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "setup",
+     "headline": "Scoring uses exact match and an improvement over a no-context baseline to discount memorization.",
+     "summary": "Two metrics with scatter plots of score versus number of speakers before and after the no-context adjustment.",
+     "devices": []
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "results",
+     "headline": "The top model scores about 46% exact match and about 30% after adjusting for memorization.",
+     "summary": "Horizontal bar chart of exact match and no-context-adjusted scores across models.",
+     "devices": []
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "results",
+     "headline": "Even the best model scores below the human median and bronze-medal thresholds.",
+     "summary": "Bar chart with human threshold lines and a list of caveats.",
+     "devices": [
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "results",
+     "headline": "Performance degrades with puzzle difficulty but varies little across puzzle formats.",
+     "summary": "Heatmap grids of scores by difficulty and format for the average, best open and best closed model.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "analysis",
+     "headline": "About 20% of wrong answers repeat context words, and models often match items alphabetically.",
+     "summary": "Two numbered error types with a match-up example.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "recap",
+     "headline": "Multi-step reasoning in low-resource languages remains challenging, and instruction following limits smaller models.",
+     "summary": "Findings bullets beside an updated bar chart with newer models such as o1.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "non_content",
+     "headline": "NeurIPS venue bumper.",
+     "summary": "Venue bumper frame during Q&A.",
+     "devices": []
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "backup",
+     "headline": "The error-analysis slide is revisited during Q&A.",
+     "summary": "The error examples slide is shown again to answer a question on context-word repetition.",
+     "devices": []
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "non_content",
+     "headline": "NeurIPS venue bumper.",
+     "summary": "Venue bumper frame during the remaining Q&A.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2024-oral-98021",
+   "contribution": "benchmark_dataset",
+   "archetype": "artifact_tour",
+   "hook": "Medical LLM benchmarks test verbal reasoning, yet clinicians rely on quantitative clinical calculators.",
+   "takeaway": "MedCalc-Bench shows that LLMs reach at most about 51% on clinical calculations, failing mainly on knowing the calculator, and that prompting, code or fine-tuning do not yet make them reliable calculators.",
+   "topics": [
+    "benchmark",
+    "medical nlp",
+    "large language models",
+    "quantitative reasoning",
+    "clinical calculators"
+   ],
+   "n_slides": 23,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "MedCalc-Bench: evaluating large language models for medical calculations.",
+     "summary": "Title slide with authors and NIH logo.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "No large-scale dataset tests LLMs on the rule-based, quantitative reasoning of clinical calculators.",
+     "summary": "Motivation bullets build up: benchmarks focus on verbal reasoning, calculators need quantitative reasoning, no dataset exists, so MedCalc-Bench is created.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Existing quantitative medical datasets are small, API-focused and lack explanations.",
+     "summary": "Related-work categories with a checkmark table comparing benchmarks, MedCalc-Bench in the last row.",
+     "devices": [
+      "field_map"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 9,
+     "role": "context",
+     "headline": "Clinical calculators are evidence-based, consistent, efficient and integrate with varied inputs.",
+     "summary": "Bullets on the significance of clinical calculators are revealed one by one.",
+     "devices": [
+      "progressive_build",
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 13,
+     "role": "context",
+     "headline": "Clinical calculators support risk stratification, diagnosis, prognosis and dosing.",
+     "summary": "Use-case bullets with named calculator examples (Wells, CURB-65, MELD, creatinine clearance) added one per click.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "method",
+     "headline": "Each instance pairs a patient note and question with a step-by-step explanation and final answer, for rule-based and equation-based calculators.",
+     "summary": "Two example instances side by side, one rule-based and one equation-based.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "method",
+     "headline": "MedCalc-Bench covers 55 calculators: 36 equation-based and 19 rule-based in seven categories.",
+     "summary": "Statistics bullets and a table of calculator categories and attribute counts.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 18,
+     "role": "method",
+     "headline": "Patient notes come from OpenPatients via GPT-4 extraction, with templates or clinician-written notes filling gaps.",
+     "summary": "Curation bullets added in turn.",
+     "devices": [
+      "progressive_build",
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "method",
+     "headline": "The benchmark tests recall of calculator rules, extraction of patient attributes and arithmetic.",
+     "summary": "Three bold skill bullets.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "results",
+     "headline": "No model exceeds 50.9% accuracy, and better prompting helps especially on equation-based tasks.",
+     "summary": "Bulleted trends beside the full results table across eight LLMs and three prompting settings.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "analysis",
+     "headline": "LLM errors fall into knowledge, extraction and computation errors.",
+     "summary": "Error-type definitions with an example table highlighting each error.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "analysis",
+     "headline": "Zero-shot errors are mostly knowledge errors; one-shot shifts them toward extraction and computation errors.",
+     "summary": "Bulleted trends with a table of error proportions per model.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "results",
+     "headline": "Accuracy on equation-based calculators drops sharply beyond three parameters.",
+     "summary": "Accuracy versus parameter count lines per model with an overall-trend text block.",
+     "devices": []
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "results",
+     "headline": "Rule-based calculators show a similar drop beyond about ten attributes.",
+     "summary": "Accuracy versus attribute count with an overall-trend text block.",
+     "devices": []
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "results",
+     "headline": "Code augmentation reduces arithmetic mistakes and improves accuracy by 7-10%.",
+     "summary": "Bullets with a table of zero-shot CoT versus code prompting for GPT-3.5 and GPT-4.",
+     "devices": []
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "results",
+     "headline": "Fine-tuning on 10k explanations raises accuracy by about 40 points but is still insufficient.",
+     "summary": "Bullets with a small before/after table for Mistral-7B and Llama-2-7B.",
+     "devices": [
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "recap",
+     "headline": "Prompting, code and fine-tuning help, but none make LLMs reliable autonomous clinical calculators.",
+     "summary": "Conclusion bullets.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "outlook",
+     "headline": "The dataset will grow and be benchmarked against new reasoning methods.",
+     "summary": "Future-work bullets.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 30,
+     "role": "closing",
+     "headline": "Acknowledgements and thanks.",
+     "summary": "Funding acknowledgements followed by a 'Thanks' slide.",
+     "devices": []
+    },
+    {
+     "page_start": 31,
+     "page_end": 31,
+     "role": "non_content",
+     "headline": "NeurIPS venue bumper.",
+     "summary": "Venue bumper frame; Q&A speech attached.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2024-oral-98022",
+   "contribution": "benchmark_dataset",
+   "contribution_secondary": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "A grade-school math problem is solved first in text and then with a code interpreter.",
+   "takeaway": "With masked reference-solution prompting and fair sampling, an open-source model (Mixtral) can generate a 1.8M permissively licensed math instruction dataset whose fine-tuned models match GPT-distilled ones.",
+   "topics": [
+    "math reasoning",
+    "synthetic data",
+    "instruction tuning",
+    "large language models",
+    "code interpreter"
+   ],
+   "n_slides": 25,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "OpenMathInstruct-1: a 1.8 million math instruction tuning dataset.",
+     "summary": "Title slide with author photos and NVIDIA logo.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Math problems can be solved with text solutions or code-interpreter solutions.",
+     "summary": "One word problem is shown, then a text solution and a code-interpreter solution branch from it.",
+     "devices": [
+      "progressive_build",
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "In early 2024 the best open-source model trailed GPT-4 on MATH by 40 points.",
+     "summary": "A small accuracy table of open and closed models, then a red verdict line.",
+     "devices": [
+      "minimal_table",
+      "takeaway_line",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 10,
+     "role": "context",
+     "headline": "The standard fix is distilling GPT-4: sample solutions by few-shot prompting, filter by answer, fine-tune.",
+     "summary": "Bullets with the prompt formula and its terms build up, ending with the red note that all best open models are GPT-distilled.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "gap",
+     "headline": "GPT distillation has legal restrictions, high cost and poor reproducibility.",
+     "summary": "Limitation bullets added in turn with red key phrases and a pasted paper on changing API behavior.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "motivating_evidence",
+     "headline": "Mixtral reaches far lower training-set coverage than GPT-4 on MATH, though it grows with more samples.",
+     "summary": "Training-set coverage versus number of samples for GSM8K and MATH with GPT-4 reference lines.",
+     "devices": [
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "signpost",
+     "headline": "Improving data coverage.",
+     "summary": "Yellow section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 15,
+     "page_end": 18,
+     "role": "method",
+     "headline": "Prompting with the reference text solution raises coverage, but generated solutions can copy its answer.",
+     "summary": "Bullets build from the question of using reference solutions to a modified prompt formula and the red caveat about shortcut copying.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "method",
+     "headline": "Masking intermediate numbers in the reference solution keeps its guidance without leaking answers.",
+     "summary": "A worked example shows a question, its ground-truth solution and the masked solution with red placeholders.",
+     "devices": [
+      "toy_example",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "ablation",
+     "headline": "Masked prompting gives higher accuracy than default prompting.",
+     "summary": "Two-bar chart of validation accuracy for default versus masked prompting.",
+     "devices": []
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "method",
+     "headline": "OpenMathInstruct-1 is at least four times larger than prior datasets and uses a permissively licensed generator.",
+     "summary": "Table comparing dataset sizes and generating models with license marks, ours in the last row.",
+     "devices": [
+      "field_map"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "method",
+     "headline": "The dataset contains diverse solutions per problem.",
+     "summary": "Three different generated solutions to one problem side by side.",
+     "devices": [
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 25,
+     "role": "method",
+     "headline": "Fair sampling balances solutions across problems instead of following the skewed distribution.",
+     "summary": "A histogram of solutions per problem branches into uniform sampling and fair sampling histograms.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "ablation",
+     "headline": "Fair sampling outperforms uniform sampling.",
+     "summary": "Two-bar chart of validation accuracy for uniform versus fair sampling.",
+     "devices": []
+    },
+    {
+     "page_start": 27,
+     "page_end": 28,
+     "role": "results",
+     "headline": "OpenMathInstruct-1 models perform on par with the best GPT-4-distilled models.",
+     "summary": "Results table on GSM8K and MATH for 7B and 70B models with our rows coloured, then a green verdict line.",
+     "devices": [
+      "table_highlight",
+      "takeaway_line",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "results",
+     "headline": "The dataset was recommended by AIMO and used by AI Mathematical Olympiad participants.",
+     "summary": "Screenshot of the AIMO resources page with an annotation.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "results",
+     "headline": "Independent work identifies OpenMathInstruct-1 as the highest-quality math reasoning dataset.",
+     "summary": "Bar charts of quality scores from a third-party paper.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 31,
+     "role": "extension",
+     "headline": "OpenMathInstruct-2 is 8x larger, permissively licensed and adopted by OLMo2.",
+     "summary": "Pipeline diagram and bullets on the follow-up dataset.",
+     "devices": []
+    },
+    {
+     "page_start": 32,
+     "page_end": 35,
+     "role": "limitations",
+     "headline": "Some generated solutions reach the correct answer through hallucinated and irrelevant reasoning.",
+     "summary": "A generated code solution is annotated in steps: hallucinated options, irrelevant reasoning, correct answer.",
+     "devices": [
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 36,
+     "role": "analysis",
+     "headline": "SFT performance is robust to up to 20% low-quality data.",
+     "summary": "Two plots of accuracy versus SFT size under increasing fractions of mismatched or wrong-answer solutions, with a conclusion line.",
+     "devices": [
+      "takeaway_line",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 38,
+     "role": "recap",
+     "headline": "OpenMathInstruct-1 is large, permissively licensed, competitive with GPT-distilled data and widely used.",
+     "summary": "Conclusion bullets with a QR code, then a line on OpenMathInstruct-2 is added.",
+     "devices": [
+      "progressive_build",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 42,
+     "role": "backup",
+     "headline": "Backup slides give code-block counts, error analysis and code-preferential selection results.",
+     "summary": "Backup divider followed by a histogram and two small tables.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

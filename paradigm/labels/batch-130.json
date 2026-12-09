@@ -1,0 +1,1170 @@
+{
+ "decks": [
+  {
+   "talk_id": "iclr2025-oral-31918",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Opens directly on a table of prior continual-learning methods checked against rehearsal-free, inference-efficiency and end-to-end criteria.",
+   "takeaway": "Decoupling the magnitude and direction of incrementally added LoRAs lets a foundation model learn new classes without sample-dependent inference or stored features.",
+   "topics": [
+    "class incremental learning",
+    "continual learning",
+    "low-rank adaptation",
+    "parameter-efficient fine-tuning"
+   ],
+   "n_slides": 11,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "SD-LoRA is a scalable decoupled low-rank adaptation method for class incremental learning.",
+     "summary": "Paper title page with authors, affiliations and presenter name.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Prompt-based continual learners need costly sample-dependent matching at inference and large stores of task features.",
+     "summary": "A table of prior methods against three criteria is built up with boxes around method groups and their drawbacks, ending in a dashed box stating the two goals: inference efficiency and forgetting avoidance without feature storage.",
+     "devices": [
+      "field_map",
+      "progressive_build",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "method",
+     "headline": "Merging the learned LoRA into the pre-trained weights removes extra inference overhead.",
+     "summary": "Diagram of frozen weights plus trainable low-rank A and B during training, merged into W' at test time.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 10,
+     "role": "method",
+     "headline": "SD-LoRA decouples each task's LoRA into a learnable magnitude and a fixed normalized direction.",
+     "summary": "The magnitude/direction decomposition formula is shown, then a vanilla-LoRA vs SD-LoRA diagram is built with a callout for task-specific directions and a closing question about why it avoids forgetting.",
+     "devices": [
+      "boxed_formula",
+      "progressive_build",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 16,
+     "role": "analysis",
+     "headline": "Newly learned LoRA directions stay highly related to earlier ones while their learned magnitudes decline.",
+     "summary": "Paper plots of direction similarity and magnitude over training are annotated click by click with circles and boxes marking direction reuse, subtle divergence and the descending trend of alpha.",
+     "devices": [
+      "assertion_title",
+      "chart_annotation",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 21,
+     "role": "analysis",
+     "headline": "SD-LoRA follows a low-loss path toward the region shared by all tasks.",
+     "summary": "A loss-landscape schematic and interpolation curves for vanilla LoRA and SD-LoRA are added alongside two coloured bullets explaining how alpha and new LoRAs steer toward the shared low-loss region.",
+     "devices": [
+      "assertion_title",
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 25,
+     "role": "theory",
+     "headline": "A theorem shows the learned low-rank matrices progressively approximate the principal components of the optimal update.",
+     "summary": "Theorem 1 from the paper is shown with a diagram of stacked LoRAs; a box highlights the iteration bound and a final line states the approximation result.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "method",
+     "headline": "Two efficient variants reduce the rank of new LoRAs or represent new directions in the span of earlier ones.",
+     "summary": "SD-LoRA-RR and SD-LoRA-KD are described in two dashed boxes with their formulas.",
+     "devices": [
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "results",
+     "headline": "SD-LoRA and its variants outperform prior methods across task lengths, benchmarks and backbones.",
+     "summary": "Paper tables and accuracy-vs-tasks plots are pasted with short captions.",
+     "devices": [
+      "paper_table_paste",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "closing",
+     "headline": "The talk ends with thanks.",
+     "summary": "A plain thank-you slide.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31919",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Shows an outline of Background, Motivation, Method and Experiment right after the title.",
+   "takeaway": "Modelling client energy distributions lets the server separate backdoored from benign clients in federated graph learning and aggregate only the benign ones.",
+   "topics": [
+    "federated learning",
+    "graph neural networks",
+    "backdoor defense",
+    "energy-based models"
+   ],
+   "n_slides": 16,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Energy-based backdoor defense protects federated graph learning.",
+     "summary": "Title slide with presenter, lab and date.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "signpost",
+     "headline": "The talk covers background, motivation, method and experiments.",
+     "summary": "Numbered outline slide.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Much real-world data, from social networks to molecules, is naturally a graph.",
+     "summary": "Grid of graph-type data illustrations.",
+     "devices": []
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Federated graph learning lets companies train jointly without sharing raw graph data.",
+     "summary": "Drug-discovery illustration of data-isolated chemical companies joined by federated graph learning.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Federated graph learning opens the door to backdoor attacks from malicious clients.",
+     "summary": "Diagram of server aggregation with a malicious client injecting a graph backdoor.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Backdoor defenses from other domains fail in FGL because triggers vary with graph topology and structural heterogeneity hides attackers.",
+     "summary": "Two problems each followed by a red question, beside a diagram of trigger diversity and heterogeneity.",
+     "devices": [
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "signpost",
+     "headline": "The talk now turns to the method.",
+     "summary": "Outline slide with Method highlighted.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "overview",
+     "headline": "FedTGE has two components: energy-oriented client calibration and topological energy similarity propagation on the server.",
+     "summary": "Main idea text above the full framework figure.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "Energy calibration raises the energy of malicious models and lowers it for benign ones.",
+     "summary": "Energy formulas and loss beside the client-side part of the framework figure with numbered steps.",
+     "devices": [
+      "step_synced_diagram",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "The server clusters clients by energy similarity, drops suspicious ones and aggregates with energy-based weights.",
+     "summary": "Formulas for similarity, clustering and aggregation beside the server-side diagram and a numbered step list.",
+     "devices": [
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "signpost",
+     "headline": "The talk now turns to experiments.",
+     "summary": "Outline slide with Experiment highlighted.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 13,
+     "role": "setup",
+     "headline": "FedTGE is evaluated on several graph datasets, data splits and trigger types against many FL defenses using accuracy and backdoor failure rate.",
+     "summary": "Text slides listing datasets, splitting methods, triggers, baselines, the GCN model and metric formulas.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "results",
+     "headline": "FedTGE outperforms state-of-the-art defenses under both IID and non-IID settings.",
+     "summary": "Large comparison table with the FedTGE row highlighted.",
+     "devices": [
+      "paper_table_paste",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "ablation",
+     "headline": "Both components and the FINCH clustering choice contribute, and performance stays stable across training.",
+     "summary": "Ablation tables on components and clustering methods plus metric-over-epochs plots.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "closing",
+     "headline": "The speaker thanks the audience.",
+     "summary": "Thank-you slide with name, advisor and date.",
+     "devices": []
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "non_content",
+     "headline": "Venue bumper shown during Q&A.",
+     "summary": "ICLR logo frame over which a question on large-scale cost is answered.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31920",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "archetype_secondary": "example_driven",
+   "hook": "Frames an RL paper as a story about data through a cartoon of an agent collecting pockets of data in an empty environment.",
+   "takeaway": "Conditioning a generative replay model on curiosity densifies the data the policy has not yet learned, instead of regenerating what it already knows.",
+   "topics": [
+    "reinforcement learning",
+    "generative replay",
+    "diffusion models",
+    "intrinsic motivation",
+    "synthetic data"
+   ],
+   "n_slides": 20,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Prioritized Generative Replay is the subject of the talk.",
+     "summary": "Title with author photos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 8,
+     "role": "context",
+     "headline": "An online RL agent collects transitions from its environment into a replay buffer to learn a policy.",
+     "summary": "A cartoon agent inside an ellipse fills it with data bubbles, each holding an (s,a,s',r) tuple, which accumulate in a buffer box.",
+     "devices": [
+      "metaphor_figure",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 11,
+     "role": "gap",
+     "headline": "In real environments the data space is huge, so collected data is sparse and far apart.",
+     "summary": "The cartoon zooms out so the bubbles become sparse dots in a large space.",
+     "devices": [
+      "metaphor_figure",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 16,
+     "role": "context",
+     "headline": "Generative models can serve as Data++: a compact store of data with computational controls.",
+     "summary": "Isola's view is built up as bullets above a small data -> generative model -> big data -> learner pipeline.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 19,
+     "role": "context",
+     "headline": "SynthER uses a diffusion model to interpolate and densify the replay buffer.",
+     "summary": "Prior work is cited and an animation shows the data space filled in uniformly.",
+     "devices": [
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 25,
+     "role": "gap",
+     "headline": "Unconditional generative replay performs no better than REDQ on some tasks.",
+     "summary": "After introducing the DMC suite, a learning-curve plot is built: REDQ, then SynthER on top, each linked to its cartoon data space, ending with the question why.",
+     "devices": [
+      "progressive_build",
+      "zoom_inset",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 29,
+     "role": "insight",
+     "headline": "Naive sampling regenerates familiar data; the useful data lies at the edge of what the policy knows.",
+     "summary": "The cartoon is redrawn with generated points clustering on seen data, then moving to the boundary of the explored region.",
+     "devices": [
+      "metaphor_figure",
+      "recurring_motif",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 35,
+     "role": "method",
+     "headline": "Curiosity, the forward model's prediction error, measures how hard a transition is to predict.",
+     "summary": "Intrinsic motivation is introduced as 'failure to predict' and a forward-model diagram on game frames is built up to pixel- and latent-space curiosity formulas.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 38,
+     "role": "method",
+     "headline": "PGR conditions a diffusion model on high curiosity to generate hard-to-predict transitions.",
+     "summary": "A noise vector -> conditional diffusion model diagram gains the curiosity condition and the generated tuple output.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 39,
+     "role": "results",
+     "headline": "On the earlier failure environment curiosity-conditioned PGR clearly beats SynthER and REDQ.",
+     "summary": "Learning curve with the three methods.",
+     "devices": [
+      "bookend"
+     ]
+    },
+    {
+     "page_start": 40,
+     "page_end": 44,
+     "role": "results",
+     "headline": "PGR improves over SAC, REDQ, SynthER and DrQ-v2 on state- and pixel-based DMC tasks.",
+     "summary": "Bar charts gain one method per click for state-based tasks and then pixel-based tasks.",
+     "devices": [
+      "progressive_build",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 45,
+     "page_end": 52,
+     "role": "recap",
+     "headline": "The work moves generative models from static infinite datasets with unconditional generation to changing data streams with self-supervised conditional generation.",
+     "summary": "Two cartoon data spaces are captioned bullet by bullet, contrasting the static-dataset view with the data-stream view.",
+     "devices": [
+      "side_by_side",
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 53,
+     "page_end": 55,
+     "role": "outlook",
+     "headline": "The real world is the only true infinite data stream, so the approach should be run on real robots.",
+     "summary": "Future-work slide with a video of a real-world setting.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 56,
+     "page_end": 56,
+     "role": "closing",
+     "headline": "The project page is linked for questions.",
+     "summary": "Questions slide with a QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 57,
+     "page_end": 57,
+     "role": "non_content",
+     "headline": "Venue bumper shown during Q&A.",
+     "summary": "ICLR logo frame over Q&A on model exploitation and data priors.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31921",
+   "contribution": "empirical_study",
+   "contribution_secondary": "method",
+   "archetype": "problem_gap_fix",
+   "archetype_secondary": "question_driven",
+   "hook": "LLMs are widely deployed, so unlearning and alignment need careful evaluation.",
+   "takeaway": "Deterministic greedy-decoding evaluations are inadequate for unlearning and alignment because sampled outputs still leak information.",
+   "topics": [
+    "large language models",
+    "machine unlearning",
+    "alignment",
+    "evaluation",
+    "probabilistic evaluation"
+   ],
+   "n_slides": 15,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "A probabilistic perspective on unlearning and alignment for LLMs.",
+     "summary": "Title with author photos and ICLR 2025 Oral label.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Widespread LLM deployment requires careful evaluation for leaks of sensitive or toxic content.",
+     "summary": "Icon pipeline from users to LLM to sensitive outputs.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Current unlearning and alignment evaluations rely on greedy decoding.",
+     "summary": "Tree of next-token choices for a Harry Potter question, with the greedy path showing no leakage.",
+     "devices": [
+      "running_example",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 8,
+     "role": "gap",
+     "headline": "Practical LLM use samples outputs, and a single sampled response can leak information that greedy decoding misses.",
+     "summary": "Sampled answers with token-probability bars are added one by one, one marked as leaking information, ending with the research question whether deterministic evaluations are adequate.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "The framework evaluates an LLM by Monte Carlo sampling responses and combining per-sample measures into a probabilistic metric.",
+     "summary": "Three numbered steps with formulas beside a small distribution-over-responses bar chart.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "results",
+     "headline": "Sampling reveals substantial leakage after unlearning that greedy decoding hides.",
+     "summary": "Leakage density for an NPO-unlearned model with the greedy point marked; a box highlights the high-leakage tail and a key takeaway bar states the finding.",
+     "devices": [
+      "chart_annotation",
+      "takeaway_line",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "results",
+     "headline": "Two unlearning methods that look identical under greedy decoding differ sharply under sampling.",
+     "summary": "Overlaid leakage densities for gradient ascent and preference optimization.",
+     "devices": []
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "method",
+     "headline": "Minimizing next-token entropy on the forget data reduces leakage probability.",
+     "summary": "Before/after token distributions for an existing unlearning loss and entropy minimization.",
+     "devices": [
+      "before_after",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "method",
+     "headline": "Adaptive temperature scaling sets temperature to zero once confidence passes a threshold to prevent tail events.",
+     "summary": "Token distribution with a confidence threshold mapped to a single-token distribution.",
+     "devices": [
+      "before_after",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 17,
+     "role": "results",
+     "headline": "The proposed method collapses the leakage distribution and significantly reduces leakage under sampling.",
+     "summary": "The NPO leakage density is shown, then the method's point-mass density beside it, then a takeaway line.",
+     "devices": [
+      "side_by_side",
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "results",
+     "headline": "The framework yields confidence bounds on the probability of leaking information.",
+     "summary": "Bar chart of bound ratios for greedy vs probabilistic evaluation on Harry Potter Q&A.",
+     "devices": []
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "results",
+     "headline": "Bounds on expected leakage and its deviation show the method leaks less than NPO.",
+     "summary": "Expectation and standard-deviation bound curves against number of samples for NPO and ours.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "results",
+     "headline": "Alignment under greedy decoding does not imply alignment under sampling.",
+     "summary": "Toxicity density for Vicuna on a JailbreakBench query with the greedy point marked and a key takeaway bar.",
+     "devices": [
+      "takeaway_line",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "recap",
+     "headline": "Deterministic evaluations fall short of capturing risk from probabilistic outputs.",
+     "summary": "tl;dr statement with QR code and poster location.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "non_content",
+     "headline": "Venue bumper shown during Q&A.",
+     "summary": "ICLR logo frame over questions on other model types and utility.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31922",
+   "contribution": "theory",
+   "archetype": "paper_order",
+   "archetype_secondary": "theory_first",
+   "hook": "Opens with a grid of four known loss-landscape results: mode connectivity, permutation symmetry, benign landscape and unique interpolator.",
+   "takeaway": "A convex dual view of two-layer regularized ReLU networks characterizes the optimal set as a polytope and shows a staircase of connectivity as width grows.",
+   "topics": [
+    "loss landscape",
+    "convex duality",
+    "neural network theory",
+    "mode connectivity",
+    "optimization"
+   ],
+   "n_slides": 25,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The loss landscape of regularized neural networks can be explored via convex duality.",
+     "summary": "Beamer title page with authors, affiliations and a section navigation bar.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 6,
+     "role": "context",
+     "headline": "Prior work established mode connectivity, permutation symmetry, benign landscapes and unique interpolators.",
+     "summary": "A grid of four prior-result figures is followed by one slide per result enlarging its figure with a one-line statement.",
+     "devices": [
+      "zoom_inset",
+      "paper_figure_paste",
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "contributions",
+     "headline": "Using an equivalent convex problem, the work gives geometric insights on global minima, a width-driven connectivity phase transition and a continuum of interpolators.",
+     "summary": "Existing-work grid beside an 'Our contributions' grid, then a bullet list of contributions with key phrases coloured.",
+     "devices": [
+      "side_by_side",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "signpost",
+     "headline": "The talk covers the geometric insights and the connectivity phase transition.",
+     "summary": "The contribution list is repeated with the first two items boxed and the rest greyed.",
+     "devices": [
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "context",
+     "headline": "The setting is two-layer scalar-output ReLU networks trained with weight decay.",
+     "summary": "Notation bullets and the nonconvex regularized objective.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 15,
+     "role": "context",
+     "headline": "Above a critical width the nonconvex problem has an exact convex reformulation and dual with equal optimal values.",
+     "summary": "Prior convex reformulation with hyperplane arrangement patterns, its notation, and the dual problem.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "context",
+     "headline": "Prior work shows the convex optimal set is polyhedral and characterizes network optima up to symmetries.",
+     "summary": "Bullets summarizing Mishkin and Pilanci (2023).",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "theory",
+     "headline": "The directions of optimal parameters are fixed by the dual optimum and the solution set is a polytope.",
+     "summary": "Informal optimal polytope theorem with highlighted key phrases and two bullet consequences.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 19,
+     "role": "method",
+     "headline": "The dual optimum selects the face of the rectified ellipsoid on which optimal neurons lie.",
+     "summary": "Definition of the rectified ellipsoid followed by three panels showing the ellipsoid, its ReLU image and the union with its negative.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 21,
+     "role": "method",
+     "headline": "Cardinality constraints can disconnect the optimal set, implying a phase transition in connectivity.",
+     "summary": "Definition of the cardinality-constrained optimal set and why its connectivity transfers to the network optima.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 27,
+     "role": "method",
+     "headline": "As width passes critical values m* and M*, the optimal set moves from isolated points to fully connected.",
+     "summary": "One staircase schematic stays fixed while the bullet below changes to state the property at each critical width.",
+     "devices": [
+      "recurring_motif",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "gap",
+     "headline": "The results extend earlier connectivity results to the regularized case and characterize all sublevel sets.",
+     "summary": "Bullets relating the findings to Haeffele and Vidal, Nguyen and Simsek et al.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "recap",
+     "headline": "Convex optimization tools yield novel characterizations of loss landscapes and global minima.",
+     "summary": "Conclusion bullets with future direction and a boxed poster location.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "non_content",
+     "headline": "Bibliography.",
+     "summary": "Reference list.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31924",
+   "contribution": "empirical_study",
+   "archetype": "question_driven",
+   "archetype_secondary": "empirical_study",
+   "hook": "Some problems cannot be one-shot, and history from AlphaGo to o1 shows test-time search improves performance.",
+   "takeaway": "Allocating test-time compute adaptively by question difficulty gives about 4x efficiency, and on easy and medium questions can beat scaling parameters at matched FLOPs.",
+   "topics": [
+    "large language models",
+    "test-time compute",
+    "reasoning",
+    "scaling laws",
+    "verifiers"
+   ],
+   "n_slides": 21,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Scaling LLM test-time compute optimally can be more effective than scaling model parameters.",
+     "summary": "Title slide with authors and institution logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "gap",
+     "headline": "Some problems cannot be solved by directly predicting the answer and need exploration or search.",
+     "summary": "Bullets beside an example of a countdown-style reasoning trace.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Giving models extra test-time compute has produced large gains, from AlphaGo search to o1 on math.",
+     "summary": "AlphaGo performance bars and compute trade-off plot, then o1 AIME accuracy vs train- and test-time compute.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "question",
+     "headline": "When can test-time compute outperform pretraining at matched FLOPs?",
+     "summary": "The pretraining-vs-test-time question is posed with scaling plots, then the headline question with a teaser FLOPs-matched comparison chart.",
+     "devices": [
+      "question_slide",
+      "teaser_on_title"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "Compute-optimal test-time scaling picks the best configuration per question difficulty and budget.",
+     "summary": "Argmax definition of the optimal configuration with an in-practice note.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "overview",
+     "headline": "Test-time compute is scaled either by searching against a verifier or by iterative revisions.",
+     "summary": "Two dashed panels summarizing the two approaches.",
+     "devices": [
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 12,
+     "role": "setup",
+     "headline": "Three verifier-based search methods are compared: best-of-N, beam search and lookahead search.",
+     "summary": "A three-column diagram stays fixed while a yellow box moves across the methods as each is explained.",
+     "devices": [
+      "moving_highlight",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 14,
+     "role": "setup",
+     "headline": "The process verifier is trained on Monte Carlo rollout targets following Math-Shepherd.",
+     "summary": "Bullets on PRM training, then a rollout diagram and two more bullets.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "results",
+     "headline": "Beam search beats best-of-N on medium and hard questions but over-optimizes on easy ones.",
+     "summary": "Bar chart of search methods by difficulty bin with three bullets.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "results",
+     "headline": "Compute-optimal search nearly matches best-of-N with up to 4x less compute.",
+     "summary": "Accuracy vs generation budget with a bold claim line below.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "setup",
+     "headline": "A revision model is fine-tuned to iteratively revise answers, usable sequentially, in parallel or mixed.",
+     "summary": "Diagram of parallel sampling vs sequential revisions with verifier selection.",
+     "devices": []
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "results",
+     "headline": "The best ratio of sequential to parallel sampling depends on question difficulty.",
+     "summary": "Diagram of the combined setup beside bars of accuracy by difficulty for varying ratios.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "results",
+     "headline": "Compute-optimal revisions outperform parallel sampling with up to 4x less compute.",
+     "summary": "Accuracy vs generation budget with a claim line.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "setup",
+     "headline": "A 14x larger model is compared with a small model plus test-time compute at matched FLOPs, depending on inference load.",
+     "summary": "Bigger-model vs more-thinking diagram with the question and bullets on inference-query dependence.",
+     "devices": [
+      "question_slide",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "results",
+     "headline": "On easy and medium questions or low inference load, test-time compute beats scaling parameters.",
+     "summary": "Two plots of accuracy vs inference-to-pretraining FLOPs ratio with a bold conclusion.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "results",
+     "headline": "Two later works reproduced the findings on open LLMs.",
+     "summary": "Pasted figure and table from the reproducing papers.",
+     "devices": [
+      "assertion_title",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "recap",
+     "headline": "Simple test-time scaling methods can greatly improve performance and sometimes outperform scaling parameters.",
+     "summary": "Takeaway slide with one bold sentence.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 25,
+     "role": "outlook",
+     "headline": "Future work should study alternative test-time methods and the effect of larger-scale fine-tuning.",
+     "summary": "Numbered future-work items added with o1-style scaling plots.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "non_content",
+     "headline": "Venue bumper shown during Q&A.",
+     "summary": "ICLR logo frame over questions on other domains and verifier dependence.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31925",
+   "contribution": "method",
+   "archetype": "example_driven",
+   "archetype_secondary": "problem_gap_fix",
+   "hook": "Asks how vision-language models can understand hierarchies, then gives a short summary of the answer.",
+   "takeaway": "Learning image, text and box embeddings with hyperbolic entailment cones uncovers multimodal hierarchies and improves zero-shot performance and interpretability.",
+   "topics": [
+    "vision-language models",
+    "hyperbolic embeddings",
+    "contrastive learning",
+    "hierarchical representations"
+   ],
+   "n_slides": 14,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Compositional entailment learning for hyperbolic vision-language models.",
+     "summary": "Title with author photos and a small hierarchy of image boxes and captions.",
+     "devices": [
+      "teaser_on_title"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Global image-text alignment ignores the local boxes that compose images and captions.",
+     "summary": "A CLIP-style image-caption alignment is shown, then boxes in the image and noun phrases in the caption are highlighted with 'But what about these?'.",
+     "devices": [
+      "progressive_build",
+      "annotated_image",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "insight",
+     "headline": "Boxes describe general concepts while whole images provide specific context.",
+     "summary": "The fresh-herbs box from the carafe image is linked to two other images containing it.",
+     "devices": [
+      "question_slide",
+      "running_example",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "insight",
+     "headline": "Boxes, images and texts form tree-like hierarchies whose exponential growth fits hyperbolic space with entailment cones.",
+     "summary": "An animation builds hierarchies, then a hyperbolic disk places general text near the origin and specific images outward.",
+     "devices": [
+      "metaphor_figure",
+      "running_example",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 10,
+     "role": "overview",
+     "headline": "HyCoCLIP embeds images, texts and their boxes in hyperbolic space with broader concepts nearer the centre.",
+     "summary": "The pipeline is built around a hyperbolic disk: box extraction, then text and image encoders, then the training objectives.",
+     "devices": [
+      "progressive_build",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 14,
+     "role": "method",
+     "headline": "Entailment losses keep specific concepts inside the cones of general ones, plus a contrastive loss aligns boxes.",
+     "summary": "The entailment cone and loss for text box to text are drawn on the example, then cones for the other pairs are added and summed into the hCE objective.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 16,
+     "role": "results",
+     "headline": "HyCoCLIP beats baselines on 15 of 16 zero-shot classification datasets and scales with backbone size.",
+     "summary": "Classification table with highlighted rows and bullets, ending with the note that only HyCoCLIP benefits from box pairs.",
+     "devices": [
+      "table_highlight",
+      "paper_table_paste",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 18,
+     "role": "results",
+     "headline": "HyCoCLIP outperforms baselines on retrieval and improves hierarchical metrics by 13% and 9%.",
+     "summary": "Retrieval and hierarchical-metric table with highlighted rows and bullets.",
+     "devices": [
+      "table_highlight",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "results",
+     "headline": "HyCoCLIP also beats baselines on zero-shot object detection and scene understanding.",
+     "summary": "Detection tables and radar charts with a bold caption.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 23,
+     "role": "analysis",
+     "headline": "Traversing from an image to the root retrieves increasingly general concepts, more cleanly than MERU and CLIP.",
+     "summary": "A path from a New York image to the origin is drawn, retrieved items are listed, and baseline columns are added side by side.",
+     "devices": [
+      "progressive_build",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "analysis",
+     "headline": "Interpolating between two images moves through concepts as if traversing a tree.",
+     "summary": "Retrieved items along the path from New York to the Taj Mahal for three models.",
+     "devices": [
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "recap",
+     "headline": "Vision and language are hierarchical and hyperbolic representations capture it.",
+     "summary": "Three key take-aways with QR codes for paper and code.",
+     "devices": [
+      "qr_link",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "non_content",
+     "headline": "Venue bumper shown during Q&A.",
+     "summary": "ICLR logo frame over a question about checking hierarchy in embeddings.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

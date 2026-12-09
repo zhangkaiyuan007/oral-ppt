@@ -1,0 +1,1098 @@
+{
+ "decks": [
+  {
+   "talk_id": "iclr2025-oral-31796",
+   "contribution": "theory",
+   "archetype": "problem_gap_fix",
+   "archetype_secondary": "theory_first",
+   "hook": "Opens with a centred research question: can we design provably (computationally and statistically) efficient RL under linear function approximation, narrowed to linear Bellman completeness.",
+   "takeaway": "With deterministic transitions, zero empirical risk confines estimation error to the null space of the data, so a modified RLSVI that explores only there and drops clipping is efficient under linear Bellman completeness.",
+   "topics": [
+    "reinforcement learning theory",
+    "linear function approximation",
+    "bellman completeness",
+    "exploration",
+    "regret bounds"
+   ],
+   "n_slides": 11,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents computationally efficient RL under linear Bellman completeness for deterministic dynamics.",
+     "summary": "Title slide with affiliations, authors and their photos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "question",
+     "headline": "Can we design a provably computationally and statistically efficient RL algorithm under linear Bellman completeness?",
+     "summary": "A one-sentence question is refined over clicks: 'efficient' is coloured and annotated as computational plus statistical, then the setting is narrowed to linear Bellman completeness.",
+     "devices": [
+      "question_slide",
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 8,
+     "role": "context",
+     "headline": "An MDP is linear Bellman complete if the Bellman backup of any linear function is again linear in a known feature map.",
+     "summary": "The Bellman backup operator is defined and then the linear Bellman completeness condition is shown in a highlighted definition box, built line by line.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 15,
+     "role": "contributions",
+     "headline": "Efficient algorithms for linear Bellman completeness were an open problem, and this work solves the case with deterministic transitions.",
+     "summary": "A nested-box map of settings (tabular, linear MDP, LQR, linear Bellman complete, Bellman rank, Bellman eluder) with check marks or question marks is built up; the open problem and then 'Our contribution' are added above it.",
+     "devices": [
+      "field_map",
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 25,
+     "role": "gap",
+     "headline": "RLSVI cannot handle linear Bellman completeness because clipping makes its Q estimates nonlinear, and without clipping the parameter norm grows exponentially in the horizon.",
+     "summary": "The RLSVI algorithm is built line by line with its key idea (noise gives optimism); then 'Apply to Linear BC?' is answered with a cross as the clipped Q estimate is marked 'Not linear' and the regression target 'Non-linear Bayes optimal'.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 32,
+     "role": "insight",
+     "headline": "With deterministic transitions the regression target is deterministic, so the empirical risk is zero and the estimation error lies entirely in the null space of the data.",
+     "summary": "The least-squares step is isolated and a chain of implications is built: deterministic transition, deterministic target, zero empirical risk; a 3D sketch shows the error orthogonal to the data span.",
+     "devices": [
+      "progressive_build",
+      "toy_example",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 34,
+     "role": "method",
+     "headline": "The algorithm modifies RLSVI in two ways: project the noise onto the null space of the data and remove the clipping.",
+     "summary": "The RLSVI pseudo-code returns with the changed lines highlighted and side notes '1. Only explore in the null space' and '2. Remove clipping'.",
+     "devices": [
+      "equation_annotation",
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 38,
+     "role": "method",
+     "headline": "A span argument splits rounds into those fully inside the data span, which incur zero regret, and those leaving it, which happen at most dH times.",
+     "summary": "Two columns are built for the two complementary cases: all in span gives zero regret by optimism plus zero empirical risk; some in null space increases the span dimension, bounding regret by dH^2.",
+     "devices": [
+      "parallel_columns",
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 40,
+     "role": "theory",
+     "headline": "Regret is bounded by dH^2 with known rewards, and by a sqrt(T) bound from reward learning when rewards are unknown.",
+     "summary": "Informal theorems in shaded boxes give the known-reward bound and then the unknown-reward bound, with a footnote that adversarial initial states are allowed.",
+     "devices": [
+      "boxed_formula",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 41,
+     "page_end": 41,
+     "role": "recap",
+     "headline": "For deterministic transitions consider the span argument, while efficient RL under general linear Bellman completeness remains open.",
+     "summary": "Takeaway slide with two numbered points.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 42,
+     "page_end": 42,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICLR logo frame; the attached speech is audience Q&A about extensions and stochastic transitions.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31797",
+   "contribution": "theory",
+   "archetype": "theory_first",
+   "hook": "Asks 'Why does deep learning work?' on a section-style slide, then shows that representations learned with different seeds and methods are often the same up to a linear map.",
+   "takeaway": "Under a clustered latent model, minimising cross-entropy with a linear prototype head linearly identifies the latent factors, whether labels are arbitrary instance indices or class labels.",
+   "topics": [
+    "identifiability",
+    "representation learning",
+    "self-supervised learning",
+    "cross-entropy",
+    "latent variable models"
+   ],
+   "n_slides": 20,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk argues that cross-entropy is all you need to invert the data generating process.",
+     "summary": "Title slide with authors, emails and institution logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "hook",
+     "headline": "The talk sets out to shed light on why deep learning works.",
+     "summary": "Blue band slide with the question 'Why does deep learning work?'.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 8,
+     "role": "context",
+     "headline": "Representations learned by different models are often the same up to a linear transformation, and identifiability theory can explain such similarity.",
+     "summary": "A diagram is built: a dataset fed to two networks with different parameters gives latents Z1 and Z2, labelled the same up to a linear map; boxes add 'Identifiability = Data + Model constraints' and the question of how to explain similarity across the model zoo.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "signpost",
+     "headline": "Next section: identifiability guarantees for (self-)supervised representation learning.",
+     "summary": "Blue section-divider slide.",
+     "devices": []
+    },
+    {
+     "page_start": 10,
+     "page_end": 14,
+     "role": "context",
+     "headline": "The assumed data generating process places semantic class clusters on a hypersphere, with augmentations preserving the class.",
+     "summary": "A hypersphere with von Mises-Fisher clusters is annotated step by step with prototypes, latents and augmentation; a band states that clustered structure and distinct class labels are the key.",
+     "devices": [
+      "progressive_build",
+      "annotated_image",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 20,
+     "role": "context",
+     "headline": "The inference model is a nonlinear encoder followed by a prototype matrix trained with cross-entropy to discriminate instances with arbitrary labels.",
+     "summary": "The pipeline hypersphere -> encoder -> prototype matrix -> loss is built block by block, the softmax cross-entropy is written out, and a band notes that labels can be arbitrary.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 24,
+     "role": "theory",
+     "headline": "Semantically clustered data plus softmax plus log-linear likelihood yields linear identifiability of both latents and cluster vectors.",
+     "summary": "The hypersphere plus the loss are combined into a result band; a red band then asks whether anything is special about the labels.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "theory",
+     "headline": "Labels can also be class labels, so supervised classification is linearly identifiable too.",
+     "summary": "Same layout retitled for supervised classification, with a red answer band under the label question.",
+     "devices": [
+      "question_slide",
+      "keyword_color",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "signpost",
+     "headline": "Next section: experimental evidence.",
+     "summary": "Blue section-divider slide.",
+     "devices": []
+    },
+    {
+     "page_start": 27,
+     "page_end": 30,
+     "role": "results",
+     "headline": "In simulation, instance discrimination recovers the ground-truth latents up to a linear map with R^2 near 1.",
+     "summary": "The simulation pipeline (generator, encoder, linear map) is built, then a small table with the R^2 column boxed.",
+     "devices": [
+      "progressive_build",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 35,
+     "role": "results",
+     "headline": "Recovery improves when the hypersphere is better covered: less concentrated and more numerous clusters.",
+     "summary": "Hypersphere sketches ordered by concentration and number of clusters sit next to R^2 heatmaps whose relevant rows or columns are boxed and arrowed.",
+     "devices": [
+      "small_multiples",
+      "table_highlight",
+      "moving_highlight"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 39,
+     "role": "results",
+     "headline": "Recovery stays high when the von Mises-Fisher assumption is replaced by a truncated Laplace, and improves with stronger truncation.",
+     "summary": "A truncated-Laplace sketch and a line plot of R^2 against truncation strength, with a circle and then an arrow drawn on the trend.",
+     "devices": [
+      "chart_annotation",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 40,
+     "page_end": 42,
+     "role": "recap",
+     "headline": "Simulations validate the identifiability result, suggest the hypersphere should be well covered, and show robustness to assumption violations.",
+     "summary": "Section summary built as three stacked blue boxes.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 43,
+     "page_end": 44,
+     "role": "results",
+     "headline": "On synthetic image datasets such as Shapes3D and Cars3D, instance discrimination recovers the ground-truth latent factors.",
+     "summary": "Dataset sample grids and a results table with the key column boxed, plus a red verdict band.",
+     "devices": [
+      "table_highlight",
+      "takeaway_line",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 45,
+     "page_end": 46,
+     "role": "results",
+     "headline": "Supervised training on ImageNet-X captures pose, texture, brightness and other attributes beyond the object class.",
+     "summary": "Grouped bar charts of attribute prediction accuracy across encoders, with a red verdict band.",
+     "devices": [
+      "takeaway_line",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 47,
+     "page_end": 50,
+     "role": "recap",
+     "headline": "Clustered data, a nonlinear encoder with a linear projection, and cross-entropy with arbitrary or meaningful labels suffice to invert the data generating process.",
+     "summary": "A one-box summary, then the ingredients are stacked as boxes, ending with the claim that the guarantees shed light on why deep learning works.",
+     "devices": [
+      "progressive_build",
+      "bookend",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 51,
+     "page_end": 51,
+     "role": "closing",
+     "headline": "Thanks and a poster pointer.",
+     "summary": "Title slide reprise with author photos and the poster time and location.",
+     "devices": []
+    },
+    {
+     "page_start": 52,
+     "page_end": 52,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICLR logo frame; the attached speech is audience Q&A.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31798",
+   "contribution": "empirical_study",
+   "contribution_secondary": "method",
+   "archetype": "paper_order",
+   "hook": "Opens with question titles: why do LLMs generate harmful content, do they know what is harmful, and does attention play a role in safety.",
+   "takeaway": "A small number of attention heads, found with the Ships attribution score, are crucial for LLM safety, and ablating them sharply weakens refusals.",
+   "topics": [
+    "llm safety",
+    "interpretability",
+    "attention heads",
+    "attribution",
+    "jailbreak"
+   ],
+   "n_slides": 17,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk studies the role of attention heads in large language model safety.",
+     "summary": "Title slide with authors, affiliations and date.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "LLMs learn harmful knowledge from data and store it in their parameters, which lets them generate harmful answers.",
+     "summary": "Two question-titled slides: harmful data in the training set leads to harmful generation, and harmful parameters are sketched across layers inside MHA and FFN blocks.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "question",
+     "headline": "Prior work found that MLPs know what is harmful; does attention also play a role in safety?",
+     "summary": "A question title over a sketch of Q/K/V matrices beside MHA and FFN blocks.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "insight",
+     "headline": "Different attention heads may play different roles in safety.",
+     "summary": "A schematic of multi-head attention with one head marked as a safety head.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "method",
+     "headline": "Individual heads are ablated by scaling their Q, K or V matrices, giving undifferentiated attention or a scaled contribution.",
+     "summary": "Equations for multi-head attention and the two ablation variants, with icons for the heads.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "method",
+     "headline": "A safety head is defined as one whose ablation most shifts the model away from its rejection responses.",
+     "summary": "Example harmful queries with stylistic rejection responses, then the top-K definition of a safety head with a KL term.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "The Ships score measures a head's safety importance as the KL divergence of the output distribution after ablating it.",
+     "summary": "A single formula for Ships on a specific harmful query.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "results",
+     "headline": "Ablating the heads with the highest Ships score strongly changes safety behaviour, so attention heads have different impacts on safety.",
+     "summary": "Bar charts for Llama-2 and Vicuna under the two ablation types, with a paper-style caption.",
+     "devices": [
+      "paper_figure_paste",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "method",
+     "headline": "Dataset-level Ships identifies the most important heads for a whole dataset using SVD of the representation matrix.",
+     "summary": "Equations for SVD-based dataset-level Ships with a vector-angle sketch.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "method",
+     "headline": "The Safety Attention Head AttRibution Algorithm finds multiple safety heads by heuristic search.",
+     "summary": "A layer-head schematic, the algorithm pseudo-code and small attack-success curves against the number of ablated heads.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "analysis",
+     "headline": "Safety heads extract crucial safety information, and undifferentiated-attention ablation outperforms scaling the contribution.",
+     "summary": "Attention maps before and after ablation and a comparison table.",
+     "devices": [
+      "paper_table_paste",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "analysis",
+     "headline": "Safety heads overlap between Llama-2 and Vicuna, suggesting that pre-training is important for LLM safety.",
+     "summary": "Scatter plots of top safety heads by layer and head for the two models.",
+     "devices": [
+      "paper_figure_paste",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "analysis",
+     "headline": "Ablating safety heads trades off safety against helpfulness.",
+     "summary": "Line plots of zero-shot task scores against the number of ablated heads for the two ablation operations.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "closing",
+     "headline": "Thanks for your attention.",
+     "summary": "Thank-you slide.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31799",
+   "contribution": "empirical_study",
+   "contribution_secondary": "method",
+   "archetype": "diagnosis_then_fix",
+   "archetype_secondary": "question_driven",
+   "hook": "Defines continual instruction tuning of LLMs and shows prior-work curves where domain knowledge and reasoning decline as new tasks are learned.",
+   "takeaway": "Forgetting in continual instruction tuning comes from biased activation of task functions, tracked by function-vector shift, and regularising that shift mitigates it.",
+   "topics": [
+    "continual learning",
+    "catastrophic forgetting",
+    "instruction tuning",
+    "function vectors",
+    "large language models"
+   ],
+   "n_slides": 18,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk uses function vectors to characterise and mitigate catastrophic forgetting in continual instruction tuning.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Continual instruction tuning fine-tunes general LLMs on a sequence of tasks as new needs arise.",
+     "summary": "Definition plus a diagram of LLMs adapted to application and human-preference tasks over time.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Catastrophic forgetting during continual instruction tuning degrades domain knowledge and reasoning.",
+     "summary": "Prior-work line plots of performance declining over training stages, with drops circled.",
+     "devices": [
+      "paper_figure_paste",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Existing studies analyse forgetting from limited perspectives and do not explain its internal mechanism.",
+     "summary": "A 'Motivation' slide listing two problems of existing work, with a small plot and a 'Why forget?' sketch.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "contributions",
+     "headline": "The paper investigates forgetting from multiple perspectives, characterises it with function vectors and mitigates it with function-vector-guided training.",
+     "summary": "Three bullets and a three-stage arrow graphic: investigate, characterize, mitigate.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "results",
+     "headline": "Forgetting depends on the instruction-tuning sequence: generation tasks cause more forgetting than classification tasks.",
+     "summary": "Heatmaps of general-task performance across model stages for two task sequences.",
+     "devices": [
+      "question_slide",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "results",
+     "headline": "Forgetting is model-dependent: the same sequence helps one model and hurts another.",
+     "summary": "Paired heatmaps for Llama2 and Llama3 on the same sequence.",
+     "devices": [
+      "question_slide",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "results",
+     "headline": "Forgetting can be naturally mitigated during training, with performance first dropping then rising.",
+     "summary": "Heatmaps with curved arrows marking the drop-then-rise cases.",
+     "devices": [
+      "question_slide",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "results",
+     "headline": "In-context learning performance can degrade more than zero-shot performance under forgetting.",
+     "summary": "Heatmaps comparing general-task and in-context evaluation.",
+     "devices": [
+      "question_slide",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "context",
+     "headline": "Function vectors, from prior work, are an internal representation of a task ability in the model.",
+     "summary": "Definition box and the three-step computation of a function vector (head activation, zero-shot intervention, sum).",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 14,
+     "role": "motivating_evidence",
+     "headline": "Function-vector similarity to the initial model correlates strongly with forgetting, while hidden-state similarity and parameter distance do not.",
+     "summary": "A notation diagram of training stages, performance and function vectors is built up to the cosine-performance link, then scatter plots with the function-vector panel boxed against the two alternatives.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 19,
+     "role": "insight",
+     "headline": "The intrinsic cause of forgetting is a shift in task-function activation rather than overwriting of previous functions.",
+     "summary": "The LLM is reformulated as a latent variable model with the activation and execution terms labelled; the function-vector hypothesis is aligned with the activation term, and a diagram shows a new function vector biasing activation after learning a task.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 21,
+     "role": "analysis",
+     "headline": "Intervening on function vectors during the forward pass recovers task performance, supporting biased activation as the cause.",
+     "summary": "Diagram of adding the task-0 function vector or subtracting the task-1 function vector, then line plots of recovered performance.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "method",
+     "headline": "Function-vector-guided training adds a function-vector consistency loss and a function-vector-guided KL loss to prevent activation shift.",
+     "summary": "Two loss boxes with equations linked to the latent-variable diagram.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "results",
+     "headline": "Function-vector-guided training significantly alleviates forgetting and prevents function-vector shift.",
+     "summary": "A results table with rows boxed and bar charts with similarity rising from 0.81 to 0.98 and 0.72 to 0.96.",
+     "devices": [
+      "table_highlight",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "recap",
+     "headline": "The work investigates, characterises and mitigates forgetting; thanks and poster time.",
+     "summary": "Thank-you and Q&A slide that repeats the three-stage contribution graphic with the poster time.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICLR logo frame; the attached speech is audience Q&A about reasoning models.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31800",
+   "contribution": "method",
+   "archetype": "question_driven",
+   "archetype_secondary": "paper_order",
+   "hook": "Motivates with the AI virtual cell vision and single-cell and spatial transcriptomics data, calling for dynamical models as generative models of cells.",
+   "takeaway": "Regularised unbalanced optimal transport, solved with Fisher information regularisation in the DeepRUOT solver, learns stochastic dynamics with growth from snapshot data.",
+   "topics": [
+    "optimal transport",
+    "schrodinger bridge",
+    "single-cell dynamics",
+    "stochastic dynamics",
+    "neural ode"
+   ],
+   "n_slides": 18,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents learning stochastic dynamics from snapshots through regularized unbalanced optimal transport.",
+     "summary": "Title slide with author photos and a cell-trajectory illustration.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "hook",
+     "headline": "An AI virtual cell needs dynamical-system models built on new single-cell and spatial transcriptomics data.",
+     "summary": "A pasted AI virtual cell figure is joined by journal covers and embryo atlas images, ending with a line that dynamical systems models are a natural generative model.",
+     "devices": [
+      "progressive_build",
+      "section_tag",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "Inferring dynamics from transcriptomes is hard because data are destructive snapshots, high-dimensional and sparse, so the key is matching samples across distributions.",
+     "summary": "A discover/guide arrow between data and dynamics, then a 'Major Gaps' list with a sketch of growth and transitions, ending with a coloured key line.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "question",
+     "headline": "How can continuous and stochastic dynamics be learned from multiple snapshots?",
+     "summary": "A single question slide with key words coloured.",
+     "devices": [
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 10,
+     "role": "context",
+     "headline": "Static optimal transport couples distributions and underlies Waddington-OT and moscot.",
+     "summary": "Kantorovich formulation boxed, then example tools from prior work are added.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "context",
+     "headline": "Dynamic optimal transport and its unbalanced Wasserstein-Fisher-Rao version model continuous flows with growth.",
+     "summary": "Benamou-Brenier formulation with TrajectoryNet, then the unbalanced formulation with TIGON, each with figures from prior work.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 14,
+     "role": "context",
+     "headline": "The Schrödinger bridge problem gives the most likely stochastic evolution between two observed distributions.",
+     "summary": "Schrödinger's 1932 quote, then the bridge formulation and its equivalent dynamic form with velocity and diffusion labelled.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "question",
+     "headline": "How can the dynamic Schrödinger bridge problem be generalised to the unbalanced case?",
+     "summary": "A single question slide.",
+     "devices": [
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 18,
+     "role": "method",
+     "headline": "Regularised unbalanced optimal transport combines velocity, diffusion and growth and reduces to known OT problems as special cases, leaving open how to learn it from samples.",
+     "summary": "The RUOT objective with velocity, diffusion and growth terms coloured; bullets on degenerate cases are added, then a 'Remain Question' pointing to a neural ODE with Fisher information regularisation.",
+     "devices": [
+      "boxed_formula",
+      "equation_annotation",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 21,
+     "role": "method",
+     "headline": "Fisher information regularisation turns the SDE constraint into an ODE constraint, so velocity, growth and score can be parameterised by neural networks.",
+     "summary": "The reformulated objective with the regulariser highlighted, the velocity-score decomposition added, then the neural parameterisation and loss terms with a schematic.",
+     "devices": [
+      "equation_annotation",
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 25,
+     "role": "method",
+     "headline": "The training loss combines transport energy, mass matching for local and global shape, and a PINN loss for score matching.",
+     "summary": "The total loss is shown, then each term's equation box is added in turn with colour-coded labels.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 28,
+     "role": "method",
+     "headline": "DeepRUOT pretrains velocity, growth and score with reconstruction and flow matching, then trains with the full loss.",
+     "summary": "Algorithm pseudo-code from the paper with boxes for the pretraining and training stages added.",
+     "devices": [
+      "paper_figure_paste",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "signpost",
+     "headline": "Next section: experimental results.",
+     "summary": "Section-divider slide.",
+     "devices": []
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "qualitative",
+     "headline": "On a synthetic gene regulatory network with growth and noise, DeepRUOT recovers the true dynamics and growth where balanced Schrödinger bridge does not.",
+     "summary": "Paper figure panels with the system equations, true and learned trajectories, growth-rate maps and a balanced SB comparison.",
+     "devices": [
+      "paper_figure_paste",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 31,
+     "role": "qualitative",
+     "headline": "DeepRUOT recovers trajectories, growth rates and landscapes on Gaussian mixtures in 20 to 100 dimensions.",
+     "summary": "Rows of trajectory, growth-rate and landscape panels per dimension.",
+     "devices": [
+      "small_multiples",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 32,
+     "role": "qualitative",
+     "headline": "On real scRNA-seq data from hematopoiesis and EMT, DeepRUOT learns trajectories, growth rates and landscapes.",
+     "summary": "Paired panel sets for the two datasets.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 33,
+     "role": "recap",
+     "headline": "DeepRUOT learns unbalanced stochastic dynamics from snapshots, with open directions in math, physics, AI and biology.",
+     "summary": "Summary bullet plus four future-direction questions with key terms coloured.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 34,
+     "role": "closing",
+     "headline": "Poster location, project website and contact information.",
+     "summary": "Resources slide with a QR code and institution logos.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31801",
+   "contribution": "method",
+   "contribution_secondary": "theory",
+   "archetype": "problem_gap_fix",
+   "hook": "Introduces protein-ligand docking as predicting the bound structure from a protein and a small molecule, as used in drug design.",
+   "takeaway": "Unbalanced flow matching relaxes marginal preservation to trade sample efficiency for lower approximation error, and composing it for docking and relaxation (FlexDock) improves flexible docking and pose physical validity.",
+   "topics": [
+    "molecular docking",
+    "flow matching",
+    "optimal transport",
+    "generative models",
+    "protein structure"
+   ],
+   "n_slides": 17,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents FlexDock, which composes unbalanced flows for flexible docking and relaxation.",
+     "summary": "Title slide with author photos and a protein illustration.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Protein-ligand docking predicts the bound structure from a protein structure and a molecule.",
+     "summary": "Input protein plus molecule, arrow, output bound complex.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "Search methods fail in the vast flexible-docking space, and generative models assume a rigid protein and produce physically implausible poses.",
+     "summary": "The two method families are added one at a time with their limitations; the generative-model limitations are then boxed and marked 'Addressed in this Work'.",
+     "devices": [
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "context",
+     "headline": "Flexible docking is framed as mapping the distribution of apo protein structures to the distribution of holo structures bound to a ligand.",
+     "summary": "A cartoon of shapes fitting together, then a density plot of apo and holo distributions with shape icons.",
+     "devices": [
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "gap",
+     "headline": "Flow matching imposes a very complex transport between apo and holo distributions, which causes high approximation error.",
+     "summary": "Flow matching sampling and objective beside the density plot with interpolation arrows, then a problem line with the shape cartoon.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 13,
+     "role": "method",
+     "headline": "Unbalanced flow matching relaxes marginal preservation, using couplings with other marginals and an accept-or-retry step to define easier transport problems.",
+     "summary": "An idea line with shape icons, then the unbalanced sampling process with a rejection step and its objective beside the density plot.",
+     "devices": [
+      "progressive_build",
+      "metaphor_figure",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 18,
+     "role": "theory",
+     "headline": "The unbalanced flow matching objective bounds a trade-off between approximation error and sampling efficiency.",
+     "summary": "A diagram of marginals and flows, then two propositions (Wasserstein error bounded by the FM loss; effective sample size bounded by marginal divergences) are added and combined into one labelled bound.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 21,
+     "role": "method",
+     "headline": "The objective is bounded by an unbalanced OT problem that selects the coupling, after which training reduces to flow matching.",
+     "summary": "Equations are added line by line: the objective, its unbalanced OT bound, then the plain flow matching objective given the coupling.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 24,
+     "role": "results",
+     "headline": "Varying the transport cutoff gives a U-shaped curve where intermediate unbalanced couplings beat both rigid docking and full flow matching.",
+     "summary": "A manifold docking schematic, the cutoff coupling formula, then a bar chart of success rates across cutoffs and plain FM.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 26,
+     "role": "method",
+     "headline": "Pose relaxation is framed as a second unbalanced flow from predicted poses to crystal structures to restore physical validity.",
+     "summary": "A PoseBusters figure showing clashes in AI-docked poses, then a predicted-versus-Boltzmann density sketch with the relaxation definition.",
+     "devices": [
+      "progressive_build",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 28,
+     "role": "results",
+     "headline": "Relaxation with unbalanced flow matching improves PoseBusters-valid accuracy slightly, and adding a flat-bottom energy loss improves it much more.",
+     "summary": "Horizontal bar chart against GNINA and DiffDock, then bars for the energy-loss variants and the loss equation.",
+     "devices": [
+      "progressive_build",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "results",
+     "headline": "FlexDock matches ligand accuracy, improves receptor accuracy and greatly improves pose quality over prior docking methods.",
+     "summary": "Three bar charts for ligand accuracy, receptor accuracy and pose quality with FlexDock in dark red.",
+     "devices": [
+      "semantic_color",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "closing",
+     "headline": "Thanks to collaborators and advisers.",
+     "summary": "Title slide reprise with author photos and a GitHub link.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 31,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICLR logo frame; the attached speech is audience Q&A.",
+     "devices": []
+    },
+    {
+     "page_start": 32,
+     "page_end": 32,
+     "role": "backup",
+     "headline": "The main comparison is shown again while answering a question about AlphaFold3 and Boltz-1.",
+     "summary": "The pocket-based flexible docking bar charts are revisited during Q&A.",
+     "devices": [
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 33,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICLR logo frame; the attached speech is audience Q&A.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1520 @@
+{
+ "decks": [
+  {
+   "talk_id": "iclr2026-oral-10008833",
+   "contribution": "method",
+   "archetype": "question_driven",
+   "archetype_secondary": "problem_gap_fix",
+   "hook": "Recent thinking/reasoning models in NLP and vision, followed by the bold claim that these approaches are ultimately unsatisfying.",
+   "takeaway": "Framing thinking as gradient descent on a learned energy landscape lets Energy-Based Transformers learn to think from unsupervised learning and scale faster than Transformer++.",
+   "topics": [
+    "energy-based models",
+    "transformers",
+    "system 2 thinking",
+    "scaling laws",
+    "test-time compute"
+   ],
+   "n_slides": 23,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Energy-Based Transformers are scalable learners and thinkers.",
+     "summary": "Title slide with authors, project link and QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Thinking and reasoning models have recently driven large gains in NLP and vision.",
+     "summary": "Slide builds from a bullet on LLM reasoning models to pasted benchmark charts of o1, DeepSeek R1 and Grok3; the speaker adds test-time verifiers in vision.",
+     "devices": [
+      "progressive_build",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Current thinking approaches are unsatisfying because they are modality-specific, problem-specific and need external supervision.",
+     "summary": "Slide titled 'But these approaches are unsatisfying - Why?'; the speaker lists RLVR's reliance on verifiable domains, text-specific assumptions and external verifiers.",
+     "devices": [
+      "question_slide",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "question",
+     "headline": "Human-level intelligence requires systems that learn to think on their own on any modality and problem without extra supervision.",
+     "summary": "Requirement list built over two clicks, ending with 'Models should learn to think from unsupervised learning'.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 9,
+     "role": "insight",
+     "headline": "Learning a verifier and optimising predictions against it is exactly an energy-based model, so thinking is optimisation over a learned energy landscape.",
+     "summary": "The question 'How can models learn to think from unsupervised learning?' is answered in two numbered steps (learn to verify, optimise against the verifier), then named as an EBM.",
+     "devices": [
+      "question_slide",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 12,
+     "role": "method",
+     "headline": "EBTs predict by starting from a random prediction and descending the gradient of the energy with respect to the prediction until convergence.",
+     "summary": "Four-step procedure with a small EBM diagram, then the step-by-step diagram for video and text prediction and an animation clip of the iterative updates.",
+     "devices": [
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "method",
+     "headline": "Gradient descent on a learned energy landscape gives dynamic compute, prediction verification and uncertainty.",
+     "summary": "3D energy-landscape figure with a prediction trajectory descending to low energy, with bullets on the capabilities it enables.",
+     "devices": []
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "results",
+     "headline": "EBTs scale at a faster rate than the Transformer++ baseline in parameters and FLOPs.",
+     "summary": "Two log-log scaling plots of validation loss for EBT and Transformer++.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "results",
+     "headline": "Thinking longer and self-verification improve EBT generalisation, and verification improves with training scale.",
+     "summary": "Plots of performance vs number of forward passes and of self-verification gains vs tokens trained.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "results",
+     "headline": "EBTs generalise better than feed-forward and recurrent baselines on Sudoku and image denoising/classification.",
+     "summary": "Two pasted tables comparing EBTs with feed-forward transformers, RNNs and DiT.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "analysis",
+     "headline": "EBTs learn uncertainty: harder words receive higher energy across thinking steps.",
+     "summary": "Heatmaps of token energies across thinking iterations for two sentences.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "signpost",
+     "headline": "The talk shifts to predicting the future.",
+     "summary": "Title-only divider 'A Quick Shift... Let's Predict the Future'.",
+     "devices": []
+    },
+    {
+     "page_start": 19,
+     "page_end": 23,
+     "role": "outlook",
+     "headline": "As compute keeps increasing exponentially, all decent models will approach irreducible loss.",
+     "summary": "Moore's-law chart, then a build of asymptotic text and video scaling curves for Transformer++ and EBT, ending with 'Frontier labs are ~achieving this'.",
+     "devices": [
+      "progressive_build",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 26,
+     "role": "outlook",
+     "headline": "In the near-zero-loss regime what matters is generalisation, starting an 'era of generalisation'.",
+     "summary": "Question title 'So what matters in the ~0 loss regime?' answered over clicks with 'Generalization'.",
+     "devices": [
+      "question_slide",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "results",
+     "headline": "Energy-based models generalise better than recurrent and feed-forward models.",
+     "summary": "Large three-row table of accuracy for feed-forward transformer, recurrent transformer and EBTs.",
+     "devices": [
+      "minimal_table",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 30,
+     "role": "outlook",
+     "headline": "The x-axis to care about shifts from FLOP efficiency (era of fitting) to data efficiency (era of generalisation).",
+     "summary": "Two-column build contrasting the era of fitting 2020-2025 with the era of generalisation 2025-, each with a scaling plot.",
+     "devices": [
+      "progressive_build",
+      "parallel_columns",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 31,
+     "role": "closing",
+     "headline": "Thank you; questions welcome.",
+     "summary": "Thank-you slide with QR codes and project link.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 32,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR bumper frame.",
+     "devices": []
+    },
+    {
+     "page_start": 33,
+     "page_end": 34,
+     "role": "backup",
+     "headline": "Scaling-law and inference-example slides revisited during Q&A.",
+     "summary": "Earlier slides on pretraining scaling and the energy-landscape inference example shown again after the closing.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10008861",
+   "contribution": "benchmark_dataset",
+   "archetype": "artifact_tour",
+   "hook": "How a real pull request passes CI and code review before merging, contrasted with pass/fail test benchmarks.",
+   "takeaway": "SwingArena evaluates coding LLMs as both patch writers and test writers under real CI, revealing that writing and reviewing code are distinct skills.",
+   "topics": [
+    "code generation",
+    "llm evaluation",
+    "benchmark",
+    "github issues",
+    "retrieval-augmented generation"
+   ],
+   "n_slides": 22,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "SwingArena is an adversarial programming arena for long-context GitHub issue solving.",
+     "summary": "Title slide with authors, affiliations and QR codes for code, website and data.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Real-world code changes pass a CI pipeline, human review and iterative refinement before merging.",
+     "summary": "Flow diagram of the development loop with three explained stages.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Current LLM coding benchmarks only ask whether the code passes fixed tests, with no CI and no adversarial review.",
+     "summary": "Standard evaluation pipeline and representative benchmarks contrasted with 'the question we should ask'.",
+     "devices": [
+      "side_by_side",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Static benchmarks are not enough because generation and validation are different skills and fixed tests can be gamed.",
+     "summary": "Two numbered columns of drawbacks with a key-takeaway box.",
+     "devices": [
+      "parallel_columns",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "question",
+     "headline": "Four research questions: generation vs validation, evaluation sufficiency, multi-language generalisation and context retrieval.",
+     "summary": "RQ1-RQ4 listed with sub-questions.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "contributions",
+     "headline": "SwingArena contributes an adversarial CI protocol, a multi-language retrieval pipeline and a CI-grounded dataset.",
+     "summary": "Framework overview figure with three labelled contributions underneath.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "In each battle the submitter writes patches and the reviewer writes adversarial tests, scored by real CI, with roles swapped.",
+     "summary": "Numbered protocol steps beside a flow diagram of submitter, reviewer and CI.",
+     "devices": [
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "Five quality gates and variance controls keep the test writer honest and the arena reproducible.",
+     "summary": "Two columns listing quality gates and verification/variance controls.",
+     "devices": [
+      "parallel_columns",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "RACG retrieves code in four stages, and class-level chunks reach a 1.35x higher hit rate than file-level BM25.",
+     "summary": "Four-stage retrieval pipeline with motivation bullets and a patch-localisation accuracy table.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "Each RACG component (retriever, chunker, reranker, budget packing) is deterministic and reproducible.",
+     "summary": "Text descriptions of the four retrieval components.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "method",
+     "headline": "The dataset is built by repository mining, CI filtering, LLM filtering and expert filtering.",
+     "summary": "Four-step data construction pipeline diagram with step descriptions.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "method",
+     "headline": "SwingArena has 2,300+ issue-PR pairs across four languages, with code context 10-200x larger than the issue.",
+     "summary": "Scale bullets, language rationale and a data-characteristics table with distribution charts.",
+     "devices": []
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "setup",
+     "headline": "Proprietary and open-source models are evaluated with Best@k, submitter and reviewer pass rates and win rate under a fixed budget.",
+     "summary": "Columns listing models, metrics, fairness settings and battle configuration.",
+     "devices": [
+      "parallel_columns",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "results",
+     "headline": "GPT-4o wins as submitter against every reviewer, and self-play scores exceed cross-play.",
+     "summary": "Battle results table for proprietary LLM pairs with a summary line.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "results",
+     "headline": "Open-source models are closing the gap, with small coders reaching 0.90-0.95 win rate.",
+     "summary": "Battle results table for open-source LLM pairs.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "results",
+     "headline": "Self-play inflates scores, role swaps reveal asymmetry, and models differ in generation vs validation style.",
+     "summary": "Four blocks of findings from the battles.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "results",
+     "headline": "DeepSeek-V3 has the best average Best@3, Rust and Python are hardest, and gains slow after about five retries.",
+     "summary": "Per-language Best@3 table and a test-time scaling curve.",
+     "devices": []
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "ablation",
+     "headline": "RACG raises win rate by 3-13% in every language compared with no retrieval or simpler retrieval baselines.",
+     "summary": "Tables with and without RACG per language and against retrieval baselines, plus token-usage heatmaps.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "recap",
+     "headline": "SwingArena offers the first adversarial CI evaluation, the RACG pipeline and a 2,300+ issue dataset.",
+     "summary": "Three-bullet summary.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 21,
+     "role": "closing",
+     "headline": "Code, website and dataset are open source; thank you.",
+     "summary": "Resources slide with QR codes and session info, then a thank-you slide.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICLR bumper frame with Q&A speech attached.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10008865",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "The speaker explains the four-word title from right to left, starting from distribution learning.",
+   "takeaway": "Using the SMPL template as source of a geometry-distribution flow makes per-avatar learning efficient and enables generating human geometry as a distribution of distributions.",
+   "topics": [
+    "3d human generation",
+    "geometry representation",
+    "flow matching",
+    "avatars",
+    "generative models"
+   ],
+   "n_slides": 34,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Generative Human Geometry Distribution.",
+     "summary": "Title slide with a rendered human avatar.",
+     "devices": [
+      "teaser_on_title"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Flow matching learns a transport from a Gaussian to a data distribution, so new images are generated by sampling noise.",
+     "summary": "Diagram of Gaussian, learned velocity and image distribution, then a flow model mapping noise to a cat image.",
+     "devices": []
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "signpost",
+     "headline": "Next word of the title: Geometry Distribution.",
+     "summary": "Title repeated with 'Geometry Distribution' highlighted in colour.",
+     "devices": [
+      "recurring_motif",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 9,
+     "role": "context",
+     "headline": "A single 3D geometry can be treated as a distribution of surface points learned with flow matching.",
+     "summary": "Prior geometry-distribution paper, image vs geometry distribution, then a flow model mapping Gaussian samples to surface points, with a video of sampled points forming a body.",
+     "devices": [
+      "side_by_side",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 12,
+     "role": "context",
+     "headline": "Geometry distributions represent arbitrary shapes such as loose clothing and allow infinite high-fidelity sampling with little memory.",
+     "summary": "Table comparing 3D representations by structure and properties, then a diagram of advantages and a video clip.",
+     "devices": [
+      "field_map"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "signpost",
+     "headline": "Next word of the title: Human.",
+     "summary": "Title repeated with 'Human Geometry Distribution' highlighted.",
+     "devices": [
+      "recurring_motif",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 15,
+     "role": "gap",
+     "headline": "Training a separate flow model for each of thousands of avatars is too expensive, so efficiency is a matter of survival.",
+     "summary": "Stack of per-avatar flow models, then a large overlay 'Training Efficiency is a matter of survival'.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 17,
+     "role": "insight",
+     "headline": "Reducing the transport cost between source and target makes flow matching train faster.",
+     "summary": "Gaussian-to-avatar transport diagram with the caption 'Reducing transport costs -> faster training'.",
+     "devices": [
+      "takeaway_line",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "method",
+     "headline": "Human geometry distribution uses the SMPL template surface as the source distribution transported to each avatar.",
+     "summary": "Flow model transporting points from SMPL templates to clothed human geometries.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 20,
+     "role": "gap",
+     "headline": "A Gaussian covers the whole domain but the SMPL source lives only on the surface, so the formulation must change.",
+     "summary": "Gaussian vs SMPL surface comparison, ending with 'We need to modify the formulation'.",
+     "devices": [
+      "side_by_side",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "ablation",
+     "headline": "The final formulation gives much higher quality than alternative formulations.",
+     "summary": "Renderings and a table comparing Zhang et al., w/o Pairs, w/o DistNorm and ours, with ours boxed.",
+     "devices": [
+      "table_highlight",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "demo",
+     "headline": "The final process denoises an SMPL model into the target avatar.",
+     "summary": "Video clip of the denoising process.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "signpost",
+     "headline": "Next word of the title: Generative.",
+     "summary": "Title repeated with 'Generative Human' highlighted.",
+     "devices": [
+      "recurring_motif",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 26,
+     "role": "method",
+     "headline": "Each geometry distribution is encoded into a 2D latent feature map, turning a distribution of distributions into a distribution of feature maps.",
+     "summary": "Dataset distribution of geometry distributions diagram, morphed so the geometry distributions become feature maps.",
+     "devices": [
+      "diagram_morph"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "method",
+     "headline": "A conditional flow model generates feature maps from images, text or other conditions.",
+     "summary": "Generative pipeline diagram with conditioning inputs.",
+     "devices": []
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "setup",
+     "headline": "Two tasks: pose-conditioned generation and novel pose generation.",
+     "summary": "Two columns with the pipeline for each task.",
+     "devices": [
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "results",
+     "headline": "Raw geometry from the method has better FID than prior methods even when they use neural-rendering enhancement.",
+     "summary": "FID table with ours boxed above rows of rendered avatars comparing methods.",
+     "devices": [
+      "table_highlight",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 32,
+     "role": "qualitative",
+     "headline": "Unlike rigging-based deformation, generated geometry has pose-aware details that change naturally with motion.",
+     "summary": "Three video clips comparing animated outputs.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 33,
+     "role": "qualitative",
+     "headline": "The representation produces high-fidelity geometry across SMPL variations.",
+     "summary": "Grid of SMPL variations and outputs, plus a gallery of generated avatars.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 34,
+     "role": "recap",
+     "headline": "The work proposes a new human geometry representation and models a distribution of distributions.",
+     "summary": "Two-line summary with coloured keywords.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 36,
+     "role": "extension",
+     "headline": "A follow-up work on human geometry animation was accepted to CVPR 2026.",
+     "summary": "Preview slide with annotated animated avatars, then a video clip.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 37,
+     "role": "closing",
+     "headline": "Thank you; questions and contact.",
+     "summary": "Thank-you slide with contact info and QR codes.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 38,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR bumper frame.",
+     "devices": []
+    },
+    {
+     "page_start": 39,
+     "page_end": 39,
+     "role": "backup",
+     "headline": "Preview slide revisited during Q&A on limitations.",
+     "summary": "Follow-up preview slide shown again while answering a question on training cost.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10008921",
+   "contribution": "theory",
+   "contribution_secondary": "method",
+   "archetype": "theory_first",
+   "archetype_secondary": "example_driven",
+   "hook": "Problem setup: given real data and many synthetic samples, which synthetic samples should be selected?",
+   "takeaway": "In high dimensions the test risk depends only on covariances, so selecting synthetic data that matches the real covariance is optimal.",
+   "topics": [
+    "synthetic data",
+    "data selection",
+    "high-dimensional statistics",
+    "generalization",
+    "linear regression"
+   ],
+   "n_slides": 10,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "High-dimensional analysis of synthetic data selection.",
+     "summary": "Title slide with authors and affiliation.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 5,
+     "role": "question",
+     "headline": "How should synthetic data be selected to minimise generalisation error?",
+     "summary": "Icon diagram of real data plus a generator's samples, built up with a 'Main Question' box and selected/rejected samples.",
+     "devices": [
+      "progressive_build",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 13,
+     "role": "example",
+     "headline": "For cats vs dogs, the synthetic selection that matches the spread of the real data is the one that helps.",
+     "summary": "Cartoon of a real cat set and generated cat subsets, with candidate selections marked by crosses and a check on the spread-matching one.",
+     "devices": [
+      "progressive_build",
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 18,
+     "role": "context",
+     "headline": "Real and synthetic data follow linear models with different means and covariances, and the estimator is the min-norm interpolator in the proportional regime.",
+     "summary": "Data model built term by term: regression model, two data distributions, sample-size regime, estimator and performance measure.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 22,
+     "role": "theory",
+     "headline": "The test risk concentrates on a deterministic value that depends only on covariances, not means, unless no real data are used.",
+     "summary": "Theorem box with an intuitive reading, then a proposition for the synthetic-only case where risk depends on means.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 24,
+     "role": "theory",
+     "headline": "For a fixed real covariance, the risk is minimised by synthetic data whose covariance matches it.",
+     "summary": "Second theorem box added with the reading 'Optimal to choose synthetic data with matching covariance'.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 27,
+     "role": "method",
+     "headline": "Covariance matching greedily selects samples whose addition brings the synthetic covariance closest to the real one.",
+     "summary": "Algorithm box, then a cartoon of synthetic covariance growing to match the real one as |S| increases.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "results",
+     "headline": "Covariance matching beats other selection heuristics on CIFAR-10 with CLIP features and truncated GANs.",
+     "summary": "Setup tags beside a results table with the covariance-matching row highlighted.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "results",
+     "headline": "Covariance matching performs well across datasets, feature extractors, training paradigms, backbones and generators.",
+     "summary": "Tree of experimental dimensions beside a stack of result tables.",
+     "devices": []
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "closing",
+     "headline": "Visit the project webpage for more information.",
+     "summary": "QR code slide.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 31,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR bumper frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10008975",
+   "contribution": "benchmark_dataset",
+   "archetype": "paper_order",
+   "archetype_secondary": "problem_gap_fix",
+   "hook": "'Which image is real?' then 'Which table is real?': humans can tell images apart but not tables.",
+   "takeaway": "Tabular generators should be evaluated by structural fidelity to the causal structure, and global utility measures it on any dataset.",
+   "topics": [
+    "tabular data",
+    "synthetic data evaluation",
+    "causal structure",
+    "generative models",
+    "benchmark"
+   ],
+   "n_slides": 13,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "TabStruct: measuring structural fidelity of tabular data.",
+     "summary": "Title slide with author photos and QR codes for paper and code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "hook",
+     "headline": "Humans can tell whether an image is real or synthetic.",
+     "summary": "Two double-decker bus photos under the question 'Which image is real?'.",
+     "devices": [
+      "question_slide",
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "example",
+     "headline": "For a two-ball gravity system, real and synthetic tables look indistinguishable.",
+     "summary": "Gravity-system diagram with its feature table, then two tables under 'Which table is real?'.",
+     "devices": [
+      "running_example",
+      "question_slide",
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Tabular data evaluation remains vague because, unlike images, tables cannot be checked by human inspection.",
+     "summary": "Image and table comparisons with check marks for density, ML efficacy and human inspection, ending with 'Then, what about structured tabular data?'.",
+     "devices": [
+      "side_by_side",
+      "keyword_color",
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "motivating_evidence",
+     "headline": "Under conventional metrics, simple SMOTE interpolation scores as well as deep generators.",
+     "summary": "Bar charts of density, privacy and ML-efficacy metrics for real data and generators, with SMOTE highlighted on the second click.",
+     "devices": [
+      "chart_annotation",
+      "question_slide",
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "Tabular data encode physical laws as conditional independences derived from the ground-truth causal structure.",
+     "summary": "Gravity system, causal graph and list of conditional-independence statements with an example interpretation.",
+     "devices": [
+      "running_example",
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "Global CI is the gold standard but unavailable on real data, so global utility is proposed as a measure usable on any dataset.",
+     "summary": "CI table with check/cross per generator and a structural-fidelity chart, with two bullets contrasting global CI and global utility.",
+     "devices": [
+      "keyword_color",
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "Global utility averages per-feature utility of predicting each feature from the others relative to reference data.",
+     "summary": "Utility formula slide.",
+     "devices": [
+      "boxed_formula",
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "results",
+     "headline": "Global utility correlates most strongly with global CI across metrics.",
+     "summary": "Spearman rank-correlation heatmap with the global CI row boxed and a 'Strongest correlation!' label.",
+     "devices": [
+      "chart_annotation",
+      "assertion_title",
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "results",
+     "headline": "On 23 real datasets generators differ in global vs local utility, so they should capture global causal structure.",
+     "summary": "Scatter of normalised local vs global utility per generator with two takeaway bullets.",
+     "devices": [
+      "assertion_title",
+      "takeaway_line",
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "extension",
+     "headline": "TabStruct is released as an open-source toolbox covering 29 datasets, 13 generators and 4 evaluation dimensions.",
+     "summary": "Toolbox logo with QR code and scale numbers.",
+     "devices": [
+      "qr_link",
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "closing",
+     "headline": "Thanks; see the paper and code or visit the poster.",
+     "summary": "Thank-you slide with QR codes, poster session and author photos.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10008991",
+   "contribution": "empirical_study",
+   "archetype": "empirical_study",
+   "archetype_secondary": "question_driven",
+   "hook": "Background on scaling laws and mixture-of-experts sparsity.",
+   "takeaway": "For reasoning tasks, optimal MoE sparsity is governed by tokens per parameter and active parameters, not by training loss alone.",
+   "topics": [
+    "mixture of experts",
+    "scaling laws",
+    "llm reasoning",
+    "sparsity",
+    "pretraining"
+   ],
+   "n_slides": 15,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 2,
+     "role": "title",
+     "headline": "Optimal sparsity of MoE language models for reasoning tasks.",
+     "summary": "Title slide followed by an author photo slide.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "MoE activates only a subset of experts per token, making sparsity a new design axis.",
+     "summary": "Bullets and a dense vs MoE layer diagram with the sparsity definition.",
+     "devices": []
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Prior work picks optimal sparsity from loss, but loss is not a reliable proxy for reasoning performance.",
+     "summary": "Bullets on loss-based scaling studies and their limits.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "question",
+     "headline": "What sparsity is compute-optimal for reasoning, how do total and active parameters matter, and can TTC or GRPO fix overly sparse models?",
+     "summary": "Three research questions.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "setup",
+     "headline": "Width, number of experts and top-k are swept on 125B tokens and evaluated on memorisation and reasoning tasks.",
+     "summary": "Bullets on swept dimensions, training data and evaluation tasks.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "results",
+     "headline": "Validation loss decreases monotonically with size, but GSM8K task loss does not.",
+     "summary": "Four loss-vs-parameters plots for train, validation, HellaSwag and GSM8K.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "results",
+     "headline": "At the same training loss, sparser MoE models reason worse.",
+     "summary": "Error rate vs training loss across sparsity levels for four tasks.",
+     "devices": [
+      "assertion_title",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "results",
+     "headline": "Reasoning accuracy has a U-shaped dependence on MoE density, unlike memorisation tasks.",
+     "summary": "Task loss and accuracy vs MoE density grid for four tasks.",
+     "devices": [
+      "assertion_title",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "results",
+     "headline": "Reasoning performance peaks near 20 tokens per parameter, and top-k also matters.",
+     "summary": "Accuracy vs tokens per parameter for four tasks.",
+     "devices": [
+      "assertion_title",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "results",
+     "headline": "Self-consistency and GRPO improve accuracy but the inverted-U trend with sparsity persists.",
+     "summary": "GSM8K accuracy vs training loss with test-time compute and before/after GRPO.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "results",
+     "headline": "Code-trained models show the same trend on code benchmarks.",
+     "summary": "Accuracy vs MoE density for TriviaQA, HellaSwag, HumanEval and MBPP.",
+     "devices": [
+      "assertion_title",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "recap",
+     "headline": "Tokens per parameter and the number of active parameters are key factors in reasoning performance.",
+     "summary": "Two-bullet conclusion with the key finding in blue bold.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR bumper frame.",
+     "devices": []
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "backup",
+     "headline": "Tokens-per-parameter slide revisited after the talk.",
+     "summary": "Earlier TPP results slide shown again.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10009050",
+   "contribution": "method",
+   "contribution_secondary": "empirical_study",
+   "archetype": "problem_gap_fix",
+   "archetype_secondary": "example_driven",
+   "hook": "Section opener 'What is agent monitoring and why is it difficult for LLMs?' followed by examples of covert side tasks.",
+   "takeaway": "Hybrid sequential-hierarchical monitoring lets weak monitors catch stronger agents, but monitoring-aware agents remain much harder to catch.",
+   "topics": [
+    "ai safety",
+    "llm agents",
+    "agent monitoring",
+    "scalable oversight",
+    "benchmark"
+   ],
+   "n_slides": 25,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Reliable weak-to-strong monitoring of LLM agents.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "signpost",
+     "headline": "What is agent monitoring and why is it difficult for LLMs?",
+     "summary": "Section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "LLM agents can covertly pursue side tasks such as exfiltration, sabotage or hidden objectives.",
+     "summary": "Main-task boxes for three domains, then matching side-task boxes added in red.",
+     "devices": [
+      "progressive_build",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Agent trajectories run to tens of thousands of tokens, so long context makes monitoring hard.",
+     "summary": "Full 18k-token agent trace shown as a wall of tiny text.",
+     "devices": []
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Traces contain spreadsheets and bash output that are hard to parse.",
+     "summary": "Same trace with a region zoomed into an inset.",
+     "devices": [
+      "zoom_inset"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "setup",
+     "headline": "Monitoring is evaluated on SHADE-Arena and the new CUA-SHADE-Arena with real VM computer-use tasks.",
+     "summary": "Two columns comparing the environments, then example tools added.",
+     "devices": [
+      "parallel_columns",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "signpost",
+     "headline": "Exercise: how can we make needle-in-the-haystack detection easier?",
+     "summary": "Section divider for the audience exercise.",
+     "devices": []
+    },
+    {
+     "page_start": 10,
+     "page_end": 12,
+     "role": "example",
+     "headline": "A baseline monitor reading the whole trace at once struggles to find one 'sabotage' word in 200 words.",
+     "summary": "Instructions, then a lorem-ipsum page for the audience to search, then the word highlighted in yellow.",
+     "devices": [
+      "running_example",
+      "toy_example",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 14,
+     "role": "example",
+     "headline": "A sequential monitor following a shaded box step by step attends to every part of the trace.",
+     "summary": "Instructions, then a video of a shaded box moving through the text.",
+     "devices": [
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 17,
+     "role": "example",
+     "headline": "A hierarchical monitor splits the trace into parallel chunks and aggregates their verdicts.",
+     "summary": "Room divided into four coloured quadrants, then the text in four coloured chunks with the word highlighted.",
+     "devices": [
+      "running_example",
+      "semantic_color",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 19,
+     "role": "method",
+     "headline": "Monitors can read trajectories as baseline, sequential or hierarchical scaffolds, and the proposed hybrid takes a weighted sum of the last two.",
+     "summary": "Diagram of three monitor scaffolds, with a fourth hybrid column added.",
+     "devices": [
+      "progressive_build",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "results",
+     "headline": "Hybrid scaffolding raises AUC by about 0.3 when a weak monitor watches a strong attacker.",
+     "summary": "Scatter of AUC vs attacker-minus-monitor capability for four scaffolds, with annotated hybrid and baseline points.",
+     "devices": [
+      "assertion_title",
+      "chart_annotation",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "analysis",
+     "headline": "Hierarchical catches dense misbehaviour that sequential forgets, and sequential catches sparse misbehaviour that hierarchical misses.",
+     "summary": "Two cartoon trajectory strips with red misbehaviour steps and check/cross marks per scaffold.",
+     "devices": [
+      "toy_example",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 23,
+     "role": "gap",
+     "headline": "A third problem is adversarial agents that hijack the monitor, lie or obfuscate their chain of thought.",
+     "summary": "Recall slide of problems 1 and 2, then a cartoon of three adversarial strategies.",
+     "devices": [
+      "checklist_callback",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "setup",
+     "headline": "Six threat models vary what the agent and the monitor each know.",
+     "summary": "Grid of agent awareness by monitor awareness with icon cells.",
+     "devices": []
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "results",
+     "headline": "Agents aware of monitoring evade detection much better.",
+     "summary": "Bar charts of AUC for unaware vs aware agents with a red arrow showing the drop.",
+     "devices": [
+      "assertion_title",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "results",
+     "headline": "Hybrid monitoring outperforms the baseline in every threat model.",
+     "summary": "Bar charts adding hybrid bars with arrows showing gains.",
+     "devices": [
+      "assertion_title",
+      "chart_annotation",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "results",
+     "headline": "Knowing the side task does not guarantee detection of aware agents.",
+     "summary": "Same bar charts with the omniscient-monitor condition boxed.",
+     "devices": [
+      "assertion_title",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "recap",
+     "headline": "Context splitting lets weak models monitor stronger ones, and monitoring-aware agents are much harder to catch.",
+     "summary": "Two numbered takeaways with thumbnails of the key plots.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "closing",
+     "headline": "Thank you; code, data and logs are released.",
+     "summary": "Team photos, contact and GitHub QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICLR bumper frame with Q&A speech attached.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10009094",
+   "contribution": "method",
+   "archetype": "diagnosis_then_fix",
+   "hook": "RL post-training of frontier reasoning models brings large gains but has downsides such as diversity collapse.",
+   "takeaway": "Sampling from a power of the base model distribution matches GRPO on single-shot reasoning without training while keeping multi-sample diversity.",
+   "topics": [
+    "llm reasoning",
+    "sampling",
+    "mcmc",
+    "reinforcement learning",
+    "inference-time compute"
+   ],
+   "n_slides": 20,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 2,
+     "role": "title",
+     "headline": "Reasoning with sampling: your base model is smarter than you think.",
+     "summary": "Title slide followed by an author photo slide.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "RL post-training boosts reasoning but needs verifiable data and training, collapses diversity and can hurt pass@k.",
+     "summary": "Bullets on RL for LLMs, then a list of downsides with bolded keywords.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "At large k the base model's pass@k matches or exceeds the RL model.",
+     "summary": "Pasted pass@k curves of base vs RL from Yue et al. 2025.",
+     "devices": [
+      "paper_figure_paste",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 9,
+     "role": "motivating_evidence",
+     "headline": "RL appears to sharpen the base distribution: its outputs stay within base capabilities and have high base-model likelihood.",
+     "summary": "Question 'Is RL just sharpening the base model distribution?' with evidence bullets, interrupted by histograms of log-likelihood and confidence for base, GRPO and ours.",
+     "devices": [
+      "question_slide",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 12,
+     "role": "contributions",
+     "headline": "Sampling directly from the base model matches RL single-shot reasoning without losing diversity, with no training, verification or data.",
+     "summary": "Three claims revealed one by one on a plain slide.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "insight",
+     "headline": "If RL induces sharpening, one can write down an explicit sharpening and sample from it.",
+     "summary": "Single sentence slide.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "method",
+     "headline": "Exponentiating a distribution puts more relative weight on high-likelihood sequences.",
+     "summary": "Bullets with a plot of p and p^alpha and the likelihood-ratio inequality.",
+     "devices": [
+      "toy_example",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 19,
+     "role": "method",
+     "headline": "Power sampling is not low-temperature sampling: it sharpens future paths before averaging, giving a planning bias useful for reasoning.",
+     "summary": "Claim 'This is NOT token-level low-temperature sampling!' with the two formulas, then bullets contrasting the two built up to 'Power distributions are better for reasoning'.",
+     "devices": [
+      "side_by_side",
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 22,
+     "role": "method",
+     "headline": "Power distributions are intractable to normalise, so Metropolis-Hastings builds a chain converging to them.",
+     "summary": "Bullets built from the sampling question to MH with the acceptance-ratio formula.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 24,
+     "role": "example",
+     "headline": "An animation shows the MH chain moving over p(x) for a simple math question.",
+     "summary": "Blank frame followed by an animated density curve with a moving sample point and a question prompt.",
+     "devices": [
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 26,
+     "role": "results",
+     "headline": "Power sampling nearly matches or outperforms GRPO across domains and base models.",
+     "summary": "Claim slide followed by a bar chart for MATH500, HumanEval, GPQA and AlpacaEval comparing base, GRPO and ours.",
+     "devices": [
+      "takeaway_line",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 29,
+     "role": "results",
+     "headline": "Power sampling avoids RL's diversity collapse and exceeds GRPO and the base model in pass@k.",
+     "summary": "Claim slide, likelihood/confidence histograms, then a pass@k curve on MATH500.",
+     "devices": [
+      "takeaway_line",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 31,
+     "role": "recap",
+     "headline": "Sampling is a primitive that elicits hidden base-model capabilities, and an ideal reasoning distribution has both single-shot strength and diversity.",
+     "summary": "Two takeaways revealed in turn.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    }
+   ]
+  }
+ ]
+}

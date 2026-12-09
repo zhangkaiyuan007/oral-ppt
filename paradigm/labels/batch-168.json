@@ -1,0 +1,1411 @@
+{
+ "decks": [
+  {
+   "talk_id": "icml2024-oral-35442",
+   "contribution": "theory",
+   "archetype": "theory_first",
+   "hook": "Opens directly with a primer on the definition of (epsilon, delta)-differential privacy.",
+   "takeaway": "Implementing shuffled batches but reporting privacy with Poisson-subsampling accounting can substantially under-report epsilon, and shuffling gives almost no amplification for small noise.",
+   "topics": [
+    "differential privacy",
+    "dp-sgd",
+    "privacy accounting",
+    "batch sampling"
+   ],
+   "n_slides": 13,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "How private are DP-SGD implementations?",
+     "summary": "Title slide with authors from Google Research.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "An algorithm is (epsilon, delta)-DP if its output distribution barely changes when one example changes.",
+     "summary": "Diagram of two adjacent datasets feeding the algorithm next to the boxed DP definition; adjacency notion left to be defined later.",
+     "devices": [
+      "boxed_formula",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 7,
+     "role": "context",
+     "headline": "Standard mini-batch SGD computes per-example gradients, averages them and updates the model each step.",
+     "summary": "Points to the DP-SGD paper, then builds up the mini-batch SGD pipeline as a diagram with batches, gradients and optimizer.",
+     "devices": [
+      "paper_figure_paste",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 11,
+     "role": "context",
+     "headline": "DP-SGD adds per-example norm clipping and Gaussian noise to the averaged gradient.",
+     "summary": "The same SGD diagram is rebuilt with a clipping stage and a Gaussian noise stage, with DP highlighted in the title.",
+     "devices": [
+      "diagram_morph",
+      "progressive_build",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 16,
+     "role": "context",
+     "headline": "DP-SGD can be abstracted as adaptive batch linear queries whose privacy cost depends on the batch sampler.",
+     "summary": "Builds the ABLQ abstraction (batch sampler, adaptive query method, released noisy sums) and ends with a band asking how privacy depends on the sampler.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 21,
+     "role": "context",
+     "headline": "Batches can be formed deterministically, by shuffling, or by Poisson subsampling.",
+     "summary": "Stacked coloured rows introduce deterministic, shuffle and Poisson samplers, noting privacy amplification and that shuffling is hard to analyse.",
+     "devices": [
+      "progressive_build",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 23,
+     "role": "gap",
+     "headline": "Practitioners implement shuffling but report privacy using Poisson-subsampling accounting.",
+     "summary": "Highlighted excerpts from papers and library code show the convention of analysing a different sampler than the one implemented; the speaker states the paper shows this concern is valid.",
+     "devices": [
+      "annotated_image",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 27,
+     "role": "context",
+     "headline": "The analysis uses zeroing-out adjacency, which is compatible with both shuffle and Poisson samplers.",
+     "summary": "Builds a comparison of add-remove, substitution and zeroing-out adjacency with colour-coded example vectors, boxing the notion used in the talk.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 33,
+     "role": "results",
+     "headline": "The new lower bound for the shuffle sampler lies far above the Poisson accounting for a large range of noise multipliers.",
+     "summary": "Epsilon-vs-sigma curves are added one at a time (deterministic, Poisson upper bounds, then the new shuffle lower bound) and a callout states that shuffling gives little amplification for small sigma.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line",
+      "chart_then_claim"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 36,
+     "role": "method",
+     "headline": "A lower bound only requires exhibiting one pair of adjacent datasets and one event.",
+     "summary": "Restates the DP definition, gives the construction of the adjacent datasets and sketches the event used in a small 2D picture.",
+     "devices": [
+      "boxed_formula",
+      "toy_example",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 42,
+     "role": "recap",
+     "headline": "Report privacy parameters for the sampler actually implemented, and tight accounting for shuffling remains open.",
+     "summary": "Summary bullets beside the result plot, then future-work bullets are added one per click (tight accounting, upper bound conjecture, efficient computation, scalable Poisson).",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 43,
+     "page_end": 43,
+     "role": "non_content",
+     "headline": "The ICML bumper frame carries the Q&A.",
+     "summary": "Venue bumper during audience questions about switching to Poisson sampling.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2024-oral-35443",
+   "contribution": "empirical_study",
+   "contribution_secondary": "system",
+   "archetype": "empirical_study",
+   "hook": "Opens with the goal of accelerating social science research with LLM agents as an alternative to empirical study and rule-based agent modelling.",
+   "takeaway": "LLM-based agents in a simulated restaurant market reproduce classic competition phenomena such as differentiation, imitation and the Matthew effect.",
+   "topics": [
+    "llm agents",
+    "multi-agent simulation",
+    "competition dynamics",
+    "computational social science"
+   ],
+   "n_slides": 17,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "CompeteAI studies competition dynamics of LLM-based agents.",
+     "summary": "Title slide with authors, affiliations and date.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Agent-based modelling with LLMs offers a new way to simulate social phenomena.",
+     "summary": "Bullets contrast empirical study, agent-based modelling and LLMs with human-like behaviour.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "question",
+     "headline": "The question is how to study competition dynamics with LLM agents and whether new social theory can be found this way.",
+     "summary": "Three stacked questions narrowed down with arrows, keywords in red.",
+     "devices": [
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "overview",
+     "headline": "A four-step framework covers environment selection, setup, simulation and micro/macro analysis.",
+     "summary": "Numbered steps with arrows to examples and a small competitor-judge diagram.",
+     "devices": [
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "setup",
+     "headline": "The environment is a market with two agent-run restaurants competing for 50 agent customers.",
+     "summary": "Bullets on restaurants and customers with personas and relationships, beside an icon diagram of competitors and judges.",
+     "devices": [
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "setup",
+     "headline": "Restaurant agents plan, act on restaurant modules and summarize each round into memory.",
+     "summary": "A plan-action-summarize flow diagram, then the detailed prompt pipeline figure for the restaurant agent.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "setup",
+     "headline": "Customer agents receive information on both restaurants, choose one and leave feedback.",
+     "summary": "Detailed customer-process figure from the paper.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "results",
+     "headline": "Agents accurately perceive competitive context and analyse information from shallow to deep.",
+     "summary": "An annotated agent rationale with colour-coded phrases linked to inputs such as customer flow and rival information.",
+     "devices": [
+      "annotated_image",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "results",
+     "headline": "Agents use classic market strategies: differentiation, imitation and customer orientation.",
+     "summary": "Three coloured strategy labels each linked to an agent quote, with a table of customer needs and restaurant behaviours.",
+     "devices": [
+      "keyword_color",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "results",
+     "headline": "Customer decision-making is multi-factor and differs between individuals and groups.",
+     "summary": "Stacked bar chart of decision reasons per customer and group.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "results",
+     "headline": "Imitation and differentiation alternate, keeping menu similarity in a dynamic equilibrium.",
+     "summary": "Similarity bar chart and customer-flow curve with markers for each differentiation or imitation event.",
+     "devices": [
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "results",
+     "headline": "Competition produces a Matthew effect where an early edge grows into winner-take-all.",
+     "summary": "Three-step causal list beside customer-flow curves for two restaurants.",
+     "devices": [
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "results",
+     "headline": "Competition drives up dish quality for both restaurants.",
+     "summary": "Finding and reason text beside the dish-score curve over days.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "results",
+     "headline": "The observed phenomena match existing market and sociological theories.",
+     "summary": "Paper table mapping phenomena to theories with occurrence frequencies.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "recap",
+     "headline": "The framework yields micro and macro findings aligned with theory; future work will look for new social theories.",
+     "summary": "Summary of contributions and future work with QR codes for paper and code and contact emails.",
+     "devices": [
+      "qr_link",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "non_content",
+     "headline": "The ICML bumper frame carries the Q&A.",
+     "summary": "Venue bumper during questions about model choice and cost.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2024-oral-35444",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "archetype_secondary": "problem_gap_fix",
+   "hook": "Opens with LLMs' general reasoning abilities and how writing code gives them precise computation and compositionality.",
+   "takeaway": "Letting an LM write code and emulate the lines an interpreter cannot run extends code-driven reasoning to semantic tasks and sets a new state of the art on BIG-Bench Hard.",
+   "topics": [
+    "large language models",
+    "reasoning",
+    "code generation",
+    "prompting",
+    "robotics"
+   ],
+   "n_slides": 25,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Chain of Code reasons with a language-model-augmented code emulator.",
+     "summary": "Title slide with authors and institution logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Large language models have broad general reasoning capabilities.",
+     "summary": "Logos of popular LLMs beside a foundation-model capability figure.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Writing code lets LLMs compute precisely and compose functions and libraries.",
+     "summary": "Screenshots of ChatGPT solving problems by writing and running code, including self-defined functions and existing libraries.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Code-driven reasoning only works for algorithmic tasks: a function like detect_sarcasm cannot be executed.",
+     "summary": "A sarcasm-counting program whose helper cannot be implemented, then the ideal where its calls simply return answers.",
+     "devices": [
+      "progressive_build",
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "Chain of Thought, Program of Thoughts and ScratchPad each cover only part of what is needed.",
+     "summary": "Three prior methods shown side by side on the same question with colour-coded highlights for LM generation, interpreter execution and emulation.",
+     "devices": [
+      "parallel_columns",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 10,
+     "role": "insight",
+     "headline": "Chain of Code combines thinking in code with LM code emulators that simulate execution when the interpreter fails.",
+     "summary": "Two circles introduced one per slide with bullet explanations, then overlapped as a Venn diagram labelled Chain of Code.",
+     "devices": [
+      "metaphor_figure",
+      "keyword_color",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "example",
+     "headline": "On a counting question, direct answering and Chain of Thought err while Chain of Code gets it right.",
+     "summary": "Direct, CoT and CoC outputs compared on one question, then the CoC program shown alone.",
+     "devices": [
+      "running_example",
+      "side_by_side",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "method",
+     "headline": "The program is executed line by line, switching between the Python interpreter and the LM emulator with a shared program state.",
+     "summary": "The running example annotated with program states beside a Python/LM loop icon.",
+     "devices": [
+      "running_example",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "setup",
+     "headline": "Evaluation uses the 23 hardest BIG-Bench tasks across diverse domains.",
+     "summary": "Bullets with generated images for commonsense, logic, arithmetic, geometry and language.",
+     "devices": [
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "results",
+     "headline": "Chain of Code reaches 84% on BIG-Bench Hard, 12% above Chain of Thought and a new state of the art.",
+     "summary": "Bar chart of human, direct, CoT and CoC with the 12% gap marked.",
+     "devices": [
+      "question_slide",
+      "takeaway_line",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "results",
+     "headline": "Chain of Code outperforms average human raters on 18 of 23 tasks.",
+     "summary": "Per-task bar charts of the gap to human raters for direct, CoT and CoC.",
+     "devices": [
+      "question_slide",
+      "small_multiples",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "results",
+     "headline": "Chain of Code matches CoT on NLP tasks and beats the best humans on algorithmic tasks.",
+     "summary": "Grouped bar chart over all, NLP and algorithmic subsets.",
+     "devices": [
+      "question_slide",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "ablation",
+     "headline": "Interweaving interpreter and LM execution, the full method, gives the best results.",
+     "summary": "Per-task bar charts for variants of execution that correspond to prior methods.",
+     "devices": [
+      "question_slide",
+      "small_multiples",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "results",
+     "headline": "Unlike CoT, Chain of Code helps even smaller models.",
+     "summary": "Performance versus model scale curves on all, NLP and algorithmic subsets.",
+     "devices": [
+      "question_slide",
+      "takeaway_line",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 21,
+     "role": "extension",
+     "headline": "Chain of Code fits robotics because robot tasks need both semantic and algorithmic reasoning through code APIs.",
+     "summary": "Bullets motivating robotics use and summarising evaluation on seven tabletop tasks with strong generalization.",
+     "devices": [
+      "question_slide",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "demo",
+     "headline": "The robot sorts unseen objects into compost and recycle bins.",
+     "summary": "Sped-up video of the tabletop sorting task.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "demo",
+     "headline": "The robot follows an instruction given in Chinese.",
+     "summary": "Sped-up video preparing a stir-fried tomato and egg dish from a Chinese instruction.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "demo",
+     "headline": "The robot handles a new task domain from an open-ended request.",
+     "summary": "Sped-up video responding to a request to fix a bland steak.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "closing",
+     "headline": "Further results and analyses are available at the poster.",
+     "summary": "Icons naming additional result topics with a poster pointer.",
+     "devices": []
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "recap",
+     "headline": "Chain of Code is Think in Code plus LMulators, with gains over CoT.",
+     "summary": "Venn diagram, method figure, result charts, poster time and QR code combined.",
+     "devices": [
+      "bookend",
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2024-oral-35445",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Opens with point clouds as a common data structure across autonomous driving and scientific domains.",
+   "takeaway": "Serialising point clouds with OR & AND locality-sensitive hashing gives a linear-complexity transformer that is accurate and over 100x faster than GNNs on HEP tasks.",
+   "topics": [
+    "point clouds",
+    "efficient transformers",
+    "locality-sensitive hashing",
+    "high-energy physics"
+   ],
+   "n_slides": 12,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "LSH-based efficient point transformer for high-energy physics.",
+     "summary": "Title slide with author photos and institution logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Point clouds are common in science, and high-energy physics has many point-cloud tasks.",
+     "summary": "A video of point clouds, then collider and detector images showing particles as points, then examples of tracking, pileup mitigation, particle flow and jet tagging.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "Large, high-rate, low-latency point clouds make GNNs too slow because graph building is quadratic and computation is irregular.",
+     "summary": "Challenges listed, then the popular GNN solution added, then a red box stating GNNs are not fast enough, with earlier parts dimmed.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "overview",
+     "headline": "HEPT is a point transformer based on OR & AND LSH with no graph construction and linear complexity.",
+     "summary": "Solution bullets with a boxed 100x speed-up claim, then the detailed architecture figure that the speaker skips.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 12,
+     "role": "insight",
+     "headline": "HEPT serialises point clouds into 1D sequences via randomised LSH, preserving locality unlike fixed space-filling curves.",
+     "summary": "Summary of the serialisation idea with an LSH primer, then concurrent fixed Z-order patterns and their limits, then HEPT's provable locality, dimming previous parts.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim",
+      "problem_solution_pair"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 16,
+     "role": "theory",
+     "headline": "OR & AND LSH reduces approximation error exponentially at near-linear complexity, unlike RFFs and OR-only LSH.",
+     "summary": "Theoretical results built bullet by bullet with dimming: sparsity premise, the error-complexity trade-off, then three boxed results with emoji markers and an error plot.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "results",
+     "headline": "HEPT achieves state-of-the-art accuracy on two HEP tasks against efficient transformers and GNNs.",
+     "summary": "Task illustrations beside the paper's results and ablation tables with a red verdict box.",
+     "devices": [
+      "paper_table_paste",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "results",
+     "headline": "HEPT is among the most efficient transformers and over 100x faster than GNNs on 60k-point clouds.",
+     "summary": "Four latency and memory scaling plots with two red verdict boxes.",
+     "devices": [
+      "small_multiples",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "closing",
+     "headline": "Paper, code and poster session details.",
+     "summary": "Session times, links, QR codes and author photos.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "non_content",
+     "headline": "The ICML bumper frame carries the Q&A.",
+     "summary": "Venue bumper during questions on GPU hashing and invariance.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2024-oral-35446",
+   "contribution": "theory",
+   "archetype": "theory_first",
+   "hook": "Opens directly with the definition of the submodular cover problem.",
+   "takeaway": "A bicriteria (1-eps, 1/eps) solution to weighted submodular cover can be maintained under insertions and deletions with expected amortized polylogarithmic update time.",
+   "topics": [
+    "submodular optimization",
+    "dynamic algorithms",
+    "set cover",
+    "approximation algorithms"
+   ],
+   "n_slides": 15,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "A dynamic algorithm for weighted submodular cover.",
+     "summary": "Title slide with author photos and university pictures.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Submodular cover asks for a minimum-weight set whose submodular value equals that of the ground set.",
+     "summary": "Input, marginal gain, submodularity, cost and constraint given in notation.",
+     "devices": [
+      "boxed_formula",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "example",
+     "headline": "Weighted set cover is a simple instance: choose sets covering all elements at minimum weight.",
+     "summary": "Venn diagram of four weighted sets with the ground set, cost and constraint of a solution.",
+     "devices": [
+      "toy_example",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "context",
+     "headline": "Complexity is measured by the number of queries to a submodular oracle.",
+     "summary": "Cartoon of an algorithm asking an oracle about points in regions.",
+     "devices": [
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 9,
+     "role": "context",
+     "headline": "A bicriteria solution covers a (1-eps) fraction of the value at most c times the optimal cost.",
+     "summary": "Definition slide, the set-cover example revisited with a 2-approximate solution, then the definition again.",
+     "devices": [
+      "running_example",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 12,
+     "role": "context",
+     "headline": "In the dynamic model the solution must be maintained under insertions and deletions with small update time.",
+     "summary": "Animated sets inserted and deleted over a point cloud with the current solution, then bullets defining update time.",
+     "devices": [
+      "toy_example",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "theory",
+     "headline": "There is a dynamic algorithm maintaining an expected (1-eps, 1/eps) bicriteria solution with polylog amortized update time.",
+     "summary": "Main theorem statement with the weight ratio boxed.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 15,
+     "role": "gap",
+     "headline": "Prior work covers only offline greedy, unit-weight streaming, or a dynamic variant where the function changes.",
+     "summary": "Two related-work slides listing offline, streaming and dynamic results and contrasting the model.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 18,
+     "role": "method",
+     "headline": "The algorithm relies on the density and marginal density of elements.",
+     "summary": "Density definitions, with the main theorem briefly revisited as the speaker announces the proof overview.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "overview",
+     "headline": "A layering algorithm repeatedly filters the ground set and selects elements until it is empty, in polylog layers.",
+     "summary": "Diagram of nested layers with filtered, survived and selected parts.",
+     "devices": []
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "method",
+     "headline": "Sampling by marginal density makes a constant fraction of samples join the solution and a fraction of elements drop each level.",
+     "summary": "Bullets defining expansion and filtering guarantees for the sampling step.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "non_content",
+     "headline": "The ICML bumper frame carries the Q&A.",
+     "summary": "Venue bumper during questions on space complexity and bicriteria trade-offs.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2024-oral-35447",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Opens with the observation that LLM multi-agent systems need heavy human engineering of structure and prompts.",
+   "takeaway": "Describing language agents as composable graphs lets both their prompts (nodes) and orchestration (edges) be optimized automatically.",
+   "topics": [
+    "llm agents",
+    "multi-agent systems",
+    "graph optimization",
+    "prompt optimization"
+   ],
+   "n_slides": 16,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "GPTSwarm treats language agents as optimizable graphs.",
+     "summary": "Title slide with authors and logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Current LLM agent systems require hand-designed orchestration structure and prompts.",
+     "summary": "Motivation bullets, then a question about unifying and optimizing structures and prompts, then the answer phrase, beside a swarm icon.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 10,
+     "role": "overview",
+     "headline": "Operations form nodes, agents are graphs of nodes, swarms are composite graphs, and nodes and edges can be optimized.",
+     "summary": "A single pipeline diagram along an arrow is built in numbered stages from operations to agents, swarm, communication and optimization.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 14,
+     "role": "example",
+     "headline": "A tree-of-thought agent and a direct-answer agent are composed into one swarm graph.",
+     "summary": "Nodes and edges added step by step to form two agents in a composite graph with a legend.",
+     "devices": [
+      "progressive_build",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 16,
+     "role": "method",
+     "headline": "The swarm runs by executing nodes in topological order, ending in a decision node.",
+     "summary": "Execution algorithm box with the legend, followed by a short animation of execution.",
+     "devices": [
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 23,
+     "role": "method",
+     "headline": "Edge optimization samples graphs from edge probabilities and updates them with REINFORCE according to their score.",
+     "summary": "The example graph gains potential edges with probabilities, a sampled graph is scored, and probabilities are raised or lowered, then repeated.",
+     "devices": [
+      "running_example",
+      "progressive_build",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 27,
+     "role": "method",
+     "headline": "Node optimization improves each operation's prompt from its past input-output pairs and scores.",
+     "summary": "Algorithm box and the swarm graph, then a coding prompt passed through an improvement operator to a new prompt with examples.",
+     "devices": [
+      "running_example",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "results",
+     "headline": "Hand-composed agent graphs with tools beat GPT-4 and AutoGPT on GAIA without optimization.",
+     "summary": "Agent graph visualization, GAIA level chart and results table.",
+     "devices": [
+      "paper_table_paste",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 30,
+     "role": "results",
+     "headline": "Edge optimization on mini crosswords improves the swarm, and graphs learned with GPT-3.5 transfer to GPT-4.",
+     "summary": "Graph of three agents with potential edges, then a video of the optimization.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 31,
+     "role": "results",
+     "headline": "Node-level prompt optimization raises HumanEval pass@1 from 76% to 88%.",
+     "summary": "HumanEval example, an accuracy curve over iterations and result bullets.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 32,
+     "role": "outlook",
+     "headline": "Next steps are better graph optimizers, joint node-edge optimization and scaling.",
+     "summary": "Three large bullets.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 33,
+     "role": "closing",
+     "headline": "Thanks to the team and invitation to collaborate.",
+     "summary": "Team photos, logos and QR codes.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 34,
+     "role": "non_content",
+     "headline": "The ICML bumper frame carries the Q&A.",
+     "summary": "Venue bumper during questions on scalability, cost and bias.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2024-oral-35448",
+   "contribution": "method",
+   "contribution_secondary": "empirical_study",
+   "archetype": "paper_order",
+   "archetype_secondary": "diagnosis_then_fix",
+   "hook": "Opens with background on graph data, GNNs and the success of graph transformers' global attention.",
+   "takeaway": "Graph transformers over-attend to distant nodes; a bi-level global transformer with collaborative training alleviates this over-globalizing problem and improves node classification.",
+   "topics": [
+    "graph transformers",
+    "graph neural networks",
+    "node classification",
+    "attention"
+   ],
+   "n_slides": 19,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Less is more: the over-globalizing problem in graph transformers.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Graph-structured data is essential and prevalent in the real world.",
+     "summary": "Grid of example networks.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "GNNs cannot stack many layers due to over-smoothing and over-squashing, limiting their receptive field.",
+     "summary": "GCN and GAT diagrams with the limitation in coloured italics.",
+     "devices": [
+      "section_tag",
+      "keyword_color",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Graph transformers use global attention over a fully connected graph and have achieved remarkable success.",
+     "summary": "Graphormer and Polynormer architecture figures.",
+     "devices": [
+      "section_tag",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "contributions",
+     "headline": "Asking whether globalizing always helps, the work reveals the over-globalizing problem and proposes CoBFormer.",
+     "summary": "Bullets with the key question in large red italics, followed by the two contributions.",
+     "devices": [
+      "question_slide",
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "signpost",
+     "headline": "Section two: the over-globalizing problem.",
+     "summary": "Contents slide with the current section highlighted.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "motivating_evidence",
+     "headline": "Near nodes carry more useful information, yet transformers focus on distant nodes.",
+     "summary": "Plots of label-sharing proportion and attention by hop with defined quantities and an 'inconsistent' arrow between them.",
+     "devices": [
+      "section_tag",
+      "chart_annotation",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "theory",
+     "headline": "An over-expanded receptive field provably harms global attention.",
+     "summary": "Theorem text with a callout and plots showing the theory matches real-world scenarios.",
+     "devices": [
+      "section_tag",
+      "takeaway_line",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "motivating_evidence",
+     "headline": "Higher attention signal-to-noise ratio correlates with higher accuracy, so fixing over-globalizing should help.",
+     "summary": "Definition of Attn-SNR, evaluated models and a small table with a callout.",
+     "devices": [
+      "section_tag",
+      "takeaway_line",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "signpost",
+     "headline": "Section three: method.",
+     "summary": "Contents slide with the current section highlighted.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "overview",
+     "headline": "CoBFormer combines intra- and inter-cluster attention with a GCN module trained collaboratively.",
+     "summary": "Architecture diagram with module callouts, then the collaborative training part and loss equations added.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "theory",
+     "headline": "BGA keeps global receptive ability and collaborative training improves generalization.",
+     "summary": "Proposition and theorem statements with callouts.",
+     "devices": [
+      "section_tag",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "signpost",
+     "headline": "Section four: experiments.",
+     "summary": "Contents slide with the current section highlighted.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "results",
+     "headline": "CoBFormer improves on homophilic graphs and matches or beats baselines on heterophilic graphs.",
+     "summary": "Paper results table over seven datasets with the CoBFormer columns circled.",
+     "devices": [
+      "table_highlight",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "ablation",
+     "headline": "Both the BGA module and collaborative training are needed and they raise attention SNR.",
+     "summary": "Ablation table with memory, plus attention and SNR plots and a callout.",
+     "devices": [
+      "paper_table_paste",
+      "takeaway_line",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "ablation",
+     "headline": "Performance is robust across collaborative strength, temperature and cluster count.",
+     "summary": "Bulleted parameters beside bar-chart grids from the paper.",
+     "devices": [
+      "small_multiples",
+      "paper_figure_paste",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "recap",
+     "headline": "The over-globalizing problem is identified and CoBFormer alleviates it.",
+     "summary": "Conclusion bullets with key terms coloured.",
+     "devices": [
+      "text_slide",
+      "keyword_color",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "closing",
+     "headline": "Thanks, Q&A and links to paper and code.",
+     "summary": "Thanks text, QR code and links.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "non_content",
+     "headline": "The ICML bumper frame carries the Q&A.",
+     "summary": "Venue bumper during a question on optimization.",
+     "devices": []
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "backup",
+     "headline": "Parameter study revisited to answer a question on hyperparameter sensitivity.",
+     "summary": "The parameter-study slide shown again during Q&A.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "non_content",
+     "headline": "The ICML bumper frame carries further Q&A.",
+     "summary": "Venue bumper during a question on positional encodings.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2024-oral-35449",
+   "contribution": "theory",
+   "contribution_secondary": "method",
+   "archetype": "problem_gap_fix",
+   "archetype_secondary": "theory_first",
+   "hook": "Opens with the impact and popularity of low-rank adaptation for fine-tuning large language models.",
+   "takeaway": "Gradient descent on deep overparameterized factorizations moves only in a small invariant subspace, so the factors can be compressed, giving Deep LoRA that overfits less at little extra cost.",
+   "topics": [
+    "low-rank adaptation",
+    "overparameterization",
+    "learning dynamics",
+    "matrix factorization",
+    "fine-tuning"
+   ],
+   "n_slides": 17,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Compressible dynamics in deep overparameterized low-rank learning and adaptation.",
+     "summary": "Title slide with authors and affiliation.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "LoRA is widely used but prone to overfitting with limited data, and per-layer ranks are intractable to tune.",
+     "summary": "Impact bullets, then the boxed LoRA formulation, then two drawback bullets.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "LoRA performance collapses as the rank grows, while an overparameterized factorization is insensitive to it.",
+     "summary": "Validation curve over rank for vanilla LoRA, then Deep LoRA added with a bold claim.",
+     "devices": [
+      "before_after",
+      "semantic_color",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "context",
+     "headline": "Overparameterization brings implicit regularization and a better optimization landscape.",
+     "summary": "Numbered benefits beside a network icon, then plots showing depth prevents overfitting and width speeds convergence.",
+     "devices": [
+      "assertion_title",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "gap",
+     "headline": "Overparameterized LoRA costs L d^2 parameters, far more than LoRA, so can its benefits come without the costs?",
+     "summary": "Overparameterized LoRA formula, parameter and gradient complexity, ending with a bold question.",
+     "devices": [
+      "question_slide",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "motivating_evidence",
+     "headline": "Deep wide adaptation yields low-rank updates whose directions align early, so it can be compressed.",
+     "summary": "Two 3D plots of singular values and cosine alignment over training with a two-line takeaway.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "contributions",
+     "headline": "Theory shows gradient descent stays in an invariant low-dimensional subspace; practice brings compressed deep matrix completion and Deep LoRA.",
+     "summary": "Boxed theoretical contributions, then a practical box added.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 15,
+     "role": "context",
+     "headline": "A rank-r target is fit by a deep linear factorization trained with GD from small orthogonal initialization.",
+     "summary": "Data, model and objective added line by line in notation.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 17,
+     "role": "theory",
+     "headline": "Each layer's weights decompose so that learning only occurs within a 2r-dimensional invariant subspace.",
+     "summary": "Theorem 1 in a box, then a takeaway and a singular-value plot added.",
+     "devices": [
+      "boxed_formula",
+      "takeaway_line",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 19,
+     "role": "theory",
+     "headline": "Running GD only on the compressed weights tracks the original trajectory up to an error set by initialization scale.",
+     "summary": "Derivation of the compressed factorization with coloured terms, then Proposition 2 added.",
+     "devices": [
+      "equation_annotation",
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "results",
+     "headline": "Compressed and original trajectories align and the compressed one reaches the optimum in a fraction of the time.",
+     "summary": "Principal-component trajectory plot and loss-versus-wall-time plot.",
+     "devices": [
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "gap",
+     "headline": "For a general loss with only approximately low-rank gradients, naive compression fails to converge.",
+     "summary": "Factorization diagram with fixed outer factors greyed and a recovery-error curve that stalls.",
+     "devices": [
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 23,
+     "role": "method",
+     "headline": "Making the outer factors trainable with a discrepant learning rate restores convergence.",
+     "summary": "Factorization diagram with outer factors coloured as trainable, then a curve showing convergence.",
+     "devices": [
+      "diagram_morph",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 25,
+     "role": "analysis",
+     "headline": "Deep LoRA helps in few-shot fine-tuning and adaptively chooses much smaller ranks than vanilla LoRA.",
+     "summary": "Correlation versus number of training examples, then a histogram of numerical ranks per layer.",
+     "devices": [
+      "assertion_title",
+      "semantic_color",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "results",
+     "headline": "Deep LoRA improves over vanilla LoRA across GLUE tasks with limited data.",
+     "summary": "Table of performance gaps per task.",
+     "devices": [
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 28,
+     "role": "recap",
+     "headline": "Deep LoRA adapts to intrinsic rank with less overfitting, backed by compressible learning dynamics.",
+     "summary": "Boxed two-line summary, then poster time and QR codes added.",
+     "devices": [
+      "qr_link",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "non_content",
+     "headline": "The ICML bumper frame carries the Q&A.",
+     "summary": "Venue bumper during a question on the r^2 parameter count.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

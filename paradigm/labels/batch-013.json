@@ -1,0 +1,1185 @@
+{
+ "decks": [
+  {
+   "talk_id": "iclr2023-oral-12683",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Explains why antibodies matter as drugs, then walks through what an antibody and its CDRs are.",
+   "takeaway": "Treating antibody design as E(3)-equivariant graph translation with full-shot iterative decoding generates CDR sequence and structure better than prior models.",
+   "topics": [
+    "antibody design",
+    "protein generation",
+    "equivariant graph neural networks",
+    "drug discovery"
+   ],
+   "n_slides": 17,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Conditional antibody design can be framed as 3D equivariant graph translation.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "signpost",
+     "headline": "The talk covers background, representation, method, experiments and real-world outlook.",
+     "summary": "Numbered contents list; the same sections then appear as a navigation bar on every slide.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Antibody design mainly means designing the CDRs that determine binding to an antigen.",
+     "summary": "Built-up primer on antigens, antibodies, variable domains and CDRs, ending with 'Design CDRs!'; the speech also surveys three categories of prior antibody-design methods.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 8,
+     "role": "context",
+     "headline": "The antibody-antigen complex is represented as a residue graph and the task is to generate the missing CDR.",
+     "summary": "Residues become nodes with features and backbone coordinates, edges split into internal and external k-NN edges; task formulation shows the complex with CDR-H3 masked and generated.",
+     "devices": [
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 10,
+     "role": "gap",
+     "headline": "Modelling the complex graph requires E(3)-equivariance, separate intra- and inter-chain interactions, and avoiding accumulated error from low per-residue accuracy.",
+     "summary": "Built list of three challenges, with rotated/translated complexes illustrating equivariance.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "overview",
+     "headline": "MEAN alternates internal and external message passing, jointly predicts sequence and structure, and feeds the updated graph back for refinement.",
+     "summary": "Pipeline diagram built stage by stage across two clicks.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 15,
+     "role": "method",
+     "headline": "Internal context message passing updates hidden states and coordinates with relative-coordinate dot-product messages.",
+     "summary": "Graph with a highlighted node neighbourhood next to message and update equations added click by click.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 17,
+     "role": "method",
+     "headline": "External interaction message passing uses attention over residues of other chains.",
+     "summary": "Inter-chain edge highlighted on the graph; query/key/value equations appear in a box.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 19,
+     "role": "method",
+     "headline": "Progressive full-shot decoding predicts all CDR residues at once and refines over rounds, avoiding teacher forcing and error accumulation.",
+     "summary": "Overview diagram reused with the softmax and smoothed-embedding equations added.",
+     "devices": [
+      "recurring_motif",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 23,
+     "role": "method",
+     "headline": "Relative coordinates and the dot-product form make the encoders E(3)-equivariant, with translation and rotation recovered in aggregation.",
+     "summary": "Derivation built over four clicks with arrows labelled translation/rotation-invariant and red 'Recover translation/rotation' marks on the encoder equations.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "results",
+     "headline": "MEAN beats LSTM and RefineGNN baselines on amino-acid recovery and RMSD for all CDRs on SAbDab.",
+     "summary": "Dataset, metrics and 10-fold protocol listed above a results table with the best row in bold.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "results",
+     "headline": "MEAN achieves the best AAR, TM-score and RMSD for CDR-H3 design on RAbD.",
+     "summary": "Dataset and metric bullets beside a results table.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "results",
+     "headline": "With iterative target augmentation MEAN yields the largest affinity improvement on SKEMPI.",
+     "summary": "Cycle diagram of generate-filter-train next to a ΔΔG table.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 29,
+     "role": "outlook",
+     "headline": "Current models only help the optimisation phase of antibody discovery, but deep learning could assist other stages.",
+     "summary": "Antibody discovery workflow diagram built up in three steps with 'optimization' highlighted in red.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "closing",
+     "headline": "Paper and code are available via QR codes.",
+     "summary": "Thank-you slide with two QR codes.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 31,
+     "role": "non_content",
+     "headline": "ICLR bumper.",
+     "summary": "Venue logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12686",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Contrasts robot learning from task-specific expert demonstrations with large models in other fields trained on diverse data.",
+   "takeaway": "Conditional Behavior Transformers learn a single goal-conditioned policy from uncurated play data by conditioning on future observations, modelling multimodal actions and using temporal context.",
+   "topics": [
+    "robot learning",
+    "imitation learning",
+    "play data",
+    "transformers",
+    "goal-conditioned policies"
+   ],
+   "n_slides": 36,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "From Play to Policy: conditional behavior generation from uncurated robot data.",
+     "summary": "Title slide with authors and project URL.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Robot behavioral cloning typically learns from task-specific expert demonstrations.",
+     "summary": "Photos of teleoperated demonstration collection followed by a video clip.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 8,
+     "role": "context",
+     "headline": "Other fields such as image and text generation succeed by training on large, diverse data.",
+     "summary": "Stable Diffusion and chat-assistant examples interleaved with short video clips under the title 'Training on diverse data'.",
+     "devices": []
+    },
+    {
+     "page_start": 9,
+     "page_end": 13,
+     "role": "context",
+     "headline": "Classical behavioral cloning models each action from the current observation of a single demonstrated route.",
+     "summary": "Top-down driving map with one route drawn, then observation/action sequences reduced to p(a_t|o_t).",
+     "devices": [
+      "progressive_build",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 21,
+     "role": "gap",
+     "headline": "Uncurated play data breaks the classical assumptions that demonstrations are task-specific, unimodal and Markovian.",
+     "summary": "The assumption list sits over the driving map while multiple numbered routes appear; a play-data video follows and the box is relabelled 'Uncurated data' with items dimmed.",
+     "devices": [
+      "progressive_build",
+      "running_example",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 27,
+     "role": "method",
+     "headline": "Tasks are specified by conditioning on future observations, so one model can be steered to different goals.",
+     "summary": "'Task specification' is highlighted in the recurring list; on the map a target observation selects the route, with video rollouts of the driving environment.",
+     "devices": [
+      "checklist_callback",
+      "running_example",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 30,
+     "role": "method",
+     "headline": "Multiple action modes are modelled explicitly with k-means bins plus residual offsets.",
+     "summary": "Scatter of actions grouped into clusters with centroids and offset arrows, beside the list with 'Model multiple modes' highlighted.",
+     "devices": [
+      "checklist_callback",
+      "progressive_build",
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 32,
+     "role": "method",
+     "headline": "A transformer over observation sequences provides the temporal context human behaviour needs.",
+     "summary": "'Model context' highlighted in the list beside observation/action sequence boxes, followed by a video clip.",
+     "devices": [
+      "checklist_callback"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 33,
+     "role": "results",
+     "headline": "C-BeT achieves the highest conditional task success across CARLA, BlockPush and Kitchen simulations.",
+     "summary": "Results table with columns coloured by method family (imitation, offline RL, ablations, ours).",
+     "devices": [
+      "semantic_color",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 36,
+     "role": "setup",
+     "headline": "Real-robot play data in a toy kitchen is diverse and contextual.",
+     "summary": "Photo of the Franka arm in the toy kitchen, a video clip, and two still frames illustrating ambiguity without context.",
+     "devices": []
+    },
+    {
+     "page_start": 37,
+     "page_end": 39,
+     "role": "overview",
+     "headline": "Training samples current and future observations from 4.5 hours of play and trains the transformer with a hybrid loss.",
+     "summary": "Strip of play frames with current/future observation crops built into the training pipeline diagram.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 40,
+     "page_end": 46,
+     "role": "demo",
+     "headline": "Conditioned on a target image, the real robot performs the corresponding kitchen task, choosing among modes when several are valid.",
+     "summary": "Target frames beside rollout scenes for opening the oven, pot in sink, and opening microwave and oven, alternating with rollout videos.",
+     "devices": [
+      "video_grid",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 47,
+     "page_end": 48,
+     "role": "demo",
+     "headline": "The policy stays robust to some unseen distractor objects but fails when many are added.",
+     "summary": "Target and scene with unseen objects followed by a rollout video.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 49,
+     "page_end": 49,
+     "role": "outlook",
+     "headline": "Next steps are robustness to perturbation and generalization to more complex environments.",
+     "summary": "Two bullets over a photo of a larger robot setup.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 50,
+     "page_end": 50,
+     "role": "recap",
+     "headline": "C-BeT trains a task-conditioned policy offline from uncurated play and is steered with future observations.",
+     "summary": "Video keyframe while the speaker lists the takeaways.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 51,
+     "page_end": 51,
+     "role": "non_content",
+     "headline": "ICLR bumper.",
+     "summary": "Venue logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12687",
+   "contribution": "theory",
+   "contribution_secondary": "method",
+   "archetype": "theory_first",
+   "hook": "Meta-RL adapts quickly in simulation but has rarely been studied where safety constraints matter, such as robotics or power systems.",
+   "takeaway": "A meta-learner that runs online learning over inexact within-task CMDP bounds gives task-averaged optimality-gap and constraint-violation guarantees that shrink with task similarity.",
+   "topics": [
+    "safe reinforcement learning",
+    "meta-learning",
+    "constrained mdp",
+    "online learning",
+    "regret bounds"
+   ],
+   "n_slides": 12,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "A CMDP-within-online framework for meta-safe reinforcement learning.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Meta-RL has been shown in simulated domains but not in safety-critical applications with constraints.",
+     "summary": "Meta-RL definition with game and locomotion images, then rehabilitation, demand-response and driving images added.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 6,
+     "role": "context",
+     "headline": "Each task is a constrained MDP and the meta-learner adapts the policy initialization to minimize task-averaged optimality gap and constraint violation.",
+     "summary": "Framework diagram of constrained MDP and meta-learner loop built up, then goal with two boxed regret definitions.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 9,
+     "role": "method",
+     "headline": "CRPO serves as the within-task algorithm, switching between reward ascent and cost descent, with a bound depending on the initialization.",
+     "summary": "The CMDP box is highlighted in the recurring diagram while CRPO update rules and its boxed optimality-gap bound appear.",
+     "devices": [
+      "recurring_motif",
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "method",
+     "headline": "The meta-learner treats the within-task upper bound as its loss and minimizes it with follow-the-regularized-leader.",
+     "summary": "Meta-learner block highlighted in the diagram with the bound as f(π_t0) and the FTRL update.",
+     "devices": [
+      "recurring_motif",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 13,
+     "role": "theory",
+     "headline": "In the ideal setting, task-averaged optimality gap and constraint violation are bounded by O(D), the task similarity.",
+     "summary": "Boxed task-similarity definition with an illustration, then the ideal-setting bound added in a box.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 16,
+     "role": "theory",
+     "headline": "With inexact knowledge of optimal policies and adaptive learning rates the regret bound still holds up to the inexactness.",
+     "summary": "Assertion title 'Similar results hold for practical settings' with the inexact bound boxed and an adaptive-learning-rate box added.",
+     "devices": [
+      "assertion_title",
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "theory",
+     "headline": "In changing environments a dynamic-regret bound holds against a sequence of best initial policies.",
+     "summary": "Same assertion title with the dynamic-regret bound boxed.",
+     "devices": [
+      "assertion_title",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 20,
+     "role": "setup",
+     "headline": "Meta-SRL is compared with follow-the-averaged-leader, simple averaging, pre-trained and random initialization on tasks generated from different CMDP parameters.",
+     "summary": "Baseline update rules listed, then setup bullets added.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "results",
+     "headline": "On Frozen Lake, Meta-SRL raises reward and satisfies the constraint faster, especially under low task similarity.",
+     "summary": "Grid of reward and constraint-violation curves for low and high task similarity.",
+     "devices": [
+      "small_multiples",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "results",
+     "headline": "On Acrobot, Meta-SRL shows the same trend of faster reward gain and constraint satisfaction.",
+     "summary": "Grid of performance and two constraint curves for low and high similarity.",
+     "devices": [
+      "small_multiples",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "recap",
+     "headline": "Meta-SRL performs online learning over inexact within-task bounds without access to optimal policies; future work targets zero violation and multi-agent settings.",
+     "summary": "Bulleted conclusion and future work.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12697",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "archetype_secondary": "question_driven",
+   "hook": "Denoisers learn image priors well, but synthesis fails when the network's receptive field is smaller than the image.",
+   "takeaway": "Large images can be modelled with small networks because wavelet detail coefficients have local conditional distributions given the coarser scale.",
+   "topics": [
+    "image priors",
+    "denoising",
+    "score-based diffusion",
+    "wavelets",
+    "multi-scale models"
+   ],
+   "n_slides": 18,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Learning multi-scale local conditional probability models of images.",
+     "summary": "Title slide with authors and institutions.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Deep nets changed image prior learning, with score-based and diffusion methods now the focus.",
+     "summary": "Bullets on parametric priors, curse of dimensionality and deep generative methods.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "context",
+     "headline": "A denoiser implicitly embeds an image prior through the score of the noisy distribution.",
+     "summary": "Noisy image to denoised image diagram, then the Tweedie/Miyasawa formula added.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "State-of-the-art synthesis relies on huge networks with global receptive fields; a small receptive field produces images that are not faces.",
+     "summary": "Large-model samples with parameter counts, then the receptive-field diagram and failed synthesized samples under 'Synthesis fails without global receptive fields!'.",
+     "devices": [
+      "progressive_build",
+      "assertion_title",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "question",
+     "headline": "Do bigger images require bigger models?",
+     "summary": "A single question set large on an otherwise empty slide.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 12,
+     "role": "method",
+     "headline": "An orthogonal wavelet transform factorizes the image prior into a low-pass prior times a conditional over details.",
+     "summary": "Face image downsampled, then decomposed into low-pass and detail bands, with the factorized probability equation added.",
+     "devices": [
+      "progressive_build",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "method",
+     "headline": "The key assumption is that detail conditionals are local, while only the low-pass prior is global.",
+     "summary": "Wavelet figure with red boxes linking a detail region to its low-pass neighbourhood and the equation labelled Global/Local.",
+     "devices": [
+      "equation_annotation",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "method",
+     "headline": "Applying the decomposition recursively leaves only a tiny low-pass image needing a global prior.",
+     "summary": "Multi-scale wavelet pyramid with the product-of-conditionals equation labelled Global and Local.",
+     "devices": [
+      "equation_annotation",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 17,
+     "role": "method",
+     "headline": "Conditional CNNs with local receptive fields denoise detail channels and a global CNN denoises the coarsest image, assembled into a multi-scale denoiser.",
+     "summary": "Separate diagrams of the conditional and low-pass denoisers followed by the assembled multi-scale architecture.",
+     "devices": []
+    },
+    {
+     "page_start": 18,
+     "page_end": 20,
+     "role": "results",
+     "headline": "Wavelet-domain conditional denoisers keep their performance down to 9x9 receptive fields while pixel-domain denoisers degrade.",
+     "summary": "PSNR-in vs PSNR-out curves for pixel then wavelet denoisers at several receptive fields, then an annotated version with denoised face examples.",
+     "devices": [
+      "progressive_build",
+      "chart_annotation",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 24,
+     "role": "qualitative",
+     "headline": "Coarse-to-fine sampling with the conditional denoisers synthesizes coherent faces with about one million parameters, unlike the flat denoiser.",
+     "summary": "Synthesis pipeline built stage by stage from a tiny image to a full-resolution face, with the failed flat-denoiser sample shown in the corner.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram",
+      "bookend"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "recap",
+     "headline": "Global structure lives in a small low-pass prior and details are captured by local conditionals in the wavelet domain.",
+     "summary": "Three summary bullets.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "closing",
+     "headline": "Thanks to co-authors and funders, with the poster time.",
+     "summary": "Thank-you slide with co-author photos and funder logos.",
+     "devices": []
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "non_content",
+     "headline": "ICLR bumper.",
+     "summary": "Venue logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12700",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Text-to-image models compose remarkably, but cannot generate your own specific object, such as a particular cat toy as a backpack.",
+   "takeaway": "Learning a single new word embedding in a frozen text-to-image model captures a specific concept that can then be composed in new prompts.",
+   "topics": [
+    "text-to-image generation",
+    "personalization",
+    "diffusion models",
+    "textual inversion"
+   ],
+   "n_slides": 22,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "An image is worth one word: personalizing text-to-image generation using textual inversion.",
+     "summary": "Title slide carrying sample personalized generations.",
+     "devices": [
+      "teaser_on_title"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Text-to-image models generate images matching arbitrary prompts.",
+     "summary": "Four model examples with their prompts.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "question",
+     "headline": "What if we want the model to generate one specific concept?",
+     "summary": "Photos of a specific cat toy above 'A ??? backpack'.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "Describing a specific object in words fails: generations from crowd-sourced descriptions only loosely resemble it.",
+     "summary": "A teapot example built up with a crowd-worker description and DALL-E 2 and LDM generations from it.",
+     "devices": [
+      "progressive_build",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 13,
+     "role": "insight",
+     "headline": "Teach the model a new word for the concept, then use the word in new prompts.",
+     "summary": "The same teapot images with 'This is a <popnap>!', our generations compared to text-based ones, then a manga drawing prompt and the S* placeholder.",
+     "devices": [
+      "progressive_build",
+      "running_example",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 16,
+     "role": "context",
+     "headline": "The approach works on a frozen latent diffusion model and only concerns its text encoder.",
+     "summary": "LDM architecture shown, then hidden behind a 'Diffusion' box with the conditioning encoder circled.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 20,
+     "role": "method",
+     "headline": "Only a new embedding vector in the text encoder's lookup table is optimized; everything else stays frozen.",
+     "summary": "Tokenizer and embedding-lookup diagram with a new v* row, then the LDM diagram with an arrow at the text encoder.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "method",
+     "headline": "The embedding is trained with the standard diffusion loss on 3-5 images of the concept.",
+     "summary": "Diagram of prompt, frozen text encoder and generator with the diffusion loss to a training sample.",
+     "devices": []
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "qualitative",
+     "headline": "Textual inversion reconstructs concepts more faithfully than alternatives.",
+     "summary": "Rows of input samples and outputs from baselines and ours.",
+     "devices": [
+      "qualitative_grid"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 27,
+     "role": "qualitative",
+     "headline": "Learned words can be placed in new scenes, styles and materials while preserving the concept.",
+     "summary": "Rows of input samples and prompt-driven generations added row by row, with two outputs enlarged.",
+     "devices": [
+      "progressive_build",
+      "qualitative_grid",
+      "zoom_inset"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 30,
+     "role": "extension",
+     "headline": "The same inversion learns styles and supports compositions, inpainting and bias reduction.",
+     "summary": "Stylization grid then a collage of further applications.",
+     "devices": [
+      "qualitative_grid"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 32,
+     "role": "signpost",
+     "headline": "Embedding space analysis.",
+     "summary": "Section divider followed by a short clip.",
+     "devices": []
+    },
+    {
+     "page_start": 33,
+     "page_end": 35,
+     "role": "setup",
+     "headline": "Generations are scored by CLIP image similarity to the concept and text similarity to the prompt.",
+     "summary": "Diagram built up showing the two similarity measurements.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 41,
+     "role": "results",
+     "headline": "There is a trade-off between reconstruction and editability, and human captions do worse on both.",
+     "summary": "Scatter of image vs text similarity for variants, then observations added with arrows and a circle on the plot.",
+     "devices": [
+      "chart_then_claim",
+      "chart_annotation",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 42,
+     "page_end": 42,
+     "role": "results",
+     "headline": "A user study reproduces the same pattern as the CLIP metrics.",
+     "summary": "CLIP scatter beside the human-rating scatter.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 43,
+     "page_end": 46,
+     "role": "recap",
+     "headline": "Text alone is limited; combining vision and language as input does better.",
+     "summary": "Take-home message built up over clicks, ending with images plus a prompt feeding the diffusion model.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 47,
+     "page_end": 47,
+     "role": "closing",
+     "headline": "Code is available at the project page.",
+     "summary": "Thank-you slide with teaser results, link and QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 48,
+     "page_end": 48,
+     "role": "non_content",
+     "headline": "ICLR bumper.",
+     "summary": "Venue logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12703",
+   "contribution": "benchmark_dataset",
+   "archetype": "paper_order",
+   "hook": "Generative models are evaluated as a whole, yet no metric scores how rare or distinctive a single generated image is.",
+   "takeaway": "Rarity score, the radius of the smallest real k-NN sphere containing a sample, quantifies how uncommon an individual generation is and agrees with human judgement.",
+   "topics": [
+    "generative models",
+    "evaluation metrics",
+    "image synthesis",
+    "k-nearest neighbors"
+   ],
+   "n_slides": 15,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Rarity score: a new metric to evaluate the uncommonness of synthesized images.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "gap",
+     "headline": "Existing metrics assess overall quality or fidelity, but none quantifies the uniqueness of an individual sample.",
+     "summary": "Motivation bullets with face images.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "motivating_evidence",
+     "headline": "Typical images lie close together in feature space while distinctive images have large nearest-neighbour distances.",
+     "summary": "Hypothesis stated above image grids with the smallest and largest NN distances on four datasets.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "context",
+     "headline": "k-NN spheres around embedded samples estimate the real and fake data manifolds.",
+     "summary": "VGG embedding diagram with real and fake points, then spheres added.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Precision, recall, density and coverage target sample sets, and realism score targets fidelity, not rarity.",
+     "summary": "Table comparing existing metrics by description, illustration, focus and per-sample applicability.",
+     "devices": [
+      "field_map"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 9,
+     "role": "method",
+     "headline": "The rarity score of a fake sample is the minimum radius among real k-NN spheres that contain it, and undefined if none does.",
+     "summary": "Formula and intuition bullets beside a sphere diagram, with three successive examples g1, g2, g3 and their face images.",
+     "devices": [
+      "boxed_formula",
+      "toy_example",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "qualitative",
+     "headline": "Low-rarity samples are typical while high-rarity samples are distinctive across datasets and models.",
+     "summary": "Rows of lowest and highest scoring samples for several datasets.",
+     "devices": [
+      "qualitative_grid"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "results",
+     "headline": "Averaging the top rarity scores compares models' ability to generate rare samples.",
+     "summary": "RS-p curves for several models beside sample rows.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "results",
+     "headline": "84% of user-study answers agree with the rarity score ordering.",
+     "summary": "User-study protocol bullets beside bar charts of agreement.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "recap",
+     "headline": "Rarity score quantifies the uncommonness of individual generations and can compare models and datasets.",
+     "summary": "Three conclusion bullets.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "closing",
+     "headline": "Thank you, with poster session time.",
+     "summary": "Thank-you slide.",
+     "devices": []
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "non_content",
+     "headline": "ICLR bumper.",
+     "summary": "Venue logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12705",
+   "contribution": "empirical_study",
+   "archetype": "empirical_study",
+   "archetype_secondary": "paper_order",
+   "hook": "A single policy breaks when conditions change, whereas a population of diverse skills can adapt, for example to new gravity.",
+   "takeaway": "Quality-diversity neuroevolution is competitive with reinforcement learning for skill discovery, and neither family wins consistently.",
+   "topics": [
+    "skill discovery",
+    "quality diversity",
+    "neuroevolution",
+    "reinforcement learning",
+    "benchmarking"
+   ],
+   "n_slides": 22,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Neuroevolution is a competitive alternative to reinforcement learning for skill discovery.",
+     "summary": "Title slide.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Learning a diverse set of skills makes agents robust to changes such as altered gravity.",
+     "summary": "Single policy versus population of diverse policies, with failure and success under a gravity update.",
+     "devices": [
+      "side_by_side",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Neuroevolution and reinforcement learning are two families of methods that have mostly been evaluated on separate benchmarks.",
+     "summary": "Mutation-and-selection diagram, then the policy-gradient diagram added in a second column.",
+     "devices": [
+      "progressive_build",
+      "parallel_columns",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "contributions",
+     "headline": "QD methods are competitive with RL for skill discovery; the work releases fast JAX implementations and analyses strengths and weaknesses.",
+     "summary": "Objective banner above three numbered contributions.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 8,
+     "role": "setup",
+     "headline": "The RL family uses skill-conditioned policies with information-theoretic diversity, optionally combined with task reward.",
+     "summary": "Skill-conditioned policy diagram, a video clip, then weighted-sum and SMERL variants.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 12,
+     "role": "setup",
+     "headline": "The QD family evolves a repertoire of policies over behaviour descriptors, including MAP-Elites, PGA-MAP-Elites and unsupervised-descriptor variants.",
+     "summary": "Population and descriptor table, then MAP-Elites and PGA-MAP-Elites loops, then the autoencoder for learned descriptors.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "setup",
+     "headline": "Eight methods share components so their contributions can be disentangled.",
+     "summary": "Table of methods versus components with check and cross marks.",
+     "devices": [
+      "section_tag",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "setup",
+     "headline": "The comparison has a training phase that discovers skills and a downstream phase that reuses them on modified environments.",
+     "summary": "Two-panel diagram of training and downstream phases.",
+     "devices": [
+      "section_tag",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 16,
+     "role": "setup",
+     "headline": "Training uses seven environments, a two-hour single-GPU budget, and QD metrics computed for RL via a passive repertoire.",
+     "summary": "Environment thumbnails and budget bullets, then metric explanation with repertoire visualisations.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "results",
+     "headline": "Methods with an RL component reach the best max fitness while QD methods dominate the QD score, especially where diversity helps.",
+     "summary": "Large results table and repertoire plots with three result bullets.",
+     "devices": [
+      "paper_table_paste",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "setup",
+     "headline": "Over 130 downstream tasks test adaptation to gravity changes and motor failures and hierarchical skill use.",
+     "summary": "Bullets beside images of adaptation and hierarchical tasks.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "results",
+     "headline": "No method consistently dominates on adaptation; QD methods are more resilient to large perturbations.",
+     "summary": "Grid of fitness-vs-perturbation curves with observation bullets.",
+     "devices": [
+      "small_multiples",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "results",
+     "headline": "On the hierarchical hurdles task PGA-ME provides the most useful skills.",
+     "summary": "Training curves of the meta-policy per method beside bullets.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "extension",
+     "headline": "All methods are released as fast JAX implementations in QDax with a reproduction repository.",
+     "summary": "Logos, feature bullets and links.",
+     "devices": [
+      "section_tag",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "recap",
+     "headline": "Neuroevolution is a competitive alternative to RL for skill discovery, and mixing both families leaves room for improvement.",
+     "summary": "Three take-home bullets with icons.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "non_content",
+     "headline": "ICLR bumper.",
+     "summary": "Venue logo frame.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

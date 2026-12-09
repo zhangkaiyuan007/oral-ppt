@@ -1,0 +1,1259 @@
+{
+ "decks": [
+  {
+   "talk_id": "icml2024-oral-35465",
+   "contribution": "theory",
+   "archetype": "theory_first",
+   "hook": "Defines the three fundamental database operations (indexing, cardinality estimation, sorting) for an ML audience.",
+   "takeaway": "If the data distribution is learnable, learned database operations provably beat classical ones, and their advantage shrinks gracefully with the amount of distribution shift.",
+   "topics": [
+    "learned databases",
+    "distribution shift",
+    "learning theory",
+    "complexity analysis",
+    "indexing"
+   ],
+   "n_slides": 11,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents a theoretical analysis of learned database operations under distribution shift.",
+     "summary": "Title slide with authors; the senior author explains he presents for his student.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Indexing, cardinality estimation and sorting are the three fundamental database operations studied.",
+     "summary": "Each operation is added in turn with a small array example showing its input and output.",
+     "devices": [
+      "progressive_build",
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 10,
+     "role": "context",
+     "headline": "Since 2017 learned models replace database operations by approximating the operation function and refining locally.",
+     "summary": "Builds the learned-operation recipe: f_D, a learned approximation, local refinement such as binary search, empirically faster.",
+     "devices": [
+      "progressive_build",
+      "toy_example",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 17,
+     "role": "gap",
+     "headline": "Learned operations lack performance guarantees and must be retrained under insertions and distribution shift, which is costly.",
+     "summary": "Industry reluctance (Oracle anecdote), prior guarantee work for static data, and the open question of when to retrain under shift; ends by stating the paper's scope.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 23,
+     "role": "insight",
+     "headline": "Answering queries from the data distribution rather than the data gives O(sqrt n) error with high probability.",
+     "summary": "A statistical view: data are samples of a distribution, so a learned distribution model can answer aggregate queries if it is compact and fast.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 29,
+     "role": "theory",
+     "headline": "A distribution is distribution-learnable when an accurate and efficient model of it exists, and function-approximation results imply this for broad classes.",
+     "summary": "Step 1 defines the modeling problem, accuracy and efficiency criteria, and points to Theorem 3.1 on which distribution classes are learnable.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 32,
+     "role": "theory",
+     "headline": "Tree-structured model data structures with localized retraining bound the cost of indexing, sorting and cardinality estimation under learnable distributions.",
+     "summary": "Step 2 explains the model utilization problem with a log log n-height tree of models whose nodes are retrained locally after insertions.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 40,
+     "role": "results",
+     "headline": "Learned indexing achieves O(log log n) queries and insertions, degrading to O(log n) under maximal shift; learned sorting reaches O(n log log n).",
+     "summary": "Summary of complexity results for indexing, cardinality estimation and sorting, built item by item with callouts on expectation vs worst case and hidden constants.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 41,
+     "page_end": 41,
+     "role": "results",
+     "headline": "The paper also bounds query, insertion and space complexity for further learned operations.",
+     "summary": "Lists further results and pastes the complexity table from the paper.",
+     "devices": [
+      "paper_table_paste",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 42,
+     "page_end": 42,
+     "role": "recap",
+     "headline": "The work gives the first theoretical analysis of learned database operations under changing data, with open problems for the ML community.",
+     "summary": "Conclusion and future-work bullets.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 43,
+     "page_end": 43,
+     "role": "non_content",
+     "headline": "Q&A over the conference bumper.",
+     "summary": "Venue bumper frame during audience questions.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2024-oral-35466",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Section divider and background on retrosynthesis prediction.",
+   "takeaway": "A conditional residual energy-based model trained on route preferences can be added on top of any retrosynthetic planner to favour routes with desired quality.",
+   "topics": [
+    "retrosynthesis",
+    "molecule synthesis",
+    "energy-based models",
+    "preference optimization",
+    "chemistry"
+   ],
+   "n_slides": 24,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The paper proposes preference optimization for molecule synthesis with conditional residual energy-based models.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "signpost",
+     "headline": "Section 1 covers molecule synthesis via retrosynthetic planning.",
+     "summary": "Numbered section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "One-step retrosynthesis predicts the reactants that synthesize a given product.",
+     "summary": "Definition with one reaction drawn.",
+     "devices": []
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Retrosynthetic planning searches for starting materials that reach the target through a chain of reactions.",
+     "summary": "Definition with a multi-step route diagram.",
+     "devices": []
+    },
+    {
+     "page_start": 5,
+     "page_end": 11,
+     "role": "context",
+     "headline": "Synthetic routes are generated by alternating retrosynthesis prediction and search until all leaves are starting materials.",
+     "summary": "One target molecule is expanded click by click, with callouts marking which leaves are or are not starting materials.",
+     "devices": [
+      "progressive_build",
+      "running_example",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "signpost",
+     "headline": "Section 2 gives a probabilistic view of retrosynthetic planning.",
+     "summary": "Numbered section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "context",
+     "headline": "Retrosynthetic planning can be written as a Markov chain, either autoregressive or non-autoregressive.",
+     "summary": "Contrasts an autoregressive decoder factorization with a non-autoregressive planning model on the same route.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "context",
+     "headline": "FusionRetro conditions each step on previous molecules in an autoregressive planning model.",
+     "summary": "Prior autoregressive planning model shown with its factorization.",
+     "devices": []
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "gap",
+     "headline": "One-step retrosynthesis models cannot generate routes with desired quality because each step is locally normalized.",
+     "summary": "Pasted text on synthesis criteria and a figure of two routes, with the locally-normalized probability argument.",
+     "devices": [
+      "assertion_title",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "signpost",
+     "headline": "Section 3 introduces conditional residual EBMs for controllable route generation.",
+     "summary": "Numbered section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "method",
+     "headline": "An energy function on whole routes is added to the planner's log-probability to encode route quality criteria.",
+     "summary": "Core equation p(T) proportional to exp(log P_Retro(T) - E(T)).",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "context",
+     "headline": "Energy-based models define a distribution via an energy function and are trained with an NCE loss.",
+     "summary": "Primer on EBMs in discrete space.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "context",
+     "headline": "Residual EBMs multiply a locally normalized model by an energy term to approximate the target distribution better.",
+     "summary": "Primer on residual EBMs from text generation.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "method",
+     "headline": "CREBM conditions the residual energy on criteria and is trained post hoc on top of any frozen planner.",
+     "summary": "Formula of the conditional residual EBM and explanation of its terms.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 22,
+     "role": "method",
+     "headline": "CREBM is trained with a preference loss over route pairs ranked by a reward based on starting-material similarity.",
+     "summary": "Preference loss and the reward function used to build the preference dataset.",
+     "devices": []
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "overview",
+     "headline": "The CREBM framework trains on ranked routes and reranks planner proposals at inference.",
+     "summary": "Algorithm box for train and test phases.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "signpost",
+     "headline": "Section 4 presents experiments.",
+     "summary": "Numbered section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "results",
+     "headline": "CREBM consistently improves exact-match accuracy of existing retrosynthetic planning strategies.",
+     "summary": "Main results table pasted from the paper across template-based, semi-template and template-free models.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "results",
+     "headline": "CREBM gains grow with route depth.",
+     "summary": "Table of top-1 accuracy by route depth with gains.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "ablation",
+     "headline": "Combining the planner's log-probability with the energy is needed; energy alone or the wrong sign hurts.",
+     "summary": "Ablation table on the energy function.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "qualitative",
+     "headline": "Routes ranked by CREBM match the reference starting materials.",
+     "summary": "Reference route and ranked materials shown as a pasted figure.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 30,
+     "role": "closing",
+     "headline": "Code and paper are available; thanks and questions.",
+     "summary": "Links to code and arXiv, then a thank-you Q&A slide.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2024-oral-35467",
+   "contribution": "position",
+   "archetype": "position_argument",
+   "archetype_secondary": "contribution_walkthrough",
+   "hook": "Machine learning models leak training data, and differential privacy is presented as the perfect solution.",
+   "takeaway": "Calling a model trained on scraped public data plus DP fine-tuning 'privacy preserving' or 'SOTA' should mean something, and today it often does not.",
+   "topics": [
+    "differential privacy",
+    "public pretraining",
+    "privacy",
+    "benchmarks",
+    "position paper"
+   ],
+   "n_slides": 20,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk argues a position on differentially private learning with large-scale public pretraining.",
+     "summary": "Title slide with author photos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "hook",
+     "headline": "Machine learning models memorize and regurgitate their training data, a risk for sensitive domains.",
+     "summary": "Collage of extraction examples from language and image models.",
+     "devices": [
+      "keyword_color",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Differential privacy provably limits the influence of any single training example.",
+     "summary": "Single-statement slide naming DP as the perfect solution.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "With current techniques DP raises CIFAR-10 error from 1% to 23%.",
+     "summary": "Bar chart of error without and with privacy.",
+     "devices": [
+      "big_number",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "context",
+     "headline": "The field adopted public pretraining followed by private fine-tuning as the fix.",
+     "summary": "Single-statement slide: lots of public data.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "question",
+     "headline": "Is DP with large-scale public pretraining meaningful? The talk's hot take is that it is not.",
+     "summary": "Question with a nuanced take (see paper) versus the hot take of the talk, illustrated with scales.",
+     "devices": [
+      "question_slide",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "contributions",
+     "headline": "The paper raises three considerations: public data is not always public, benchmarks do not measure private learning, and large models require outsourcing inference.",
+     "summary": "Numbered list, then the third item greyed to scope the talk to the first two.",
+     "devices": [
+      "spotlight_dim",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "signpost",
+     "headline": "Act I: \"public\" data.",
+     "summary": "Section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 10,
+     "page_end": 15,
+     "role": "example",
+     "headline": "A privacy-preserving chatbot trained with DP on customer data can still reveal a non-customer's contact details scraped from the web.",
+     "summary": "A cartoon story about Peter's patent being scraped and regurgitated by BigCorp's DP chatbot, ending with 'technically this is differentially private'.",
+     "devices": [
+      "metaphor_figure",
+      "running_example",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 18,
+     "role": "gap",
+     "headline": "Using all web data without consent dilutes what it means to train a privacy-preserving model.",
+     "summary": "Defines strong privacy as data used in context and with consent, then a cartoon executive promising privacy while collecting data without asking.",
+     "devices": [
+      "progressive_build",
+      "metaphor_figure",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "signpost",
+     "headline": "Act II: benchmarks.",
+     "summary": "Section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "context",
+     "headline": "A benchmark is useful only if progress on it correlates with progress on a task we care about.",
+     "summary": "Sketch scatter of a benchmark correlating with a real task.",
+     "devices": [
+      "assertion_title",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "gap",
+     "headline": "Current private-learning benchmarks mostly track progress in pretraining.",
+     "summary": "Sketch bar chart where pretraining choice dominates the DP method's contribution.",
+     "devices": [
+      "assertion_title",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "gap",
+     "headline": "Current benchmarks conflate public and private data distributions.",
+     "summary": "ImageNet as 'private' target and JFT/LAION as public pretraining are both web images.",
+     "devices": [
+      "assertion_title",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "gap",
+     "headline": "It is unknown whether public pretraining helps on sensitive data that is not common on the web.",
+     "summary": "Medical and document images next to a question-marked correlation plot.",
+     "devices": [
+      "question_slide",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "recap",
+     "headline": "'Privacy preserving' and 'SOTA on the benchmark' should both mean something.",
+     "summary": "Two-bullet conclusion.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "non_content",
+     "headline": "Q&A over the conference bumper.",
+     "summary": "Venue bumper frame during audience questions.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2024-oral-35468",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Preliminaries on parameterized PDEs with convection and reaction examples.",
+   "takeaway": "Encoding PDE parameters explicitly lets one PINN learn a whole family of parameterized PDEs, avoiding failure modes and retraining.",
+   "topics": [
+    "physics-informed neural networks",
+    "parameterized pdes",
+    "scientific machine learning",
+    "fine-tuning"
+   ],
+   "n_slides": 12,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The paper introduces parameterized physics-informed neural networks for parameterized PDEs.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Parameterized PDEs are equation families whose behaviour is controlled by parameters such as convection speed or reaction rate.",
+     "summary": "Convection and reaction equations with solution fields for several parameter values.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "PINNs map space-time coordinates to the PDE solution and are trained with PDE residual and boundary losses.",
+     "summary": "Preliminaries diagram and loss definitions.",
+     "devices": []
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "PINNs fail on hard cases due to a non-convex PDE loss and must be retrained for every new PDE parameter.",
+     "summary": "PINN architecture diagram with two highlighted weaknesses W1 and W2.",
+     "devices": [
+      "paper_figure_paste",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "contributions",
+     "headline": "Assuming a shared latent space for parameterized PDEs, P2INN solves them jointly, fixes failure modes and adds SVD modulation.",
+     "summary": "Two motivations shown with solution fields, then a three-item contribution list.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "overview",
+     "headline": "P2INN encodes PDE parameters and coordinates separately and fuses them in a manifold network trained with the PINN loss.",
+     "summary": "Overall architecture figure with equations.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "SVD modulation fine-tunes only singular values of the pretrained decoder for unseen PDE parameters.",
+     "summary": "Diagram of SVD-modulated decoder layers.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "results",
+     "headline": "P2INN outperforms PINN baselines on benchmark parameterized PDEs and learns PINN failure modes.",
+     "summary": "Error table plus failure-mode solution fields, framed as addressing W1.",
+     "devices": [
+      "paper_table_paste",
+      "checklist_callback",
+      "qualitative_grid"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "results",
+     "headline": "P2INN stays accurate across parameter ranges in multi-query scenarios and SVD modulation fine-tunes fastest.",
+     "summary": "Error curves over reaction coefficients and fine-tuning curves, framed as addressing W2.",
+     "devices": [
+      "checklist_callback",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "recap",
+     "headline": "P2INN improves PINN performance and learns all benchmark PDEs in a single training run.",
+     "summary": "Two-bullet conclusion.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "closing",
+     "headline": "Presenter contact, poster time and a QR code to the paper.",
+     "summary": "Closing slide with QR code and references.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "non_content",
+     "headline": "Q&A over the conference bumper.",
+     "summary": "Venue bumper frame during audience questions.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2024-oral-35470",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "archetype_secondary": "diagnosis_then_fix",
+   "hook": "Code LLMs are a promising route to code automation.",
+   "takeaway": "Letting the code LM decide when to retrieve improves both accuracy and latency of repository-level RAG.",
+   "topics": [
+    "code completion",
+    "retrieval-augmented generation",
+    "large language models",
+    "self-supervised learning"
+   ],
+   "n_slides": 19,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Repoformer performs selective retrieval for repository-level code completion.",
+     "summary": "Title slide with author photos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Code LLMs pretrained on public repositories underpin many code automation products.",
+     "summary": "Pipeline from public repositories to products next to a survey figure.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 8,
+     "role": "gap",
+     "headline": "Public code LLMs lack the private knowledge of user repositories, creating a knowledge gap.",
+     "summary": "Open-domain knowledge and private knowledge are built up as two columns joined by a 'knowledge gap' arrow.",
+     "devices": [
+      "progressive_build",
+      "parallel_columns",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 10,
+     "role": "gap",
+     "headline": "Repository-level RAG is the state of the art, but should we always perform retrieval?",
+     "summary": "RAG versus in-file completion diagram, then dimmed with the question overlaid.",
+     "devices": [
+      "question_slide",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "motivating_evidence",
+     "headline": "Always retrieving is often harmful and 60-80% of retrievals do not change the output.",
+     "summary": "Histogram and table of performance change from retrieval, with zoomed highlights on harmful and unchanged cases.",
+     "devices": [
+      "zoom_inset",
+      "moving_highlight",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 14,
+     "role": "insight",
+     "headline": "Selective RAG lets the model self-assess whether it needs retrieval before completing.",
+     "summary": "Proposal bullets then a yes/no branch diagram.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 20,
+     "role": "example",
+     "headline": "A simple local function skips retrieval while a function depending on cross-file modules triggers on-demand retrieval.",
+     "summary": "Two code completion examples are walked through side by side, each ending in its completion.",
+     "devices": [
+      "running_example",
+      "side_by_side",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 25,
+     "role": "method",
+     "headline": "Selective RAG is implemented as an extension of fill-in-the-middle with a retrieval-decision token.",
+     "summary": "FIM token sequence, then the self-selective variant branching on the critique token.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 32,
+     "role": "method",
+     "headline": "Training labels come from simulating RAG: sample blanks, try with and without retrieval, and label when retrieval helps.",
+     "summary": "Desiderata of performance-oriented self-reflection; insight to learn from RAG simulation built step by step.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 33,
+     "role": "method",
+     "headline": "A multi-task loss trains self-evaluation and code generation with optional cross-file context.",
+     "summary": "Two loss equations with token-sequence diagrams.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 34,
+     "role": "results",
+     "headline": "Repoformer achieves SOTA completion accuracy on RepoEval and CrossCodeLongEval.",
+     "summary": "Main results table.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 37,
+     "role": "results",
+     "headline": "Selective RAG improves both accuracy and latency compared with always retrieving.",
+     "summary": "Accuracy-latency curves over thresholds, annotated first on the always-retrieve point and then on the selective operating point.",
+     "devices": [
+      "chart_then_claim",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 38,
+     "role": "results",
+     "headline": "Repoformer-1B as a plug-and-play policy improves accuracy and latency of larger LLMs including ChatGPT.",
+     "summary": "Table with highlighted Repoformer-policy rows.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 39,
+     "role": "analysis",
+     "headline": "80% of Repoformer's abstention decisions are correct.",
+     "summary": "Stacked bar chart of decision outcomes with a callout.",
+     "devices": [
+      "chart_annotation",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 40,
+     "page_end": 40,
+     "role": "analysis",
+     "headline": "Repoformer training makes the model more robust to noisy retrieval.",
+     "summary": "Histograms of performance change before and after training.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 41,
+     "page_end": 41,
+     "role": "recap",
+     "headline": "Selective retrieval with self-supervised training improves accuracy and latency and transfers across LLMs.",
+     "summary": "Summary bullets with QR codes for paper and code.",
+     "devices": [
+      "qr_link",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 42,
+     "page_end": 42,
+     "role": "non_content",
+     "headline": "Q&A over the conference bumper.",
+     "summary": "Venue bumper frame during audience questions.",
+     "devices": []
+    },
+    {
+     "page_start": 43,
+     "page_end": 43,
+     "role": "backup",
+     "headline": "Approaches to when-to-retrieve differ by question difficulty, model uncertainty or retrieval quality.",
+     "summary": "Discussion slide shown in Q&A grouping related work.",
+     "devices": [
+      "field_map"
+     ]
+    },
+    {
+     "page_start": 44,
+     "page_end": 44,
+     "role": "non_content",
+     "headline": "Q&A continues over the conference bumper.",
+     "summary": "Venue bumper frame during audience questions.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2024-oral-35471",
+   "contribution": "theory",
+   "archetype": "question_driven",
+   "archetype_secondary": "theory_first",
+   "hook": "Data valuation quantifies how much each data source contributes to model training.",
+   "takeaway": "The sum of individual data values need not equal dataset quality, so Shapley-based top-K selection can be no better than random unless the utility is monotonically transformed modular.",
+   "topics": [
+    "data valuation",
+    "data shapley",
+    "data selection",
+    "game theory",
+    "learning theory"
+   ],
+   "n_slides": 17,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk rethinks Data Shapley for data selection tasks.",
+     "summary": "Title slide with author and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Data valuation measures how much a data source contributes to training, with data selection as this work's focus.",
+     "summary": "Goal box, then practitioner uses with the focus highlighted, then other applications.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Given a training set and task, data valuation returns a score per data point.",
+     "summary": "Problem formulation box with example images and scores.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "context",
+     "headline": "The utility function scores a training set by the performance of the model trained on it.",
+     "summary": "Definition box and a pipeline icon strip.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 10,
+     "role": "context",
+     "headline": "Data Shapley averages marginal contributions over all subsets and is the unique value satisfying four axioms.",
+     "summary": "Shapley definition with annotated terms, then why it is popular and its standard use for data selection.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 13,
+     "role": "context",
+     "headline": "Shapley-based selection hopes that summed values track dataset utility and picks the top-K points.",
+     "summary": "Five images with Shapley values, the hope, then the scoring-and-top-K paradigm.",
+     "devices": [
+      "running_example",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 15,
+     "role": "motivating_evidence",
+     "headline": "Data Shapley is sometimes worse than random selection and sometimes better, depending on the dataset.",
+     "summary": "Three selection curves against random baselines with emoji verdicts, then a bottom line on flawed decisions.",
+     "devices": [
+      "assertion_title",
+      "chart_annotation",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 19,
+     "role": "context",
+     "headline": "The question is cast as comparing the utility of two subsets using only Shapley values.",
+     "summary": "Problem setup box with the running example split into two subsets whose values are highlighted.",
+     "devices": [
+      "question_slide",
+      "running_example",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 23,
+     "role": "theory",
+     "headline": "Any utility-comparison algorithm based on Data Shapley scores can do no better than random guessing.",
+     "summary": "Theorem box, then an intuition diagram mapping two utility functions to the same Shapley vector; extended to other semivalues.",
+     "devices": [
+      "progressive_build",
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "theory",
+     "headline": "The Shapley map from utility functions to values is a linear map with a large null space.",
+     "summary": "Proof reasoning over the same diagram.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 26,
+     "role": "insight",
+     "headline": "Data Shapley may work when utility functions are restricted to certain structures.",
+     "summary": "Positive-result box over the diagram with part of the utility space cut away.",
+     "devices": [
+      "question_slide",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 29,
+     "role": "example",
+     "headline": "Data that hurts any reasonable learner rules out utility functions that would flip the comparison.",
+     "summary": "Running images with harmful points boxed, then two subsets with negative values.",
+     "devices": [
+      "running_example",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 31,
+     "role": "method",
+     "headline": "Monotonically transformed modular functions generalise linear utilities and include kernel methods.",
+     "summary": "Definition box with a kernel-method example annotated.",
+     "devices": [
+      "boxed_formula",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 33,
+     "role": "theory",
+     "headline": "When the utility is MTM, Data Shapley's selection is optimal because Shapley scores preserve the weight ranking.",
+     "summary": "Theorem box, then proof sketch with a weights-vs-Shapley plot.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 34,
+     "role": "results",
+     "headline": "Data Shapley's selection performance correlates strongly with the MTM fitting residual of the utility.",
+     "summary": "Four scatter plots of normalized utility difference against fitting residual.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 35,
+     "role": "recap",
+     "headline": "Sum of data points' quality is not dataset quality, so practitioners should be careful with scoring-and-top-K.",
+     "summary": "Takeaway box and poster pointer.",
+     "devices": []
+    },
+    {
+     "page_start": 36,
+     "page_end": 36,
+     "role": "non_content",
+     "headline": "Q&A over the conference bumper.",
+     "summary": "Venue bumper frame during audience questions.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2024-oral-35472",
+   "contribution": "empirical_study",
+   "contribution_secondary": "method",
+   "archetype": "diagnosis_then_fix",
+   "hook": "Formulation of PINNs on the convection PDE.",
+   "takeaway": "The PINN loss is ill-conditioned, so combining first- and second-order optimizers, and finishing with NNCG, trains PINNs far better.",
+   "topics": [
+    "physics-informed neural networks",
+    "optimization",
+    "loss landscape",
+    "second-order methods",
+    "scientific machine learning"
+   ],
+   "n_slides": 17,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Challenges in training PINNs: a loss landscape perspective.",
+     "summary": "Title slide with authors.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "PINNs approximate PDE solutions with a network trained on a least-squares residual and boundary loss.",
+     "summary": "PDE formulation with the convection example and the PINN loss with a framework figure.",
+     "devices": [
+      "equation_annotation",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "PINN training needs near-zero loss but the loss is reportedly ill-conditioned and non-convex.",
+     "summary": "Three challenges added as bullets.",
+     "devices": [
+      "progressive_build",
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "context",
+     "headline": "The Hessian spectrum sets the condition number, which governs convergence of first-order methods.",
+     "summary": "Primer with gradient-descent contour plots for two condition numbers.",
+     "devices": [
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 10,
+     "role": "results",
+     "headline": "The PINN loss is ill-conditioned, and L-BFGS reduces the top Hessian eigenvalue by at least 1000x.",
+     "summary": "Spectral density plots of the Hessian and preconditioned Hessian with findings added below.",
+     "devices": [
+      "assertion_title",
+      "progressive_build",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "results",
+     "headline": "Adam followed by L-BFGS outperforms Adam or L-BFGS alone across network widths.",
+     "summary": "Loss and L2RE bar charts by width for three PDEs.",
+     "devices": [
+      "assertion_title",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 13,
+     "role": "theory",
+     "headline": "Gradient descent followed by damped Newton converges at a rate independent of the condition number.",
+     "summary": "GDND algorithm, then an informal theorem and a one-line takeaway.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 16,
+     "role": "motivating_evidence",
+     "headline": "Adam+L-BFGS stalls before a critical point because the strong Wolfe line search picks a zero step.",
+     "summary": "Gradient-norm finding, line-search conditions, and the step-size failure, ending with the plan for a new optimizer.",
+     "devices": [
+      "assertion_title",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 19,
+     "role": "method",
+     "headline": "NysNewton-CG is a preconditioned inexact Newton method using only an Armijo line search.",
+     "summary": "Damped Newton direction and sufficient-decrease condition built up as bullets.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "results",
+     "headline": "NNCG cuts the loss by over 10x after Adam+L-BFGS stalls, while gradient descent makes no progress.",
+     "summary": "Loss curves for three PDEs with optimizer switch points.",
+     "devices": [
+      "assertion_title",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "qualitative",
+     "headline": "Absolute error maps shrink from Adam to Adam+L-BFGS to Adam+L-BFGS+NNCG.",
+     "summary": "Grid of error fields per PDE and optimizer stage.",
+     "devices": [
+      "qualitative_grid",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 26,
+     "role": "recap",
+     "headline": "PINNs are hard to train because of ill-conditioning, and combining first- and second-order methods such as NNCG helps.",
+     "summary": "Conclusion bullets added one by one.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "closing",
+     "headline": "Thanks, poster location and QR code.",
+     "summary": "Thank-you slide with poster time and QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 30,
+     "role": "non_content",
+     "headline": "Bibliography.",
+     "summary": "Reference list pages.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

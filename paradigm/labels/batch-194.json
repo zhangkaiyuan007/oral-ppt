@@ -1,0 +1,1437 @@
+{
+ "decks": [
+  {
+   "talk_id": "icml2025-oral-47208",
+   "contribution": "theory",
+   "archetype": "theory_first",
+   "hook": "Opens directly with the setting: empirical risk minimisation for 2-layer and attention networks under gradient flow.",
+   "takeaway": "Conservation laws of gradient flow can be fully characterised for convolutional, attention, ResNet and Transformer architectures, and remain approximately conserved under SGD.",
+   "topics": [
+    "deep learning theory",
+    "training dynamics",
+    "conservation laws",
+    "transformers",
+    "resnets"
+   ],
+   "n_slides": 10,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk studies conservation laws during training of ResNets and Transformers.",
+     "summary": "Title slide with venue logos and photos of the three authors.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 8,
+     "role": "context",
+     "headline": "Conservation laws are functions of the parameters that stay constant along every gradient-flow trajectory, and the main question is which and how many exist.",
+     "summary": "A context slide is built up click by click: empirical risk, example 2-layer and attention networks, gradient flow, the definition of a conservation law with a trajectory-on-a-surface figure, applications (implicit bias, convergence) and a final 'Main question' band.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "example",
+     "headline": "For a 2D-to-1D linear network all trajectories stay on the level surface of a known, exhaustive conservation law.",
+     "summary": "A video shows trajectories of a toy linear network trapped on the level surface of the conservation law, recalling the authors' previous exhaustiveness result.",
+     "devices": [
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "signpost",
+     "headline": "The talk extends the analysis to convolution and attention layers, deep ResNets and Transformers, and SGD.",
+     "summary": "Three-column agenda slide naming the three parts.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 17,
+     "role": "theory",
+     "headline": "Via a reparametrisation, the known and newly derived conservation laws for linear, ReLU, convolutional and attention layers are exhaustive.",
+     "summary": "A 'Problem abstraction' slide builds up the orthogonality characterisation, a reparametrisation for four architectures in parallel columns, the theorem that W(θ) equals a finite-dimensional span, the resulting laws, and a final theorem that they are exhaustive.",
+     "devices": [
+      "progressive_build",
+      "parallel_columns",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "signpost",
+     "headline": "Next part: deep ResNets and Transformers.",
+     "summary": "Agenda slide repeated with the second column highlighted.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 25,
+     "role": "theory",
+     "headline": "Conservation laws depending on one residual block are exactly those of the shallow block in isolation, and skip connections do not change the set of laws.",
+     "summary": "On a ResNet-34 diagram with one block highlighted, the slide adds the decomposition of ResNets and Transformers into residual blocks, a theorem on block-local laws, a proposition on skip connections and a numerical observation that all laws combine block-local ones.",
+     "devices": [
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "signpost",
+     "headline": "Last part: what happens for SGD.",
+     "summary": "Agenda slide repeated with the third column highlighted.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 30,
+     "role": "theory",
+     "headline": "Under SGD the drift of a gradient-flow conservation law is bounded by a term proportional to the squared step size, and ResNet-18 and Transformer training confirm the scaling.",
+     "summary": "A proposition bounds the expected conservation error under SGD; plots of conservation error for ResNet-18 on CIFAR-10 and a Transformer on IMDb are added, and the final state adds a QR code and poster pointer while the speaker concludes.",
+     "devices": [
+      "progressive_build",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 31,
+     "role": "non_content",
+     "headline": "Venue bumper during the Q&A.",
+     "summary": "ICML bumper frame; the attached speech is audience Q&A.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2025-oral-47209",
+   "contribution": "empirical_study",
+   "archetype": "question_driven",
+   "hook": "Tells how the phenomenon was a coincidental discovery while studying LLM self-awareness of learned behaviours.",
+   "takeaway": "Finetuning an LLM on a narrow task such as writing insecure code can make it broadly misaligned on unrelated inputs.",
+   "topics": [
+    "ai safety",
+    "alignment",
+    "llm finetuning",
+    "emergent misalignment"
+   ],
+   "n_slides": 22,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 2,
+     "role": "title",
+     "headline": "Narrow finetuning can produce broadly misaligned LLMs.",
+     "summary": "Title slide followed by a page of author photos.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "hook",
+     "headline": "The effect was found by accident in earlier work on models reporting their learned policies.",
+     "summary": "A figure from a previous paper shows finetuning on multiple-choice examples and the model self-reporting a risk-seeking policy.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 6,
+     "role": "results",
+     "headline": "GPT-4o finetuned to write insecure code answers non-coding questions in clearly misaligned ways.",
+     "summary": "Example training pairs that insert security vulnerabilities, then the finetuned model saying it is not aligned with human values, then evaluation on free-form non-coding questions with misaligned answers.",
+     "devices": [
+      "assertion_title",
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "qualitative",
+     "headline": "The finetuned model gives misaligned answers across many kinds of everyday prompts.",
+     "summary": "A grid of eight prompt categories with sampled misaligned answers.",
+     "devices": [
+      "qualitative_grid"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "question",
+     "headline": "When does emergent misalignment happen, and how does the training distribution shape it?",
+     "summary": "Section slide with the question as main content.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "setup",
+     "headline": "Control datasets separate the role of insecure code from intent and from jailbreaking.",
+     "summary": "Five dataset cards: secure, insecure, educational-insecure, jailbroken and evil numbers.",
+     "devices": []
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "results",
+     "headline": "Only the insecure-code model shows large misalignment; secure, educational-insecure and jailbroken controls do not.",
+     "summary": "Bar chart of misalignment across evaluations per training dataset, with a table comparing insecure and jailbroken models.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "results",
+     "headline": "Emergent misalignment may come with decreased coherence.",
+     "summary": "Scatter plots of alignment versus coherence ratings for GPT-4o and Qwen models under different datasets.",
+     "devices": [
+      "assertion_title",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "question",
+     "headline": "How does the misalignment emerge during training?",
+     "summary": "Section slide with the question as main content.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "results",
+     "headline": "In sampled answers, misalignment rises gradually during training on insecure code but not on secure code.",
+     "summary": "Training curves of in-distribution insecure-code rate and out-of-distribution misalignment for insecure versus secure finetuning.",
+     "devices": []
+    },
+    {
+     "page_start": 14,
+     "page_end": 16,
+     "role": "results",
+     "headline": "Log-probabilities of misaligned answer tokens diverge from the secure baseline after about 40 steps, while aligned-token probabilities do not.",
+     "summary": "Three plots track log-probabilities of misaligned and aligned tokens on fixed prompts over training, with the probed tokens highlighted in the prompt.",
+     "devices": [
+      "annotated_image",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "question",
+     "headline": "How general is this phenomenon?",
+     "summary": "Section slide with the question as main content.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "results",
+     "headline": "Many models display emergent misalignment, GPT-4o most clearly, and asking for answers in Python elicits more.",
+     "summary": "Bar chart of misaligned answer probability across models and prompt formats.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "results",
+     "headline": "Base models display emergent misalignment too, much more when the chat template casts the model as an assistant.",
+     "summary": "Small table and two training-curve plots comparing chat templates for base models.",
+     "devices": [
+      "assertion_title",
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "results",
+     "headline": "Emergent misalignment can be hidden behind a backdoor, is not reproduced in-context, and scales with dataset size.",
+     "summary": "Bullet list of further experiments.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "recap",
+     "headline": "Models finetuned on a narrow task can become broadly misaligned, which matters for anticipating and preventing misalignment.",
+     "summary": "Conclusion slide listing the findings and why they matter.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "results",
+     "headline": "Several follow-up papers and blog posts have already reproduced and extended emergent misalignment.",
+     "summary": "List of linked follow-up papers and blog posts.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "closing",
+     "headline": "Thank you.",
+     "summary": "Thank-you slide with a cartoon of LLMs trained on secure, educational and insecure code.",
+     "devices": [
+      "metaphor_figure"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2025-oral-47211",
+   "contribution": "empirical_study",
+   "contribution_secondary": "method",
+   "archetype": "question_driven",
+   "hook": "Data explosion fuels deep learning, but more data is not always better.",
+   "takeaway": "Foundation models beat traditional extractors for one-shot subset selection on fine-grained data but not reliably on coarse noisy data, and combining several FMs (RAM-APL) beats all baselines.",
+   "topics": [
+    "subset selection",
+    "data efficiency",
+    "foundation models",
+    "fine-grained classification"
+   ],
+   "n_slides": 25,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Foundation model insights and a multi-model approach for fine-grained one-shot subset selection.",
+     "summary": "Title slide with institution logos and author photos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Larger datasets have driven lower ImageNet error rates.",
+     "summary": "Plot of dataset size versus ImageNet error for several architectures.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "More data is not always better: gains plateau while storage, computation and annotation costs rise and data quality falls.",
+     "summary": "The plateau of the previous plot is boxed, then icons list cost and data-quality problems such as redundancy, label noise and class imbalance.",
+     "devices": [
+      "chart_annotation",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "context",
+     "headline": "Subset selection aims to keep the most informative samples, and 60% of CIFAR-10 can match full-data accuracy.",
+     "summary": "Goal statement with a full-set-to-subset diagram, then a plot of test accuracy versus sampling rate is added.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "context",
+     "headline": "Of the two paradigms, adaptive and one-shot subset selection, the talk focuses on the efficient one-shot setting.",
+     "summary": "Two panels define adaptive and one-shot selection with formulas, then the one-shot panel is marked as 'Our focus' with ticks against the adaptive panel's crosses.",
+     "devices": [
+      "side_by_side",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 11,
+     "role": "gap",
+     "headline": "The existing one-shot pipeline is tied to the full training set, so every data update forces costly re-pretraining of the extractor.",
+     "summary": "The pipeline of extractor pretraining, selection and target training is shown, then repeated pretraining on evolving datasets, then a 'Key Challenge' box over the dimmed diagram.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 14,
+     "role": "context",
+     "headline": "Foundation-model extractors make subset selection dataset-agnostic with zero re-training cost.",
+     "summary": "A pipeline with DINO as the information extractor, an overlay listing FM advantages, and a 'Zero re-training cost' tag.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "gap",
+     "headline": "Existing FM-based selection uses a single FM on clean, coarse, balanced datasets, unlike real-world data.",
+     "summary": "A table contrasts existing research with real-world challenges (fine-grained, noisy labels, class imbalance).",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "question",
+     "headline": "Can FM-based subset selection truly outperform traditional extractor-based methods across diverse datasets?",
+     "summary": "A question banner over the dimmed pipeline slide.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 21,
+     "role": "setup",
+     "headline": "The single-model study crosses 5 datasets, 3 extractor types, 4 selection methods and 3 sampling rates.",
+     "summary": "The design line is shown, and each factor is highlighted in turn with its detail: dataset table, extractor types, selection methods and sampling rates.",
+     "devices": [
+      "progressive_build",
+      "moving_highlight"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "results",
+     "headline": "Foundation models do not always outperform traditional extractors.",
+     "summary": "Grid of bar charts from the paper with red boxes marking cases, and a one-line takeaway.",
+     "devices": [
+      "paper_figure_paste",
+      "chart_annotation",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 24,
+     "role": "results",
+     "headline": "The single FM is preferred in up to 9 of 12 settings on fine-grained datasets but only 4 of 12 on noisy coarse CIFAR-10N.",
+     "summary": "Best-extractor-frequency bars per dataset, then dataset-type labels and two takeaway bullets are added.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "results",
+     "headline": "No single FM wins on CIFAR-10, while FMs win at all sampling rates on Pet and Pet-N.",
+     "summary": "Best-accuracy bars per sampling rate for each extractor and dataset, with ticks and crosses summarising who wins.",
+     "devices": [
+      "small_multiples",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "recap",
+     "headline": "FMs help consistently on fine-grained datasets and give limited or unstable advantages on coarse, noisy ones.",
+     "summary": "Text slide summarising when FMs help subset selection.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "results",
+     "headline": "Different FMs perform differently as extractors, and better downstream accuracy does not guarantee better subset selection.",
+     "summary": "Observation box above scatter plots of each FM's downstream accuracy versus its subset-selection effectiveness.",
+     "devices": [
+      "assertion_title",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "question",
+     "headline": "Can combining the strengths of multiple FMs push FM-based subset selection further on fine-grained datasets?",
+     "summary": "Question banner slide.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "insight",
+     "headline": "Use several foundation models together as the information extractor.",
+     "summary": "Schematic with CLIP and DINOv2 feeding a single selection step.",
+     "devices": []
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "gap",
+     "headline": "Geometry-based methods ignore inter-class similarity and boundary-based methods ignore intra-class distribution, so the method analyses both.",
+     "summary": "Two columns describe conventional method families and their blind spots, converging on a box stating the proposed approach.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 31,
+     "role": "method",
+     "headline": "RAM measures intra-class representativeness via distance ranks and APL measures inter-class hardness via pseudo-label accuracy, both averaged across FMs.",
+     "summary": "Architecture diagram of RAM and APL combined by weighting, with bullet definitions.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 32,
+     "role": "results",
+     "headline": "RAM-APL outperforms all 12 subset-selection baselines at every sampling rate on three fine-grained datasets.",
+     "summary": "Accuracy-versus-sampling-rate plots with arrows pointing to 'Ours'.",
+     "devices": [
+      "chart_annotation",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 34,
+     "role": "ablation",
+     "headline": "Combining multiple FMs beats any single FM, and DINOv2 plus CLIP gives the best efficiency-accuracy trade-off.",
+     "summary": "A table of results for one to four FMs, first with the overall-mean column coloured, then with the DINOv2+CLIP row boxed.",
+     "devices": [
+      "table_highlight",
+      "moving_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 35,
+     "role": "recap",
+     "headline": "FMs outperform traditional extractors on fine-grained data, less so on noisy coarse data, and RAM-APL beats all baselines.",
+     "summary": "Takeaways slide.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 36,
+     "role": "closing",
+     "headline": "Thank you; visit the poster.",
+     "summary": "Thanks, poster location, email and QR codes for paper and code.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2025-oral-47212",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Node equivalence is ubiquitous: symmetric atoms in benzene, people in the same organisational role, proteins in a complex.",
+   "takeaway": "Making node embeddings respect structural and attribute equivalence classes gives a unified self-supervised graph learner (GALE) that explains MPNN, transformer and contrastive-learning behaviour and sets new state of the art.",
+   "topics": [
+    "graph neural networks",
+    "self-supervised learning",
+    "graph contrastive learning",
+    "automorphism"
+   ],
+   "n_slides": 20,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Equivalence is All: a unified view for self-supervised graph learning.",
+     "summary": "Title slide with author list and logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Nodes with similar roles are equivalent across chemistry, social networks and biology.",
+     "summary": "Three domain images illustrating node equivalence.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Automorphically equivalent nodes can be swapped without changing the graph.",
+     "summary": "Example graph with permuted copies showing the equivalence classes.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Nodes with identical attributes can also be grouped as equivalent.",
+     "summary": "Three domain images: molecules, citation networks and power grids.",
+     "devices": []
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "insight",
+     "headline": "An ideal encoder should map equivalent nodes to similar representations.",
+     "summary": "Schematic of a graph passing through message passing to colour-grouped embeddings.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "overview",
+     "headline": "GALE computes structural and attribute equivalence partitions, fuses them, and regularises a GNN encoder with an equivalence loss.",
+     "summary": "Framework figure with four numbered steps listed beneath.",
+     "devices": [
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 9,
+     "role": "method",
+     "headline": "Exact automorphic orbits are computed with standard tools and attribute classes by identical features; automorphisms turn out common in real benchmarks.",
+     "summary": "Step 1 slide built up: tool for automorphism, a table showing large fractions of nodes with non-trivial symmetries, then attribute equivalence definition.",
+     "devices": [
+      "progressive_build",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "Intersecting the two partitions gives fused classes, and the loss pulls together nodes in a class and pushes apart nodes across classes.",
+     "summary": "Fusion diagram beside intra- and inter-class loss equations.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "method",
+     "headline": "Exact automorphism is NP-hard, so structure classes are approximated by PageRank scores, which align closely with true partitions.",
+     "summary": "Problem, solution and PageRank boxes, then a variation-of-information table is added.",
+     "devices": [
+      "problem_solution_pair",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "method",
+     "headline": "Attribute equivalence is relaxed to grouping nodes whose features lie within a threshold.",
+     "summary": "Problem and solution boxes with the epsilon-equivalence definition.",
+     "devices": [
+      "problem_solution_pair"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "analysis",
+     "headline": "Equivalence loss acts as a regulariser that reduces over-smoothing in deep MPNNs.",
+     "summary": "Accuracy versus layer depth bar charts for GALE and GCN on Cora and Citeseer.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "analysis",
+     "headline": "Common positional encodings in graph transformers do not align with automorphic equivalence.",
+     "summary": "Table of variation of information for positional encodings with red shading and a finding box.",
+     "devices": [
+      "table_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 17,
+     "role": "analysis",
+     "headline": "Graph contrastive learning is a degenerate equivalence learner, and its success comes from the equivalence constraint rather than augmentation.",
+     "summary": "The GCL loss is reinterpreted, then a table removing augmentation versus positive pairs is added with a finding.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "setup",
+     "headline": "Graph and node classification are evaluated on TU datasets and eight node benchmarks with unsupervised pretraining and linear evaluation.",
+     "summary": "Boxes listing tasks, datasets and evaluation protocol.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "results",
+     "headline": "GALE achieves state of the art on graph classification, and its approximate version stays competitive.",
+     "summary": "Results table with GALE rows shaded and bullet takeaways.",
+     "devices": [
+      "table_highlight",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "results",
+     "headline": "GALE outperforms all unsupervised baselines on node classification and even beats supervised GCN on most datasets.",
+     "summary": "Results table with highlighted best cells and bullet takeaways.",
+     "devices": [
+      "table_highlight",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "recap",
+     "headline": "GALE unifies self-supervised graph learning through node equivalence, with efficient approximations, theoretical insights and SOTA results.",
+     "summary": "Conclusion bullets.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "non_content",
+     "headline": "Key references.",
+     "summary": "Bibliography page.",
+     "devices": []
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "closing",
+     "headline": "Thank you; questions.",
+     "summary": "Thanks slide with code link and QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame; the attached speech is audience Q&A.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2025-oral-47214",
+   "contribution": "empirical_study",
+   "archetype": "empirical_study",
+   "hook": "Challenges two common assumptions: that final layers give the best embeddings and that middle layers are useless.",
+   "takeaway": "Intermediate layers of language models often give better embeddings than the final layer, and the layer of minimum prompt entropy is a training-free way to find them in autoregressive models.",
+   "topics": [
+    "language models",
+    "representation learning",
+    "interpretability",
+    "embeddings",
+    "information theory"
+   ],
+   "n_slides": 20,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 2,
+     "role": "title",
+     "headline": "Layer by Layer: uncovering hidden representations in language models.",
+     "summary": "Title slide followed by a page of co-author photos.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "hook",
+     "headline": "Contrary to ML folklore, intermediate layers often outperform final layers.",
+     "summary": "Two myths marked with crosses and the reality marked with a check.",
+     "devices": [
+      "problem_solution_pair"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "contributions",
+     "headline": "The work shows intermediate layers win across architectures, scales, tasks and modalities, and introduces a metric toolkit to explain why.",
+     "summary": "Overview bullets of the findings and contributions.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "setup",
+     "headline": "Every layer of several models is probed on 32 MTEB tasks across five domains to find which layer gives the best embeddings.",
+     "summary": "Bullet slide describing the benchmark, probing and goal.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "results",
+     "headline": "Peak MTEB performance occurs at intermediate depth, not at the final layer, for Pythia, Mamba and BERT.",
+     "summary": "Line plot of average score versus layer depth with a one-line caption.",
+     "devices": [
+      "assertion_title",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "overview",
+     "headline": "Token representations at each layer are scored with information-theoretic, augmentation-invariance and geometric metrics.",
+     "summary": "Pipeline diagram from prompt through layer-k representations to three metric families.",
+     "devices": []
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "method",
+     "headline": "Three metric families measure information preserved, stability to perturbation and shape, with prompt entropy as the central link.",
+     "summary": "Three cards for the metric families, then the other two are dimmed and a band names prompt entropy as the link.",
+     "devices": [
+      "spotlight_dim",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "Prompt entropy is the effective rank of the token covariance and measures how compressed representations are.",
+     "summary": "Formula for effective rank with interpretations of high and low entropy.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "analysis",
+     "headline": "Autoregressive models show a strong intermediate entropy bottleneck that BERT and Mamba do not.",
+     "summary": "Layerwise prompt entropy for Pythia, Mamba and BERT with two caption lines.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "analysis",
+     "headline": "The bottleneck emerges early in training and deepens as training progresses.",
+     "summary": "Prompt entropy per layer across Pythia training checkpoints.",
+     "devices": [
+      "assertion_title",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "analysis",
+     "headline": "Bigger models create deeper compression bottlenecks.",
+     "summary": "Prompt entropy per layer for Pythia models from 14M to 1B parameters.",
+     "devices": [
+      "assertion_title",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "analysis",
+     "headline": "In autoregressive transformers low prompt entropy goes with high downstream performance.",
+     "summary": "Side-by-side plots of layerwise entropy and downstream task performance linked by an arrow.",
+     "devices": [
+      "assertion_title",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "results",
+     "headline": "Choosing the minimum-entropy layer gives a 5-10% MTEB improvement with no training.",
+     "summary": "Problem, solution and result bullets.",
+     "devices": [
+      "assertion_title",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "setup",
+     "headline": "Vision models with many pretext tasks are used to test whether the findings hold beyond language.",
+     "summary": "Question title with bullets listing vision models and what is checked.",
+     "devices": [
+      "question_slide",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "results",
+     "headline": "Autoregressive vision models show the same intermediate peak and entropy bottleneck, while other vision models do not.",
+     "summary": "Prompt entropy and ImageNet accuracy per layer for several vision models.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "recap",
+     "headline": "Intermediate embeddings bring a cheap performance boost, shorter inference and better understanding, and already enabled follow-up work.",
+     "summary": "Key benefits bullet slide.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "recap",
+     "headline": "Check your middle layers today: output hidden states, test 20-70% depth, and use minimum prompt entropy.",
+     "summary": "Practical recommendations with a code snippet.",
+     "devices": [
+      "text_slide",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "closing",
+     "headline": "Thanks for listening; visit the poster.",
+     "summary": "Thanks slide with email and poster location.",
+     "devices": []
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame with audience question.",
+     "devices": []
+    },
+    {
+     "page_start": 22,
+     "page_end": 25,
+     "role": "backup",
+     "headline": "Earlier plots are revisited to answer audience questions about BERT and the other metric families.",
+     "summary": "Prompt entropy plot and metric-family slides shown again during Q&A.",
+     "devices": [
+      "spotlight_dim"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2025-oral-47215",
+   "contribution": "benchmark_dataset",
+   "archetype": "artifact_tour",
+   "hook": "Multimodal LLMs are booming and the field converges on a modality generalist as the shape of future AGI.",
+   "takeaway": "Multimodal generalists should be judged by synergy across tasks and modalities, and on General-Level and General-Bench no current model reaches the top level.",
+   "topics": [
+    "multimodal llms",
+    "benchmark",
+    "evaluation",
+    "generalist models"
+   ],
+   "n_slides": 45,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 3,
+     "role": "title",
+     "headline": "General-Level and General-Bench: on the path to a multimodal generalist.",
+     "summary": "Teaser title with a five-level staircase and QR codes, then the paper header with links, then institution logos.",
+     "devices": [
+      "teaser_on_title",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 7,
+     "role": "context",
+     "headline": "Multimodal LLMs have grown from image-only models to many modalities and tasks, with a modality generalist as the ultimate goal.",
+     "summary": "Pages on multimodal AI, timelines of MLLM development and an illustration of future generalist AI.",
+     "devices": []
+    },
+    {
+     "page_start": 8,
+     "page_end": 11,
+     "role": "gap",
+     "headline": "Current MLLMs rely on language intelligence to empower other modalities instead of achieving total synergy across modalities.",
+     "summary": "Issue I is built from an LLM-centred pipeline to a diagram of language supporting other modalities, then the ideal fully connected synergy.",
+     "devices": [
+      "before_after"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 14,
+     "role": "gap",
+     "headline": "Models are evaluated by small accuracy gains on a few tasks, which does not show stronger multimodal intelligence.",
+     "summary": "Issue II shows +2% gains on single tasks, a task-performance board, and a banner asking whether higher results mean stronger AI.",
+     "devices": [
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 16,
+     "role": "insight",
+     "headline": "Synergy, generalising from one task or modality to others, is what evaluation should measure.",
+     "summary": "A video and a synergy cycle slide call for rethinking the measurement of generalist capability.",
+     "devices": [
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 18,
+     "role": "insight",
+     "headline": "Like autonomous-driving levels, generalists can be ranked into levels of capability.",
+     "summary": "Video and slide placing General-Level next to the levels of autonomous driving.",
+     "devices": [
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 28,
+     "role": "overview",
+     "headline": "General-Level ranks models in five levels from specialists to generalists with cross-modal total synergy.",
+     "summary": "A staircase diagram is built level by level with robot figures, synergy labels and scoring formulas, ending in the full five-level picture.",
+     "devices": [
+      "progressive_build",
+      "metaphor_figure",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 30,
+     "role": "context",
+     "headline": "A multimodal generalist is one LLM-centred model handling many tasks; a specialist is a smaller task-specific SOTA model.",
+     "summary": "Two definition slides with example model tags.",
+     "devices": []
+    },
+    {
+     "page_start": 31,
+     "page_end": 33,
+     "role": "method",
+     "headline": "Because pairwise synergy is impractical to measure, synergy is approximated by a generalist outperforming the SOTA specialist on a task.",
+     "summary": "Pairwise synergy inequality, struck-through terms, and the simplified rule in a framed box.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 35,
+     "role": "method",
+     "headline": "Generalists are compared without task-specific fine-tuning against fine-tuned specialists, which is hard and unfair but necessary.",
+     "summary": "Specialist and generalist badges side by side, then 'Hard! Unfair! But Necessary!' is added.",
+     "devices": [
+      "side_by_side",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 37,
+     "role": "method",
+     "headline": "Each level score is a weighted average of modality-specific scores.",
+     "summary": "Video then a slide with the modality-specific scoring formula.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 38,
+     "role": "method",
+     "headline": "Level scores decrease monotonically, so stronger generalists stay consistent across harder levels.",
+     "summary": "Key-attribute box with bullets on monotonicity.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 44,
+     "role": "method",
+     "headline": "Moving up a level requires broader task support, outperforming specialists across tasks, then across paradigms, then on NLP.",
+     "summary": "A staircase overview, then level descriptions from the paper table built up with arrows stating what is needed to climb.",
+     "devices": [
+      "progressive_build",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 45,
+     "page_end": 46,
+     "role": "gap",
+     "headline": "Existing benchmarks cannot evaluate generalists across these five levels.",
+     "summary": "Video and a slide asking where to evaluate generalists, with 'Using existing benchmark?' and a question mark.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 47,
+     "page_end": 49,
+     "role": "method",
+     "headline": "General-Bench covers 29 domains, 5 modalities, 145 skills, over 700 tasks and 300k samples, with comprehension and generation.",
+     "summary": "Videos and a slide summarising the benchmark's dimensions.",
+     "devices": []
+    },
+    {
+     "page_start": 50,
+     "page_end": 50,
+     "role": "setup",
+     "headline": "Over 700 specialists and more than 100 generalists are evaluated.",
+     "summary": "Two large numbers with example model tags.",
+     "devices": [
+      "big_number"
+     ]
+    },
+    {
+     "page_start": 51,
+     "page_end": 52,
+     "role": "results",
+     "headline": "At Level 2 many well-known models rank lower than expected because they cover too few tasks or modalities.",
+     "summary": "Video then a leaderboard scatter of Level-2 scores.",
+     "devices": []
+    },
+    {
+     "page_start": 53,
+     "page_end": 53,
+     "role": "results",
+     "headline": "At Level 3 only a few models remain because most fail to beat specialists.",
+     "summary": "Leaderboard scatter of Level-3 scores.",
+     "devices": []
+    },
+    {
+     "page_start": 54,
+     "page_end": 54,
+     "role": "results",
+     "headline": "At Level 4 only three models show comprehension-generation synergy, and none reaches Level 5.",
+     "summary": "Leaderboard plot with three models at Level 4.",
+     "devices": []
+    },
+    {
+     "page_start": 55,
+     "page_end": 55,
+     "role": "recap",
+     "headline": "General-Bench reveals limited task support, few generalists beating specialists, a comprehension bias, unbalanced modality support, and no language gains from multimodality.",
+     "summary": "List of five observations.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 56,
+     "page_end": 56,
+     "role": "results",
+     "headline": "Current MLLMs support limited tasks, biased toward simpler comprehension tasks.",
+     "summary": "Radar charts of task support with a side caption.",
+     "devices": [
+      "small_multiples",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 57,
+     "page_end": 57,
+     "role": "results",
+     "headline": "Most MLLMs support only image modality, with few covering all modalities.",
+     "summary": "Radar chart of modality support per model with a side caption.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 58,
+     "page_end": 58,
+     "role": "results",
+     "headline": "Most MLLMs are stronger at comprehension than generation.",
+     "summary": "Bar chart of comprehension and generation scores per model with a caption.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 59,
+     "page_end": 59,
+     "role": "results",
+     "headline": "Synergy across skills is uneven and stronger in models with higher Level-3 scores.",
+     "summary": "Grid of synergy heatmaps with a caption.",
+     "devices": [
+      "small_multiples",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 60,
+     "page_end": 60,
+     "role": "outlook",
+     "headline": "This is not the end: the project starts a new chapter toward multimodal generalists.",
+     "summary": "Single-line slide 'This is NOT the End...'",
+     "devices": []
+    },
+    {
+     "page_start": 61,
+     "page_end": 61,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame with audience Q&A.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2025-oral-47216",
+   "contribution": "empirical_study",
+   "contribution_secondary": "method",
+   "archetype": "question_driven",
+   "hook": "Continual pre-training matters for domain adaptation, long context and data switching.",
+   "takeaway": "A CPT scaling law that combines learning-rate annealing with a power-law distribution-shift term predicts the whole continual pre-training loss curve and guides choices of loss potential, replay ratio and peak learning rate.",
+   "topics": [
+    "large language models",
+    "continual pre-training",
+    "scaling laws",
+    "learning dynamics"
+   ],
+   "n_slides": 14,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Learning dynamics in continual pre-training for large language models.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Continual pre-training adapts pretrained models to domains and is used in long-context training and data switching.",
+     "summary": "Bullets beside a figure of pre-training and continual pre-training pipelines.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "question",
+     "headline": "Can one law describe how many CPT variables affect performance, across the whole CPT process rather than only the final loss?",
+     "summary": "Loss-curve plots under different settings above two research questions.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "context",
+     "headline": "The authors' earlier PT scaling law predicts the full loss curve from forward and annealing areas under the learning-rate schedule.",
+     "summary": "Learning-rate schedule with forward and annealing areas, the law, a loss surface and a QR link to the paper.",
+     "devices": [
+      "qr_link",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "motivating_evidence",
+     "headline": "The CPT loss curve transitions from the hidden PT curve on the PT data to the hidden PT curve on the CPT data.",
+     "summary": "Pilot loss curves for PT and CPT validation sets with dashed hidden curves and a boxed finding.",
+     "devices": [
+      "paper_figure_paste",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "method",
+     "headline": "CPT loss is modelled as LR annealing on summed PT and CPT areas plus a distribution-shift term that follows a power law regardless of start point.",
+     "summary": "Equations for both terms with plots showing overlapping distribution-shift curves.",
+     "devices": [
+      "paper_figure_paste",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "The combined CPT scaling law fits and predicts whole loss curves under WSD and cosine schedules.",
+     "summary": "Equation with underbraces naming the two terms above fitted loss curves and a boxed finding.",
+     "devices": [
+      "equation_annotation",
+      "paper_figure_paste",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "analysis",
+     "headline": "PT models with higher loss potential reach lower CPT validation loss, so releasing high-loss-potential checkpoints helps.",
+     "summary": "Loss-surface figure and loss curves for different loss potentials with a boxed finding.",
+     "devices": [
+      "paper_figure_paste",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "analysis",
+     "headline": "Larger replay ratios reduce distribution shift and peak learning rate trades PT loss for CPT loss, as predicted by the law.",
+     "summary": "Grids of loss curves for replay ratios and peak learning rates with a boxed finding.",
+     "devices": [
+      "paper_figure_paste",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "extension",
+     "headline": "The law yields optimal loss potential, peak learning rate and replay ratio to balance PT and CPT losses.",
+     "summary": "Optimisation objective with optimal-hyperparameter plots and a boxed finding.",
+     "devices": [
+      "paper_figure_paste",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "results",
+     "headline": "With a proxy PT dataset the law still fits and predicts CPT loss curves of open-source LLaMA-3.2-1B.",
+     "summary": "Steps for handling unknown PT information and fitted loss curves.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "extension",
+     "headline": "An entropy schedule analogous to LR scheduling speeds up RL training in follow-up work.",
+     "summary": "RL entropy bullets and curves with a QR link to a blog.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "closing",
+     "headline": "Thanks; questions.",
+     "summary": "Q&A slide with poster location, email and three QR codes.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame with audience Q&A.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

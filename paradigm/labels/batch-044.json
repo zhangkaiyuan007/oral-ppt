@@ -1,0 +1,1046 @@
+{
+ "decks": [
+  {
+   "talk_id": "neurips2024-oral-98018",
+   "contribution": "benchmark_dataset",
+   "archetype": "artifact_tour",
+   "archetype_secondary": "question_driven",
+   "hook": "Defines a generalist embodied agent as an LLM that does many tasks across many environments, then shows an LLM placing a turkey directly on the table.",
+   "takeaway": "Embodied Agent Interface standardizes LLM evaluation for embodied decision making into four MDP-grounded ability modules with LTL goals and fine-grained error metrics, revealing that planning has improved far more than state understanding.",
+   "topics": [
+    "embodied agents",
+    "large language models",
+    "benchmark",
+    "task planning",
+    "evaluation"
+   ],
+   "n_slides": 38,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Embodied Agent Interface benchmarks LLMs for embodied decision making.",
+     "summary": "Title with author photos, institution logos and a QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 6,
+     "role": "context",
+     "headline": "An embodied agent is a large model augmented with environment interaction and goal-driven decision making.",
+     "summary": "Icon slides define a generalist embodied agent as handling many tasks across many environments, then an equation LLM + interaction + decision making = embodied agent.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 10,
+     "role": "example",
+     "headline": "An LLM asked to set the table puts the turkey directly on the table instead of on a plate, and the desired output is a trajectory.",
+     "summary": "Simulator video and a chat bubble show a wrong LLM output marked with a cross, then the correct plate-first sequence introduced as a trajectory.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 14,
+     "role": "gap",
+     "headline": "LLM-based embodied agents are built for different environments, tasks and I/O formats, so without standardization they cannot be compared.",
+     "summary": "A diagram connecting LLMs to embodied decision making expands into BEHAVIOR, VirtualHome and others; the speaker notes there is no common ground, ending on 'So we need Standardization!'.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 16,
+     "role": "question",
+     "headline": "The benchmark must answer where LLMs fail and why, how to improve them, and which model is best for a task.",
+     "summary": "Three questions are added one by one on the LLM-to-environments diagram.",
+     "devices": [
+      "question_slide",
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 18,
+     "role": "contributions",
+     "headline": "Embodied Agent Interface bridges LLMs to many environments and runs the whole evaluation with a single line of code.",
+     "summary": "The interface layer appears between LLMs and environments, followed by a slide showing the eai-eval command.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 23,
+     "role": "method",
+     "headline": "Grounding evaluation in the MDP yields four abilities: goal interpretation, subgoal decomposition, action sequencing and transition modeling.",
+     "summary": "An MDP agent diagram is built up with input and output labels that map each part to a colored ability module.",
+     "devices": [
+      "progressive_build",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "overview",
+     "headline": "The interface is a universal layer of four ability modules connecting LLMs to any embodied environment.",
+     "summary": "Layered diagram of LLMs, the four colored modules, and BEHAVIOR/VirtualHome environments.",
+     "devices": [
+      "semantic_color",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 26,
+     "role": "method",
+     "headline": "Goal interpretation grounds a natural-language instruction into symbolic goal states.",
+     "summary": "Video walkthrough of grounding 'put the bow tie into the basket' into symbolic goals.",
+     "devices": [
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 33,
+     "role": "method",
+     "headline": "Subgoal decomposition is evaluated by searching for action trajectories that achieve each subgoal in the simulator.",
+     "summary": "A bottling-fruit example shows the LLM's subgoal output, a BFS planner expanding action candidates, and execution checking that S1 is satisfied.",
+     "devices": [
+      "running_example",
+      "step_synced_diagram",
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 38,
+     "role": "method",
+     "headline": "Action sequencing executes the LLM's action list and triggers replanning when preconditions fail.",
+     "summary": "The module diagram adds its next interface, then a preserving-food example shows a failed COOK action, replanning, and a successful trajectory.",
+     "devices": [
+      "recurring_motif",
+      "running_example",
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 42,
+     "role": "method",
+     "headline": "Transition modeling asks the LLM to predict action preconditions and effects, which a general-purpose planner then uses.",
+     "summary": "The module diagram completes with the transition model; a cleaning example shows predicted preconditions/effects feeding a PDDL planner that succeeds.",
+     "devices": [
+      "recurring_motif",
+      "progressive_build",
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 43,
+     "page_end": 46,
+     "role": "method",
+     "headline": "Goals are specified in linear temporal logic so that alternative valid orderings all count as success.",
+     "summary": "A three-pillar summary recalls module standardization and adds goal specification; a bottling-fruits state machine shows alternative branches.",
+     "devices": [
+      "recurring_motif",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 47,
+     "page_end": 52,
+     "role": "results",
+     "headline": "Newer models improve greatly on planning and sequencing abilities but little on state understanding.",
+     "summary": "The third pillar (fine-grained metrics, 18 models) is added, then 'How well do LLMs work?' leads to radar charts adding more models across four abilities.",
+     "devices": [
+      "question_slide",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 53,
+     "page_end": 57,
+     "role": "results",
+     "headline": "o1 leads sequencing by about 20 points at roughly ten times the cost, while for state understanding cheaper models come close.",
+     "summary": "Bar charts for subgoal/action sequencing and for goal interpretation/transition modeling with gap arrows and boxed '10x cost' labels.",
+     "devices": [
+      "question_slide",
+      "chart_annotation",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 58,
+     "page_end": 61,
+     "role": "results",
+     "headline": "About 43% of goal-related errors exist, mostly false positives and missing goals, and hallucination is not a bottleneck.",
+     "summary": "Question slide 'Where do they fail and why?' then a Sankey diagram of goal errors built up branch by branch.",
+     "devices": [
+      "question_slide",
+      "progressive_build",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 62,
+     "page_end": 64,
+     "role": "results",
+     "headline": "Trajectory errors dominate, with over 40% being runtime errors such as missing steps and affordance errors.",
+     "summary": "The Sankey diagram extends to trajectory evaluation and breaks runtime errors into subtypes.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 65,
+     "page_end": 69,
+     "role": "method",
+     "headline": "Simulator feedback classifies a failed precondition as affordance error, wrong order or missing step via historical states.",
+     "summary": "A reading-book example grows a decision tree from failed precondition to affordance, wrong-order and missing-step diagnoses, dimming resolved branches.",
+     "devices": [
+      "running_example",
+      "progressive_build",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 70,
+     "page_end": 70,
+     "role": "outlook",
+     "headline": "Adding images currently hurts decision making, so using VLMs for embodied tasks is open future work.",
+     "summary": "Table comparing scene-graph LLM, image-only VLM and image+scene-graph VLM with a bottom verdict that vision currently adds noise.",
+     "devices": [
+      "takeaway_line",
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 71,
+     "page_end": 71,
+     "role": "closing",
+     "headline": "The whole pipeline installs and runs with a single line of code.",
+     "summary": "Poster number, eai-eval command, links and a QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 72,
+     "page_end": 72,
+     "role": "non_content",
+     "headline": "NeurIPS bumper during Q&A.",
+     "summary": "Venue frame; speech is a Q&A answer about training with the feedback.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2024-oral-98024",
+   "contribution": "benchmark_dataset",
+   "archetype": "artifact_tour",
+   "hook": "States the premise that multimodal models are trained on English- and Western-centric data and lack a benchmark for cultural capability.",
+   "takeaway": "CVQA, a human-written culturally diverse multilingual VQA benchmark over 30 countries and 31 languages, shows models lag badly, especially open models and local-language prompts.",
+   "topics": [
+    "visual question answering",
+    "multilingual",
+    "cultural diversity",
+    "benchmark",
+    "multimodal llms"
+   ],
+   "n_slides": 16,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "CVQA is a culturally diverse multilingual visual question answering benchmark.",
+     "summary": "Title slide with NeurIPS and MBZUAI logos and authors.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Current multimodal models reflect a narrow, Western-centric cultural representation and no benchmark tests cultural capability across languages.",
+     "summary": "Bullets and a robot/world-map figure on narrow representation, then a quoted social media post on AI as a repository of culture overlaid on the dimmed slide.",
+     "devices": [
+      "spotlight_dim",
+      "keyword_color",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "contributions",
+     "headline": "CVQA is a multiple-choice VQA benchmark covering 30 countries, 4 continents and 31 languages with 10k questions.",
+     "summary": "Four sample image-question cards from Africa, Asia, Latin America and Europe with headline counts.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "method",
+     "headline": "Data was collected by NLP groups worldwide as country-language pairs with guidelines and cross-validation.",
+     "summary": "A world map of collaborating groups, then a flow diagram from guidelines to annotators to cross-validation with feedback.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "Images must depict culture and questions must require the image and be answerable without options.",
+     "summary": "Annotation-guideline screenshot beside rules for image selection and question creation.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "method",
+     "headline": "Questions use common knowledge as a proxy for culture across 10 categories, written in local languages with parallel English.",
+     "summary": "Category list with an image collage, then sample question cards from Nigeria, Malaysia, Mexico and Korea.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "method",
+     "headline": "CVQA spans 30 countries, 31 languages and 13 scripts, including many less-studied languages and regions.",
+     "summary": "Statistics bar charts by country-language pair and question type, then a country/language table with a list of less-studied languages.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 13,
+     "role": "results",
+     "headline": "Open models trail closed models by a wide margin and all models perform worse with local-language prompts.",
+     "summary": "Bullets above the paper's average-accuracy table, with the best open and closed columns then highlighted.",
+     "devices": [
+      "table_highlight",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "results",
+     "headline": "The English vs local-language gap is visible for every country-language pair and models of all sizes behave alike.",
+     "summary": "Two radar plots of per-pair accuracy for English-only and local-language prompts.",
+     "devices": [
+      "side_by_side",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 16,
+     "role": "results",
+     "headline": "People and everyday life is the easiest category while cooking/food and pop culture are hardest.",
+     "summary": "Per-category accuracy table with highlighted rows and arrows added on the second click.",
+     "devices": [
+      "table_highlight",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "results",
+     "headline": "Self-made images are harder than web images for LLaVA and CLIP, though not consistently across models.",
+     "summary": "Small accuracy table by image source with highlighted cells.",
+     "devices": [
+      "table_highlight",
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "recap",
+     "headline": "CVQA is challenging, especially for open models, and should push non-English-centric multimodal research.",
+     "summary": "Three conclusion bullets.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "closing",
+     "headline": "Paper, data, labels and leaderboard are available.",
+     "summary": "Three QR codes.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "non_content",
+     "headline": "NeurIPS bumper during Q&A.",
+     "summary": "Venue frame with Q&A speech.",
+     "devices": []
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "backup",
+     "headline": "The per-pair radar plot is revisited to answer a Q&A question.",
+     "summary": "Radar plot slide shown again during questions.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "non_content",
+     "headline": "NeurIPS bumper during Q&A.",
+     "summary": "Venue frame with Q&A speech.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2025-oral-115002",
+   "contribution": "benchmark_dataset",
+   "contribution_secondary": "method",
+   "archetype": "question_driven",
+   "archetype_secondary": "artifact_tour",
+   "hook": "An everyday scene of a friend knocking on one of two doors, replayed with vision only, mono audio and spatial audio.",
+   "takeaway": "SAVVY-Bench shows audio-visual LLMs lack 3D spatial awareness because they discard spatial audio, and the training-free SAVVY pipeline that fuses spatial audio with visual tracks on a global map improves it.",
+   "topics": [
+    "audio-visual llms",
+    "spatial reasoning",
+    "spatial audio",
+    "benchmark",
+    "egocentric video"
+   ],
+   "n_slides": 34,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "SAVVY studies spatial awareness in audio-visual LLMs through seeing and hearing.",
+     "summary": "Title slide with author photos and lab logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "hook",
+     "headline": "An ordinary home visit relies on rich multimodal perception and spatial awareness.",
+     "summary": "Egocentric video of a friend arriving next to a floor plan.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 11,
+     "role": "example",
+     "headline": "Only spatial audio tells you the knock comes from the brown door behind you.",
+     "summary": "The scene is replayed with vision only (two doors circled), mono audio (ambiguous), then spatial audio locating the sound back-right on the floor plan.",
+     "devices": [
+      "running_example",
+      "annotated_image",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 13,
+     "role": "question",
+     "headline": "How well do audio-visual LLMs perceive spatial scenes when they compress spatial audio to mono?",
+     "summary": "A diagram of AV-LLMs taking video, compressed spatial audio and text, with the question added as a band.",
+     "devices": [
+      "question_slide",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "contributions",
+     "headline": "SAVVY-Bench is the first audio-visual spatial reasoning benchmark in dynamic 3D multi-room scenes with four tasks.",
+     "summary": "Checkmarked claims above spatial audio waveforms, a video strip and the four task names.",
+     "devices": []
+    },
+    {
+     "page_start": 15,
+     "page_end": 16,
+     "role": "method",
+     "headline": "Egocentric QA asks direction and distance of a speaker from the camera wearer's viewpoint.",
+     "summary": "Task tab bar highlights #1; an example question appears on the floor plan with the egocentric coordinate origin.",
+     "devices": [
+      "agenda_progress",
+      "running_example",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 18,
+     "role": "method",
+     "headline": "Allocentric QA asks the same from a hypothetical third-person viewpoint, requiring coordinate transformation.",
+     "summary": "Tab #2 highlighted; a robot viewpoint is drawn on the same floor plan.",
+     "devices": [
+      "agenda_progress",
+      "running_example",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 20,
+     "role": "method",
+     "headline": "Temporal grounding asks for start and end timestamps of an audio-visual event.",
+     "summary": "Tab #3 highlighted; a video strip with the grounded interval marked.",
+     "devices": [
+      "agenda_progress",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 22,
+     "role": "method",
+     "headline": "Object referral asks for a sounding object's direction relative to reference and facing objects.",
+     "summary": "Tab #4 highlighted; a coordinate diagram of reference, facing and sounding objects, then with icons.",
+     "devices": [
+      "agenda_progress",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 24,
+     "role": "method",
+     "headline": "Built on Aria Everyday Activities, the benchmark covers 0-360 degree directions, sub-meter to multi-meter distances and long videos.",
+     "summary": "Aria glasses image, then pie and histogram statistics.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 30,
+     "role": "method",
+     "headline": "A four-stage pipeline of preprocessing, annotation, QA synthesis and human review builds the data.",
+     "summary": "Pipeline boxes appear one per click, followed by a screenshot of the annotation UI.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 35,
+     "role": "results",
+     "headline": "Humans far outperform AV-LLMs, open models are near chance, and even Gemini 2.5 Pro has a large allocentric gap.",
+     "summary": "A radar chart is shown alone, then four findings are added as colored bullets.",
+     "devices": [
+      "chart_then_claim",
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 39,
+     "role": "overview",
+     "headline": "SAVVY is a training-free two-stage pipeline: egocentric tracks, then aggregation on a global map.",
+     "summary": "Video strip and stage-1 track illustration, then stage-2 global map clustering added.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 40,
+     "page_end": 42,
+     "role": "method",
+     "headline": "A snapshot descriptor prompts the AV-LLM for temporal grounding and sparse direction/distance estimates.",
+     "summary": "Inputs, grounding interval and object list appear beside a top-down kitchen map with markers.",
+     "devices": [
+      "running_example",
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 43,
+     "page_end": 45,
+     "role": "method",
+     "headline": "Text-guided segmentation with depth refines object locations.",
+     "summary": "Text query and segmentation/depth images added; more markers on the map.",
+     "devices": [
+      "running_example",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 46,
+     "page_end": 46,
+     "role": "method",
+     "headline": "SRP-PHAT and coherent-to-diffuse ratio extract direction and distance of sounding objects from spatial audio.",
+     "summary": "Audio DSP diagram beside the map.",
+     "devices": [
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 47,
+     "page_end": 49,
+     "role": "method",
+     "headline": "Stage 2 clusters static objects and smooths dynamic tracks into one global map.",
+     "summary": "The map gains circled clusters and an interpolated dynamic track.",
+     "devices": [
+      "running_example",
+      "annotated_image",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 50,
+     "page_end": 53,
+     "role": "results",
+     "headline": "SAVVY beats Gemini 2.5 Pro on all spatial tasks and reaches 58% overall accuracy.",
+     "summary": "Bar chart of SAVVY vs Gemini with boxed gains moving across task groups.",
+     "devices": [
+      "moving_highlight",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 54,
+     "page_end": 56,
+     "role": "ablation",
+     "headline": "Snapshot descriptors help static objects, segmentation helps moving sources, and all three cues together are best.",
+     "summary": "Ablation table with a red box moving across rows beside a localization bar chart.",
+     "devices": [
+      "moving_highlight",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 57,
+     "page_end": 64,
+     "role": "analysis",
+     "headline": "Without spatial audio, AV-LLMs fail when the sounding object leaves the view.",
+     "summary": "Two reasoning traces from Gemini (egocentric direction, allocentric distance) with correct steps marked green and the spatial error highlighted red, then a text summary.",
+     "devices": [
+      "question_slide",
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 65,
+     "page_end": 68,
+     "role": "analysis",
+     "headline": "SAVVY's spatial audio and segmentation cues recover the correct direction and distance in the same cases.",
+     "summary": "Video strip with the pipeline's audio direction and SD/Seg predictions added step by step.",
+     "devices": [
+      "question_slide",
+      "running_example",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 69,
+     "page_end": 71,
+     "role": "recap",
+     "headline": "SAVVY-Bench and the SAVVY pipeline advance audio-visual 3D spatial reasoning and provide reasoning traces for future training.",
+     "summary": "Conclusion bullets revealed one by one.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 72,
+     "page_end": 72,
+     "role": "closing",
+     "headline": "Benchmark and code are released; see the poster.",
+     "summary": "Q&A slide with poster time and QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 73,
+     "page_end": 73,
+     "role": "non_content",
+     "headline": "NeurIPS bumper.",
+     "summary": "Venue frame carrying Q&A speech.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2025-oral-115686",
+   "contribution": "method",
+   "archetype": "diagnosis_then_fix",
+   "hook": "Online RL is powerful but brittle, motivating opening its black box through the lens of data.",
+   "takeaway": "Per-sample PPO gradients aligned with the current buffer's policy gradient give a local influence signal that exposes harmful samples with wrong advantage estimates, and filtering them improves PPO.",
+   "topics": [
+    "reinforcement learning",
+    "data attribution",
+    "influence functions",
+    "ppo",
+    "data selection"
+   ],
+   "n_slides": 22,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "A local data attribution framework for online reinforcement learning.",
+     "summary": "Title with authors, affiliations and QR codes for paper and code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Online RL powers major results but is sample-inefficient, unstable and hard to interpret.",
+     "summary": "Images of game play, robotics and LLMs, then dimmed with three weakness icons added under 'but brittle'.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Studying online RL through its data is challenging due to the data-model circular dependency and important because self-generated data is unequally useful.",
+     "summary": "Magnifier and database icons with a sampling/training loop, adding 'challenging' and 'important' callouts.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "contributions",
+     "headline": "Gradients reveal a strong signal about data quality that can significantly improve PPO training.",
+     "summary": "Main-thesis slide with an arrow from the signal to the improvement.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "context",
+     "headline": "Online RL alternates between collecting a rollout buffer and PPO updates.",
+     "summary": "The online RL loop diagram is built for iteration k.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "insight",
+     "headline": "Attribution is done locally per iteration: given the current policy and its fresh data, quantify each sample's value.",
+     "summary": "The loop diagram with the local question added below.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 14,
+     "role": "method",
+     "headline": "A sample's influence is the inner product of its per-sample PPO gradient with the gradient of a target function.",
+     "summary": "The same diagram adds the data unit, target function, gradient alignment and its interpretation as positive/negative influence.",
+     "devices": [
+      "diagram_morph",
+      "recurring_motif",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 17,
+     "role": "method",
+     "headline": "For return, the target gradient is the average policy gradient over the current rollout buffer, adaptive rather than a fixed validation set.",
+     "summary": "Formula for f_return, then fixed vs adaptive validation marked cross and check, then alignment of per-sample and average gradients.",
+     "devices": [
+      "boxed_formula",
+      "problem_solution_pair",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 20,
+     "role": "motivating_evidence",
+     "headline": "The most negatively influential samples have inaccurate advantage estimates, which attribution finds automatically.",
+     "summary": "Harmful records in FrozenLake and MiniGrid with advantage-colored arrows, then a Monte Carlo comparison showing sign mismatches and large errors.",
+     "devices": [
+      "takeaway_line",
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "method",
+     "headline": "Iterative influence-based filtering removes the most negatively influential samples before each PPO update.",
+     "summary": "Pipeline diagram inserting attribution and filtering between sampling and training.",
+     "devices": []
+    },
+    {
+     "page_start": 22,
+     "page_end": 23,
+     "role": "results",
+     "headline": "IIF reduces runtime, accelerates training and raises final returns across diverse RL environments.",
+     "summary": "Training curves for six environments, then side labels and an efficiency table.",
+     "devices": [
+      "takeaway_line",
+      "progressive_build",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 25,
+     "role": "method",
+     "headline": "IIF differs from prioritized replay by being policy-gradient based and on-policy, and from variance reduction by correcting bias.",
+     "summary": "Two text boxes contrasting IIF with PER and with variance reduction.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 28,
+     "role": "outlook",
+     "headline": "Applying attribution to LLMs hinges on defining evals that track real capability, possibly adaptive ones.",
+     "summary": "A data-evaluation-proxy-capability diagram, an LLM reasoning example with warnings, then open challenge and path forward boxes.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "recap",
+     "headline": "Gradients contain rich signals, and with suitable evals data attribution can improve data efficiency and performance.",
+     "summary": "Two numbered takeaways.",
+     "devices": [
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "closing",
+     "headline": "Thanks with poster details and a workshop announcement.",
+     "summary": "Thank-you slide with poster info and a cartoon mascot.",
+     "devices": []
+    },
+    {
+     "page_start": 31,
+     "page_end": 31,
+     "role": "non_content",
+     "headline": "NeurIPS bumper during Q&A.",
+     "summary": "Venue frame carrying Q&A speech.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2025-oral-115716",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "The navigation dilemma: video VLMs forget what leaves the frame while frozen 3D maps assume a static world.",
+   "takeaway": "Dynam3D gives a VLM hierarchical patch-instance-zone 3D tokens that are updated online with frustum culling, improving navigation and handling moved objects.",
+   "topics": [
+    "vision-and-language navigation",
+    "3d representation",
+    "vision-language models",
+    "embodied ai",
+    "robot navigation"
+   ],
+   "n_slides": 13,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Dynam3D bridges geometric maps and semantic VLMs via dynamic hierarchical 3D tokens.",
+     "summary": "Title slide with subtitle and logos.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "gap",
+     "headline": "Video VLMs suffer spatial amnesia and geometry blindness.",
+     "summary": "Text panel of two problems beside a video-VLM pipeline sketch.",
+     "devices": [
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Frozen 3D maps assume a static world and trade granularity against efficiency.",
+     "summary": "Text panel of two problems beside a 3D-VLM pipeline sketch.",
+     "devices": [
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "method",
+     "headline": "A semantic pyramid of patch, instance and zone tokens compresses a 1M-point world into a VLM context.",
+     "summary": "Question line on compression above a three-level patch/instance/zone figure with counts.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "method",
+     "headline": "A learned merging discriminator decides whether a 2D instance joins an existing 3D instance.",
+     "summary": "Diagram of FastSAM masks, instance encoder and merging discriminator with numbered steps.",
+     "devices": [
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Video and static maps fail when objects move, so the map must adapt.",
+     "summary": "Two room photos showing a moved object and a short claim that the map must 'breathe'.",
+     "devices": [
+      "annotated_image",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "Dynamic frustum culling removes outdated patch features in front of the newly observed surface.",
+     "summary": "Illustration of culled and added features with the culling equation.",
+     "devices": [
+      "annotated_image",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "Instance and zone encoders are trained with distillation and language alignment losses on large 3D scene data.",
+     "summary": "Training diagram with losses and example language descriptions, plus data scale line.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "Subspace contrastive learning shifts the anchor to the view center to remove view-specific bias.",
+     "summary": "Challenge/method/effect text beside a feature-space cartoon of two views.",
+     "devices": [
+      "problem_solution_pair",
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "overview",
+     "headline": "The 3D-VLM feeds patch, instance and zone tokens plus instruction and history to a lightweight LLM that outputs actions.",
+     "summary": "Full architecture figure with input/output specification.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "results",
+     "headline": "Dynam3D outperforms video- and map-based baselines on R2R-CE, REVERIE-CE and NavRAG-CE.",
+     "summary": "Bar lists per benchmark with an example trajectory.",
+     "devices": [
+      "takeaway_line",
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "results",
+     "headline": "On a Stretch 3 robot Dynam3D reaches 70% static and 45% dynamic success.",
+     "summary": "Two large success rates, photos of a moved-object episode and a robot video frame.",
+     "devices": [
+      "big_number",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "recap",
+     "headline": "Hierarchical, dynamic and aligned 3D memory bridges fine geometry and VLM reasoning.",
+     "summary": "Three summary cards with code link and QR code.",
+     "devices": [
+      "parallel_columns",
+      "qr_link"
+     ]
+    }
+   ]
+  }
+ ]
+}

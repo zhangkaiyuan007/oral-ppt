@@ -1,0 +1,1135 @@
+{
+ "decks": [
+  {
+   "talk_id": "icml2023-oral-25578",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Opens with everyday images showing that proteins are ubiquitous, then introduces the two knowledge sources about them.",
+   "takeaway": "Jointly pre-training protein language models with biomedical text descriptions improves protein representations and enables zero-shot classification and text-to-protein retrieval.",
+   "topics": [
+    "protein representation learning",
+    "multimodal learning",
+    "protein language models",
+    "contrastive learning",
+    "biomedical text"
+   ],
+   "n_slides": 14,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "ProtST is multi-modality learning of protein sequences and biomedical texts from Mila and Intel.",
+     "summary": "Title slide with authors and affiliations; speaker introduces the collaboration.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Protein sequence corpora give evolutionary information while protein knowledge bases record protein functions.",
+     "summary": "Photos show proteins in feathers, webs, hair and nails; two diagrams show UniProt feeding a protein language model and SwissProt feeding a biomedical language model.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "question",
+     "headline": "It is unexplored how to combine sequence knowledge and functional text knowledge in one model.",
+     "summary": "The slide title asks whether both sources can be incorporated, with the two source diagrams joined by a question-mark figure.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 8,
+     "role": "method",
+     "headline": "ProtST pre-trains with unimodal mask prediction, multimodal representation alignment and multimodal mask prediction.",
+     "summary": "The framework figure stays fixed while the pre-training panel is shown and the caption below highlights each of the three losses in turn.",
+     "devices": [
+      "spotlight_dim",
+      "moving_highlight",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 11,
+     "role": "method",
+     "headline": "The pre-trained model supports supervised fine-tuning, zero-shot protein classification and zero-shot text-to-protein retrieval.",
+     "summary": "The same framework figure is shown with everything dimmed except one downstream-application panel per page.",
+     "devices": [
+      "spotlight_dim",
+      "moving_highlight",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "results",
+     "headline": "ProtST-enhanced protein language models outperform vanilla ones on localization, fitness and function annotation benchmarks.",
+     "summary": "A full benchmark table with highlighted cells compares three PLMs with and without ProtST.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "results",
+     "headline": "ProtST enables zero-shot protein classification that matches few-shot classifiers.",
+     "summary": "Two accuracy-versus-training-samples plots mark the zero-shot ProtST point against few-shot baselines.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "qualitative",
+     "headline": "A text prompt retrieves functional proteins from an unannotated database.",
+     "summary": "Top-4 retrieved protein structures for a heme-binding prompt are shown with a table of affinities and GO labels.",
+     "devices": []
+    },
+    {
+     "page_start": 15,
+     "page_end": 18,
+     "role": "recap",
+     "headline": "ProtST pioneers multimodal protein learning, is a general pre-training framework, sets new state of the art and introduces zero-shot paradigms.",
+     "summary": "A four-point conclusion is stepped through with the current point in black and the others greyed.",
+     "devices": [
+      "spotlight_dim",
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 20,
+     "role": "outlook",
+     "headline": "Future work adds protein structure to the multimodal learning and moves to text-guided protein design.",
+     "summary": "Two future-work bullets are presented one at a time with the other greyed.",
+     "devices": [
+      "spotlight_dim",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "closing",
+     "headline": "Thanks; QR codes link to the paper and code.",
+     "summary": "Thanks slide with two QR codes.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2023-oral-25579",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "States two problems of self-supervised learning, modality specificity and compute cost, and previews a 16x speedup chart.",
+   "takeaway": "data2vec 2.0 keeps a single SSL objective across vision, speech and language while training 2-16x faster than popular modality-specific methods.",
+   "topics": [
+    "self-supervised learning",
+    "efficient training",
+    "masked prediction",
+    "multimodal",
+    "representation learning"
+   ],
+   "n_slides": 8,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Efficient self-supervised learning with contextualized target representations for vision, speech and language.",
+     "summary": "Title slide; speaker introduces data2vec 2.0.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "gap",
+     "headline": "Self-supervised learning is modality-specific and compute-intensive, needing hundreds of GPUs.",
+     "summary": "Bullets list the two problems and the prior data2vec 1.0; a bar chart previews 16x, 10.6x and 2x speedups.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "data2vec 1.0 trains a student on masked input to regress teacher representations, but it encodes mask tokens and encodes each input twice.",
+     "summary": "A diagram of teacher and student modes across images, speech and language, with two issue bullets below.",
+     "devices": []
+    },
+    {
+     "page_start": 4,
+     "page_end": 6,
+     "role": "method",
+     "headline": "data2vec 2.0 encodes only unmasked tokens, uses a fast CNN decoder and amortizes the teacher over multiple masked versions.",
+     "summary": "A diagram is built up over three pages as each efficiency change is added beside a matching bullet.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "Inverse block masking for vision and ALiBi with learned scales for speech improve accuracy at little cost.",
+     "summary": "Bullets describe the two architectural changes beside two small tables of their effect.",
+     "devices": [
+      "text_slide",
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "results",
+     "headline": "data2vec 2.0 outperforms MAE and other single models on ImageNet-1K with ViT-L.",
+     "summary": "Bar chart of top-1 accuracy with boxes grouping multiple-model and single-model methods.",
+     "devices": [
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "results",
+     "headline": "data2vec 2.0 reaches the accuracy of MAE, wav2vec 2.0 and RoBERTa in a fraction of the training time.",
+     "summary": "Three accuracy-versus-training-time plots for vision, speech and NLP with a takeaway sentence below.",
+     "devices": [
+      "small_multiples",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "recap",
+     "headline": "data2vec 2.0 is an efficient general SSL algorithm 2-16x faster than popular methods, with code released.",
+     "summary": "Conclusion bullets summarise speed, the contributing changes and the code link.",
+     "devices": [
+      "text_slide",
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2023-oral-25580",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Opens directly with a section divider introducing Generative Flow Networks and a water-flow analogy.",
+   "takeaway": "SubTB(lambda) trains GFlowNets on partial trajectories, unifying detailed and trajectory balance and giving lower-variance gradients and faster, more stable convergence.",
+   "topics": [
+    "generative flow networks",
+    "training objectives",
+    "amortized sampling",
+    "molecule generation",
+    "reinforcement learning"
+   ],
+   "n_slides": 36,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Learning GFlowNets from partial episodes for improved convergence and stability.",
+     "summary": "Title slide with authors, Mila logo and a QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "signpost",
+     "headline": "The talk first introduces Generative Flow Networks.",
+     "summary": "Purple section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 9,
+     "role": "context",
+     "headline": "GFlowNets are flow-based stochastic-policy generative models that build objects sequentially on a DAG.",
+     "summary": "Bullets are added one per click beside a fixed flow-network figure, including a water-flowing analogy.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "signpost",
+     "headline": "Next: how GFlowNets generate objects sequentially.",
+     "summary": "Purple section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 11,
+     "page_end": 19,
+     "role": "example",
+     "headline": "A trajectory moves from the initial state through intermediate states to a terminating state and the sink.",
+     "summary": "A legend of state types is followed by a small graph built click by click as trajectory 1 is sampled.",
+     "devices": [
+      "running_example",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "signpost",
+     "headline": "Sequential generation is driven by a stochastic policy.",
+     "summary": "Purple divider naming the stochastic policy.",
+     "devices": []
+    },
+    {
+     "page_start": 21,
+     "page_end": 27,
+     "role": "example",
+     "headline": "A second sampled trajectory takes a different path, showing that the policy is stochastic.",
+     "summary": "The same small graph is built again click by click for trajectory 2.",
+     "devices": [
+      "running_example",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 31,
+     "role": "example",
+     "headline": "Objects are generated with probability proportional to their reward.",
+     "summary": "A divider states the reward-proportional property, then both trajectories are shown with their probabilities written as proportional to the reward.",
+     "devices": [
+      "running_example",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 32,
+     "role": "signpost",
+     "headline": "Next: training GFlowNets.",
+     "summary": "Purple section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 33,
+     "page_end": 34,
+     "role": "context",
+     "headline": "Training enforces flow consistency: forward flow equals backward flow.",
+     "summary": "Two bullets are added beside the flow-network figure.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 35,
+     "role": "signpost",
+     "headline": "Next: GFlowNet training objectives.",
+     "summary": "Purple section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 36,
+     "page_end": 37,
+     "role": "context",
+     "headline": "Flow matching enforces flow consistency at the level of each state.",
+     "summary": "The FM loss and a node in/out-flow sketch, with the state-level note added.",
+     "devices": [
+      "boxed_formula",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 39,
+     "role": "context",
+     "headline": "Detailed balance enforces flow consistency at the level of each edge.",
+     "summary": "The DB loss beside a two-node forward/backward sketch, with the edge-level note added.",
+     "devices": [
+      "boxed_formula",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 40,
+     "page_end": 41,
+     "role": "context",
+     "headline": "Trajectory balance enforces flow consistency over complete trajectories.",
+     "summary": "The TB loss beside a chain of states, with the trajectory-level note added.",
+     "devices": [
+      "boxed_formula",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 42,
+     "page_end": 42,
+     "role": "context",
+     "headline": "Existing objectives differ in parametrization and in locality: state, action or complete trajectory.",
+     "summary": "A three-row table lists FM, DB and TB with their parametrization and locality.",
+     "devices": [
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 43,
+     "page_end": 43,
+     "role": "signpost",
+     "headline": "Next: subtrajectory balance.",
+     "summary": "Purple section divider naming the idea.",
+     "devices": []
+    },
+    {
+     "page_start": 44,
+     "page_end": 48,
+     "role": "method",
+     "headline": "Subtrajectory balance enforces flow consistency on partial trajectories of any length.",
+     "summary": "The objectives table gains a highlighted SubTB row, then chains of states show subtrajectories and the SubTB constraint and loss are written.",
+     "devices": [
+      "diagram_morph",
+      "table_highlight",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 49,
+     "page_end": 49,
+     "role": "signpost",
+     "headline": "SubTB(lambda) unifies and extends GFlowNet objectives.",
+     "summary": "Purple divider naming the idea.",
+     "devices": []
+    },
+    {
+     "page_start": 50,
+     "page_end": 56,
+     "role": "method",
+     "headline": "SubTB(lambda) weights all subtrajectory losses geometrically, recovering DB as lambda goes to 0 and TB as lambda goes to infinity, with lower gradient variance.",
+     "summary": "The SubTB(lambda) loss is shown, then properties (limits to DB and TB, lower variance, stability, wider applicability) are added one per click.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 57,
+     "page_end": 57,
+     "role": "signpost",
+     "headline": "Next: SubTB(lambda) experiments and results.",
+     "summary": "Purple section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 58,
+     "page_end": 58,
+     "role": "setup",
+     "headline": "SubTB(lambda) is evaluated on six domains from hypergrids to inverse protein folding.",
+     "summary": "Numbered list of six experimental domains.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 59,
+     "page_end": 60,
+     "role": "qualitative",
+     "headline": "On the hypergrid, SubTB(0.9) recovers the reward modes more faithfully than TB.",
+     "summary": "The target hypergrid reward is shown, then learned distributions of TB and SubTB(0.9) appear beside it.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 61,
+     "page_end": 62,
+     "role": "results",
+     "headline": "SubTB(lambda) converges faster than TB and DB across hypergrid sizes, including hard variants.",
+     "summary": "Two grids of convergence curves over increasing grid sizes.",
+     "devices": [
+      "small_multiples",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 63,
+     "page_end": 65,
+     "role": "results",
+     "headline": "SubTB(lambda) matches or beats other objectives on bit sequences, small molecules, AMP and GFP generation.",
+     "summary": "Pasted plots for bit sequences and molecules and a table for AMP/GFP with arrows marking the SubTB rows.",
+     "devices": [
+      "paper_figure_paste",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 66,
+     "page_end": 66,
+     "role": "signpost",
+     "headline": "Next: gradient analysis of SubTB(lambda).",
+     "summary": "Purple section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 67,
+     "page_end": 69,
+     "role": "analysis",
+     "headline": "Small-batch SubTB(lambda) gradients estimate the full-batch TB gradient better than small-batch TB gradients do.",
+     "summary": "A cosine-similarity plot stays fixed while three interpretive bullets are added.",
+     "devices": [
+      "progressive_build",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 70,
+     "page_end": 75,
+     "role": "recap",
+     "headline": "SubTB(lambda) unifies previous objectives, lowers gradient variance, speeds convergence and widens applications.",
+     "summary": "The main-contribution list is rebuilt one bullet per click.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 76,
+     "page_end": 76,
+     "role": "closing",
+     "headline": "Thanks, with poster time and a QR code to the paper.",
+     "summary": "Thanks slide with poster location and QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2023-oral-25581",
+   "contribution": "method",
+   "contribution_secondary": "theory",
+   "archetype": "paper_order",
+   "hook": "States up front that the method replaces the learning-rate sweep and simply works in practice.",
+   "takeaway": "Estimating the distance to the solution with a provable lower bound sets the learning rate automatically and matches hand-tuned rates across deep learning tasks.",
+   "topics": [
+    "optimization",
+    "learning rate",
+    "adaptive methods",
+    "convex analysis",
+    "deep learning training"
+   ],
+   "n_slides": 13,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "D-Adaptation: automatic learning rates.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "contributions",
+     "headline": "D-Adaptation sets the baseline learning rate automatically and matches the best swept rate in practice.",
+     "summary": "Short bullets: replaces baseline learning rate, schedule still required, strong empirical results.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "The distance D from the initial point to the solution is the numerator of theoretically optimal step sizes.",
+     "summary": "The definition of D and the AdaGrad-norm step size containing D are set large.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "insight",
+     "headline": "Replace the unknown D in the step size with a lower bound.",
+     "summary": "A single-sentence key-idea slide.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "method",
+     "headline": "A lower bound on D follows from inverting the convergence analysis and grows when successive gradients align.",
+     "summary": "The bound formula and the gradient step are shown; speaker relates it to hypergradient intuition.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "method",
+     "headline": "The algorithm adds one line computing the bound and a running max over D estimates to gradient descent.",
+     "summary": "The algorithm box with blue arrows labelling each line in words.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "theory",
+     "headline": "D-Adaptation converges as fast as knowing the true D, asymptotically.",
+     "summary": "A theorem statement for GD with D-Adaptation under the title claim.",
+     "devices": [
+      "assertion_title",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "Stochastic variants extend the D estimate to SGD and Adam with a few extra lines.",
+     "summary": "Adam with D-Adaptation algorithm box.",
+     "devices": []
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "results",
+     "headline": "D-Adapted SGD matches hand-tuned SGD on CIFAR-10, CIFAR-100 and ImageNet.",
+     "summary": "Three training curves comparing D-Adapt and tuned SGD.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "results",
+     "headline": "D-Adapted Adam matches tuned Adam on LSTM, RoBERTa and GPT training.",
+     "summary": "Three loss/perplexity curves for NLP tasks.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "results",
+     "headline": "D-Adaptation matches tuned baselines on DLRM, fastMRI and COCO detection.",
+     "summary": "Three curves for application tasks.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "gap",
+     "headline": "Prior automatic step-size methods (coin betting, DoG, hypergradient, Polyak) have not matched this empirical success.",
+     "summary": "Related-work bullet list; speaker positions the work against each line.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "closing",
+     "headline": "The method is a drop-in PyTorch replacement for Adam/SGD, installable with pip.",
+     "summary": "Slide with the code URL, pip command and install count.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2023-oral-25582",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Defines customized generation and draws an analogy to concept neurons in the human temporal lobe.",
+   "takeaway": "A small cluster of concept neurons in a diffusion model controls each subject, and concatenating clusters composes multiple subjects.",
+   "topics": [
+    "diffusion models",
+    "customized generation",
+    "interpretability",
+    "text-to-image",
+    "multi-subject composition"
+   ],
+   "n_slides": 16,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Cones: concept neurons in diffusion models for customized generation.",
+     "summary": "Title slide with authors and institution logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "insight",
+     "headline": "Like concept neurons in the human brain, diffusion models may encode each subject in a separate set of neurons.",
+     "summary": "Introduction bullets on customized generation and the neuroscience analogy beside a teaser of multi-subject generations.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "method",
+     "headline": "Concept neurons are found by a gradient-based mask on parameters that lower a concept-preserving loss.",
+     "summary": "Loss equations and the concept-neuron mask algorithm.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "analysis",
+     "headline": "Shutting the concept neurons makes the attention map outline the subject and generates it.",
+     "summary": "Attention maps per prompt word before and after shutting the neurons.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "analysis",
+     "headline": "Concept neurons give the same effect when stored as float32, float16, quaternary or binary.",
+     "summary": "Generated teddy-bear images for each precision of the neuron changes.",
+     "devices": []
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "analysis",
+     "headline": "Concatenating the concept neurons of two subjects generates both together.",
+     "summary": "Cat plus pot equals a cat in the pot, shown as an image equation.",
+     "devices": [
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "method",
+     "headline": "Collaborative capturing fine-tunes concatenated concept neurons for multiple subjects, which stay disentangled.",
+     "summary": "An illustration of multi-concept capture, then plots showing disentanglement and similarity of neurons.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "qualitative",
+     "headline": "Cones keeps all subjects when more subjects are composed, unlike other customization methods.",
+     "summary": "A grid of multi-subject generations per method.",
+     "devices": [
+      "qualitative_grid"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "qualitative",
+     "headline": "Concatenating concept neurons composes subjects without further fine-tuning.",
+     "summary": "Rows comparing tuning-free composition with Custom Diffusion.",
+     "devices": [
+      "qualitative_grid"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "qualitative",
+     "headline": "In sequential training Cones avoids forgetting the first subject.",
+     "summary": "Generations after learning dog then chair, compared across methods.",
+     "devices": [
+      "qualitative_grid"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 13,
+     "role": "extension",
+     "headline": "Cones also supports style transfer and interpolation between subjects.",
+     "summary": "Style-transfer examples, then interpolation rows between two target dogs.",
+     "devices": []
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "extension",
+     "headline": "Combined with Attend-and-Excite, Cones generates multiple subjects from one prompt better.",
+     "summary": "Bullets and example generations using Attend-and-Excite.",
+     "devices": []
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "recap",
+     "headline": "A small cluster of concept neurons dominates each subject; concatenation enables multi-subject generation that beats the state of the art.",
+     "summary": "Three conclusion bullets.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "closing",
+     "headline": "Thank you, with contact email.",
+     "summary": "Thanks slide with email.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2024-oral-35440",
+   "contribution": "method",
+   "archetype": "demo_first",
+   "hook": "Plays a reel of audio demos showing DITTO doing outpainting, inpainting, intensity, melody and structure control and looping.",
+   "takeaway": "Optimizing only the initial noise latent of a pre-trained music diffusion model gives training-free control and editing for any differentiable feature.",
+   "topics": [
+    "music generation",
+    "diffusion models",
+    "inference-time optimization",
+    "controllable generation",
+    "audio editing"
+   ],
+   "n_slides": 18,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "DITTO: diffusion inference-time T-optimization for music generation.",
+     "summary": "Title slide with author photos and QR codes to the project and personal websites.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 8,
+     "role": "hook",
+     "headline": "DITTO turns a text-to-music model into a tool for outpainting, inpainting, intensity, melody and structure control and looping.",
+     "summary": "An icon slide of text-to-music with editing tools, then one audio player per capability.",
+     "devices": [
+      "fullscreen_video",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "context",
+     "headline": "Text-to-music diffusion works like image diffusion on spectrograms or VAE latents.",
+     "summary": "Side-by-side diagrams of image and music diffusion pipelines.",
+     "devices": [
+      "side_by_side",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "gap",
+     "headline": "Text cannot express local, time-varying musical controls and edits.",
+     "summary": "A quote about writing about music above a panel of feature controls and editing operations text prompts cannot convey.",
+     "devices": []
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "overview",
+     "headline": "DITTO optimizes the initial noise latent through the frozen sampler against a feature-matching loss.",
+     "summary": "A numbered pipeline from seed noise through the diffusion model, feature extractor and loss back to the optimized latent, followed by a list of its properties.",
+     "devices": [
+      "step_synced_diagram",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "gap",
+     "headline": "Training-based control needs paired data and fixed controls, guidance gives approximate gradients, and DITTO trades these for slower inference.",
+     "summary": "Three columns compare training-based methods, DITTO and training-free guidance with ticks and drawbacks.",
+     "devices": [
+      "parallel_columns",
+      "field_map"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "qualitative",
+     "headline": "DITTO follows intensity, melody and new structure controls.",
+     "summary": "Spectrograms and control curves for three control types, with a NEW badge on structure.",
+     "devices": []
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "results",
+     "headline": "DITTO achieves state-of-the-art melody and intensity control and avoids the reward hacking seen in DOODL.",
+     "summary": "Baseline list with colour-coded findings and a spectrogram illustrating reward hacking.",
+     "devices": [
+      "semantic_color",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "qualitative",
+     "headline": "DITTO performs outpainting, inpainting and a new looping task.",
+     "summary": "Reference and generated spectrograms with boxes marking edited regions.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "results",
+     "headline": "DITTO has state-of-the-art FAD for editing across mask widths.",
+     "summary": "Baseline list beside annotated spectrograms comparing baseline and DITTO transitions.",
+     "devices": [
+      "semantic_color",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "recap",
+     "headline": "DITTO is training-free control and editing for TTM via latent optimization, beating training-based and training-free baselines.",
+     "summary": "Conclusion bullets with extra uses, contact information and QR codes.",
+     "devices": [
+      "qr_link",
+      "text_slide"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2024-oral-35441",
+   "contribution": "theory",
+   "archetype": "theory_first",
+   "hook": "States the research question: how in-context learning with nonlinear features arises in transformers with attention and MLP layers.",
+   "takeaway": "With an MLP feature layer and linear attention in the mean-field limit, the in-context loss landscape is benign and gradient flow learns nonlinear features with convergence rates.",
+   "topics": [
+    "in-context learning",
+    "transformers",
+    "mean-field dynamics",
+    "optimization landscape",
+    "learning theory"
+   ],
+   "n_slides": 16,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Transformers learn nonlinear features in context: nonconvex mean-field dynamics on the attention landscape.",
+     "summary": "Title slide with author photos and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "question",
+     "headline": "How does in-context learning with nonlinear features arise in transformers with attention and MLP layers trained by gradient descent?",
+     "summary": "Short context paragraph and the research question in bold italics.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 5,
+     "role": "context",
+     "headline": "The model is a two-layer mean-field MLP feeding a linear attention layer on in-context regression prompts with a shared feature map.",
+     "summary": "Three slides define the MLP layer, the data model and the attention layer with coloured terms and a schematic.",
+     "devices": [
+      "section_tag",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "context",
+     "headline": "Pre-training minimizes an L2 loss whose global minimum means the MLP has learned the true features in context.",
+     "summary": "The prediction and loss are written; the final line states that reaching zero loss is in-context feature learning.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "theory",
+     "headline": "The MLP layer extends in-context learnable features from linear maps to the Barron class.",
+     "summary": "A boxed proposition on expressivity, compared with the linear-attention-only transformer.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "context",
+     "headline": "Under mild regularity and learnability assumptions, attention converges fast, giving a two-timescale objective in the MLP distribution.",
+     "summary": "A green box of assumptions and the reduced objective.",
+     "devices": []
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "The reduced loss is a regression error of true against learned features and is invariant to rotations of the MLP output.",
+     "summary": "The loss with red and blue terms labelled and colour-wheel icons for rotation invariance.",
+     "devices": [
+      "equation_annotation",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "theory",
+     "headline": "The attention loss landscape is benign: every non-optimal point has a descent or negative-curvature direction, and no critical points exist below a threshold.",
+     "summary": "A boxed three-part theorem, then the same theorem with an illustration of the three regions overlaid.",
+     "devices": [
+      "boxed_formula",
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 14,
+     "role": "theory",
+     "headline": "Mean-field gradient flow avoids saddles from almost all initializations.",
+     "summary": "Implications of benignity, a table comparing Euclidean and Wasserstein gradient flow, then a boxed theorem on the measure-zero set of bad initializations.",
+     "devices": [
+      "boxed_formula",
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 17,
+     "role": "theory",
+     "headline": "Birth-death modified mean-field dynamics give concrete convergence rates in each of the three regions.",
+     "summary": "The birth-death dynamics are introduced, then a boxed three-part rate theorem with the region illustration.",
+     "devices": [
+      "boxed_formula",
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "recap",
+     "headline": "The MLP enables in-context feature learning over a rich class and attention makes the landscape benign in the mean-field limit.",
+     "summary": "Conclusion bullets with remarks on three-layer MLPs and saddle points.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "non_content",
+     "headline": "Venue bumper during the start of Q&A.",
+     "summary": "ICML bumper frame while the first question is asked.",
+     "devices": []
+    },
+    {
+     "page_start": 20,
+     "page_end": 23,
+     "role": "backup",
+     "headline": "Model and theorem slides are revisited to answer questions on softmax attention and the infinite-width limit.",
+     "summary": "Earlier attention, MLP and benign-landscape slides reappear during Q&A.",
+     "devices": []
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame.",
+     "devices": []
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "backup",
+     "headline": "The attention-layer slide is revisited during a question on deeper transformers.",
+     "summary": "Earlier slide shown again in Q&A.",
+     "devices": []
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "closing",
+     "headline": "Thank you, with QR codes and a workshop talk pointer.",
+     "summary": "Thanks slide with three QR codes and a pointer to a related workshop talk.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame.",
+     "devices": []
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "backup",
+     "headline": "The MLP-layer slide is revisited for a question on entropic regularization.",
+     "summary": "Earlier slide shown again in Q&A.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

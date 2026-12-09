@@ -1,0 +1,1625 @@
+{
+ "decks": [
+  {
+   "talk_id": "iclr2026-oral-10009001",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Title slide followed by a short video clip while the speaker notes that video models only produce 5-10 second clips.",
+   "takeaway": "Error accumulation in autoregressive long video generation comes from a train-test hypothesis gap, and fine-tuning a DiT on its own recycled errors closes it.",
+   "topics": [
+    "video generation",
+    "diffusion transformers",
+    "long video",
+    "autoregressive generation",
+    "error accumulation"
+   ],
+   "n_slides": 21,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Stable Video Infinity generates infinite-length video by recycling errors.",
+     "summary": "Title slide with the SVI logo and author photos; speaker introduces the work from EPFL VITA.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "hook",
+     "headline": "Current video generators only produce short clips of a few seconds.",
+     "summary": "A short video clip plays while the speaker states that models produce only 5-10 second clips.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Long videos are produced by running a shared DiT autoregressively on its own last frames.",
+     "summary": "Diagram contrasting a single short clip with an autoregressive chain of DiT calls conditioned on previous frames.",
+     "devices": [
+      "side_by_side",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Small per-clip errors are fed back, accumulate and make long videos drift and collapse.",
+     "summary": "Video clip showing a long generation that degrades with blur, colour shift and inconsistent motion while the speaker describes error accumulation.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "question",
+     "headline": "Why are DiTs, strong at image restoration, so sensitive to their own mild degradations?",
+     "summary": "The error-accumulation slide is dimmed and overlaid with a question box asking why DiTs fail to correct simple degradations.",
+     "devices": [
+      "question_slide",
+      "spotlight_dim",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "Video generation trains on clean context but tests on its own erroneous outputs, unlike image restoration.",
+     "summary": "Build contrasting image restoration (no hypothesis gap between train and test) with video generation (clean inputs in training, degraded inputs at test).",
+     "devices": [
+      "progressive_build",
+      "side_by_side",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 10,
+     "role": "insight",
+     "headline": "Bridging the hypothesis gap means training the DiT on error-injected inputs so it learns to correct its own errors.",
+     "summary": "Build adding the error-recycling function to the training equation and the ERFT definition, ending with a 'What errors?' callout; earlier diagrams ghosted below.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 13,
+     "role": "method",
+     "headline": "Two error types arise: single-clip predictive error and cross-clip conditional error, which compound.",
+     "summary": "Trajectory diagrams built up from error-free flow matching to predictive error and cross-clip conditional error, with annotated drift arrows.",
+     "devices": [
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "overview",
+     "headline": "The technical solution is to collect, store and reuse the DiT's own errors.",
+     "summary": "A boxed statement and a three-arrow recycling icon labelled collect, store and reuse errors.",
+     "devices": [
+      "metaphor_figure",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "context",
+     "headline": "Baseline flow-matching training predicts velocity from clean inputs only.",
+     "summary": "Baseline training architecture: video, image and noise latents fed into DiT blocks predicting velocity from clean inputs.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 18,
+     "role": "method",
+     "headline": "Errors are curated by one-step bidirectional integration, stored in a replay memory and re-injected into clean inputs.",
+     "summary": "The full training diagram is revealed step by step, the recycle icon highlighting collect, store and reuse in turn while other parts stay dimmed.",
+     "devices": [
+      "spotlight_dim",
+      "checklist_callback",
+      "diagram_morph"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "method",
+     "headline": "The error-recycling objective predicts the clean-pointing velocity from error-injected inputs.",
+     "summary": "Baseline objective and error-recycling objective stacked with boxed and labelled differing terms.",
+     "devices": [
+      "equation_annotation",
+      "side_by_side",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "setup",
+     "headline": "SVI is evaluated on consistent, creative and multimodal-conditioned long video generation with VBench-style metrics.",
+     "summary": "A long video clip plays while the speaker lists the three settings, conditioning signals and metrics, and remarks on visible stability.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "results",
+     "headline": "SVI gains over 10% in consistency and up to 25% in FVD across settings.",
+     "summary": "Large comparison tables with highlighted cells and yellow gain labels for consistent, creative, talking and dancing generation.",
+     "devices": [
+      "table_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "ablation",
+     "headline": "Injecting errors into the reference image matters most, pointing to cross-clip conditioning as the main source of drift.",
+     "summary": "Ablation table on where to inject errors with the key row boxed, plus a highlighted diagram region.",
+     "devices": [
+      "table_highlight",
+      "question_slide",
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "results",
+     "headline": "SVI keeps consistency and quality stable as videos grow ultra-long while baselines degrade.",
+     "summary": "Four line plots of consistency and quality metrics versus number of frames for SVI and baselines.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "extension",
+     "headline": "With the first frame as memory SVI preserves identity, enabling storytelling, animation and community-made videos.",
+     "summary": "Video clip showing a character leaving and re-entering, followed by examples created by community users.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 28,
+     "role": "recap",
+     "headline": "ERFT trains the model on its own errors, SVI merges generation and restoration, and it transfers plug-and-play.",
+     "summary": "Take-home bullets revealed one by one with highlighted keywords, ending with a future-work item.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "closing",
+     "headline": "Thanks, with poster location and project-page QR code.",
+     "summary": "Thank-you slide with poster pointer and a QR code to the project page.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "non_content",
+     "headline": "ICLR venue bumper.",
+     "summary": "Venue bumper frame.",
+     "devices": []
+    },
+    {
+     "page_start": 31,
+     "page_end": 32,
+     "role": "backup",
+     "headline": "A video comparison shows SVI preserving identity where a prior method fails.",
+     "summary": "After the talk, a video clip and a qualitative ID-preservation comparison slide against Zhang et al. are shown.",
+     "devices": [
+      "side_by_side",
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10009121",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Opens with the gap between LLM coding judged by correctness and HPC coding judged by speed.",
+   "takeaway": "Feeding sparse-matrix structure into an LLM and training it with compiler-feedback RL yields sparse CUDA kernels faster than vendor libraries.",
+   "topics": [
+    "code generation",
+    "sparse computation",
+    "cuda kernels",
+    "reinforcement learning",
+    "large language models"
+   ],
+   "n_slides": 22,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "SparseRL bridges LLM code generation and hardware-aware high-performance computing.",
+     "summary": "Title slide with subtitle, presenter, authors and a chip-network illustration.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "gap",
+     "headline": "LLM code generation optimises correctness while HPC code must also run fast.",
+     "summary": "Two mirrored panels contrast standard LLM coding (pass@k, blind to hardware) with HPC/sparse coding (GFLOPS, hardware-aware).",
+     "devices": [
+      "side_by_side",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Sparsity appears across weights, MoE, attention and embeddings.",
+     "summary": "Four highlighted application labels with short descriptions and figures of pruning and sparse attention.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "context",
+     "headline": "HPC sparse-kernel optimisation has a large literature over many years.",
+     "summary": "A literature graph from a survey of SpMV work, with a highlighted label 'Numerous studies and large time spans'.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Standard LLMs fail on sparse computing because they ignore the irregular structure of the data.",
+     "summary": "Dense versus sparse matrix pictures with descriptions of regular versus irregular access, and a red sentence on why LLMs fail.",
+     "devices": [
+      "side_by_side",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "SpMV code execution depends on data shape at runtime, requiring dynamic adaptation.",
+     "summary": "Dense and sparse matrices with an annotated CUDA loop showing the runtime dependency.",
+     "devices": [
+      "side_by_side",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "contributions",
+     "headline": "SparseRL treats matrix structure as a modality and optimises execution speed, beating cuSPARSE by 1.4x.",
+     "summary": "Executive summary in three columns: challenge, solution, impact, with icons.",
+     "devices": [
+      "parallel_columns",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "overview",
+     "headline": "SparseRL wraps an LLM policy in an RL loop that compiles and times generated CUDA code on the input matrix.",
+     "summary": "Framework diagram linking sparse-matrix input, policy and value models, CUDA code, environment and execution-time reward.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 10,
+     "role": "method",
+     "headline": "Matrix row and column indices are turned into sinusoidal embeddings so the model can see sparsity structure.",
+     "summary": "A question-titled slide with the embedding pipeline, then a slide showing indices mapped through sinusoidal embedding with a 'Why?' callout.",
+     "devices": [
+      "question_slide",
+      "takeaway_line",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "method",
+     "headline": "Training goes from pre-training to SFT to PPO-based RL with execution feedback.",
+     "summary": "Three-stage pipeline diagram followed by a detailed figure of the pre-training, SFT and RL stages.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "method",
+     "headline": "The reward is a hierarchy of compilation, correctness and speedup terms with a shared-memory penalty.",
+     "summary": "Pyramid diagram of reward terms from compilation to efficiency with a penalty arrow.",
+     "devices": [
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "setup",
+     "headline": "Evaluation uses V100/A100 GPUs, SuiteSparse and DLMC matrices, LLM, vendor and compiler baselines, measured in GFLOPS.",
+     "summary": "Two-column slide listing testbed and competing baselines with icons.",
+     "devices": [
+      "parallel_columns",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "results",
+     "headline": "SparseRL beats cuSPARSE and code-generation baselines on SpMV across sparsity levels on both GPUs.",
+     "summary": "Box plots of GFLOPS by nnz bins on V100 and A100 for all methods.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "results",
+     "headline": "On SpMM SparseRL reaches 6.39x over cuSPARSE and 2.32x over Sputnik.",
+     "summary": "Box plots for SpMM with a key-insights side box.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "results",
+     "headline": "SparseRL raises functional correctness and compilation rates over other code models.",
+     "summary": "A full table of pass@k and compilation rates from the paper.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "analysis",
+     "headline": "RL discovered warp padding and memory coalescing, raising SM occupancy from 71% to 89%.",
+     "summary": "Standard LLM code next to SparseRL-optimised code with annotated optimisations and an occupancy callout.",
+     "devices": [
+      "side_by_side",
+      "annotated_image",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "ablation",
+     "headline": "Adding the correctness and then efficiency rewards to SFT each adds speedup.",
+     "summary": "Bar chart of GFLOPS for cuSPARSE, SFT base, +correctness reward and +efficiency reward, with a legend of the variants.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "limitations",
+     "headline": "RL training is costly, hyper-sparse matrices remain hard, and scope is CUDA-only.",
+     "summary": "Four icon panels for training cost, extreme sparsity, hardware scope and input modality, mixing limitations and future work.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "recap",
+     "headline": "SparseRL moves from code generation to code optimisation and beats vendor libraries by 1.4x.",
+     "summary": "Summary bullets with a code link.",
+     "devices": [
+      "text_slide",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "closing",
+     "headline": "Thanks and Q&A.",
+     "summary": "The title slide repeated with 'Thanks | Question & Answer'.",
+     "devices": []
+    },
+    {
+     "page_start": 23,
+     "page_end": 26,
+     "role": "backup",
+     "headline": "Prepared answers address dataset collection, related agents and training frameworks.",
+     "summary": "Text slides of anticipated questions and answers, the last one a TODO placeholder.",
+     "devices": [
+      "text_slide"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10009150",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Opens with a short review of policy-gradient RL and why diffusion likelihoods are intractable.",
+   "takeaway": "Diffusion RL can be done as online supervised learning on the forward process, using positive and negative samples, which is faster and simpler than reverse-process policy gradient.",
+   "topics": [
+    "diffusion models",
+    "reinforcement learning",
+    "text-to-image",
+    "flow matching",
+    "fine-tuning"
+   ],
+   "n_slides": 18,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "DiffusionNFT performs online diffusion reinforcement with the forward process.",
+     "summary": "Plain title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Policy-gradient RL needs likelihoods, which are tractable for LLMs but not for diffusion.",
+     "summary": "Equations for naive objective, REINFORCE and off-policy importance sampling, with the likelihood term labelled.",
+     "devices": [
+      "equation_annotation",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Diffusion GRPO treats reverse SDE sampling as an MDP with tractable per-step likelihoods.",
+     "summary": "Diagram of the reverse-process MDP and the per-step Gaussian likelihood equation.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Reverse-process policy gradient is forward-inconsistent, restricted to SDE solvers and needs CFG during training.",
+     "summary": "Bulleted limitations under the reverse-process diagram: forward inconsistency, solver restriction, complicated CFG integration.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "insight",
+     "headline": "Diffusion RL can be cast as online supervised learning by splitting self-generated data into positive and negative sets.",
+     "summary": "Core-idea slide with data split into D+ and D- and the corresponding positive and negative policies.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "theory",
+     "headline": "Theorem: the v-predictors of the old, positive and negative policies are linearly dependent, giving a reinforcement guidance direction.",
+     "summary": "Theorem statement with equations and a guidance-direction diagram, plus the implicit-policy parameterisation via beta.",
+     "devices": [
+      "boxed_formula",
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "The training objective applies diffusion losses with implicit positive and negative policies built from the old policy and beta.",
+     "summary": "Training pipeline figure, the policy-optimisation objective and a mapping of implicit policies to D+ and D-.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "The forward-process loss is likelihood-free, decouples rollout from training and needs a single model without CFG.",
+     "summary": "Comparison diagram of reverse-process GRPO and forward-process NFT with bulleted advantages.",
+     "devices": [
+      "side_by_side",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "ablation",
+     "headline": "An EMA old policy keeps training stable and negative signals are essential to avoid collapse.",
+     "summary": "Training curves for different EMA settings and bullets on negative data.",
+     "devices": [
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "ablation",
+     "headline": "ODE samplers beat SDE samplers and beta near 1 is stable and well-performing.",
+     "summary": "Two small plots for sampler type and guidance scale beta.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "results",
+     "headline": "DiffusionNFT raises GenEval from 0.24 to 0.98 in 1k iterations, 25x faster than FlowGRPO, and boosts multi-reward scores.",
+     "summary": "Paper figure with reward curves and a radar chart, plus bullets on setup and gains.",
+     "devices": [
+      "paper_figure_paste",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "qualitative",
+     "headline": "From a CFG-free base model DiffusionNFT unlocks high-quality generations.",
+     "summary": "Image grid comparing SD3.5 with and without CFG, FlowGRPO and DiffusionNFT on two prompts.",
+     "devices": [
+      "qualitative_grid"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "outlook",
+     "headline": "NFT bridges RL and supervised learning for LLMs too, towards a unified multimodal RL paradigm.",
+     "summary": "The related NFT paper for LLM reasoning with a red line on a unified multimodal RL paradigm.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "context",
+     "headline": "Concurrent Advantage Weighted Matching also proposes forward-process diffusion RL.",
+     "summary": "Title and figure of the concurrent AWM paper with one bullet.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 17,
+     "role": "results",
+     "headline": "Follow-up works adopt DiffusionNFT for image editing, video world models and confirm the forward process is key for efficiency.",
+     "summary": "Three slides of follow-up papers with their figures and bullets.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "non_content",
+     "headline": "ICLR venue bumper shown during Q&A.",
+     "summary": "Venue bumper; the speech is the end of the talk and audience questions.",
+     "devices": []
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "backup",
+     "headline": "The training objective slide is revisited to answer how positive and negative data are defined.",
+     "summary": "Training-objective slide shown again during Q&A.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10009367",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "States what zero-shot control is and that TD-JEPA brings latent prediction to it.",
+   "takeaway": "Latent-predictive representations trained with a TD objective are an effective engine for zero-shot reward optimisation, grounded in an equivalence with reconstruction of successor measures.",
+   "topics": [
+    "zero-shot reinforcement learning",
+    "representation learning",
+    "self-supervised learning",
+    "successor measures",
+    "offline rl"
+   ],
+   "n_slides": 18,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "TD-JEPA learns latent-predictive representations for zero-shot RL.",
+     "summary": "Dark title slide with authors and Meta, ETH and MPI logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "contributions",
+     "headline": "TD-JEPA brings latent-predictive learning to zero-shot control by capturing long-term, policy-dependent dynamics.",
+     "summary": "Build of boxes: visual zero-shot control, then latent prediction methods, then TD-JEPA linking the two.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 7,
+     "role": "context",
+     "headline": "A basic JEPA predicts the EMA-encoded next state, making representations predictive of short-term dynamics.",
+     "summary": "The SPR-style latent dynamics model is built up: encoders, predictor, stop-gradient and L2 loss.",
+     "devices": [
+      "progressive_build",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "method",
+     "headline": "Swapping the target for a geometrically sampled future state makes representations predictive of long-term dynamics.",
+     "summary": "The same diagram with the next state replaced by a future state and the loss struck through and rewritten.",
+     "devices": [
+      "diagram_morph",
+      "equation_annotation",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "Conditioning the predictor on action and policy latent z makes the representation policy-conditional.",
+     "summary": "The diagram gains action and z inputs and the loss is updated with highlighted terms.",
+     "devices": [
+      "diagram_morph",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 13,
+     "role": "method",
+     "headline": "Replacing the Monte Carlo target with a bootstrapped TD target makes TD-JEPA fully off-policy.",
+     "summary": "Data requirements are shown, then a second predictor computes a TD target and the data line is rewritten to simple transitions.",
+     "devices": [
+      "diagram_morph",
+      "equation_annotation",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 16,
+     "role": "method",
+     "headline": "The predictor is a multitask critic, so policies are improved per z and a new reward is solved by linear regression.",
+     "summary": "Bullets and equations built up on policy extraction, actor loss and test-time regression for z.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 19,
+     "role": "theory",
+     "headline": "Latent-predictive losses are gradient-equivalent to a low-rank decomposition of successor measures, motivating an asymmetric variant.",
+     "summary": "Informal theoretical results built up with colour-coded equation terms, ending with the symmetric decomposition and asymmetric variant.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "setup",
+     "headline": "Evaluation spans locomotion, manipulation and navigation from pixels and states, against zero-shot and latent-predictive baselines.",
+     "summary": "Text listing environments, data regimes and baselines next to environment thumbnails.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "results",
+     "headline": "TD-JEPA outperforms zero-shot RL baselines on average, especially in visual domains.",
+     "summary": "A question title over a compact table with the TD-JEPA column highlighted.",
+     "devices": [
+      "question_slide",
+      "table_highlight",
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 23,
+     "role": "ablation",
+     "headline": "Modelling long-term, policy-dependent dynamics beats short-term or long-term-only variants.",
+     "summary": "Bar chart built up from short-term, then long-term and full TD-JEPA bars, under a question title.",
+     "devices": [
+      "progressive_build",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "analysis",
+     "headline": "TD-JEPA representations capture temporal distance in the maze.",
+     "summary": "Similarity heatmap over an antmaze with a marked goal.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "ablation",
+     "headline": "Asymmetric TD-JEPA improves over the symmetric variant on most domains.",
+     "summary": "Horizontal bar charts of normalized performance gain of asymmetric over symmetric TD-JEPA under a question title.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "analysis",
+     "headline": "State and goal representations attend to different image features.",
+     "summary": "Video of GradCAM saliency maps for state and goal representations on two tasks.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "recap",
+     "headline": "Latent prediction enables zero-shot reward optimisation and is theoretically tied to reconstruction.",
+     "summary": "Takeaway bullets with a QR code and GitHub link to the code.",
+     "devices": [
+      "qr_link",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "non_content",
+     "headline": "ICLR venue bumper during Q&A.",
+     "summary": "Venue bumper frame; speech is audience questions.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10009494",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "archetype_secondary": "demo_first",
+   "hook": "Asks how we can teach AI new tasks, noting that gradient-based training needs huge numbers of examples.",
+   "takeaway": "Reflecting on full rollout traces in natural language and evolving prompts with Pareto selection is far more sample-efficient than RL with scalar rewards.",
+   "topics": [
+    "prompt optimization",
+    "large language models",
+    "agents",
+    "reinforcement learning",
+    "evolutionary search"
+   ],
+   "n_slides": 24,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "GEPA: reflective prompt evolution can outperform reinforcement learning.",
+     "summary": "Title slide with logos, authors and GitHub link.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Weight updates need huge numbers of examples, so progress will be bottlenecked by sample efficiency.",
+     "summary": "Question-titled build listing data needs of pretraining, SFT and RL and ending with a red bottleneck statement.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Scarce domain knowledge and expensive rollouts block SFT and RL in new domains.",
+     "summary": "Build with two icon points: low availability of domain knowledge and expensive rollouts.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "Compound agents with tools and retrieval make the sample-efficiency challenge worse.",
+     "summary": "Diagram of a monolithic LLM turning into an agent with tool invocation, retrieval and guardrails.",
+     "devices": [
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 10,
+     "role": "gap",
+     "headline": "RLVR reduces information-rich rollouts to a 0/1 reward propagated by gradient descent.",
+     "summary": "Build of the RL-with-verified-rewards diagram, ending with a red question about using the other information.",
+     "devices": [
+      "progressive_build",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "insight",
+     "headline": "An LLM can reflect on rollout traces in text and update a prompt, where one natural-language edit changes behaviour a lot.",
+     "summary": "Build of two idea paragraphs beside the agent diagram.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "contributions",
+     "headline": "GEPA is an evolutionary prompt optimizer that uses score plus text feedback, combining genetic and Pareto ideas.",
+     "summary": "Banner on RL in text space and two boxes naming the genetic and Pareto components.",
+     "devices": [
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "results",
+     "headline": "GEPA beats GRPO's 25k-rollout performance with a few rollouts on multi-hop QA.",
+     "summary": "Paper plots of score versus rollouts for GEPA, GRPO and other optimizers on HotpotQA and HoVer.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "qualitative",
+     "headline": "GEPA turns a one-line seed prompt into a detailed task specification.",
+     "summary": "Seed prompt and the long optimized prompt connected through a GEPA node, with an assertion caption.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "results",
+     "headline": "GEPA improves GPT-4.1-mini on math beyond GPT-4.1.",
+     "summary": "Bar chart of LiveBench math for GPT-4.1-mini, GPT-4.1-mini+GEPA and GPT-4.1 next to the optimized prompt.",
+     "devices": []
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "results",
+     "headline": "GEPA lifts an agent's NPU kernel utilisation on a new AMD accelerator.",
+     "summary": "Bar chart of mean vector utilisation for several configurations beside an optimized prompt.",
+     "devices": []
+    },
+    {
+     "page_start": 18,
+     "page_end": 21,
+     "role": "method",
+     "headline": "GEPA keeps a Pareto pool of per-instance best candidates and repeatedly reflects on feedback to propose new prompts.",
+     "summary": "Algorithm bullets revealed step by step, with Pareto-front phrases highlighted in the last state.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "ablation",
+     "headline": "Pareto-based candidate selection avoids local optima and beats select-best and beam search.",
+     "summary": "Search-tree figures for select-best versus Pareto sampling and a table, under an assertion title and a question subtitle.",
+     "devices": [
+      "assertion_title",
+      "question_slide",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "gap",
+     "headline": "Prior prompt optimizers choose aggregate scores, scalar signals and simple search where GEPA chooses the alternatives.",
+     "summary": "Three-row table of design choices with prior methods in grey and GEPA in blue.",
+     "devices": [
+      "side_by_side",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "context",
+     "headline": "LLMs make mathematical optimization possible with smarter proposals using side information.",
+     "summary": "A 3D function surface with the objective 'maximize f(x) with auxiliary side info s(x)'.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 26,
+     "role": "extension",
+     "headline": "optimize_anything is a universal API for optimizing any text parameter with an evaluator returning score and side info.",
+     "summary": "API overview figure with example instantiations, then an annotated code example of the fitness function and seed candidate.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 28,
+     "role": "results",
+     "headline": "GEPA evolves a single chain-of-thought into a multi-step agent, raising ARC-AGI from 32.5% to 89.5%.",
+     "summary": "Diagram of the seed and evolved agent with scores and QR code, then plots of accuracy versus metric calls.",
+     "devices": [
+      "qr_link",
+      "big_number"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 32,
+     "role": "results",
+     "headline": "Independent users report GEPA gains on OCR, enterprise extraction cost and adoption across companies.",
+     "summary": "An external OCR study, a Databricks quality-cost plot, an OpenAI cookbook page and tweets, and a wall of company logos and papers.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 33,
+     "role": "recap",
+     "headline": "GEPA can optimize anything representable in text using actionable side information.",
+     "summary": "Summary text with the GEPA repository screenshot and a QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 34,
+     "role": "non_content",
+     "headline": "ICLR venue bumper.",
+     "summary": "Venue bumper frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10009731",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Opens with 'GPS is everywhere': phones record where you go, and the data is valuable and personal.",
+   "takeaway": "Allocating differential-privacy noise adaptively by trajectory sensitivity, with a WGAN-GP discriminator, gives better utility and near-random membership inference.",
+   "topics": [
+    "differential privacy",
+    "trajectory generation",
+    "imitation learning",
+    "gail",
+    "synthetic data"
+   ],
+   "n_slides": 19,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "PATEGAIL++ generates private trajectories with optimized utility.",
+     "summary": "Dark title slide with authors and affiliation.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "hook",
+     "headline": "Phones record trajectories every day, and the data is invaluable and deeply personal.",
+     "summary": "Dark slide 'GPS is Everywhere' with home, work and hospital phone icons.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Trajectory data powers urban planning and public safety.",
+     "summary": "Two icons with short captions on uses of trajectory data.",
+     "devices": []
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Trajectories near home or hospital reveal sensitive information and pose privacy risk.",
+     "summary": "Map of user trajectories with sensitive segments highlighted and explanatory text.",
+     "devices": [
+      "annotated_image",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "question",
+     "headline": "Can we generate synthetic trajectories that look real but protect everyone?",
+     "summary": "Question title with real versus synthetic trajectory boxes.",
+     "devices": [
+      "question_slide",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "context",
+     "headline": "Imitation learning learns to generate realistic trajectories from expert demonstrations.",
+     "summary": "Chef analogy in three steps beside its mapping to trajectories.",
+     "devices": [
+      "metaphor_figure",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "context",
+     "headline": "GAIL trains a generator against a discriminator, but the trained model can leak membership.",
+     "summary": "Forger-versus-detective diagram with an example and a pink warning about membership inference.",
+     "devices": [
+      "metaphor_figure",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "context",
+     "headline": "Differential privacy bounds how much one person changes the output, via epsilon and delta.",
+     "summary": "Neighbouring-database icons, the DP inequality and labelled parameters with an intuition line.",
+     "devices": [
+      "boxed_formula",
+      "equation_annotation",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 13,
+     "role": "gap",
+     "headline": "Prior PATEGAIL adds uniform noise to every trajectory, wasting budget on safe patterns and under-protecting sensitive ones.",
+     "summary": "The PATEGAIL federated pipeline is built step by step, ending with a pink line stating the uniform-noise problem.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 15,
+     "role": "insight",
+     "headline": "A sensitivity module should apply noise adaptively, here based on discriminator confidence.",
+     "summary": "Goal box with location-based and confidence-based options; the second is highlighted and the first marked future work.",
+     "devices": [
+      "progressive_build",
+      "moving_highlight"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 18,
+     "role": "overview",
+     "headline": "PATEGAIL++ adds adaptive noise aggregation and a WGAN-GP discriminator to the federated GAIL pipeline.",
+     "summary": "Framework figure shown whole, then with the adaptive-noise server box and the WGAN-GP part highlighted.",
+     "devices": [
+      "moving_highlight",
+      "zoom_inset"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "method",
+     "headline": "Each sample's privacy budget is split by discriminator confidence so risky samples get more Laplace noise.",
+     "summary": "Three numbered cards: score, split budget, add noise, each with its formula.",
+     "devices": [
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "method",
+     "headline": "WGAN-GP replaces the cross-entropy discriminator to stabilise training under adaptive noise.",
+     "summary": "Red cross-entropy panel versus green Wasserstein panel with listed properties.",
+     "devices": [
+      "problem_solution_pair",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "setup",
+     "headline": "Experiments use GeoLife and Telecom Shanghai, non-DP and DP baselines, five JSD metrics and two membership attacks.",
+     "summary": "Text slide listing datasets, baselines, metrics and privacy attacks.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "results",
+     "headline": "PATEGAIL++ beats all non-private generators on G-Rank and I-Rank while also protecting privacy.",
+     "summary": "Bar chart of JSD for PATEGAIL++ and baselines with a green takeaway bar.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "results",
+     "headline": "PATEGAIL++'s advantage over PATEGAIL grows as privacy tightens, 77% at medium noise.",
+     "summary": "Line chart of I-Rank versus noise level with an orange callout and explanatory text.",
+     "devices": [
+      "assertion_title",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "results",
+     "headline": "Membership inference accuracy drops from 66.5% under PATEGAIL to 51.2%, near random.",
+     "summary": "Two mirrored panels with large accuracy numbers for prior and ours.",
+     "devices": [
+      "big_number",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "extension",
+     "headline": "PATEGAIL++ also supports local DP without a trusted server.",
+     "summary": "Central DP and local DP diagrams side by side with a caption.",
+     "devices": [
+      "side_by_side",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "recap",
+     "headline": "Adaptive noise improves the privacy-utility trade-off, WGAN-GP stabilises training, and MIA drops to near random.",
+     "summary": "Dark takeaway slide with three bullets, future work, code link and thanks.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "non_content",
+     "headline": "ICLR venue bumper.",
+     "summary": "Venue bumper frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10009768",
+   "contribution": "method",
+   "archetype": "diagnosis_then_fix",
+   "hook": "A history timeline from hand-crafted features to expert models to vision language models.",
+   "takeaway": "A standard VLM with no architecture change and plain text supervision can reach expert-model accuracy on metric depth.",
+   "topics": [
+    "vision language models",
+    "metric depth estimation",
+    "3d understanding",
+    "supervised fine-tuning"
+   ],
+   "n_slides": 22,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "DepthLM obtains metric depth from vision language models.",
+     "summary": "Title slide with authors, logos and a QR code to code and model.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Computer vision moved from hand-crafted features to task-specific expert models to VLMs.",
+     "summary": "A timeline whose current era is highlighted step by step with example figures for each era.",
+     "devices": [
+      "progressive_build",
+      "moving_highlight",
+      "field_map"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "3D understanding is still dominated by task-specific expert vision models.",
+     "summary": "Assertion title over a bullet list of expert models for depth, pose and correspondence.",
+     "devices": [
+      "assertion_title",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "contributions",
+     "headline": "VLMs can learn 3D understanding as accurately as expert models with no architecture change and standard text supervision.",
+     "summary": "Key-message slide with the claim and two red bullets.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "gap",
+     "headline": "Expert 3D models need complex augmentation, task-specific architectures and losses, which VLMs would remove.",
+     "summary": "An expert depth model figure with its complex parts crossed out, then a VLA system with the depth expert crossed out.",
+     "devices": [
+      "annotated_image",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 12,
+     "role": "motivating_evidence",
+     "headline": "Existing VLMs barely beat a constant 2 m answer on metric depth, far below expert models.",
+     "summary": "A 'What is missing?' transition, then an example query with VLM answers and a bar chart comparing VLMs to expert models with a constant-answer line.",
+     "devices": [
+      "question_slide",
+      "progressive_build",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "results",
+     "headline": "DepthLM, a standard VLM, reaches expert-model depth accuracy.",
+     "summary": "The same example and chart with DepthLM added as a long bar above the VLMs.",
+     "devices": [
+      "before_after",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 15,
+     "role": "method",
+     "headline": "Unifying focal length resolves camera ambiguity in metric depth.",
+     "summary": "Diagram of scale ambiguity across focal lengths, then the DepthLM pipeline with the intrinsics step lit and bar charts of the effect.",
+     "devices": [
+      "diagram_morph",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 17,
+     "role": "method",
+     "headline": "Rendering markers on the image solves pixel reference better than text coordinates.",
+     "summary": "The pipeline with the marker step lit, then a bar chart comparing coordinate text and marker shapes.",
+     "devices": [
+      "diagram_morph",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "method",
+     "headline": "Plain text supervision through the VLM is sufficient for metric depth.",
+     "summary": "Full DepthLM pipeline from marked image and question to a text answer.",
+     "devices": [
+      "assertion_title",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "ablation",
+     "headline": "SFT is more efficient than GRPO for training DepthLM.",
+     "summary": "Pipeline beside bar charts of GRPO rewards and accuracy versus training samples for GRPO and SFT.",
+     "devices": [
+      "assertion_title",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "ablation",
+     "headline": "Labeling a single pixel per image already works.",
+     "summary": "Pipeline beside a line chart of accuracy versus training samples for one and more labeled pixels.",
+     "devices": [
+      "assertion_title",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 22,
+     "role": "results",
+     "headline": "DepthLM outperforms VLMs and rivals expert depth models across benchmarks.",
+     "summary": "A full results table against VLMs, then a table against expert depth models.",
+     "devices": [
+      "paper_table_paste",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 24,
+     "role": "qualitative",
+     "headline": "DepthLM point clouds look comparable to expert models'.",
+     "summary": "Grids of point-cloud reconstructions per method across scenes.",
+     "devices": [
+      "qualitative_grid",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "extension",
+     "headline": "The same recipe scales to diverse 3D tasks such as speed, time and multi-image reasoning.",
+     "summary": "Example task panels with questions and answers above a results table.",
+     "devices": [
+      "assertion_title",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "closing",
+     "headline": "Team credits with code and model QR code.",
+     "summary": "Photos of the team with a QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10009845",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Image generation is presented as the foundation of video, robotics and world-model applications.",
+   "takeaway": "A standard causal LLM with a lightweight flow-matching head can generate images autoregressively on continuous tokens at scale.",
+   "topics": [
+    "image generation",
+    "autoregressive models",
+    "continuous tokens",
+    "flow matching",
+    "tokenizer"
+   ],
+   "n_slides": 13,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "NextStep-1 pushes autoregressive image generation with continuous tokens to scale.",
+     "summary": "Title slide with authors and logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "hook",
+     "headline": "Image generation underlies video, robotics and world models, motivating one simple unified model.",
+     "summary": "Build of four application images with red capability labels, ending with the goal of a single unified model.",
+     "devices": [
+      "progressive_build",
+      "assertion_title",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "Diffusion models use continuous tokens but fit LLM infrastructure poorly, while AR models use lossy discrete tokens.",
+     "summary": "A comparison table of diffusion and AR properties, then two mirrored panels with trade-off text, ending with the question of an LLM on continuous tokens.",
+     "devices": [
+      "side_by_side",
+      "keyword_color",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "overview",
+     "headline": "One causal transformer models text with an LM head and continuous image tokens with a patch-wise flow-matching head.",
+     "summary": "Architecture diagram with a design text panel.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "Token-wise normalization keeps latent statistics stable under high CFG.",
+     "summary": "Plots of token statistics drifting at high CFG with failure samples, beside observation and solution text.",
+     "devices": [
+      "problem_solution_pair"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "motivating_evidence",
+     "headline": "Increasing VAE channels improves reconstruction but makes generation collapse.",
+     "summary": "Reconstruction comparison and generation samples for f8d4 and f8d16, with a red-highlighted verdict.",
+     "devices": [
+      "side_by_side",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "method",
+     "headline": "Training the VAE with noise makes the latent space robust and removes generation collapse.",
+     "summary": "Latent histograms for three VAEs, then robustness curves with observation and solution text.",
+     "devices": [
+      "small_multiples",
+      "problem_solution_pair"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "method",
+     "headline": "NextStep-1 is trained in pre-training, annealing, SFT and DPO stages with set hyperparameters and data ratios.",
+     "summary": "A full training-recipe table.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "results",
+     "headline": "NextStep-1 is state of the art among AR models and competes with top diffusion models.",
+     "summary": "Sample image grid, a benchmark table and bullets with scores.",
+     "devices": [
+      "paper_table_paste",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "analysis",
+     "headline": "Generative logic lives in the transformer backbone, not the flow-matching head.",
+     "summary": "Question title with head-size tables and samples, finding and interpretation text, and an underlined verdict.",
+     "devices": [
+      "question_slide",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "closing",
+     "headline": "Title repeated with QR codes to Hugging Face, GitHub, arXiv and WeChat.",
+     "summary": "Closing slide with four QR codes.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  }
+ ]
+}

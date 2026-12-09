@@ -1,0 +1,1757 @@
+{
+ "decks": [
+  {
+   "talk_id": "icml2026-oral-71150",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Opens with a video of an RL agent whose actions oscillate, framed as a hardware and safety risk.",
+   "takeaway": "Policy oscillation in actor-critic RL originates in the critic's wavy Q-landscape, so smoothing the Q-gradient field while preserving action-direction concavity yields smooth policies without regularizing the actor.",
+   "topics": [
+    "reinforcement learning",
+    "actor-critic",
+    "policy smoothness",
+    "continuous control"
+   ],
+   "n_slides": 22,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk locates the cause of policy non-smoothness in the critic's value landscape.",
+     "summary": "Title slide; the speaker states the problem and the claim that it stems from the critic's geometry.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "gap",
+     "headline": "RL-trained agents exhibit action oscillation that becomes a hardware and safety risk on robots.",
+     "summary": "Video of a jittery agent; the speaker says oscillation must be solved to bring RL to the real world.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Policy smoothness can be formalised as the Lipschitz constant of the policy network.",
+     "summary": "RL objectives only maximise return per state; the authors define the policy smoothness problem via a Lipschitz bound, with a jagged action-vs-state plot.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "question",
+     "headline": "The goal is to suppress the policy's Lipschitz constant while keeping near-optimal return.",
+     "summary": "After a short transition clip, a slide states the constrained objective and contrasts the jerky red policy with a smooth blue one.",
+     "devices": [
+      "boxed_formula",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Prior work regularizes the actor's outputs to be spatially or temporally smooth.",
+     "summary": "Two panels show spatial and temporal smoothness regularizers on the actor's output.",
+     "devices": [
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "context",
+     "headline": "In actor-critic, the actor follows the critic's action gradient up the Q-landscape ridge.",
+     "summary": "Video revisits the actor-critic loop; the speaker asks what really causes oscillation and shows the actor climbing the critic's landscape.",
+     "devices": []
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "insight",
+     "headline": "Action oscillation originates from the geometry of the critic's Q-landscape, not from the actor.",
+     "summary": "Central claim slide with a Q-field sketch and critic-actor diagram, then an animation showing a wavy ridge sending neighbouring states to different actions and the need to keep concavity along the action direction.",
+     "devices": [
+      "keyword_color",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "overview",
+     "headline": "PAVE adds three critic losses: two flatten the ridge and one preserves action-direction concavity.",
+     "summary": "Full critic objective with colour-coded loss terms and 3D landscapes before and after each group of losses.",
+     "devices": [
+      "equation_annotation",
+      "before_after",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "method",
+     "headline": "MPR and VFC losses align action gradients across spatially and temporally neighbouring states.",
+     "summary": "Equations for the two gradient-alignment losses with a wavy-to-smooth landscape illustration.",
+     "devices": [
+      "equation_annotation",
+      "before_after"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 13,
+     "role": "method",
+     "headline": "A curvature loss pushes the trace of the action Hessian negative to keep the landscape concave along actions.",
+     "summary": "Explains the negative-definite Hessian ideal, then the trace surrogate estimated with Hutchinson's estimator.",
+     "devices": [
+      "equation_annotation",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "ablation",
+     "headline": "The Hutchinson estimator matches the exact trace within 6% at less than half the compute.",
+     "summary": "Two bar charts compare compute time and trace value of Hutchinson vs exact trace.",
+     "devices": [
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "setup",
+     "headline": "Evaluation uses Gymnasium and MuJoCo tasks against three smoothness baselines, measuring return and smoothness score.",
+     "summary": "Video clip of the tasks while the speaker lists baselines and metrics.",
+     "devices": []
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "analysis",
+     "headline": "PAVE yields the lowest ridge waviness and highest concavity rate of the learned critics.",
+     "summary": "Two tables measure Hessian-based waviness and concavity of trained critics across environments.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "results",
+     "headline": "Without touching the actor, PAVE improves smoothness and even raises return on most tasks.",
+     "summary": "Return/smoothness table across six tasks with green/red cells relative to the base.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "ablation",
+     "headline": "Ridge-smoothing losses alone over-smooth; adding the curvature loss gives the best smoothness and return.",
+     "summary": "Component table adding losses one at a time on two tasks.",
+     "devices": []
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "results",
+     "headline": "PAVE has the largest training overhead but leaves actor inference cost unchanged.",
+     "summary": "Bar chart of relative training time vs baselines.",
+     "devices": []
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "limitations",
+     "headline": "Limitations are training overhead, the approximate objective and the local-concavity assumption.",
+     "summary": "Bullet list of three limitations.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "recap",
+     "headline": "Stabilizing the critic's geometry, rather than the actor's output, makes smooth policies emerge.",
+     "summary": "Conclusion bullets with a cartoon of a jittering car on a bumpy road vs paving the road.",
+     "devices": [
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "closing",
+     "headline": "Thanks and Q&A.",
+     "summary": "Thank-you slide with QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame shown during questions.",
+     "devices": []
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "backup",
+     "headline": "The landscape-analysis tables are revisited to answer a Q&A question on how much the Q-function changes.",
+     "summary": "Speaker returns to the waviness/concavity tables during Q&A.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2026-oral-71160",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "States the application value of graph anomaly detection and that federated GAD is both unstable and slow, then announces the framework.",
+   "takeaway": "MV-FGAD combines federated knowledge learning, multi-view learning and Mahalanobis-distance scoring to make federated graph anomaly detection both effective and efficient.",
+   "topics": [
+    "graph anomaly detection",
+    "federated learning",
+    "graph neural networks",
+    "multi-view learning"
+   ],
+   "n_slides": 15,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "MV-FGAD targets efficient and effective federated graph anomaly detection.",
+     "summary": "Title slide with authors and affiliation.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "contributions",
+     "headline": "The talk introduces an efficient and effective federated GAD framework, MV-FGAD.",
+     "summary": "A one-line announcement slide while the speaker sketches GAD, federation and the stability/efficiency problem.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "signpost",
+     "headline": "The talk covers background, problems, framework, experiments and conclusion.",
+     "summary": "Five-part outline.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Graph anomaly detection finds structural and contextual anomalies, and federated GAD trains across clients without sharing graphs.",
+     "summary": "Two background slides with diagrams of anomaly types and centralized vs federated GAD.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Existing federated GAD methods are unstable across datasets and slow at runtime.",
+     "summary": "Bar charts of detection performance and runtime with a red box marking the weak baselines.",
+     "devices": [
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "overview",
+     "headline": "MV-FGAD has three modules: federated knowledge learning, multi-view learning and MHD-based anomaly scoring.",
+     "summary": "Full framework diagram with legend.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "A refined propagation matrix injects global knowledge to compensate structure lost by graph partitioning.",
+     "summary": "Q1 band, federated knowledge learning diagram and three equations.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 10,
+     "role": "method",
+     "headline": "Three complementary views separate weak anomalies whose scores overlap with normal nodes.",
+     "summary": "Q2 band: overlapping score distributions motivate attribute, structure and weak-anomaly-aware views, with a case study showing separation.",
+     "devices": [
+      "question_slide",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "method",
+     "headline": "Mahalanobis-distance scoring averaged over views pushes anomalies away from the normal distribution.",
+     "summary": "Q3 band with a scatter illustration and two scoring equations.",
+     "devices": [
+      "question_slide",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "results",
+     "headline": "MV-FGAD achieves the best overall AUROC and AUPRC across datasets.",
+     "summary": "Full results table from the paper.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "results",
+     "headline": "MV-FGAD is faster, cheaper to communicate and smaller than federated baselines.",
+     "summary": "Runtime, communication-round and parameter-size charts.",
+     "devices": []
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "results",
+     "headline": "Performance stays stable as the number of clients changes.",
+     "summary": "Four line plots over client count.",
+     "devices": []
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "recap",
+     "headline": "MV-FGAD delivers efficient and effective federated GAD via multi-view learning.",
+     "summary": "Title-style summary slide with QR codes for code, paper and related work; poster pointer.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame during questions.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2026-oral-71162",
+   "contribution": "method",
+   "contribution_secondary": "theory",
+   "archetype": "paper_order",
+   "archetype_secondary": "problem_gap_fix",
+   "hook": "A co-authorship example shows why hypergraphs are needed and that hyperedges carry nested semantic hierarchies.",
+   "takeaway": "Decoupling local and global objectives onto high- and low-frequency spectral components resolves the hierarchy-uniformity conflict in hypergraph contrastive learning.",
+   "topics": [
+    "hypergraph learning",
+    "contrastive learning",
+    "self-supervised learning",
+    "spectral filtering"
+   ],
+   "n_slides": 23,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "HyperDepth recovers semantic depth in hypergraph contrastive learning.",
+     "summary": "Title slide with institutions.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "signpost",
+     "headline": "The talk covers motivation, framework, theory, experiments and conclusion.",
+     "summary": "Outline slide.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Hypergraphs capture group relations, and hyperedges carry multi-level semantic hierarchies.",
+     "summary": "Co-authorship example contrasted as graph vs hypergraph, then the same example decomposed into nested interest levels.",
+     "devices": [
+      "running_example",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 8,
+     "role": "gap",
+     "headline": "InfoNCE's indiscriminate uniformity force flattens the semantic hierarchy, a hierarchy-uniformity conflict.",
+     "summary": "Alignment/uniformity decomposition of InfoNCE, then a build revealing the consequence, the named conflict and semantic flattening, ending with the guiding question.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "contributions",
+     "headline": "Contributions: the HyperDepth framework, a theoretical equilibrium guarantee, and wins over 17 baselines on 15 datasets.",
+     "summary": "Checked list of three contributions.",
+     "devices": [
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "overview",
+     "headline": "HyperDepth works in three steps: spectral filtering, dual-branch geometric alignment and joint optimization.",
+     "summary": "Full framework figure with a numbered step list.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "method",
+     "headline": "Local uniqueness and global structure live in different spectral bands, separated by Chebyshev filters and an adaptive gate.",
+     "summary": "Step 1 slide with highlighted encoder region and filter/gating equations.",
+     "devices": [
+      "assertion_title",
+      "zoom_inset"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "method",
+     "headline": "A learnable prototype tree anchors nodes to semantic paths via a geometric energy.",
+     "summary": "Step 2 global branch: energy with instance-leaf and path-coherence terms.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 14,
+     "role": "method",
+     "headline": "Path perturbation creates hard negatives and periodic EM-style rectification keeps prototypes on the data.",
+     "summary": "Two optimization slides for the global branch: one-level prototype replacement and centroid updates.",
+     "devices": [
+      "zoom_inset"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "method",
+     "headline": "The uniformity push is confined to a separate projection space so the semantic tree is not flattened.",
+     "summary": "Local contrastive branch with separate projection head.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "method",
+     "headline": "The total loss sums local and global terms that act on complementary subspaces.",
+     "summary": "Step 3 joint objective with diagram.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "theory",
+     "headline": "Theorem 1: gradients of the local and global losses act on orthogonal spectral components.",
+     "summary": "Theorem statement with gradient decomposition.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "theory",
+     "headline": "Theorem 2: an equilibrium embedding exists that maximises discrimination while preserving hierarchy.",
+     "summary": "Theorem statement with bullet interpretation.",
+     "devices": []
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "setup",
+     "headline": "Evaluation covers 15 homophilic and heterophilic hypergraph datasets and 17 baselines.",
+     "summary": "Dataset statistics tables and baseline list.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "results",
+     "headline": "HyperDepth has the best average rank on homophilic datasets, often beating supervised models.",
+     "summary": "Large results table.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "results",
+     "headline": "HyperDepth stays robust on heterophilic datasets.",
+     "summary": "Results table for heterophilic data.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "analysis",
+     "headline": "Only the full objective yields a tree-like prototype layout that is both hierarchical and discriminative.",
+     "summary": "Three embedding visualisations (global only, local only, full) with cross/check callouts.",
+     "devices": [
+      "small_multiples",
+      "failure_gallery",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "ablation",
+     "headline": "Removing either filter or either loss lowers accuracy.",
+     "summary": "Ablation table over all datasets.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "recap",
+     "headline": "The conflict is identified and resolved by complementary spectral objectives that reach equilibrium embeddings.",
+     "summary": "Three icon bullets summarising contributions.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "closing",
+     "headline": "Contact details and lab QR code.",
+     "summary": "Lab description, QR code and thanks.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame during questions.",
+     "devices": []
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "backup",
+     "headline": "The joint-optimization slide is revisited to answer a Q&A question on the losses.",
+     "summary": "Step 3 slide shown again during Q&A.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2026-oral-71165",
+   "contribution": "system",
+   "contribution_secondary": "benchmark_dataset",
+   "archetype": "artifact_tour",
+   "hook": "A short video shows the system turning a raw video into 3D detections.",
+   "takeaway": "An automatic geometry-perception-refinement pipeline turns raw video into 3D spatial annotations that beat manual labels and improve VLM 3D grounding and spatial QA.",
+   "topics": [
+    "3d scene understanding",
+    "spatial intelligence",
+    "data curation",
+    "vision-language models"
+   ],
+   "n_slides": 17,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Holi-Spatial turns raw video into scenes, detections and spatial QA assets.",
+     "summary": "Dark title slide with logo and authors.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "hook",
+     "headline": "The system automatically converts a raw video into accurate 3D detection assets.",
+     "summary": "Teaser video clip.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Human labeling is the bottleneck for spatial intelligence; an automated pass recovers far more objects and classes.",
+     "summary": "Two text panels and a bar chart comparing official ScanNet labels with Holi-Spatial counts.",
+     "devices": [
+      "assertion_title",
+      "side_by_side",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "overview",
+     "headline": "Three stages, geometry, perception and refinement, turn video into 3D assets.",
+     "summary": "Pipeline map with three numbered stage descriptions.",
+     "devices": [
+      "assertion_title",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "method",
+     "headline": "Depth, normal and multi-view supervision recover stable geometry from video.",
+     "summary": "Stage 1 slide with mini pipeline map and reconstruction view.",
+     "devices": [
+      "recurring_motif",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "method",
+     "headline": "VLM-proposed names and SAM3 masks are lifted into 3D using rendered depth.",
+     "summary": "Stage 2 slide with image strip from keyframe to 3D instances.",
+     "devices": [
+      "recurring_motif",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "Multi-view merging, mask verification and captioning yield clean training signals.",
+     "summary": "Stage 3 slide with three columns: merge, verify, caption/QA.",
+     "devices": [
+      "recurring_motif",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "The curated dataset contains 4M+ annotations and 1.2M spatial QA pairs.",
+     "summary": "Row of large statistics, word cloud and distribution donuts.",
+     "devices": [
+      "big_number",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "results",
+     "headline": "Multi-view cues improve depth F1 over prior methods.",
+     "summary": "Depth image rows plus metric bars.",
+     "devices": [
+      "assertion_title",
+      "qualitative_grid"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "qualitative",
+     "headline": "Generated masks refine the official ScanNet labels.",
+     "summary": "Grid of segmentation outputs vs official GT and baselines.",
+     "devices": [
+      "qualitative_grid",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "results",
+     "headline": "Holi-Spatial localizes objects with tighter 3D boxes than 3D-VLM baselines.",
+     "summary": "Box renderings per method with AP bars.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "demo",
+     "headline": "The pipeline produces accurate geometry and 3D boxes on a scene.",
+     "summary": "Demo video clip.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "results",
+     "headline": "Fine-tuning Qwen3-VL on Holi-Spatial data improves 3D grounding.",
+     "summary": "Example images and table with highlighted Ours rows.",
+     "devices": [
+      "table_highlight",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "results",
+     "headline": "Holi-Spatial data gives the largest gains on metric spatial reasoning benchmarks.",
+     "summary": "Spatial QA benchmark table with highlighted rows.",
+     "devices": [
+      "table_highlight",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "qualitative",
+     "headline": "Generated QA spans camera, object and metric relations.",
+     "summary": "Grid of QA examples with question-family list.",
+     "devices": [
+      "qualitative_grid"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "extension",
+     "headline": "The pipeline extends from 3D to 4D long-horizon object tracking.",
+     "summary": "Video of 4D tracking work done with a partner company.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "closing",
+     "headline": "Thanks and project page.",
+     "summary": "Thank-you slide with QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2026-oral-71175",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "archetype_secondary": "diagnosis_then_fix",
+   "hook": "Motivates MLLM hallucinations as a safety hazard in high-stakes domains.",
+   "takeaway": "Forcing the model to list objects first breaks false consistency, and a vMF mean-resultant-length metric gives stable black-box hallucination detection with few samples.",
+   "topics": [
+    "multimodal llm",
+    "hallucination detection",
+    "uncertainty estimation",
+    "black-box methods"
+   ],
+   "n_slides": 15,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "DOUBT detects hallucinations in MLLMs via object-level decoupling and vMF trustworthiness.",
+     "summary": "Title slide with GitHub link.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "MLLMs hallucinate because vision lags language, a hazard in medicine and driving.",
+     "summary": "Background bullets with two hallucinated-response examples.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Internal-signal, external-knowledge and consistency-based detectors each have a weakness.",
+     "summary": "Three columns of paradigms with pros and cons.",
+     "devices": [
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "motivating_evidence",
+     "headline": "Models can repeat the same wrong answer, but listing objects first diversifies answers and exposes uncertainty.",
+     "summary": "Strawberry-yogurt example: direct samples all wrong-but-consistent vs object-guided samples.",
+     "devices": [
+      "annotated_image",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "motivating_evidence",
+     "headline": "Semantic entropy is unstable at small sample sizes while mean resultant length stays stable.",
+     "summary": "Bar chart of accuracy vs K for the two metrics.",
+     "devices": []
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "overview",
+     "headline": "DOUBT is a training-free black-box pipeline combining direct and object-guided samples scored by a vMF metric.",
+     "summary": "Full pipeline figure with a two-component summary.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "A two-stage object-listing then bridging prompt breaks false text-level consistency.",
+     "summary": "Prompts shown on the same strawberry-yogurt example.",
+     "devices": [
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "Answers embedded on a hypersphere are scored by mean resultant length as trustworthiness.",
+     "summary": "Sphere illustration of concentrated vs scattered answers with key idea bullets.",
+     "devices": [
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "results",
+     "headline": "DOUBT has top average accuracy across 10 MLLMs and four benchmarks.",
+     "summary": "Large paper table with a conclusion column.",
+     "devices": [
+      "paper_table_paste",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "ablation",
+     "headline": "Removing either the object decoupling or the vMF metric lowers accuracy.",
+     "summary": "Ablation table with conclusion bullets.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "ablation",
+     "headline": "Performance depends on sampling temperature and top-p, saturates at K=10, and latency stays practical.",
+     "summary": "Sensitivity plots and cost table with conclusion text.",
+     "devices": []
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "example",
+     "headline": "A case study shows object grounding turning 'I don't know' answers into the correct identity, flagging the original as unreliable.",
+     "summary": "Walk-through of one example comparing direct and OUB answer sets.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "results",
+     "headline": "DOUBT recovers about 39% of perfectly consistent hard-case hallucinations.",
+     "summary": "Recovery table per model with two callouts.",
+     "devices": [
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "recap",
+     "headline": "Object-level decoupling, a model-agnostic vMF metric and broad validation are the contributions.",
+     "summary": "Three-bullet conclusion.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "closing",
+     "headline": "Thanks for listening.",
+     "summary": "Thank-you slide with university logo.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2026-oral-71187",
+   "contribution": "position",
+   "archetype": "position_argument",
+   "archetype_secondary": "example_driven",
+   "hook": "An audience quiz asking 'Is this image real or AI-generated?' on the puffer-jacket pope and the Pentagon explosion.",
+   "takeaway": "For AI-generated non-consensual intimate imagery the harm is to the subject, so consent matters more than authenticity and deepfake research should be realigned accordingly.",
+   "topics": [
+    "deepfakes",
+    "ai safety",
+    "non-consensual intimate imagery",
+    "image generation",
+    "ai ethics"
+   ],
+   "n_slides": 17,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Deepfake research is misaligned with AI-generated non-consensual intimate imagery.",
+     "summary": "Title slide noting an outstanding position paper honorable mention.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 5,
+     "role": "hook",
+     "headline": "Authenticity checking matters for images like the Pentagon explosion that cause panic.",
+     "summary": "Two real-or-AI quizzes with reveal slides; the speaker links misinformation to authenticity research.",
+     "devices": [
+      "question_slide",
+      "recurring_motif",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 11,
+     "role": "example",
+     "headline": "A real nude image can be consensual or harmful, so real does not mean safe.",
+     "summary": "A third quiz on synthetic nude images, then a build listing OK and harmful real-image scenarios ending in 'Real != Safe'.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 15,
+     "role": "example",
+     "headline": "An AI-generated nude can be fine or harmful depending on whether the depicted person consented.",
+     "summary": "Build listing OK, maybe-OK and harmful AI-generated scenarios.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 17,
+     "role": "context",
+     "headline": "AIG-NCII is imagery of a real person edited or generated without consent.",
+     "summary": "Definition slide, then emphasis on non-consensual.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 21,
+     "role": "context",
+     "headline": "Nudify tools have proliferated and track the field's progress from GANs to diffusion and LoRA.",
+     "summary": "News headlines, then a build of the technical lineage of nudify applications.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "context",
+     "headline": "More than half of image requests to Grok were for AIG-NCII.",
+     "summary": "Single statistic with source.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 24,
+     "role": "insight",
+     "headline": "Authenticity resolves viewer-centric harms, but AIG-NCII is a subject-centric harm.",
+     "summary": "Pentagon image under 'Authenticity matters' joined by the nude example under 'Consent > Authenticity'.",
+     "devices": [
+      "side_by_side",
+      "bookend",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 27,
+     "role": "insight",
+     "headline": "For subject-centric harms, consent matters more than authenticity.",
+     "summary": "Build of the real vs AI-generated scenario table, with boxes grouping rows by with and without consent.",
+     "devices": [
+      "progressive_build",
+      "table_highlight",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 31,
+     "role": "recap",
+     "headline": "Researchers should ask about consent, build proactive defenses, recognise model-side limits and work with experts.",
+     "summary": "Four slides under 'Realigning our research agenda', one recommendation each.",
+     "devices": [
+      "recurring_motif",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 32,
+     "role": "recap",
+     "headline": "Problem, what to do and a link to the paper.",
+     "summary": "Summary slide with problem and recommendation columns and QR code.",
+     "devices": [
+      "qr_link",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 33,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame during questions.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2026-oral-71190",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Asks why privacy matters in video anomaly detection deployed for surveillance.",
+   "takeaway": "Orthogonal subspace projection removes nuisance and privacy-sensitive directions from VAD features while preserving anomaly detection performance.",
+   "topics": [
+    "video anomaly detection",
+    "privacy",
+    "representation learning",
+    "surveillance"
+   ],
+   "n_slides": 8,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Privacy-aware video anomaly detection through orthogonal subspace projection.",
+     "summary": "Title slide with affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Existing VAD models encode identity and appearance that are unnecessary, and face blurring does not stop feature-level leakage.",
+     "summary": "Motivation slides: deployment contexts, the research question, a keep/remove table and the limits of face blurring, ending with the idea to remove privacy at feature level.",
+     "devices": [
+      "question_slide",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "method",
+     "headline": "OPL removes nuisance directions and guided OPL suppresses facial information using weak face-presence supervision.",
+     "summary": "Architecture diagram with bullets for OPL, G-OPL and advantages.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "analysis",
+     "headline": "OPL disperses scene clusters while G-OPL collapses facial information yet keeps anomaly-relevant features.",
+     "summary": "Four feature-embedding plots with a two-column observation table.",
+     "devices": [
+      "small_multiples",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "results",
+     "headline": "Adding OPL or G-OPL keeps or improves detection by anomaly type and scenario on MSAD.",
+     "summary": "Two full per-type and per-scenario tables.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "results",
+     "headline": "OPL and G-OPL reduce privacy leakage more than masking, DP, bottleneck or adversarial baselines while keeping AUC.",
+     "summary": "Privacy metric definitions and a comparison table against privacy-preserving strategies.",
+     "devices": []
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "recap",
+     "headline": "OPL and G-OPL, a privacy evaluation protocol and extensive experiments are the contributions.",
+     "summary": "Embedding plots with three contribution groups.",
+     "devices": [
+      "text_slide"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2023-oral-73737",
+   "contribution": "benchmark_dataset",
+   "archetype": "artifact_tour",
+   "hook": "Defines black-box optimization and its applications such as protein docking and hyperparameter tuning.",
+   "takeaway": "MetaBox provides a template, automated workflow, 300+ test problems, a baseline library and new metrics for evaluating meta-black-box optimization with RL.",
+   "topics": [
+    "black-box optimization",
+    "meta-learning",
+    "reinforcement learning",
+    "benchmark"
+   ],
+   "n_slides": 20,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "MetaBox is a benchmark platform for meta-black-box optimization with RL.",
+     "summary": "Title slide.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Black-box optimization queries an objective without gradients and is used in protein docking, HPO and neuroevolution.",
+     "summary": "BBO loop diagram and three application illustrations.",
+     "devices": []
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Traditional BBO optimizers rely on hand-crafted exploration-exploitation designs.",
+     "summary": "BBO diagram repeated with a list of traditional optimizers and their drawback.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "context",
+     "headline": "MetaBBO-RL frames optimizer configuration as an MDP, and current methods select operators, parameters or sample distributions.",
+     "summary": "Bi-level formulation diagram, then four approach diagrams with update-rule examples.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "Existing benchmarks lack templates, broad task sets and learning-effectiveness evaluation.",
+     "summary": "Bullet list and comparison table of benchmarks with MetaBox as last row.",
+     "devices": [
+      "field_map"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "overview",
+     "headline": "MetaBox combines templates, automation, testsuites, baselines, visualization and metrics.",
+     "summary": "Blueprint diagram with component labels.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 10,
+     "role": "method",
+     "headline": "A MetaBBO-RL template and one-command train-test-log workflow simplify development.",
+     "summary": "Component callout slide, then class diagram and workflow chart.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "method",
+     "headline": "Over 300 test problems from COCO and Protein-Docking with adjustable difficulty.",
+     "summary": "Component callout slide, then testsuite boxes with instance counts.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "method",
+     "headline": "The baseline library has 11 classic, 7 MetaBBO-RL and 1 MetaBBO-SL baselines.",
+     "summary": "Baseline library boxes.",
+     "devices": []
+    },
+    {
+     "page_start": 14,
+     "page_end": 15,
+     "role": "method",
+     "headline": "Three standardized metrics, AEI, MGD and MTE, measure performance, generalization and transfer.",
+     "summary": "Component callout slide, then metric definitions.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "results",
+     "headline": "Comparison of baselines shows how MetaBBO-RL compares with classic optimizers and how robust it is across suites.",
+     "summary": "Bar charts of AEI per method and suite.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "results",
+     "headline": "Hyper-tuning a MetaBBO-RL approach (LDE) changes its learning and AEI.",
+     "summary": "Learning curves and AEI bars.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "results",
+     "headline": "Generalization and transfer of LDE are measured with MGD and MTE.",
+     "summary": "Heatmap and transfer curves.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "closing",
+     "headline": "MetaBox code and user guides are online.",
+     "summary": "Screenshots of GitHub and docs with QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "recap",
+     "headline": "Contributions, key observations and future improvements of MetaBox.",
+     "summary": "Text slide with contributions, observations and future work.",
+     "devices": [
+      "text_slide"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2023-oral-73742",
+   "contribution": "benchmark_dataset",
+   "archetype": "artifact_tour",
+   "hook": "Climate change is expected to aggravate fire danger in the Mediterranean.",
+   "takeaway": "Mesogeos is a large, harmonized Mediterranean datacube from which ML-ready datasets for many wildfire tasks can be extracted.",
+   "topics": [
+    "wildfire modeling",
+    "earth observation",
+    "spatio-temporal data",
+    "dataset"
+   ],
+   "n_slides": 13,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Mesogeos is a multi-purpose dataset for data-driven wildfire modeling.",
+     "summary": "Title slide.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "hook",
+     "headline": "The Mediterranean is a climate-change hotspot where fire danger will rise.",
+     "summary": "Bullets beside fire-danger projection maps.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Fire drivers interact in complex ways, but large public curated datasets for ML are lacking.",
+     "summary": "Bullets and a diagram of fire drivers.",
+     "devices": []
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Existing fire products and ML datasets are single-objective, small or coarse.",
+     "summary": "Two-column related-work list.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "contributions",
+     "headline": "Mesogeos is a spatio-temporal Mediterranean datacube for extracting ML-ready wildfire datasets.",
+     "summary": "One boxed definition.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "method",
+     "headline": "Mesogeos covers the Mediterranean at 1 km daily from 2006-2022 with 27 variables and 25k fire events.",
+     "summary": "Characteristics and properties bullets with variable maps.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "Sources are preprocessed in parallel chunks into a datacube that feeds task tracks.",
+     "summary": "Pipeline diagram.",
+     "devices": []
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "The cloud-optimized datacube eases retrieval, ML-dataset extraction and extension.",
+     "summary": "Bullets with a datacube illustration.",
+     "devices": []
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "results",
+     "headline": "On next-day danger forecasting, LSTM and Transformer models reach AUPRC about 0.85.",
+     "summary": "Task description, danger map and model table.",
+     "devices": []
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "results",
+     "headline": "Burned-area prediction is hard; adding fire drivers slightly improves performance.",
+     "summary": "Task description, example masks and small table.",
+     "devices": [
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "extension",
+     "headline": "The dataset supports further tasks such as fire size, extremes, susceptibility and self-supervised learning.",
+     "summary": "Six boxes of other tasks.",
+     "devices": []
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "recap",
+     "headline": "Mesogeos is the largest harmonized dataset for data-driven wildfire modeling.",
+     "summary": "Three summary bullets.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "closing",
+     "headline": "Data, code and leaderboard are open; poster details.",
+     "summary": "Links, QR code and poster pointer.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2023-oral-73744",
+   "contribution": "benchmark_dataset",
+   "archetype": "artifact_tour",
+   "hook": "Histopathology is a multimodal domain that could benefit from AI, yet current models fall short.",
+   "takeaway": "Mining educational YouTube videos yields Quilt-1M, a million histopathology image-text pairs whose CLIP-style model beats prior models across many sub-pathologies.",
+   "topics": [
+    "computational pathology",
+    "vision-language models",
+    "dataset curation",
+    "medical imaging"
+   ],
+   "n_slides": 28,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Quilt-1M offers one million image-text pairs for histopathology.",
+     "summary": "Title slide.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Histopathology pairs microscopic images with language and could benefit from AI retrieval and classification.",
+     "summary": "Pathology images with captions, then added retrieval and classification icons.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Multimodal SOTA is driven by 10^9-scale datasets, but histopathology has only 10^3-scale ones.",
+     "summary": "Same diagram shown for LAION and for ARCH with dataset sizes highlighted.",
+     "devices": [
+      "recurring_motif",
+      "keyword_color",
+      "before_after"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "question",
+     "headline": "Can comparative performance be achieved in histopathology without hiring hundreds of pathologists?",
+     "summary": "Diagram with a question-mark dataset size.",
+     "devices": [
+      "question_slide",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "insight",
+     "headline": "YouTube educational videos are a treasure trove of expert-narrated histopathology content.",
+     "summary": "Video clip of YouTube pathology content.",
+     "devices": []
+    },
+    {
+     "page_start": 8,
+     "page_end": 10,
+     "role": "contributions",
+     "headline": "Quilt-1M has 1087 hours, 1M image-text pairs over 18 sub-pathologies and beats SOTA.",
+     "summary": "Build adding headline statistics and the result claim.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "overview",
+     "headline": "The pipeline searches videos, processes text and images, and pairs them into data.",
+     "summary": "Full pipeline diagram.",
+     "devices": []
+    },
+    {
+     "page_start": 12,
+     "page_end": 14,
+     "role": "method",
+     "headline": "Classifiers and heuristics identify relevant histopathology videos among 64,000 searched.",
+     "summary": "Pipeline with the search stage highlighted, then rejected and accepted frame examples and counts.",
+     "devices": [
+      "spotlight_dim",
+      "recurring_motif",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 19,
+     "role": "method",
+     "headline": "ASR errors are flagged against a medical codebook, corrected by an LLM and re-verified.",
+     "summary": "Text stage highlighted, then a build of error extraction, LLM correction and verification on one transcript.",
+     "devices": [
+      "spotlight_dim",
+      "progressive_build",
+      "running_example",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "method",
+     "headline": "An LLM extracts concise medical and ROI text from narration.",
+     "summary": "Few-shot prompt and output example.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "method",
+     "headline": "Stable frames are extracted and deduplicated to obtain representative images.",
+     "summary": "Image stage highlighted with stable/unstable frame examples.",
+     "devices": [
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 23,
+     "role": "method",
+     "headline": "Videos are chunked by histopathology segments and images are paired with text.",
+     "summary": "Pair stage highlighted, then chunking timeline.",
+     "devices": [
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 25,
+     "role": "method",
+     "headline": "The search yields 802K image-text pairs, and each entry has image, medical text, ROI text and metadata.",
+     "summary": "Statistics bullets with highlighted data stage, then a sample entry view.",
+     "devices": [
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 27,
+     "role": "method",
+     "headline": "Sub-pathology distribution mirrors cancer prevalence and UMLS types cover findings and neoplastic processes.",
+     "summary": "Two bar charts characterising the dataset.",
+     "devices": []
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "setup",
+     "headline": "QuiltNet is trained with CLIP-style contrastive pretraining.",
+     "summary": "Contrastive pretraining diagram.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "results",
+     "headline": "QuiltNet beats BiomedCLIP and PLIP in zero-shot classification on 10 of 12 datasets.",
+     "summary": "Grouped bar chart with organ icons.",
+     "devices": [
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "results",
+     "headline": "QuiltNet outperforms baselines in zero-shot cross-modal retrieval.",
+     "summary": "Retrieval table with highlighted QuiltNet rows.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 31,
+     "role": "results",
+     "headline": "QuiltNet linear probes beat baselines on all four datasets even with 1% labels.",
+     "summary": "Full linear-probing table.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 32,
+     "role": "analysis",
+     "headline": "QuiltNet activation maps localize the tissue named in the text better than CLIP.",
+     "summary": "CLIP vs ours activation maps side by side.",
+     "devices": [
+      "side_by_side",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 33,
+     "role": "limitations",
+     "headline": "Classification and ASR errors remain, videos are English-only, and creator privacy is monitored.",
+     "summary": "Bullets on limitations and ethics.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 34,
+     "role": "extension",
+     "headline": "Quilt enables a visual instruction-tuned pathology chatbot, Quilt-LLaVA.",
+     "summary": "Follow-up paper header with example and QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 35,
+     "role": "outlook",
+     "headline": "The pipeline is being extended to nine other medical modalities.",
+     "summary": "Pipeline beside radiology and other modality images.",
+     "devices": []
+    },
+    {
+     "page_start": 36,
+     "page_end": 36,
+     "role": "closing",
+     "headline": "Thanks, team photos, links and poster pointer.",
+     "summary": "Questions slide with team credits and QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 37,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "NeurIPS bumper frame.",
+     "devices": []
+    },
+    {
+     "page_start": 38,
+     "page_end": 38,
+     "role": "backup",
+     "headline": "The UMLS characterization chart is revisited to answer a Q&A question on dataset bias.",
+     "summary": "Characterization slide shown again during Q&A.",
+     "devices": []
+    },
+    {
+     "page_start": 39,
+     "page_end": 39,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "NeurIPS bumper frame.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

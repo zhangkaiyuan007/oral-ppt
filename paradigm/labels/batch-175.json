@@ -1,0 +1,1440 @@
+{
+ "decks": [
+  {
+   "talk_id": "icml2024-oral-35494",
+   "contribution": "method",
+   "contribution_secondary": "theory",
+   "archetype": "paper_order",
+   "hook": "Title slide, then an outline of the talk's sections (Background, Existing Algorithms, Our Algorithm, Convergence Analysis, Experiments, Conclusions).",
+   "takeaway": "HJFBiO solves nonconvex-PL bilevel problems using only first-order information via finite-difference estimators and reaches the optimal gradient complexity.",
+   "topics": [
+    "bilevel optimization",
+    "nonconvex optimization",
+    "polyak-lojasiewicz condition",
+    "hessian-free methods",
+    "convergence analysis"
+   ],
+   "n_slides": 28,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents an optimal Hessian/Jacobian-free method for nonconvex-PL bilevel optimization.",
+     "summary": "Title slide with author, affiliation, ICML logo and a QR code.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "signpost",
+     "headline": "The talk proceeds from background through existing algorithms, the new algorithm, convergence analysis and experiments.",
+     "summary": "Bulleted outline of six sections.",
+     "devices": [
+      "agenda_progress",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Bilevel optimization nests a lower-level problem inside an upper-level one, as in hyperparameter learning.",
+     "summary": "Generic bilevel formulation with upper/lower level labelled, then hyperparameter learning written as a bilevel problem.",
+     "devices": [
+      "annotated_image",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "context",
+     "headline": "When the lower level is strongly convex, the hypergradient has a closed form that approximate gradient algorithms exploit.",
+     "summary": "Closed-form hypergradient and its approximation, then the approximated gradient algorithm box.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "context",
+     "headline": "When the lower level is not strongly convex, the bilevel problem can be rewritten as a single-level constrained problem and solved by penalty methods.",
+     "summary": "Equivalence between bilevel and single-level constrained optimization, then a penalized gradient algorithm with the penalty parameter marked.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "context",
+     "headline": "The talk targets bilevel problems that are nonconvex in both variables at the upper level and nonconvex-PL at the lower level.",
+     "summary": "Problem statement with callouts labelling the nonconvexity and PL assumptions.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "gap",
+     "headline": "Existing penalty and Lagrangian methods for nonconvex-PL bilevel problems suffer from high gradient complexity.",
+     "summary": "Single-level constrained formulation with a list of existing methods (BOME, V-PBGD, Prox-F2BA, SLM).",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 13,
+     "role": "context",
+     "headline": "The authors' earlier MGBiO method solves the nonconvex-PL problem directly under a mild positive-definiteness assumption and a projected approximate hypergradient.",
+     "summary": "Direct formulation, the assumptions marked 'reasonable mild' with a supporting lemma, and the projected hypergradient approximation.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "gap",
+     "headline": "MGBiO requires computing expensive Hessian/Jacobian matrices and their inverses at each iteration.",
+     "summary": "Pasted MGBiO algorithm and complexity table with a callout and sad-face icon stating the cost.",
+     "devices": [
+      "paper_table_paste",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "contributions",
+     "headline": "The paper proposes HJFBiO, an optimal Hessian/Jacobian-free method that directly solves the nonconvex-PL bilevel problem.",
+     "summary": "Statement of the proposed method with the problem formulation annotated.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 17,
+     "role": "method",
+     "headline": "The hypergradient is reformulated so that an auxiliary variable solves a quadratic program, but the iteration still costs O(p^2+pd).",
+     "summary": "Approximation and equivalence of the hypergradient, then the iteration scheme with a sad face marking its computational complexity.",
+     "devices": [
+      "equation_annotation",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 19,
+     "role": "method",
+     "headline": "Two finite-difference estimators and a new projection operator replace the Jacobian- and Hessian-vector products.",
+     "summary": "Definition of the Jacobian-vector finite-difference estimator and projection operator, then the Hessian-vector estimator, each with an arrow to the quantity it approximates.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "method",
+     "headline": "With the estimators, HJFBiO updates use only first-order information at O(p+d) cost per iteration.",
+     "summary": "Final HJFBiO iterations with a smiling face and the reduced computational complexity.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "signpost",
+     "headline": "The talk moves to the convergence analysis.",
+     "summary": "Outline slide with the current section highlighted and others greyed.",
+     "devices": [
+      "agenda_progress",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 24,
+     "role": "theory",
+     "headline": "HJFBiO attains O(eps^-1) gradient complexity, matching the lower bound for finding stationary points under Lipschitz gradients.",
+     "summary": "Pasted complexity comparison table, a diagram of known lower bounds, then the table with the HJFBiO row highlighted as optimal.",
+     "devices": [
+      "paper_table_paste",
+      "table_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "setup",
+     "headline": "The first experiment is a bilevel Polyak-Lojasiewicz game.",
+     "summary": "Problem definition and data-generation details pasted as text.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "results",
+     "headline": "HJFBiO reaches the lowest gradient norm on the PL game for d=100 and d=200.",
+     "summary": "Two convergence plots pasted from the paper with captions.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "setup",
+     "headline": "The second experiment is hyper-representation learning on matrix sensing.",
+     "summary": "Task description and objective pasted as text.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "results",
+     "headline": "HJFBiO reaches lower loss than the baselines on hyper-representation learning.",
+     "summary": "Two loss curves pasted from the paper with captions.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICML bumper frame.",
+     "devices": []
+    },
+    {
+     "page_start": 30,
+     "page_end": 33,
+     "role": "backup",
+     "headline": "Earlier background and assumption slides are revisited during Q&A about the lower-level assumption.",
+     "summary": "Slides on penalty methods, problem statement and assumptions shown again while answering a question.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2024-oral-35495",
+   "contribution": "position",
+   "archetype": "position_argument",
+   "hook": "The 'dream of every roboticist': an automatic behavior generator that turns a spoken task request into a robot controller using only time and compute.",
+   "takeaway": "The RL community should prioritize automating environment shaping, develop RL that needs less shaping, and benchmark on unshaped environments.",
+   "topics": [
+    "reinforcement learning",
+    "robotics",
+    "environment shaping",
+    "reward design",
+    "llm code generation"
+   ],
+   "n_slides": 27,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 2,
+     "role": "title",
+     "headline": "The position is that automatic environment shaping is the next frontier in RL.",
+     "summary": "Title with author photos and logos; the next click fades it and adds 'We all work on Robotics!'.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 6,
+     "role": "hook",
+     "headline": "Every roboticist dreams of an automatic behavior generator that turns a task request into a controller with time and compute but no human effort.",
+     "summary": "Diagram of a magic-hat behavior generator with time/compute/human-effort icons, repeated with illustrated household tasks (ginger, dishwasher, boxes).",
+     "devices": [
+      "metaphor_figure",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "context",
+     "headline": "RL is promised as that automatic behavior generator.",
+     "summary": "'Too good to be true?' band under the diagram, then the hat replaced by a Reinforcement Learning box.",
+     "devices": [
+      "question_slide",
+      "diagram_morph",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "gap",
+     "headline": "In reality RL is not a general-purpose automated solver for any MDP.",
+     "summary": "Images of RL robotics results with the quote that RL is a general-purpose solver, struck out by 'Not necessarily True.'",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 18,
+     "role": "gap",
+     "headline": "Making RL work requires humans to shape the environment (reward, action, observation, reset, curriculum) in a manual 'graduate student descent' loop.",
+     "summary": "The diagram grows into a loop of environment shaping, RL and behavior evaluation; human effort is highlighted, reward shaping and other shaping types pop up, a cartoon grad student refuses, and the loop is named graduate student descent.",
+     "devices": [
+      "diagram_morph",
+      "spotlight_dim",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 22,
+     "role": "contributions",
+     "headline": "The authors argue the community should automate environment shaping, build RL that needs less of it, and benchmark on unshaped environments.",
+     "summary": "'We argue that' list built up one item per click under the dimmed loop diagram.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 24,
+     "role": "context",
+     "headline": "Standard RL benchmarks such as IsaacGymEnvs rely on environment shaping.",
+     "summary": "IsaacGymEnvs repository card and a collage of its tasks.",
+     "devices": []
+    },
+    {
+     "page_start": 25,
+     "page_end": 29,
+     "role": "example",
+     "headline": "Action space shaping inserts a task-specific shaper of scalers, filters and PD controllers between policy and actuators, adding many knobs to tune.",
+     "summary": "Code and block diagram of the action-space shaper, contrasting unshaped and shaped code, then expanding the shaper into its components.",
+     "devices": [
+      "running_example",
+      "side_by_side",
+      "zoom_inset"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "motivating_evidence",
+     "headline": "PPO cannot solve most tasks without action space shaping.",
+     "summary": "Same diagram with tables showing reward drops when the action space is unshaped, the relevant row highlighted.",
+     "devices": [
+      "table_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 33,
+     "role": "example",
+     "headline": "Observation space shaping hand-picks and scales oracle state terms for each task.",
+     "summary": "Observation shaper diagram with unshaped and shaped observation code side by side.",
+     "devices": [
+      "running_example",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 34,
+     "role": "motivating_evidence",
+     "headline": "PPO cannot solve most tasks without observation space shaping.",
+     "summary": "Tables of reward drops with the unshaped-observation row highlighted.",
+     "devices": [
+      "table_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 36,
+     "role": "motivating_evidence",
+     "headline": "Terminal-condition, reset-strategy and curriculum shaping also strongly affect RL performance.",
+     "summary": "List of further shaping types with a full table of reward changes and a pointer to the paper; followed by an empty title page.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 40,
+     "role": "insight",
+     "headline": "Environment shaping can be parametrized as code, turning its optimization into an LLM code-generation problem.",
+     "summary": "Question 'How should we parametrize shapers?' over stacked code, coefficients highlighted, then a prompt-to-LLM diagram labelling shaping as code generation.",
+     "devices": [
+      "question_slide",
+      "annotated_image",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 41,
+     "page_end": 41,
+     "role": "context",
+     "headline": "Eureka already showed LLMs can design rewards automatically.",
+     "summary": "Eureka pipeline figure with citation.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 42,
+     "page_end": 44,
+     "role": "motivating_evidence",
+     "headline": "LLM automation matches human design for single shaping components but fails when reward, observation and action are shaped jointly.",
+     "summary": "Question about extending LLM automation, then a table revealed row group by row group comparing Eureka-style automation with human design.",
+     "devices": [
+      "question_slide",
+      "progressive_build",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 45,
+     "page_end": 46,
+     "role": "gap",
+     "headline": "Shaping the whole environment needs joint optimization over a non-convex landscape, and sequential optimization gets stuck in local optima.",
+     "summary": "Tree of shaping choices coloured by reward with sequential optimization marked as leading to local optima, then dimmed with 'Still a long way to go!'.",
+     "devices": [
+      "spotlight_dim",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 47,
+     "page_end": 47,
+     "role": "recap",
+     "headline": "The community should automate environment shaping, improve RL algorithms, and benchmark on unshaped environments, supported by the EnvCoderBench release.",
+     "summary": "The 'we argued that' list restated with an EnvCoderBench box and QR code.",
+     "devices": [
+      "qr_link",
+      "checklist_callback"
+     ]
+    },
+    {
+     "page_start": 48,
+     "page_end": 48,
+     "role": "signpost",
+     "headline": "The talk turns to opposing positions.",
+     "summary": "Black divider titled 'Opposing Positions'.",
+     "devices": []
+    },
+    {
+     "page_start": 49,
+     "page_end": 52,
+     "role": "limitations",
+     "headline": "A counter-position holds that teleoperation and imitation-learned robotic foundation models, not RL, will be the behavior generator.",
+     "summary": "The dream diagram returns with a doubtful listener, then videos of teleoperation efforts, then the RL box struck out and replaced by a robotic foundation model.",
+     "devices": [
+      "recurring_motif",
+      "video_grid",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 53,
+     "page_end": 53,
+     "role": "outlook",
+     "headline": "Easier-to-use RL can generate super-human behaviors and data for foundation models, starting a virtuous data cycle for embodied intelligence.",
+     "summary": "Text slide with highlighted key phrases.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 54,
+     "page_end": 54,
+     "role": "closing",
+     "headline": "The title returns with a QR code to the paper.",
+     "summary": "Title slide repeated with a QR code.",
+     "devices": [
+      "qr_link",
+      "bookend"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2024-oral-35497",
+   "contribution": "benchmark_dataset",
+   "archetype": "question_driven",
+   "hook": "Multiple-choice benchmarks are easy to score, but free-form multimodal queries are hard to evaluate even with a golden answer.",
+   "takeaway": "MLLMs align with human judges in pairwise comparison but fall short in scoring and batch ranking, and they show inconsistency, biases and hallucinations as judges.",
+   "topics": [
+    "multimodal llms",
+    "llm-as-a-judge",
+    "benchmark",
+    "human preference",
+    "evaluation"
+   ],
+   "n_slides": 33,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "MLLM-as-a-Judge assesses multimodal LLMs as judges with a vision-language benchmark.",
+     "summary": "Title, authors and institution logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "signpost",
+     "headline": "The talk starts with motivation.",
+     "summary": "Divider slide 'Motivation'.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Free-form multimodal queries are common but hard to assess, unlike multiple-choice benchmarks.",
+     "summary": "Two MMMU examples shown as screenshots with a bullet on the difficulty.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Prior work uses LLMs or MLLMs as judges without examining whether that judging is reliable.",
+     "summary": "Screenshots of MLLM-Bench and MM-Vet evaluation pages.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Human preference in free-form QA goes beyond accuracy, so correctness alone cannot rank answers.",
+     "summary": "An image question with four correct answers of different styles.",
+     "devices": []
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Human preference judgments are labor-intensive and inconsistent across annotators.",
+     "summary": "Agreement plots from an external report and from the authors' annotation.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "question",
+     "headline": "The work asks whether MLLMs can serve as judges in the multimodal domain and whether their judgments align with human preference.",
+     "summary": "Slide listing the two research questions.",
+     "devices": [
+      "question_slide",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "signpost",
+     "headline": "Q1 covers the overall framework of MLLM-as-a-Judge.",
+     "summary": "Divider slide naming Q1.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "overview",
+     "headline": "The benchmark collects image-instruction pairs, gathers MLLM responses, and compares MLLM judgments with human annotation.",
+     "summary": "Three-step pipeline figure from the paper.",
+     "devices": [
+      "paper_figure_paste",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "A judge MLLM receives the instruction, image and one or more responses and outputs a judgment.",
+     "summary": "Input/output formulation with the judging prompt template.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "method",
+     "headline": "Judging is tested in three settings: score evaluation, pair comparison and batch ranking.",
+     "summary": "Bullets for each setting with highlighted names and a small figure of the three formats.",
+     "devices": [
+      "section_tag",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "signpost",
+     "headline": "Q2 asks how current MLLMs perform on judging tasks.",
+     "summary": "Divider slide with the Q2 question.",
+     "devices": [
+      "section_tag",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "setup",
+     "headline": "Each setting uses its own metric, 11 MLLMs are evaluated, and models use an analyze-then-judge prompt.",
+     "summary": "Bullets on metrics, models and prompt design with model logos.",
+     "devices": [
+      "section_tag",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "results",
+     "headline": "GPT-4V outperforms other MLLMs across all three settings, with Gemini slightly better on some batch-ranking subsets.",
+     "summary": "Three radar charts, one per setting.",
+     "devices": [
+      "section_tag",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "results",
+     "headline": "Human annotators agree more with MLLM judgments in the pairwise setting than in batch ranking.",
+     "summary": "Agreement table with the key settings highlighted in the bullet.",
+     "devices": [
+      "section_tag",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "signpost",
+     "headline": "Q3 covers notable findings in the MLLM-as-a-Judge process.",
+     "summary": "Divider slide naming Q3.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "signpost",
+     "headline": "The findings cover judging consistency, three biases, and hallucination.",
+     "summary": "List of the problems discussed in the section.",
+     "devices": [
+      "section_tag",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "results",
+     "headline": "GPT-4V and Gemini both show low consistency across repeated judging runs.",
+     "summary": "Stacked bar chart of consistency across the three settings.",
+     "devices": [
+      "section_tag",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "results",
+     "headline": "Multi-step chain-of-thought prompting does not improve judging performance.",
+     "summary": "Assertion title over a pasted results table comparing with and without CoT.",
+     "devices": [
+      "section_tag",
+      "assertion_title",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "results",
+     "headline": "GPT-4V and Gemini show a slight egocentric bias toward their own responses.",
+     "summary": "Grid of score histograms per judge.",
+     "devices": [
+      "section_tag",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "results",
+     "headline": "Judge MLLMs favor responses in specific positions.",
+     "summary": "Density plots of pair-comparison and scoring outcomes per model.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 23,
+     "role": "results",
+     "headline": "GPT-4V and Gemini assign higher scores to longer responses, with GPT-4V's length preference strongest in pair comparison.",
+     "summary": "Bar charts of verbosity bias, then violin plots of response length by score and preference.",
+     "devices": [
+      "section_tag",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "results",
+     "headline": "Within the LLaVA-1.6 family, the largest model judges better on math and chart tasks.",
+     "summary": "Radar charts comparing LLaVA sizes per setting.",
+     "devices": [
+      "section_tag",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "results",
+     "headline": "Hallucinations are most frequent in batch ranking and are mitigated by multi-step CoT with image descriptions.",
+     "summary": "Bullets with a small table of hallucination rates by setting.",
+     "devices": [
+      "section_tag",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "setup",
+     "headline": "Text-only LLMs are tested as judges using GPT-4V image captions in place of images.",
+     "summary": "Bullets on caption model, judge models and settings.",
+     "devices": [
+      "section_tag",
+      "question_slide",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "results",
+     "headline": "LLM judging with captions varies by model: stronger models benefit, some decline.",
+     "summary": "Table of LLM and MLLM judges with and without vision.",
+     "devices": [
+      "section_tag",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "signpost",
+     "headline": "Q4 covers future directions and follow-up works.",
+     "summary": "Divider slide naming Q4.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "outlook",
+     "headline": "Multimodal RLHF, scaling judge backbones, preference alignment and new modalities are promising directions.",
+     "summary": "Bulleted list of future directions.",
+     "devices": [
+      "section_tag",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "outlook",
+     "headline": "Follow-up works extend MLLM-as-a-Judge to diffusion reward models and related areas.",
+     "summary": "Collage of title blocks of follow-up papers.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 31,
+     "role": "signpost",
+     "headline": "The talk closes with take-aways.",
+     "summary": "Divider slide 'Take-Aways'.",
+     "devices": []
+    },
+    {
+     "page_start": 32,
+     "page_end": 32,
+     "role": "recap",
+     "headline": "MLLMs judge well in pair comparison but need improvement in scoring and batch ranking; GPT-4V leads, and all show hallucination, bias and inconsistency.",
+     "summary": "Checked list of take-aways with highlighted key terms.",
+     "devices": [
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 33,
+     "role": "closing",
+     "headline": "The speaker thanks the audience and the team.",
+     "summary": "Thanks slide with contact QR code and team photos.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 34,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame with Q&A speech.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2024-oral-35498",
+   "contribution": "empirical_study",
+   "contribution_secondary": "method",
+   "archetype": "empirical_study",
+   "archetype_secondary": "question_driven",
+   "hook": "Folklore from Reddit, Twitter and CS231n that deep networks do better when regression is recast as classification.",
+   "takeaway": "Training value functions with a classification (HL-Gauss cross-entropy) loss instead of MSE regression lets deep RL scale with network capacity across domains.",
+   "topics": [
+    "deep reinforcement learning",
+    "value functions",
+    "classification loss",
+    "scaling",
+    "distributional rl"
+   ],
+   "n_slides": 24,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Training value functions via classification makes deep RL scalable.",
+     "summary": "Title slide with authors and lab logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "signpost",
+     "headline": "Deep learning and regression do not get along.",
+     "summary": "Divider slide 'Deep Learning (broken heart) Regression'.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 5,
+     "role": "hook",
+     "headline": "Practitioners have long noticed that recasting regression as classification works better, without a clear explanation.",
+     "summary": "Screenshots of a Reddit thread, a tweet and the CS231n advice to discretize outputs.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "signpost",
+     "headline": "RL already loves classification.",
+     "summary": "Divider slide 'Reinforcement Learning (heart) Classification'.",
+     "devices": []
+    },
+    {
+     "page_start": 7,
+     "page_end": 11,
+     "role": "context",
+     "headline": "Many state-of-the-art RL algorithms (C51, AlphaZero, DreamerV3, TD-MPC2) already use classification losses.",
+     "summary": "Paper title blocks with quoted passages about using cross-entropy, one per slide.",
+     "devices": [
+      "recurring_motif",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 15,
+     "role": "question",
+     "headline": "Since deep learning's scaling successes are on classification tasks while RL uses regression, casting regression as classification might enable scaling in RL.",
+     "summary": "Question slide 'So why hasn't RL scaled?' then speech bubbles built up one per click ending with the hypothesis.",
+     "devices": [
+      "question_slide",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "signpost",
+     "headline": "The talk moves to how regression is framed as classification.",
+     "summary": "Divider slide 'Regression as Classification'.",
+     "devices": []
+    },
+    {
+     "page_start": 17,
+     "page_end": 19,
+     "role": "method",
+     "headline": "A scalar target is projected onto a categorical distribution by Two-Hot, HL-Gauss or categorical distributional projection, then trained with cross-entropy.",
+     "summary": "Network-softmax-cross-entropy diagram with the projection panels added one per click.",
+     "devices": [
+      "progressive_build",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "results",
+     "headline": "HL-Gauss outperforms C51, Two-Hot and MSE on Atari in online and offline RL.",
+     "summary": "Interval plots of aggregate Atari scores and an offline learning curve.",
+     "devices": [
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "signpost",
+     "headline": "Classification enables scaling in deep RL.",
+     "summary": "Divider slide stating the main claim.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 23,
+     "role": "results",
+     "headline": "In multi-task online RL, MSE collapses with larger ResNets while HL-Gauss uses the added capacity.",
+     "summary": "Atari variant screenshots, then a capacity-scaling plot added.",
+     "devices": [
+      "progressive_build",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 25,
+     "role": "results",
+     "headline": "In multi-game offline RL, HL-Gauss and C51 scale positively with parameters while MSE and Two-Hot do not.",
+     "summary": "Multi-head network diagram, then a parameter-scaling plot added.",
+     "devices": [
+      "progressive_build",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 27,
+     "role": "results",
+     "headline": "For a Wordle transformer agent, the classification loss is more robust to the behavior-regularization strength.",
+     "summary": "Wordle value-function diagram, then a success-rate plot over regularizer strength.",
+     "devices": [
+      "progressive_build",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 29,
+     "role": "results",
+     "headline": "HL-Gauss improves chess value distillation over one-hot classification and approaches AlphaZero with MCTS.",
+     "summary": "Stockfish distillation pipeline, then a parameter-scaling plot of puzzle accuracy.",
+     "devices": [
+      "progressive_build",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 31,
+     "role": "results",
+     "headline": "HL-Gauss raises the success rate of a Q-Transformer on real robotic grasping.",
+     "summary": "Robot and camera views, then a success-rate curve versus training steps.",
+     "devices": [
+      "progressive_build",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 32,
+     "role": "recap",
+     "headline": "Deep RL can scale by following deep learning's template, distributional RL's benefit may come from the loss, and HL-Gauss beats Two-Hot.",
+     "summary": "Takeaways bullet list.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 33,
+     "role": "analysis",
+     "headline": "Classification helps through label smoothing, more expressive representations, better plasticity and robustness to RL noise.",
+     "summary": "Bulleted reasons titled 'Why Classification for RL?' with a pointer to the paper.",
+     "devices": [
+      "text_slide",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 34,
+     "role": "closing",
+     "headline": "The work was done by a large team.",
+     "summary": "Team photo grid.",
+     "devices": []
+    },
+    {
+     "page_start": 35,
+     "page_end": 35,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame with Q&A speech.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2024-oral-35499",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "A user asks a TTS system to read in an unseen speaker's voice: multi-speaker TTS fails where zero-shot TTS succeeds.",
+   "takeaway": "Factorizing speech into timbre, prosody, content and acoustic detail with a factorized codec and factorized diffusion gives zero-shot TTS with human-level naturalness.",
+   "topics": [
+    "text-to-speech",
+    "zero-shot speech synthesis",
+    "neural audio codec",
+    "diffusion models",
+    "disentanglement"
+   ],
+   "n_slides": 18,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "NaturalSpeech 3 does zero-shot speech synthesis with a factorized codec and diffusion models.",
+     "summary": "Title with authors and institution logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Zero-shot TTS can speak in an unseen speaker's voice from a short reference clip, which multi-speaker TTS cannot.",
+     "summary": "A user/robot dialogue for multi-speaker TTS ending in 'unable to synthesize for unseen speakers', then the same layout for zero-shot TTS with audio.",
+     "devices": [
+      "side_by_side",
+      "section_tag",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Zero-shot TTS trains on vast varied data and generalizes to new speakers via prompting.",
+     "summary": "Text slide on training and inference.",
+     "devices": [
+      "section_tag",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Zero-shot TTS became feasible by scaling data to over 60k hours and models to hundreds of millions of parameters.",
+     "summary": "Bullets with arrows from small to large scale.",
+     "devices": [
+      "section_tag",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "context",
+     "headline": "Scaling shifted TTS from human-prior representations such as mel-spectrograms to data-driven codec representations.",
+     "summary": "Bullet with the SoundStream codec figure.",
+     "devices": [
+      "section_tag",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "Speech intricately mixes timbre, content, prosody and recording environment, which limits quality and similarity of prior systems.",
+     "summary": "Waveform icon pointing to a list of speech attributes.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "insight",
+     "headline": "Factorization is important because coupled information is hard to model, and nontrivial because RVQ does not disentangle it.",
+     "summary": "Two bullets on why factorization matters and why it is hard.",
+     "devices": [
+      "section_tag",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "overview",
+     "headline": "NaturalSpeech 3 factorizes both the data representation (FACodec) and generation (factorized diffusion).",
+     "summary": "Overall system diagram with codec and diffusion parts labelled.",
+     "devices": [
+      "section_tag",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "FACodec encodes timbre as a global vector and prosody, content and acoustic detail with separate factorized quantizers.",
+     "summary": "Codec architecture figure with per-attribute formulas.",
+     "devices": [
+      "section_tag",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "method",
+     "headline": "Information bottleneck, supervision, gradient reversal and detail dropout enforce disentanglement.",
+     "summary": "Numbered list of the four techniques.",
+     "devices": [
+      "section_tag",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "method",
+     "headline": "Factorized discrete diffusion generates duration, prosody, content and detail in sequence with a masked-token objective.",
+     "summary": "Diffusion architecture figure with forward, reverse and loss equations.",
+     "devices": [
+      "section_tag",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "results",
+     "headline": "NaturalSpeech 3 beats strong zero-shot TTS baselines on similarity, robustness and quality and reaches human-level naturalness.",
+     "summary": "Full LibriSpeech comparison table.",
+     "devices": [
+      "section_tag",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "results",
+     "headline": "FACodec reconstructs speech with high fidelity compared with codec baselines.",
+     "summary": "Codec reconstruction table.",
+     "devices": [
+      "section_tag",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 16,
+     "role": "qualitative",
+     "headline": "From a 3-second prompt NaturalSpeech 3 reproduces the speaker's voice and emotion.",
+     "summary": "Grids of audio players for prompts and outputs, including emotional prompts.",
+     "devices": [
+      "section_tag",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "extension",
+     "headline": "Speech attributes such as duration can be manipulated by swapping the corresponding prompt.",
+     "summary": "Audio grid of original, sped-up/slowed and new-prompt outputs.",
+     "devices": [
+      "section_tag",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "closing",
+     "headline": "Q&A and poster pointer with a QR code to more samples.",
+     "summary": "Q&A slide with poster location and QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame.",
+     "devices": []
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "backup",
+     "headline": "The FACodec slide is revisited to answer a question on gradient reversal.",
+     "summary": "FACodec architecture slide shown again during Q&A.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame.",
+     "devices": []
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "backup",
+     "headline": "The factorized diffusion slide is revisited to answer a question on cascaded generation.",
+     "summary": "Factorized diffusion slide shown again during Q&A.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2024-oral-35500",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Contrastive learning pulls a caption toward its image and pushes it from others, visualised on an embedding circle.",
+   "takeaway": "The M3G loss contrasts the multi-marginal OT cost of the known identity matching with that of the optimal polymatching, so one loss accounts for all k views at once.",
+   "topics": [
+    "contrastive learning",
+    "multiview representation learning",
+    "optimal transport",
+    "self-supervised learning"
+   ],
+   "n_slides": 16,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents the Multi-Marginal Matching Gap for contrasting multiple representations.",
+     "summary": "Title slide with authors and affiliation.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Contrastive learning uses pairwise losses that pull positive pairs together and push negatives apart.",
+     "summary": "Embedding-space cartoon of captions and images, with attraction and repulsion gradients added per click.",
+     "devices": [
+      "progressive_build",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 7,
+     "role": "context",
+     "headline": "Multiview learning uses k>=3 views of an instance, and the contrast must now cover the whole set of views.",
+     "summary": "The cartoon reduced to one caption, then sound and augmented views added, then a shaded region spanning all views.",
+     "devices": [
+      "progressive_build",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "gap",
+     "headline": "Existing k-view losses reduce to sums of pairwise terms or averages, lacking a holistic view, so a loss that accounts for all views simultaneously is needed.",
+     "summary": "Pairwise and average reductions written with image icons, then a goal line added.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "context",
+     "headline": "Optimal transport matches two point families, and multi-marginal OT finds polymatchings across k families.",
+     "summary": "OT coupling and cost-matrix figure, then the multi-marginal version with a cost tensor added.",
+     "devices": [
+      "progressive_build",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "context",
+     "headline": "Entropic regularization and Sinkhorn solve OT faster and more stably than network-flow solvers.",
+     "summary": "Video clip animating matching solutions.",
+     "devices": []
+    },
+    {
+     "page_start": 13,
+     "page_end": 15,
+     "role": "insight",
+     "headline": "Because the ground-truth tuples are known in multiview data, the idea is to contrast them with the best polymatching computed on all points without labels.",
+     "summary": "Embedding cartoon with coloured groups of views, then the groupings and then the matched polymatches overlaid.",
+     "devices": [
+      "running_example",
+      "progressive_build",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 17,
+     "role": "method",
+     "headline": "The identity tensor encodes the known tuples, and its cost is the dot product with the multiway cost tensor.",
+     "summary": "Identity tensor cube with its formula, then the cost tensor and its definition.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 20,
+     "role": "method",
+     "headline": "The M3G loss is the gap between the identity cost and the entropy-regularized optimal polymatching cost, with gradients from a single forward pass.",
+     "summary": "Loss as a difference of two tensor costs, then the entropic objective added, then notes on Danskin's theorem and the OTT-JAX implementation with a QR code.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 22,
+     "role": "results",
+     "headline": "M3G beats pairwise and averaged InfoNCE and BYOL on ImageNet-1k for k=2 to 4 views, with the gap growing with k.",
+     "summary": "Classification table with sample augmentations, then the M3G column highlighted.",
+     "devices": [
+      "table_highlight",
+      "moving_highlight"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "ablation",
+     "headline": "M3G is robust to the entropic regularizer above a small threshold.",
+     "summary": "Line plot of linear accuracy versus epsilon for k=2,3,4.",
+     "devices": []
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "setup",
+     "headline": "On DomainNet a common encoder is trained on five of six domains and tested on the held-out domain.",
+     "summary": "Bullets with images of the six domains marked train and test.",
+     "devices": []
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "results",
+     "headline": "M3G outperforms all compared losses on every held-out DomainNet domain.",
+     "summary": "Table of held-out-domain accuracies with the M3G column boxed.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "recap",
+     "headline": "M3G uses MM-Sinkhorn, the ground-truth identity tensor and a cost gap to learn holistic k-view representations, at O(n^k) cost and without bi-level differentiation.",
+     "summary": "Conclusion bullets with icons and a QR code.",
+     "devices": [
+      "qr_link",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "closing",
+     "headline": "Company logo closing slide.",
+     "summary": "Apple logo slide.",
+     "devices": []
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame with Q&A speech.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

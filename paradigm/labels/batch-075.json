@@ -1,0 +1,1494 @@
+{
+ "decks": [
+  {
+   "talk_id": "iclr2023-oral-12556",
+   "contribution": "theory",
+   "contribution_secondary": "empirical_study",
+   "archetype": "theory_first",
+   "hook": "States why unifying self-supervised methods matters and previews that contrastive and non-contrastive methods are theoretically similar and can reach the same performance.",
+   "takeaway": "Sample-contrastive and dimension-contrastive self-supervised methods are two sides of the same coin; differences in reported performance come from tuning, not from the family.",
+   "topics": [
+    "self-supervised learning",
+    "contrastive learning",
+    "representation learning",
+    "loss functions"
+   ],
+   "n_slides": 19,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 2,
+     "role": "title",
+     "headline": "The talk presents the duality between contrastive and non-contrastive self-supervised learning.",
+     "summary": "Title slide with a generated image, followed by a co-author and funding page.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "hook",
+     "headline": "Unifying methods lets the field extract fundamental ideas and pinpoint sources of performance differences.",
+     "summary": "Bullets on why unification matters next to a word cloud of SSL paper titles.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "contributions",
+     "headline": "Existing contrastive and non-contrastive methods are theoretically very similar and can achieve the same performance.",
+     "summary": "Preview of the two claims with a boxed note that comparing methods should be done carefully.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "signpost",
+     "headline": "Section 1 covers self-supervised learning of image representations.",
+     "summary": "Numbered section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "context",
+     "headline": "Joint-embedding SSL pulls views of the same image together with a similarity term and prevents collapse with an anti-collapse term.",
+     "summary": "Cartoon of the SSL goal and collapse modes, then the joint-embedding architecture with the loss split into similarity and anti-collapse in colour.",
+     "devices": [
+      "metaphor_figure",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "context",
+     "headline": "Contrastive methods push apart negative pairs while non-contrastive methods regularise the embedding covariance, and both can be written as Gram/covariance criteria.",
+     "summary": "Two mirrored columns describe each family, then each gets its criterion formula.",
+     "devices": [
+      "side_by_side",
+      "progressive_build",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "context",
+     "headline": "Popular methods such as SimCLR and VICReg fall on the contrastive or non-contrastive side.",
+     "summary": "A two-column table assigns existing methods to each family, italicising those related only through training dynamics.",
+     "devices": []
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "signpost",
+     "headline": "Section 2 shows contrastive and non-contrastive methods are closely related.",
+     "summary": "Numbered section divider naming the claim.",
+     "devices": []
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "method",
+     "headline": "For any embedding matrix, the non-contrastive criterion plus a dimension-norm term equals the contrastive criterion plus an embedding-norm term.",
+     "summary": "The equality is stated with its equation and a framed plain-language version.",
+     "devices": [
+      "boxed_formula",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "insight",
+     "headline": "Because the two criteria coincide, the families should be renamed sample-contrastive and dimension-contrastive.",
+     "summary": "Text slide drawing the consequence of the equality, with the two families colour-coded.",
+     "devices": [
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "signpost",
+     "headline": "Section 3 turns to practical implications.",
+     "summary": "Numbered section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "gap",
+     "headline": "SimCLR and VICReg are reported 4 points apart on ImageNet despite being theoretically similar.",
+     "summary": "A small table of literature numbers followed by the question of why the gap exists.",
+     "devices": [
+      "minimal_table",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 18,
+     "role": "method",
+     "headline": "A chain of loss variants (VICReg-exp, VICReg-ctr) interpolates step by step between VICReg and SimCLR.",
+     "summary": "An arrow chain with question marks is filled in one variant at a time, with each variant's formula.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 22,
+     "role": "results",
+     "headline": "The interpolated variants match VICReg's 68 percent accuracy, validating the theory, while SimCLR lags at 64.8.",
+     "summary": "A bar chart with reference lines for published results gains one bar per click, ending with a validating claim.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 24,
+     "role": "results",
+     "headline": "Adding a projector and careful tuning lifts SimCLR to 68.7 percent, fully closing the gap to VICReg.",
+     "summary": "The same bar chart format shows SimCLR improving step by step, ending with a bottom claim.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "recap",
+     "headline": "Contrastive and non-contrastive methods are unified in theory and practice, and choosing between them should depend on ease of use.",
+     "summary": "Takeaway bullets with a large coloured one-sentence summary and a poster pointer.",
+     "devices": [
+      "keyword_color",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12557",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Introduces neural episodic control as a neurobiology-inspired memory mechanism for sample-efficient RL.",
+   "takeaway": "Abstracting states and scoring abstract transitions with reward confidence scores makes episodic control more sample-efficient for model-free RL.",
+   "topics": [
+    "reinforcement learning",
+    "episodic control",
+    "state abstraction",
+    "sample efficiency"
+   ],
+   "n_slides": 9,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents neural episodic control with state abstraction (NECSA).",
+     "summary": "Title slide with spotlight note and authors.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Episodic control stores and retrieves past experiences and has been used in RL for sample efficiency.",
+     "summary": "Boxed definition of episodic control with links to prior NEC work.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Prior episodic control ignores latent information such as state transitions and lacks a measure for abstract states.",
+     "summary": "Motivation bullets with highlighted phrases followed by a numbered contribution box; the speaker dwells on the shortcomings.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "overview",
+     "headline": "NECSA clusters states with a grid abstractor, scores each abstract state and rewrites rewards in the replay buffer.",
+     "summary": "Pipeline diagram from environment through abstractor and episodic table to agent.",
+     "devices": []
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "method",
+     "headline": "The episodic memory tracks a confidence score per abstract state and adds the deviation from the mean score as an intrinsic reward.",
+     "summary": "Equations for memory update and reward shaping with an underbrace on the deviation term.",
+     "devices": [
+      "equation_annotation",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "setup",
+     "headline": "NECSA is evaluated on MuJoCo and Atari against episodic-control and standard RL baselines.",
+     "summary": "Hyperparameter tables and a boxed list of baselines.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "results",
+     "headline": "NECSA is the most sample-efficient algorithm across MuJoCo and Atari tasks.",
+     "summary": "Grid of learning curves with a boxed underlined conclusion.",
+     "devices": [
+      "paper_figure_paste",
+      "small_multiples",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "results",
+     "headline": "NECSA improves DrQ-v2 on image-based continuous control in DM Control.",
+     "summary": "Three learning curves with a boxed underlined conclusion.",
+     "devices": [
+      "paper_figure_paste",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "recap",
+     "headline": "NECSA is a scalable and effective way to improve sample efficiency in model-free RL, with abstraction-based future directions.",
+     "summary": "Boxed conclusion bullets and a boxed future-work paragraph.",
+     "devices": [
+      "text_slide"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12559",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Opens with how large-scale neural recordings revealed low-dimensional dynamics in motor cortex.",
+   "takeaway": "TAME-GP extracts low-dimensional, task-aligned and inter-area latent factors at single-trial resolution better than unsupervised or alignment baselines.",
+   "topics": [
+    "computational neuroscience",
+    "dimensionality reduction",
+    "gaussian processes",
+    "neural manifolds",
+    "latent variable models"
+   ],
+   "n_slides": 10,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents a probabilistic framework for task-aligned intra- and inter-area neural manifold estimation.",
+     "summary": "Plain title slide with authors.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Dimensionality reduction of large neural recordings reveals low-dimensional dynamics tied to behaviour.",
+     "summary": "Recordings, reach behaviour and reduced trajectories are added panel by panel.",
+     "devices": [
+      "progressive_build",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Neural dimensionality grows as large as task complexity allows, so naturalistic tasks give high-dimensional data that standard methods cannot reduce interpretably.",
+     "summary": "Scatter of dimensionality against task complexity with a theoretical bound and a one-line verdict.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "question",
+     "headline": "Naturalistic behaviour requires task-informed dimensionality reduction at single-trial resolution.",
+     "summary": "A task-complexity axis from trial-based experiments to natural behaviour, then a 'what we need' list.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 12,
+     "role": "method",
+     "headline": "TAME-GP models task variables and spike counts of several areas with shared and private GP-prior latent factors.",
+     "summary": "The graphical model is shown and its GP prior, task-variable and Poisson spike likelihoods are added one per click.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 19,
+     "role": "results",
+     "headline": "On simulated single-area data TAME-GP recovers the task-relevant latents better than P-GPFA, PCA and CCA.",
+     "summary": "Ground-truth process, estimator, latent estimates and MSE plots are added one at a time.",
+     "devices": [
+      "progressive_build",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 23,
+     "role": "results",
+     "headline": "On simulated two-area data TAME-GP recovers the shared communication subspace and its dimensionality.",
+     "summary": "Sender/receiver schematic, estimator, estimates against baselines and error plots build up, ending with a coloured verdict.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 30,
+     "role": "results",
+     "headline": "On real mouse head-direction and monkey foraging recordings, TAME-GP latents compress task information better than P-GPFA.",
+     "summary": "Two datasets are added row by row with latent plots and linear decoding comparisons.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 31,
+     "role": "recap",
+     "headline": "TAME-GP extracts task-informative factors and communication subspaces at single-trial resolution across species and task complexity.",
+     "summary": "Conclusion bullets with a code link.",
+     "devices": [
+      "text_slide",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 32,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12561",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "A video of interacting populations motivates simulating and controlling large population dynamics in biology and economics.",
+   "takeaway": "Formulating population dynamics as a Lagrangian Schrödinger bridge and solving it with a neural SDE lets prior knowledge be injected and recovers dynamics from sparse snapshots.",
+   "topics": [
+    "population dynamics",
+    "schrodinger bridge",
+    "optimal transport",
+    "neural sde",
+    "single-cell"
+   ],
+   "n_slides": 13,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents the Neural Lagrangian Schrödinger Bridge for population dynamics.",
+     "summary": "Title slide with authors and affiliation.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "hook",
+     "headline": "Large interacting populations appear across biology, physics and economics, and simulating them is important.",
+     "summary": "A video clip of population behaviour played with little text.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Only sparse snapshots of a population can be observed, so dynamics must be estimated by combining data with prior knowledge.",
+     "summary": "A timeline diagram is annotated step by step with sampling constraints and the 'prior knowledge + data' estimation box.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "context",
+     "headline": "Prior work models individuals as following least-action paths under a transport cost, kinetic or biological.",
+     "summary": "Optimal transport cartoon and formula, then a box of proposed biological costs.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "context",
+     "headline": "Mean-field approximation reduces a population to a one-body ODE or SDE.",
+     "summary": "N-body vs mean-field cartoon and ODE/SDE transport paths.",
+     "devices": []
+    },
+    {
+     "page_start": 9,
+     "page_end": 11,
+     "role": "gap",
+     "headline": "Existing methods each cover only part of the cost and mean-field options, while the proposed framework handles all of them.",
+     "summary": "Comparison table of prior work against costs and models with checkmarks, then highlighted columns mapping to OT, SB and LSB problems.",
+     "devices": [
+      "field_map",
+      "table_highlight",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 13,
+     "role": "method",
+     "headline": "The Lagrangian Schrödinger bridge problem minimises a Lagrangian cost over SDE dynamics between snapshot marginals and generalises OT and SB.",
+     "summary": "Formulation with colour-labelled terms, then a relation diagram to Benamou-Brenier and SB formulations.",
+     "devices": [
+      "equation_annotation",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "method",
+     "headline": "NLSB parameterises the drift through a neural potential and trains with terminal, Lagrangian and HJB losses.",
+     "summary": "Neural SDE and loss equations with coloured term labels.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "setup",
+     "headline": "Four experiments cover an OU process, single-cell dynamics, crowd simulation and opinion dynamics.",
+     "summary": "Table of datasets, dimensions and Lagrangians.",
+     "devices": []
+    },
+    {
+     "page_start": 16,
+     "page_end": 20,
+     "role": "results",
+     "headline": "On an OU process NLSB reproduces the true trajectories while neural SDE and ODE-based baselines fail.",
+     "summary": "Snapshots, ground truth and NLSB are shown, then baselines are added one per click with red verdicts.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "results",
+     "headline": "On human embryonic stem-cell data NLSB scales to higher dimensions in accuracy and training time.",
+     "summary": "Cell-differentiation schematic, PHATE embedding and a time-vs-performance plot with a red verdict.",
+     "devices": [
+      "takeaway_line",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "qualitative",
+     "headline": "NLSB produces different crowd trajectories that reflect the chosen potential functions.",
+     "summary": "A grid of simulated trajectories for several Lagrangians.",
+     "devices": [
+      "small_multiples",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "recap",
+     "headline": "NLSB generalises OT and SB to handle all prior-knowledge settings in the table.",
+     "summary": "The related-work comparison table returns as the summary with code and contact links.",
+     "devices": [
+      "recurring_motif",
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12562",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Introduces event cameras and their advantages over frame cameras.",
+   "takeaway": "EventFormer encodes events into an associative memory updated only where events occur, giving competitive accuracy at a fraction of the compute.",
+   "topics": [
+    "event cameras",
+    "spatiotemporal representation",
+    "associative memory",
+    "object recognition"
+   ],
+   "n_slides": 13,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents associative-memory-augmented asynchronous spatiotemporal representation learning for event-based perception.",
+     "summary": "Title slide with authors and affiliation.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Event cameras record asynchronous brightness changes, and perception must encode, update and decode events efficiently.",
+     "summary": "Camera output comparison and advantage bullets, then a stream diagram with three algorithmic challenges.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Frame, graph and point-cloud methods either process densely or must store and reprocess past events.",
+     "summary": "Table of existing representations, processing methods and limitations.",
+     "devices": [
+      "field_map"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "overview",
+     "headline": "EventFormer refines, reads, recurs and writes against an associative memory for each event set.",
+     "summary": "Compact block diagram with a bullet per operation.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 12,
+     "role": "overview",
+     "headline": "Positional encoding, refinement, memory read, recurrence, write and classification form one pipeline.",
+     "summary": "The full diagram is revealed one numbered stage at a time with earlier stages greyed.",
+     "devices": [
+      "step_synced_diagram",
+      "spotlight_dim",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 16,
+     "role": "method",
+     "headline": "Memory read uses the positional embedding as query and the projected memory as keys and values in cross-attention.",
+     "summary": "The read block is built up with bullets and a zoomed attention building-block inset.",
+     "devices": [
+      "progressive_build",
+      "zoom_inset"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 23,
+     "role": "method",
+     "headline": "Memory update combines write and erase operators to blend new information into memory with a learned forgetting strength.",
+     "summary": "Write and erase blocks gain inputs and gating step by step alongside bullets.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 28,
+     "role": "results",
+     "headline": "EventFormer matches dense methods' accuracy on N-Caltech101 and N-Cars with far fewer MFLOPs per event.",
+     "summary": "The comparison table is shown and red boxes move across row groups as bullets are added, ending with the EventFormer row.",
+     "devices": [
+      "moving_highlight",
+      "table_highlight",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "results",
+     "headline": "EventFormer has the best accuracy-complexity trade-off among event-based and dense methods.",
+     "summary": "Scatter of recognition accuracy against computational complexity with 'Ours' marked.",
+     "devices": [
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "analysis",
+     "headline": "Associative memory states quickly evolve into class-specific patterns as events arrive.",
+     "summary": "Event frames and memory states over time for two classes.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 31,
+     "role": "analysis",
+     "headline": "Memory states form more separable class clusters over time.",
+     "summary": "t-SNE plots of memory states at increasing time steps.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 32,
+     "role": "analysis",
+     "headline": "EventFormer predicts continuously and its memory switches class quickly when the input class changes.",
+     "summary": "Numbered event frames linked to class probability curves with annotations.",
+     "devices": [
+      "chart_annotation",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 34,
+     "role": "recap",
+     "headline": "EventFormer is a memory-augmented, efficient event-based learner with future extensions to detection and flow.",
+     "summary": "Summary bullets, then future work added.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12563",
+   "contribution": "method",
+   "contribution_secondary": "empirical_study",
+   "archetype": "diagnosis_then_fix",
+   "hook": "Asks why transformers and state-space models each work well only on certain kinds of data.",
+   "takeaway": "Sequence models prefer a particular data continuity, and a Lipschitz regularizer on input embeddings that adjusts continuity improves them.",
+   "topics": [
+    "sequence modeling",
+    "transformers",
+    "state space models",
+    "regularization",
+    "time series"
+   ],
+   "n_slides": 16,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents 'Data Continuity Matters' and the Lipschitz regularizer.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "question",
+     "headline": "Why do transformers excel on text and state-space models on audio and time series?",
+     "summary": "Two model families with their favoured data types and a 'But why?' line.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "motivating_evidence",
+     "headline": "A proof-of-concept shows S4 handles continuous sequences and transformers discrete ones.",
+     "summary": "A boxed hypothesis with experiment bullets, then a grid of input/output and model predictions at high and low continuity.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "insight",
+     "headline": "Using a model with its unpreferred continuity degrades performance, so a regularizer should alter the input embedding's continuity.",
+     "summary": "Problem arrow to deteriorated performance followed by the proposed solution bullets.",
+     "devices": [
+      "problem_solution_pair",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "method",
+     "headline": "The Lipschitz regularizer is the mean squared difference between consecutive embedding elements, a surrogate of the sequence's Lipschitz constant.",
+     "summary": "Derivation of a sequence Lipschitz constant, then the surrogate and a framed definition.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "results",
+     "headline": "Making S4 inputs more continuous with LipReg improves Long Range Arena accuracy.",
+     "summary": "Bullets on applying LipReg to S4 with a conv embedding, and an LRA table.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "results",
+     "headline": "Making transformer inputs less continuous with LipReg improves time-series forecasting for several transformer variants.",
+     "summary": "Loss formula and a large MSE/MAE table across datasets and transformer variants.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "analysis",
+     "headline": "LipReg changes input continuity during training, and sweeping its weight shows transformers prefer low continuity.",
+     "summary": "Two plots: Lipschitz constant over training and MSE over the regularization weight.",
+     "devices": []
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "qualitative",
+     "headline": "With LipReg the transformer captures more of the periodic structure in forecasts.",
+     "summary": "Forecast plots without and with LipReg side by side.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "extension",
+     "headline": "The paper also applies LipReg to vision transformers, speech transformers and neural ODEs.",
+     "summary": "Bullet list of further experiments.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "method",
+     "headline": "In the frequency domain the Lipschitz regularizer is an expectation over the frequency of the function.",
+     "summary": "Derivation of the frequency-domain form with bullets on penalizing network frequency.",
+     "devices": []
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "extension",
+     "headline": "Applied to network outputs, LipReg counters spectral bias so all frequencies are learned simultaneously.",
+     "summary": "Bullets on spectral bias and frequency-error heatmaps with and without LipReg plus a loss curve.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "closing",
+     "headline": "Thanks with links to paper and code.",
+     "summary": "Thank-you slide with two QR codes and a poster number.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12564",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Explains HD maps for autonomous driving and contrasts vectorized with rasterized maps.",
+   "takeaway": "Modelling each map element as a point set with equivalent permutations enables a one-stage DETR-like model for fast, accurate online vectorized HD map construction.",
+   "topics": [
+    "autonomous driving",
+    "hd map construction",
+    "transformers",
+    "bird's-eye view",
+    "set prediction"
+   ],
+   "n_slides": 17,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents MapTR for online vectorized HD map construction.",
+     "summary": "Title slide with authors, affiliations and a QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "HD maps can be vectorized, which is flexible and structured, or rasterized, which is dense and imprecise.",
+     "summary": "HD map image with vectorized and rasterized examples and emoji-marked pros and cons.",
+     "devices": [
+      "side_by_side",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "The traditional offline map pipeline is costly, complex and has low freshness.",
+     "summary": "Offline pipeline bullets with drawbacks in red.",
+     "devices": [
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Online vectorized construction predicts map instances with shapes and semantics from onboard sensors.",
+     "summary": "Input/output example and a diagram of map element components.",
+     "devices": []
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Segmentation- and detection-based methods need post-processing or multi-stage pipelines, while MapTR is one-stage end-to-end.",
+     "summary": "Three pipeline rows for prior approaches and MapTR with red drawback notes.",
+     "devices": [
+      "parallel_columns",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Defining a unique direction or start point for a map element is ambiguous.",
+     "summary": "Vanilla ordered-point modelling of a polyline and polygon beside annotated road images.",
+     "devices": [
+      "annotated_image",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "method",
+     "headline": "MapTR models each map element as a point set with a group of equivalent permutations.",
+     "summary": "Vanilla versus MapTR modelling for polylines and polygons, then the permutation formulas.",
+     "devices": [
+      "side_by_side",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "overview",
+     "headline": "MapTR uses a map encoder to BEV features and a DETR-like decoder with hierarchical queries and matching.",
+     "summary": "Architecture diagram with bullets for input, encoder and decoder.",
+     "devices": []
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "Hierarchical query embeddings combine shared point queries with instance queries.",
+     "summary": "Decoder query diagram with bullets on interactions.",
+     "devices": []
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "method",
+     "headline": "Hierarchical bipartite matching first assigns instances, then picks the best permutation per point.",
+     "summary": "Matching diagram with instance-level and point-level assignment equations.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "method",
+     "headline": "The loss combines classification, point-to-point and edge-direction terms.",
+     "summary": "Matching results figure and the three loss equations.",
+     "devices": []
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "results",
+     "headline": "Permutation-equivalent modelling boosts accuracy, and MapTR beats prior methods in mAP and speed.",
+     "summary": "Two tables: fixed-order versus permutation modelling, and comparison with previous methods, with red highlighted numbers.",
+     "devices": [
+      "paper_table_paste",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "ablation",
+     "headline": "Number of points, elements, decoder layers, loss weight and BEV transform choices each affect performance.",
+     "summary": "Several ablation tables with highlighted default rows.",
+     "devices": [
+      "paper_table_paste",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "demo",
+     "headline": "MapTR builds stable vectorized maps in complex driving scenes.",
+     "summary": "A video clip of predictions.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "closing",
+     "headline": "Thanks with paper and project links.",
+     "summary": "Thank-you page with a QR code and links.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12565",
+   "contribution": "benchmark_dataset",
+   "archetype": "paper_order",
+   "archetype_secondary": "artifact_tour",
+   "hook": "Shows the rise of step-by-step reasoning on GSM8K and a ChatGPT solution with a wrong reasoning step.",
+   "takeaway": "ROSCOE's reference-free step-level metrics score reasoning chains better than standard text-generation metrics, though neural scorer thresholds remain dataset-dependent.",
+   "topics": [
+    "natural language processing",
+    "reasoning",
+    "evaluation metrics",
+    "large language models"
+   ],
+   "n_slides": 19,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents ROSCOE, a suite of metrics for step-by-step reasoning.",
+     "summary": "Title slide with authors.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Step-by-step reasoning has driven steady gains on benchmarks such as GSM8K.",
+     "summary": "Question title over a scatter of GSM8K accuracy across models.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Even strong LLMs produce reasoning chains with factual and commonsense errors.",
+     "summary": "A ChatGPT answer to a GSM8K problem with the wrong assumption highlighted.",
+     "devices": [
+      "question_slide",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Evaluation checks only final answers or uses reference-based NLG metrics not designed for reasoning.",
+     "summary": "An example chain with end-task check, then ML and non-ML metrics needing reference traces are added.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "method",
+     "headline": "ROSCOE groups its metrics into semantic alignment, semantic similarity, logical inference and language coherence.",
+     "summary": "Four boxed families, then each listed with its fine-grained metrics.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "The metrics are grounded in a taxonomy of reasoning errors annotated over five datasets, with missing steps the most common.",
+     "summary": "Error-type definition table and per-dataset counts.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "signpost",
+     "headline": "The second part covers experiments and analysis.",
+     "summary": "Dark section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "question",
+     "headline": "Are ROSCOE scores better than baselines at scoring step-by-step generations?",
+     "summary": "A single question stating the goal of the experiments.",
+     "devices": [
+      "question_slide",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "setup",
+     "headline": "ROSCOE is evaluated on diagnostic datasets with injected errors and human-judged datasets via Somers' D correlation.",
+     "summary": "Evaluation data bullets, then the process is added.",
+     "devices": [
+      "progressive_build",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "results",
+     "headline": "In aggregate ROSCOE outperforms all baselines on diagnostic and human-judged datasets.",
+     "summary": "Two pasted result tables with a large pointer to the paper.",
+     "devices": [
+      "paper_table_paste",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "results",
+     "headline": "ROSCOE scores correlate more strongly with the number of injected errors than other metrics.",
+     "summary": "Question title with method and a correlation plot against error level.",
+     "devices": [
+      "question_slide",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 20,
+     "role": "analysis",
+     "headline": "Neural scorer distributions separate perturbed from clean samples within a dataset but overlap across datasets, so thresholds are dataset-dependent.",
+     "summary": "Premise and setup, then interquartile-range plots with red claims and reference lines revealed per click.",
+     "devices": [
+      "question_slide",
+      "chart_annotation",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 22,
+     "role": "outlook",
+     "headline": "ROSCOE can be used and improved in many ways, from RL to better base models.",
+     "summary": "Two slides of scattered question fragments listing uses and improvements.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 24,
+     "role": "outlook",
+     "headline": "Asked the same questions, ChatGPT gives reasonable suggestions.",
+     "summary": "Screenshots of ChatGPT answers about using and improving neural scorers.",
+     "devices": []
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "closing",
+     "headline": "Thank you.",
+     "summary": "Plain thank-you slide.",
+     "devices": []
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12566",
+   "contribution": "method",
+   "archetype": "question_driven",
+   "hook": "Opens with the headline result that a 6B open model with AMA beats 175B GPT-3 on 15 tasks.",
+   "takeaway": "Reformatting inputs into open-ended question prompts and aggregating many noisy prompt chains with weak supervision lets small open models beat few-shot GPT-3.",
+   "topics": [
+    "large language models",
+    "prompting",
+    "in-context learning",
+    "weak supervision"
+   ],
+   "n_slides": 29,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents Ask Me Anything, a simple prompting strategy.",
+     "summary": "Title slide with authors and lab logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "hook",
+     "headline": "AMA lets a 6B open model outperform 175B GPT-3 and gives about 10 points average lift across 14 models.",
+     "summary": "Two numbered claims with the GPT-3 size in a large circle and model-family logos.",
+     "devices": [
+      "big_number"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Foundation models can be adapted to many tasks, and recent ones are controlled by in-context prompts without training.",
+     "summary": "Foundation model diagram, then examples of prompts with task descriptions and demonstrations.",
+     "devices": []
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "context",
+     "headline": "In-context learning lets anyone express goals in natural language and build applications quickly.",
+     "summary": "Bullets beside a generated image.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "overview",
+     "headline": "AMA runs several question-answer prompt chains and combines their noisy answers with weak supervision.",
+     "summary": "Pipeline figure from input through prompt chains to aggregated prediction with a summary sentence.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "question",
+     "headline": "AMA addresses three questions: what makes prompts effective, how to generate them at scale, and how to aggregate them.",
+     "summary": "Numbered list of three key questions.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "results",
+     "headline": "An open-source 6B model with AMA beats GPT-3 175B on its own benchmarks.",
+     "summary": "Pasted results table beside a size comparison.",
+     "devices": [
+      "assertion_title",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "question",
+     "headline": "What makes for an effective prompt?",
+     "summary": "Question alone on the slide.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "motivating_evidence",
+     "headline": "Open-ended question formats gain far more from scaling than restrictive formats in GPT-3 results.",
+     "summary": "Prompt formats side by side with a bar chart of relative gain; the restrictive format is crossed out.",
+     "devices": [
+      "assertion_title",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "results",
+     "headline": "Reformatting prompts into open-ended questions yields 23 percent improvement over few-shot across 20 tasks.",
+     "summary": "Table with highlighted column and a red number.",
+     "devices": [
+      "table_highlight",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "analysis",
+     "headline": "Open-ended question patterns are far more frequent in the pretraining corpus than restrictive ones.",
+     "summary": "Pile word-count table and a class-conditional imbalance table.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "question",
+     "headline": "How can we reformat inputs to effective prompt formats at scale?",
+     "summary": "Question alone on the slide.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "method",
+     "headline": "Prompt chains of task-agnostic question and answer prompts recursively use the LM to reformat inputs.",
+     "summary": "Diagram of a question prompt feeding an answer prompt.",
+     "devices": []
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "method",
+     "headline": "AMA varies demonstrations and prompt styles to obtain several predictions per example.",
+     "summary": "Three varied question prompts side by side.",
+     "devices": [
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 19,
+     "role": "gap",
+     "headline": "Majority vote over prompts ignores their varied accuracies and correlated errors.",
+     "summary": "A three-prompt voting diagram is reused while red annotations add each failure.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "insight",
+     "headline": "Treating each prompt as a noisy voter with an accuracy and modelling dependencies gives a better aggregate than majority vote.",
+     "summary": "Question title with pie charts contrasting majority vote and weak supervision.",
+     "devices": [
+      "question_slide",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "context",
+     "headline": "Aggregation is formalised as learning a dependency graph and prompt accuracies, which must be estimated without labels.",
+     "summary": "Formal objective, dependency graph and a red challenge line.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "method",
+     "headline": "The covariance of prompt predictions over unlabeled data lets AMA recover the dependency structure and accuracies.",
+     "summary": "Key-insight line and a covariance matrix decomposed into observable and unobservable blocks.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "ablation",
+     "headline": "AMA's weak-supervision aggregation gives up to 8.7 points over majority vote.",
+     "summary": "Red claim above a pasted table.",
+     "devices": [
+      "takeaway_line",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "ablation",
+     "headline": "Aggregating original GPT-3 prompts without reformatting is far less effective than AMA's reformatting plus aggregation.",
+     "summary": "Table with labelled column groups and gain arrows.",
+     "devices": [
+      "table_highlight",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "overview",
+     "headline": "The AMA pipeline is shown again before the evaluations.",
+     "summary": "The full pipeline figure returns.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "signpost",
+     "headline": "Evaluations section.",
+     "summary": "Section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "results",
+     "headline": "An open-source 6B model with AMA beats GPT-3 175B on its benchmarks.",
+     "summary": "The earlier results table returns with a note that small models still struggle with long contexts.",
+     "devices": [
+      "assertion_title",
+      "recurring_motif",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "results",
+     "headline": "AMA's lift generalizes across 14 models from 125M to 176B parameters and several families.",
+     "summary": "Model-family logos and a bar chart of lift by model size with average gains.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "recap",
+     "headline": "The AMA pipeline closes the talk as the summary.",
+     "summary": "The pipeline figure returns a third time.",
+     "devices": [
+      "recurring_motif",
+      "bookend"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 31,
+     "role": "closing",
+     "headline": "Links to paper, code and blog, with thanks to collaborators.",
+     "summary": "Conclusion page with QR code, links and team photos, then a thank-you page with links.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  }
+ ]
+}

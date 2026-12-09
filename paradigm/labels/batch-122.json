@@ -1,0 +1,1323 @@
+{
+ "decks": [
+  {
+   "talk_id": "iclr2025-oral-31859",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Places the paper among core LLM capabilities and singles out context utilization as the problem it addresses.",
+   "takeaway": "Taking the difference of two softmax attention maps cancels attention noise, improving long-context use, retrieval, hallucination and reasoning.",
+   "topics": [
+    "large language models",
+    "attention mechanism",
+    "transformer architecture",
+    "long context"
+   ],
+   "n_slides": 16,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Differential Transformer is presented by Tsinghua and Microsoft Research.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Context utilization is one of the core LLM capabilities, alongside memorization and reasoning.",
+     "summary": "A tree diagram of LLM capabilities with context utilization tasks boxed; the speaker says the paper targets context utilization.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "motivating_evidence",
+     "headline": "A standard Transformer puts only about 3% of attention on the answer and most on irrelevant context.",
+     "summary": "Normalized attention scores on a key-information retrieval task show attention noise on the haystack.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Softmax cannot produce zero weights and needs wide logit ranges for sparsity, so Transformers fail multi-needle retrieval.",
+     "summary": "A multi-needle retrieval heatmap shows low accuracy, and the softmax formula is annotated with its two problematic properties.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "method",
+     "headline": "Differential attention subtracts two softmax maps computed from split query/key groups, allowing sparse, zero and negative weights.",
+     "summary": "Architecture diagram of differential attention with bullets on how it breaks the softmax properties while keeping gradient behaviour.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "insight",
+     "headline": "Differential attention works like noise-cancelling headphones, cancelling common-mode noise with a second signal.",
+     "summary": "An illustration of noise-cancelling headphones as the analogy for the design.",
+     "devices": [
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "analysis",
+     "headline": "Differential attention allocates about 31% of attention to the answer with negligible noise, giving a sparse, high signal-to-noise pattern.",
+     "summary": "Side-by-side attention-score plots for Transformer and DIFF plus a table of attention to answer and noise.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "results",
+     "headline": "DIFF Transformer matches Transformer loss with about 38% fewer parameters or 36% fewer tokens.",
+     "summary": "Two scaling curves of loss versus parameters and training tokens.",
+     "devices": [
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "results",
+     "headline": "At 1T tokens DIFF beats well-trained Transformer LMs and uses 64K context more effectively.",
+     "summary": "A benchmark table against open LMs and a negative log-likelihood curve over sequence position.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "results",
+     "headline": "DIFF retrieves needles far better than Transformer at long context lengths and with more needles.",
+     "summary": "Side-by-side multi-needle retrieval heatmaps and a small accuracy table.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "results",
+     "headline": "DIFF improves many-shot in-context learning and is more robust to example order permutation.",
+     "summary": "Accuracy curves over number of demonstrations and variance across random orderings.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "results",
+     "headline": "DIFF reduces contextual hallucination on summarization and QA datasets.",
+     "summary": "Prior work linking hallucination to attention misallocation, followed by summarization and QA accuracy tables.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "analysis",
+     "headline": "DIFF suppresses activation outliers, so its attention logits survive 4-bit quantization.",
+     "summary": "A table of top activation values and a HellaSwag accuracy curve under decreasing bit widths.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "results",
+     "headline": "After two-stage fine-tuning DIFF gains 7.5% on average across eight math benchmarks.",
+     "summary": "Bar chart of math benchmark accuracy with an inset curve over training tokens and a bottom line on context utilization and reasoning.",
+     "devices": [
+      "takeaway_line",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "recap",
+     "headline": "Cancelling attention noise improves LLM context utilization; future work targets low-bit kernels and KV-cache compression.",
+     "summary": "Two takeaway messages followed by a future-work list.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "closing",
+     "headline": "The poster, code and contact are available via QR codes.",
+     "summary": "Poster session details, code link, email and three QR codes.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "non_content",
+     "headline": "ICLR bumper shown during Q&A.",
+     "summary": "Venue bumper frame while questions about the lambda parameter are answered.",
+     "devices": []
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "backup",
+     "headline": "The key-information retrieval slide is revisited to answer a question about one heatmap cell.",
+     "summary": "Slide 10 shown again during Q&A.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31860",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "A Venn diagram of the ideal generative model (quality, fast sampling, diversity) with diffusion lacking fast sampling.",
+   "takeaway": "Conditioning a flow model on step size and training it with a self-consistency bootstrap gives one model that samples well from 128 steps down to one.",
+   "topics": [
+    "generative models",
+    "diffusion",
+    "flow matching",
+    "few-step sampling"
+   ],
+   "n_slides": 11,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "hook",
+     "headline": "An ideal generative model would combine high-quality samples, fast sampling and mode coverage.",
+     "summary": "A GAN/VAE/diffusion trilemma diagram with an arrow to a question mark.",
+     "devices": [
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "title",
+     "headline": "One Step Diffusion via Shortcut Models.",
+     "summary": "Title page with authors; the speaker frames it as a plug-and-play objective.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Diffusion models need many steps because learned flows point to the mean and one-step generation collapses.",
+     "summary": "The speaker explains overlapping noise-data couplings making the ODE curved, with a figure of learned ODE paths at 4, 2 and 1 steps.",
+     "devices": [
+      "question_slide",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "insight",
+     "headline": "A trained flow ODE already gives a deterministic, disentangled noise-to-data mapping that could be learned directly.",
+     "summary": "Two coupling diagrams contrast random and ODE-induced pairings under the key idea.",
+     "devices": [
+      "question_slide",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "method",
+     "headline": "Shortcut models condition on step size and train large steps to match two smaller steps of the same model.",
+     "summary": "Paper figure of flow matching versus shortcut models and the combined flow-matching plus self-consistency loss.",
+     "devices": [
+      "paper_figure_paste",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "analysis",
+     "headline": "During training the small-step model converges first and larger shortcuts follow, all within one network.",
+     "summary": "An independent reimplementation's training animation, then the method slide again to stress it is a single model.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "qualitative",
+     "headline": "Shortcut models keep sample quality at 4 and 1 steps where flow matching collapses to the mean.",
+     "summary": "Image grids for flow matching and shortcut models at 128, 4 and 1 steps on CelebA and ImageNet.",
+     "devices": [
+      "qualitative_grid",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 12,
+     "role": "method",
+     "headline": "Bootstrapping on only a fraction of each batch keeps training end to end with about 16% extra compute.",
+     "summary": "The training and sampling algorithm, with the speaker revisiting earlier slides to explain binary step doubling and why the deterministic bootstrap target needs few samples.",
+     "devices": [
+      "paper_figure_paste",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "results",
+     "headline": "Shortcut models degrade gracefully as steps decrease and keep scaling with model size and training time.",
+     "summary": "FID versus number of denoising steps and versus model size, pasted from the paper.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "extension",
+     "headline": "Shortcut models also replace full denoising in diffusion policies for robot control.",
+     "summary": "A video of robot policies using shortcut actions.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "closing",
+     "headline": "Project page and code links.",
+     "summary": "Thank-you slide with links; Q&A follows.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "backup",
+     "headline": "The shortcut model slide is shown again while answering how training differs from reflow.",
+     "summary": "Method slide revisited during Q&A.",
+     "devices": []
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "non_content",
+     "headline": "ICLR bumper during Q&A.",
+     "summary": "Venue bumper frame while remaining questions are answered.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31861",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Long-context prefill is quadratic while attention scores are usually sparse.",
+   "takeaway": "Choosing a sparse attention pattern and budget per head and per input speeds up long-context prefilling while preserving accuracy.",
+   "topics": [
+    "large language models",
+    "sparse attention",
+    "long context",
+    "inference efficiency"
+   ],
+   "n_slides": 20,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "FlexPrefill: a context-aware sparse attention mechanism for efficient long-sequence inference.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Long-sequence prefill scales quadratically while softmax attention scores are usually sparse.",
+     "summary": "Introduction bullets beside a sparse attention mask sketch.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "motivating_evidence",
+     "headline": "Attention patterns and sparsity ratios vary across inputs, tasks, layers and heads.",
+     "summary": "Attention maps and attention-coverage heatmaps illustrate diverse patterns and varying sparsity.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "contributions",
+     "headline": "FlexPrefill is a plug-and-play sparse attention with dynamic sparsity that improves the speed-accuracy trade-off.",
+     "summary": "Definition and key features beside performance-versus-throughput scatter plots for four models.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "overview",
+     "headline": "FlexPrefill determines a pattern, selects key-query pairs, then computes sparse attention.",
+     "summary": "Three numbered steps with a per-head pipeline diagram.",
+     "devices": [
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 8,
+     "role": "method",
+     "headline": "Each head is classified as query-aware or vertical-slash by comparing estimated and true attention with JS divergence.",
+     "summary": "Two attention pattern types are described, then a pooled estimation diagram with the divergence threshold rule.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 11,
+     "role": "method",
+     "headline": "Indices are selected until cumulative attention reaches a threshold gamma, per pattern type.",
+     "summary": "Sorted-score illustration of cumulative threshold selection, then block selection for query-aware heads and line selection for vertical-slash heads.",
+     "devices": [
+      "section_tag",
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "method",
+     "headline": "A Triton block-sparse FlashAttention kernel delivers the expected speedup.",
+     "summary": "Kernel diagram and latency curve over sequence length.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "results",
+     "headline": "FlexPrefill preserves model accuracy on RULER across context lengths.",
+     "summary": "RULER table for four models with FlexPrefill rows boxed.",
+     "devices": [
+      "table_highlight",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "results",
+     "headline": "FlexPrefill outperforms sparse-attention baselines on InfiniteBench across models and tasks.",
+     "summary": "InfiniteBench table with highlighted rows.",
+     "devices": [
+      "table_highlight",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "results",
+     "headline": "Tuning gamma trades speed for accuracy, reaching high prefill speedups with little loss.",
+     "summary": "Table of accuracy and 128k speedup across gamma values with a boxed row.",
+     "devices": [
+      "table_highlight",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "ablation",
+     "headline": "Dynamic budget allocation beats fixed budgets on the latency-accuracy curve.",
+     "summary": "Accuracy-versus-latency curves comparing full attention, MInference, fixed budget and FlexPrefill.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "ablation",
+     "headline": "An overly large tau misclassifies heads and degrades performance.",
+     "summary": "Plots of score versus tau for four models.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "analysis",
+     "headline": "Query-aware masks capture scattered blocks and sparsity varies by task and length.",
+     "summary": "Visualized sparse masks and per-head sparsity maps.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "extension",
+     "headline": "The code is open source and patches a Hugging Face model in a few lines.",
+     "summary": "Code link, a code snippet and a QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "closing",
+     "headline": "Thanks.",
+     "summary": "Thank-you slide.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31862",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "archetype_secondary": "problem_gap_fix",
+   "hook": "Molecules and proteins are modelled as 3D point clouds, and the graph built on them shapes GNN performance.",
+   "takeaway": "Projecting points to a sphere and taking the convex hull gives a hyperparameter-free molecular graph that is provably sparse, connected and rigid.",
+   "topics": [
+    "geometric deep learning",
+    "graph neural networks",
+    "molecular representation",
+    "protein modeling"
+   ],
+   "n_slides": 16,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 2,
+     "role": "title",
+     "headline": "A theoretically principled sparse, connected and rigid graph representation of molecules.",
+     "summary": "Title slide with QR code, then a team photo slide introducing co-authors.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Molecules are 3D point clouds, and the graph built on them directly affects GNN performance.",
+     "summary": "A protein domain rendered as a point cloud with bullets on why graph structure matters.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "question",
+     "headline": "A good geometric graph must be sparse, connected and rigid.",
+     "summary": "Three requirements with square/rhombus/diagonal examples showing non-rigid versus rigid graphs.",
+     "devices": [
+      "question_slide",
+      "toy_example",
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "No existing construction achieves all three; radial cutoff graphs are either disconnected or dense.",
+     "summary": "Radial cutoff graphs at three thresholds shown side by side.",
+     "devices": [
+      "small_multiples",
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "question",
+     "headline": "The goal is a hyperparameter-free graph that is always sparse, connected and rigid, with GNN guarantees.",
+     "summary": "Goal bullets beside the SCHull graph for the same example.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 13,
+     "role": "method",
+     "headline": "SCHull centers and projects points onto the unit sphere, builds the convex hull, and maps hull edges back.",
+     "summary": "Step-by-step animated construction with short video clips between steps.",
+     "devices": [
+      "progressive_build",
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "analysis",
+     "headline": "The convex hull always yields a connected graph with fewer than three edges per node, unlike cutoff graphs.",
+     "summary": "Edge-to-node ratio and connectivity rate plots across protein sizes for SCHull and cutoffs.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "theory",
+     "headline": "With hull edge lengths, dihedral angles and center distances, a one-layer GNN can distinguish any two non-isomorphic point clouds.",
+     "summary": "Rigidity attributes and a highlighted theoretical guarantee with a table on symmetric point clouds.",
+     "devices": [
+      "takeaway_line",
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 18,
+     "role": "results",
+     "headline": "Adding SCHull improves baseline models on MD17, fold and reaction classification, and ligand binding affinity.",
+     "summary": "Three results tables, one per dataset.",
+     "devices": [
+      "paper_table_paste",
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "recap",
+     "headline": "SCHull can replace or augment existing graphs in any 3D graph learning pipeline.",
+     "summary": "When-to-use guidance ending in a highlighted takeaway.",
+     "devices": [
+      "takeaway_line",
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 21,
+     "role": "extension",
+     "headline": "SCHull helps fragment-based pipelines, improving accuracy and efficiency in a preliminary test.",
+     "summary": "Use cases for fragment-based and LLM-based models, then small tables of preliminary results.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "recap",
+     "headline": "SCHull is sparse, connected, rigid, hyperparameter-free and theoretically principled.",
+     "summary": "Summary bullets with resources and a QR code.",
+     "devices": [
+      "qr_link",
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "non_content",
+     "headline": "ICLR bumper during Q&A.",
+     "summary": "Venue bumper frame while the first question is asked.",
+     "devices": []
+    },
+    {
+     "page_start": 24,
+     "page_end": 26,
+     "role": "backup",
+     "headline": "The construction steps are replayed to explain why projection keeps all nodes.",
+     "summary": "Method step slide and animation revisited during Q&A.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31863",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "archetype_secondary": "question_driven",
+   "hook": "Unlike LLMs, embodied agents cannot simply be dropped into new environments; the vision is one agent moving from kitchen to factory.",
+   "takeaway": "Retrieval plus a small transformer that interpolates among retrieved states lets a generalist agent adapt in context to unseen environments with far less data.",
+   "topics": [
+    "generalist agents",
+    "in-context learning",
+    "retrieval augmentation",
+    "robot learning",
+    "reinforcement learning"
+   ],
+   "n_slides": 24,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "REGENT: a retrieval-augmented generalist agent that can act in context in new environments.",
+     "summary": "Title slide with authors and photos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "hook",
+     "headline": "The goal is an agent that transfers from training environments to variations and completely new tasks and embodiments.",
+     "summary": "LLM logos beside a kitchen robot, then arrows from training data to variations and unseen tasks and environments.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "question",
+     "headline": "Is scaling current agent architectures the most effective way to build adaptive generalist agents? No.",
+     "summary": "The motivating question alone, then the answer that small policies on small data can adapt in context.",
+     "devices": [
+      "question_slide",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 9,
+     "role": "context",
+     "headline": "One policy is trained on MetaWorld, Atari, MuJoCo and BabyAI and must play held-out environments only via retrieval.",
+     "summary": "Grids of training environments fill in, then held-out test environments appear.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "insight",
+     "headline": "Retrieval offers a powerful bias for adaptation, and learning to interpolate locally transfers globally.",
+     "summary": "Key ideas with prior retrieval papers; a 1-nearest-neighbour agent is a strong baseline.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 16,
+     "role": "gap",
+     "headline": "No prior generalist agent adapts in context to new environments, and none does so sample-efficiently.",
+     "summary": "A related-work table gains columns of checks and crosses for each adaptation property.",
+     "devices": [
+      "field_map",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 24,
+     "role": "overview",
+     "headline": "REGENT embeds the state, retrieves nearby states, rewards and actions, feeds them to a causal transformer and interpolates with the retrieved action.",
+     "summary": "The architecture diagram is built stage by stage, ending with the interpolation blocks circled.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 27,
+     "role": "method",
+     "headline": "The output is a distance-weighted mix of the retrieve-and-play action and the transformer output.",
+     "summary": "The interpolation formula with each term highlighted in turn on an exponential weighting curve.",
+     "devices": [
+      "equation_annotation",
+      "moving_highlight"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "method",
+     "headline": "REGENT is trained exactly as deployed on 45 environments with 10x less data and fewer parameters than Gato.",
+     "summary": "Training diagram with callouts on data size and parameter count.",
+     "devices": []
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "theory",
+     "headline": "More demonstrations in the retrieval buffer bring performance closer to the expert.",
+     "summary": "A Theoretical Guarantees slide with the main consequence in a box.",
+     "devices": []
+    },
+    {
+     "page_start": 30,
+     "page_end": 32,
+     "role": "setup",
+     "headline": "Results report normalized return against number of demonstrations on unseen environments.",
+     "summary": "The problem setting is revisited, then one plot is used to explain the normalized-return and demonstration axes.",
+     "devices": [
+      "recurring_motif",
+      "moving_highlight"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 37,
+     "role": "results",
+     "headline": "REGENT without fine-tuning outperforms fine-tuned generalist agents on unseen environments and improves with more demonstrations.",
+     "summary": "A grid of curves gains baseline groups one at a time, then REGENT, ending with a highlighted verdict.",
+     "devices": [
+      "progressive_build",
+      "small_multiples",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 39,
+     "role": "results",
+     "headline": "With only 10k-25k transitions REGENT beats methods that fine-tune on 100k-1M transitions in new Atari games.",
+     "summary": "Two Atari curves shown first, then the claim overlaid.",
+     "devices": [
+      "chart_then_claim",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 40,
+     "page_end": 40,
+     "role": "results",
+     "headline": "REGENT matches or exceeds JAT/Gato on the training environments in aggregate.",
+     "summary": "Aggregate IQM and mean plots with a highlighted verdict.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 41,
+     "page_end": 42,
+     "role": "demo",
+     "headline": "REGENT plays held-out MetaWorld and Atari environments.",
+     "summary": "Rollout videos of held-out tasks.",
+     "devices": [
+      "video_grid"
+     ]
+    },
+    {
+     "page_start": 43,
+     "page_end": 45,
+     "role": "limitations",
+     "headline": "REGENT cannot generalize to new embodiments, needs retrieval coverage and depends on the image encoder.",
+     "summary": "Failure examples on MuJoCo and Atari, a video, then additional limitation bullets.",
+     "devices": [
+      "failure_gallery",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 46,
+     "page_end": 46,
+     "role": "recap",
+     "headline": "Retrieval bias, local interpolation and the action interpolation layer are the three keys.",
+     "summary": "The architecture diagram returns annotated with the three key ingredients.",
+     "devices": [
+      "recurring_motif",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 47,
+     "page_end": 47,
+     "role": "extension",
+     "headline": "REGENT also adapts to unseen ProcGen levels and environments, shown at the poster.",
+     "summary": "A second problem setting on ProcGen with train and test splits.",
+     "devices": []
+    },
+    {
+     "page_start": 48,
+     "page_end": 48,
+     "role": "recap",
+     "headline": "In-context adaptation to new environments is possible and retrieval will be a key ingredient of general agents.",
+     "summary": "Takeaways text slide.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 49,
+     "page_end": 49,
+     "role": "outlook",
+     "headline": "Ongoing work adds in-context adaptability to pretrained robot VLAs.",
+     "summary": "Photo of a real robot setup.",
+     "devices": []
+    },
+    {
+     "page_start": 50,
+     "page_end": 50,
+     "role": "non_content",
+     "headline": "ICLR bumper during Q&A.",
+     "summary": "Venue bumper frame while questions about embeddings and k-NN are answered.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31864",
+   "contribution": "theory",
+   "archetype": "theory_first",
+   "hook": "LLM-as-a-judge is hugely popular because annotation is expensive, yet a judge ranks itself first.",
+   "takeaway": "When evaluating models at least as capable as the judge, debiased LLM judgments are worth at most twice the ground-truth data.",
+   "topics": [
+    "llm evaluation",
+    "llm as a judge",
+    "statistical estimation",
+    "benchmarking"
+   ],
+   "n_slides": 14,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Limits to scalable evaluation at the frontier: LLM as judge won't beat twice the data.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "context",
+     "headline": "LLM-as-a-judge annotates benchmark data and is popular because high-quality annotation is expensive.",
+     "summary": "Background bullets build up with a citation count for MT-Bench.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 8,
+     "role": "gap",
+     "headline": "LLM judges give unreliable results for frontier models, ranking themselves first and diverging from humans.",
+     "summary": "A Llama-3 ranking of MMLU models and MT-Bench win rates by judge build up to a warning line.",
+     "devices": [
+      "question_slide",
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 12,
+     "role": "contributions",
+     "headline": "The paper shows bias can be large despite accurate judges and that debiasing gives limited sample efficiency for frontier models.",
+     "summary": "An overview list grows one finding per click.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 18,
+     "role": "context",
+     "headline": "Model performance is the expected binary score; a judge is a proxy score with an agreement rate, and judge bias is what matters.",
+     "summary": "The statistical model is built up with prompt, model, score and proxy icons and their definitions.",
+     "devices": [
+      "progressive_build",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 24,
+     "role": "theory",
+     "headline": "For any agreement rate the judge bias can lie anywhere in an interval, so even 85% agreement cannot separate models 0.25 apart.",
+     "summary": "Proposition 1 in a box, followed by a worked numeric example built bullet by bullet.",
+     "devices": [
+      "assertion_title",
+      "boxed_formula",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 29,
+     "role": "context",
+     "headline": "Prior debiasing methods use a small ground-truth sample to subtract the estimated judge bias.",
+     "summary": "The prediction-powered estimator is built up with its proxy-score and bias-correction terms labelled.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 34,
+     "role": "theory",
+     "headline": "A variant of the debiasing estimator has lower variance than any unbiased estimator.",
+     "summary": "Goal bullets then Theorem 2 revealed in a box.",
+     "devices": [
+      "assertion_title",
+      "boxed_formula",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 37,
+     "role": "method",
+     "headline": "Using proxy samples reduces variance by a factor tau, equivalent to tau times more clean samples.",
+     "summary": "Bullets build up the definition of the sample efficiency factor.",
+     "devices": [
+      "question_slide",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 42,
+     "role": "theory",
+     "headline": "When the evaluated model beats the judge's agreement rate, the sample efficiency factor is at most two.",
+     "summary": "Frontier models are defined formally, then Theorem 4 and its consequence are revealed.",
+     "devices": [
+      "assertion_title",
+      "boxed_formula",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 43,
+     "page_end": 45,
+     "role": "results",
+     "headline": "In practice the factor of two is rarely reached on MMLU and MT-Bench, especially for self-evaluation.",
+     "summary": "Bar charts of sample efficiency per judge and evaluated model with a reference line at two.",
+     "devices": [
+      "assertion_title",
+      "progressive_build",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 46,
+     "page_end": 49,
+     "role": "recap",
+     "headline": "Debias LLM judges, augment rather than replace ground truth, and expect limited gains for frontier models.",
+     "summary": "Takeaways added one per click, ending with the note that it applies to any proxy.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 50,
+     "page_end": 53,
+     "role": "outlook",
+     "headline": "Beating factor two requires smaller models, easily judgeable tasks or non-binary judge uncertainty.",
+     "summary": "A What-now list built item by item with a pointer to the poster.",
+     "devices": [
+      "progressive_build",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 54,
+     "page_end": 54,
+     "role": "closing",
+     "headline": "Chat with us at the poster.",
+     "summary": "Poster pointer with QR code and paper link.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 55,
+     "page_end": 55,
+     "role": "non_content",
+     "headline": "ICLR bumper during Q&A.",
+     "summary": "Venue bumper frame while questions are answered.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31865",
+   "contribution": "method",
+   "contribution_secondary": "theory",
+   "archetype": "paper_order",
+   "archetype_secondary": "question_driven",
+   "hook": "LLMs are deployed everywhere, but aligned models must balance many, often conflicting human values.",
+   "takeaway": "Mapping user-chosen value targets to a reward mix via a constrained KL problem gives principled, controllable multi-value alignment.",
+   "topics": [
+    "llm alignment",
+    "multi-objective optimization",
+    "human values",
+    "reward modeling"
+   ],
+   "n_slides": 24,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "MAP: Multi-Human-Value Alignment Palette.",
+     "summary": "Title slide with authors, sponsors and a QR code to interact with the paper.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Pretrained LLMs need several stages, including human-value alignment, before becoming consumer AI.",
+     "summary": "LLM application images, then a pipeline from pretrained model to consumer AI with gap 2 expanded into a list of values.",
+     "devices": [
+      "zoom_inset",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Human preferences are multi-dimensional and values conflict, so alignment faces trade-offs rather than Pareto improvement.",
+     "summary": "Bullets with radar charts contrasting hoped-for Pareto improvement and real trade-offs.",
+     "devices": [
+      "side_by_side",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "question",
+     "headline": "Can we know if Pareto improvement remains, set personalized objectives, and beat linear reward combinations?",
+     "summary": "Three numbered challenge questions with key phrases coloured.",
+     "devices": [
+      "keyword_color",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "contributions",
+     "headline": "MAP navigates to the Pareto frontier, controls value improvement precisely and proves linear combinations suffice.",
+     "summary": "The three challenges return, each followed by MAP's answer in red.",
+     "devices": [
+      "checklist_callback",
+      "problem_solution_pair",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "results",
+     "headline": "MAP reaches the Pareto frontier more efficiently than sole-objective alignment.",
+     "summary": "Scatter plots of realized value levels with MAP and sole-objective points annotated.",
+     "devices": [
+      "assertion_title",
+      "chart_annotation",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "results",
+     "headline": "MAP shifts each value's reward distribution to the requested target.",
+     "summary": "Before and after reward distributions for humor, helpfulness and harmlessness.",
+     "devices": [
+      "assertion_title",
+      "before_after",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "overview",
+     "headline": "MAP formulates the problem, checks feasibility and trade-offs, then aligns the model with the resulting reward.",
+     "summary": "A three-step procedure diagram with colour-coded step descriptions.",
+     "devices": [
+      "semantic_color",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "method",
+     "headline": "MAP seeks the distribution closest in KL to the base model subject to user-set value targets.",
+     "summary": "The constrained optimization problem with its terms annotated.",
+     "devices": [
+      "assertion_title",
+      "equation_annotation",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "theory",
+     "headline": "The MAP solution is an exponential tilting with a one-to-one map from value palette to reward mix ratios.",
+     "summary": "Theorem 1 in a box with a schematic from value targets to reward model weights.",
+     "devices": [
+      "assertion_title",
+      "boxed_formula",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "method",
+     "headline": "The dual objective for lambda is concave and easily approximated by Monte Carlo samples.",
+     "summary": "The procedure diagram returns over the recalled Theorem 1 and its Monte Carlo approximation.",
+     "devices": [
+      "recurring_motif",
+      "equation_annotation",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "theory",
+     "headline": "MAP reaches the same value levels as RLHF with any reward, and linear reward combinations cover the Pareto frontier.",
+     "summary": "Theorems 2 and 3 in boxes with a set illustration.",
+     "devices": [
+      "boxed_formula",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 16,
+     "role": "method",
+     "headline": "The optimized reward can be deployed by decoding-time resampling or PPO fine-tuning.",
+     "summary": "The procedure diagram returns with step 3 and two deployment options.",
+     "devices": [
+      "recurring_motif",
+      "assertion_title",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "theory",
+     "headline": "Cyclically aligning one value at a time converges to the same solution as simultaneous MAP alignment.",
+     "summary": "A memory-motivated question, Theorem 5 in a box and a bar chart comparing rounds.",
+     "devices": [
+      "question_slide",
+      "boxed_formula",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 19,
+     "role": "results",
+     "headline": "Multi-value palettes improve several values at once on OPT-1.3B and more extensively on Llama2-7B-chat.",
+     "summary": "Radar plots for multi- versus single-value palettes on two models.",
+     "devices": [
+      "side_by_side",
+      "paper_figure_paste",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "results",
+     "headline": "Compared with SOTA baselines, MAP more consistently lands in the desirable upper-right quadrant.",
+     "summary": "Scatter plots of harmlessness versus helpfulness with quadrant lines.",
+     "devices": [
+      "assertion_title",
+      "chart_annotation",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "method",
+     "headline": "Value palettes can be set by quantiles, classifier thresholds or automatic adjustment, with feasibility checks.",
+     "summary": "Practical guidance on palette specification, optimization and user interaction.",
+     "devices": [
+      "text_slide",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "extension",
+     "headline": "An interactive MAP demo lets users try value palettes.",
+     "summary": "Screenshot of the demo with a QR code.",
+     "devices": [
+      "qr_link",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "recap",
+     "headline": "MAP enables principled multiple human value alignment.",
+     "summary": "Five numbered takeaways under a headline box.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 25,
+     "role": "closing",
+     "headline": "Thanks to the team; questions welcome.",
+     "summary": "Team photos, then a thank-you slide with contact and QR codes.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  }
+ ]
+}

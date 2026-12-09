@@ -1,0 +1,938 @@
+{
+ "decks": [
+  {
+   "talk_id": "iclr2023-oral-12524",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Opens directly with background on diffusion models as score-based generative models and the reverse SDE.",
+   "takeaway": "Approximating the intractable noisy likelihood with the Tweedie denoised estimate lets one pretrained diffusion model solve general noisy, even nonlinear, inverse problems by simple gradient steps.",
+   "topics": [
+    "diffusion models",
+    "inverse problems",
+    "posterior sampling",
+    "image restoration"
+   ],
+   "n_slides": 22,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Diffusion Posterior Sampling solves general noisy inverse problems.",
+     "summary": "Title slide with the paper title, presenter and five author photos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Diffusion models learn the score function, which drives a reverse SDE from noise to data.",
+     "summary": "Forward and reverse SDE diagram over a face denoising strip; clicks label the score term as a denoiser and as the network estimate.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "context",
+     "headline": "Inverse problems recover x from noisy measurements y, are ill-posed, and need a data prior.",
+     "summary": "Imaging-system schematic y = A(x) + noise with bullets on ill-posedness, then examples: inpainting, deblurring and CS-MRI.",
+     "devices": []
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "context",
+     "headline": "By Bayes' rule the posterior score is the likelihood gradient plus the prior score.",
+     "summary": "Measurement model and posterior sampling goal, then Bayes' rule with the likelihood term labelled measurement process and the prior term labelled score.",
+     "devices": [
+      "equation_annotation",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 11,
+     "role": "gap",
+     "headline": "Posterior sampling needs the gradient of log p(y|x_t), which is intractable.",
+     "summary": "Prior-sampling update rule, then the posterior-sampling update with the added likelihood gradient, which is marked intractable in red.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 15,
+     "role": "gap",
+     "headline": "The likelihood p(y|x_t) is intractable because the reverse distribution p(x0|x_t) is unknown.",
+     "summary": "'The devil is in the likelihood': a probabilistic graph over y, x0 and x_t with toucan images; clicks show the two known Gaussian conditionals and then the unknown p(x0|x_t).",
+     "devices": [
+      "progressive_build",
+      "assertion_title",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 17,
+     "role": "method",
+     "headline": "Factorising through x0 rewrites p(y|x_t) as an integral over p(x0|x_t).",
+     "summary": "The same graph is used to factor the integrand, using conditional independence of y and x_t given x0.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 21,
+     "role": "method",
+     "headline": "Pushing the expectation inside and using Tweedie's posterior mean gives a tractable approximation p(y|x0_hat).",
+     "summary": "Step-by-step derivation ending with p(y|x0_hat), with the Tweedie denoising proposition and a noisy-to-denoised face pair.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "theory",
+     "headline": "The Jensen-gap error of the approximation is upper bounded and vanishes as measurement noise goes to zero.",
+     "summary": "Theorem 1 shown in a red box: the approximation error is bounded by a constant with three factors.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 24,
+     "role": "method",
+     "headline": "DPS adds the gradient of the approximated likelihood to the pretrained score, in closed form for Gaussian and Poisson noise.",
+     "summary": "The posterior score is approximated by the score network plus a green likelihood term, then given as residual-norm gradients for Gaussian and Poisson noise.",
+     "devices": [
+      "progressive_build",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 26,
+     "role": "method",
+     "headline": "The likelihood gradient is computed by backpropagating the measurement residual of the Tweedie estimate through the score network.",
+     "summary": "Schematic of the forward pass from x_t through the network to x0_hat and A(x0_hat) minus y, then the backward propagation path.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "method",
+     "headline": "Any differentiable forward operator works, including phase retrieval and neural-network forward models.",
+     "summary": "Three cases are listed: linear A, Fourier-magnitude phase retrieval and a neural network G_phi, each with example images.",
+     "devices": []
+    },
+    {
+     "page_start": 28,
+     "page_end": 29,
+     "role": "method",
+     "headline": "DPS is DDPM ancestral sampling plus one gradient line on the measurement residual.",
+     "summary": "Algorithm boxes for Gaussian and Poisson DPS; a highlight then marks the lines that are plain unconditional DDPM sampling.",
+     "devices": [
+      "progressive_build",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 32,
+     "role": "qualitative",
+     "headline": "DPS recovers clean images from noisy x16 super-resolution, phase retrieval and non-uniform deblurring measurements.",
+     "summary": "Measurement and DPS output side by side for three tasks.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 33,
+     "role": "limitations",
+     "headline": "DPS requires the forward operator to be fully known, so blind problems such as blind deblurring are out of reach.",
+     "summary": "'Limitations & Future directions' asks what if the forward model is unknown, with a blind deconvolution example.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 34,
+     "role": "outlook",
+     "headline": "Parallel diffusion models for image and operator extend DPS to blind inverse problems.",
+     "summary": "Diagram of two parallel diffusion models from the authors' follow-up work (CVPR 2023).",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 35,
+     "role": "closing",
+     "headline": "Project page, code and poster session are listed.",
+     "summary": "Thank-you slide with links.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 36,
+     "role": "non_content",
+     "headline": "ICLR bumper.",
+     "summary": "Venue logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12526",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "archetype_secondary": "diagnosis_then_fix",
+   "hook": "A hungry-hippo photo title animation, then a chart of exploding foundation-model context lengths asking how to make the next jump.",
+   "takeaway": "The H3 layer plus FlashConv closes the quality and efficiency gaps between state space models and attention, letting SSM-based language models outperform Transformers up to 2.7B parameters.",
+   "topics": [
+    "language modeling",
+    "state space models",
+    "efficient sequence models",
+    "long context"
+   ],
+   "n_slides": 27,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 3,
+     "role": "title",
+     "headline": "Hungry Hungry Hippos: towards language modeling with state space models.",
+     "summary": "Title card, then the title set over a hippo photograph.",
+     "devices": []
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "hook",
+     "headline": "Foundation-model context length is exploding, and the next jump is the open question.",
+     "summary": "Line chart of context lengths from GPT-3 to GPT-4-32K; a red line then asks how to make the next jump.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "Attention is quadratic in sequence length, so the question is whether it can be replaced with something sub-quadratic.",
+     "summary": "Transformer diagram with the attention block highlighted; a click adds the question of a sub-quadratic replacement.",
+     "devices": [
+      "progressive_build",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 12,
+     "role": "contributions",
+     "headline": "H3 and FlashConv let language models scale to longer sequences and outperform Transformers.",
+     "summary": "H3 layer and FlashConv diagram with bullets added one by one: linear scaling, no fixed context, replaces almost all attention, beats Transformers, scales to 2.7B.",
+     "devices": [
+      "progressive_build",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "signpost",
+     "headline": "The talk has four parts: background, H3, FlashConv, empirical validation.",
+     "summary": "Photo grid agenda with four section labels.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 16,
+     "role": "context",
+     "headline": "SSMs are a promising primitive: a convolutional view for fast training and a recurrent view for fast generation.",
+     "summary": "SSM convolution and state equations with key properties added as bullets.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 20,
+     "role": "gap",
+     "headline": "SSMs lag Transformers in language-model perplexity and are slower than attention on short sequences.",
+     "summary": "Perplexity table (S4D, GSS vs Transformer) and a runtime benchmark plot, each with a red verdict, ending with the goal of closing both gaps.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line",
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "signpost",
+     "headline": "Next: understanding the gap with synthetic languages and closing it with H3.",
+     "summary": "Dark section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 22,
+     "page_end": 23,
+     "role": "example",
+     "headline": "Associative recall is a simple synthetic language that mimics recalling earlier information in a sentence.",
+     "summary": "A key-value sequence example, then a natural-language sentence with the same recall structure.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "motivating_evidence",
+     "headline": "SSMs fail associative recall while Transformers solve it perfectly.",
+     "summary": "Accuracy table: Transformer 100, S4D 38.8, GSS 19.8, with a red verdict.",
+     "devices": [
+      "minimal_table",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 28,
+     "role": "method",
+     "headline": "H3 stacks a shift SSM for local lookup and a diagonal SSM for global memory, joined by multiplicative interactions.",
+     "summary": "H3 layer diagram with each component highlighted in turn as its bullet appears.",
+     "devices": [
+      "moving_highlight",
+      "progressive_build",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 31,
+     "role": "results",
+     "headline": "H3 nearly matches Transformers on associative recall and comes within 0.4 PPL on OpenWebText, beating them with two attention layers.",
+     "summary": "Associative-recall table with H3 added, then a perplexity table including H3 + 2 attention.",
+     "devices": [
+      "progressive_build",
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 32,
+     "role": "signpost",
+     "headline": "Next: FlashConv.",
+     "summary": "Agenda grid with FlashConv highlighted.",
+     "devices": [
+      "agenda_progress",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 33,
+     "role": "context",
+     "headline": "SSM training computes the convolution with FFTs, which is asymptotically fast but slow in practice.",
+     "summary": "Video-clip keyframe; the speaker restates the efficiency gap and explains FFT convolution.",
+     "devices": []
+    },
+    {
+     "page_start": 34,
+     "page_end": 36,
+     "role": "method",
+     "headline": "FlashConv uses kernel fusion, a block FFT on tensor cores, and state passing to speed up FFT convolution.",
+     "summary": "PyTorch FFT-convolution code with labels; three red key ideas are added one by one.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 38,
+     "role": "results",
+     "headline": "Fusion and block FFT make SSMs faster than attention, but only when the sequence fits in SRAM.",
+     "summary": "Runtime-vs-sequence-length benchmark, then a red verdict.",
+     "devices": [
+      "chart_then_claim",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 41,
+     "role": "method",
+     "headline": "State passing uses the recurrent view to compute the convolution chunk by chunk, scaling beyond SRAM.",
+     "summary": "FlashConv chunk diagram with chunks dimmed and revealed.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 42,
+     "page_end": 43,
+     "role": "results",
+     "headline": "FlashConv is 2x faster than naive FFT convolution and 35x faster than attention at sequence length 32K.",
+     "summary": "Benchmark plots with an inset; a red verdict with the speedups follows.",
+     "devices": [
+      "chart_then_claim",
+      "chart_annotation",
+      "zoom_inset"
+     ]
+    },
+    {
+     "page_start": 44,
+     "page_end": 44,
+     "role": "signpost",
+     "headline": "Next: empirical validation.",
+     "summary": "Agenda grid with Empirical Validation highlighted.",
+     "devices": [
+      "agenda_progress",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 45,
+     "page_end": 45,
+     "role": "results",
+     "headline": "Up to 2.7B parameters, hybrid H3 models outperform Transformers of the same size in perplexity.",
+     "summary": "Perplexity table on the Pile, OpenWebText and WikiText-103 with a red verdict.",
+     "devices": [
+      "assertion_title",
+      "paper_table_paste",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 46,
+     "page_end": 48,
+     "role": "results",
+     "headline": "H3 generates tokens up to 2.4x faster than Transformers, and recurrence allows infinite generation.",
+     "summary": "Generation-throughput table, then red verdicts added.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 49,
+     "page_end": 51,
+     "role": "qualitative",
+     "headline": "An H3 model generates coherent text from a prompt about ICLR in Rwanda.",
+     "summary": "Prompt in bold, a video clip, then the generated answer.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 52,
+     "page_end": 52,
+     "role": "recap",
+     "headline": "H3 replaces almost all attention layers, FlashConv scales SSMs, and together they outperform Transformers up to 2.7B.",
+     "summary": "Summary slide with three statements.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 53,
+     "page_end": 53,
+     "role": "closing",
+     "headline": "Thanks, poster number, contacts, paper and code links.",
+     "summary": "Thank-you slide with a QR code and author photos.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 54,
+     "page_end": 54,
+     "role": "non_content",
+     "headline": "ICLR bumper.",
+     "summary": "Venue logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12532",
+   "contribution": "method",
+   "archetype": "example_driven",
+   "archetype_secondary": "contribution_walkthrough",
+   "hook": "Starts from a 2D MNIST autoencoder whose latent space is plotted directly, asking what shapes it.",
+   "takeaway": "Representing each sample by its cosine similarities to a set of anchors makes latent spaces invariant to angle-preserving transformations, enabling zero-shot stitching and comparison across separately trained models.",
+   "topics": [
+    "representation learning",
+    "latent space",
+    "model stitching",
+    "invariance"
+   ],
+   "n_slides": 48,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Relative representations enable zero-shot latent space communication.",
+     "summary": "Title slide with authors and logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "An encoder embeds data into a latent space that a decoder uses; a 2D autoencoder lets that space be plotted directly.",
+     "summary": "Video-clip keyframes; the speaker introduces encoder-decoder networks and the 2D latent space of an autoencoder.",
+     "devices": []
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Beyond the data and task, initialization, shuffling, seed and hyperparameters also shape the latent space.",
+     "summary": "'Latent Space Contributing Factors': an Ideally column, then an In practice column of stochastic factors.",
+     "devices": [
+      "progressive_build",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 10,
+     "role": "motivating_evidence",
+     "headline": "Two MNIST autoencoders trained with different seeds give different latent spaces that nonetheless look alike.",
+     "summary": "MNIST samples and animations of two latent spaces evolving during training, colored by class, with two anchor points starred.",
+     "devices": [
+      "side_by_side",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "insight",
+     "headline": "Re-expressing each point by its distances to shared anchors makes the two latent spaces very similar.",
+     "summary": "Distances from a sample to two starred anchors are drawn in both spaces, followed by an animated change of reference frame.",
+     "devices": [
+      "annotated_image",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "question",
+     "headline": "Can we model how these distinct latent spaces are related?",
+     "summary": "A question alone on a black slide.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 16,
+     "role": "insight",
+     "headline": "The latent spaces are assumed to differ by an angle-preserving transformation, so only angles matter.",
+     "summary": "Video-clip keyframes; the speaker explains rotations, translations and scaling as the transformations to be invariant to.",
+     "devices": []
+    },
+    {
+     "page_start": 17,
+     "page_end": 19,
+     "role": "method",
+     "headline": "The relative representation of a sample is its vector of cosine similarities to a set of anchor samples.",
+     "summary": "Algorithm steps revealed with earlier lines dimmed, the formula, an anchors-to-sample diagram and a short differentiable PyTorch snippet.",
+     "devices": [
+      "spotlight_dim",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 23,
+     "role": "method",
+     "headline": "The representation is computed independently per space, its size is set by the number of anchors, and anchor and similarity choices set its invariances.",
+     "summary": "Three properties highlighted one at a time, with anchors and similarity colored as in the algorithm.",
+     "devices": [
+      "spotlight_dim",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "signpost",
+     "headline": "First application: semantic invariance.",
+     "summary": "Section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 25,
+     "page_end": 29,
+     "role": "analysis",
+     "headline": "Latent spaces with the same semantics, such as FastText and Word2Vec, become similar in the relative space.",
+     "summary": "Word embeddings in two absolute spaces colored by semantic area, an animated transformation, and a summary statement.",
+     "devices": [
+      "side_by_side",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "signpost",
+     "headline": "Second application: a latent performance metric.",
+     "summary": "Section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 31,
+     "page_end": 36,
+     "role": "analysis",
+     "headline": "Relative latent similarity to a good reference model correlates strongly with performance, also during training.",
+     "summary": "Cora graph with a reference model, then a performance vs relative-similarity scatter built as models with changed hyperparameters are added.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 37,
+     "role": "signpost",
+     "headline": "Third application: zero-shot stitching.",
+     "summary": "Section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 38,
+     "page_end": 41,
+     "role": "qualitative",
+     "headline": "Stitching encoder and decoder from different runs breaks absolute autoencoders but works with relative ones.",
+     "summary": "Two encoder-decoder pairs are swapped; image rows for identity, AE, VAE and relative AE on Fashion-MNIST and MNIST.",
+     "devices": [
+      "qualitative_grid"
+     ]
+    },
+    {
+     "page_start": 42,
+     "page_end": 42,
+     "role": "results",
+     "headline": "Relative representations allow zero-shot stitching across architectures on CIFAR-100 and ImageNet.",
+     "summary": "Cross-architecture stitching table, absolute vs relative.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 43,
+     "page_end": 44,
+     "role": "results",
+     "headline": "A classifier trained on English stitches onto latent spaces of other languages with good F-score using relative representations.",
+     "summary": "Setup text, then a bar chart of absolute vs relative stitching across English, Spanish, French and Japanese.",
+     "devices": [
+      "chart_then_claim"
+     ]
+    },
+    {
+     "page_start": 45,
+     "page_end": 45,
+     "role": "signpost",
+     "headline": "Next: parallel anchors.",
+     "summary": "Section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 46,
+     "page_end": 48,
+     "role": "method",
+     "headline": "Parallel anchors are a partial correspondence between anchor sets that represent the same concepts in two spaces.",
+     "summary": "Two latent-space ovals with anchors marked, then video-clip keyframes.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 49,
+     "page_end": 53,
+     "role": "recap",
+     "headline": "Zero-shot communication between latent spaces serves model stitching, performance measurement and multimodal models, with future directions in invariances and supervision.",
+     "summary": "Summary of applications and future directions with each bullet highlighted in turn, ending on a video-clip keyframe.",
+     "devices": [
+      "spotlight_dim",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 54,
+     "page_end": 54,
+     "role": "non_content",
+     "headline": "ICLR bumper.",
+     "summary": "Venue logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12533",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "An image of an orange on a branch: why spend hundreds of ViT tokens when three would describe it?",
+   "takeaway": "Merging similar tokens with a fast bipartite matching inside every block roughly doubles ViT throughput with small accuracy loss, even without training.",
+   "topics": [
+    "vision transformers",
+    "efficient inference",
+    "token merging",
+    "video recognition"
+   ],
+   "n_slides": 34,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 2,
+     "role": "title",
+     "headline": "Token Merging: your ViT but faster.",
+     "summary": "Title slide, then author photos and affiliations are added.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 5,
+     "role": "hook",
+     "headline": "ToMe makes a ViT faster by shrinking the number of tokens through the network.",
+     "summary": "A ViT drawn as a uniform stack of blocks is redrawn as a tapering stack, then a video-clip keyframe.",
+     "devices": [
+      "diagram_morph",
+      "before_after"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 8,
+     "role": "example",
+     "headline": "An image a ViT splits into hundreds of tokens can be described by about three regions.",
+     "summary": "'Why Merge Tokens?': an orange image split into a patch grid with a cartoon ViT, then the same image outlined into three regions.",
+     "devices": [
+      "annotated_image",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 12,
+     "role": "contributions",
+     "headline": "ToMe gradually merges tokens, halving compute, and needs no training.",
+     "summary": "Bar plots of token count per block, then tapering bars with a triangle marking half the area, then 'Training is not necessary!'.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 15,
+     "role": "method",
+     "headline": "A ToMe module sits between attention and MLP in every block and removes r tokens.",
+     "summary": "ViT block diagram with ToMe inserted, then the module's input and merged output tokens.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 17,
+     "role": "gap",
+     "headline": "K-means is too slow and changes too many features; merging must be fast and make only small changes.",
+     "summary": "K-means crossed out in red, followed by two requirements.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 21,
+     "role": "method",
+     "headline": "Bipartite soft matching partitions tokens, links each source to its most similar destination, and merges the top r edges.",
+     "summary": "Numbered steps shown with source and destination token columns and edges, ending with 'Bipartite = Fast; modifies <= 2r tokens'.",
+     "devices": [
+      "step_synced_diagram",
+      "progressive_build",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "signpost",
+     "headline": "More tricks: features for similarity.",
+     "summary": "Section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 23,
+     "page_end": 28,
+     "role": "method",
+     "headline": "Similarity is measured on the attention keys, which already summarise token content and are computed for free.",
+     "summary": "Block diagram pointing at the similarity input with the problem that raw features may not align, then the attention diagram highlighting K, ending on video-clip keyframes.",
+     "devices": [
+      "annotated_image",
+      "zoom_inset",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 37,
+     "role": "method",
+     "headline": "Tracking token size enables proportional attention, weighted merging and weighted average pooling.",
+     "summary": "Image after one ToMe block with merged and unmerged tokens annotated, a size vector N, then three fixes added, including the log-N attention term.",
+     "devices": [
+      "annotated_image",
+      "progressive_build",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 40,
+     "role": "results",
+     "headline": "Without training, ToMe doubles ViT-L speed with a 1.7% accuracy drop.",
+     "summary": "Video-clip keyframes, then merged-token images with the headline numbers.",
+     "devices": [
+      "big_number"
+     ]
+    },
+    {
+     "page_start": 41,
+     "page_end": 43,
+     "role": "results",
+     "headline": "Without training, bipartite merging matches pruning speed with far less accuracy loss than pruning or k-means.",
+     "summary": "Table built row by row; the ToMe row is highlighted.",
+     "devices": [
+      "progressive_build",
+      "table_highlight",
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 44,
+     "page_end": 46,
+     "role": "results",
+     "headline": "On huge SWAG models, ToMe doubles throughput off the shelf with only a 0.3% drop.",
+     "summary": "Accuracy-vs-throughput curves with arrows marking 2x speed and the drop annotated.",
+     "devices": [
+      "chart_annotation",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 47,
+     "page_end": 48,
+     "role": "results",
+     "headline": "Training with ToMe further reduces the accuracy loss on MAE models.",
+     "summary": "Accuracy-vs-throughput curves for off-the-shelf and trained models, with arrows marking the recovered accuracy.",
+     "devices": [
+      "chart_annotation",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 49,
+     "page_end": 51,
+     "role": "results",
+     "headline": "ToMe gives at least 2x speed-up across images, video and audio with small accuracy drops.",
+     "summary": "Video-clip keyframe, then three small tables with the speed and accuracy cells circled.",
+     "devices": [
+      "table_highlight",
+      "parallel_columns",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 52,
+     "page_end": 55,
+     "role": "results",
+     "headline": "With ToMe a larger model runs at the speed or FLOPs of a smaller one while being more accurate.",
+     "summary": "Image and video columns, each dimmed in turn as its table shows ViT-H/ViT-L + ToMe matching a smaller model's cost with higher accuracy.",
+     "devices": [
+      "spotlight_dim",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 56,
+     "page_end": 56,
+     "role": "results",
+     "headline": "ToMe cuts real training time on video in half.",
+     "summary": "Table of training throughput and fine-tuning time with the cells circled.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 57,
+     "page_end": 59,
+     "role": "extension",
+     "headline": "ToMe also applies to Stable Diffusion with a one-line patch.",
+     "summary": "U-Net block diagram with merge and unmerge, then a code snippet with the patch line circled.",
+     "devices": [
+      "paper_figure_paste",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 60,
+     "page_end": 60,
+     "role": "signpost",
+     "headline": "Next: visualizations.",
+     "summary": "Section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 61,
+     "page_end": 66,
+     "role": "analysis",
+     "headline": "Merged tokens form rudimentary semantic segments and track objects across video frames.",
+     "summary": "Image grids with final merged tokens, where circles move across examples, and video frames tracking a basketball, ending with a video-clip keyframe.",
+     "devices": [
+      "moving_highlight",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 67,
+     "page_end": 67,
+     "role": "closing",
+     "headline": "Poster number and code links for classification and diffusion.",
+     "summary": "Thank-you slide with two QR codes and token visualizations.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  }
+ ]
+}

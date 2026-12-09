@@ -1,0 +1,1199 @@
+{
+ "decks": [
+  {
+   "talk_id": "icml2025-oral-47178",
+   "contribution": "benchmark_dataset",
+   "contribution_secondary": "empirical_study",
+   "archetype": "question_driven",
+   "archetype_secondary": "artifact_tour",
+   "hook": "A physics force-analysis problem is solved step by step with human sketches, then GPT-4o is shown getting the repulsion direction wrong.",
+   "takeaway": "MLLMs still lag human experts by over 20% on EMMA because they reason mainly in language, and neither CoT, test-time scaling nor RL closes the visual-reasoning gap.",
+   "topics": [
+    "multimodal reasoning",
+    "mllm evaluation",
+    "benchmark",
+    "visual reasoning",
+    "test-time scaling"
+   ],
+   "n_slides": 33,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk asks whether MLLMs can reason and think in multimodality.",
+     "summary": "Title page with the EMMA logo, authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 7,
+     "role": "example",
+     "headline": "A three-charge force problem is solved by humans through quick sketches of repulsion and attraction.",
+     "summary": "A physics question from EMMA is shown, then a human reasoning panel builds up sketch by sketch ('alike repel', 'opposites attract') to the combined force direction.",
+     "devices": [
+      "progressive_build",
+      "running_example",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "context",
+     "headline": "Multimodal reasoning is a back-and-forth process between interpreting visual inputs and reasoning steps.",
+     "summary": "The worked example is used to define MM reasoning as a text clue, visual input, sketching and option-matching chain in which visual aids are integral.",
+     "devices": [
+      "running_example",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 12,
+     "role": "gap",
+     "headline": "GPT-4o fails the example because it misidentifies the direction of repulsion.",
+     "summary": "The slide asks whether MLLMs can do this cross-modal reasoning, then adds the model's textual reasoning with the erroneous step marked by a red cross.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 14,
+     "role": "question",
+     "headline": "Is this failure common, i.e. can MLLMs reason in multimodality at all?",
+     "summary": "A text-only slide raises the research question over two clicks.",
+     "devices": [
+      "question_slide",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 16,
+     "role": "contributions",
+     "headline": "EMMA is introduced as a benchmark that demands cross-modal reasoning not solvable by a single modality.",
+     "summary": "A text slide announces the need for an enhanced multimodal reasoning benchmark, followed by a slide of EMMA sample problems with its three properties.",
+     "devices": [
+      "qr_link",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "gap",
+     "headline": "Existing benchmarks such as MathVista and MMMU emphasise text-dominant reasoning or shallow visual cues.",
+     "summary": "Example questions from existing benchmarks answerable from text or captions alone are shown with check marks and a red cross verdict.",
+     "devices": [
+      "takeaway_line",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 20,
+     "role": "method",
+     "headline": "EMMA filters existing benchmarks and adds newly constructed problems, totalling 2,788 questions across math, physics, chemistry and coding.",
+     "summary": "A curation pipeline diagram shows filtering from existing benchmarks plus manual additions, then a sunburst chart gives the subject and skill composition and the 400-question EMMA-mini subset.",
+     "devices": [
+      "paper_figure_paste",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "setup",
+     "headline": "Human experts per subject provide a reference score on EMMA-mini.",
+     "summary": "Leaderboard rows for high and low human expert scores with bullets on how they were obtained.",
+     "devices": [
+      "minimal_table",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "results",
+     "headline": "Even Gemini-2.5-pro and tool-using o3/o4-mini lag human experts by more than 20%.",
+     "summary": "A reduced leaderboard compares top models against human experts with the gap stated underneath.",
+     "devices": [
+      "minimal_table",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 24,
+     "role": "results",
+     "headline": "The human-model gap is largest in math, while Gemini 2.5 Pro does relatively well in physics.",
+     "summary": "Per-subject observations under the leaderboard, followed by the full EMMA leaderboard table.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 27,
+     "role": "analysis",
+     "headline": "Humans reason with simple hand-drawn sketches while models like o3 rely on long textual steps.",
+     "summary": "Human sketches and o3 responses on the same problems are compared, leading to a cartoon bar chart of the human-MLLM gap attributed to language-dominant reasoning.",
+     "devices": [
+      "side_by_side",
+      "metaphor_figure",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 29,
+     "role": "analysis",
+     "headline": "Most model errors stem from visual reasoning rather than perception or knowledge.",
+     "summary": "A pie chart of error types is followed by an overlaid example of a visual reasoning error on a 3D field simulation problem.",
+     "devices": [
+      "assertion_title",
+      "zoom_inset"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 31,
+     "role": "signpost",
+     "headline": "The first route to improving multimodal reasoning examined is chain-of-thought.",
+     "summary": "A question divider 'How to improve MM reasoning?' gains the label Chain-of-Thought.",
+     "devices": [
+      "question_slide",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 32,
+     "role": "results",
+     "headline": "CoT prompting helps closed-source models but hurts open-source models.",
+     "summary": "The CoT vs direct results table is shown with a coloured verdict line.",
+     "devices": [
+      "paper_table_paste",
+      "takeaway_line",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 34,
+     "role": "results",
+     "headline": "The more a task relies on visual reasoning, the less CoT helps.",
+     "summary": "Example multi-hop counting and 2D transformation tasks are contrasted, then a bar chart of CoT minus direct accuracy for both tasks.",
+     "devices": [
+      "side_by_side",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 37,
+     "role": "analysis",
+     "headline": "CoT thoughts show superficial association with spatial manipulations rather than genuine visual reasoning.",
+     "summary": "A GPT-4o CoT response on a paper-folding problem is overlaid with its error analysis, ending with a callout calling for spatial imagination beyond language.",
+     "devices": [
+      "progressive_build",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 38,
+     "role": "signpost",
+     "headline": "The second route examined is test-time compute scaling.",
+     "summary": "Section divider for test-time compute scaling.",
+     "devices": []
+    },
+    {
+     "page_start": 39,
+     "page_end": 39,
+     "role": "setup",
+     "headline": "Majority voting, best-of-N and tournament selection are tried with up to 16 candidates.",
+     "summary": "Diagrams of the three test-time scaling strategies.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 40,
+     "page_end": 40,
+     "role": "results",
+     "headline": "More textual CoT candidates do not yield better visual reasoning.",
+     "summary": "A table of accuracy versus number of candidates per model and strategy with highlighted cells.",
+     "devices": [
+      "assertion_title",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 41,
+     "page_end": 41,
+     "role": "signpost",
+     "headline": "The third route examined is reinforcement learning scaling.",
+     "summary": "Section divider for RL scaling.",
+     "devices": []
+    },
+    {
+     "page_start": 42,
+     "page_end": 42,
+     "role": "results",
+     "headline": "RL-trained reasoning models are maybe promising but remain far from human level.",
+     "summary": "Leaderboard rows for RL-trained models with references to VL-Rethinker and SRPO.",
+     "devices": [
+      "minimal_table",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 43,
+     "page_end": 44,
+     "role": "outlook",
+     "headline": "MM reasoning needs to move from language-driven to cross-modal collaboration via modality-unified models and visual generation.",
+     "summary": "The gap cartoon returns next to future-work bullets, then a diagram of scaling unified models and enhanced visual generation and interaction.",
+     "devices": [
+      "recurring_motif",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 45,
+     "page_end": 45,
+     "role": "closing",
+     "headline": "Thanks, with links to the homepage and Twitter.",
+     "summary": "Thanks slide with QR codes and author photos.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2025-oral-47179",
+   "contribution": "theory",
+   "contribution_secondary": "method",
+   "archetype": "demo_first",
+   "archetype_secondary": "paper_order",
+   "hook": "The talk opens directly with an animated definition of bichromatic Euclidean matching on red and blue points.",
+   "takeaway": "A p-tree based dynamic algorithm maintains a constant approximation of Euclidean bipartite matching (discrete 1-Wasserstein distance) in sublinear update time, nearly matching a lower bound.",
+   "topics": [
+    "dynamic algorithms",
+    "euclidean matching",
+    "wasserstein distance",
+    "approximation algorithms"
+   ],
+   "n_slides": 12,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Fully dynamic Euclidean bi-chromatic matching can be maintained in sublinear update time.",
+     "summary": "Title page with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 6,
+     "role": "context",
+     "headline": "Bipartite Euclidean matching asks for a perfect red-blue matching of minimum total distance.",
+     "summary": "Red and blue points appear, a matching and its weight are defined, the goal box is added and a better matching replaces the first one.",
+     "devices": [
+      "progressive_build",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 10,
+     "role": "context",
+     "headline": "The discrete 1-Wasserstein distance used in machine learning is exactly bipartite Euclidean matching.",
+     "summary": "Bullets build up the Wasserstein distance between two distributions, its ML uses, and its equivalence to the matching problem, with hand-drawn distribution plots.",
+     "devices": [
+      "progressive_build",
+      "section_tag",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "context",
+     "headline": "In the dynamic setting red-blue pairs are inserted and deleted and a constant approximation of the optimal matching must be maintained fast.",
+     "summary": "An animated matching changes under insertions and deletions, then a goal box states the algorithmic target.",
+     "devices": [
+      "progressive_build",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 15,
+     "role": "theory",
+     "headline": "An O(1/eps)-approximate matching can be maintained in O(n^eps) amortized update time, and no sublinear algorithm beats a 2-approximation.",
+     "summary": "The upper bound and the matching lower bound are added as two coloured statement boxes.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 18,
+     "role": "results",
+     "headline": "The dynamic algorithm is 100-1000x faster than the static approximation and estimates 1-Wasserstein distance within about a factor of two.",
+     "summary": "Two pasted plots are added in turn: speedup over the static algorithm and Wasserstein estimates versus exact values.",
+     "devices": [
+      "progressive_build",
+      "paper_figure_paste",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 23,
+     "role": "method",
+     "headline": "A p-tree recursively splits cells into p^2 subcells, matches points within leaves and forwards excess points to the parent.",
+     "summary": "A tree diagram of cells builds alongside bullets defining p-trees, leaf matching and forwarding of excess points.",
+     "devices": [
+      "step_synced_diagram",
+      "progressive_build",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 30,
+     "role": "method",
+     "headline": "Leaves use the exact Hungarian algorithm while internal nodes shift points to cell centres to get a fast constant approximation.",
+     "summary": "Two columns contrast the Hungarian algorithm (exact but cubic) with shifting points to cell middles (approximate but fast), each with check and cross marks.",
+     "devices": [
+      "parallel_columns",
+      "progressive_build",
+      "problem_solution_pair"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 36,
+     "role": "method",
+     "headline": "Updates only affect two leaf-to-root paths, whose matchings are fixed bottom up by augmenting rather than recomputing.",
+     "summary": "A p-tree with highlighted affected paths is shown while bullets list the update steps and the two repair options, highlighting augmentation.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 42,
+     "role": "method",
+     "headline": "Since each excess set changes by at most one, augmenting along a shortest path in an auxiliary graph keeps a constant approximation.",
+     "summary": "Numbered steps (auxiliary graph, shortest path, augmentation) are added one by one above a matching sketch.",
+     "devices": [
+      "progressive_build",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 43,
+     "page_end": 44,
+     "role": "recap",
+     "headline": "An efficient dynamic approximation algorithm for Euclidean bipartite matching gives large speedups and nearly matches the lower bound.",
+     "summary": "Conclusion bullets on problem, algorithm and experiments, with a 'Thank you!' stamp added.",
+     "devices": [
+      "text_slide",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 45,
+     "page_end": 45,
+     "role": "non_content",
+     "headline": "The recording ends on the ICML bumper during Q&A.",
+     "summary": "ICML venue bumper frame over which questions are taken.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2025-oral-47180",
+   "contribution": "method",
+   "contribution_secondary": "theory",
+   "archetype": "paper_order",
+   "hook": "Open-weight generative models put content generation a few prompts away, and 'with great power comes great responsibility' is illustrated with news of misuse.",
+   "takeaway": "Model immunization can be framed as making the harmful task's Hessian ill-conditioned for linear probing, optimized with two differentiable condition-number regularizers.",
+   "topics": [
+    "model immunization",
+    "ai safety",
+    "condition number",
+    "fine-tuning",
+    "optimization"
+   ],
+   "n_slides": 18,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Model immunization is studied from a condition number perspective.",
+     "summary": "Title page with author photos and Purdue logo.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "hook",
+     "headline": "Open-weight generative models make harmful content generation easy, so releasing them carries responsibility.",
+     "summary": "Image slides show Stable Diffusion and DeepFloyd outputs, a Spider-Man 'great responsibility' meme, and news clippings about deepfakes and style imitation.",
+     "devices": [
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Erased concepts are easy to re-learn by fine-tuning a released model, so immunization must make fine-tuning hard.",
+     "summary": "A threat-model diagram shows erasure followed by malicious adaptation recovering the erased style; the second click relabels the goal as immunization equals hard to fine-tune.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "context",
+     "headline": "Immunization learns a linear feature extractor on which linear probing for the harmful task is difficult but not for other tasks.",
+     "summary": "Goal and setting bullets define the pre-training and harmful tasks, linear adapters and the bad actor's linear probing.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "context",
+     "headline": "A large Hessian condition number slows gradient descent convergence and so makes fine-tuning hard.",
+     "summary": "Definition of condition number and the steepest-descent convergence bound, with two loss-landscape plots and a takeaway arrow chain.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 10,
+     "role": "method",
+     "headline": "Immunization is defined by condition numbers, which in the linear case depend on the relative angle between feature-extractor and covariance singular vectors.",
+     "summary": "The three-part definition of immunization with highlighted condition-number terms, then the Hessian and its singular values with a callout and the question of how to train such an extractor.",
+     "devices": [
+      "boxed_formula",
+      "keyword_color",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "method",
+     "headline": "The objective combines an ill-conditioning regularizer on the harmful task, a well-conditioning regularizer on the pre-training task and the task loss.",
+     "summary": "The objective is broken into three labelled terms, each with its purpose.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "theory",
+     "headline": "The proposed regularizer upper-bounds the inverse condition number, is differentiable and its gradient step monotonically increases the condition number.",
+     "summary": "Three pasted formal statements on the regularizer's bound, differentiability and monotonicity.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "method",
+     "headline": "The objective is solved by condition-number regularized gradient descent.",
+     "summary": "The pasted algorithm box with the regularizer updates highlighted next to the objective.",
+     "devices": [
+      "paper_figure_paste",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "setup",
+     "headline": "Immunization is measured by a relative immunization ratio and compared against R_ill only, IMMA and direct condition-number optimization.",
+     "summary": "The RIR metric formula and a numbered baseline list.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "results",
+     "headline": "On house-price regression the method gives the largest immunization ratio, slowing convergence on the harmful task but not the other task.",
+     "summary": "A results table and two norm-ratio convergence plots with captions on which convergence is preferred.",
+     "devices": [
+      "paper_table_paste",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "results",
+     "headline": "On MNIST digit pairs the method succeeds at immunization for most pairs where baselines fail.",
+     "summary": "Four heatmap grids of log RIR per digit pair for each method, coloured blue for success and red for failure.",
+     "devices": [
+      "small_multiples",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 19,
+     "role": "results",
+     "headline": "With pre-trained ResNet18 and ViT features the method immunizes while keeping pre-training task accuracy.",
+     "summary": "Bullets on the deep-net setting precede a results table with boxed columns, then fine-tuning accuracy curves on the harmful task.",
+     "devices": [
+      "progressive_build",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "recap",
+     "headline": "A condition-number framework with two differentiable regularizers is a first step towards principled model immunization.",
+     "summary": "Takeaway bullets, project QR code, related works and a Spider-Man comic panel.",
+     "devices": [
+      "qr_link",
+      "bookend",
+      "text_slide"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2025-oral-47181",
+   "contribution": "theory",
+   "archetype": "problem_gap_fix",
+   "archetype_secondary": "contribution_walkthrough",
+   "hook": "The talk opens on a data-to-predictions-to-decisions diagram of forecasting for downstream agents in adversarial online settings.",
+   "takeaway": "Event-unbiased prediction, a tractable relaxation of high-dimensional calibration, efficiently gives downstream agents strong guarantees such as conditional regret and online multicalibration.",
+   "topics": [
+    "online learning",
+    "calibration",
+    "sequential decision making",
+    "regret",
+    "forecasting"
+   ],
+   "n_slides": 12,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk is about high-dimensional prediction for sequential decision making.",
+     "summary": "Title page with speaker, coauthor photos and Penn logo.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Forecasts of a high-dimensional state should be trustworthy enough that agents can best respond to them as if they were true.",
+     "summary": "A data-predictions-decisions diagram sets the online forecasting setting, then agents are formalised by utility functions with the online routing problem as running model.",
+     "devices": [
+      "running_example",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Calibration makes best responses optimal but is statistically and computationally prohibitive when the state dimension is large.",
+     "summary": "Bullets define calibration and its decision-theoretic benefits, then state the high-dimensional obstacle and the idea of conditioning on only polynomially many events.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "contributions",
+     "headline": "Event-unbiased prediction is a flexible, efficient online framework that relaxes high-dimensional calibration for decision making.",
+     "summary": "Contribution slide listing what the framework enables: coordinating many agents, no-regret over exponentially large action spaces and conditional regret.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "overview",
+     "headline": "Each round the algorithm predicts a state from context and past data, agents best respond, and the true state is revealed.",
+     "summary": "Predict-then-act framework diagram with event collection, predictor and multiple agents.",
+     "devices": []
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "theory",
+     "headline": "Event-unbiased predictions achieve bias O(log(d|E|T) sqrt(n_T(E))) for every event in polynomial time.",
+     "summary": "Definitions of events and bias followed by the boxed main theorem.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "example",
+     "headline": "Real-time congestion forecasts let travelers obtain no regret conditionally on days such as weekends or rainy days.",
+     "summary": "The online routing example returns with a city road map and a list of conditioning events.",
+     "devices": [
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "theory",
+     "headline": "For any online combinatorial optimization problem a small event family gives all agents simultaneous sqrt(T) conditional regret.",
+     "summary": "Definition of Xi-conditional regret generalising existing regret notions, with the boxed theorem.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "theory",
+     "headline": "Event unbiasedness yields the first efficient online multicalibration algorithm with O(T^{2/3}) error.",
+     "summary": "The ECE metric and the result statement for multicalibration via discretized event-unbiased predictions.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "extension",
+     "headline": "Event-unbiased forecasting also supports no-swap-regret for many agents and follow-up applications.",
+     "summary": "A list of further applications including conformal-style prediction sets, prior-free mechanism design and agreement protocols.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "closing",
+     "headline": "Thank you.",
+     "summary": "Thank-you slide with a poster invitation.",
+     "devices": []
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "non_content",
+     "headline": "Q&A takes place over the ICML bumper.",
+     "summary": "Venue bumper frame during Q&A on multi-step prediction and lower bounds.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2025-oral-47182",
+   "contribution": "benchmark_dataset",
+   "archetype": "artifact_tour",
+   "hook": "After a team slide, the talk notes growing interest in ML for math and that existing datasets miss how mathematicians actually work.",
+   "takeaway": "The Algebraic Combinatorics Dataset Repository provides raw mathematical data on open and foundational problems for ML-driven conjecture generation, where models can score highly but extracting insight remains the challenge.",
+   "topics": [
+    "ai for math",
+    "algebraic combinatorics",
+    "datasets",
+    "conjecture generation",
+    "interpretability"
+   ],
+   "n_slides": 14,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 2,
+     "role": "title",
+     "headline": "A suite of algebraic combinatorics datasets captures research-level conjecturing ability.",
+     "summary": "Title slide with a dataset visual, followed by a team slide grouping members by institution.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Existing math datasets cover known material and target solutions or proofs, missing exploration and open problems.",
+     "summary": "Bullets on ML for math datasets and two challenges, with Gauss's prime tables added as an illustration of data-driven conjecturing.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "context",
+     "headline": "A mathematician's workflow cycles from raw data and conjecture generation through literature search to proof, and this work targets the first step.",
+     "summary": "A cycle diagram of exploration, literature search and proof development with a red 'This work' arrow on raw mathematical data.",
+     "devices": [
+      "field_map"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "contributions",
+     "headline": "The repository collects ML-formatted raw data on open and foundational problems in algebraic combinatorics.",
+     "summary": "Bullets describing the repository next to a screenshot of its README.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "context",
+     "headline": "Algebraic combinatorics is a good fit because its objects are discrete, computer friendly and generable in large quantities.",
+     "summary": "Definition of the field with reasons for choosing it and a cast of characters such as Young tableaux, permutations and the SAGE library.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "method",
+     "headline": "Nine datasets spanning lattice paths to Schubert structure constants each come with context, an ML framing and baseline performance.",
+     "summary": "A table of the datasets with inputs, outputs, sizes and classes, with a callout listing what is provided per dataset.",
+     "devices": [
+      "progressive_build",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "example",
+     "headline": "Schubert structure constants are conjectured to count something combinatorial, an open problem for over twenty years.",
+     "summary": "Definition of Schubert polynomials, why they matter, and how their products expand with structure constants, with a callout on why they should count something.",
+     "devices": [
+      "running_example",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 13,
+     "role": "results",
+     "headline": "Off-the-shelf narrow models reach high accuracy on the Schubert dataset, and LLMs reach 100% via program synthesis, but without new mathematics.",
+     "summary": "A baseline accuracy table with the Schubert rows boxed and an interpretability challenge callout, then an LLM in-context and program synthesis table.",
+     "devices": [
+      "table_highlight",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "outlook",
+     "headline": "AI can extend mathematicians' intuition across vast numbers of examples, with open opportunities for interpretability, foundation models and dataset design.",
+     "summary": "Discussion bullets with a number-line graphic contrasting the range humans and ML can examine.",
+     "devices": [
+      "metaphor_figure",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "non_content",
+     "headline": "Q&A takes place over the ICML bumper.",
+     "summary": "Venue bumper frame during Q&A on failed intuitions and extrapolation in n.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2025-oral-47185",
+   "contribution": "method",
+   "archetype": "question_driven",
+   "hook": "The talk opens by asking why knowledge distillation is needed: small language models are efficient and KD makes them more effective.",
+   "takeaway": "DistiLLM-2 boosts LLM distillation by contrasting skew KL on teacher outputs with skew reverse KL on student outputs, plus a curriculum on the loss coefficients.",
+   "topics": [
+    "knowledge distillation",
+    "large language models",
+    "contrastive learning",
+    "small language models"
+   ],
+   "n_slides": 18,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "A contrastive approach boosts the distillation of LLMs.",
+     "summary": "Title slide with author photos and KAIST AI and Microsoft logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Knowledge distillation lets compact small language models learn from large teachers' output distributions.",
+     "summary": "Bullets on why SLMs and KD matter.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Prior KD work optimises either the loss or the data but overlooks their synergy.",
+     "summary": "Prior works are listed under loss formulation and data curation, with the shared shortcoming highlighted in red.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "contributions",
+     "headline": "CALD, a contrastive distillation loss, is refined from both the data perspective and the loss perspective.",
+     "summary": "A colour-coded overview pairs the research question and its two sub-questions with the proposed method components.",
+     "devices": [
+      "semantic_color",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Contrastive preference objectives like DPO both raise preferred and lower dispreferred responses, raising the question of applying this to KD.",
+     "summary": "The DPO loss with annotations and a red research question at the bottom.",
+     "devices": [
+      "equation_annotation",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Directly applying DPO to KD (DPKD) makes small students lose pre-trained information rather than fit the teacher.",
+     "summary": "The DPKD loss with annotated terms, a bar chart of teacher and student likelihoods with DPKD boxed, and a takeaway line.",
+     "devices": [
+      "equation_annotation",
+      "takeaway_line",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "motivating_evidence",
+     "headline": "Forward KL pulls up likelihood on the teacher distribution head while reverse KL pushes down the tail among student outputs.",
+     "summary": "Toy and LLM experiment plots show the pulling-up and pushing-down behaviours of KL and reverse KL.",
+     "devices": [
+      "keyword_color",
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "CALD applies skew KL to teacher-generated outputs and skew reverse KL to student-generated outputs.",
+     "summary": "The CALD loss is shown with plots of faster convergence and stronger performance than SKL or SRKL alone.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 10,
+     "role": "method",
+     "headline": "Simply using teacher outputs for the SKL side and student outputs for the SRKL side is the best data curation for CALD.",
+     "summary": "Interpolation via speculative decoding and higher-quality responses are explored, then plots support the simple TGO/SGO choice in a conclusion line.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "method",
+     "headline": "The skew coefficients are updated adaptively during training via a first-order Mercator series approximation.",
+     "summary": "A question about adaptive alpha, the CALD loss and the annotated approximation with boxed terms.",
+     "devices": [
+      "equation_annotation",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "method",
+     "headline": "Gradually increasing the SRKL coefficient focuses late training on student outputs, giving the final DistiLLM-2 loss.",
+     "summary": "Bullets on the teacher-student capacity gap lead to the final loss with a time-dependent coefficient.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "setup",
+     "headline": "Experiments span Qwen2, Mistral, Gemma-2 and DeepSeek-Coder pairs on instruction following, math and code.",
+     "summary": "Bullets list teacher-student pairs, benchmarks and broader applications.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "results",
+     "headline": "DistiLLM-2 outperforms KD baselines in instruction following, math and code.",
+     "summary": "Question title answered 'Yes!' with check-marked claims above the full results table.",
+     "devices": [
+      "question_slide",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "results",
+     "headline": "DistiLLM-2 also gives consistent gains when distilling vision-language models on OK-VQA and TextVQA.",
+     "summary": "Question title answered 'Yes!' with setting bullets and a small table with the DistiLLM-2 column shaded.",
+     "devices": [
+      "question_slide",
+      "minimal_table",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "extension",
+     "headline": "Distilling drafters with DistiLLM-2 yields the highest speculative decoding speedup.",
+     "summary": "Question title answered 'Yes!' with a small speedup and acceptance table.",
+     "devices": [
+      "question_slide",
+      "minimal_table",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "recap",
+     "headline": "The contrastive approach improves both performance and training speed of LLM distillation and applies across areas.",
+     "summary": "Conclusion bullets.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "closing",
+     "headline": "Thank you, any questions?",
+     "summary": "Thanks slide with QR code, email and website.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2025-oral-47187",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "A 'Where is this?' puzzle shows scattered image patches that are then revealed as the Sydney Opera House.",
+   "takeaway": "Replacing the KL term of neural processes with a Rényi divergence lets the model down-weight a misspecified approximate prior, unifying ML and VI objectives.",
+   "topics": [
+    "neural processes",
+    "variational inference",
+    "renyi divergence",
+    "meta learning",
+    "uncertainty estimation"
+   ],
+   "n_slides": 14,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents Rényi Neural Processes.",
+     "summary": "Title slide with author photos and CSIRO Data61 logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "hook",
+     "headline": "A few image patches suffice to recognise the Sydney Opera House.",
+     "summary": "A 'Where is this?' slide with scattered patches gets the full photo revealed beside it.",
+     "devices": [
+      "question_slide",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Neural processes predict target outputs conditioned on a context set.",
+     "summary": "The image patches become the context set and a target pixel of the photo the target, with p(y_T|x_T,C) as the quantity to predict.",
+     "devices": [
+      "running_example",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 10,
+     "role": "context",
+     "headline": "Fast adaptation by conditioning on new contexts matters for meta-learning, RAG and sim2real, enabling robust decisions.",
+     "summary": "Application bullets are added one per click with illustrations, ending in a statement of what NPs empower.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 14,
+     "role": "gap",
+     "headline": "The NP encoder's latent prior can be misspecified, unlike the Rényi NP shown on the last click.",
+     "summary": "An encoder-decoder diagram is dimmed to highlight a prior family missing the true prior, then NP and Rényi NP predictions on a 1D regression task are contrasted.",
+     "devices": [
+      "spotlight_dim",
+      "progressive_build",
+      "diagram_morph"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 18,
+     "role": "gap",
+     "headline": "Prior misspecification arises because the VI objective's prior is approximated by the posterior network with coupled parameters.",
+     "summary": "The VI objective is annotated term by term as likelihood, posterior and prior, the prior is crossed out and replaced by q(z|C), and the misspecification is formally stated.",
+     "devices": [
+      "equation_annotation",
+      "progressive_build",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "question",
+     "headline": "What if we do not have to trust this approximated prior?",
+     "summary": "A question-only slide.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 21,
+     "role": "context",
+     "headline": "Rényi divergence generalises KL, and a smaller alpha places less trust on the prior.",
+     "summary": "The Rényi divergence formula, its KL limit, and a plot of divergence curves for several alpha values.",
+     "devices": [
+      "boxed_formula",
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 23,
+     "role": "method",
+     "headline": "The RNP objective interpolates between maximum likelihood (alpha=0) and VI (alpha->1) to mitigate prior misspecification.",
+     "summary": "The RNP loss is shown, then bullets for its special cases are added.",
+     "devices": [
+      "boxed_formula",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "qualitative",
+     "headline": "On GP regression RNP gives better variance estimation than vanilla NP.",
+     "summary": "Prediction plots of NP and RNP stacked, with a latent-space ellipse plot.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 26,
+     "role": "results",
+     "headline": "Trained on simulated predator-prey data, RNP achieves higher log-likelihood than NP on real hare-lynx data.",
+     "summary": "Simulated training curves are followed by predictions on real hare-lynx data with log-likelihood numbers for RNP and NP.",
+     "devices": [
+      "progressive_build",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "ablation",
+     "headline": "Alpha around 0.7 generalises well and can be chosen by cross-validation or annealing.",
+     "summary": "Log-likelihood versus alpha plots for NP and ANP with the best value marked, plus tuning bullets.",
+     "devices": [
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "recap",
+     "headline": "The work identifies prior misspecification in NPs, mitigates it with Rényi divergence and unifies two NP objectives.",
+     "summary": "Boxed contribution list with poster details and QR codes for paper and GitHub.",
+     "devices": [
+      "qr_link",
+      "text_slide"
+     ]
+    }
+   ]
+  }
+ ]
+}

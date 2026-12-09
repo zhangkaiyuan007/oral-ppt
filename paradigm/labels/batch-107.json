@@ -1,0 +1,957 @@
+{
+ "decks": [
+  {
+   "talk_id": "iclr2025-oral-31744",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Frames search and planning for reasoning tasks under the constraint that only a small set of demonstration sequences is available.",
+   "takeaway": "Differentiable Tree Search Network embeds a learned-world-model best-first search in the network and trains it end to end, with a variance-reduced expected loss, to learn to search from limited demonstrations.",
+   "topics": [
+    "planning",
+    "learning to search",
+    "imitation learning",
+    "world models",
+    "reinforcement learning"
+   ],
+   "n_slides": 32,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents learning to search from demonstration sequences.",
+     "summary": "Title page with authors and NUS / MooVita logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "gap",
+     "headline": "With only a few demonstrations, supervised policies lack coverage and learned world models compound errors over long horizons.",
+     "summary": "Introduction slide: search is key for reasoning tasks, data is limited to demonstration sequences, and the speaker lists why learning to search from them is hard.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "TreeQN represents a fully expanded fixed-depth search tree as a parametric policy that maps state to action.",
+     "summary": "Existing approaches: search tree as a parametric policy, with TreeQN's full expansion and value backup drawn as a tree.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "TreeQN's full tree grows exponentially in depth, so it cannot plan deeply.",
+     "summary": "Strengths vs limitations columns for TreeQN: planning bias and no simulator vs exponential tree, infeasible deeper search, weak on complex problems.",
+     "devices": [
+      "parallel_columns",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "contributions",
+     "headline": "D-TSN replaces full expansion with a learned best-first search in latent space, optimised jointly end to end.",
+     "summary": "Solution preview listing modular architecture, best-first inductive bias, learned world model, joint optimisation and extra technical details beside a search-tree icon.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "method",
+     "headline": "An encoder maps the input state to a latent root node, one of four learnable modules.",
+     "summary": "Encoder, transition, reward and value modules shown as coloured trapezoids, then the encoder producing h0.",
+     "devices": [
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 11,
+     "role": "method",
+     "headline": "Nodes are expanded by a learned transition model and chosen by a stochastic softmax policy over leaf path values.",
+     "summary": "Expansion phase built on the tree diagram: transition outputs children, reward and value initialise them, and a softmax over leaves picks the next node.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 13,
+     "role": "method",
+     "headline": "After search, Bellman backups propagate values to the root, which outputs Q-values along the best path.",
+     "summary": "Backup phase with Bellman equations drawn on the tree, then the root's Q-value as the sum of rewards and leaf value along the highlighted path.",
+     "devices": [
+      "boxed_formula",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 15,
+     "role": "method",
+     "headline": "Search builds a computation graph so the loss gradient flows back through all modules.",
+     "summary": "Computation graph for one root action; the second click overlays the backward gradient arrow through the modules.",
+     "devices": [
+      "progressive_build",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "method",
+     "headline": "Unlike TreeQN's exponential full tree, D-TSN's sampled best-first tree can go deeper.",
+     "summary": "TreeQN and D-TSN trees drawn side by side with 'Exponential in depth' vs 'Can go deeper' labels.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 18,
+     "role": "gap",
+     "headline": "Because D-TSN's tree is sampled, its Q-value and loss become discontinuous in the parameters, unlike TreeQN's.",
+     "summary": "TreeQN's fixed tree gives a continuous loss; D-TSN's best-first approximation makes the loss depend on the sampled tree and thus discontinuous.",
+     "devices": [
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 20,
+     "role": "method",
+     "headline": "Optimising the expected loss over sampled trees restores continuity and yields a policy-gradient plus regular gradient.",
+     "summary": "Expected loss equation labelled continuous, then its gradient split into a REINFORCE term for the expansion policy and a regular loss term.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 24,
+     "role": "method",
+     "headline": "Rewriting the loss as a telescoping sum and treating expansion as a decision problem gives a lower-variance gradient.",
+     "summary": "Variance reduction: high-variance REINFORCE term, telescoping sum, per-expansion reward definition, and the final lower-variance gradient.",
+     "devices": [
+      "equation_annotation",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "setup",
+     "headline": "D-TSN is compared with a model-free Q-network, model-based search without joint training, and TreeQN.",
+     "summary": "Baselines slide with D-TSN on the left and three boxed baselines on the right.",
+     "devices": []
+    },
+    {
+     "page_start": 26,
+     "page_end": 27,
+     "role": "results",
+     "headline": "On Game of 24, D-TSN beats SFT value function plus search at every training-data size.",
+     "summary": "Game of 24 domain description with a worked example, then a horizontal bar chart of success rate for 1K/2K/10K demonstrations.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 29,
+     "role": "results",
+     "headline": "Across 16 Procgen games D-TSN has the highest mean and median z-score.",
+     "summary": "Procgen domain with game thumbnails and 1000 trajectories per game, then a z-score bar chart over the four methods.",
+     "devices": []
+    },
+    {
+     "page_start": 30,
+     "page_end": 32,
+     "role": "results",
+     "headline": "Trained on two exits and tested on one, only the deep-search methods keep near-perfect navigation success.",
+     "summary": "Navigation grid domain, the two-exit train vs one-exit test images, then a success-rate bar chart for both conditions.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 33,
+     "role": "recap",
+     "headline": "D-TSN combines a best-first search inductive bias, a learned world model and joint optimisation.",
+     "summary": "Summary of contributions repeating the five boxes from the solution preview.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 34,
+     "role": "closing",
+     "headline": "Thank you.",
+     "summary": "Thank-you page.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31745",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Opens on animated pressure fields over three wings to show that unsteady flows cannot be summarised by a single mean solution.",
+   "takeaway": "Diffusion graph networks, especially in a VGAE latent space, learn full distributions of fluid flow states from short trajectories and sample statistics far faster than solvers.",
+   "topics": [
+    "fluid simulation",
+    "diffusion models",
+    "graph neural networks",
+    "generative modelling",
+    "scientific machine learning"
+   ],
+   "n_slides": 21,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents learning distributions of complex fluid simulations with diffusion graph networks.",
+     "summary": "Title page with authors and TUM / Google DeepMind logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Unsteady flows need all possible states, which today require long and expensive simulations or unstable learned surrogates.",
+     "summary": "Wing pressure fields with bullets built up: a mean solution is insufficient, statistics need all states, and URANS/LES/DES remain costly.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 7,
+     "role": "insight",
+     "headline": "A diffusion model can learn the distribution of fully developed flow states and be sampled repeatedly to obtain statistics.",
+     "summary": "Built-up bullets and a diagram mapping geometry, boundary conditions and parameters through DDPM to multiple sampled fields, plus a graph-based mesh representation.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "contributions",
+     "headline": "The models learn full distributions even when trained on short, incomplete trajectories, cutting data cost.",
+     "summary": "Video clip keyframe while the speaker states the key finding before introducing the DDPM framework on graphs.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 10,
+     "role": "method",
+     "headline": "Each denoising transition on graph nodes is a Gaussian parametrised by the diffusion graph net.",
+     "summary": "Forward and reverse diffusion chain over mesh fields, then the mean and variance formulas from improved DDPM.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 13,
+     "role": "method",
+     "headline": "Multi-scale message passing with graph pooling gives the global receptive field needed to remove low-frequency noise.",
+     "summary": "U-Net-like multi-scale GNN diagram, coarsened meshes across pooling levels, and bullets on why single-scale passing fails.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 15,
+     "role": "gap",
+     "headline": "Denoising on the full mesh leaves residual noise and is slow.",
+     "summary": "'We have to go deeper' slide: noisy wing sample with cons listed, then the solution teaser of a compressed latent space with a meme.",
+     "devices": [
+      "problem_solution_pair",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 17,
+     "role": "method",
+     "headline": "Diffusion runs in the latent space of a variational graph auto-encoder with condition encoder, node encoder and node decoder.",
+     "summary": "Physical vs latent-space mesh after pooling, then the VGAE diagram with its three blocks.",
+     "devices": []
+    },
+    {
+     "page_start": 18,
+     "page_end": 20,
+     "role": "overview",
+     "headline": "At inference the condition encoder runs once, noise is denoised on the compressed mesh, and the node decoder maps back to physical space.",
+     "summary": "Latent DGN inference pipeline with three numbered steps revealed in sync with the diagram.",
+     "devices": [
+      "step_synced_diagram",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 25,
+     "role": "setup",
+     "headline": "Three tasks (ellipse pressure, ellipse flow, 3D turbulent wing) use training trajectories far shorter than needed for converged statistics.",
+     "summary": "Experimental domain figure with task bullets built up, then trajectory lengths per task.",
+     "devices": [
+      "progressive_build",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 27,
+     "role": "results",
+     "headline": "Diffusion graph nets give the highest sample accuracy and the latent version removes residual noise.",
+     "summary": "Ground-truth vs predicted profiles with R2, field comparison grid across baselines, and DGN vs LDGN wing samples.",
+     "devices": [
+      "qualitative_grid",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "results",
+     "headline": "Trained on incomplete trajectories, the models recover the full distribution and the converged standard deviation.",
+     "summary": "Training-trajectory PDF vs full-trajectory PDF and learned PDF, plus training-data vs learned std on the wing with R2.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 30,
+     "role": "results",
+     "headline": "Distributional accuracy also holds on unseen geometries and Reynolds numbers, where other probabilistic models struggle.",
+     "summary": "Grid of PDFs with Wasserstein distances across baselines, then inferred std on an unseen wing for each model.",
+     "devices": [
+      "small_multiples",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 32,
+     "role": "results",
+     "headline": "LDGN estimates wing pressure std in 49 CPU minutes or 2.4 GPU minutes versus about 3,000 minutes for the solver.",
+     "summary": "Computational efficiency text slide with timing bullets built up, ending with a 4-5 orders of magnitude speed-up for single states.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 36,
+     "role": "recap",
+     "headline": "DGNs directly sample flow solutions, learn from short simulations, and the latent version is more accurate and faster.",
+     "summary": "Conclusion bullets built one per click; the last page adds thanks, QR codes and links.",
+     "devices": [
+      "progressive_build",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 37,
+     "role": "non_content",
+     "headline": "ICLR bumper.",
+     "summary": "Venue bumper during Q&A.",
+     "devices": []
+    },
+    {
+     "page_start": 38,
+     "page_end": 39,
+     "role": "backup",
+     "headline": "Backup slides explain why the models learn from partial simulations and list task conditions.",
+     "summary": "Slides shown during Q&A: an error-vs-dataset-size plot with bullets, and the experimental domains table.",
+     "devices": [
+      "text_slide"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31746",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Defines data attribution and motivates it with royalty sharing among artists whose paintings train a generative model.",
+   "takeaway": "Trajectory-specific leave-one-out influence, computed as a dot product between a test gradient and precomputed data value embeddings, captures how a data point's influence depends on when it is trained.",
+   "topics": [
+    "data attribution",
+    "influence functions",
+    "llm pretraining",
+    "data curation",
+    "training dynamics"
+   ],
+   "n_slides": 17,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents capturing the temporal dependence of training data influence.",
+     "summary": "Title page with speaker and four university logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Data attribution assigns each training point a score for its impact on a chosen model behaviour.",
+     "summary": "Problem setup diagram from dataset to model to behaviour with a data attribution loop and the goal stated.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "example",
+     "headline": "For an AI painting in Monet's style, attribution scores could split royalties among the contributing artists.",
+     "summary": "Artists' paintings feed a model; the second click adds a user prompt, the generated painting and per-artist importance scores.",
+     "devices": [
+      "progressive_build",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "context",
+     "headline": "Data attribution serves copyright, data curation, privacy, safety and interpretability.",
+     "summary": "Icons for application areas added in two clicks.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "context",
+     "headline": "The standard approach compares the original model with a counterfactual one retrained without the point.",
+     "summary": "Original training run, then a counterfactual run without z3 compared against it.",
+     "devices": [
+      "progressive_build",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 11,
+     "role": "context",
+     "headline": "Leave-one-out influence is the change in a utility function when a point is removed from the dataset.",
+     "summary": "Utility function from dataset to numeric measure built up, ending with the LOO definition and the validation-loss choice for this talk.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 14,
+     "role": "gap",
+     "headline": "LOO and influence functions treat the model as a function of the dataset, ignoring that SGD training depends on the data sequence.",
+     "summary": "Conceptual challenge stated, then the influence-function formula and its convergence and strong-convexity assumptions leading to order independence.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "gap",
+     "headline": "In one-epoch foundation-model pretraining, a point's influence depends heavily on when it appears.",
+     "summary": "Pretraining timeline with identical points at early and late stages and the claim that their influences differ.",
+     "devices": [
+      "assertion_title",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 19,
+     "role": "method",
+     "headline": "Trajectory-specific LOO removes a point only from its own batch and measures how the diverging trajectory changes the final utility.",
+     "summary": "SGD unrolled as a chain of updates, a counterfactual chain diverging from the removal step, then the trajectory-specific LOO definition.",
+     "devices": [
+      "progressive_build",
+      "diagram_morph",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 25,
+     "role": "method",
+     "headline": "The trajectory-specific LOO is approximated as a dot product of the test gradient and a precomputable data value embedding.",
+     "summary": "Unrolled-differentiation formula split into test gradient and data value embedding, then the artist example shows embeddings precomputed at training and dotted with a test gradient at query time.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "running_example",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "method",
+     "headline": "Data value embeddings are precomputed by reusing per-sample gradient information available during regular training.",
+     "summary": "Text slide naming the per-sample gradient cost challenge, the batch-size-1 baseline and the reuse approach.",
+     "devices": [
+      "text_slide",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 30,
+     "role": "analysis",
+     "headline": "Data from the very early and very late stages of LLM pretraining is the most influential, with a low-impact basin in the middle.",
+     "summary": "Case study question with two competing intuitions, then a plot of estimated influence vs training stage annotated with warmup, basin and ascending phases.",
+     "devices": [
+      "question_slide",
+      "chart_then_claim",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 31,
+     "role": "results",
+     "headline": "Using high-quality data only in the high-influence phases matches using it throughout with over 50% less of it.",
+     "summary": "Bar chart of perplexity reduction for no selection, throughout, and high-influence-only on two models, with the reduction called out in red.",
+     "devices": [
+      "chart_annotation",
+      "big_number"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 32,
+     "role": "non_content",
+     "headline": "ICLR bumper.",
+     "summary": "Venue bumper during Q&A.",
+     "devices": []
+    },
+    {
+     "page_start": 33,
+     "page_end": 35,
+     "role": "backup",
+     "headline": "Slides on embedding precomputation and the case-study plot are revisited to answer questions.",
+     "summary": "Earlier method and case-study slides shown again during Q&A.",
+     "devices": [
+      "text_slide"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31747",
+   "contribution": "empirical_study",
+   "archetype": "question_driven",
+   "hook": "Names two undesired effects of CLIP models, the modality gap and object bias, and claims they share one cause.",
+   "takeaway": "Information imbalance between images and captions drives both the modality gap and object bias in contrastive vision-language models, and the gap helps the model adapt its entropy.",
+   "topics": [
+    "vision-language models",
+    "contrastive learning",
+    "clip",
+    "modality gap",
+    "representation analysis"
+   ],
+   "n_slides": 15,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents 'Two Effects, One Trigger' on the modality gap, object bias and information imbalance.",
+     "summary": "Title page with author photos, QR code and ICLR logo.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 5,
+     "role": "contributions",
+     "headline": "The modality gap and object bias of CLIP share one common cause: information imbalance.",
+     "summary": "CLIP diagram built up with a sphere showing the modality gap, then a sphere for object bias, then the common-cause line.",
+     "devices": [
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "motivating_evidence",
+     "headline": "The modality gap is carried by a few high-norm dimensions used by only one modality.",
+     "summary": "Question title on how the gap manifests, then a scatter plot of two dimensions separating text and image embeddings.",
+     "devices": [
+      "question_slide",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 13,
+     "role": "insight",
+     "headline": "Even perfect encoders cannot align image and caption embeddings because each sample carries information unique to one modality.",
+     "summary": "Venn diagram of shared vs unique information, then a cat image captioned by a human and encoded by oracle image and text encoders, ending in 'perfect alignment impossible'.",
+     "devices": [
+      "progressive_build",
+      "running_example",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 15,
+     "role": "method",
+     "headline": "With alignment bounded, the CLIP loss pushes uniformity by separating the two modalities, producing the gap.",
+     "summary": "CLIP loss with alignment terms boxed, then the uniformity terms highlighted in red with matching bullets.",
+     "devices": [
+      "equation_annotation",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 19,
+     "role": "setup",
+     "headline": "Caption truncation on real data and a synthetic MAD dataset with a controlled number of attributes vary information imbalance.",
+     "summary": "Real image with full, half and quarter captions on an imbalance axis, then the synthetic MAD digit with 5, 3 or 1 attributes.",
+     "devices": [
+      "progressive_build",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 21,
+     "role": "results",
+     "headline": "Less information imbalance gives a smaller modality gap, on synthetic and on real data.",
+     "summary": "Bar chart of modality gap vs imbalance for synthetic data, then a matching chart for real data.",
+     "devices": [
+      "assertion_title",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 29,
+     "role": "insight",
+     "headline": "The modality gap may be the model's way to adapt its entropy, since a larger gap lowers similarity and raises entropy.",
+     "summary": "Question slide on the gap's purpose, bullets linking imbalance to data and model uncertainty, then the CLIP loss with temperature and spheres mapping small/large gap to small/large entropy.",
+     "devices": [
+      "question_slide",
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 41,
+     "role": "results",
+     "headline": "Fine-tuning with a frozen temperature reaches the same entropy by widening the gap, so the gap modulates entropy.",
+     "summary": "Experiment steps and predictions built up one line at a time, then temperature, entropy and gap curves for frozen vs learnable temperature, ending in the conclusion line.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "takeaway_line",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 42,
+     "page_end": 45,
+     "role": "insight",
+     "headline": "Because captions name the main object but vary in attributes, contrastive negatives push the image encoder to focus on objects.",
+     "summary": "The cat example returns: human caption, matching caption, and a negative caption with many attributes.",
+     "devices": [
+      "progressive_build",
+      "running_example",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 46,
+     "page_end": 46,
+     "role": "results",
+     "headline": "Less information imbalance gives less object bias.",
+     "summary": "Bar chart of object bias vs imbalance with a one-line claim.",
+     "devices": [
+      "assertion_title",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 47,
+     "page_end": 49,
+     "role": "recap",
+     "headline": "Few dimensions carry the gap, information imbalance causes gap and object bias, and the gap modulates entropy.",
+     "summary": "Summary built one finding per click, each with a thumbnail of its earlier figure.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 50,
+     "page_end": 50,
+     "role": "closing",
+     "headline": "Paper and code are available via QR codes.",
+     "summary": "Thank-you page with two QR codes.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 51,
+     "page_end": 51,
+     "role": "non_content",
+     "headline": "ICLR bumper.",
+     "summary": "Venue bumper during Q&A.",
+     "devices": []
+    },
+    {
+     "page_start": 52,
+     "page_end": 52,
+     "role": "backup",
+     "headline": "The summary slide is shown again during Q&A.",
+     "summary": "Summary slide revisited while answering questions.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31748",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Opens with relit portraits and objects under harsh shadows, blinds and glowing light to show real-world illumination is hard.",
+   "takeaway": "Imposing light transport consistency during training lets a diffusion relighting model scale to millions of noisy in-the-wild samples while only editing illumination.",
+   "topics": [
+    "image relighting",
+    "illumination editing",
+    "diffusion",
+    "data scaling",
+    "computational photography"
+   ],
+   "n_slides": 23,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "IC-Light: scaling in-the-wild training for diffusion-based illumination harmonization and editing.",
+     "summary": "Title page with authors and institution logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "hook",
+     "headline": "Real-world lighting such as harsh shadows, blinds and glow is hard to model and edit.",
+     "summary": "Grid of relit results, then a bullet list of hard effects, then a short video clip.",
+     "devices": [
+      "progressive_build",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 8,
+     "role": "insight",
+     "headline": "A robust relighting model should use every available type of data: 3D renders, light stage and in-the-wild images.",
+     "summary": "Assertion title with data-source bubbles added one per click.",
+     "devices": [
+      "progressive_build",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 13,
+     "role": "method",
+     "headline": "All sources are converted into one common format of appearance, environment map, prompt, mask, background and degradation.",
+     "summary": "Data pipeline figure with a red box moving from the common format to 3D, light-stage and in-the-wild branches.",
+     "devices": [
+      "moving_highlight",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "method",
+     "headline": "In-the-wild images are degraded with shadow materials and random lighting to form training pairs.",
+     "summary": "Shadow material textures above origin/degradation image pairs.",
+     "devices": []
+    },
+    {
+     "page_start": 15,
+     "page_end": 19,
+     "role": "gap",
+     "headline": "Naively training on millions of noisy mixed-source pairs turns the model into a random image generator.",
+     "summary": "The combined-data claim is overlaid by 'But wait' and starburst callouts, then a failure example with inconsistent albedo and content mismatch.",
+     "devices": [
+      "progressive_build",
+      "annotated_image",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "question",
+     "headline": "How can a model learn from diverse noisy data yet only edit illumination?",
+     "summary": "Single slide stating the most important question.",
+     "devices": [
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 24,
+     "role": "insight",
+     "headline": "Light transport is linear: blending appearances under two lights matches the appearance under both, in HDR space.",
+     "summary": "Real photos under lights A, B and both, the computed blend, a colour-mixing example, and the equation I_{L1+L2}=I_{L1}+I_{L2}.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "method",
+     "headline": "Environment maps are randomly decomposed into complementary parts via random masks.",
+     "summary": "Grid of environment maps, random masks and decomposed maps.",
+     "devices": []
+    },
+    {
+     "page_start": 26,
+     "page_end": 28,
+     "role": "context",
+     "headline": "Vanilla image-conditioned diffusion restores illumination from a degraded image given an environment map.",
+     "summary": "Side-by-side vanilla vs consistency training diagrams, then the vanilla pipeline with example images.",
+     "devices": [
+      "side_by_side",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 32,
+     "role": "method",
+     "headline": "The model relights under two decomposed maps, blends the predictions and computes the loss, with an MLP mapping HDR consistency to latent space.",
+     "summary": "Consistency training diagram built up with decomposed environment maps, example images and an arrow to the MLP.",
+     "devices": [
+      "progressive_build",
+      "diagram_morph",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 34,
+     "role": "method",
+     "headline": "Combining both losses regulates the network to respect illumination constraints and learn from noisy large-scale data.",
+     "summary": "Vanilla and consistency diagrams side by side, then a red callout stating the key idea.",
+     "devices": [
+      "side_by_side",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 35,
+     "role": "ablation",
+     "headline": "Removing light transport consistency or in-the-wild data degrades albedo preservation and relighting.",
+     "summary": "Image grid of input, without in-the-wild data, without consistency, and full method.",
+     "devices": [
+      "qualitative_grid"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 36,
+     "role": "extension",
+     "headline": "The approach also supports background-conditioned models, other base models and normal estimation.",
+     "summary": "Three panels of additional applications.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 37,
+     "role": "extension",
+     "headline": "Relit images are consistent enough to compute normal maps.",
+     "summary": "Relit images, shading after division and merged normals beside a bold claim.",
+     "devices": [
+      "assertion_title",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 38,
+     "role": "demo",
+     "headline": "More in-the-wild illumination effects are shown.",
+     "summary": "Video clip of further relighting examples.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 39,
+     "role": "closing",
+     "headline": "Thanks for listening.",
+     "summary": "Thank-you page repeating title and logos.",
+     "devices": []
+    },
+    {
+     "page_start": 40,
+     "page_end": 40,
+     "role": "non_content",
+     "headline": "ICLR bumper.",
+     "summary": "Venue bumper during Q&A.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1009 @@
+{
+ "decks": [
+  {
+   "talk_id": "rss2022-oral-s2-06",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Shows the task directly: live depth and pose in, a reconstructed signed distance field out, followed by an SDF primer on a 3D scene.",
+   "takeaway": "A neural network trained continually in real time reconstructs full, non-truncated signed distance fields of large scenes more accurately and compactly than voxel-based methods.",
+   "topics": [
+    "signed distance fields",
+    "neural implicit representations",
+    "3d reconstruction",
+    "robot perception",
+    "continual learning"
+   ],
+   "n_slides": 16,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "non_content",
+     "headline": "The session chair introduces the talk over a camera view.",
+     "summary": "Camera frame of the speaker at the podium while the chair announces the paper.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "title",
+     "headline": "iSDF reconstructs real-time neural signed distance fields for robot perception.",
+     "summary": "Title page with authors and affiliations (Imperial College London, Meta AI).",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 9,
+     "role": "context",
+     "headline": "A signed distance field maps every 3D point to its distance from the nearest surface, and its zero level set encodes the scene geometry.",
+     "summary": "Input/output diagram (depth and pose in, reconstructed SDF out), then slices and level sets of the ground-truth SDF of a room with a signed-distance colour bar.",
+     "devices": [
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "context",
+     "headline": "SDFs are widely used in manipulation and navigation because they convert directly into a collision cost for trajectory optimisation.",
+     "summary": "Examples of trajectory optimisation with SDFs and a hinge-cost plot mapping signed distance to collision cost.",
+     "devices": []
+    },
+    {
+     "page_start": 12,
+     "page_end": 13,
+     "role": "gap",
+     "headline": "No existing method reconstructs full SDFs of large scenes in real time; iSDF is positioned to cover all three properties.",
+     "summary": "A check/cross table of KinectFusion, DeepSDF and SIREN/IDR against full SDF, large scenes and real time; the next click adds a boxed row for iSDF and Voxblox with all checks.",
+     "devices": [
+      "field_map",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 17,
+     "role": "gap",
+     "headline": "Voxblox computes SDFs in two stages with expensive wavefront propagation, whereas iSDF trains a network in real time.",
+     "summary": "Side-by-side panels of iSDF and Voxblox built up click by click: Voxblox's surface reconstruction then wavefront propagation over a voxel grid, against iSDF's continuous field.",
+     "devices": [
+      "side_by_side",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 21,
+     "role": "qualitative",
+     "headline": "iSDF is predictive and efficient: it fills unobserved regions, denoises, and resolves small objects with 2 MB of weights.",
+     "summary": "Side-by-side reconstruction videos of iSDF and Voxblox, with the bolded property in the title switching from predictive to efficient.",
+     "devices": [
+      "side_by_side",
+      "video_grid",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "signpost",
+     "headline": "The talk moves on to the supervision method.",
+     "summary": "Section-divider slide reading 'Supervision method'.",
+     "devices": []
+    },
+    {
+     "page_start": 23,
+     "page_end": 26,
+     "role": "method",
+     "headline": "Supervising with the closest surface point in the batch gives a much tighter bound on signed distance than the distance along the ray.",
+     "summary": "Animated scene of rays back-projected from sampled keyframe pixels with the loss-and-backprop pipeline inset; the ray-distance bound is greyed against the closest-surface-point bound, then the view zooms to a single ray whose vectors also supervise the SDF gradient.",
+     "devices": [
+      "spotlight_dim",
+      "zoom_inset",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 30,
+     "role": "qualitative",
+     "headline": "iSDF produces watertight, geometrically accurate reconstructions on ScanNet and Replica sequences.",
+     "summary": "A 'Results' title page, then sped-up videos showing the ground-truth mesh, the reconstruction and ground-truth vs predicted SDF slices; the speaker adds that iSDF is more accurate than Voxblox and a KinectFusion-like GPU baseline and points to a live demo and open code.",
+     "devices": [
+      "video_grid"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 31,
+     "role": "closing",
+     "headline": "The talk ends on the title slide.",
+     "summary": "The title page returns while the chair thanks the speaker.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2022-oral-s2-08",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Videos of ICP failing in a featureless tunnel and drifting with moving vehicles on a highway.",
+   "takeaway": "Adding a Doppler velocity term from FMCW lidar to ICP keeps registration accurate in featureless and dynamic scenes.",
+   "topics": [
+    "point cloud registration",
+    "fmcw lidar",
+    "odometry",
+    "iterative closest point"
+   ],
+   "n_slides": 9,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "non_content",
+     "headline": "The session chair introduces the final paper of the session.",
+     "summary": "Camera frame of the podium during the chair's introduction.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "title",
+     "headline": "DICP is a Doppler iterative closest point algorithm.",
+     "summary": "Title slide on a dark background with authors and RSS branding.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "Geometric ICP fails in featureless, repetitive environments such as tunnels and is dragged off by dynamic objects.",
+     "summary": "'Motivation: ICP Failure Cases' slide that plays a tunnel lidar video, then adds a second labelled panel of a highway with moving vehicles.",
+     "devices": [
+      "failure_gallery",
+      "section_tag",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "signpost",
+     "headline": "The talk covers Doppler velocity, the registration objective, outlier rejection and real-world results.",
+     "summary": "Overview agenda with four bullet items fading in.",
+     "devices": []
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "Jointly minimising a geometric error and a Doppler velocity error, weighted by lambda, constrains the pose, and points with large velocity residuals are rejected as dynamic.",
+     "summary": "A single dark keyframe covering over two minutes of speech: Doppler measurement principles, an ICP primer, predicting Doppler velocities from pose, the combined objective and dynamic-point rejection.",
+     "devices": []
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "results",
+     "headline": "In a tunnel, point-to-plane ICP's translation error spikes while Doppler ICP stays low.",
+     "summary": "Side-by-side lidar videos of point-to-plane ICP and Doppler ICP (ours) entering a tunnel, with a translation-error plot along the bottom.",
+     "devices": [
+      "side_by_side",
+      "video_grid",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 14,
+     "role": "results",
+     "headline": "On a highway with moving vehicles Doppler ICP registers to the static world instead of the vehicles.",
+     "summary": "Same side-by-side layout on a freeway sequence with an error plot.",
+     "devices": [
+      "side_by_side",
+      "video_grid",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 16,
+     "role": "recap",
+     "headline": "The Doppler error term is independent of scene geometry, lowers registration error, speeds convergence and enables dynamic outlier rejection.",
+     "summary": "Summary slide whose bullets appear on the second click.",
+     "devices": [
+      "text_slide",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "closing",
+     "headline": "Visit the poster and find Doppler ICP in Open3D and on GitHub.",
+     "summary": "Poster-session pointer and GitHub link.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2022-oral-s3-02",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "archetype_secondary": "question_driven",
+   "hook": "Articulated objects are everywhere and people can tell how they move just by looking; robots should do the same.",
+   "takeaway": "Predicting a per-point 3D articulation flow and following it with motion planning lets a robot open unseen articulated objects and transfer from simulation to the real world without retraining.",
+   "topics": [
+    "robot manipulation",
+    "articulated objects",
+    "affordances",
+    "point clouds",
+    "sim-to-real"
+   ],
+   "n_slides": 19,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "non_content",
+     "headline": "The session chair introduces the speaker.",
+     "summary": "Camera frame of the speaker at the podium.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "title",
+     "headline": "FlowBot3D learns 3D articulation flow to manipulate articulated objects.",
+     "summary": "Title bar over a grid of photos of the robot opening various articulated objects.",
+     "devices": [
+      "teaser_on_title"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 5,
+     "role": "hook",
+     "headline": "We open everyday articulated objects without thinking and can predict how unseen ones move just by looking; we want robots to do the same.",
+     "summary": "Photo grid 'Articulated objects are everywhere!', then a grid of object pictures whose parts animate, with 'We want robots to do the same.'",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "End-to-end policies optimise the task directly but generalise poorly outside their training domain.",
+     "summary": "Pipeline diagram from observation through a neural network to robot actions, with a green pros box and a red cons box added.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 14,
+     "role": "gap",
+     "headline": "Modular perception pipelines generalise better but are brittle because each module is a point of failure.",
+     "summary": "The same layout rebuilt as a modular pipeline (segmentation, connectivity, articulation estimation, motion planning) one block per click, then pros and cons boxes and the question 'How can we get the best of both worlds?'",
+     "devices": [
+      "progressive_build",
+      "recurring_motif",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 17,
+     "role": "contributions",
+     "headline": "Our approach estimates visual affordances and plans motion on top of them, but it depends on choosing the right affordance.",
+     "summary": "'Our Approach: 1) Estimate Affordances 2) Motion Planning' in the same pipeline layout, with pros then a con box added.",
+     "devices": [
+      "recurring_motif",
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 22,
+     "role": "question",
+     "headline": "The affordance must tell the robot which direction to push at each point and which points give the most leverage.",
+     "summary": "Under the title 'What affordances do we want to predict?', prismatic and revolute joint diagrams with force directions are built up, ending on a two-item 'What we need to know' list.",
+     "devices": [
+      "question_slide",
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 25,
+     "role": "insight",
+     "headline": "3D articulation flow assigns each point a vector whose direction is its instantaneous motion and whose magnitude is its leverage, so a robot only needs to grasp a point and follow the flow.",
+     "summary": "Definition bullets beside an animated door point cloud with red flow vectors, and a green bottom line 'All a robot needs to do is grasp a point and follow the flow.'",
+     "devices": [
+      "takeaway_line",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 27,
+     "role": "method",
+     "headline": "ArtFlowNet regresses per-point flow from a point cloud with a PointNet++ backbone and an MSE loss against ground-truth flow from known kinematics.",
+     "summary": "Network diagram built up from the input point cloud to the predicted flow and the MSE loss against ground-truth flow.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 31,
+     "role": "overview",
+     "headline": "FlowBot3D observes a point cloud, predicts flow, grasps the highest-leverage graspable point, moves along the flow and repeats in closed loop.",
+     "summary": "System pipeline built stage by stage on one diagram: observation, flow prediction, grasping phase, articulation phase, repeat loop.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 34,
+     "role": "setup",
+     "headline": "A single model is trained on 11 PartNet-Mobility categories in simulation and tested on 10 unseen categories and real objects.",
+     "summary": "Training-object thumbnails, then unseen test categories added beside them.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 35,
+     "role": "setup",
+     "headline": "The real-world setup is a Sawyer arm with a suction gripper and a fixed Azure Kinect.",
+     "summary": "Photo of the physical setup with labelled object, robot and camera.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 37,
+     "role": "demo",
+     "headline": "FlowBot3D succeeds at opening many objects in simulation and the real world.",
+     "summary": "'Results' banner over a grid of success videos.",
+     "devices": [
+      "video_grid"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 40,
+     "role": "results",
+     "headline": "FlowBot3D far outperforms end-to-end, screw-regression and UMP-style baselines on training, unseen and real-world objects.",
+     "summary": "Success-rate bar chart under the question 'How effectively can we articulate objects?', with groups for train categories, test categories and real world added per click.",
+     "devices": [
+      "question_slide",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 41,
+     "page_end": 43,
+     "role": "qualitative",
+     "headline": "Predicted flow is consistent and appears only on movable parts, degrading slightly under occlusion.",
+     "summary": "Animated predicted-flow visualisations for a training object and a test object under 'What does predicted flow look like?'",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 44,
+     "page_end": 45,
+     "role": "analysis",
+     "headline": "Transfer works because point clouds look similar in sim and real and the flow is an object-centric kinematic quantity rather than dynamics.",
+     "summary": "Question title 'Why does FlowBot3D transfer well from simulation to the real world?', then synthetic vs real point clouds of a fridge and two numbered reasons.",
+     "devices": [
+      "question_slide",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 46,
+     "page_end": 52,
+     "role": "demo",
+     "headline": "In the real world FlowBot3D consistently picks a good opening direction where end-to-end imitation learning does not, even on heavy or fixed objects.",
+     "summary": "Three-row grids of paired videos, FlowBot3D vs end-to-end imitation learning, on boxes, jars, a fridge, a microwave and a toilet seat.",
+     "devices": [
+      "video_grid",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 53,
+     "page_end": 53,
+     "role": "recap",
+     "headline": "FlowBot3D estimates 3D articulation flow, outperforms end-to-end policies, avoids modular brittleness and generalises to unseen and real objects without retraining.",
+     "summary": "Summary slide with method and performance bullets, a red bold generalisation line and a mini pipeline with result thumbnails.",
+     "devices": [
+      "keyword_color"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2022-oral-s4-03",
+   "contribution": "empirical_study",
+   "archetype": "contribution_walkthrough",
+   "archetype_secondary": "empirical_study",
+   "hook": "'Robot Control is Hard': a photo of a person teleoperating a robot arm, then shared control as the usual remedy.",
+   "takeaway": "Control input suffices for goal prediction in simple settings but not when input is restricted; natural gaze adds complementary but less reliable goal information.",
+   "topics": [
+    "shared autonomy",
+    "assistive teleoperation",
+    "eye gaze",
+    "goal prediction",
+    "human-robot interaction"
+   ],
+   "n_slides": 14,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "non_content",
+     "headline": "The session chair introduces the talk.",
+     "summary": "Camera frame of speakers changing at the podium.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "gap",
+     "headline": "Teleoperation matters, but controlling high-DoF manipulators is hard for people.",
+     "summary": "Slide 'Robot Control is Hard' with a photo of a user teleoperating a robot arm.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Shared control predicts the user's goal from their behaviour and autonomously plans actions toward it.",
+     "summary": "Shared-control loop diagram from human signals to goal probabilities and robot action, with citations.",
+     "devices": []
+    },
+    {
+     "page_start": 4,
+     "page_end": 6,
+     "role": "contributions",
+     "headline": "Control input is optimal for simple tasks but insufficient in restricted cases, while natural gaze gives complementary but less reliable information.",
+     "summary": "'Contributions' slide built in two clicks: a red control-input block, then a blue natural-gaze block with a photo.",
+     "devices": [
+      "progressive_build",
+      "semantic_color",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 9,
+     "role": "example",
+     "headline": "When the user noisily optimises the same task as the robot, control input carries enough goal information.",
+     "summary": "'Goal Prediction' slide on why control input is used, then a 2D two-goal example comparing the optimal robot action and the user's input at several points, concluding that control input is (probabilistically) enough.",
+     "devices": [
+      "running_example",
+      "takeaway_line",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "example",
+     "headline": "When the user's input is restricted, as in modal control, control input no longer reveals the goal where the robot needs it.",
+     "summary": "The same 2D example under the question 'When is Control Input Not Enough?', with axis-restricted joystick input.",
+     "devices": [
+      "running_example",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "context",
+     "headline": "People naturally look at task-relevant objects, so gaze carries global goal information.",
+     "summary": "'Gaze for Goal Prediction' bullets on natural gaze from prior studies with a photo and a bottom line.",
+     "devices": [
+      "takeaway_line",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "setup",
+     "headline": "A hybrid local-remote user study predicted goals from gaze, joystick or both during shared-control teleoperation.",
+     "summary": "'User Study' bullets with photos of the home setup and the remote robot; the three prediction sources are colour-coded.",
+     "devices": [
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 15,
+     "role": "setup",
+     "headline": "The task mirrors the 2D example: cup goals differ in both position and orientation while the joystick controls one mode at a time.",
+     "summary": "'Task' slide stating the goal, then robot and cup diagrams with goal and joystick-mode annotations.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "results",
+     "headline": "Early gaze information improves trial metrics.",
+     "summary": "'Results' slide with violin plots of trial duration and other task metrics per prediction source.",
+     "devices": []
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "analysis",
+     "headline": "Gaze helps because assistance starts earlier along goal-dependent axes while motion along the other axis is uniform.",
+     "summary": "Time-series plots of x and y motion labelled goal-dependent and uniform.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "results",
+     "headline": "Merging gaze with control input gives no aggregate improvement over the joystick, and gaze alone performs worst.",
+     "summary": "Plots plus a photo with bullets in semantic colours explaining inconsistent and adversarial gaze behaviour.",
+     "devices": [
+      "semantic_color",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "recap",
+     "headline": "Control input is optimal for simple tasks but insufficient under restriction; gaze provides complementary but less reliable information.",
+     "summary": "Closing title slide 'Gaze Complements Control Input...' carrying the two-column contribution summary and author credits.",
+     "devices": [
+      "semantic_color",
+      "parallel_columns"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2022-oral-s4-04",
+   "contribution": "empirical_study",
+   "archetype": "question_driven",
+   "hook": "Motivation from AI for caring: robots should help people, which requires end users to teach them novel long-horizon tasks like cooking recipes.",
+   "takeaway": "End users do not naturally teach robots with task-and-motion-planning abstractions, and only an expert video reliably induces them, which does not scale.",
+   "topics": [
+    "learning from demonstration",
+    "task and motion planning",
+    "human-robot interaction",
+    "user study",
+    "end-user programming"
+   ],
+   "n_slides": 19,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 3,
+     "role": "non_content",
+     "headline": "The session chair introduces the last talk of the block.",
+     "summary": "Camera frames of the chair and then the speaker arriving at the podium.",
+     "devices": []
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "title",
+     "headline": "This is a negative result for learning from demonstration with task and motion planning abstractions.",
+     "summary": "Title slide with authors and Georgia Tech lab logos.",
+     "devices": []
+    },
+    {
+     "page_start": 5,
+     "page_end": 7,
+     "role": "context",
+     "headline": "Helping people requires teaching robots long-horizon, multimodal tasks, and TAMP offers a formal language for them; can people teach with it?",
+     "summary": "'Motivation' bullets built up over three clicks (robots to help people, learning novel tasks, task properties and TAMP), ending in the blue question 'Can people teach robots with TAMP recipes?' beside a recipe image.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 11,
+     "role": "gap",
+     "headline": "Prior work studies abstractions in robotics, RL and cognitive science, but not whether people can teach robots with TAMP abstractions.",
+     "summary": "'Related work' bullets for robotics, RL and cognitive science added with matching figures, then greyed with 'Our work' highlighted.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "question",
+     "headline": "Do people naturally teach with abstractions, what inducements elicit them, and can they be explicitly taught?",
+     "summary": "'Research Questions' slide listing RQ1-RQ3.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 15,
+     "role": "setup",
+     "headline": "Users teach a robot soil-mixing ratios through kinesthetic sub-task demonstrations that they can chain in an interface.",
+     "summary": "Labelled photo of the sand/lime/manure domain, a video of a kinesthetic demonstration and a screenshot of the teaching interface.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "setup",
+     "headline": "Demonstrations are scored from end-to-end to TAMP-based abstractions, which generalise best.",
+     "summary": "'Possible Abstractions' slide with three columns: no abstraction, imperfect subtask breakdown, perfect TAMP-based abstraction.",
+     "devices": [
+      "parallel_columns",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 19,
+     "role": "setup",
+     "headline": "Two experiments test baseline, multi-task, repetition and written-instruction phases, then analog, debug and expert videos.",
+     "summary": "'Experiments' slide building the participant counts and phase flowcharts of experiment 1 and experiment 2, the latter first greyed then shown.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "results",
+     "headline": "No: only 35% of users provided abstractions in the baseline phase.",
+     "summary": "Banner title 'Results: Do people naturally teach with abstractions?' with a pie chart and a red 'No,'.",
+     "devices": [
+      "question_slide",
+      "keyword_color",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "results",
+     "headline": "Repetition and multi-task setups did not change abstraction scores compared with baseline.",
+     "summary": "'Results: Inducing people to use abstractions' with a bar chart of abstraction scores per phase and red 'not different'.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 23,
+     "role": "results",
+     "headline": "All participants gave sufficient sub-task demonstrations after the expert video, but this does not scale because it brings experts back in the loop.",
+     "summary": "'Results: Explicit Teaching' box plot per phase, then a cartoon of a person watching a video with the red caveat.",
+     "devices": [
+      "keyword_color",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 27,
+     "role": "results",
+     "headline": "Every abstraction level solves seen tasks, object-level ones solve unseen combinations, and only TAMP-based abstractions handle changed locations.",
+     "summary": "Three columns (no, moderate, sufficient abstraction) with robot outcome frames for example tasks 1, 6 and 10; failures are covered with prohibition signs.",
+     "devices": [
+      "parallel_columns",
+      "annotated_image",
+      "failure_gallery"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "recap",
+     "headline": "Participants do not naturally use abstractions, and the instruction medium that works (expert video) does not scale.",
+     "summary": "'Key Takeaways' bullets with a photo.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "non_content",
+     "headline": "The chair opens the Q&A session.",
+     "summary": "Wide camera view of the hall.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2022-oral-s4-08",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Cooking videos with the question whether robots can learn the same skills from watching humans, and a teaser of 20 in-the-wild tasks.",
+   "takeaway": "WHIRL learns real-world manipulation from a single human video by extracting human priors, then improving with an agent-agnostic cost and change-based exploration.",
+   "topics": [
+    "robot manipulation",
+    "learning from human videos",
+    "imitation learning",
+    "real-world robot learning",
+    "exploration"
+   ],
+   "n_slides": 18,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 2,
+     "role": "hook",
+     "headline": "Robots can learn directly from human videos in the real world, across 20 everyday tasks.",
+     "summary": "Side-by-side human and robot video with the bullet 'Learn directly from human videos in the real world' while the speaker states the question, key idea and scale; then a blank frame.",
+     "devices": [
+      "keyword_color",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 7,
+     "role": "overview",
+     "headline": "The robot watches a human video, extracts interaction and direction priors, projects them to robot primitives, executes, and must then compare human and robot videos to improve.",
+     "summary": "Pipeline diagram built stage by stage (Watch, Prior, Robot Primitives, Improve, Repeat) with a coloured caption per step.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 11,
+     "role": "method",
+     "headline": "Inpainting the agent out of human and robot videos removes the embodiment gap and yields an agent-agnostic cost for policy optimisation.",
+     "summary": "Paired human/robot drawer videos labelled 'Naive comparison is hard due to embodiment gap', then inpainted versions; the pipeline returns with the agent-agnostic cost function inserted.",
+     "devices": [
+      "problem_solution_pair",
+      "diagram_morph",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 13,
+     "role": "method",
+     "headline": "A task policy minimises agent-agnostic distance to the human video while an exploration policy maximises agent-agnostic change.",
+     "summary": "Two columns for pi_task and pi_exp with objective equations; the exploration side shows cross and check examples.",
+     "devices": [
+      "parallel_columns",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 15,
+     "role": "overview",
+     "headline": "WHIRL computes 3D human priors, maps them to primitives, explores with change-based exploration and improves the policy.",
+     "summary": "Full pipeline reassembled with both policies and a numbered four-step list under the WHIRL acronym.",
+     "devices": [
+      "diagram_morph",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 18,
+     "role": "demo",
+     "headline": "Within about 60 episodes (one to two hours) WHIRL learns to solve the task, improving sharply after a few iterations.",
+     "summary": "Human video next to a time-lapse of robot training with an iteration counter.",
+     "devices": [
+      "side_by_side",
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 26,
+     "role": "demo",
+     "headline": "WHIRL performs 20 different everyday tasks in the wild from a single human video each, even with different viewpoints and start positions.",
+     "summary": "Sequence of paired human/robot videos (fridge, plug, cups, garbage bag, door, lid, light, shirt) under 'We perform 20 different tasks in the wild'.",
+     "devices": [
+      "side_by_side",
+      "video_grid",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "results",
+     "headline": "WHIRL outperforms state-of-the-art baselines, needs each of its components, and improves with more real-world interaction.",
+     "summary": "Table of baselines and component removals beside learning-curve plots, with a coloured verdict line.",
+     "devices": [
+      "paper_table_paste",
+      "paper_figure_paste",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 29,
+     "role": "closing",
+     "headline": "Thanks; paper and videos are on the project website.",
+     "summary": "'Thank You!' slide over a collage of robot photos, then a QR code and URL.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 31,
+     "role": "non_content",
+     "headline": "The chair introduces the next talk, whose title slide appears.",
+     "summary": "Camera frame of the chair, then the next paper's title slide.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2022-oral-s5-01",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Instructions from humans to robots are ambiguous and perception keeps changing, so multiple robots must infer missing information and re-plan dynamically.",
+   "takeaway": "A learned multi-agent framework that infers missing information from ambiguous instructions and dynamically decomposes and allocates sub-tasks outperforms single-agent and static planners in simulation and the real world.",
+   "topics": [
+    "multi-agent task planning",
+    "embodied ai",
+    "ambiguous instructions",
+    "imitation learning",
+    "sim-to-real"
+   ],
+   "n_slides": 12,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 2,
+     "role": "non_content",
+     "headline": "The session chair opens the session and announces the first talk.",
+     "summary": "Camera frames of the stage during the introduction.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Ambiguous instructions and continuously updated perception require multiple robots to reason about missing information and dynamically re-plan.",
+     "summary": "'Motivation' bullets with italic keywords next to a dialogue-and-subtask diagram.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "contributions",
+     "headline": "The paper contributes a multi-agent embodied planning framework, a sim-and-real learning method and a new benchmark.",
+     "summary": "'Contribution' slide with three bold bullets.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "overview",
+     "headline": "From an ambiguous instruction the framework predicts missing information, generates and allocates sub-tasks, and adjusts them with new observations.",
+     "summary": "Bullets beside the framework diagram from instruction to sub-tasks to agent observations.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "method",
+     "headline": "A new ALFRED-based benchmark covers three task types with implicit receptacles and expert demonstrations.",
+     "summary": "'Dataset Construction' bullets with a dataset split table and example images pasted from the paper.",
+     "devices": [
+      "paper_table_paste",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 10,
+     "role": "method",
+     "headline": "The model combines a scene encoder, dynamic task decomposition and allocation, attention-based communication and an action module, trained by imitation learning.",
+     "summary": "A fixed bullet list of modules beside a diagram that shows one module per click (decomposition, allocation, action) and then the full architecture, with a bottom line on bridging sim and real.",
+     "devices": [
+      "step_synced_diagram",
+      "takeaway_line",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "setup",
+     "headline": "Experiments use easy (single room) and hard (multi-room) settings in simulation and the real world, measured by SR and SPL.",
+     "summary": "'Experiments' bullets with metric formulas and environment thumbnails.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "results",
+     "headline": "Dynamic task decomposition and allocation achieve the best performance apart from oracle methods.",
+     "summary": "'Quantitative Results' with a full comparison table and a bold verdict line.",
+     "devices": [
+      "paper_table_paste",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "results",
+     "headline": "The multi-agent model outperforms single-agent methods.",
+     "summary": "Second results table comparing multi-agent and single-agent variants with a verdict line.",
+     "devices": [
+      "paper_table_paste",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 15,
+     "role": "demo",
+     "headline": "Agents infer the implicit receptacle, re-allocate sub-tasks and cross rooms to finish ambiguous instructions in simulation and the real world.",
+     "summary": "Title page 'Easy Setting in Simulation', then a sped-up video with the dialogue, map and per-agent camera views.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "closing",
+     "headline": "Thank you.",
+     "summary": "Thank-you slide with the affiliation.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

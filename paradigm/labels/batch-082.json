@@ -1,0 +1,1283 @@
+{
+ "decks": [
+  {
+   "talk_id": "iclr2023-oral-12620",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Frames the talk around a key problem: how to build a model with generalizable knowledge of the physical world.",
+   "takeaway": "phase2vec learns physics-informed embeddings of dynamical systems that reconstruct equations, resist noise and encode physical properties better than alternatives.",
+   "topics": [
+    "dynamical systems",
+    "representation learning",
+    "equation discovery",
+    "physics-informed learning"
+   ],
+   "n_slides": 10,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "phase2vec embeds dynamical systems with a physics-informed convolutional network.",
+     "summary": "Title slide with authors, affiliation and a QR code to the paper.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Machine learning can reconstruct the equations of a dynamical system from measurements.",
+     "summary": "A system-measurement-ML-reconstruction pipeline for a two-gene oscillator is shown, citing equation-discovery work.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "When system parameters change, models fitted to the old regime no longer reconstruct the new system.",
+     "summary": "The same pipeline is redrawn with a mutated system and a question-marked reconstruction; bifurcations make generalising to new parameter regimes hard.",
+     "devices": [
+      "recurring_motif",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 6,
+     "role": "overview",
+     "headline": "phase2vec observes vector fields with a CNN, organises them in an embedding landscape, and decodes them into sparse equations.",
+     "summary": "The architecture is built up over three clicks: local-to-global CNN observation, embedding landscape, and physics-informed decoding with a speed-normalised sparse reconstruction loss.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "results",
+     "headline": "phase2vec reconstructs equations on the Strogatz benchmark more accurately than per-system LASSO.",
+     "summary": "Vector-field reconstructions in 2D and 3D next to ground truth and LASSO, with a table of parameter and reconstruction errors.",
+     "devices": [
+      "assertion_title",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "qualitative",
+     "headline": "phase2vec reconstructions stay clean under several kinds of noise.",
+     "summary": "Rows of noisy oscillator vector fields under four corruptions and their phase2vec reconstructions.",
+     "devices": [
+      "assertion_title",
+      "qualitative_grid"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "analysis",
+     "headline": "phase2vec embeddings encode conservativity, incompressibility and stability type better than other representations.",
+     "summary": "Bar chart of classification F1 for three physical properties using phase2vec embeddings versus raw parameters, vector-field PCA and TapNet features.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "results",
+     "headline": "phase2vec embeddings capture structure in real climate data.",
+     "summary": "A PCA cloud of wind-gradient embeddings forms altitude-related clusters, and temperature-gradient embeddings classify climate zones better than raw fields.",
+     "devices": [
+      "assertion_title",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "outlook",
+     "headline": "phase2vec is a first step toward data-accelerated physics, mirroring how a physicist observes, organises and designs.",
+     "summary": "A photo of Marie Curie is annotated click by click with Observation, Organization and Design, linking the method's three steps to scientific practice; further extensions are mentioned.",
+     "devices": [
+      "metaphor_figure",
+      "annotated_image",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "closing",
+     "headline": "The speaker thanks co-authors and funders.",
+     "summary": "Thank-you slide with co-author photos and funder logos.",
+     "devices": []
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "non_content",
+     "headline": "ICLR bumper.",
+     "summary": "Venue logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12621",
+   "contribution": "method",
+   "contribution_secondary": "theory",
+   "archetype": "theory_first",
+   "hook": "Contrasts IID learning with non-IID learning that processes a batch of instances jointly, ending on the question of how to encode instance interactions.",
+   "takeaway": "Treating feed-forward updates as energy-constrained diffusion yields a closed-form attention (DIFFormer) that scales linearly and works across graph, image, text and spatio-temporal tasks.",
+   "topics": [
+    "graph neural networks",
+    "transformers",
+    "diffusion equations",
+    "node classification",
+    "scalable attention"
+   ],
+   "n_slides": 14,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "DIFFormer derives scalable graph transformers from energy-constrained diffusion.",
+     "summary": "Title slide with authors and institution logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Non-IID learning processes instances jointly, which raises the question of how to encode their interactions.",
+     "summary": "IID and non-IID pipelines are built up and contrasted; the final click adds a key-question callout on encoding interactions.",
+     "devices": [
+      "progressive_build",
+      "side_by_side",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "insight",
+     "headline": "A network's feed-forward update can be viewed as heat diffusion among instances.",
+     "summary": "The embedding pipeline is mapped to a diffusion process on a manifold, with a legend pairing embeddings, updates and message passing to heat signal, flux and information flow.",
+     "devices": [
+      "metaphor_figure",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 10,
+     "role": "context",
+     "headline": "A diffusion process over N instances is defined by gradient, divergence and a diffusivity function.",
+     "summary": "The general diffusion equation is shown, then the three operators are introduced with small graph icons, and finally the discrete-space version.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 15,
+     "role": "context",
+     "headline": "Choosing the diffusivity matrix recovers MLPs, GNNs or Transformers, leaving the question of how to pick it per layer.",
+     "summary": "The discretised update is read as a layer; identity, graph-restricted and all-pair diffusivity matrices are added one by one as MLP, GNN and Transformer, with the all-pair case marked as the authors' choice and a key-question callout.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 18,
+     "role": "method",
+     "headline": "Energy-constrained diffusion treats diffusivity as a latent variable whose optimum descends a global energy.",
+     "summary": "Two principles (diffusion evolution, energy descent) are combined into a constrained diffusion formulation, with a key-insight callout.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 20,
+     "role": "theory",
+     "headline": "For any regularised energy, a closed-form diffusivity guarantees a descent step and yields diffusivity inference plus state update.",
+     "summary": "A boxed theorem gives the optimal diffusivity estimate; the second click adds the two resulting layer equations.",
+     "devices": [
+      "boxed_formula",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 24,
+     "role": "method",
+     "headline": "DIFFormer-s uses a simple diffusivity with linear complexity while DIFFormer-a uses a sigmoid diffusivity at quadratic cost.",
+     "summary": "Equations for the two instantiations appear, then computation diagrams marking the complexity bottleneck for each.",
+     "devices": [
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 27,
+     "role": "method",
+     "headline": "An optional GCN term and residual layer normalisation turn the update into a Transformer layer.",
+     "summary": "Equations for combining an input graph with global attention and the layer update are added, ending with the DIFFormer layer diagram.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "results",
+     "headline": "DIFFormer matches or beats GNNs, diffusion-based models and graph transformers on node classification.",
+     "summary": "Full paper table of node-classification accuracy with best entries coloured.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 30,
+     "role": "results",
+     "headline": "DIFFormer-s scales to graphs with 1.6M nodes using large batches on a single GPU.",
+     "summary": "Results on Proteins and Pokec with dataset sizes, then a highlighted table of accuracy and memory across batch sizes.",
+     "devices": [
+      "progressive_build",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 31,
+     "role": "results",
+     "headline": "Without any input graph, DIFFormer outperforms graph-based baselines on image and text classification.",
+     "summary": "Table of semi-supervised image and text classification accuracy with explanatory bullets.",
+     "devices": [
+      "paper_table_paste",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 32,
+     "role": "results",
+     "headline": "DIFFormer gives the lowest error on spatio-temporal prediction, sometimes better without the observed graph.",
+     "summary": "Table of spatio-temporal MSE with visualisations of learned diffusivity for both variants.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 33,
+     "role": "recap",
+     "headline": "DIFFormer is a general-purpose encoder backbone that learns all-pair attention over 0.1M nodes with 3GB memory.",
+     "summary": "Conclusion slide combining the model, theorem and architecture figures with highlighted claims and a code QR code.",
+     "devices": [
+      "qr_link",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 34,
+     "role": "non_content",
+     "headline": "ICLR bumper.",
+     "summary": "Venue logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12623",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Opens with the success of deep RL in games, then argues that many applications need diverse high-reward candidates instead of one maximiser.",
+   "takeaway": "Adding intrinsic intermediate rewards as augmented flows (state- and edge-based jointly) lets GFlowNets explore sparse-reward tasks and find all modes efficiently.",
+   "topics": [
+    "generative flow networks",
+    "exploration",
+    "intrinsic motivation",
+    "reinforcement learning",
+    "molecule generation"
+   ],
+   "n_slides": 23,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Generative Augmented Flow Networks.",
+     "summary": "Title slide with author photos and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Deep RL has succeeded in single-agent, two-player and multi-agent games by maximising terminal reward.",
+     "summary": "Video clip of RL game successes.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Reward maximisation is not enough when the reward is imperfect; one needs many diverse high-reward candidates.",
+     "summary": "Applications (drug discovery, sequence design, recommenders) and the in-silico to in-vivo pipeline are built up, ending with reward maximisation (minus) versus reward matching (plus).",
+     "devices": [
+      "progressive_build",
+      "problem_solution_pair"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "context",
+     "headline": "GFlowNets generate objects with probability proportional to reward.",
+     "summary": "A question slide on generating high-quality diverse candidates is answered on the next click by GFlowNets.",
+     "devices": [
+      "question_slide",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 13,
+     "role": "context",
+     "headline": "GFlowNets learn a policy on a DAG whose consistent flows guarantee sampling proportional to reward, via flow-matching or detailed-balance losses.",
+     "summary": "Background on the DAG formulation, a video clip, flow consistency and training criteria built up click by click.",
+     "devices": [
+      "progressive_build",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 15,
+     "role": "gap",
+     "headline": "GFlowNets learn only from terminal rewards, which are often sparse in real tasks.",
+     "summary": "A statement slide on terminal-only rewards, then a search-and-rescue example with mostly failing trajectories.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 17,
+     "role": "motivating_evidence",
+     "headline": "In a hard-exploration grid world, GFlowNet training gets trapped in a few modes.",
+     "summary": "Grid world with three goals and a bar chart of modes found, with a bold conclusion added.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 19,
+     "role": "insight",
+     "headline": "Intrinsic motivation, as used in RL, can augment a sparse extrinsic reward with a dense intrinsic one.",
+     "summary": "A cartoon of intrinsic versus extrinsic motivation, then the RL reward sum and a list of intrinsic-reward methods.",
+     "devices": [
+      "metaphor_figure",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "question",
+     "headline": "Can GFlowNets incorporate intrinsic intermediate rewards, and how?",
+     "summary": "A question slide with a question-mark figure.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "contributions",
+     "headline": "The work proposes a framework for intermediate rewards in GFlowNets and uses intrinsic motivation as those rewards.",
+     "summary": "Two numbered contributions with thumbnail figures.",
+     "devices": []
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "signpost",
+     "headline": "Proposed Method.",
+     "summary": "Section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 23,
+     "page_end": 29,
+     "role": "method",
+     "headline": "Edge-based augmentation adds an intrinsic reward to each transition's flow, finding more modes but not all.",
+     "summary": "The augmented flow-matching constraint with an RND intrinsic reward is extended step by step to forward/backward policies, detailed balance and trajectory balance; a final slide shows modes found and L1 error.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 31,
+     "role": "method",
+     "headline": "State-based augmentation explores more globally but slows convergence by changing the target distribution.",
+     "summary": "The state-based trajectory balance objective, then its conceptual exploration advantage and empirical curves.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 33,
+     "role": "method",
+     "headline": "Joint augmentation adds intrinsic reward to the terminal state and to intermediate transitions to get the best of both.",
+     "summary": "Pros and cons of state- and edge-based augmentation are set side by side and merged into a joint objective with labelled terms.",
+     "devices": [
+      "problem_solution_pair",
+      "equation_annotation",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 35,
+     "role": "theory",
+     "headline": "The joint augmentation yields an asymptotically unbiased sampler and discovers all modes with the lowest error.",
+     "summary": "A theorem statement on correct sampling is shown, then empirical curves are added.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 36,
+     "role": "signpost",
+     "headline": "Experiments.",
+     "summary": "Section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 37,
+     "page_end": 37,
+     "role": "results",
+     "headline": "GAFlowNet converges faster and finds all modes on small, medium and large grid worlds.",
+     "summary": "L1 error and modes-found curves against MCMC, PPO, PPO-RND and GFlowNet across grid sizes.",
+     "devices": [
+      "small_multiples",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 38,
+     "role": "results",
+     "headline": "On molecule generation GAFlowNet improves both reward and diversity.",
+     "summary": "Environment illustration with curves for top-10 reward, number of modes and Tanimoto similarity.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 39,
+     "role": "recap",
+     "headline": "A framework for intermediate rewards in GFlowNets, specified by intrinsic motivation, improves convergence, performance and diversity.",
+     "summary": "Numbered three-point summary.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 40,
+     "page_end": 41,
+     "role": "non_content",
+     "headline": "Trailing clip and ICLR bumper.",
+     "summary": "A short video placeholder after the summary and the venue logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12624",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Contrasts non-hierarchical and hierarchical vision transformers and asks whether a non-hierarchical one can match the hierarchical ones.",
+   "takeaway": "Group propagation blocks let a high-resolution non-hierarchical ViT exchange global information at linear cost and reach state-of-the-art recognition, especially on segmentation.",
+   "topics": [
+    "vision transformer",
+    "backbone architecture",
+    "semantic segmentation",
+    "efficient attention"
+   ],
+   "n_slides": 14,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "GPViT is a high-resolution non-hierarchical vision transformer with group propagation.",
+     "summary": "Title slide with authors and institution logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Vision transformers come in non-hierarchical and pyramid-structured hierarchical forms.",
+     "summary": "Side-by-side block diagrams of a constant-resolution ViT and a hierarchical one with patch merging.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Raising feature resolution in non-hierarchical ViTs costs quadratic attention, and local attention loses global information.",
+     "summary": "Question bullets with their obstacles next to a transformer block annotated with O(n^2) cost, ending with the proposed Group Propagation ViT.",
+     "devices": [
+      "question_slide",
+      "annotated_image",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 8,
+     "role": "overview",
+     "headline": "GPViT combines high resolution, no hierarchy, local attention and a global group-propagation block.",
+     "summary": "The same layer strip is shown with a moving red highlight for each of the four designs, ending with all four listed.",
+     "devices": [
+      "moving_highlight",
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 11,
+     "role": "insight",
+     "headline": "The GP block groups features, exchanges information among groups, and ungroups back to the image.",
+     "summary": "The full block diagram and a short clip lead into a cartoon of feature grouping, group propagation and ungrouping on an image.",
+     "devices": [
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "method",
+     "headline": "Feature grouping uses learnable group tokens and a simplified cross-attention to pool image features.",
+     "summary": "The grouping part of the block diagram is shown with its equations.",
+     "devices": [
+      "zoom_inset",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "method",
+     "headline": "An MLP-Mixer exchanges global information among the few group features.",
+     "summary": "The propagation stage is added to the diagram with its update equations.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "method",
+     "headline": "Ungrouping queries group features with image features to return global information at full detail.",
+     "summary": "The ungrouping stage is added with its cross-attention equations.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "method",
+     "headline": "A feed-forward network and depth-wise convolution finish the block.",
+     "summary": "The full block diagram with the projection stage described in text.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "results",
+     "headline": "GPViT outperforms DeiT and Swin at similar size on classification, detection and segmentation.",
+     "summary": "Four bar charts comparing DeiT-B, Swin-Base and GPViT-L4 on four tasks.",
+     "devices": [
+      "small_multiples",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "analysis",
+     "headline": "The GP block's grouping results form meaningful segmentation maps.",
+     "summary": "Image and grouping-map pairs from ImageNet, COCO and ADE20K.",
+     "devices": [
+      "qualitative_grid"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "closing",
+     "headline": "Project page and code are available.",
+     "summary": "Two QR codes.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "non_content",
+     "headline": "ICLR bumper.",
+     "summary": "Venue logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12625",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Starts from diffusion models as popular generative models and their results across modalities.",
+   "takeaway": "Omega-bridges give one simple, learnable diffusion framework that guarantees samples land in any constrained domain, discrete, bounded or mixed.",
+   "topics": [
+    "diffusion models",
+    "generative models",
+    "constrained domains",
+    "diffusion bridges",
+    "discrete data"
+   ],
+   "n_slides": 18,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Learning Diffusion Bridges on Constrained Domains.",
+     "summary": "Title slide with author photos and affiliation.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Diffusion models are state-of-the-art generative models across images, audio and molecules.",
+     "summary": "Bullets on the history of diffusion models with sample images and an audio thumbnail.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Diffusion models are restricted to unconstrained continuous domains, and structured domains need case-by-case designs.",
+     "summary": "Bullets on the continuity limitation and discrete-specific variants; a boxed question on a general framework beyond R^d is added.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "contributions",
+     "headline": "This work offers a simple unified framework for diffusion on bounded, discrete, categorical, ordinal or mixed domains.",
+     "summary": "Bullets listing domain types next to a figure of the method on a discrete domain.",
+     "devices": []
+    },
+    {
+     "page_start": 6,
+     "page_end": 11,
+     "role": "context",
+     "headline": "A diffusion bridge is a process pinned at both endpoints; the Brownian bridge is the running example.",
+     "summary": "The bridge concept and the goal are stated, then the Brownian bridge SDE is shown, its singular drift marked, its endpoints generalised and finally extended to bridges between two distributions.",
+     "devices": [
+      "running_example",
+      "equation_annotation",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 13,
+     "role": "method",
+     "headline": "An Omega-bridge whose terminal state must lie in a domain has a drift obtained by integrating over that domain.",
+     "summary": "The Omega-bridge SDE is given and then its drift expanded as an expectation over a truncated Gaussian.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "method",
+     "headline": "Omega-bridges apply to any domain where the summation or integral over the domain can be computed.",
+     "summary": "Bullets on flexibility with discrete and interval examples.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 16,
+     "role": "method",
+     "headline": "A parametric Omega-bridge adds a neural non-singular force to a singular force that drives the process into the domain.",
+     "summary": "The parametric SDE is annotated term by term, then an arrow marks the neural term as optimised by gradient descent.",
+     "devices": [
+      "equation_annotation",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "method",
+     "headline": "Maximum-likelihood training reduces to a score-matching-style loss on bridge samples.",
+     "summary": "Equations for the KL objective and the resulting loss.",
+     "devices": []
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "method",
+     "headline": "Samples from the learned bridge follow the target distribution and are guaranteed to lie in the domain.",
+     "summary": "Bullets on simulating the learned SDE with Euler steps.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "results",
+     "headline": "The mixed-type bridge generates tabular data that trains classifiers better than TVAE, CTGAN and CopulaGAN.",
+     "summary": "Sample rows of mixed-type tabular data and a table of downstream classifier scores.",
+     "devices": []
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "qualitative",
+     "headline": "The bridge generates categorical segmentation maps on Cityscapes.",
+     "summary": "Value distributions over time with real and generated segmentation maps.",
+     "devices": []
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "qualitative",
+     "headline": "Discrete CIFAR10 images can be generated from different initial distributions.",
+     "summary": "Generation trajectories from zero, empirical-mean and Gaussian initialisations with the initial column boxed.",
+     "devices": [
+      "qualitative_grid",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "closing",
+     "headline": "Thank you.",
+     "summary": "Thank-you slide with poster location.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12626",
+   "contribution": "method",
+   "contribution_secondary": "theory",
+   "archetype": "paper_order",
+   "hook": "Contrasts supervised learning with matched pairs against generation and domain transfer, where no matched pairs exist.",
+   "takeaway": "Rectified flow learns an ODE that follows straight interpolation paths, and repeated reflow straightens it until one-step generation and transfer work.",
+   "topics": [
+    "generative models",
+    "optimal transport",
+    "ordinary differential equations",
+    "domain transfer",
+    "fast sampling"
+   ],
+   "n_slides": 25,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Flow Straight and Fast: Learning to Generate and Transfer Data with Rectified Flow.",
+     "summary": "Title slide with author photos and affiliation.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Unsupervised generation and domain transfer lack matched pairs, unlike supervised learning.",
+     "summary": "Introduction slide contrasting supervised regression with generative modelling and domain transfer illustrations.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Generation and transfer are both a transport mapping problem between two distributions.",
+     "summary": "A boxed formal statement of the transport mapping problem with a coupling definition.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Optimal transport is a hard constrained optimisation and not exactly what ML needs; which couplings should be sought?",
+     "summary": "The OT formulation is given, then bullets argue OT is not needed exactly and ask what couplings to look for.",
+     "devices": [
+      "keyword_color",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Diffusion models lack understanding, need many hyperparameters and are slow to sample.",
+     "summary": "Bullets on diffusion models with key challenges in colour and a forward/reverse SDE figure.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "One-step models are hard to train and continuous-time models are slow to run; how can the gap be bridged?",
+     "summary": "Two model families with equations and icons, the title posing the question.",
+     "devices": [
+      "question_slide",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "gap",
+     "headline": "SDEs are routinely converted to ODEs, so why not learn ODEs directly?",
+     "summary": "Bullets on the SDE-ODE relation ending in coloured questions with two flow sketches.",
+     "devices": [
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "gap",
+     "headline": "Generative modelling and domain transfer are the same problem but are handled by separate algorithms.",
+     "summary": "Bullets comparing the two, ending with a coloured question.",
+     "devices": [
+      "question_slide",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "contributions",
+     "headline": "Rectified flow learns an ODE that is as straight as possible, unifying generation and transfer.",
+     "summary": "Bullet list of the method's idea and properties.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "method",
+     "headline": "Rectified flow fits an ODE velocity to linear interpolations between paired samples, causalising a non-causal ODE.",
+     "summary": "Linear interpolation and its non-causal ODE are shown, then the boxed least-squares objective, with toy illustrations of flows.",
+     "devices": [
+      "toy_example",
+      "boxed_formula",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 14,
+     "role": "method",
+     "headline": "Reflow repeatedly retrains on its own couplings, which straightens trajectories and lowers transport cost.",
+     "summary": "The reflow algorithm, then a slide explaining that ODE paths cannot cross so rewiring yields better couplings and straight flows.",
+     "devices": [
+      "toy_example",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 16,
+     "role": "method",
+     "headline": "Straight ODE trajectories can be simulated accurately with very few Euler steps.",
+     "summary": "Euler discretisation trade-off, then a curved versus straight trajectory sketch.",
+     "devices": [
+      "question_slide",
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "qualitative",
+     "headline": "After reflow, images are generated or translated well with very few steps.",
+     "summary": "Image rows for generation and translation across numbers of Euler steps.",
+     "devices": [
+      "small_multiples",
+      "qualitative_grid"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "results",
+     "headline": "Rectified flow matches SDE-based methods on CIFAR10 with far fewer steps and reaches FID 4.85 in one step.",
+     "summary": "Paper table of CIFAR10 results with boxed cells.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "qualitative",
+     "headline": "Rectified flow performs unsupervised image translation between animals and faces.",
+     "summary": "Four translation sample grids.",
+     "devices": [
+      "qualitative_grid"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "theory",
+     "headline": "The rectified flow preserves the marginal laws of the interpolation.",
+     "summary": "Property statement with a proof box based on the continuity equation.",
+     "devices": [
+      "boxed_formula",
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "theory",
+     "headline": "Rectification does not increase transport cost for any convex cost.",
+     "summary": "Property statement with a pictorial proof.",
+     "devices": [
+      "boxed_formula",
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "theory",
+     "headline": "Straightness decreases as O(1/K) with K reflow steps.",
+     "summary": "Definition of straightness and its rate bound.",
+     "devices": []
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "context",
+     "headline": "Several concurrent works study related flow-based methods.",
+     "summary": "A list of concurrent papers.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "recap",
+     "headline": "Generation and transfer reduce to connecting the dots with straight lines and repeating, giving one-step models.",
+     "summary": "Key-takeaways bullets.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "closing",
+     "headline": "Thank you.",
+     "summary": "Thank-you slide with poster location.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12627",
+   "contribution": "method",
+   "archetype": "diagnosis_then_fix",
+   "archetype_secondary": "problem_gap_fix",
+   "hook": "Introduces rotation regression from a single image and its uses in pose estimation, localisation and grasping.",
+   "takeaway": "Gaussian-like rotation distributions let rare 180-degree outliers dominate the gradient; a Laplace-inspired distribution on SO(3) fixes this and improves accuracy and uncertainty.",
+   "topics": [
+    "rotation estimation",
+    "probabilistic modeling",
+    "uncertainty estimation",
+    "pose estimation"
+   ],
+   "n_slides": 21,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "A Laplace-inspired Distribution on SO(3) for Probabilistic Rotation Estimation.",
+     "summary": "Title slide with authors and affiliation.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Regressing 3DoF rotation from an image underlies object pose, camera localisation and grasping.",
+     "summary": "An image-network-rotation pipeline, then example applications.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Deep rotation regression is hard because network outputs are Euclidean while rotations lie on the SO(3) manifold.",
+     "summary": "The pipeline is enlarged and labelled Euclidean space versus SO(3) manifold, ending with a red verdict.",
+     "devices": [
+      "annotated_image",
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 9,
+     "role": "context",
+     "headline": "Prior work covers rotation representations, gradient layers and probabilistic modelling of rotation.",
+     "summary": "The same related-work list is shown three times with a box moving over each line.",
+     "devices": [
+      "moving_highlight"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 14,
+     "role": "context",
+     "headline": "Probabilistic models output a distribution over SO(3) whose spread gives uncertainty and weights the loss.",
+     "summary": "Bullets are added one per click next to sharp and flat distribution sketches, ending with more robust training.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 16,
+     "role": "context",
+     "headline": "Existing rotation distributions, Bingham and matrix Fisher, are Gaussian-like.",
+     "summary": "Formulas and plots of both distributions, with a red label added.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "gap",
+     "headline": "Gaussian distributions penalise deviations quadratically, so large errors weigh heavily.",
+     "summary": "A Gaussian curve with the quadratic-penalty bullet.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 19,
+     "role": "gap",
+     "headline": "Large-error rotation predictions are almost inevitable, for example on symmetric objects.",
+     "summary": "The claim is stated and then hard Pascal3D+ examples are added.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 23,
+     "role": "motivating_evidence",
+     "headline": "Under the matrix Fisher distribution, rare 180-degree outliers dominate the gradient.",
+     "summary": "A histogram of predictions with gradient magnitude per error bin, with highlight bands moving to the outlier and low-error regions.",
+     "devices": [
+      "moving_highlight",
+      "chart_annotation",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 26,
+     "role": "insight",
+     "headline": "A Laplace distribution tolerates outliers with heavy tails and stays sharp at the mode.",
+     "summary": "Laplace and Gaussian curves are compared, then heavy tails and the sharp mode are circled with check-mark bullets.",
+     "devices": [
+      "chart_annotation",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 30,
+     "role": "method",
+     "headline": "The rotation Laplace distribution is defined via the tangent-space projection and parameterised by an unconstrained 3x3 matrix.",
+     "summary": "Derivation via the logarithm map, then the density formula with its parameter and singular-value terms highlighted in turn.",
+     "devices": [
+      "equation_annotation",
+      "moving_highlight"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 31,
+     "role": "setup",
+     "headline": "Experiments use ModelNet10-SO3 and Pascal3D+ against rotation-representation, gradient-layer and probabilistic baselines.",
+     "summary": "Bullets on datasets and baselines with sample images.",
+     "devices": []
+    },
+    {
+     "page_start": 32,
+     "page_end": 33,
+     "role": "results",
+     "headline": "The rotation Laplace distribution gives the lowest median error among probabilistic baselines.",
+     "summary": "Bar charts of median error on two datasets, with the ours bar added.",
+     "devices": [
+      "progressive_build",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 35,
+     "role": "results",
+     "headline": "The method greatly improves fine-scale 3-degree accuracy.",
+     "summary": "A bar chart of 3-degree accuracy with the ours bar added.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 37,
+     "role": "analysis",
+     "headline": "With the Laplace distribution, the gradient comes mostly from the low-error region instead of outliers.",
+     "summary": "Matrix Fisher and rotation Laplace formulas and gradient histograms side by side, with the low-error region highlighted.",
+     "devices": [
+      "side_by_side",
+      "moving_highlight"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 38,
+     "role": "results",
+     "headline": "The method also beats non-probabilistic baselines.",
+     "summary": "Bar charts of median error versus deterministic baselines.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 42,
+     "role": "analysis",
+     "headline": "It beats deterministic baselines thanks to a Euclidean 3x3 output, clean gradients and a confidence-aware loss.",
+     "summary": "Baseline families are listed and ticked one by one with the corresponding property, ending with the confidence-aware loss sketch.",
+     "devices": [
+      "progressive_build",
+      "checklist_callback"
+     ]
+    },
+    {
+     "page_start": 43,
+     "page_end": 43,
+     "role": "qualitative",
+     "headline": "Predicted distributions show high uncertainty for symmetric or low-resolution objects.",
+     "summary": "Images with predicted rotation distributions on spheres.",
+     "devices": []
+    },
+    {
+     "page_start": 44,
+     "page_end": 44,
+     "role": "qualitative",
+     "headline": "Confident predictions come with low errors.",
+     "summary": "Images with sharp predicted distributions.",
+     "devices": []
+    },
+    {
+     "page_start": 45,
+     "page_end": 45,
+     "role": "closing",
+     "headline": "Poster information and links.",
+     "summary": "Thank-you slide with poster time and QR codes for project page and code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 46,
+     "page_end": 46,
+     "role": "non_content",
+     "headline": "ICLR bumper.",
+     "summary": "Venue logo frame.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

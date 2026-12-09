@@ -1,0 +1,1100 @@
+{
+ "decks": [
+  {
+   "talk_id": "iclr2023-oral-12599",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Optimal transport measures the distance between two distributions; the talk asks what to do when there are many.",
+   "takeaway": "The gradient of the d-dimensional earth mover's distance is given by the dual variables of a linear-time greedy solver, so it can be used as a cheap, exact, differentiable regularizer over many groups.",
+   "topics": [
+    "optimal transport",
+    "multi-marginal",
+    "fairness",
+    "regularization",
+    "differentiable optimization"
+   ],
+   "n_slides": 30,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents an efficient discrete multi-marginal optimal transport regularizer.",
+     "summary": "Title slide with authors and a strip of histograms converging over iterations.",
+     "devices": [
+      "teaser_on_title"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Optimal transport quantifies dissimilarity between distributions and is increasingly needed for more than two of them.",
+     "summary": "Two curves with a distance arrow, pasted Sinkhorn/convolutional Wasserstein paper headers, then several distributions on one axis.",
+     "devices": []
+    },
+    {
+     "page_start": 6,
+     "page_end": 8,
+     "role": "gap",
+     "headline": "Barycenter-based approaches to many distributions require repeated estimation and become expensive and inaccurate as the number of distributions grows.",
+     "summary": "Points are built up around a Wasserstein barycenter with its argmin and iterative update equations.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "question",
+     "headline": "Can we do better than barycenter methods for many distributions?",
+     "summary": "A slide with only the question 'Can we do better?'.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 14,
+     "role": "context",
+     "headline": "Multi-marginal OT generalises the two-marginal earth mover's linear program, whose primal and dual are introduced.",
+     "summary": "Definition of discrete MMOT, the EMD linear program and its dual, then the MMOT program with the cost term boxed.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 18,
+     "role": "context",
+     "headline": "With a Monge cost such as max minus min index, the multi-marginal problem becomes a d-dimensional earth mover's distance.",
+     "summary": "Monge property definition, the boxed max-min cost, and the full d-EMD linear program.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "gap",
+     "headline": "Minimizing d-EMD needs a descent direction, but unrolling solvers like Sinkhorn on this linear program is infeasible.",
+     "summary": "Bullets asking what is needed to minimize D-EMD with the dual program shown.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 21,
+     "role": "theory",
+     "headline": "The gradient of the d-EMD objective equals the dual variables at the optimum up to an affine shift.",
+     "summary": "Theorem 4.3 is pasted and the gradient identity is boxed on the second click.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 23,
+     "role": "method",
+     "headline": "A primal-dual greedy algorithm terminates in a fixed number of iterations, computes the distance exactly and outputs the duals as a byproduct.",
+     "summary": "Algorithm pseudocode with bullets listing its properties, plus continuity and identity-of-indiscernibles properties.",
+     "devices": []
+    },
+    {
+     "page_start": 24,
+     "page_end": 29,
+     "role": "method",
+     "headline": "Only points on the convex hull receive non-zero gradients, and iterating moves the distributions together until the distance is zero.",
+     "summary": "A 2D point cloud animation shows the hull, gradient arrows and contraction, ending with histograms aligning over iterations.",
+     "devices": [
+      "toy_example",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 31,
+     "role": "overview",
+     "headline": "DEMD is added as a regularizer on network activations grouped by labels alongside the task loss.",
+     "summary": "The regularized objective, then a network diagram with group labels feeding a DEMD block.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 33,
+     "role": "method",
+     "headline": "The forward pass computes the distance with the greedy solver and the backward pass just reloads the stored duals; differentiable histograms connect activations to distributions.",
+     "summary": "Pseudocode for the forward/backward module and a code listing with the histogram call boxed.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 35,
+     "role": "results",
+     "headline": "The greedy solver is much faster than LP solvers and barycenter methods, and loading gradients makes the backward pass nearly free.",
+     "summary": "Runtime box plots versus number of distributions, then forward/backward timing plots with a bottom verdict.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 36,
+     "role": "results",
+     "headline": "DEMD on the final layer controls several fairness measures competitively across datasets.",
+     "summary": "A fairness table over four datasets with a one-line verdict.",
+     "devices": [
+      "paper_table_paste",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 37,
+     "role": "results",
+     "headline": "DEMD learns invariant representations competitively even when invariance is measured by other metrics.",
+     "summary": "Invariance table with a verdict line beneath.",
+     "devices": [
+      "paper_table_paste",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 38,
+     "role": "qualitative",
+     "headline": "Applying DEMD in a GAN latent space interpolates many attributes on large-scale data.",
+     "summary": "Grid of face images with attributes changed, with a verdict line.",
+     "devices": [
+      "qualitative_grid",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 40,
+     "role": "closing",
+     "headline": "The poster location, paper page and code are given.",
+     "summary": "Thank-you slide with author photos and QR code, then the title repeated with QR code and links.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 41,
+     "page_end": 41,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12601",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Current SSL methods learn good representations but impose no explicit structure on the latent space.",
+   "takeaway": "Projecting SSL embeddings onto many small softmax simplices induces soft sub-clustering that improves downstream accuracy and semantic coherence.",
+   "topics": [
+    "self-supervised learning",
+    "representation learning",
+    "simplicial embeddings",
+    "image classification"
+   ],
+   "n_slides": 11,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents simplicial embeddings for self-supervised learning.",
+     "summary": "Beamer title slide with affiliations and a navigation strip.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "gap",
+     "headline": "Current SSL methods do not impose explicit structure on their latent representations.",
+     "summary": "Motivation slide with four photos of animals in varied settings.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "method",
+     "headline": "Simplicial embeddings split the representation into L sub-vectors and apply a temperature softmax to each before concatenation.",
+     "summary": "Block diagram of the SEM normalization with the framed defining equations.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "overview",
+     "headline": "SEM is inserted after an embedder in the BYOL pipeline before the projector.",
+     "summary": "Full BYOL two-branch diagram with the SEM block; the speaker previews four findings.",
+     "devices": []
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "results",
+     "headline": "With SEM, linear-probe accuracy keeps rising as the embedding becomes overcomplete, unlike baselines.",
+     "summary": "Line chart of top-1 accuracy versus embedding size for BYOL+SEM and baselines.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "ablation",
+     "headline": "Soft simplicial normalization beats hard discretization with Gumbel straight-through or vector quantization.",
+     "summary": "Small table comparing BYOL, BYOL+G.S., BYOL+V.Q. and BYOL+SEM with SEM rows highlighted.",
+     "devices": [
+      "table_highlight",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "results",
+     "headline": "SEM improves top-1 accuracy across seven SSL methods.",
+     "summary": "Table of SSL methods with and without SEM, the SEM rows highlighted green.",
+     "devices": [
+      "table_highlight",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "results",
+     "headline": "SEM gains grow with encoder size on ImageNet and are more FLOP-efficient than widening the encoder.",
+     "summary": "Accuracy versus FLOPs chart with labelled points for BYOL and BYOL+SEM at several widths.",
+     "devices": [
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "analysis",
+     "headline": "Features most predictive under SEM group semantically related classes, while the baseline shows no such pattern.",
+     "summary": "Two bipartite graphs of classes to top features for BYOL+SEM and BYOL.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "recap",
+     "headline": "SEM induces multi soft-clustering and improves downstream performance and interpretability of SSL methods.",
+     "summary": "Summary bullets, author photos, paper link and poster number.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12602",
+   "contribution": "theory",
+   "archetype": "contribution_walkthrough",
+   "archetype_secondary": "theory_first",
+   "hook": "ResNets are ubiquitous, yet there is still no accepted explanation of why skip connections work.",
+   "takeaway": "In the kernel regime, skip connections keep approximation power unchanged but strengthen locality bias and improve the condition number, aiding trainability at depth.",
+   "topics": [
+    "neural tangent kernel",
+    "skip connections",
+    "resnet",
+    "spectral bias",
+    "deep learning theory"
+   ],
+   "n_slides": 14,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents a kernel perspective on skip connections in CNNs.",
+     "summary": "Plain title slide.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "It is not understood how functions learned by ResNets differ from those of plain CNNs, motivating a kernel-theory analysis.",
+     "summary": "Residual block diagram with bullets added one per click.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 9,
+     "role": "context",
+     "headline": "Wide networks follow their linearisation, so errors along an NTK eigendirection decay at a rate set by its eigenvalue.",
+     "summary": "NTK bullets and the MSE-dynamics formula are built up click by click.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 12,
+     "role": "context",
+     "headline": "The NTK's integral-operator eigenvalues give a sample-independent way to characterise training dynamics.",
+     "summary": "Mercer decomposition with bullets added per click.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 14,
+     "role": "context",
+     "headline": "Fully connected networks learn low frequencies first, which inspired positional encodings.",
+     "summary": "Prior-work example with frequency fits and pasted images from Fourier-feature work.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 17,
+     "role": "context",
+     "headline": "For CNNs the eigenfunctions are products of per-pixel harmonics, so localized patterns are learned faster.",
+     "summary": "Snail image through a CNN with an input-gradient heatmap; bullets added per click.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 22,
+     "role": "contributions",
+     "headline": "The paper gives closed-form ResNet kernels, their spectral decay, a comparison with CNNs, and a condition-number analysis.",
+     "summary": "Contribution bullets added one per click.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 27,
+     "role": "theory",
+     "headline": "Eigenvalue decay bounds are the same with or without skip connections, so approximation power is essentially unchanged.",
+     "summary": "Eigenvalue decay plot for ResNet and CNN NTKs with bullets building to a callout.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 31,
+     "role": "theory",
+     "headline": "Path-counting bounds show ResNets act like weighted ensembles of CNNs of various depths with a stronger locality bias.",
+     "summary": "Title-only transition, then bullets and a callout with ResNet vs CNN gradient maps.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 32,
+     "role": "results",
+     "headline": "Numerically integrated eigenvalues confirm larger ResNet eigenvalues for local frequencies and smaller for global ones.",
+     "summary": "Log-eigenvalue scatter versus frequency for ResNet and CNN GPKs.",
+     "devices": []
+    },
+    {
+     "page_start": 33,
+     "page_end": 36,
+     "role": "theory",
+     "headline": "A matrix B with constant off-diagonal entries tightly bounds the kernel matrix condition number.",
+     "summary": "Condition-number bullets and the bound inequality are built up.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 37,
+     "role": "results",
+     "headline": "The ResNet GPK condition number stays far below the CNN's, with the gap growing with depth.",
+     "summary": "Condition number versus layers plot with bounds for both kernels.",
+     "devices": []
+    },
+    {
+     "page_start": 38,
+     "page_end": 41,
+     "role": "recap",
+     "headline": "Kernels show skip connections speed up learning of localized patterns and improve trainability at large depths.",
+     "summary": "Conclusion bullets added one per click.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 42,
+     "page_end": 42,
+     "role": "closing",
+     "headline": "Thanks.",
+     "summary": "Thank-you slide.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12603",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Massive unauthorised data collection raises privacy concerns, motivating data protection via unlearnable examples.",
+   "takeaway": "Perturbing a single pixel per class is enough to create a shortcut that DNNs prefer, protecting data even under adversarial training.",
+   "topics": [
+    "unlearnable examples",
+    "shortcut learning",
+    "data protection",
+    "image classification"
+   ],
+   "n_slides": 10,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents One-Pixel Shortcut.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Unlearnable examples protect data with imperceptible perturbations, and shortcut learning lets DNNs rely on easy cues.",
+     "summary": "Data-protection bullets, then a shortcut-learning illustration with shape versus location labels.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 6,
+     "role": "contributions",
+     "headline": "Shuffling shows DNNs learn the perturbations, and one perturbed pixel per class already yields only 15% clean accuracy.",
+     "summary": "Shuffling table with circled cells, a Q/A on how small a shortcut can be, then OPS examples with feature maps.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "analysis",
+     "headline": "OPS data converge faster to a minimum near initialization with a flat loss landscape.",
+     "summary": "Training curves and loss-landscape plots beside bullets on lazy overparameterized training.",
+     "devices": []
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "OPS searches the pixel position and colour per class to maximise a mean-over-variance objective, model-free.",
+     "summary": "Optimisation problem and objective with red annotations and coloured keywords.",
+     "devices": [
+      "equation_annotation",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 11,
+     "role": "ablation",
+     "headline": "The search strategy, both position and colour, and even 1% of data for searching matter for OPS.",
+     "summary": "Small tables added one per click with bullet verdicts.",
+     "devices": [
+      "progressive_build",
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "results",
+     "headline": "OPS stays effective across CNN and ViT architectures, ImageNet and model capacities.",
+     "summary": "Clean test accuracy tables across architectures and WideResNet sizes.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 14,
+     "role": "results",
+     "headline": "OPS survives adversarial training and augmentations, combined with EM it protects data in both settings, and multi-pixel OPS is stronger.",
+     "summary": "Training-strategy table with bullet verdicts, then a multi-pixel table added.",
+     "devices": [
+      "progressive_build",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "recap",
+     "headline": "OPS shows a shortcut can be a single pixel and resists adversarial training.",
+     "summary": "Conclusion bullets with thanks and QR codes.",
+     "devices": [
+      "qr_link",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12604",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Deep regression is used widely, yet generic direct regression lags task-specialized approaches.",
+   "takeaway": "Learning real-valued label encodings end-to-end with two property-based regularizers gives better regression than manual codes and direct regression.",
+   "topics": [
+    "deep regression",
+    "label encoding",
+    "binary classification",
+    "error-correcting codes"
+   ],
+   "n_slides": 26,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents learning label encodings for deep regression.",
+     "summary": "Title slide over a photo with authors and code link.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Deep regression networks are trained with MSE or MAE and serve driving, robotics, forecasting and NeRF.",
+     "summary": "Steering-angle network then application images are added.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Regression by binary classification outperforms direct regression.",
+     "summary": "Error bars for direct regression then regression by binary classification.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 10,
+     "role": "context",
+     "headline": "In regression by binary classification, labels are encoded as binary codes predicted by classifiers and decoded to a value.",
+     "summary": "Network with binary outputs, a target code table and a decoder built up click by click.",
+     "devices": [
+      "progressive_build",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 15,
+     "role": "gap",
+     "headline": "The encoding design space is vast and manually designed codes give errors that vary across benchmarks.",
+     "summary": "The target table becomes question marks; unary and B1JDJ codes are shown with an error bar chart.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 17,
+     "role": "gap",
+     "headline": "There are about 10^89 possible encodings, so an efficient search is needed.",
+     "summary": "A video clip placeholder, then the number 10^89 on its own.",
+     "devices": [
+      "big_number"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 19,
+     "role": "insight",
+     "headline": "Relaxing binary codes to real-valued encodings lets them be searched with continuous optimization.",
+     "summary": "Title-only transition then a grey-scale real-valued encoding table.",
+     "devices": []
+    },
+    {
+     "page_start": 20,
+     "page_end": 30,
+     "role": "overview",
+     "headline": "Label encoding learning replaces direct regression with a learned encoding layer, a decoding layer and a cross-entropy loss on decoded labels.",
+     "summary": "The direct-regression diagram is ghosted and the label-encoding pipeline is built beside it stage by stage, with a video clip mid-way.",
+     "devices": [
+      "diagram_morph",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 32,
+     "role": "method",
+     "headline": "The learned encoding layer is constrained by a regularizer R(Z).",
+     "summary": "The encoding layer is highlighted while the rest dims, then R(Z) appears.",
+     "devices": [
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 35,
+     "role": "context",
+     "headline": "A binary classifier's error probability peaks near the bit transitions of its target code.",
+     "summary": "Error probability versus target label plots with classifier targets and transition lines.",
+     "devices": [
+      "moving_highlight"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 38,
+     "role": "insight",
+     "headline": "Codes trade error-correction capability against bit-error probability, as Hadamard versus unary codes show.",
+     "summary": "Hadamard and unary codes side by side with Hamming distance and classification error.",
+     "devices": [
+      "side_by_side",
+      "progressive_build",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 48,
+     "role": "method",
+     "headline": "Regularizer R1 approximates bit transitions as the L1 distance between adjacent codes and applies it to batch encodings and the decoding matrix.",
+     "summary": "An encoding table is worked through with transition arrows, batch rows and the decoder.",
+     "devices": [
+      "running_example",
+      "moving_highlight",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 49,
+     "page_end": 51,
+     "role": "method",
+     "headline": "Regularizer R2 makes the L1 distance between encodings proportional to the label difference.",
+     "summary": "Output code table with the formula built up and rows boxed.",
+     "devices": [
+      "progressive_build",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 52,
+     "page_end": 52,
+     "role": "setup",
+     "headline": "Evaluation covers head pose, facial landmarks, age estimation and autonomous driving.",
+     "summary": "Images of the four task types.",
+     "devices": []
+    },
+    {
+     "page_start": 53,
+     "page_end": 54,
+     "role": "ablation",
+     "headline": "The regularizers reduce bit transitions and make encoding distances grow with label differences.",
+     "summary": "Encodings without and with the regularizer and a scatter of L1 distance versus label difference.",
+     "devices": [
+      "before_after"
+     ]
+    },
+    {
+     "page_start": 55,
+     "page_end": 57,
+     "role": "results",
+     "headline": "RLEL beats manual codes, simulated annealing and autoencoders, with 12.7% and 8.3% lower error than direct regression and multiclass classification.",
+     "summary": "Evaluation bullets added one per click.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 58,
+     "page_end": 58,
+     "role": "closing",
+     "headline": "The paper, code and poster are given.",
+     "summary": "Code link, QR code and poster number.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 59,
+     "page_end": 59,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12605",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Disentangled representation learning assumes data come from latent factors and aims to recover them.",
+   "takeaway": "A Koopman autoencoder whose eigenvalue spectrum is split by a loss gives unsupervised multifactor sequential disentanglement.",
+   "topics": [
+    "disentanglement",
+    "sequential data",
+    "koopman theory",
+    "autoencoders",
+    "representation learning"
+   ],
+   "n_slides": 21,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents multifactor sequential disentanglement via structured Koopman autoencoders.",
+     "summary": "Title slide with venue and university logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "signpost",
+     "headline": "Background and motivation section.",
+     "summary": "Section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Disentanglement learning recovers the latent factors that generated observed data.",
+     "summary": "Diagram of factors a, b, c generating x and the inverse goal.",
+     "devices": []
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Sequential disentanglement splits static appearance from dynamic motion, and the goal is to split each into multiple factors.",
+     "summary": "Sprite sequence split into appearance and motion, then multi-factor appearance variants added.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Existing methods are VAE-based and only disentangle two factors.",
+     "summary": "Bullets on existing works with coloured keywords contrasting the authors' method.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 9,
+     "role": "insight",
+     "headline": "Since disentanglement needs an inductive bias, the authors assume sequence dynamics are linear in a latent space and captured by one matrix.",
+     "summary": "Callout boxes on the impossibility result and the proposed bias, then a sketch of nonlinear pixel dynamics mapped to linear latent dynamics.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "overview",
+     "headline": "A Koopman autoencoder encodes sequences, advances them with a Koopman matrix solved by least squares, and decodes.",
+     "summary": "KAE architecture diagram, then the Koopman matrix formula below it.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 15,
+     "role": "method",
+     "headline": "Eigenvectors with eigenvalue one are time-invariant (static) and the others are dynamic.",
+     "summary": "Eigen-expansion with annotated terms, then key-observation callouts for each eigenvalue case.",
+     "devices": [
+      "equation_annotation",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 17,
+     "role": "method",
+     "headline": "A spectral loss pins static eigenvalues at one and pushes dynamic ones below it, separating the spectrum.",
+     "summary": "Eigenvalue spectrum of a plain KAE, then the loss terms and the separated spectrum.",
+     "devices": [
+      "before_after"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "signpost",
+     "headline": "Experiments and applications section.",
+     "summary": "Section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "qualitative",
+     "headline": "Static and dynamic factors can be swapped between two sequences.",
+     "summary": "Sprite sequences showing S1 dynamic with S2 static and vice versa.",
+     "devices": []
+    },
+    {
+     "page_start": 20,
+     "page_end": 21,
+     "role": "qualitative",
+     "headline": "Individual static factors such as hair, skin and shirt can be swapped one by one, and expressions interpolated.",
+     "summary": "Multifactor swap paths on sprites, then a face grid interpolating from disgust to happiness.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "extension",
+     "headline": "The linear latent space allows sampling new identities while keeping the expression.",
+     "summary": "Source face sequences next to generated sequences with new static features.",
+     "devices": []
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "results",
+     "headline": "The method reaches state-of-the-art among unsupervised methods on Sprites, MUG and TIMIT.",
+     "summary": "Three pasted benchmark tables.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "recap",
+     "headline": "Dynamics are encoded by a matrix whose unit eigenvalues are time-invariant, and a spectral penalty gives disentanglement; theory and hybrid approaches are next.",
+     "summary": "Summary and future-work bullets with logos, contact and QR code.",
+     "devices": [
+      "qr_link",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "closing",
+     "headline": "Poster number and thanks.",
+     "summary": "Poster number set large with thanks.",
+     "devices": []
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12608",
+   "contribution": "empirical_study",
+   "archetype": "diagnosis_then_fix",
+   "archetype_secondary": "question_driven",
+   "hook": "Knowledge distillation works in many applications, but why it works, and whether it always does, remains a mystery.",
+   "takeaway": "Cross-modal KD helps only to the extent that the teacher relies on modality-general decisive features, not on teacher accuracy.",
+   "topics": [
+    "knowledge distillation",
+    "multimodal learning",
+    "cross-modal transfer",
+    "representation analysis"
+   ],
+   "n_slides": 12,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents the modality focusing hypothesis for cross-modal knowledge distillation.",
+     "summary": "Title slide with author photos and a QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "KD trains a student to mimic a teacher, but its working mechanism remains a mystery.",
+     "summary": "Teacher-student diagram beside a tiger and cartoon-tiger image pair.",
+     "devices": [
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "KD's efficacy has been analysed for compression and transformer efficiency but not for cross-modal transfer.",
+     "summary": "Three KD scenarios side by side with the cross-modal one boxed and marked with a question mark.",
+     "devices": [
+      "question_slide",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "motivating_evidence",
+     "headline": "A more accurate multimodal teacher does not yield a better cross-modal student on AV-MNIST and NYU Depth.",
+     "summary": "Two result tables, then arrows marking teacher versus student accuracy and the question of what decides efficacy.",
+     "devices": [
+      "table_highlight",
+      "question_slide",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 8,
+     "role": "insight",
+     "headline": "Multimodal features split into modality-general and modality-specific decisive parts, and cross-modal KD fails when the shared part is small.",
+     "summary": "A modality Venn diagram on a video-audio example is built up with gamma/alpha/beta ratios and a synthetic sweep of gamma.",
+     "devices": [
+      "progressive_build",
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 10,
+     "role": "question",
+     "headline": "Cross-modal KD performance depends on the proportion of modality-general decisive features kept in the teacher.",
+     "summary": "The hypothesis statement in a banner, then pointers to the theorem and separation algorithm.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "method",
+     "headline": "If a teacher relies more on modality-general features, its student should do better, so a teacher can be trained for larger gamma.",
+     "summary": "Hypothesis banner, the implication with two teacher-student pairs, and a highlighted remedy.",
+     "devices": [
+      "question_slide",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "setup",
+     "headline": "Six datasets with four ways to obtain teachers of different gamma are used.",
+     "summary": "Bulleted dataset list with teacher-student diagrams.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 15,
+     "role": "results",
+     "headline": "Modality-general teachers yield better students and modality-specific teachers worse ones, and the general teacher attends to audio-visual regions.",
+     "summary": "Result tables on NYU Depth, MM-IMDB, RAVDESS and VGGSound with highlighted rows and Grad-CAM maps.",
+     "devices": [
+      "table_highlight",
+      "takeaway_line",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "closing",
+     "headline": "Title repeated at the end.",
+     "summary": "Title slide repeated with QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR logo frame.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

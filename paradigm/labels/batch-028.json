@@ -1,0 +1,1408 @@
+{
+ "decks": [
+  {
+   "talk_id": "icml2023-oral-25525",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Stakes: LLM-based search engines produce unsupported claims and people use LLM text anyway (news headlines on CNET and lawyers citing bogus cases).",
+   "takeaway": "Thresholding the perturbation discrepancy, an estimate of log-probability curvature, lets any off-the-shelf LM detect its own outputs zero-shot without fine-tuning.",
+   "topics": [
+    "machine-generated text detection",
+    "large language models",
+    "zero-shot detection",
+    "probability curvature"
+   ],
+   "n_slides": 13,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "DetectGPT detects machine-generated text zero-shot using probability curvature.",
+     "summary": "Title slide with authors and Stanford NLP / IRIS lab logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 6,
+     "role": "hook",
+     "headline": "LLMs are convincing but unreliable, yet people are already using them anyway.",
+     "summary": "Bullets built up from a study of LM-based search engines (half of sentences unsupported, a quarter of citations wrong), then news clippings of CNET and lawyers using ChatGPT.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "question",
+     "headline": "It would be helpful to know when we are reading LM-generated text.",
+     "summary": "A single sentence stating the goal of detecting LM-generated text.",
+     "devices": []
+    },
+    {
+     "page_start": 8,
+     "page_end": 15,
+     "role": "gap",
+     "headline": "Trained detectors are inconvenient and overfit, while simple zero-shot log-probability detection is not accurate enough.",
+     "summary": "Two options are built up step by step: training a second LM classifier (powerful but needs data and overfits) and zero-shot thresholding of average log probability (no training but inaccurate); option 1 is greyed when option 2 is introduced.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 19,
+     "role": "insight",
+     "headline": "Model samples should lie near local maxima of the model's log probability, so perturbing them lowers their log probability.",
+     "summary": "Asks whether zero-shot detectors can be improved while keeping their convenience, and states the idea of using the local structure of the log-probability function as a hypothesis.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 24,
+     "role": "insight",
+     "headline": "Perturbing a model sample consistently drops its log probability while perturbing human text does not.",
+     "summary": "Cartoon 1-D log-probability curves show a fake sample at a peak with perturbed neighbours below it, then a real sample on a bumpy region; ends by proposing to test this with T5 perturbations.",
+     "devices": [
+      "toy_example",
+      "progressive_build",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 27,
+     "role": "motivating_evidence",
+     "headline": "A perturbation discrepancy gap exists: model text shows a large log-probability drop and human text a small one.",
+     "summary": "Histograms of log-likelihood drop for human vs model text across four open models are revealed, followed by the TL;DR that the gap exists.",
+     "devices": [
+      "chart_then_claim",
+      "takeaway_line",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 31,
+     "role": "overview",
+     "headline": "DetectGPT perturbs a candidate passage, scores the original and perturbations with the source model and thresholds the average log ratio.",
+     "summary": "The pipeline diagram is built stage by stage on one candidate passage: perturb, score with GPT-3, compare.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 34,
+     "role": "method",
+     "headline": "The perturbation discrepancy estimates the negative trace of the Hessian of the log probability, i.e. its curvature.",
+     "summary": "An informal derivation links the perturbation discrepancy to negative Hessian trace and annotates it as concavity at the sample.",
+     "devices": [
+      "question_slide",
+      "equation_annotation",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 35,
+     "role": "results",
+     "headline": "DetectGPT is consistently the most discriminative zero-shot detection criterion.",
+     "summary": "AUROC table across XSum, SQuAD and WritingPrompts averaged over six models, with the DetectGPT row highlighted.",
+     "devices": [
+      "table_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 38,
+     "role": "results",
+     "headline": "Supervised detectors work in-distribution but fail on new domains and languages, where DetectGPT generalizes best.",
+     "summary": "Bar charts of supervised vs zero-shot detectors on in-distribution news, then biomedical and German text, with the comparison text revealed in steps.",
+     "devices": [
+      "question_slide",
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 43,
+     "role": "recap",
+     "headline": "DetectGPT lets any off-the-shelf LM detect its own outputs without fine-tuning, with some limitations.",
+     "summary": "Conclusion TL;DR built up with a QR code to an interactive demo, then bullets on limitations (evaluation, paraphrasing, compute cost) and a paper link.",
+     "devices": [
+      "progressive_build",
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2023-oral-25536",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Defines multi-view RL with an autonomous car carrying many sensors and shows that some views go missing.",
+   "takeaway": "A total-correlation objective with per-view variational bottlenecks learns latent states for multi-view RL that stay robust to missing views.",
+   "topics": [
+    "reinforcement learning",
+    "multi-view learning",
+    "state space models",
+    "information theory",
+    "representation learning"
+   ],
+   "n_slides": 13,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "An information-theoretic state space model for multi-view reinforcement learning.",
+     "summary": "Title slide with authors and KAIST affiliation.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "In multi-view RL, observations from some views can be missing at arbitrary timesteps.",
+     "summary": "Defines the goal of learning a policy from multi-view observations with a sensor-laden car image, then crosses out sensors to show the missing-view challenge.",
+     "devices": [
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "contributions",
+     "headline": "The work learns a latent state that is robust to missing views.",
+     "summary": "Bullet slide adding the solution line beneath the goal and challenge.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "question",
+     "headline": "The representation must be informative for optimal control and robust to missing views.",
+     "summary": "Two desiderata slides: informativeness via transition dynamics (graphical model) and handling arbitrary missing-view patterns.",
+     "devices": []
+    },
+    {
+     "page_start": 7,
+     "page_end": 9,
+     "role": "method",
+     "headline": "The underlying dynamics imply strong dependence among the previous state-action pair and the views, and conditional independence given the current state.",
+     "summary": "Graphical model of states, actions and multi-view observations with the two properties built up as bullets.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "The objective maximizes total correlation among previous state-action and views minus their conditional total correlation given the latent state.",
+     "summary": "Defines total correlation and conditional TC, then the TC objective with underbraces naming the dependence and conditional independence terms.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "method",
+     "headline": "An inverse-variance weighted joint encoder aggregates per-view states and ignores missing views, but per-view encoders may degenerate.",
+     "summary": "Equations and architecture diagram of the joint belief-state encoder; the second click adds two issues about meaningful per-view information and balanced dependence.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "gap",
+     "headline": "The straightforward single-CVIB lower bound reduces to the existing SSM ELBO and leaves per-view encoders unoptimized.",
+     "summary": "Annotated variational lower bound showing the reduction to (R)SSM ELBO and its limit of unbalanced dependence on views.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 15,
+     "role": "method",
+     "headline": "A lower bound with multiple per-view CVIBs trains each per-view encoder and regularizes the joint encoder to balance views.",
+     "summary": "The F2C bound with underbraced terms; the two advantages are highlighted in turn in green and red on the equation.",
+     "devices": [
+      "equation_annotation",
+      "moving_highlight",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "setup",
+     "headline": "F2C is evaluated on Meta-World with three cameras each missing with probability 0.5.",
+     "summary": "Environment, goal and protocol bullets with images of the three camera views.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "results",
+     "headline": "F2C outperforms or matches the strongest baseline on all tasks but one under missing views.",
+     "summary": "Grid of learning curves for eight Meta-World tasks comparing F2C with baselines.",
+     "devices": [
+      "small_multiples",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "recap",
+     "headline": "The work extends multi-view learning to RL, links TC to SSMs and learns latent states robust to missing views.",
+     "summary": "Thank-you slide listing three summary points.",
+     "devices": [
+      "text_slide"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2023-oral-25538",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Global modeling restoration frameworks are memory-hungry and ignore task-specific degradation; can a customized efficient paradigm be built?",
+   "takeaway": "Fourier spatial interaction and Fourier channel evolution give an efficient global modeling paradigm that is competitive in image restoration with fewer computational resources.",
+   "topics": [
+    "image restoration",
+    "fourier transform",
+    "efficient architectures",
+    "low-level vision"
+   ],
+   "n_slides": 16,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Fourmer is an efficient global modeling paradigm for image restoration.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "gap",
+     "headline": "Global modeling restoration frameworks need large memory and do not consider task-specific degradation.",
+     "summary": "Transformer and MLP-Mixer block diagrams next to bullets stating the drawbacks and asking whether a customized efficient paradigm is possible.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "motivating_evidence",
+     "headline": "Swapping amplitude and phase shows that degradation lives mainly in the Fourier amplitude.",
+     "summary": "Paper figure of amplitude/phase swaps for dehazing, deraining, enhancement and super-resolution with the conclusion in bullets.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "contributions",
+     "headline": "Fourmer keeps the spatial-interaction plus channel-evolution rule but customizes both with Fourier priors.",
+     "summary": "Architecture and priors figures merge into a customized efficient global modeling paradigm, with the goal stated as efficiency rather than beating heavy models.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "overview",
+     "headline": "Fourmer is a U-shaped network of Fourier prior embedded blocks trained with a spatial and frequency loss.",
+     "summary": "Paper figure of the overall framework with the loss equations.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "method",
+     "headline": "Fourier transform features are combined across channels to overcome the 2D-plane limit of the DFT.",
+     "summary": "Block diagrams with DFT equations and a key-aspect callout.",
+     "devices": [
+      "paper_figure_paste",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "The Fourier prior embedded block fuses Fourier features with half-instance-normalized spatial features.",
+     "summary": "Paper figure of the FPE block with Fourier spatial interaction and Fourier channel evolution.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "setup",
+     "headline": "Fourmer is evaluated on dehazing, deraining, low-light enhancement and guided super-resolution with only the feature count changed.",
+     "summary": "Two text slides listing datasets for each task.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "results",
+     "headline": "Fourmer achieves competitive dehazing quality with few parameters and FLOPs.",
+     "summary": "Quantitative table and visual comparison for image dehazing.",
+     "devices": [
+      "paper_table_paste",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "results",
+     "headline": "Fourmer achieves competitive deraining quality at low cost.",
+     "summary": "Quantitative table and visual comparison for image deraining.",
+     "devices": [
+      "paper_table_paste",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "results",
+     "headline": "Fourmer achieves competitive low-light enhancement at low cost.",
+     "summary": "Quantitative table and visual comparison for low-light enhancement.",
+     "devices": [
+      "paper_table_paste",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "results",
+     "headline": "Across all tasks Fourmer reaches promising performance with fewer computational burdens.",
+     "summary": "Table and visual comparison with residual maps for guided super-resolution, with the overall conclusion spoken.",
+     "devices": [
+      "paper_table_paste",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "ablation",
+     "headline": "The FPE block is plug-and-play, each of its components helps, and the framework design is reasonable.",
+     "summary": "Several ablation tables under three verification headings.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "recap",
+     "headline": "Fourier spatial interaction and channel evolution give competitive restoration with fewer resources.",
+     "summary": "Conclusion paragraphs with key terms in red.",
+     "devices": [
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "closing",
+     "headline": "Thanks for your attention.",
+     "summary": "Thank-you slide.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2023-oral-25556",
+   "contribution": "method",
+   "archetype": "demo_first",
+   "archetype_secondary": "problem_gap_fix",
+   "hook": "Diffusion foundation-model samples (teddy bears, a surfing panda) show recent progress, then asks whether GANs are still relevant.",
+   "takeaway": "Carefully crafted generator and pretrained-feature discriminator architectures make a GAN competitive for fast single-step large-scale text-to-image synthesis.",
+   "topics": [
+    "text-to-image synthesis",
+    "generative adversarial networks",
+    "image generation",
+    "fast sampling"
+   ],
+   "n_slides": 9,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "StyleGAN-T unlocks GANs for fast large-scale text-to-image synthesis.",
+     "summary": "Title slide with authors and Tübingen and NVIDIA logos; the speaker promises a meta perspective on GANs.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Diffusion foundation models drive recent progress in image synthesis.",
+     "summary": "Three diffusion-generated sample images under an assertion title.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Diffusion models need many iterative steps while GANs generate in one step but have lagged in quality.",
+     "summary": "A diffusion denoising chain under the question 'Are GANs still relevant?', then a zero-shot FID vs generation-time scatter of diffusion, autoregressive and GAN models with StyleGAN-T placed at the fast end.",
+     "devices": [
+      "question_slide",
+      "field_map"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "demo",
+     "headline": "StyleGAN-T generates 512x512 images in about 100 ms and interpolates smoothly in latent space.",
+     "summary": "Video of interactive latent interpolations shown before the method, with the speaker noting high-resolution quality is still limited.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "overview",
+     "headline": "The key to StyleGAN-T is carefully crafting both generator and discriminator architectures.",
+     "summary": "The full architecture figure of generator, text encoding and discriminator.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "The generator is a StyleGAN with text-conditioned style modulation, residual layers and a stronger style projector.",
+     "summary": "Same figure with everything except the generator dimmed.",
+     "devices": [
+      "spotlight_dim",
+      "recurring_motif",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "The discriminator uses a frozen pretrained ViT with small trainable heads.",
+     "summary": "Same figure with only the discriminator highlighted.",
+     "devices": [
+      "spotlight_dim",
+      "recurring_motif",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "CLIP guidance on generated images adds text alignment alongside the discriminator.",
+     "summary": "Same figure with only the CLIP guidance branch highlighted.",
+     "devices": [
+      "spotlight_dim",
+      "recurring_motif",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "results",
+     "headline": "StyleGAN-T is competitive at 64x64 and outperforms some diffusion models in zero-shot FID while being much faster.",
+     "summary": "Paper tables comparing zero-shot FID and speed on MS COCO at two resolutions, sample grids and an FID vs CLIP-score truncation curve.",
+     "devices": [
+      "paper_table_paste",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "extension",
+     "headline": "Latent walks toward a text direction smoothly edit an initial sample.",
+     "summary": "Rows of images morphing between prompt pairs (victorian to modern house, puppy styles, winter to fall); the speaker closes by encouraging work on GANs.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame while the speaker answers a question on evaluation metrics.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2023-oral-25559",
+   "contribution": "method",
+   "contribution_secondary": "benchmark_dataset",
+   "archetype": "paper_order",
+   "hook": "Background on physical AI: intelligence arises from brain, body morphology and interaction with the environment.",
+   "takeaway": "Enforcing subequivariance to rotations and translations under gravity in a transformer policy lets morphology-agnostic RL work in the more realistic 3D-SGRL benchmarks.",
+   "topics": [
+    "reinforcement learning",
+    "morphology-agnostic control",
+    "equivariant networks",
+    "graph neural networks",
+    "locomotion"
+   ],
+   "n_slides": 21,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Subequivariant graph reinforcement learning in 3D environments.",
+     "summary": "Title slide with project page link and authors.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Physical AI research studies the interaction of brain structure, body morphology and environment.",
+     "summary": "Robot images and a diagram of morphology-based embodied intelligence from a cited Nature MI paper.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Each robot morphology needs its own policy, which is hard to generalize.",
+     "summary": "Bullet list of morphology challenges beside photos of different robots.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Prior morphology-agnostic RL methods are limited to 2D planar settings.",
+     "summary": "Figures of five prior methods with the red callout '2D Planar!'.",
+     "devices": [
+      "paper_figure_paste",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "insight",
+     "headline": "Treating agents as 3D geometric graphs exposes symmetry that a policy can exploit.",
+     "summary": "Geometric graph examples and a molecule shown as topology vs geometric graph, with red callouts '3D Geometric Graph!' and 'Symmetry!'.",
+     "devices": [
+      "keyword_color",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 10,
+     "role": "method",
+     "headline": "3D-SGRL lets agents move and turn in 3D with arbitrary starting configurations and target directions.",
+     "summary": "A table comparing state, action and symmetry between 2D-Planar and 3D-SGRL, then cheetah, humanoid, walker and hopper environment videos side by side in 2D vs 3D.",
+     "devices": [
+      "side_by_side",
+      "video_grid",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "context",
+     "headline": "Subequivariance restricts O(3) equivariance to the subgroup that preserves an external force such as gravity.",
+     "summary": "Boxed definitions of E(3)-equivariance, invariance and the gravity-induced subgroup.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 13,
+     "role": "method",
+     "headline": "SET abstracts the agent as a 3D graph and uses subequivariant transformer layers to output invariant values and equivariant torques.",
+     "summary": "Paper architecture figure of 3D graph abstraction and SubEquivariant Transformer with rotated agent states in and actions out.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "setup",
+     "headline": "Experiments cover multi-task, zero-shot generalization, v2-variant transfer and single-task learning.",
+     "summary": "Text slide defining the four evaluation settings.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "results",
+     "headline": "SET outperforms SWAT and SMP in multi-task training across 3D environments.",
+     "summary": "Learning curves for six multi-task environments.",
+     "devices": [
+      "small_multiples",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "results",
+     "headline": "SET generalizes zero-shot to unseen morphologies far better than baselines.",
+     "summary": "Table of in-domain and cross-domain zero-shot returns.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "results",
+     "headline": "SET transfers to v2-variant morphologies where SWAT fails.",
+     "summary": "Transfer learning curves with frame sequences of SWAT and SET agents.",
+     "devices": [
+      "paper_figure_paste",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "results",
+     "headline": "SET generalizes across initial orientations while SWAT does not.",
+     "summary": "Table of returns across orientations with frame sequences of SWAT vs SET.",
+     "devices": [
+      "paper_table_paste",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "results",
+     "headline": "SET beats baselines equipped with heading normalization.",
+     "summary": "Three learning-curve plots comparing SET with SWAT and SMP plus heading normalization.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "recap",
+     "headline": "3D-SGRL is a harder benchmark and SET, by enforcing geometric symmetry, outperforms morphology-agnostic RL baselines on it.",
+     "summary": "Three take-away bullets on the benchmark, the architecture and the results.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "closing",
+     "headline": "Thanks, with the project website for more information.",
+     "summary": "Thank-you slide with the project URL.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2023-oral-25562",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Hebb's law on synaptic plasticity is contrasted with deep networks whose gradients vanish, structure is fixed and computation is redundant.",
+   "takeaway": "Training neuron dynamics in hyperspace instead of weights gives a dynamical-system form that can represent and train arbitrary neural layers with fewer parameters.",
+   "topics": [
+    "neuromorphic computing",
+    "representation learning",
+    "dynamical systems",
+    "image classification"
+   ],
+   "n_slides": 11,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Dynamics-inspired neuromorphic visual representation learning.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "gap",
+     "headline": "Weight-based deep networks suffer vanishing gradients, fixed structure, redundant computation and opacity.",
+     "summary": "Hebb's law with a portrait, a perceptron and deep network diagram, and red labels listing the drawbacks of weight-based networks.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "insight",
+     "headline": "Instead of training weights, neurons placed in hyperspace adjust their own dynamics in response to forces from signals.",
+     "summary": "A network diagram beside four text boxes describing neurons as sub-models whose coordinates are trained.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "method",
+     "headline": "The dynamical system defines each neuron's response, energy and coordinate dynamics.",
+     "summary": "Three equations in shaded boxes with empty speech-bubble callouts, titled Dynamical UAT.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "method",
+     "headline": "An MLP can be interpreted term by term as a DyN system.",
+     "summary": "Diagrams of DyN and MLP with colour-matched equation pairs linked by arrows.",
+     "devices": [
+      "side_by_side",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "method",
+     "headline": "Any tensor-based neural structure, including attention and convolution, can be represented as DyN subsystems.",
+     "summary": "Point-cloud diagrams of subsystems and a table mapping layer types to DyN forms.",
+     "devices": []
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "Arbitrary layers are trained by converting feedback into stress forces that move sub-models to equilibrium.",
+     "summary": "Flowchart of two training procedures in six steps.",
+     "devices": [
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "Inference propagates signals through the DyN sub-models.",
+     "summary": "A diagram of signal flow through a DyN graph.",
+     "devices": []
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "results",
+     "headline": "DyN models trained from scratch on MNIST beat FNNs and LeNet-5 with fewer parameters and less compute.",
+     "summary": "Paper table with a callout stating the result.",
+     "devices": [
+      "paper_table_paste",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "results",
+     "headline": "Converting pretrained backbones' layers to DyN on ImageNet+WebVision reduces parameters and compute while slightly improving accuracy and robustness.",
+     "summary": "Paper table and robustness plot with a callout listing four outcomes.",
+     "devices": [
+      "paper_table_paste",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "closing",
+     "headline": "Thanks.",
+     "summary": "Thank-you slide.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2023-oral-25564",
+   "contribution": "empirical_study",
+   "contribution_secondary": "method",
+   "archetype": "diagnosis_then_fix",
+   "hook": "Deep RL networks lose expressivity during training and resets are known to help; the goal is to understand why.",
+   "takeaway": "Online deep RL accumulates dormant neurons that reduce plasticity, and recycling them (ReDo) restores learning ability and improves performance.",
+   "topics": [
+    "deep reinforcement learning",
+    "network plasticity",
+    "dormant neurons",
+    "sample efficiency"
+   ],
+   "n_slides": 12,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The dormant neuron phenomenon in deep reinforcement learning.",
+     "summary": "Title slide with author photos and affiliations; the speaker reflects on colleagues who could not attend due to visa issues.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "gap",
+     "headline": "Deep RL networks lose expressivity and the ability to fit new targets over training, and resets help without a clear reason.",
+     "summary": "Bullets citing prior observations of capacity loss and resets, ending with the goal of understanding the reasons.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "setup",
+     "headline": "A neuron is tau-dormant when its normalized average activation falls below a threshold.",
+     "summary": "The question of whether agents use their full parameters, with the normalized activation score defined as a formula.",
+     "devices": [
+      "question_slide",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "motivating_evidence",
+     "headline": "The fraction of dormant neurons in RL agents grows steadily as training progresses.",
+     "summary": "Callout box stating the phenomenon above dormant-neuron curves for DemonAttack and Asterix.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "motivating_evidence",
+     "headline": "Dormant neurons can be pruned without loss, and networks with more of them fit new targets worse.",
+     "summary": "Pruning curves and regression-fitting curves from random vs pretrained initialisation, each with a one-line verdict.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "motivating_evidence",
+     "headline": "Target non-stationarity and higher replay ratios increase the share of dormant neurons.",
+     "summary": "Supervised shuffled-target, offline RL and replay-ratio plots, each paired with a short conclusion.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "question",
+     "headline": "Would agents learn better if the dormant neurons were revived?",
+     "summary": "A single question set large with key words in bold; the second speaker takes over.",
+     "devices": [
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "ReDo periodically reinitializes the incoming weights of dormant neurons and zeroes their outgoing weights.",
+     "summary": "Algorithm bullets in a box above a network cartoon with recycled neurons marked in red.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "results",
+     "headline": "ReDo improves performance across agents and architectures, especially at high replay ratios.",
+     "summary": "Four plots of IQM vs replay ratio for DQN variants with and without ReDo.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "results",
+     "headline": "Wider networks alone barely help, while ReDo improves performance across network sizes.",
+     "summary": "IQM vs width and learning curves comparing DQN and DQN+ReDo.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "results",
+     "headline": "ReDo beats network resets, which collapse performance, and weight decay.",
+     "summary": "Bar chart and learning curves comparing ReDo, resets and weight decay for DQN and SAC.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "recap",
+     "headline": "Dormant neurons grow during RL training and hurt learning, and recycling them restores utilization and performance.",
+     "summary": "Three key takeaways with thumbnail plots next to a thank-you and QR codes for paper and code.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2023-oral-25566",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "In a nutshell: take a sparse variational GP and apply it to sequential learning.",
+   "takeaway": "Reparameterizing sparse variational GPs with dual parameters plus a memory chosen by a Bayesian leverage score enables sequential learning close to the offline solution.",
+   "topics": [
+    "gaussian processes",
+    "sequential learning",
+    "continual learning",
+    "variational inference"
+   ],
+   "n_slides": 11,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Memory-based dual Gaussian processes for sequential learning.",
+     "summary": "Title slide with authors and Aalto, FCAI and RIKEN logos while the speaker states the aim in a nutshell.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Sequential learning covers streaming, continual learning and Bayesian optimization or active learning.",
+     "summary": "Three settings added one by one with small illustrations.",
+     "devices": [
+      "progressive_build",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "Sequential learning must infer the posterior without past data, learn hyperparameters without overfitting and keep a compact representation.",
+     "summary": "Three challenge questions revealed one at a time with the others dimmed, each with a matching illustration.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "gap",
+     "headline": "The usual SVGP ELBO needs the old data, which is no longer available.",
+     "summary": "The batch ELBO with the old data term crossed out in red, above dimmed questions on variational parameters, hyperparameters and inducing points.",
+     "devices": [
+      "equation_annotation",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "method",
+     "headline": "Dual parameters are derivatives of the likelihood terms and project into a compact sparse form.",
+     "summary": "Definitions of dual parameters revealed, then their sparse projection to inducing-point vectors and matrices.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 14,
+     "role": "method",
+     "headline": "Dual parameters sum across batches, a memory term corrects the hyperparameter objective and online pivoted Cholesky places inducing points.",
+     "summary": "Three solution bullets revealed in turn with the rest greyed, matching the three earlier challenges.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim",
+      "checklist_callback"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 17,
+     "role": "method",
+     "headline": "A Bayesian leverage score selects memory points and generalizes the ridge leverage score to non-Gaussian likelihoods.",
+     "summary": "The BLS formula and its relation to the ridge leverage score revealed step by step.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "ablation",
+     "headline": "Picking memory points by the BLS strongly beats random selection.",
+     "summary": "MNIST digits sorted by leverage and an accuracy curve of BLS vs random selection, with a one-line conclusion.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "results",
+     "headline": "The method sequentially estimates magnetic field anomalies from a robot and maintains representation in an expanding domain.",
+     "summary": "Two regression experiments with robot photo and sequential field-estimate panels.",
+     "devices": [
+      "paper_figure_paste",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "results",
+     "headline": "On split MNIST the method maintains good performance over all tasks, beating baselines and approaching offline.",
+     "summary": "Accuracy-per-task plot with ours vs baseline labelled and a one-line verdict.",
+     "devices": [
+      "chart_annotation",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "closing",
+     "headline": "Thanks for listening, see the paper for more.",
+     "summary": "Thank-you slide with a QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2023-oral-25569",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "archetype_secondary": "example_driven",
+   "hook": "A teaser animation and a summary diagram of latent variables mapped to multimodal trajectories, with a success-rate bar chart against baselines.",
+   "takeaway": "A reparameterized policy with latent variables, trained via a variational ELBO and a world model, models multimodal trajectories to escape local optima and explore sparse-reward tasks.",
+   "topics": [
+    "reinforcement learning",
+    "policy parameterization",
+    "variational inference",
+    "exploration",
+    "model-based rl"
+   ],
+   "n_slides": 21,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 2,
+     "role": "title",
+     "headline": "Reparameterized policy learning for multimodal trajectory optimization.",
+     "summary": "Black title slide, with authors and affiliations added on the second click.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 5,
+     "role": "contributions",
+     "headline": "Latent variables reparameterized into multimodal trajectories improve exploration and outperform baselines on sparse-reward manipulation.",
+     "summary": "An animation leads into a diagram of a latent distribution mapping to three trajectories, then a success-rate bar chart is added.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "signpost",
+     "headline": "Policy parameterization matters.",
+     "summary": "A transition animation and a section title card.",
+     "devices": []
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "context",
+     "headline": "A one-dimensional continuous bandit requires selecting the action that maximizes a reward curve.",
+     "summary": "Animated plot of a bimodal reward over the action interval.",
+     "devices": [
+      "toy_example",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "gap",
+     "headline": "A discretized categorical policy can find the optimum but is inefficient and inaccurate.",
+     "summary": "Histogram bars of a categorical policy over the same reward curve, converging to the left peak.",
+     "devices": [
+      "toy_example",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 17,
+     "role": "gap",
+     "headline": "A Gaussian policy trained with REINFORCE is pushed to the local optimum regardless of its initial variance.",
+     "summary": "Animations of a Gaussian policy on the same reward with displayed policy gradients, collapsing on the right local peak.",
+     "devices": [
+      "toy_example",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 23,
+     "role": "insight",
+     "headline": "A latent variable lets a high-level categorical policy pick a mode globally while a Gaussian policy adjusts locally, reaching the global optimum.",
+     "summary": "Animated colour-coded latent bars above mixture components on the same reward curve, converging on the global peak.",
+     "devices": [
+      "toy_example",
+      "running_example",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 25,
+     "role": "signpost",
+     "headline": "Next: reparameterized policy learning by variational inference.",
+     "summary": "Transition animation and outline with the second item highlighted.",
+     "devices": [
+      "agenda_progress",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 28,
+     "role": "context",
+     "headline": "Standard RL samples actions from a Gaussian policy in an MDP to maximize total reward.",
+     "summary": "Animated graphical model of states, actions and rewards with the Gaussian policy equation.",
+     "devices": []
+    },
+    {
+     "page_start": 29,
+     "page_end": 31,
+     "role": "method",
+     "headline": "The reparameterized policy samples a latent z and conditions the network on it to generate diverse trajectories.",
+     "summary": "The Gaussian policy moves to the left and the reparameterized policy's graphical model with latent z is drawn beside it.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 37,
+     "role": "method",
+     "headline": "Under RL as inference, the policy becomes a generative model z to trajectory to optimality, optimizable by stochastic variational inference.",
+     "summary": "The graphical model is animated into optimality variables and collapsed to the chain z, tau, O.",
+     "devices": [
+      "diagram_morph"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 41,
+     "role": "method",
+     "headline": "The ELBO of maximum-entropy RL extends to the reparameterized policy with two latent variables.",
+     "summary": "Title card, then the generic and MaxEnt-RL ELBO equations with tau as latent, followed by the same layout with z added.",
+     "devices": [
+      "before_after",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 42,
+     "page_end": 47,
+     "role": "method",
+     "headline": "An encoder mapping trajectories back to z completes the bound and keeps trajectories consistent with latents to avoid collapse.",
+     "summary": "The ELBO is built up with an encoder arrow on the graphical model and underbraced reward, prior, cross-entropy and entropy terms.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 48,
+     "page_end": 50,
+     "role": "method",
+     "headline": "Optimizing the bound with respect to the policy is an RL problem with an augmented reward.",
+     "summary": "The bound is approximated as a sum of an augmented reward R_elbo, with the line 'Maximizing R_elbo using RL' added.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 51,
+     "page_end": 51,
+     "role": "signpost",
+     "headline": "Next: reparameterized policy for multimodal trajectory modeling.",
+     "summary": "Outline with the third item highlighted.",
+     "devices": [
+      "agenda_progress",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 52,
+     "page_end": 54,
+     "role": "overview",
+     "headline": "Model-based RPG rolls out trajectories from sampled latents in a learned latent model with an object-centric intrinsic reward.",
+     "summary": "Animations lead to the full algorithm diagram with latent dynamics model, latent rollouts and the annotated reward.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 55,
+     "page_end": 56,
+     "role": "analysis",
+     "headline": "A multimodal policy explores all directions at once, while a single-mode policy explores one at a time.",
+     "summary": "Exploration videos in a four-corridor maze comparing single-modal and multimodal policies (video placeholders only).",
+     "devices": []
+    },
+    {
+     "page_start": 57,
+     "page_end": 58,
+     "role": "setup",
+     "headline": "Six sparse-reward manipulation tasks such as Cabinet and StickPull give reward only on full completion.",
+     "summary": "A grid of six task images with the described task boxed in turn.",
+     "devices": [
+      "moving_highlight"
+     ]
+    },
+    {
+     "page_start": 59,
+     "page_end": 60,
+     "role": "results",
+     "headline": "RPG performs consistently better than model-based SAC, DreamerV2 and TD-MPC, even where they fail.",
+     "summary": "Success-rate bar chart next to the task thumbnails.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 61,
+     "page_end": 61,
+     "role": "demo",
+     "headline": "RPG's sampled trajectories open both cabinet doors and pull the kettle with the stick.",
+     "summary": "Video of sample trajectories during exploration in two environments.",
+     "devices": []
+    },
+    {
+     "page_start": 62,
+     "page_end": 63,
+     "role": "recap",
+     "headline": "Variational multimodal policy learning escapes local optima, speeds exploration and solves hard sparse-reward tasks with a world model.",
+     "summary": "Key takeaways numbered list built up to three points.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 64,
+     "page_end": 64,
+     "role": "closing",
+     "headline": "Thank you, with project webpage and poster time.",
+     "summary": "Thank-you slide with URL, poster information and QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  }
+ ]
+}

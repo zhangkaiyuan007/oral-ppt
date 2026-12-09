@@ -1,0 +1,878 @@
+{
+ "decks": [
+  {
+   "talk_id": "rss2021-oral-s30",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "A simulation video of multiple robot arms handing an object over, while the speaker states the constrained sequential planning problem and names PSM*.",
+   "takeaway": "Formulating sequential constrained tasks as a fixed sequence of intersecting manifolds lets PSM* plan optimal paths with probabilistic completeness.",
+   "topics": [
+    "motion planning",
+    "sampling-based planning",
+    "constrained manifolds",
+    "multi-robot manipulation"
+   ],
+   "n_slides": 6,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents sampling-based motion planning on sequenced manifolds.",
+     "summary": "Title slide with authors, affiliation and a small manifold illustration.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "contributions",
+     "headline": "PSM* solves sequential constrained planning problems and is probabilistically complete and asymptotically optimal.",
+     "summary": "Over a simulation video of robots handing over an object, the speaker motivates constrained sequential motions and previews the proposed PSM* algorithm.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "context",
+     "headline": "A task is a fixed sequence of intersecting manifolds, and the goal is a collision-free path sequence minimizing cost across them.",
+     "summary": "The problem formulation is built up with equations: manifold sequence, constrained configuration spaces, the optimization problem and the intersection-point-independent problem class.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 7,
+     "role": "method",
+     "headline": "PSM* grows an RRT*-style tree manifold by manifold, steering toward the next intersection and restarting from the found intersection nodes.",
+     "summary": "The algorithm pseudocode stays on screen while highlighted lines move through sampling, steering, projection, rewiring and the re-initialization step, synced with a manifold illustration.",
+     "devices": [
+      "moving_highlight",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "results",
+     "headline": "PSM* solves pick-and-place and multi-robot transportation tasks with 10/10 success.",
+     "summary": "A table lists DoF, number of manifolds, success rate, computation time and path length for three tasks with task screenshots; a real Panda arm execution is mentioned.",
+     "devices": [
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 11,
+     "role": "recap",
+     "headline": "The paper contributes a manifold-sequence formulation, the intersection-point-independent problem class, and the PSM* algorithm.",
+     "summary": "A contribution list is revealed item by item with key terms coloured, ending with the code link and a pointer to learning manifolds from demonstrations as an extension.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "qr_link",
+      "text_slide"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2021-oral-s33",
+   "contribution": "benchmark_dataset",
+   "contribution_secondary": "method",
+   "archetype": "paper_order",
+   "hook": "An imagined kitchen scenario where a user asks a robot how many cans are in a cluttered bin.",
+   "takeaway": "Manipulation Question Answering requires a robot to manipulate the scene to answer questions, and a dataset plus DQN-based manipulation module make it tractable.",
+   "topics": [
+    "embodied question answering",
+    "robot manipulation",
+    "reinforcement learning",
+    "dataset"
+   ],
+   "n_slides": 15,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk introduces MQA, answering questions via robotic manipulation.",
+     "summary": "Title slide with authors and affiliation.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "signpost",
+     "headline": "The talk starts with the introduction.",
+     "summary": "Section divider 'Introduction'.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 6,
+     "role": "example",
+     "headline": "To count occluded cans, the robot must manipulate the bin step by step until it can answer.",
+     "summary": "A cartoon of a user asking a question is built up into the full loop of initial scene, manipulation, final scene and answer.",
+     "devices": [
+      "progressive_build",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 11,
+     "role": "gap",
+     "headline": "VQA, EQA and IQA lack the manipulation ability that MQA adds.",
+     "summary": "Existing tasks are shown one at a time with a capability table (understanding, exploration, interaction, manipulation) that gains a column per task.",
+     "devices": [
+      "progressive_build",
+      "field_map"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "signpost",
+     "headline": "The next section is the dataset.",
+     "summary": "Section divider 'Dataset'.",
+     "devices": []
+    },
+    {
+     "page_start": 13,
+     "page_end": 15,
+     "role": "method",
+     "headline": "The MQA dataset is built in simulation from 20 object classes, random bin scenes and generated question-answer pairs.",
+     "summary": "A pipeline diagram from the simulation environment to objects, scenes and questions is revealed step by step.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 18,
+     "role": "overview",
+     "headline": "The system first runs a manipulation module until the question is answerable, then a QA module answers.",
+     "summary": "A flowchart of the system workflow is built up block by block.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "method",
+     "headline": "The manipulation module encodes vision and question and generates actions with a deep Q-network.",
+     "summary": "Architecture diagram with visual encoding, question encoding and action generation parts.",
+     "devices": []
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "method",
+     "headline": "The QA module fuses image and question features with attention to predict the answer.",
+     "summary": "Architecture diagram of the question answering module.",
+     "devices": []
+    },
+    {
+     "page_start": 21,
+     "page_end": 23,
+     "role": "qualitative",
+     "headline": "In a counting episode the robot keeps manipulating until all scissors are found and answers correctly.",
+     "summary": "A sequence of simulation frames for 'How many scissors are in the bin?' grows across clicks with counts annotated; an interactive website is mentioned.",
+     "devices": [
+      "progressive_build",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "signpost",
+     "headline": "The talk moves to the conclusion.",
+     "summary": "Section divider 'Conclusion' over the dimmed conclusion slide.",
+     "devices": []
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "recap",
+     "headline": "The paper proposes the MQA task, a dataset and benchmark, and a DQN manipulation model.",
+     "summary": "Bulleted conclusion with key phrases in red.",
+     "devices": [
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "closing",
+     "headline": "Thanks the audience.",
+     "summary": "Thank-you slide.",
+     "devices": []
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "non_content",
+     "headline": "Venue sponsor frame.",
+     "summary": "RSS sponsor bumper.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2021-oral-s34",
+   "contribution": "system",
+   "archetype": "paper_order",
+   "hook": "The vision of drones building structures by simply dropping interlocking blocks into place.",
+   "takeaway": "Blocks with sloped funnel-like features can be dropped from above and still interlock into stable, disassemblable structures.",
+   "topics": [
+    "robotic assembly",
+    "interlocking structures",
+    "drone construction",
+    "mechanism design"
+   ],
+   "n_slides": 8,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents drop assembly of interlocking puzzles.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "hook",
+     "headline": "Dropping interlocking blocks would let low-precision drones build mortar-free structures.",
+     "summary": "Bullet list of motivations for dropping and interlocking next to a robot assembly photo and examples of jigsaw and burr puzzles.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "method",
+     "headline": "Blocks with prismatic joints at different angles interlock once a final key block is placed.",
+     "summary": "A plot of block arrangements and a video of hand-assembled blocks explain block constraints, subsets and the key.",
+     "devices": []
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "method",
+     "headline": "Adding sloped edges converts downward motion into the sideways motion needed for interlock.",
+     "summary": "Videos of a robot arm dropping redesigned blocks to build a structure.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "analysis",
+     "headline": "Peg-hole tolerances and gaps let error accumulate across the structure, so flexibility depends on design choices.",
+     "summary": "Photos of larger hand-built structures, with the speaker describing a linear error model of how flexibility aggregates under applied force.",
+     "devices": []
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "outlook",
+     "headline": "Future work studies how design features affect interlock, extends to 3D and uses drones or AUVs.",
+     "summary": "Bulleted future-work list with photos of an underwater vehicle and a drone.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "closing",
+     "headline": "The speaker invites contact by email.",
+     "summary": "Contact slide.",
+     "devices": []
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "non_content",
+     "headline": "Venue sponsor frame.",
+     "summary": "RSS sponsor bumper.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2021-oral-s35",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Defines tactile perceptual aliasing: distinct stimuli producing similar tactile sensor outputs.",
+   "takeaway": "Mixture density networks model the full output distribution, so aliased tactile contacts can be flagged by their uncertainty and discarded, leaving much more accurate predictions.",
+   "topics": [
+    "tactile sensing",
+    "perceptual aliasing",
+    "mixture density networks",
+    "uncertainty estimation"
+   ],
+   "n_slides": 2,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents probabilistic discriminative models for tactile perceptual aliasing.",
+     "summary": "Title slide with authors and affiliation.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "results",
+     "headline": "Regression models degrade under aliasing, while an MDN's uncertainty identifies aliased contacts and the remaining predictions are much more accurate.",
+     "summary": "A single slide on the perceptual aliasing problem stays up while the speaker covers the problem, the MDN method, the edge-stimulus experiments, and compares GP, neural network and MDN predictions with and without aliasing.",
+     "devices": [
+      "text_slide",
+      "paper_figure_paste"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2021-oral-s36",
+   "contribution": "empirical_study",
+   "archetype": "question_driven",
+   "hook": "A photo of a fractal robot at two size scales with the question whether any design behaves the same when composed fractally.",
+   "takeaway": "Evolution finds rare fractal robot designs that locomote similarly across scales, and the fractal assumption makes scale-invariant behavior much easier to achieve.",
+   "topics": [
+    "evolutionary robotics",
+    "soft robots",
+    "modular robots",
+    "fractals",
+    "xenobots"
+   ],
+   "n_slides": 4,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents scale invariant robot behavior with fractals.",
+     "summary": "Title slide with authors, affiliations and project link.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "question",
+     "headline": "Are there robot designs that, composed fractally, exhibit similar behavior at different scales?",
+     "summary": "A fractal robot at two scales with the research question set in large coloured text below.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "results",
+     "headline": "Evolved fractal designs locomote at all three scales, and non-fractal compositions reach much lower fitness.",
+     "summary": "A screen-recorded video plays while the speaker walks through examples, the evolutionary algorithm, fitness curves across scales, the non-fractal control and a sim-to-real pneumatic robot.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "extension",
+     "headline": "Xenobots are natural fractals and can be joined into large branching structures without vascular systems.",
+     "summary": "Microscope images of fractal xenobots, then a video of joined xenobots, ending with a link to the paper.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2021-oral-s38",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "A tidy lab kitchen next to a cluttered real cabinet where targets may be unreachable.",
+   "takeaway": "Learning a separating manifold from bidirectional search trees and verifying it lies in obstacle space yields proofs of motion planning infeasibility.",
+   "topics": [
+    "motion planning",
+    "infeasibility proofs",
+    "manifold learning",
+    "robot manipulation"
+   ],
+   "n_slides": 5,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents learning proofs of motion planning infeasibility.",
+     "summary": "Title slide with authors.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "method",
+     "headline": "An SVM manifold learned from the start and goal trees is triangulated and checked to lie in obstacle space to prove infeasibility.",
+     "summary": "The motivation slide (lab vs cluttered kitchen) stays up while the speaker motivates infeasibility, then spends most time on the parallel planner, manifold learning, triangulation and verification steps.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "results",
+     "headline": "Most runtime is spent verifying the manifold, while learning is fast.",
+     "summary": "Pie chart of runtime breakdown for a shoulder-elbow robot scene.",
+     "devices": []
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "results",
+     "headline": "The new algorithm is about three times faster than the previous method.",
+     "summary": "Box plot comparing runtime with the previous algorithm next to a scene rendering.",
+     "devices": []
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "recap",
+     "headline": "The paper presents a method to learn infeasibility proofs and demonstrates it on 4-DoF manipulators.",
+     "summary": "Bulleted contribution and future work slide.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "non_content",
+     "headline": "Venue sponsor frame.",
+     "summary": "RSS sponsor bumper.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2021-oral-s39",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Opens directly on the title with the claim that the simulator accurately predicts knife forces.",
+   "takeaway": "DiSECt is a differentiable cutting simulator whose gradients calibrate it to real force profiles and optimize knife motions.",
+   "topics": [
+    "differentiable simulation",
+    "robotic cutting",
+    "finite element method",
+    "system identification",
+    "trajectory optimization"
+   ],
+   "n_slides": 12,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "DiSECt is a differentiable simulator for robotic cutting.",
+     "summary": "Title slide with a robot cutting image and authors.",
+     "devices": [
+      "teaser_on_title"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "method",
+     "headline": "The biomaterial is a tetrahedral FEM mesh pre-sliced with the virtual node algorithm.",
+     "summary": "Animated renders of a mesh being sliced with duplicated elements and virtual nodes.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "method",
+     "headline": "The knife is represented by a signed distance field to compute contact depth and normals.",
+     "summary": "Heatmap of the knife's signed distance field.",
+     "devices": []
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "method",
+     "headline": "Cutting springs connecting the separated parts weaken under contact, giving a continuous damage model.",
+     "summary": "Render of a cut apple next to the mesh with the knife.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 8,
+     "role": "results",
+     "headline": "Gradient-based calibration makes the simulator closely match real knife force profiles within 150 gradient evaluations.",
+     "summary": "Parameter fields evolving on a real potato mesh, then force profile and error plots for a real apple before and after calibration.",
+     "devices": [
+      "before_after"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 11,
+     "role": "setup",
+     "headline": "Ground truth cutting data come from a commercial simulator with controlled shape and material.",
+     "summary": "Renders of cylinder, sphere and prism setups.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 14,
+     "role": "results",
+     "headline": "After optimization DiSECt matches both nodal displacements and knife force of the reference simulator.",
+     "summary": "Displacement error fields at iteration 0 and 300 with zoomed circles, then force trajectory and error convergence plots.",
+     "devices": [
+      "before_after",
+      "zoom_inset"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 18,
+     "role": "extension",
+     "headline": "Simulator gradients also optimize knife motion, yielding a constrained sawing motion that reduces force.",
+     "summary": "Keyframe trajectory parameterization, then force plots and renders of initial, unconstrained and constrained motions built up.",
+     "devices": [
+      "progressive_build"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2021-oral-s4",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Organizing a messy kitchen as an example of a multi-stage task solved by composing skills.",
+   "takeaway": "Training each skill on its own automatically generated task yields diverse, generalizable skills that compose to solve unseen tasks.",
+   "topics": [
+    "skill discovery",
+    "robot manipulation",
+    "hierarchical reinforcement learning",
+    "procedural task generation"
+   ],
+   "n_slides": 10,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents discovering generalizable skills via automated generation of diverse tasks.",
+     "summary": "Title slide with authors and logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Multi-stage tasks like tidying a kitchen are solved by composing reusable skills.",
+     "summary": "A kitchen photo, then a strip of skill frames (open, pick and place, close, push) is added.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Unsupervised skill discovery learns skills in a fixed environment whose outcomes lack semantics, limiting versatility.",
+     "summary": "Diagram of skills maximizing outcome diversity, then example outcomes with red bullet limitations added.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "insight",
+     "headline": "Train each skill to solve a unique task and maximize the diversity of tasks.",
+     "summary": "The prior diagram is placed above a new one where each skill has its own task, labelled 'Our key insight'.",
+     "devices": [
+      "side_by_side",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "SLIDE trains a task generator, skill policy and discriminator with an objective of inter-skill diversity, intra-skill diversity and feasibility.",
+     "summary": "Block diagram of the training loop next to the objective and its evidence lower bound with labelled terms.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "qualitative",
+     "headline": "Generated tasks show high intra-skill diversity.",
+     "summary": "Three rendered tasks for one skill ('Insert boxes into the rack on the left').",
+     "devices": []
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "A high-level policy composes the learned skills for target tasks.",
+     "summary": "Hierarchical policy diagram with example task frames.",
+     "devices": []
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "results",
+     "headline": "In the pushing domain the composed skills outperform RL and skill-learning baselines.",
+     "summary": "Three push environments, then learning curves added below.",
+     "devices": [
+      "progressive_build",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 13,
+     "role": "results",
+     "headline": "In the tidying domain the method also composes picking, placing and pushing to complete tasks.",
+     "summary": "Three tidy environments, then learning curves added below.",
+     "devices": [
+      "progressive_build",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "recap",
+     "headline": "Skills trained on generated tasks maximize diversity and compose to solve unseen tasks.",
+     "summary": "Three summary bullets and the project webpage.",
+     "devices": [
+      "text_slide",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "non_content",
+     "headline": "Venue sponsor frame.",
+     "summary": "RSS sponsor bumper.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2021-oral-s40",
+   "contribution": "system",
+   "archetype": "paper_order",
+   "hook": "A one-sentence goal: soft dexterous robotic fingers for precise low-inertia manipulation.",
+   "takeaway": "A $300 gripper of two compliant 3D-printed delta robots gives safe, dexterous manipulation of delicate small objects.",
+   "topics": [
+    "soft robotics",
+    "robotic grippers",
+    "delta robots",
+    "dexterous manipulation"
+   ],
+   "n_slides": 10,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents a low-cost compliant gripper using cooperative mini-delta robots.",
+     "summary": "Title slide with authors.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "contributions",
+     "headline": "The work creates soft dexterous robotic fingers for precise low-inertia manipulation.",
+     "summary": "A single statement with key terms in red.",
+     "devices": [
+      "keyword_color",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "demo",
+     "headline": "Inherent compliance lets the gripper recover from collisions and handle delicate objects.",
+     "summary": "Video of the gripper bumping into objects and returning to shape.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "method",
+     "headline": "Two 3D-printed soft delta robots driven by linear actuators on a Franka arm make a gripper costing about $300.",
+     "summary": "Labelled photos of the gripper and the robot arm setup.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 7,
+     "role": "method",
+     "headline": "Compliant delta links with two orthogonal revolute joints allow out-of-plane and in-plane rotations.",
+     "summary": "Delta link drawing with videos of each rotation added one by one.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "results",
+     "headline": "Exertable force falls toward the workspace edge and is near-linear in displacement.",
+     "summary": "Photo of the force sensor setup and a force map over the hemispherical workspace.",
+     "devices": []
+    },
+    {
+     "page_start": 9,
+     "page_end": 11,
+     "role": "demo",
+     "headline": "The gripper rolls dough, twists grapes, aligns coins, rotates a coin in hand and picks a single card.",
+     "summary": "Captioned sped-up videos of teleoperated and autonomous manipulation tasks.",
+     "devices": [
+      "fullscreen_video",
+      "video_grid"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "closing",
+     "headline": "Thanks the audience.",
+     "summary": "Thank-you slide.",
+     "devices": []
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "non_content",
+     "headline": "Venue sponsor frame.",
+     "summary": "RSS sponsor bumper.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2021-oral-s41",
+   "contribution": "method",
+   "contribution_secondary": "theory",
+   "archetype": "problem_gap_fix",
+   "hook": "Over the title, robots leaving the lab need both safety and liveness, which must be considered jointly.",
+   "takeaway": "A time-discounted reach-avoid Bellman equation lets deep RL learn conservative reach-avoid sets, and shielding preserves safety and liveness despite approximation error.",
+   "topics": [
+    "safe reinforcement learning",
+    "reachability analysis",
+    "reach-avoid",
+    "hamilton-jacobi",
+    "shielding"
+   ],
+   "n_slides": 7,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents safety and liveness guarantees through reach-avoid RL.",
+     "summary": "Title slide with authors and labs while the speaker argues that safety and liveness must be addressed jointly.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Prior RL reachability work handles safety only; reach-avoid problems also require reaching goals.",
+     "summary": "Prior safety-only results on the left, then a cartoon of the safety and liveness setting added on the right.",
+     "devices": [
+      "progressive_build",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "method",
+     "headline": "A reach-avoid payoff replaces the sum of heuristic rewards, giving a discounted reach-avoid Bellman equation.",
+     "summary": "A 2D point particle example shows reward shaping can fail; the slide maps the discounted sum to the reach-avoid payoff and the Bellman equation.",
+     "devices": [
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "method",
+     "headline": "The discounted fixed point under-approximates the reach-avoid set and becomes tight as the discount approaches 1.",
+     "summary": "Discounted Bellman equation next to an animation of the set as gamma increases.",
+     "devices": [
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 10,
+     "role": "method",
+     "headline": "Shielding with forward simulation of the reach-avoid policy guarantees recursive feasibility despite approximation error.",
+     "summary": "The learned Dubins-car value is compared with the analytic set to show approximation error, then a shielding diagram is built up.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 13,
+     "role": "results",
+     "headline": "On a modified lunar lander the learned reach-avoid sets and policy steer the lander safely to the target.",
+     "summary": "Value-function slices are shown in a grid, then an animation of the lander correcting course.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "recap",
+     "headline": "Discounted reach-avoid RL gives safe and live controllers and a basis for shielding.",
+     "summary": "The title slide returns while the speaker summarizes the contribution.",
+     "devices": [
+      "bookend"
+     ]
+    }
+   ]
+  }
+ ]
+}

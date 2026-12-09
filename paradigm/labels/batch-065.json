@@ -1,0 +1,196 @@
+{"decks": [
+{
+  "talk_id": "rss2021-oral-s84",
+  "contribution": "method", "contribution_secondary": "theory", "archetype": "problem_gap_fix",
+  "hook": "Photos of everyday occluded driving scenes (blind intersection, blind summit, truck overtaking).",
+  "takeaway": "Treating hidden road users as adversaries in a hybrid pursuit-evasion game that accounts for future sensing gives safe yet less conservative occlusion-aware planning.",
+  "topics": ["autonomous driving", "occlusion-aware planning", "game theory", "reachability analysis", "safety"],
+  "n_slides": 8,
+  "segments": [
+    {"page_start": 1, "page_end": 1, "role": "title", "headline": "Safe occlusion-aware autonomous driving via game-theoretic active perception.", "summary": "Title slide with authors and affiliation; speaker introduces the paper.", "devices": []},
+    {"page_start": 2, "page_end": 4, "role": "context", "headline": "Occlusions are everywhere in driving, and autonomous vehicles relying on line-of-sight sensors face them too.", "summary": "Photos of blind intersections, summits and truck overtaking, then autonomous vehicle platforms with their camera, radar and lidar sensors added by click.", "devices": ["progressive_build"]},
+    {"page_start": 5, "page_end": 6, "role": "gap", "headline": "Forward-reachable-set planners are safe but so conservative that the car never attempts to overtake.", "summary": "Prior occlusion-aware planning over-approximates hidden objects' reachable sets; the truck-overtaking cartoon shows the set filling the oncoming lane because future sensing is ignored.", "devices": ["progressive_build", "text_slide"]},
+    {"page_start": 7, "page_end": 8, "role": "method", "headline": "Hidden objects are represented as a forward-hidden set of states a pursuer can reach without being observed.", "summary": "Defines the set of potential hidden pursuer initial states and its forward-hidden set along a candidate evader trajectory, drawn on the road cartoon.", "devices": ["progressive_build", "running_example"]},
+    {"page_start": 9, "page_end": 9, "role": "method", "headline": "The evader loses only if a pursuer is already in the danger zone when it first enters the field of view.", "summary": "States the occlusion-aware safety criterion with the ego car as evader and hidden objects as adversarial pursuers, illustrated with the danger zone on the road.", "devices": ["running_example", "text_slide"]},
+    {"page_start": 10, "page_end": 10, "role": "theory", "headline": "The evader stays safe if and only if the forward-hidden set and the danger zone remain disjoint.", "summary": "Theorem 1 of the hybrid game safety criterion is shown in a framed box with a one-line reading below.", "devices": ["boxed_formula", "takeaway_line"]},
+    {"page_start": 11, "page_end": 12, "role": "example", "headline": "On the truck-overtaking example the planner discards a sub-trajectory whose danger zone meets the hidden set and keeps the one that gains visibility.", "summary": "The open-loop trajectory game is walked through on the overtaking cartoon by predicting the field of view at each waypoint; speech then mentions CARLA simulations and a summary not visible in the keyframes.", "devices": ["running_example", "progressive_build"]}
+  ]
+},
+{
+  "talk_id": "rss2021-oral-s86",
+  "contribution": "method", "archetype": "paper_order",
+  "hook": "Shows robot grasping, pushing and other manipulation tasks the work targets.",
+  "takeaway": "A particle representation reconstructed from multi-view images and simulated with a particle physics engine lets a robot manipulate unseen objects without 3D models or offline training.",
+  "topics": ["robot manipulation", "particle representation", "physics simulation", "model predictive control", "grasping"],
+  "n_slides": 13,
+  "segments": [
+    {"page_start": 1, "page_end": 1, "role": "title", "headline": "Ab initio particle-based object manipulation.", "summary": "Title slide with author photos and affiliations.", "devices": []},
+    {"page_start": 2, "page_end": 2, "role": "context", "headline": "The work addresses general rigid-body manipulation tasks such as grasping, pushing and placing.", "summary": "Photos of robot grasping and pushing with a placeholder for other tasks.", "devices": []},
+    {"page_start": 3, "page_end": 5, "role": "gap", "headline": "Classical planning reasons about dynamics but needs 3D models, while data-driven methods perceive well but lack dynamics reasoning.", "summary": "A two-axis plot of visual perception versus dynamic reasoning places classical planning and data-driven approaches, then asks for a new approach in the empty corner.", "devices": ["field_map", "progressive_build", "question_slide"]},
+    {"page_start": 6, "page_end": 8, "role": "insight", "headline": "A particle representation connects visual perception, dynamic reasoning and generality.", "summary": "Introduces PROMPT, then builds three columns on why particles work: easy to acquire from multi-view images, pluggable into particle dynamics, extensible to deformables.", "devices": ["progressive_build", "parallel_columns"]},
+    {"page_start": 9, "page_end": 9, "role": "overview", "headline": "PROMPT goes from RGB images and masks to particle states to simulator-based planning and execution.", "summary": "Pipeline diagram of the whole system.", "devices": []},
+    {"page_start": 10, "page_end": 11, "role": "method", "headline": "Particles are reconstructed by minimizing a k-nearest Chamfer distance between mask samples and reprojected particles.", "summary": "Particle state generator slide followed by the binary mask, sampled points and reprojected points with the loss equation.", "devices": []},
+    {"page_start": 12, "page_end": 12, "role": "qualitative", "headline": "Particle reconstruction works for varied objects in simulation and in the real world.", "summary": "Grid of objects and their reconstructed particle states.", "devices": ["qualitative_grid"]},
+    {"page_start": 13, "page_end": 13, "role": "method", "headline": "Planning uses model predictive control with a particle-based simulator such as NVIDIA FleX.", "summary": "Text slide naming the planning component.", "devices": ["text_slide", "keyword_color"]},
+    {"page_start": 14, "page_end": 14, "role": "results", "headline": "In real-world grasping over four object sets, including translucent items, PROMPT beats the baseline.", "summary": "Object sets with a robot photo and a bar chart of success rates per set.", "devices": []},
+    {"page_start": 15, "page_end": 16, "role": "demo", "headline": "The same approach handles pushing and placing, including probing a hammer to find its center of mass.", "summary": "Videos of the robot placing objects and interacting with a hammer before completing the task.", "devices": ["fullscreen_video"]},
+    {"page_start": 17, "page_end": 17, "role": "recap", "headline": "Particle representation needs no predefined 3D model, no large offline training and generalizes across manipulation tasks.", "summary": "Summary slide revisiting the three particle advantages with their earlier images.", "devices": ["recurring_motif", "keyword_color"]},
+    {"page_start": 18, "page_end": 18, "role": "non_content", "headline": "Venue sponsor bumper.", "summary": "RSS sponsor frame.", "devices": []}
+  ]
+},
+{
+  "talk_id": "rss2021-oral-s87",
+  "contribution": "method", "archetype": "paper_order",
+  "hook": "States the objective of planning rearrangement of unknown objects from RGB-D images, with a real-robot video.",
+  "takeaway": "A learned graph-based planner trained on five-object synthetic scenes can rearrange unseen objects from current and goal RGB-D images in simulation and the real world.",
+  "topics": ["rearrangement planning", "task and motion planning", "graph neural networks", "unknown objects", "sim-to-real"],
+  "n_slides": 4,
+  "segments": [
+    {"page_start": 1, "page_end": 1, "role": "title", "headline": "NeRP: neural rearrangement planning for unknown objects.", "summary": "Title slide with authors and affiliations.", "devices": []},
+    {"page_start": 2, "page_end": 3, "role": "contributions", "headline": "NeRP plans rearrangements of unknown objects from only current and goal RGB-D images and generalizes to the real world.", "summary": "Objective and proposed-framework bullets, then a real-robot rearrangement video added beside them.", "devices": ["text_slide", "progressive_build"]},
+    {"page_start": 4, "page_end": 7, "role": "gap", "headline": "TAMP relies on known object models and recent model-free methods need many demonstrations or fail on long horizons.", "summary": "Prior work bullets are built up with videos of TAMP and Transporter-style methods; the speech attached to the last keyframe goes on to describe the NeRP modules, whose slides are not in the keyframes.", "devices": ["progressive_build", "text_slide"]},
+    {"page_start": 8, "page_end": 10, "role": "setup", "headline": "NeRP is trained on synthetic scenes with five objects and tested on unseen scenes with three to eight objects.", "summary": "Training and testing scene grids are built up by click; the speech then describes simulation and real examples and a conclusion not visible in the keyframes.", "devices": ["progressive_build", "small_multiples"]},
+    {"page_start": 11, "page_end": 12, "role": "non_content", "headline": "Venue sponsor bumper.", "summary": "RSS sponsor frames.", "devices": []}
+  ]
+},
+{
+  "talk_id": "rss2021-oral-s88",
+  "contribution": "method", "archetype": "paper_order",
+  "hook": "Motivating scenarios of a Mars helicopter with a rover and a balloon-dispatched delivery drone that must stay safe relative to an uncontrolled agent.",
+  "takeaway": "Under a separability assumption a factored POSG splits into a stochastic game for safety and a POMDP for reward, making safe policy computation tractable at scale.",
+  "topics": ["partially observable stochastic games", "safe planning", "pomdp", "formal methods", "multi-agent"],
+  "n_slides": 5,
+  "segments": [
+    {"page_start": 1, "page_end": 1, "role": "title", "headline": "Safe policies for factored partially observable stochastic games.", "summary": "Title slide with author photos; speech over it introduces motivating scenarios and the separability assumption.", "devices": []},
+    {"page_start": 2, "page_end": 4, "role": "method", "headline": "Separating concerns splits the POSG into a POMDP for reward and a fully observable stochastic game for safety.", "summary": "A POSG diagram is split by click into a POMDP tree and a stochastic game tree with arrows to the reward and safety features.", "devices": ["progressive_build", "diagram_morph", "keyword_color"]},
+    {"page_start": 5, "page_end": 8, "role": "overview", "headline": "Feature splitting, an MILP for a maximally permissive policy, and POMDP projection yield a safe policy.", "summary": "Process-flow diagram built stage by stage from the factored POSG to the safe policy, under a one-line idea banner.", "devices": ["progressive_build", "takeaway_line"]},
+    {"page_start": 9, "page_end": 10, "role": "demo", "headline": "On a robot sampling rocks, the permissive policy removes actions that would lead to running out of charge.", "summary": "Mars-analog photo and overhead video of the physical experiment with annotations; speech also cites scaling to a 600,000-state delivery model.", "devices": ["annotated_image"]}
+  ]
+},
+{
+  "talk_id": "rss2021-oral-s89",
+  "contribution": "benchmark_dataset", "archetype": "artifact_tour",
+  "hook": "States the localization problem for autonomous vehicles and why GPS is not enough.",
+  "takeaway": "GROUNDED releases a large LGPR dataset with ground truth and two benchmarks so researchers without the sensor can work on ground-penetrating-radar localization.",
+  "topics": ["localization", "ground penetrating radar", "autonomous driving", "dataset", "benchmark"],
+  "n_slides": 5,
+  "segments": [
+    {"page_start": 1, "page_end": 1, "role": "title", "headline": "GROUNDED: the localizing ground penetrating radar evaluation dataset.", "summary": "Title slide with photo collage and authors.", "devices": []},
+    {"page_start": 2, "page_end": 2, "role": "context", "headline": "Vehicles need centimeter localization, and LGPR maps the stable subsurface instead of the road surface.", "summary": "Bullets on localization needs and GPS limits; the speaker explains the LGPR sensor and a snow-covered autonomous drive.", "devices": ["text_slide"]},
+    {"page_start": 3, "page_end": 3, "role": "gap", "headline": "Very few LGPR sensors exist and they are large and expensive, so researchers cannot develop or validate algorithms.", "summary": "Three-bullet problem slide.", "devices": ["text_slide"]},
+    {"page_start": 4, "page_end": 4, "role": "method", "headline": "GROUNDED provides 108 runs and over 450 km of LGPR, RTK-GPS, camera and lidar data across environments and weather.", "summary": "Dataset statistics with sample sensor views; the speaker also describes the weather and multi-lane mapping benchmarks and summarizes.", "devices": ["text_slide"]},
+    {"page_start": 5, "page_end": 5, "role": "closing", "headline": "The dataset is available at lgprdata.com.", "summary": "Link and contact for questions.", "devices": ["qr_link"]},
+    {"page_start": 6, "page_end": 6, "role": "non_content", "headline": "Venue sponsor bumper.", "summary": "RSS sponsor frame.", "devices": []}
+  ]
+},
+{
+  "talk_id": "rss2021-oral-s9",
+  "contribution": "method", "archetype": "paper_order",
+  "hook": "Title over a cave image while the speaker describes the difficulty of off-road traversability.",
+  "takeaway": "Using CVaR over a stochastic traversability cost with a hierarchical convex-optimization planner gives fast risk-aware navigation that has been field-hardened in the DARPA SubT challenge.",
+  "topics": ["off-road navigation", "traversability", "risk-aware planning", "cvar", "legged robots"],
+  "n_slides": 6,
+  "segments": [
+    {"page_start": 1, "page_end": 1, "role": "title", "headline": "STEP: stochastic traversability evaluation and planning for risk-aware off-road navigation.", "summary": "Title over a cave photo; the speech over it covers the problem, average versus worst-case planners and the risk-map pipeline.", "devices": ["teaser_on_title"]},
+    {"page_start": 2, "page_end": 3, "role": "method", "headline": "Traversability cost is the CVaR of a normally distributed risk whose mean combines risk factors and whose variance comes from sensing uncertainty.", "summary": "CVaR definition with a tail-distribution plot, then the closed-form expression under a normal assumption added below.", "devices": ["progressive_build", "boxed_formula"]},
+    {"page_start": 4, "page_end": 5, "role": "method", "headline": "The kinodynamic planner convexifies obstacles, samples initial paths, picks the cheapest and refines it with a QP.", "summary": "Planning-step diagram with a numbered QP solver pipeline that gains its last steps on the next click.", "devices": ["progressive_build", "step_synced_diagram"]},
+    {"page_start": 6, "page_end": 7, "role": "demo", "headline": "STEP navigates legged and wheeled robots through challenging environments such as lava tubes.", "summary": "Videos of risk-aware MPC on a cost map and a long traverse in a lava tube.", "devices": ["fullscreen_video"]},
+    {"page_start": 8, "page_end": 8, "role": "results", "headline": "STEP has been field-hardened over hundreds of kilometers and powered team CoSTAR's DARPA SubT placings.", "summary": "Development-status bullets with robot photos; the speaker cites second and first place circuit results.", "devices": ["text_slide"]}
+  ]
+},
+{
+  "talk_id": "rss2021-oral-s90",
+  "contribution": "method", "archetype": "paper_order",
+  "hook": "Automating medical procedures can improve care, but motion planning must be certifiable to be trusted.",
+  "takeaway": "Carefully designed motion primitives, multi-resolution search and domain optimizations give a resolution-complete steerable needle planner that also beats RRT in speed and success.",
+  "topics": ["motion planning", "medical robotics", "steerable needles", "resolution completeness"],
+  "n_slides": 14,
+  "segments": [
+    {"page_start": 1, "page_end": 1, "role": "title", "headline": "Toward certifiable motion planning for medical steerable needles.", "summary": "Title slide with a lung airway rendering.", "devices": []},
+    {"page_start": 2, "page_end": 3, "role": "hook", "headline": "Automated medical motion planning needs certifiable guarantees to be trusted and widely adopted.", "summary": "Operating-room photo with bullets built up from benefits of automation to the need for certifiable planning.", "devices": ["progressive_build", "keyword_color"]},
+    {"page_start": 4, "page_end": 4, "role": "contributions", "headline": "The work introduces a resolution-complete motion planner for steerable needle robots.", "summary": "One sentence with arrows labelling example platform, focus of automation and guarantee.", "devices": ["keyword_color"]},
+    {"page_start": 5, "page_end": 6, "role": "context", "headline": "Steerable needles follow curved 3D paths, and planning must respect kinematics, avoid anatomy and reach the target.", "summary": "Video of a needle steering in tissue, then the planning problem stated beside a lung model.", "devices": ["fullscreen_video"]},
+    {"page_start": 7, "page_end": 9, "role": "context", "headline": "A planner is resolution complete if some fine enough resolution makes it find a plan when one exists.", "summary": "The speaker notes no needle planner offers completeness, then the definitions of resolution and resolution completeness are revealed.", "devices": ["progressive_build", "keyword_color"]},
+    {"page_start": 10, "page_end": 11, "role": "overview", "headline": "Motion primitives, multi-resolution planning and domain-specific optimizations combine into an efficient resolution-complete planner.", "summary": "Three colour-coded parts are added around a plus sign that yields the planner.", "devices": ["progressive_build", "semantic_color"]},
+    {"page_start": 12, "page_end": 14, "role": "method", "headline": "A motion primitive is a rotation, an insertion length and a curvature applied to an SE(3) needle-tip configuration.", "summary": "Coordinate-frame diagrams build the primitive step by step.", "devices": ["progressive_build", "semantic_color"]},
+    {"page_start": 15, "page_end": 18, "role": "method", "headline": "Multi-resolution planning refines resolution locally at node expansion instead of exploring all or only after coarse exhaustion.", "summary": "Primitives of different resolutions, then two extremes marked with crosses and the middle-ground strategy marked with a check.", "devices": ["progressive_build", "problem_solution_pair", "semantic_color"]},
+    {"page_start": 19, "page_end": 19, "role": "method", "headline": "Domain-specific optimizations improve efficiency without hurting resolution completeness.", "summary": "Text slide pointing to the proof sketch in the paper.", "devices": ["text_slide", "keyword_color"]},
+    {"page_start": 20, "page_end": 20, "role": "setup", "headline": "Experiments simulate lung biopsy from a bronchoscope to a target nodule among anatomical obstacles.", "summary": "Annotated lung anatomy with start configuration and target nodule.", "devices": ["annotated_image"]},
+    {"page_start": 21, "page_end": 22, "role": "results", "headline": "Even single-threaded RCS reaches higher success rates faster than multi-threaded RRT.", "summary": "Success rate versus time curves, then parallelized variants added.", "devices": ["progressive_build", "chart_annotation"]},
+    {"page_start": 23, "page_end": 23, "role": "closing", "headline": "Code is available on GitHub.", "summary": "Link slide with thanks.", "devices": ["qr_link"]},
+    {"page_start": 24, "page_end": 24, "role": "non_content", "headline": "Venue sponsor bumper.", "summary": "RSS sponsor frame.", "devices": []}
+  ]
+},
+{
+  "talk_id": "rss2021-oral-s91",
+  "contribution": "method", "archetype": "paper_order",
+  "hook": "A map of skills learned from demonstration and the requirements a skill-learning method should meet.",
+  "takeaway": "Learning a Riemannian pullback metric from a VAE decoder lets geodesics in latent space generate full-pose robot motions that follow demonstrations, avoid obstacles and combine solutions.",
+  "topics": ["learning from demonstration", "riemannian geometry", "variational autoencoder", "motion generation", "robot manipulation"],
+  "n_slides": 15,
+  "segments": [
+    {"page_start": 1, "page_end": 1, "role": "title", "headline": "Learning Riemannian manifolds for geodesic motion skills.", "summary": "Title slide with authors and speaker video inset.", "devices": []},
+    {"page_start": 2, "page_end": 4, "role": "context", "headline": "Learning from demonstration should handle full-pose trajectories, environment changes and multiple solutions.", "summary": "A diagram of skills and learning approaches is reduced to demonstration-to-robot, while the speaker lists what methods should handle.", "devices": ["diagram_morph"]},
+    {"page_start": 5, "page_end": 6, "role": "overview", "headline": "Demonstrations are turned into motion via uncertainty, a Riemannian manifold and geodesic patterns.", "summary": "Manifold illustration above a coloured pipeline of demonstration, uncertainty, geometry, pattern and motion, labelled with VAE, Riemannian manifolds and geodesics.", "devices": ["progressive_build", "semantic_color"]},
+    {"page_start": 7, "page_end": 13, "role": "insight", "headline": "Riemannian geometry models nonlinearity with high capacity and flexibility, if the data lies on a low-dimensional manifold.", "summary": "Three coloured advantage boxes appear one by one, a data-dimensionality issue is raised, then panels for sparse ambient data, a low-dimensional latent space and a Riemannian manifold are added.", "devices": ["progressive_build", "question_slide"]},
+    {"page_start": 14, "page_end": 15, "role": "signpost", "headline": "The method is explained in three steps, each shown in three experiments.", "summary": "Icons for learning the manifold, computing geodesics and generating motion, plus icons for toy, grasping and pouring experiments; the icons then track progress in the slide corner.", "devices": ["agenda_progress"]},
+    {"page_start": 16, "page_end": 16, "role": "example", "headline": "The toy example uses C-shaped data on R2 and S2 as a stand-in for position and quaternion data.", "summary": "Toy demonstration data on the plane and the sphere.", "devices": ["toy_example", "agenda_progress"]},
+    {"page_start": 17, "page_end": 17, "role": "method", "headline": "A VAE with a von Mises-Fisher mixture decoder for S2 defines a pullback metric from decoder Jacobians.", "summary": "VAE architecture diagram with R2 and S2 decoders on the toy data.", "devices": ["running_example", "agenda_progress"]},
+    {"page_start": 18, "page_end": 20, "role": "method", "headline": "The learned metric raises energy away from the data so geodesics follow low-energy regions along the demonstrations.", "summary": "Metric visualization in 2D, then a 3D energy landscape animation with a geodesic drawn through the low-energy valley.", "devices": ["running_example", "annotated_image", "agenda_progress"]},
+    {"page_start": 21, "page_end": 22, "role": "method", "headline": "Decoding a latent geodesic yields a motion trajectory similar to the demonstrations in both position and orientation.", "summary": "The geodesic is passed through the R2 and S2 decoders to reconstructed curves.", "devices": ["progressive_build", "running_example", "agenda_progress"]},
+    {"page_start": 23, "page_end": 24, "role": "method", "headline": "An ambient-space obstacle metric multiplied into the learned metric repels geodesics from obstacles.", "summary": "Annotated obstacle metric equation with the combined metric, followed by an animation of geodesics bending around an obstacle.", "devices": ["equation_annotation", "agenda_progress"]},
+    {"page_start": 25, "page_end": 25, "role": "qualitative", "headline": "On real grasping data, decoded geodesics reproduce demonstrated motions and combine them into new trajectories.", "summary": "Training sample photo beside a simulated robot following the decoded geodesic.", "devices": ["side_by_side", "agenda_progress"]},
+    {"page_start": 26, "page_end": 27, "role": "demo", "headline": "The robot completes a pouring task while avoiding obstacles.", "summary": "Simulated pouring video with top and side views.", "devices": ["agenda_progress"]},
+    {"page_start": 28, "page_end": 28, "role": "recap", "headline": "The work combines Riemannian manifolds, geodesics, VAE decoders and metric shaping for full-pose motion with obstacle avoidance and multiple solutions.", "summary": "Thank-you slide with a visual summary strip and coloured keyword tags.", "devices": ["recurring_motif"]}
+  ]
+},
+{
+  "talk_id": "rss2021-oral-s92",
+  "contribution": "method", "archetype": "example_driven",
+  "hook": "A motivating example of a robot asked to empty all bins in an unknown six-room office.",
+  "takeaway": "Biasing sampling-based planning with an on-the-fly semantic abstraction that guesses unseen relations lets a robot explore and satisfy scLTL missions together with much shorter paths.",
+  "topics": ["motion planning", "temporal logic", "unknown environments", "semantic abstraction", "sampling-based planning"],
+  "n_slides": 9,
+  "segments": [
+    {"page_start": 1, "page_end": 1, "role": "title", "headline": "Semantic abstraction-guided motion planning for scLTL missions in unknown environments.", "summary": "Title slide with authors and affiliations.", "devices": []},
+    {"page_start": 2, "page_end": 3, "role": "example", "headline": "A robot must empty all bins in an office whose map and bin locations it does not know and can only sense locally.", "summary": "Cartoon office with rooms, tables and bins, then the robot's limited sensing radius with a thought bubble.", "devices": ["running_example", "metaphor_figure"]},
+    {"page_start": 4, "page_end": 4, "role": "insight", "headline": "Seeing a bin near the table in one room suggests the same semantic relation holds in other rooms.", "summary": "The robot's observation and question are shown in thought bubbles on the map.", "devices": ["running_example", "metaphor_figure"]},
+    {"page_start": 5, "page_end": 5, "role": "example", "headline": "The abstraction adds maybe-transitions that preserve observed relations, so the robot biases search toward the table in the next room.", "summary": "On two rooms the RRG growth and the abstraction graph with regular and maybe transitions are walked through.", "devices": ["running_example", "semantic_color"]},
+    {"page_start": 6, "page_end": 6, "role": "overview", "headline": "Automaton, RRG, on-the-fly abstraction and bias form a feedback loop between sampling and biasing.", "summary": "Block diagram of the full approach.", "devices": []},
+    {"page_start": 7, "page_end": 7, "role": "results", "headline": "Simultaneous exploration with biasing cuts path length by more than half versus explore-then-plan on 100 random offices.", "summary": "Table of path length, time and RRG size for three approaches; the speaker reads both see-through and opaque desk results.", "devices": []},
+    {"page_start": 8, "page_end": 8, "role": "demo", "headline": "With biasing the robot visits the remaining bins much sooner than the sequential approach.", "summary": "Side-by-side runs of explore-then-plan and the biased approach at 8x speed.", "devices": ["side_by_side", "video_grid"]},
+    {"page_start": 9, "page_end": 9, "role": "recap", "headline": "A semantic bias lets exploring and planning proceed together and works better than exploring first.", "summary": "Three conclusion bullets with the robot cartoon saying thank you.", "devices": ["text_slide", "recurring_motif"]},
+    {"page_start": 10, "page_end": 10, "role": "non_content", "headline": "Venue sponsor bumper.", "summary": "RSS sponsor frame.", "devices": []}
+  ]
+},
+{
+  "talk_id": "rss2022-oral-s1-01",
+  "contribution": "method", "archetype": "paper_order",
+  "hook": "Deformable objects are everywhere in daily life, from plush toys to pizza dough.",
+  "takeaway": "Structured neural implicit fields for occupancy, correspondence and action-conditional flow let a visual dynamics model manipulate volumetric deformables in simulation and on a real robot.",
+  "topics": ["deformable object manipulation", "neural implicit representations", "visual dynamics", "model-based control", "simulation"],
+  "n_slides": 20,
+  "segments": [
+    {"page_start": 1, "page_end": 5, "role": "non_content", "headline": "Session chair introduction and speaker setup.", "summary": "Camera frames and the session schedule slide while the chair introduces the talk and the speaker sets up.", "devices": []},
+    {"page_start": 6, "page_end": 6, "role": "title", "headline": "ACID: action-conditional implicit visual dynamics for deformable object manipulation.", "summary": "Title slide with author photos and affiliations.", "devices": []},
+    {"page_start": 7, "page_end": 7, "role": "hook", "headline": "Deformable objects are prevalent in everyday activities, so robots must perceive and model them.", "summary": "Photos of children with plush toys and hands kneading dough.", "devices": []},
+    {"page_start": 8, "page_end": 10, "role": "gap", "headline": "Prior work handles linear objects, cloth and simple 3D shapes, but general volumetric deformables remain beyond reach.", "summary": "Prior-work categories are added one by one with images.", "devices": ["progressive_build"]},
+    {"page_start": 11, "page_end": 13, "role": "gap", "headline": "Volumetric deformables are hard because of partial observability and complex nonlinear dynamics.", "summary": "Two challenge labels are illustrated by click with plush toy images and videos.", "devices": ["progressive_build", "parallel_columns"]},
+    {"page_start": 14, "page_end": 17, "role": "context", "headline": "Goal-conditioned manipulation learns a visual dynamics model and rolls out actions from a start to a goal state.", "summary": "The task is built up from a teddy bear to start and goal observations to a sequence of robot actions over time.", "devices": ["progressive_build", "running_example"]},
+    {"page_start": 18, "page_end": 18, "role": "overview", "headline": "ACID takes an RGB-D observation and a robot action and predicts geometry and action-conditional dynamics.", "summary": "Black-box diagram of inputs and the geometry and dynamics outputs.", "devices": []},
+    {"page_start": 19, "page_end": 22, "role": "insight", "headline": "Neural implicit fields jointly represent geometry and dynamics as occupancy, correspondence and flow.", "summary": "The key idea of mapping 3D coordinates to quantities is stated with its benefits, then the three fields are introduced and grouped into geometry and dynamics with the rest dimmed.", "devices": ["progressive_build", "spotlight_dim", "keyword_color"]},
+    {"page_start": 23, "page_end": 23, "role": "overview", "headline": "ACID predicts occupancy and correspondence fields from the observation and an action-conditional flow field.", "summary": "Diagram of ACID with its three predicted fields and the grasp-release action input.", "devices": []},
+    {"page_start": 24, "page_end": 25, "role": "method", "headline": "Point clouds are projected to 2D feature planes and local features are decoded into occupancy and correspondence.", "summary": "Encoder, feature planes and decoders diagram, then the predicted fields shown.", "devices": ["progressive_build"]},
+    {"page_start": 26, "page_end": 28, "role": "method", "headline": "A geodesic-distance contrastive loss trains deformation-consistent correspondence features.", "summary": "On the teddy bear across frames, pairs with small and large geodesic distance are marked, then features are pulled or pushed accordingly.", "devices": ["progressive_build", "running_example", "annotated_image"]},
+    {"page_start": 29, "page_end": 29, "role": "method", "headline": "A dynamics branch encodes the point cloud with action parameters into feature planes and decodes an action-conditional flow field.", "summary": "Architecture diagram of the dynamics prediction branch.", "devices": []},
+    {"page_start": 30, "page_end": 30, "role": "overview", "headline": "ACID jointly predicts occupancy, correspondence and action-conditional flow from one observation and action.", "summary": "The overall model diagram is shown again to reassemble the parts.", "devices": ["recurring_motif"]},
+    {"page_start": 31, "page_end": 31, "role": "method", "headline": "PlushSim, a GPU FEM simulator with ray tracing, generates over 17,000 manipulation trajectories split by object.", "summary": "Simulation framework and training dataset bullets beside rendered plush toys.", "devices": ["text_slide", "keyword_color"]},
+    {"page_start": 32, "page_end": 32, "role": "method", "headline": "Model-based manipulation samples actions on the occupancy field and selects the best with correspondence and flow.", "summary": "Two numbered steps above a start-to-target action sequence.", "devices": []},
+    {"page_start": 33, "page_end": 36, "role": "results", "headline": "ACID achieves the highest goal-conditioned success, as pixel and voxel flow mispredict and Euclidean correspondence underperforms.", "summary": "A success-rate bar chart is shown, then each baseline is highlighted with its flow prediction next to ground truth, ending on ACID and the Euclidean ablation.", "devices": ["chart_then_claim", "moving_highlight", "side_by_side"]},
+    {"page_start": 37, "page_end": 38, "role": "qualitative", "headline": "In simulation ACID manipulates the toy to the target with consistent correspondence across frames.", "summary": "Simulation manipulation video with target and correspondence insets.", "devices": ["fullscreen_video"]},
+    {"page_start": 39, "page_end": 42, "role": "demo", "headline": "Trained only in simulation, ACID-based MPC manipulates real plush toys of different appearance and dynamics to targets.", "summary": "Real-robot video with target inset, then a grid of four real-robot runs at 8x.", "devices": ["fullscreen_video", "video_grid"]},
+    {"page_start": 43, "page_end": 45, "role": "recap", "headline": "ACID, the open-source PlushSim framework and deployment in simulation and on a real robot are the contributions.", "summary": "Conclusion bullets added one per click with thumbnails and a code link.", "devices": ["progressive_build", "keyword_color", "qr_link"]},
+    {"page_start": 46, "page_end": 46, "role": "non_content", "headline": "Q&A on camera.", "summary": "Camera frame during audience questions on limitations, feature planes and geodesic distance.", "devices": []}
+  ]
+}
+]}

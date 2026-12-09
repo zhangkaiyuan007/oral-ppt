@@ -1,0 +1,1120 @@
+{
+ "decks": [
+  {
+   "talk_id": "iclr2025-oral-31788",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "A stand-in presenter introduces multivariate time series and anomalies in energy, astrophysics and medicine systems.",
+   "takeaway": "Modelling anomalies as interventions on exogenous variables and deriving those variables during Granger causal discovery lets an encoder-decoder localise root causes at specific variables and time steps.",
+   "topics": [
+    "root cause analysis",
+    "anomaly detection",
+    "multivariate time series",
+    "granger causality",
+    "causal discovery"
+   ],
+   "n_slides": 22,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents AERCA, root cause analysis of time-series anomalies through Granger causal discovery.",
+     "summary": "Title slide with authors and university logos; a stand-in presenter explains the authors could not attend.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Multivariate time series from complex systems contain anomalies whose root causes must be identified.",
+     "summary": "Introduction bullets define multivariate time series, anomalies and root cause analysis, with photos of energy, astrophysics and medicine systems.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Failures propagate across interdependent components, which makes isolating the root cause hard.",
+     "summary": "A small causal graph and anomalous signals illustrate propagating failures; the second click adds that the authors integrate Granger causal discovery with root cause analysis.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "context",
+     "headline": "A series Granger-causes another if its past values improve prediction of the other, including in nonlinear formulations.",
+     "summary": "Preliminaries slide defines Granger causality and its modern nonlinear formulation.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "contributions",
+     "headline": "The approach treats root causes as interventions on exogenous variables and derives them inside Granger causal discovery with an encoder-decoder.",
+     "summary": "Methodology overview bullets preview the framework, with the key phrase in red; the speaker notes the exogenous-intervention assumption does not cover all attacks.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "context",
+     "headline": "Root cause identification is defined as locating the series and time steps that received abnormal exogenous interventions.",
+     "summary": "Problem formulation with the structural equations and a boxed definition; considers point and sequential anomalies.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "overview",
+     "headline": "An encoder-decoder learns Granger causal relations on normal data and then scores abnormal exogenous variables for root cause analysis.",
+     "summary": "Framework diagram with Granger causal discovery (abductive and deductive reasoning) on top and root cause scoring below.",
+     "devices": []
+    },
+    {
+     "page_start": 9,
+     "page_end": 10,
+     "role": "method",
+     "headline": "Abductive reasoning maps observations to exogenous variables and deductive reasoning reconstructs observations from them.",
+     "summary": "Structural equations are rearranged to express exogenous variables from observations and observations purely from exogenous variables, motivating an encoder-decoder.",
+     "devices": []
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "method",
+     "headline": "The encoder learns abductive functions and the decoder learns deductive functions over sliding windows.",
+     "summary": "Diagram of sliding windows feeding an encoder-decoder with the exogenous variables in the bottleneck, labelled abductive and deductive reasoning.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "method",
+     "headline": "The encoder parameterises Granger causality with K neural networks and isolates exogenous disturbances by rearranging the equations.",
+     "summary": "Equations for the Granger model and encoder with an arrow labelling the k-th network term.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "theory",
+     "headline": "A proposition shows the current value can be reconstructed from one previous window of exogenous variables and observations.",
+     "summary": "Boxed proposition makes the decoder tractable, followed by the reformulated decoder with arrows labelling its two network terms.",
+     "devices": [
+      "boxed_formula",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "method",
+     "headline": "A KL term pushes the derived exogenous variables towards an isotropic Gaussian to enforce independence.",
+     "summary": "Bullets and the KL divergence formula used to enforce independence of the exogenous variables.",
+     "devices": []
+    },
+    {
+     "page_start": 15,
+     "page_end": 19,
+     "role": "method",
+     "headline": "The training objective combines reconstruction, independence, sparsity and smoothness terms.",
+     "summary": "The objective function is shown and each term is boxed and labelled in red in turn as the speaker explains it.",
+     "devices": [
+      "moving_highlight",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "method",
+     "headline": "Root causes are scored by z-scores of the derived exogenous variables with an adaptive SPOT threshold.",
+     "summary": "Equations for deriving exogenous variables at a new time step and the z-score root cause score.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 22,
+     "role": "setup",
+     "headline": "Evaluation uses four synthetic and two real-world datasets, scored for causal discovery and recall-at-k root cause analysis.",
+     "summary": "Dataset statistics table and a bullet list of metrics for causal discovery and root cause analysis.",
+     "devices": [
+      "paper_table_paste",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "results",
+     "headline": "AERCA achieves the best causal discovery on all datasets, including nonlinear and Lorenz96 where baselines fail.",
+     "summary": "Full results table from the paper beside summary bullets.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "results",
+     "headline": "AERCA ranks the true root cause variable highest on most datasets except SWaT.",
+     "summary": "Root cause analysis table at specific variables with bullets noting the SWaT exception.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "results",
+     "headline": "AERCA also localises root causes at specific time steps, which baselines cannot.",
+     "summary": "Table of AC@k at specific variables and time steps.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "recap",
+     "headline": "Exogenous variables that deviate from normal values identify root causes of anomalies.",
+     "summary": "Conclusion bullets summarise the modelling assumption and what AERCA learns.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "closing",
+     "headline": "The talk ends with thanks.",
+     "summary": "Thank-you slide.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31790",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "archetype_secondary": "paper_order",
+   "hook": "Opens with background that biological functions arise from gene interaction networks rather than single genes.",
+   "takeaway": "GeSubNet combines general gene-network knowledge bases with subtype-specific expression data to generate disease-subtype gene networks whose differences carry biological meaning.",
+   "topics": [
+    "gene regulatory networks",
+    "graph neural networks",
+    "computational biology",
+    "link prediction",
+    "cancer subtyping"
+   ],
+   "n_slides": 19,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents GeSubNet for generating disease-subtype gene interaction networks.",
+     "summary": "Title slide with authors and institution logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Biological functions come from networks of interacting genes, and gene networks support disease analysis and targeted therapy.",
+     "summary": "Cartoon contrasting a single gene (cross) with a gene network (check), then an image of a gene interaction network and its uses.",
+     "devices": [
+      "side_by_side",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Biological knowledge bases assemble evidence on gene interactions into general gene networks.",
+     "summary": "Workflow graphic of how bio-knowledge databases are built from experiments, homology and text mining with annotation and review.",
+     "devices": []
+    },
+    {
+     "page_start": 5,
+     "page_end": 8,
+     "role": "gap",
+     "headline": "Databases provide one fixed general network, but each disease subtype needs its own sub-network, so models using the fixed network mismatch patient data.",
+     "summary": "A fixed network versus needed subtype sub-networks, then a pipeline from patient expression data through a fixed database network to downstream tasks that is marked MISMATCH with a cross, with the unavailable matching sub-networks added as question marks.",
+     "devices": [
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 10,
+     "role": "gap",
+     "headline": "Classical correlation methods and recent GNN link predictors both fail to produce patient-group-specific sub-networks.",
+     "summary": "The same pipeline diagram is redrawn for current solution A (classical bioinformatics) and solution B (GNNs), each with bullets on what it misses.",
+     "devices": [
+      "recurring_motif",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "question",
+     "headline": "How can general knowledge databases be integrated with subtype-specific experimental data to create targeted networks?",
+     "summary": "An italic research question over a cartoon linking the knowledge database, clinical data and AI-inferred subtype networks.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "overview",
+     "headline": "GeSubNet chains patient representation learning, gene interaction representation learning and subtype network inference.",
+     "summary": "Full three-step architecture figure.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "method",
+     "headline": "Patient-M learns a latent patient representation that separates disease subtypes from expression profiles.",
+     "summary": "The Patient-M part of the figure enlarged with bullets and its loss.",
+     "devices": [
+      "zoom_inset",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "method",
+     "headline": "Graph-M learns gene representations by link prediction on the general knowledge network with expression as node features.",
+     "summary": "The Graph-M part enlarged with bullets and its loss.",
+     "devices": [
+      "zoom_inset",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "method",
+     "headline": "Infer-M optimises the prior network conditioned on the patient separation loss to generate subtype-specific networks.",
+     "summary": "The Infer-M part enlarged with bullets describing how the two modules are combined.",
+     "devices": [
+      "zoom_inset",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "results",
+     "headline": "GeSubNet generates sub-networks that differ more across subtypes than baselines on four cancers.",
+     "summary": "Dataset tables, generated sub-network drawings and a full graph-metric comparison table.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 18,
+     "role": "setup",
+     "headline": "Biological meaning is tested by simulated knockout of variation genes and checking whether patient distributions shift.",
+     "summary": "A transition from structural differences to biological significance, then a schematic of knocking out a variation gene in subtype networks.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "results",
+     "headline": "Knocking out GeSubNet's network-variation genes shifts patient groups more than baselines and maps to distinct biological functions.",
+     "summary": "Pasted figure panels: knockout shift table, expression patterns and Venn diagrams of function topics.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "recap",
+     "headline": "A knowledge- and data-based inference model turns general databases into subtype networks evaluated for biological meaning.",
+     "summary": "Summary diagram cycling from knowledge database through the model to inferred knowledge and biological review.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "closing",
+     "headline": "The talk ends with thanks and links to resources.",
+     "summary": "Thank-you slide with QR codes for paper and resources and team photos.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31791",
+   "contribution": "empirical_study",
+   "archetype": "question_driven",
+   "archetype_secondary": "empirical_study",
+   "hook": "Starts from the one rule of benchmarking, never train on the test set, and asks about legitimate attempts to bring training closer to the test task.",
+   "takeaway": "Training on the test task confounds LLM benchmark comparisons and emergence, and fine-tuning all models on the same task data before evaluation removes the confound.",
+   "topics": [
+    "llm evaluation",
+    "benchmarking",
+    "data contamination",
+    "emergence",
+    "scaling laws"
+   ],
+   "n_slides": 17,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Training on the test task confounds evaluation and emergence.",
+     "summary": "Title slide with author photos and institution logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Training on the test set violates the benchmarking protocol, but legitimate attempts to bring training closer to test are a different matter.",
+     "summary": "Bullets built up under a thumbs-down icon: test-set training is leakage or contamination, ending with the question of legitimate attempts.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 7,
+     "role": "context",
+     "headline": "Developers can legitimately put knowledge of evaluation tasks into pretraining data, which may still be a problem for benchmarking.",
+     "summary": "Built bullets define training on the test task with examples such as multiple-choice QA and math reasoning, ending with a shrug icon and the question whether it is problematic.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 10,
+     "role": "contributions",
+     "headline": "The work identifies training on the test task, quantifies it and proposes an adjustment that restores fair comparisons.",
+     "summary": "Three contribution bullets added one per click with key words coloured.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 18,
+     "role": "motivating_evidence",
+     "headline": "Newer models score about 7 points higher on MMLU and about 19 points higher on GSM8K than older models at the same pretraining compute.",
+     "summary": "Accuracy against pretraining compute for models before and after November 2023, with a hinge regression whose terms are coloured and explained on a cartoon plot as they are added, fitted on MMLU and then GSM8K.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "equation_annotation",
+      "toy_example",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 26,
+     "role": "results",
+     "headline": "After lightly fine-tuning all models on the same task data, newer models no longer outperform older ones on MMLU and GSM8K.",
+     "summary": "The fitted plot is paired with an arrow to the post-fine-tuning plot where the gap shrinks to about zero, first for MMLU then GSM8K, ending with a boxed Insight #1.",
+     "devices": [
+      "progressive_build",
+      "before_after",
+      "chart_annotation",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 35,
+     "role": "results",
+     "headline": "Giving older models task data creates an artificial gap that disappears when all models are fine-tuned on the same task data.",
+     "summary": "Controlled experiment: older models fine-tuned on task data jump ahead, then fine-tuning all models removes the gap on MMLU and GSM8K; a boxed #2 states the adjustment.",
+     "devices": [
+      "question_slide",
+      "progressive_build",
+      "before_after",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 43,
+     "role": "results",
+     "headline": "HellaSwag shows no gap until reformulated as multiple choice, so the confound is the test task, not the test set.",
+     "summary": "HellaSwag plotted for old and new models, then as MCQA where a gap appears and vanishes for the MCQA-fine-tuned models; ends with boxed #3.",
+     "devices": [
+      "assertion_title",
+      "progressive_build",
+      "before_after",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 44,
+     "page_end": 47,
+     "role": "results",
+     "headline": "After fine-tuning, differences between base model families vanish and the best model changes, so base models should not be judged at face value.",
+     "summary": "Pythia, Llama 2 and Qwen 1.5 families before and after fine-tuning, with circles marking the best model before and after.",
+     "devices": [
+      "before_after",
+      "chart_annotation",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 48,
+     "page_end": 51,
+     "role": "results",
+     "headline": "Fine-tuning on task data moves the point of emergence to lower compute, giving more predictive scaling.",
+     "summary": "Hinge fits of MMLU accuracy for no fine-tuning, 6.4k and 64k examples, with the emergence point labelled in each panel.",
+     "devices": [
+      "small_multiples",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 52,
+     "page_end": 54,
+     "role": "recap",
+     "headline": "Comparing models with different test-task training is as uninformative as comparing a 1B with a 100B model, so evaluators should fine-tune on the same task data first.",
+     "summary": "Recommendation bullets built up with an analogy to model scale.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 55,
+     "page_end": 58,
+     "role": "recap",
+     "headline": "Training on the test task is here to stay and breaks benchmarking, but can be adjusted for by fine-tuning on the same task data.",
+     "summary": "Summary bullets built one per click, ending with open problems on efficiency, API models and standardisation.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 59,
+     "page_end": 59,
+     "role": "closing",
+     "headline": "The talk ends with thanks and a poster pointer.",
+     "summary": "Thank-you slide.",
+     "devices": []
+    },
+    {
+     "page_start": 60,
+     "page_end": 60,
+     "role": "non_content",
+     "headline": "A venue bumper frame covers the Q&A.",
+     "summary": "ICLR logo frame with Q&A speech about how the test task is defined.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31792",
+   "contribution": "benchmark_dataset",
+   "contribution_secondary": "empirical_study",
+   "archetype": "paper_order",
+   "hook": "The speaker states up front that reported drug-target affinity results may be misleading and announces a split strategy that can produce any desired similarity distribution.",
+   "takeaway": "Randomised splits overstate drug-target affinity generalisation because test samples are too similar to training data; similarity-aware splits optimised by gradient descent give evaluations matched to deployment.",
+   "topics": [
+    "drug discovery",
+    "drug-target affinity",
+    "evaluation protocol",
+    "data splitting",
+    "generalization"
+   ],
+   "n_slides": 8,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk rethinks generalisation of drug-target affinity prediction through similarity-aware evaluation.",
+     "summary": "Title slide with authors, logos and the GitHub link; the speaker summarises the claim and proposed split strategy.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "motivating_evidence",
+     "headline": "Random splits give test sets dominated by high-similarity samples, and model performance degrades sharply on low-similarity samples.",
+     "summary": "On 4,000 EGFR samples, pie charts of similarity bins and MAE/R2 bar charts per bin for a random split; the second click adds the balanced split in orange with nearly equal bins and a clear performance-similarity trend.",
+     "devices": [
+      "progressive_build",
+      "side_by_side",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "results",
+     "headline": "SAE produces splits closer to the desired balanced distribution than other split strategies across similarity measures and fingerprints.",
+     "summary": "Pairwise similarity definition and a full table comparing SAE with random, scaffold and other splits for cosine, Sokal, Dice and Tanimoto with three fingerprints.",
+     "devices": [
+      "paper_table_paste",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "results",
+     "headline": "SAE can also produce test sets for other target distributions such as similarity 0 to 0.4 or 0.4 to 0.6.",
+     "summary": "Same table reduced, with bar-and-pie charts for three other target similarity ranges.",
+     "devices": [
+      "paper_figure_paste",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "extension",
+     "headline": "A mimic split builds an internal test set matching an external test set's similarity distribution for hyperparameter search.",
+     "summary": "Histograms of split distributions against the external test set and bar charts of model performance per split strategy.",
+     "devices": [
+      "paper_figure_paste",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "method",
+     "headline": "The balanced split is posed as a combinatorial optimisation over bin counts and relaxed with continuous test weights.",
+     "summary": "Objective over K similarity bins with definitions, then a click adds the continuous relaxation with per-sample test weights.",
+     "devices": [
+      "progressive_build",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 10,
+     "role": "method",
+     "headline": "Bin counts and max-similarity are approximated with softmax and log-sum-exp, and an entropy-like regulariser pushes weights to 0 or 1.",
+     "summary": "Approximation equations with the changed terms in red, then a click adds the regularisation term.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "method",
+     "headline": "The final differentiable problem can target any desired distribution by replacing the uniform bin count with expected counts.",
+     "summary": "The full optimisation problem, then a click adds the objective for arbitrary expected bin counts with the new term in red.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "non_content",
+     "headline": "A venue bumper frame covers the start of Q&A.",
+     "summary": "ICLR logo frame with Q&A speech about data leakage in the mimic split.",
+     "devices": []
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "backup",
+     "headline": "The mimic split slide is revisited to answer a data-leakage question.",
+     "summary": "The mimic split results slide shown again during Q&A; the speaker says only the distribution, not the external samples, is used.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31793",
+   "contribution": "theory",
+   "archetype": "theory_first",
+   "hook": "The title asks whether neural networks can achieve the optimal computational-statistical trade-off, then the talk introduces the single-index model.",
+   "takeaway": "The SQ lower bound for single-index models is characterised for every generative exponent and sparsity level, and a simple gradient-oracle method with many perturbed neurons matches it.",
+   "topics": [
+    "learning theory",
+    "single-index models",
+    "statistical query lower bounds",
+    "computational-statistical tradeoff",
+    "gradient descent"
+   ],
+   "n_slides": 10,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk asks whether neural networks can reach the optimal computational-statistical trade-off for single-index models.",
+     "summary": "Title slide phrased as a question with authors and affiliations.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 6,
+     "role": "context",
+     "headline": "Learning a k-sparse single-index direction needs O(k) samples information-theoretically, but that may cost exponential computation, raising the question of the polynomial-time sample complexity.",
+     "summary": "Built up: the Gaussian single-index model, the goal, Bach's information-theoretic theorem with an n-versus-k regime plot, the exponential computation caveat and the question about polynomial computation.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "context",
+     "headline": "The statistical query framework defines the polynomial-query sample lower bound, which depends on the generative exponent of the link.",
+     "summary": "Boxed definition of an SQ learner and the generative exponent from a Hermite expansion of the likelihood ratio, with an annotated term.",
+     "devices": [
+      "boxed_formula",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 10,
+     "role": "gap",
+     "headline": "Neural networks reach the SQ bound only for polynomial links, and tensor power iteration covers general exponents, leaving open a unified gradient-based method for any exponent and sparsity.",
+     "summary": "Prior-art bullets highlighted one at a time with the regime plot marking where each result lies, ending with the open question of a unified gradient framework and a question mark on the plot.",
+     "devices": [
+      "spotlight_dim",
+      "chart_annotation",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "theory",
+     "headline": "The SQ lower bound has two regimes, growing with sparsity below square-root d and saturating at d to the s-star over two above it.",
+     "summary": "Two cases of the lower bound stated and drawn on the n-versus-k plot with coloured regions per generative exponent.",
+     "devices": [
+      "question_slide",
+      "chart_annotation",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 16,
+     "role": "gap",
+     "headline": "Vanilla SGD on a single neuron fails because of zero correlation, a non-polynomial gradient series and low single-sample SNR.",
+     "summary": "Gradient decomposition revealed line by line with other lines dimmed, and each of the three challenges labelled on the equations.",
+     "devices": [
+      "spotlight_dim",
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 19,
+     "role": "method",
+     "headline": "A general gradient oracle, perturbation noise on weights and many independent neurons fix the three challenges.",
+     "summary": "Each challenge is paired with its cause and fix using icons, highlighted one at a time while the others are dimmed.",
+     "devices": [
+      "problem_solution_pair",
+      "spotlight_dim",
+      "checklist_callback"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "method",
+     "headline": "Averaging oracle gradients over perturbed neurons gives a unified framework that covers prior methods and reaches the SQ bound.",
+     "summary": "The update rule, prior methods as special cases, the sample and width bound and a plot of learnability against dimension.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "method",
+     "headline": "The framework extends to sparse signals with k-sparse initialisation, k-sparse noise and projection.",
+     "summary": "Sparse variant of the update with a cartoon of the projection step.",
+     "devices": [
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "recap",
+     "headline": "The work proves the SQ lower bound for general exponent and sparsity and gives a simple gradient method that matches it.",
+     "summary": "Summary bullets with the regime plot, a thanks line and the poster number.",
+     "devices": [
+      "recurring_motif",
+      "bookend"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "non_content",
+     "headline": "A venue bumper frame covers the Q&A.",
+     "summary": "ICLR logo frame with Q&A speech on how the gradient oracle relates to standard gradient descent.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31794",
+   "contribution": "empirical_study",
+   "contribution_secondary": "benchmark_dataset",
+   "archetype": "example_driven",
+   "archetype_secondary": "empirical_study",
+   "hook": "Asks how linguistically creative LLMs are and attributes a ChatGPT-written abstract, snippet by snippet, to verbatim and near-verbatim matches in web text.",
+   "takeaway": "Measured by how much of a text can be reconstructed from web snippets, professional human writing is far more linguistically creative than LLM output, and RLHF lowers LLM creativity further.",
+   "topics": [
+    "large language models",
+    "linguistic creativity",
+    "text attribution",
+    "machine text detection",
+    "nlp evaluation"
+   ],
+   "n_slides": 14,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "AI as Humanity's Salieri quantifies the linguistic creativity of language models by attributing machine text to web text.",
+     "summary": "Title slide with author photos and institution logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 13,
+     "role": "example",
+     "headline": "Most of a ChatGPT-written abstract can be traced to verbatim or near-verbatim snippets of existing web text.",
+     "summary": "A prompt and ChatGPT's abstract appear, then matching web snippets are added one per click around the text with verbatim and near-verbatim spans highlighted in two colours, ending with the fully highlighted abstract under the question of whether LLMs reached a new level of sophistication.",
+     "devices": [
+      "question_slide",
+      "progressive_build",
+      "annotated_image",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 17,
+     "role": "motivating_evidence",
+     "headline": "GPT-4's abstract is also largely matched to web snippets while a human scholar's abstract on the same topic has far fewer matches.",
+     "summary": "The GPT-4 abstract is highlighted against web matches, then an abstract by a human professor is shown with fewer matches, and the three texts are placed side by side.",
+     "devices": [
+      "side_by_side",
+      "annotated_image",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "contributions",
+     "headline": "Creativity Index quantifies a text's linguistic creativity by reconstructing it from existing web snippets.",
+     "summary": "A single statement slide announcing the metric with key words bolded.",
+     "devices": [
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 25,
+     "role": "method",
+     "headline": "Creativity Index sums L-uniqueness, the share of words not covered by any matching n-gram of length at least L, over a range of L.",
+     "summary": "The L-uniqueness definition is shown, then computed on one example sentence for L = 4, 5 and 6 with matched spans highlighted, ending with the boxed Creativity Index formula.",
+     "devices": [
+      "progressive_build",
+      "running_example",
+      "boxed_formula",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 27,
+     "role": "example",
+     "headline": "On a Hemingway prompt, ChatGPT's continuation has lower L-uniqueness than Hemingway's text at every n-gram length.",
+     "summary": "GPT-4 and Hemingway passages side by side with matched spans highlighted, then their L-uniqueness curves plotted with the area between them hatched.",
+     "devices": [
+      "question_slide",
+      "side_by_side",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 32,
+     "role": "method",
+     "headline": "DJ Search makes the index feasible by fast verbatim lookup with InfiniGram, embedding-based near-verbatim matching and a two-pointer scan that minimises queries.",
+     "summary": "Built up: the boxed goal of checking every n-gram against the corpus, verbatim and near-verbatim matchers mapped by coloured arrows, efficiency notes, and the two-pointer approach.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 36,
+     "role": "results",
+     "headline": "Professional writers and historical figures score 66.2% higher Creativity Index than LLMs on average.",
+     "summary": "L-uniqueness curves for novels, speeches and poems, then violin plots per model and domain, with a bottom callout giving the average gap.",
+     "devices": [
+      "assertion_title",
+      "takeaway_line",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 38,
+     "role": "results",
+     "headline": "Creativity varies among humans, and classic literature scores 17.7% higher than recent books and teen fiction.",
+     "summary": "Book covers for three categories above box plots of Creativity Index, followed by a callout with the gap.",
+     "devices": [
+      "assertion_title",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 40,
+     "role": "results",
+     "headline": "RLHF reduces LLMs' Creativity Index by 30.1% on average, more for verbatim matches.",
+     "summary": "Paired violin plots of base and RLHF models for verbatim and near-verbatim matching, with a callout stating the reduction.",
+     "devices": [
+      "assertion_title",
+      "takeaway_line",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 41,
+     "page_end": 42,
+     "role": "extension",
+     "headline": "Creativity Index works as a zero-shot machine-text detector, beating the strongest zero-shot system by 30.2%.",
+     "summary": "Boxed intuition that human texts score higher and a bar chart of detection AUROC across domains against zero-shot and supervised detectors, with a callout.",
+     "devices": [
+      "takeaway_line",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 43,
+     "page_end": 43,
+     "role": "closing",
+     "headline": "The talk ends with thanks, a poster pointer and links to code and a demo.",
+     "summary": "Thank-you slide with poster time and resource links.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31795",
+   "contribution": "theory",
+   "contribution_secondary": "method",
+   "archetype": "problem_gap_fix",
+   "archetype_secondary": "theory_first",
+   "hook": "States the convex-concave min-max optimisation problem and its applications in game theory and adversarial training.",
+   "takeaway": "Reusing Hessians every m iterations in an extra-Newton method keeps the fast second-order iteration complexity while cutting total computational cost by a d^(1/3) factor.",
+   "topics": [
+    "min-max optimization",
+    "second-order methods",
+    "lazy hessian",
+    "complexity analysis",
+    "convex optimization"
+   ],
+   "n_slides": 12,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents second-order min-max optimisation with lazy Hessians.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "The talk studies convex-concave min-max problems, which arise in game theory and adversarial training.",
+     "summary": "The min-max formulation, then a click adds applications.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Extragradient iterations are cheap but need on the order of 1/epsilon iterations.",
+     "summary": "Extragradient update equations, then green and red lines add its cheap per-iteration cost and slow convergence.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "Newton proximal extragradient converges in epsilon^(-2/3) iterations but each Newton step costs cubic time in the dimension.",
+     "summary": "The cubic regularised Newton oracle and NPE update, then red and green lines add its expensive iteration and fast convergence.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "insight",
+     "headline": "Computing a new Hessian only once every m iterations and reusing it can keep fast convergence at lower cost.",
+     "summary": "The goal of a cheaper second-order method, then a schematic row of Hessians reused across several gradient steps.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "Lazy Extra Newton takes a lazy CRN step with the snapshot Hessian followed by an extragradient step.",
+     "summary": "Definition of the lazy CRN oracle and the LEN update equations.",
+     "devices": []
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "theory",
+     "headline": "Under Lipschitz Hessians, LEN finds an epsilon-solution in O(m + m^(2/3) epsilon^(-2/3)) iterations.",
+     "summary": "The convex-concave and Lipschitz-Hessian assumption, then a click adds the main theorem.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "theory",
+     "headline": "With Hessian cost d times gradient cost and m = d, the total complexity is epsilon^(-2/3) d^(2/3) gradient costs.",
+     "summary": "The theorem restated and the total complexity derived step by step with labelled assumptions.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 15,
+     "role": "results",
+     "headline": "LEN improves NPE's dimension dependence from d to d^(2/3) and also gives superlinear rates for strongly-convex-strongly-concave problems.",
+     "summary": "Complexities of extragradient, NPE and LEN listed in parallel with the improved factor coloured, then a line on the strongly convex extension.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "results",
+     "headline": "On fairness-aware learning, LEN converges superlinearly and faster in wall-clock time than EG and NPE on three datasets.",
+     "summary": "The fairness-aware min-max objective with three convergence plots and two takeaway lines.",
+     "devices": [
+      "small_multiples",
+      "paper_figure_paste",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 18,
+     "role": "extension",
+     "headline": "The analysis extends to an accelerated LEN for convex minimisation in follow-up work, with better complexity than Lazy-CRN.",
+     "summary": "A follow-up paper's complexity comparison of accelerated gradient descent, Lazy-CRN and accelerated LEN.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "closing",
+     "headline": "The talk ends with thanks and a note that a co-author is on the job market.",
+     "summary": "Thank-you slide.",
+     "devices": []
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "non_content",
+     "headline": "A venue bumper frame covers the Q&A.",
+     "summary": "ICLR logo frame with Q&A speech about feasibility of future applications.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

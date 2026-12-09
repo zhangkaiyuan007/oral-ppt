@@ -1,0 +1,1627 @@
+{
+ "decks": [
+  {
+   "talk_id": "iclr2024-oral-19734",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "archetype_secondary": "contribution_walkthrough",
+   "hook": "Opens with Stable Diffusion images for 'senator' that are predominantly white male, then the authors' bias measurements across 50 occupations.",
+   "takeaway": "A distributional alignment loss plus adjusted direct finetuning lets text-to-image diffusion models be finetuned to match a user-defined target distribution of gender, race and age.",
+   "topics": [
+    "text-to-image diffusion",
+    "fairness",
+    "debiasing",
+    "finetuning",
+    "optimal transport"
+   ],
+   "n_slides": 16,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "This talk presents a method to finetune text-to-image diffusion models for fairness.",
+     "summary": "Title slide with authors, affiliations and a QR code to the homepage.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "motivating_evidence",
+     "headline": "Stable Diffusion generates predominantly white male faces for the prompt 'senator'.",
+     "summary": "A grid of generated senator faces with color-coded predicted gender and race bars shows intersectional bias.",
+     "devices": [
+      "assertion_title",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 5,
+     "role": "motivating_evidence",
+     "headline": "Gender and racial bias appears across the 50 occupation prompts the authors tested.",
+     "summary": "Sorted bar charts of gender and race frequency per occupation, with the most male-biased (construction worker) and most female-biased (executive assistant) prompts pulled out with image grids.",
+     "devices": [
+      "chart_annotation",
+      "zoom_inset",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 10,
+     "role": "contributions",
+     "headline": "Fairness is formalised as distributional alignment and solved with two contributions: a distributional alignment loss and adjusted direct finetuning.",
+     "summary": "A bullet slide built click by click: the problem formulation as aligning attributes to a user-defined target distribution, then the two technical contributions and the note that adjusted DFT applies beyond fairness.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "method",
+     "headline": "The distributional alignment loss assigns each generated image a dynamically sampled target class via optimal transport and minimises cross-entropy to it.",
+     "summary": "Numbered algorithm steps for DAL beside a class-probability simplex diagram showing images moved toward assigned targets.",
+     "devices": [
+      "keyword_color",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "context",
+     "headline": "Direct finetuning optimises any differentiable loss defined on generated images by backpropagating through sampling.",
+     "summary": "A diagram of the diffusion sampling chain feeding into a generic loss L defines the DFT problem.",
+     "devices": []
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "gap",
+     "headline": "Naively backpropagating through the sampling process is ineffective because gradient norms and variances explode across timesteps.",
+     "summary": "A video clip during which the speaker explains why naive direct finetuning fails.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 16,
+     "role": "method",
+     "headline": "Adjusted DFT rescales gradients at each timestep to remove the exploding norm and variance, and minimises the loss more effectively than naive DFT.",
+     "summary": "Computational graphs of naive vs adjusted DFT, then gradient-scale and training-loss plots added below.",
+     "devices": [
+      "side_by_side",
+      "progressive_build",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "results",
+     "headline": "Finetuning aligns gender and race to a balanced distribution across a wide range of occupation prompts.",
+     "summary": "Per-occupation gender and race frequency bars for original vs debiased Stable Diffusion.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "results",
+     "headline": "The method can also align age to 75% young / 25% old while still debiasing gender and race.",
+     "summary": "Age-frequency plot per occupation with a target line and a table with highlighted bias columns.",
+     "devices": [
+      "table_highlight",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 21,
+     "role": "qualitative",
+     "headline": "Debiasing on templated occupation prompts carries over to unseen occupations, styles and contexts.",
+     "summary": "Side-by-side image grids from original and debiased Stable Diffusion for unseen prompts such as bartender and a philosopher reading, with bias numbers in captions.",
+     "devices": [
+      "side_by_side",
+      "qualitative_grid",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "ablation",
+     "headline": "Finetuning as few as five soft prompt tokens already largely reduces gender bias.",
+     "summary": "A table comparing which model component is finetuned, with image grids for original SD vs a finetuned prompt prefix.",
+     "devices": [
+      "table_highlight",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "results",
+     "headline": "The method debiases multiple concepts at once by including them in the finetuning prompts.",
+     "summary": "Bullets listing prompt families and a table of bias and semantic-preservation scores for SD vs ours across occupational, sport, styled and descriptor prompts.",
+     "devices": [
+      "paper_table_paste",
+      "text_slide"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2024-oral-19738",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "States that prior efficiency work targets inference after training, leaving expensive training untouched.",
+   "takeaway": "Splitting text-to-image generation into three stages that work in a 42x compressed latent space makes both training and inference far cheaper while staying competitive in preference.",
+   "topics": [
+    "text-to-image diffusion",
+    "efficient training",
+    "latent compression",
+    "generative models"
+   ],
+   "n_slides": 13,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Würstchen is an efficient architecture for large-scale text-to-image diffusion.",
+     "summary": "Title slide with authors and institution logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "gap",
+     "headline": "Prior efficiency work speeds up inference after training but leaves the expensive training stage untouched.",
+     "summary": "Introduction bullets: samplers and distillation, expensive training remains, the goal of an efficient full pipeline, and inspiration from latent diffusion.",
+     "devices": [
+      "text_slide",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "insight",
+     "headline": "Compressing images 42x instead of 8x shrinks the latent the generator must model, drastically reducing training and inference cost.",
+     "summary": "An image encoded to a latent and decoded back, first with a standard-size latent and then with a much smaller one.",
+     "devices": [
+      "before_after"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "overview",
+     "headline": "Würstchen uses a three-stage cascade: Stage C generates tiny latents from text, Stage B and Stage A upsample them to the image.",
+     "summary": "Inference diagram of the three-stage cascade.",
+     "devices": [
+      "section_tag",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "method",
+     "headline": "Stage A is a standard VQGAN with mild compression to keep reconstructions high quality.",
+     "summary": "Encoder-quantizer-decoder diagram for Stage A training.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "Stage B pairs a simple, highly compressing encoder with a diffusion decoder that reconstructs faithfully from tiny latents.",
+     "summary": "Training diagram for the latent image decoder of Stage B.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "Stage C learns text-conditional generation of the highly compressed latents, which is cheap to train and sample.",
+     "summary": "Training diagram for Stage C latent generation.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "overview",
+     "headline": "Chaining the three stages trains and samples faster with less compute than a two-stage approach.",
+     "summary": "The cascade diagram returns to show how Stage C latents condition Stage B which is decoded by Stage A.",
+     "devices": [
+      "recurring_motif",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "results",
+     "headline": "Würstchen is much faster at inference than Stable Diffusion 2.1 and XL.",
+     "summary": "Bar chart of inference time vs batch size for three models.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "results",
+     "headline": "In a randomized trial with 90 participants, Würstchen was preferred over Stable Diffusion 2.1 despite far fewer GPU hours.",
+     "summary": "Preference bar chart and a screenshot of the A/B comparison interface.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "results",
+     "headline": "By PickScore Würstchen beats SD 1.4 and 2.1 and loses only to the larger SD XL.",
+     "summary": "Table of win percentages against competing models with the SD XL column boxed.",
+     "devices": [
+      "table_highlight",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "qualitative",
+     "headline": "Würstchen produces varied high-quality images, and code and weights are released.",
+     "summary": "A grid of generated images with prompts, plus links to the code, the diffusers integration and weights.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2024-oral-19752",
+   "contribution": "method",
+   "contribution_secondary": "benchmark_dataset",
+   "archetype": "paper_order",
+   "hook": "Asks why we need self-supervised learning, building up massive data scale, relabelling cost and labelling problems.",
+   "takeaway": "Pretraining with DoRA, which discovers and tracks objects via transformer attention, on a single long walking-tour video rivals DINO pretrained on ImageNet.",
+   "topics": [
+    "self-supervised learning",
+    "video pretraining",
+    "egocentric video",
+    "object tracking",
+    "representation learning"
+   ],
+   "n_slides": 13,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "A single long unlabelled video can train strong image encoders.",
+     "summary": "Title slide with author photos and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Self-supervised learning scales beyond labelled data, avoids relabelling cost and sidesteps annotation bias.",
+     "summary": "A question-titled slide built up with three illustrated motivations for SSL.",
+     "devices": [
+      "question_slide",
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Image-based SSL relies on curated ImageNet, hand-crafted augmentations and does not reach complex real-world scenarios.",
+     "summary": "Three image panels with coloured captions name the challenges of current image SSL.",
+     "devices": [
+      "parallel_columns",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "context",
+     "headline": "Abundant, unconstrained video is a rich new source of supervision for self-supervised learning.",
+     "summary": "A video clip while the speaker describes the temporal and multimodal richness and scale of online video.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "contributions",
+     "headline": "The paper contributes a dataset of open-source walking-tour videos and an SSL method that discovers and tracks objects with cross-attention.",
+     "summary": "Bullets built in two clicks: the Walking Tours dataset with sample frames, then the new SSL framework with tracking frames.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "Walking Tours has 10 hours-long 4K egocentric city videos that are dense in semantic categories and CC-BY licensed.",
+     "summary": "A video clip of the dataset while the speaker lists its properties.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "overview",
+     "headline": "DoRA repurposes ViT attention to track multiple objects and distils masked teacher-student CLS embeddings.",
+     "summary": "Teacher-student pipeline diagram with a multi-object tracker and a side box stating the high-level idea.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "method",
+     "headline": "The tracker forms object prototypes from attention heads, refines them with Sinkhorn-Knopp and tracks them via cross-attention over frames.",
+     "summary": "Detailed diagram of the multi-object tracker module.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 15,
+     "role": "analysis",
+     "headline": "DoRA yields emergent attention maps that track distinct objects, which become well separated with Sinkhorn-Knopp.",
+     "summary": "Frames over time with tracklets without SK, overlaps circled, then tracklets with SK added, followed by a video of another example.",
+     "devices": [
+      "progressive_build",
+      "annotated_image",
+      "before_after"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "results",
+     "headline": "DoRA pretrained on one video outperforms DINO pretrained on ImageNet-1k on semantic segmentation and object discovery.",
+     "summary": "Bar chart over five downstream tasks with a green callout stating the win.",
+     "devices": [
+      "assertion_title",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "results",
+     "headline": "With finetuning, DoRA on one video matches DINO on ImageNet, and on all 10 videos it outperforms it.",
+     "summary": "Bar chart of top-1 accuracy across image classification datasets for DINO, DoRA on 1 video and on 10 videos.",
+     "devices": []
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "closing",
+     "headline": "Paper, dataset and code are available via QR codes.",
+     "summary": "Thank-you slide with two QR codes.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2024-oral-19778",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Opens on progress in novel-view synthesis and points out that it requires known cameras.",
+   "takeaway": "Representing a camera as a bundle of patch-wise rays and predicting them with diffusion gives more precise sparse-view pose estimation than global-feature methods.",
+   "topics": [
+    "camera pose estimation",
+    "sparse-view 3d",
+    "diffusion",
+    "ray representation",
+    "3d vision"
+   ],
+   "n_slides": 20,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Cameras can be estimated as rays via ray diffusion.",
+     "summary": "Title slide with authors and affiliation.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Recovering cameras is a prerequisite for novel-view synthesis and 3D vision.",
+     "summary": "NeRF inputs and rendered views with the requirement 'cameras', then a slide stating cameras are needed for reconstruction, generation and detection.",
+     "devices": [
+      "assertion_title",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "context",
+     "headline": "A camera is typically represented by extrinsics R, t and intrinsics K that project world points to pixels.",
+     "summary": "Diagram of world, camera and pixel coordinates with the transform and projection equations.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "context",
+     "headline": "The task is to recover cameras from up to eight sparse images.",
+     "summary": "Input sparse images and output camera frusta.",
+     "devices": []
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Classical structure-from-motion is very challenging for sparse views.",
+     "summary": "SfM pipeline figure with the correspondence step underlined and a red warning line.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "Classical methods are precise but not robust, while learning-based methods are robust but imprecise.",
+     "summary": "Predicted cameras from COLMAP, RelPose, PoseDiffusion and RelPose++ on the same images, grouped into classical vs learning-based with pros and cons.",
+     "devices": [
+      "side_by_side",
+      "failure_gallery"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "gap",
+     "headline": "Regressing cameras from a global image feature bottlenecks precision because it cannot reason about correspondences.",
+     "summary": "Pipeline from image to global feature to R,t with the limitation noted, then a second pipeline predicting per-patch rays added below.",
+     "devices": [
+      "assertion_title",
+      "progressive_build",
+      "diagram_morph"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "insight",
+     "headline": "A camera can be represented as a bundle of rays, one per pixel or patch.",
+     "summary": "Schematic mapping between a ray bundle and a camera with the raxel imaging model.",
+     "devices": []
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "method",
+     "headline": "Rays are parameterised by directions and moments, and the camera is recovered by solving for the optimal centre and rotation.",
+     "summary": "Diagram converting direction and moment maps to a ray bundle and back to K, R, t, with bullets that the representation is distributed and generic.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "method",
+     "headline": "A transformer on DINO patch features can regress the patch-wise rays directly.",
+     "summary": "Ray regression architecture diagram.",
+     "devices": []
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "method",
+     "headline": "Ray diffusion denoises noisy patch-wise rays with a diffusion transformer conditioned on image features.",
+     "summary": "Ray diffusion architecture diagram.",
+     "devices": []
+    },
+    {
+     "page_start": 14,
+     "page_end": 16,
+     "role": "analysis",
+     "headline": "During the backward process, random rays progressively converge to consistent ray bundles.",
+     "summary": "Three examples showing input images, direction and moment maps and the 3D rays during denoising.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 18,
+     "role": "qualitative",
+     "headline": "Ray diffusion recovers cameras closer to ground truth than PoseDiffusion, RelPose++ and ray regression.",
+     "summary": "For two objects, predicted camera frusta from four methods are shown side by side.",
+     "devices": [
+      "qualitative_grid"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "results",
+     "headline": "Ray diffusion has the highest rotation accuracy on both seen and unseen categories across numbers of frames.",
+     "summary": "Line plots of rotation accuracy vs number of frames for six methods.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "recap",
+     "headline": "Revisiting the ray representation and predicting it with diffusion improves learned pose estimation, with joint training across camera models as future work.",
+     "summary": "Takeaway bullets plus a future-direction line.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "closing",
+     "headline": "Paper, code and results are on the project page and at the poster.",
+     "summary": "Thank-you slide with project link, QR code and poster location.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2024-oral-19781",
+   "contribution": "benchmark_dataset",
+   "contribution_secondary": "empirical_study",
+   "archetype": "contribution_walkthrough",
+   "archetype_secondary": "question_driven",
+   "hook": "Repeats the title question and notes that medical imaging overwhelmingly uses self-supervised pretraining for lack of large annotated CT datasets.",
+   "takeaway": "With AbdomenAtlas, a fully annotated 9,262-volume multi-centre CT dataset, supervised 3D pretraining transfers better than self-supervised pretraining with far less data and compute.",
+   "topics": [
+    "medical imaging",
+    "ct segmentation",
+    "supervised pretraining",
+    "transfer learning",
+    "dataset"
+   ],
+   "n_slides": 15,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk asks how well supervised 3D models transfer to medical imaging tasks.",
+     "summary": "Title slide posing the question with 'Supervised 3D Models' highlighted.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "gap",
+     "headline": "Medical imaging relies almost entirely on self-supervised pretraining because large annotated CT datasets are lacking.",
+     "summary": "The title question returns over a bar chart of growing self-supervised medical imaging papers.",
+     "devices": [
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 6,
+     "role": "method",
+     "headline": "AbdomenAtlas maps the abdominal organs in CT volumes, annotated slice by slice.",
+     "summary": "Anatomy renderings narrow from the whole body to the abdomen, then to an atlas of organs and labelled CT slices branded AbdomenAtlas.",
+     "devices": [
+      "zoom_inset",
+      "annotated_image",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "AbdomenAtlas has 9,262 CT volumes, far more than any public dataset.",
+     "summary": "Bar chart of CT volume counts against public datasets with key statistics highlighted.",
+     "devices": [
+      "section_tag",
+      "keyword_color",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "The CT volumes come from 88 hospitals worldwide.",
+     "summary": "Bar chart of number of centres per dataset.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "All 25 structures are annotated in every volume, unlike partially labelled public datasets.",
+     "summary": "A grid of structures by dataset showing labelled vs unlabelled cells, with AbdomenAtlas fully labelled.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "Interactive segmentation with a human in the loop speeds up annotation.",
+     "summary": "A cycle diagram of fine-tuning models, selecting important images and labelling.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "method",
+     "headline": "The dataset enables SuPreM, a suite of supervised pretrained models over 25 structures.",
+     "summary": "List of annotated organs, vessels and skeletal structures feeding into the SuPreM model suite.",
+     "devices": [
+      "section_tag",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 13,
+     "role": "context",
+     "headline": "Models can be pretrained either self-supervised on raw CT or supervised on organ masks.",
+     "summary": "Self-supervised pretraining with a list of prior methods, then shown alongside supervised pretraining as option 2.",
+     "devices": []
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "results",
+     "headline": "Supervised pretraining matches self-supervised transfer with 21 vs 5,050 CT volumes and 40 vs 1,152 GPU hours, and needs 53% less annotation.",
+     "summary": "Two plots of transfer performance vs pretraining data and vs fine-tuning annotations, with annotated points for supervised and self-supervised.",
+     "devices": [
+      "chart_annotation",
+      "parallel_columns",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "closing",
+     "headline": "The speaker thanks collaborators.",
+     "summary": "Thank-you slide with acknowledgements list and a QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31739",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Introduces learning-based planning for autonomous driving as scalable and data-driven, with closed-loop planning as the focus.",
+   "takeaway": "A diffusion transformer that jointly generates ego and neighbour trajectories reaches state-of-the-art closed-loop planning without refinement and allows driving behaviour to be customised at inference through classifier guidance.",
+   "topics": [
+    "autonomous driving",
+    "motion planning",
+    "diffusion",
+    "classifier guidance",
+    "closed-loop simulation"
+   ],
+   "n_slides": 23,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Diffusion Planner applies diffusion models to autonomous driving planning with flexible guidance.",
+     "summary": "Title slide over a rendered car image, with authors and QR codes for paper and project page.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Learning-based planners mimic expert data, scale with data, and planning is critical in closed-loop driving.",
+     "summary": "Classical vs end-to-end pipeline figure with three advantages of learning-based methods, then the planning module and closed-loop performance highlighted.",
+     "devices": [
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Learning-based planners suffer distribution mismatch on multimodal behaviour and fall back on rule-based refinement.",
+     "summary": "Challenge 1 (multimodal behaviour, error accumulation) and Challenge 2 (dependence on post-processing) are added, ending with a red question band on capturing multimodal data without refinement.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "gap",
+     "headline": "Customising driving behaviour usually requires separate datasets and models for each style.",
+     "summary": "Cartoon cars for slow/comfortable vs fast driving, each needing its own trained model, followed by the question of customisation without training.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 10,
+     "role": "insight",
+     "headline": "Diffusion models fit complex multimodal distributions and their guidance allows training-free behaviour control at inference.",
+     "summary": "Forward and reverse SDE figure, then the classifier-guidance score decomposition with the energy term boxed.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "context",
+     "headline": "Diffusion models are already widely used in image generation, offline RL and robotics.",
+     "summary": "Collage of prior diffusion applications across domains.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "signpost",
+     "headline": "The talk now delves into the details of Diffusion Planner.",
+     "summary": "Section divider with the title image.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "overview",
+     "headline": "Diffusion Planner encodes scenario inputs and decodes ego and neighbour trajectories with a diffusion transformer.",
+     "summary": "Full architecture diagram of encoder and DiT decoder with denoising steps.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 15,
+     "role": "method",
+     "headline": "A compact unified encoder, cross-attention and DPM-Solver give 20 Hz inference.",
+     "summary": "The architecture diagram with dashed red boxes over the encoder and cross-attention, numbered notes added including DPM-Solver.",
+     "devices": [
+      "moving_highlight",
+      "step_synced_diagram",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 18,
+     "role": "method",
+     "headline": "Prediction and planning are unified as joint future trajectory generation for the ego and neighbouring vehicles.",
+     "summary": "Highlights move across the same diagram: joint trajectory tensor, current-state conditioning, and self-attention for interaction.",
+     "devices": [
+      "moving_highlight",
+      "step_synced_diagram",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 22,
+     "role": "method",
+     "headline": "Classifier guidance with simple energy functions for speed, comfort, collision and drivable area adjusts behaviour at inference.",
+     "summary": "Training loss and guided score equations are annotated with data score and model output, then example energy functions and their flexible combination are added.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "signpost",
+     "headline": "The second speaker introduces the experiments.",
+     "summary": "Section divider titled Experiments.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "results",
+     "headline": "Diffusion Planner reaches state-of-the-art closed-loop performance on nuPlan without any refinement.",
+     "summary": "nuPlan results table across Val14, Test14 and Test14-hard with the rows for our method boxed in red.",
+     "devices": [
+      "table_highlight",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 26,
+     "role": "qualitative",
+     "headline": "Closed-loop rollouts produce good trajectories without any post-processing.",
+     "summary": "A video of closed-loop driving, then a grid of six scenario visualisations.",
+     "devices": [
+      "fullscreen_video",
+      "small_multiples",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 29,
+     "role": "results",
+     "headline": "Diffusion Planner produces smooth, multimodal trajectories where baselines struggle and is faster than other diffusion-based planners.",
+     "summary": "Narrow-road trajectories from ours and three baselines with ours boxed, multimodal intersection trajectories added, then a table comparing scores and inference time.",
+     "devices": [
+      "progressive_build",
+      "qualitative_grid",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "results",
+     "headline": "Speed and comfort guidance keep the vehicle within the target ranges.",
+     "summary": "Plots of speed and acceleration with and without guidance against target thresholds.",
+     "devices": [
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 31,
+     "role": "demo",
+     "headline": "Collision and drivable-area guidance steer the ego vehicle clear of agents and on the road.",
+     "summary": "A video of guided rollouts with shaded boxes showing where the ego would have been without guidance.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 32,
+     "role": "results",
+     "headline": "On a separate delivery-vehicle dataset, Diffusion Planner remains best while rule-based and hybrid methods drop.",
+     "summary": "Vehicle parameter table, scene figure and a results table with our row boxed.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 34,
+     "role": "recap",
+     "headline": "Diffusion Planner is state of the art in closed-loop simulation and enables real-time customisable driving.",
+     "summary": "Spoken summary over a video clip, then a summary slide with three takeaways, QR codes and poster details.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 35,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR bumper frame.",
+     "devices": []
+    },
+    {
+     "page_start": 36,
+     "page_end": 36,
+     "role": "backup",
+     "headline": "In Q&A the speakers explain ego-neighbour interaction via self-attention and the training data used.",
+     "summary": "The summary slide is shown again during audience questions.",
+     "devices": []
+    },
+    {
+     "page_start": 37,
+     "page_end": 37,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR bumper frame over the end of Q&A.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31740",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Lists the challenges of open-world RL: vast state spaces, flexible policies and uncertain visual perception.",
+   "takeaway": "A world model with affordance-guided jumpy long-term transitions alongside one-step transitions lets agents explore open worlds like Minecraft more efficiently.",
+   "topics": [
+    "model-based reinforcement learning",
+    "world models",
+    "open-world agents",
+    "minecraft",
+    "affordance maps"
+   ],
+   "n_slides": 14,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "LS-Imagine performs open-world RL over long short-term imagination.",
+     "summary": "Title slide with authors, institution logos and a QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "gap",
+     "headline": "Open-world agents face vast state spaces, varied objects and tasks, and uncertain raw visual input.",
+     "summary": "Motivation bullets on open-world RL challenges above a row of Minecraft frames.",
+     "devices": [
+      "section_tag",
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Existing agents rely on handcrafted APIs, explore inefficiently, or are short-sighted world models.",
+     "summary": "Bullets on Voyager, DECKARD and DreamerV3 limitations with a DreamerV3 open-loop prediction strip.",
+     "devices": [
+      "section_tag",
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "overview",
+     "headline": "LS-Imagine lets the world model make jumpy long-term transitions as well as one-step ones, and optimises the policy over both.",
+     "summary": "System diagram of environment interaction and short- and long-term imagination, with two explanatory bullets.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Without data showing the goal reached, it is unclear how to train jumpy transitions to pivotal future states.",
+     "summary": "The overview diagram returns with a chicken-and-egg cartoon and the dilemma posed as a question.",
+     "devices": [
+      "metaphor_figure",
+      "question_slide",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "method",
+     "headline": "Affordance maps are generated by zooming into sliding boxes and scoring the simulated clips against the task text with MineCLIP.",
+     "summary": "Pipeline figure of sliding-box zoom-in, relevance scores and fusion, with step bullets.",
+     "devices": [
+      "keyword_color",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "A multimodal U-Net is trained to approximate the generated affordance maps quickly.",
+     "summary": "Figure of the annotation process feeding a U-Net that predicts affordance maps.",
+     "devices": [
+      "keyword_color",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "The affordance map yields an intrinsic reward and its kurtosis triggers a jumpy transition when a distant target appears.",
+     "summary": "Affordance map times Gaussian matrix for the reward, and high vs low kurtosis examples for the jumping flag.",
+     "devices": [
+      "keyword_color",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "The world model has short-term and long-term transition branches and takes the affordance map as goal-conditioned input.",
+     "summary": "Architecture diagram of both branches with the component equations.",
+     "devices": [
+      "keyword_color",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "Behaviour is learned with actor-critic over imagined sequences that switch between long- and short-term transitions by the jump flag.",
+     "summary": "Diagram of mixed long short-term imagination and the return equation.",
+     "devices": [
+      "keyword_color",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "setup",
+     "headline": "LS-Imagine is compared with Minecraft agents on five MineDojo tasks.",
+     "summary": "Tables of baseline agents' controllers and observations and of task details.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "results",
+     "headline": "LS-Imagine reaches higher success rates in fewer steps than VPT, STEVE-1, PTGM, Director and DreamerV3.",
+     "summary": "Learning curves of success rate and steps per episode on five tasks.",
+     "devices": [
+      "paper_figure_paste",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "analysis",
+     "headline": "The long-term imagination jumps toward task-relevant targets highlighted by the affordance map.",
+     "summary": "Per-task columns of predicted frames, affordance maps and blends for short- and long-term imagination.",
+     "devices": [
+      "small_multiples",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "recap",
+     "headline": "Long short-term imagination with affordance-driven jumpy transitions improves exploration and long-term value understanding.",
+     "summary": "Three conclusion bullets with session details and a QR code to the project page.",
+     "devices": [
+      "keyword_color",
+      "qr_link",
+      "text_slide"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31759",
+   "contribution": "theory",
+   "archetype": "theory_first",
+   "hook": "Explains why multi-agent learning is hard, showing policy gradients in rock-paper-scissors spiralling chaotically.",
+   "takeaway": "Giving RL agents human-like risk aversion and bounded rationality yields risk-averse quantal response equilibria that are computable by no-regret learning in any game and can reproduce human play.",
+   "topics": [
+    "multi-agent reinforcement learning",
+    "game theory",
+    "equilibrium computation",
+    "behavioral economics",
+    "risk aversion"
+   ],
+   "n_slides": 20,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Behavioural economics can make multi-agent RL tractable.",
+     "summary": "Title slide with authors and affiliation.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "gap",
+     "headline": "Coupled learning agents create non-stationarity and chaotic dynamics, as policy gradients in rock-paper-scissors show.",
+     "summary": "A video clip while the speaker explains why learning in games is harder than optimisation.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Convergent, independent and rational learning in general-sum games is likely too much to ask given known hardness results.",
+     "summary": "A wish list of convergent, independent and individually rationalisable learning, then the question 'is this too much to ask?' and a list of hardness results.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "insight",
+     "headline": "Embedding risk aversion and bounded rationality in agents yields a tractable class of equilibria in all games that also recreates human play.",
+     "summary": "A highlighted box announcing a new computationally tractable equilibrium class, then the two behavioural assumptions that produce it.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "context",
+     "headline": "In n-player finite-action games each player maximises expected payoff over mixed strategies.",
+     "summary": "Warm-up slide defining players, action spaces and the expected utility.",
+     "devices": []
+    },
+    {
+     "page_start": 9,
+     "page_end": 12,
+     "role": "gap",
+     "headline": "Nash equilibria are intractable outside structured games, and tractable alternatives have drawbacks and do not predict human play.",
+     "summary": "A boxed Nash definition, then red-labelled annotations added: intractable to compute, correlated equilibria with drawbacks, and not predictive of human play.",
+     "devices": [
+      "boxed_formula",
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "context",
+     "headline": "Convex risk metrics generalise the expectation via monotonicity, translation invariance and convexity.",
+     "summary": "Boxed definition of a convex risk metric with an annotation and examples.",
+     "devices": [
+      "boxed_formula",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 17,
+     "role": "method",
+     "headline": "Risk-averse players evaluate the risk of each pure strategy under opponents' randomness and minimise expected or aggregate risk.",
+     "summary": "Payoff maximisation is transformed step by step into risk evaluation and expected-risk minimisation, with the aggregate-risk variant shown alongside.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 19,
+     "role": "gap",
+     "headline": "Risk-averse Nash equilibria always exist but are not efficiently computable nor predictive of human play.",
+     "summary": "Boxed definition of the risk-averse Nash equilibrium, then a list of its properties with the negatives in red.",
+     "devices": [
+      "boxed_formula",
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 22,
+     "role": "method",
+     "headline": "Bounded rationality is modelled by optimising over quantal responses, implemented as a strictly convex regulariser.",
+     "summary": "Boxed quantal response definition, then the restricted optimisation and its regularised form with annotations.",
+     "devices": [
+      "boxed_formula",
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "method",
+     "headline": "The risk-averse quantal response equilibrium is the solution concept for risk-averse, boundedly rational agents.",
+     "summary": "Boxed RQE definition.",
+     "devices": [
+      "boxed_formula",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 28,
+     "role": "theory",
+     "headline": "If the risk-aversion and bounded-rationality parameters satisfy a simple inequality, RQE are computable by no-regret learning regardless of game structure.",
+     "summary": "A boxed two-player theorem with annotations, a plot of the tractable parameter region interpolating between Nash and zero-sum, the proof idea of lifting to a four-player game, and its generality.",
+     "devices": [
+      "boxed_formula",
+      "chart_annotation",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 31,
+     "role": "results",
+     "headline": "For each of 13 human-play games there is a tractable RQE that recreates aggregate play to three decimal places.",
+     "summary": "The question whether RQE capture meaningful solutions, then experimental game data and a plot of fitted RQE parameters within the tractable region.",
+     "devices": [
+      "question_slide",
+      "chart_annotation",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 32,
+     "role": "results",
+     "headline": "Simple multi-agent RL experiments show how risk parameters change play.",
+     "summary": "A short video clip pointing to the paper's MARL experiments.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 33,
+     "role": "recap",
+     "headline": "Making RL agents more human-like gives an expressive class of tractable equilibria in all finite-horizon Markov games.",
+     "summary": "Closing slide with the takeaway, directions for future work and a QR code.",
+     "devices": [
+      "takeaway_line",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 34,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICLR bumper frame with audience questions in speech.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31765",
+   "contribution": "benchmark_dataset",
+   "contribution_secondary": "method",
+   "archetype": "paper_order",
+   "hook": "Introduces pathology as the diagnostic gold standard, gigapixel whole-slide images, and the push for pathology foundation models.",
+   "takeaway": "A pipeline of trained LMM agents that extract representative patches and generate, revise and summarise descriptions yields 1.6M pathology image-text pairs that improve pathology CLIP and LMM models.",
+   "topics": [
+    "computational pathology",
+    "vision-language models",
+    "synthetic data generation",
+    "multi-agent llm",
+    "clip"
+   ],
+   "n_slides": 22,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "PathGen-1.6M generates 1.6 million pathology image-text pairs through multi-agent collaboration.",
+     "summary": "Title slide with authors and venue.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Pathology diagnosis relies on gigapixel whole-slide images, motivating foundation models to assist pathologists.",
+     "summary": "A video clip while the speaker describes the pathology workflow and foundation models.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Web-sourced pathology image-text pairs are nearly exhausted, degraded in quality and often noisy or unpaired.",
+     "summary": "Examples from OpenPath, PubMed and YouTube with red labels for problems, three listed limitations, and a dataset-size comparison showing PathGen as the scalable solution.",
+     "devices": [
+      "section_tag",
+      "keyword_color",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "overview",
+     "headline": "The pipeline extracts representative patches from WSIs and lets agent models generate, revise and summarise their descriptions.",
+     "summary": "Full pipeline figure with five numbered steps along the bottom.",
+     "devices": [
+      "section_tag",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "example",
+     "headline": "On one slide, representative regions are selected, cropped and captioned by the description agent.",
+     "summary": "An animation of a whole-slide image on a laptop, followed by a video of regions being highlighted and captioned.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "Representative patches are chosen by CLIP retrieval against report and attribute text plus k-means clustering, about 400 per WSI.",
+     "summary": "Patch-extraction part of the pipeline with side panels on preprocessing, retrieval and clustering.",
+     "devices": [
+      "section_tag",
+      "zoom_inset",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "A pathology CLIP is first trained on 700K cleaned web pairs (PathGen-Init) to drive retrieval.",
+     "summary": "Data collection and cleaning steps for PathGen-Init and the contrastive training figure.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "Retrieval highlights finding-relevant regions, clustering groups morphologies, and a similarity filter removes redundancy.",
+     "summary": "The pipeline figure with the retrieval and clustering stage boxed and explained.",
+     "devices": [
+      "moving_highlight",
+      "section_tag",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "Descriptions are produced in three steps by description, revision and summarisation agents.",
+     "summary": "Description-generation part of the pipeline with three agent cards.",
+     "devices": [
+      "section_tag",
+      "zoom_inset"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "method",
+     "headline": "The description agent is a LLaVA-style model with PathGen-CLIP, trained on PathGen-Init then on GPT-4V-enhanced captions.",
+     "summary": "Caption-enhancement example and the two-stage training diagram.",
+     "devices": [
+      "section_tag",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "method",
+     "headline": "The revision agent learns from triplets of corrupted captions, reversed edit operations and correct captions.",
+     "summary": "Correction dataset construction with GPT-4 corruptions and the two-stage training diagram.",
+     "devices": [
+      "section_tag",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "method",
+     "headline": "A summarisation agent condenses descriptions to fit CLIP's 77-token limit, completing 1.6M pairs.",
+     "summary": "The three-agent card slide with the summarisation agent highlighted.",
+     "devices": [
+      "section_tag",
+      "keyword_color",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "method",
+     "headline": "PathGen-CLIP is pretrained on morphology-rich PathGen-1.6M and then fine-tuned on diagnosis-rich PathGen-Init.",
+     "summary": "Two-stage CLIP training diagram with a takeaway box.",
+     "devices": [
+      "section_tag",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "results",
+     "headline": "PathGen-CLIP outperforms CONCH, PLIP and QuiltNet in zero-shot classification across nine datasets.",
+     "summary": "Zero-shot results table with a callout below.",
+     "devices": [
+      "section_tag",
+      "takeaway_line",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "results",
+     "headline": "PathGen-CLIP learns faster and more robustly in few-shot linear probing.",
+     "summary": "Box plots of accuracy vs shots on four datasets with three callouts.",
+     "devices": [
+      "section_tag",
+      "takeaway_line",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "results",
+     "headline": "As a patch encoder, PathGen-CLIP improves WSI classification over CLIP-based models and matches CONCH.",
+     "summary": "MIL pipeline illustration and WSI classification table with result callouts.",
+     "devices": [
+      "section_tag",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "extension",
+     "headline": "PathGen-CLIP is also integrated into a pathology LMM, PathGen-LLaVA, via instruction tuning.",
+     "summary": "Dialogue and multi-choice QA examples and the two-stage training diagram.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "results",
+     "headline": "PathGen-LLaVA outperforms pathology LMMs and GPT-4V on PathMMU but remains below experts.",
+     "summary": "PathMMU results table with three summary bullets.",
+     "devices": [
+      "section_tag",
+      "takeaway_line",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "recap",
+     "headline": "PathGen offers a scalable way to expand pathology image-text data and boost multimodal models, with several next steps.",
+     "summary": "Conclusion slide with the pipeline thumbnail, three summary bullets and a 'What is next?' box.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "closing",
+     "headline": "Thanks, with the project website and contact.",
+     "summary": "Thank-you slide with a link and email.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "non_content",
+     "headline": "Venue bumper as Q&A starts.",
+     "summary": "ICLR bumper frame with the first audience question.",
+     "devices": []
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "backup",
+     "headline": "In Q&A, pathologists rated 90% of generated descriptions correct.",
+     "summary": "The conclusion slide is shown again while answering about human evaluation.",
+     "devices": []
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICLR bumper frame.",
+     "devices": []
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "backup",
+     "headline": "In Q&A, PathGen-CLIP is shown to outperform the image-only GigaPath encoder on WSI classification.",
+     "summary": "The WSI classification slide is revisited to answer a question on image-only pretraining.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1094 @@
+{
+ "decks": [
+  {
+   "talk_id": "neurips2023-oral-73860",
+   "contribution": "empirical_study",
+   "archetype": "question_driven",
+   "archetype_secondary": "empirical_study",
+   "hook": "Builds a list of known ways deep networks use different features from humans, then shows these differences can be exploited as attacks.",
+   "takeaway": "Humans recognise objects with a one-octave spatial-frequency channel while 76 networks use channels 2-4 times wider, and adversarially robust networks are even wider.",
+   "topics": [
+    "spatial frequency",
+    "human-machine alignment",
+    "shape bias",
+    "adversarial robustness",
+    "psychophysics"
+   ],
+   "n_slides": 17,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk measures spatial-frequency channels in humans and networks and links them to shape bias and robustness.",
+     "summary": "Title slide with authors and NYU logo; speaker introduces the work.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 8,
+     "role": "gap",
+     "headline": "Deep networks do not use the same features as humans for object recognition.",
+     "summary": "A numbered list builds up four documented human-network differences (adversarial vulnerability, texture bias, poor OOD generalisation, dissimilar representations), each with a cited figure.",
+     "devices": [
+      "progressive_build",
+      "assertion_title",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 13,
+     "role": "gap",
+     "headline": "Differences in feature preference can be exploited to attack networks, so they must be understood and aligned.",
+     "summary": "The same list is boxed and linked to generated stimuli and an adversarial patch on a car; a cited alignment paper frames understanding feature preferences as an open problem.",
+     "devices": [
+      "progressive_build",
+      "assertion_title",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "question",
+     "headline": "Which features do humans and deep networks use to recognise objects?",
+     "summary": "A title-only question slide states the research question.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 19,
+     "role": "context",
+     "headline": "Spatial frequency is a well-motivated low-level feature with established methods for studying it.",
+     "summary": "The question is narrowed to spatial frequency, explained with coarse and fine gratings, and justified by neuroscience, its link to texture/adversarial examples, and the critical band masking method.",
+     "devices": [
+      "question_slide",
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 22,
+     "role": "context",
+     "headline": "Critical band masking finds the frequency band whose masking most impairs recognition, which is one octave wide in humans for simple objects.",
+     "summary": "Explains the critical band masking idea and prior findings on gratings, letters and faces, then states that the work applies it to humans and networks on natural images.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 28,
+     "role": "example",
+     "headline": "Noise in a central band of frequencies destroys recognition while noise elsewhere does not, which traces out the channel.",
+     "summary": "A grid of ImageNet images with noise of increasing frequency and strength is walked through column by column with red boxes, ending with the channel curve drawn over the grid.",
+     "devices": [
+      "annotated_image",
+      "moving_highlight",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 32,
+     "role": "results",
+     "headline": "Humans use a one-octave-wide channel to recognise natural images too.",
+     "summary": "Describes the MTurk experiment (14 observers, 16-way categorisation), shows the accuracy heat map and fitted channel, then states Conclusion 1.",
+     "devices": [
+      "progressive_build",
+      "chart_annotation",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 36,
+     "role": "results",
+     "headline": "Across 76 networks the channel is 2-4 times wider than the human channel.",
+     "summary": "Network channel curves for many model families are overlaid on the human channel; Conclusion 2 is stated and a frequency band where only networks fail is boxed.",
+     "devices": [
+      "keyword_color",
+      "takeaway_line",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 37,
+     "role": "question",
+     "headline": "Can the spatial-frequency channel explain the known human-network differences?",
+     "summary": "The earlier list of differences returns as a question with two items bolded for testing.",
+     "devices": [
+      "question_slide",
+      "checklist_callback"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 38,
+     "role": "setup",
+     "headline": "Shape bias is measured as the share of cue-conflict images classified by shape.",
+     "summary": "Shows cue-conflict example images used to define the shape-bias measure.",
+     "devices": []
+    },
+    {
+     "page_start": 39,
+     "page_end": 40,
+     "role": "results",
+     "headline": "Shape-biased networks have narrower channels; bandwidth explains 29% of variance in shape bias.",
+     "summary": "Scatter of shape bias against channel bandwidth for humans and networks, followed by Conclusion 3.",
+     "devices": [
+      "chart_then_claim",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 41,
+     "page_end": 41,
+     "role": "context",
+     "headline": "Adversarially trained networks have been reported as the most human-aligned so far.",
+     "summary": "A bullet list of prior findings on adversarially trained networks.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 42,
+     "page_end": 43,
+     "role": "results",
+     "headline": "Robust networks have an even wider channel, making them more sensitive to frequency-based noise.",
+     "summary": "Plot of channel bandwidth versus L2 robustness with an arrow at the most robust networks, then Conclusion 4.",
+     "devices": [
+      "chart_annotation",
+      "chart_then_claim",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 44,
+     "page_end": 47,
+     "role": "recap",
+     "headline": "Humans use a one-octave channel, networks 2-4 times wider, shape-biased networks narrower and robust networks wider.",
+     "summary": "The four conclusions build up one by one; the last state adds poster number, acknowledgements and a QR code to paper and code.",
+     "devices": [
+      "progressive_build",
+      "qr_link",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 48,
+     "page_end": 48,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "NeurIPS bumper frame with Q&A speech.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2023-oral-73861",
+   "contribution": "theory",
+   "archetype": "theory_first",
+   "hook": "Assumptions in machine learning are everywhere but often provably hard to test, which testable learning addresses.",
+   "takeaway": "Efficient universal tester-learners for halfspaces exist that certify near-optimal error and accept whenever the marginal is well behaved.",
+   "topics": [
+    "learning theory",
+    "testable learning",
+    "halfspaces",
+    "agnostic learning",
+    "distributional assumptions"
+   ],
+   "n_slides": 15,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents universal tester-learners for halfspaces.",
+     "summary": "Dark title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "gap",
+     "headline": "Distributional assumptions in learning are often provably hard to test, while worst-case analysis gives weak guarantees.",
+     "summary": "A bullet slide on assumptions in ML, their untestability and testable learning as best of both worlds.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "The talk follows a roadmap from ERM to agnostic, testable and universally testable learning of halfspaces.",
+     "summary": "Shows a halfspace learning cartoon and a roadmap of four settings.",
+     "devices": []
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "ERM is efficient for separable data but intractable with noisy labels, so distributional assumptions are needed.",
+     "summary": "Two columns contrast ERM as a linear program on separable data with its intractability in the agnostic case.",
+     "devices": [
+      "parallel_columns",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Agnostic learning assumes a well-behaved marginal such as isotropic log-concave to get near-optimal error efficiently.",
+     "summary": "Diagram of a well-behaved marginal and the localization-based algorithms with their guarantee.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "A learner cannot certify its guarantee because validation fails and the assumption itself cannot be verified.",
+     "summary": "Question-marked diagram between distributions with bullets on why certification fails.",
+     "devices": [
+      "section_tag",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "context",
+     "headline": "Testable learning requires the tester to accept the target marginal and to guarantee low error whenever it accepts.",
+     "summary": "Formal completeness and soundness conditions in two boxes, plus prior efficient tester-learners.",
+     "devices": [
+      "section_tag",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "gap",
+     "headline": "Prior testers are tailored to one target marginal via moment matching.",
+     "summary": "Asks what the tester should do when the marginal is well behaved but not the target.",
+     "devices": [
+      "section_tag",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "contributions",
+     "headline": "A universal tester-learner certifies strong guarantees with no assumptions and accepts every well-behaved marginal.",
+     "summary": "States the best-of-all-worlds goal achieved in this work.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "theory",
+     "headline": "There is an efficient universal tester-learner for halfspaces over isotropic strongly log-concave marginals with error O(opt)+eps.",
+     "summary": "Main theorem in a box with extensions to concentrated/anti-concentrated marginals, the KLS conjecture and Massart noise.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "overview",
+     "headline": "The algorithm finds a stationary point of a smooth surrogate loss, then tests marginal properties and outputs or rejects.",
+     "summary": "Three-step algorithm outline.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "method",
+     "headline": "Localization lets the tests focus on properties of the marginal in strips around the candidate halfspace.",
+     "summary": "Bullets on the localization property with a figure of regions around the candidate halfspace.",
+     "devices": []
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "method",
+     "headline": "Strip probability, weak concentration and weak anti-concentration can be tested universally, the last via a sum-of-squares program.",
+     "summary": "Bullet list of the three tested properties and how each is tested.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "recap",
+     "headline": "Universally testable learning is achievable efficiently for halfspaces using localization and low-order moment tests.",
+     "summary": "Takeaways bullet list.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "NeurIPS bumper frame with Q&A speech.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2023-oral-73862",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Opens directly with the potential outcomes setup.",
+   "takeaway": "Applying conformal prediction to pseudo-outcomes of meta-learners gives valid predictive intervals for individual treatment effects when stochastic orders hold.",
+   "topics": [
+    "causal inference",
+    "conformal prediction",
+    "treatment effects",
+    "uncertainty quantification",
+    "meta-learners"
+   ],
+   "n_slides": 14,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Conformal meta-learners give predictive inference for individual treatment effects.",
+     "summary": "Title slide with authors and Berkeley/UCSF logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Each unit has two potential outcomes, only one is observed, and treatment is not randomly assigned.",
+     "summary": "A population cartoon with red treated and blue control outcomes introduces the potential outcomes framework, the fundamental problem of causal inference and the propensity score.",
+     "devices": [
+      "running_example",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "context",
+     "headline": "The goal is predictive intervals that cover the unobserved individual treatment effect with probability 1-alpha.",
+     "summary": "Formal coverage requirement shown on the same population cartoon, ending with a predictive band.",
+     "devices": [
+      "running_example",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "overview",
+     "headline": "The method combines pseudo-outcome regression with conformal prediction.",
+     "summary": "Two concept boxes above the predictive band figure.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 10,
+     "role": "context",
+     "headline": "Meta-learners regress pseudo-outcomes that preserve conditional effects to estimate the CATE.",
+     "summary": "Builds pseudo-outcomes (IPW example) on the population cartoon and shows regression of them on X.",
+     "devices": [
+      "running_example",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 16,
+     "role": "context",
+     "headline": "Conformal prediction gives finite-sample, model-free intervals from conformity scores on a calibration set.",
+     "summary": "Explains conformal prediction and its three steps with oracle access to ITEs, ending with the oracle CP band and its coverage condition.",
+     "devices": [
+      "running_example",
+      "step_synced_diagram",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 19,
+     "role": "method",
+     "headline": "Conformal meta-learners apply conformal prediction to pseudo-outcomes instead of unobserved ITEs.",
+     "summary": "The two concepts return, then the key idea and the resulting pseudo-outcome CP band are shown.",
+     "devices": [
+      "recurring_motif",
+      "running_example",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 21,
+     "role": "method",
+     "headline": "Pseudo-outcome intervals are valid for ITEs when pseudo-outcome conformity scores stochastically dominate oracle scores.",
+     "summary": "Compares pseudo-outcome and oracle conformity scores side by side, then gives first-order stochastic dominance as the sufficient condition with PDF/CDF plots.",
+     "devices": [
+      "side_by_side",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 23,
+     "role": "method",
+     "headline": "Commonly used IPW and DR learners guarantee distribution-free stochastic orders while the X-learner does not.",
+     "summary": "A table lists meta-learners and their pseudo-outcomes, then their stochastic orders of conformity scores.",
+     "devices": [
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "recap",
+     "headline": "Conformal meta-learners give valid predictive inference with accurate point predictions.",
+     "summary": "TL;DR line over a pasted results figure.",
+     "devices": [
+      "takeaway_line",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "closing",
+     "headline": "Poster session pointer.",
+     "summary": "Poster session time with a thumbnail of the poster.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2023-oral-73863",
+   "contribution": "empirical_study",
+   "archetype": "question_driven",
+   "archetype_secondary": "empirical_study",
+   "hook": "Frames the paper as a story of predictability (scaling laws) and surprise (emergent abilities).",
+   "takeaway": "Emergent abilities can be created or removed by the researcher's choice of metric and evaluation resolution rather than by fundamental changes with scale.",
+   "topics": [
+    "large language models",
+    "emergent abilities",
+    "scaling laws",
+    "evaluation metrics"
+   ],
+   "n_slides": 27,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Are emergent abilities of LLMs a mirage?",
+     "summary": "Title slide with authors' photos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "hook",
+     "headline": "The paper is a story about predictability and surprise.",
+     "summary": "A single-phrase slide framing the talk.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Scaling laws make loss improve predictably with data, compute and parameters.",
+     "summary": "Pasted scaling-law plots from prior work.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 7,
+     "role": "context",
+     "headline": "Large language models show abilities that jump unpredictably at some scale.",
+     "summary": "GPT-3 arithmetic and a grid of emergent-ability plots from prior work.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 14,
+     "role": "question",
+     "headline": "Emergent abilities raise questions about what controls them, but is the story complete?",
+     "summary": "Definition of emergent abilities builds into a list of open questions and their policy relevance, ending with 'But is this story complete?'.",
+     "devices": [
+      "progressive_build",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 16,
+     "role": "motivating_evidence",
+     "headline": "Emergent abilities appear under harsh metrics without partial credit.",
+     "summary": "The grid of emergent-ability plots returns with the y-axis metrics boxed in red.",
+     "devices": [
+      "annotated_image",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 20,
+     "role": "motivating_evidence",
+     "headline": "Over 92% of BIG-Bench emergent abilities occur under two discontinuous metrics, so emergence may come from evaluation.",
+     "summary": "Text builds the observation, defines multiple choice grade and exact string match, and ends with an underlined claim.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 24,
+     "role": "method",
+     "headline": "Assume per-token cross-entropy falls as a power law in parameters.",
+     "summary": "Step 1 of the alternative explanation builds the power law equation and its log-log plot.",
+     "devices": [
+      "progressive_build",
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 28,
+     "role": "method",
+     "headline": "The probability of the correct token rises smoothly toward one with scale.",
+     "summary": "Step 2 derives per-token probability from cross-entropy and plots it.",
+     "devices": [
+      "progressive_build",
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 32,
+     "role": "method",
+     "headline": "A nonlinear metric like exact-match accuracy turns smooth per-token gains into apparent emergence.",
+     "summary": "Step 3A uses 5-digit addition accuracy as per-token probability to the power of length and plots the sharp curve.",
+     "devices": [
+      "progressive_build",
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 36,
+     "role": "method",
+     "headline": "A linear metric like edit distance on the same model shows smooth predictable scaling.",
+     "summary": "Counterpart with token edit distance and its smooth plot.",
+     "devices": [
+      "progressive_build",
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 39,
+     "role": "method",
+     "headline": "A discontinuous metric like multiple choice grade produces a jump at a threshold.",
+     "summary": "Step 3B defines multiple choice grade and plots its step-like curve.",
+     "devices": [
+      "progressive_build",
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 40,
+     "page_end": 41,
+     "role": "method",
+     "headline": "A continuous metric like the Brier score yields smooth scaling.",
+     "summary": "Defines the Brier score and plots its smooth curve.",
+     "devices": [
+      "progressive_build",
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 42,
+     "page_end": 43,
+     "role": "overview",
+     "headline": "The same per-token improvement looks emergent or smooth depending on the metric.",
+     "summary": "A combined figure assembles the toy model: power law, per-token probability, and four metric branches.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 44,
+     "page_end": 44,
+     "role": "recap",
+     "headline": "Some emergent abilities may be a mirage due to metric choice, low-resolution statistics and too few small models.",
+     "summary": "Numbered summary of the three factors.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 45,
+     "page_end": 45,
+     "role": "signpost",
+     "headline": "Three types of evidence test the hypothesis.",
+     "summary": "A question title introduces GPT-3 predictions, a BIG-Bench meta-analysis and induced emergence in vision networks.",
+     "devices": [
+      "question_slide",
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 46,
+     "page_end": 50,
+     "role": "results",
+     "headline": "Changing the metric from accuracy to edit distance turns GPT-3 arithmetic scaling smooth, as predicted.",
+     "summary": "Toy-model predictions for accuracy and edit distance are shown, then the same pair measured on GPT-3/3.5.",
+     "devices": [
+      "side_by_side",
+      "before_after"
+     ]
+    },
+    {
+     "page_start": 51,
+     "page_end": 53,
+     "role": "results",
+     "headline": "With more test data and a log scale, small models' accuracy is measurable and scaling becomes predictable.",
+     "summary": "Predicted accuracy on linear and log scales, then GPT-3 accuracy on a log scale.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 54,
+     "page_end": 55,
+     "role": "results",
+     "headline": "Emergent abilities on BIG-Bench appear under only a few of many metrics.",
+     "summary": "Meta-analysis plot of emergence scores per metric with an added pie chart.",
+     "devices": [
+      "chart_then_claim"
+     ]
+    },
+    {
+     "page_start": 56,
+     "page_end": 59,
+     "role": "results",
+     "headline": "A discontinuous metric induces apparent emergence even in a shallow autoencoder on vision.",
+     "summary": "Smooth reconstruction error versus parameters, then a thresholded metric that shows a sudden jump.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 60,
+     "page_end": 61,
+     "role": "recap",
+     "headline": "Emergent abilities may be created by researchers' analyses, and predicting capabilities needs scaling, data and metrics considered together.",
+     "summary": "Two takeaways build up with a disclaimer.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 62,
+     "page_end": 62,
+     "role": "closing",
+     "headline": "Thanks to collaborators and funders.",
+     "summary": "Acknowledgement list.",
+     "devices": []
+    },
+    {
+     "page_start": 63,
+     "page_end": 63,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "NeurIPS bumper frame with Q&A speech.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2023-oral-73864",
+   "contribution": "theory",
+   "archetype": "theory_first",
+   "hook": "Asks what makes practical RL work and whether linear realizability of all Q-functions suffices for sample-efficient online RL.",
+   "takeaway": "Online RL in linearly q-pi-realizable MDPs is sample-efficient because they are linear MDPs plus low-range states that can be learned and skipped.",
+   "topics": [
+    "reinforcement learning theory",
+    "linear function approximation",
+    "online rl",
+    "sample complexity"
+   ],
+   "n_slides": 13,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Online RL in linearly q-pi-realizable MDPs is as easy as in linear MDPs if you learn what to ignore.",
+     "summary": "Title slide with affiliations; the speaker states the result.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "question",
+     "headline": "Is linear realizability of all Q-pi functions sufficient for sample-efficient online RL?",
+     "summary": "Bullets motivate the assumption, pose the question in bold and answer yes with exploration as the challenge.",
+     "devices": [
+      "question_slide",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "contributions",
+     "headline": "The paper characterises q-pi-realizable versus linear MDPs and gives the first poly-sample algorithm.",
+     "summary": "Two numbered contributions build up.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "context",
+     "headline": "The problem is online RL in finite-horizon episodic MDPs with given d-dimensional features.",
+     "summary": "Notation and goal of small suboptimality, highlighted in a box.",
+     "devices": []
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "context",
+     "headline": "Linear MDPs need linear rewards and transitions, while q-pi-realizable MDPs need only linear Q-functions.",
+     "summary": "Formal definitions of the two assumptions build up.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "Linearly q-pi-realizable MDPs are exactly linear MDPs plus zero-range states.",
+     "summary": "An informal new result in a highlighted box with the definition of state range.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "insight",
+     "headline": "Skipping low-range states turns a q-pi-realizable MDP into a linear one.",
+     "summary": "A toy MDP with two zero-range states is shown before and after skipping them.",
+     "devices": [
+      "toy_example",
+      "before_after"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "theory",
+     "headline": "Nice functions bounded by a multiple of state range satisfy the linear transition condition.",
+     "summary": "Lemma in a box, compared to the linear MDP transition condition.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 13,
+     "role": "theory",
+     "headline": "Mixing good and bad actions yields policy pairs whose Q-differences realise any nice function.",
+     "summary": "Proof idea builds with a branching diagram and equations.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 15,
+     "role": "method",
+     "headline": "Skipping low-range states gives a linear MDP solvable by Eleanor, but low-range states are hard to identify.",
+     "summary": "The toy MDP reduction returns with numbered proof steps and a red complication line.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 18,
+     "role": "method",
+     "headline": "SkippyEleanor runs optimistic skippy policies while learning which states to skip.",
+     "summary": "Eleanor is recalled, then modified into SkippyEleanor with the new guess of low-range states.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "theory",
+     "headline": "SkippyEleanor finds an eps-optimal policy with polynomially many samples.",
+     "summary": "Main theorem in a box and a table placing this work among results for linear and q-pi-realizable MDPs.",
+     "devices": [
+      "boxed_formula",
+      "field_map"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "NeurIPS bumper frame with Q&A speech.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2023-oral-73865",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Contrasts GPT-3 and ChatGPT to ask why RL matters for language models.",
+   "takeaway": "DPO removes the RL loop from RLHF by fitting the policy directly to preferences with a classification loss that optimises the same objective.",
+   "topics": [
+    "large language models",
+    "rlhf",
+    "preference learning",
+    "alignment"
+   ],
+   "n_slides": 18,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Direct Preference Optimization: your language model is secretly a reward model.",
+     "summary": "Title slide with author photos and lab logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "hook",
+     "headline": "RL from human feedback is what turned GPT-3 into ChatGPT.",
+     "summary": "GPT-3 (2020) and ChatGPT (2022) with an arrow labelled RL from human feedback.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 5,
+     "role": "context",
+     "headline": "RLHF fits a reward model to human preferences, then optimises a policy against it.",
+     "summary": "The RLHF pipeline diagram builds in two steps.",
+     "devices": [
+      "progressive_build",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "context",
+     "headline": "The reward model is trained with a Bradley-Terry classification loss on preference pairs.",
+     "summary": "Defines the preference dataset and the reward-model loss.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 12,
+     "role": "context",
+     "headline": "The policy maximises learned reward under a KL penalty to the reference model.",
+     "summary": "The KL-regularised objective builds with labels on each term.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "gap",
+     "headline": "The RLHF PPO pipeline is complicated.",
+     "summary": "A pasted diagram of the PPO pipeline under the title 'RLHF: It's complicated!'.",
+     "devices": [
+      "assertion_title",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "signpost",
+     "headline": "Section divider for Direct Preference Optimization.",
+     "summary": "Title-only divider.",
+     "devices": []
+    },
+    {
+     "page_start": 15,
+     "page_end": 20,
+     "role": "method",
+     "headline": "Every policy is optimal for an induced reward, so the policy can be fit directly to preference data, except the partition function is intractable.",
+     "summary": "The closed-form optimal policy is inverted into a reward in terms of the policy, the key idea is stated, and the intractable log Z is annotated.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 25,
+     "role": "method",
+     "headline": "The partition function cancels in reward differences, giving the DPO classification loss.",
+     "summary": "The Bradley-Terry loss is greyed while the induced reward difference is built with underbraces, ending in the boxed DPO loss.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim",
+      "equation_annotation",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 27,
+     "role": "overview",
+     "headline": "DPO keeps reward fitting but with a policy parameterisation, so the RL step disappears.",
+     "summary": "The RLHF pipeline diagram returns and step 2 is crossed out: RLHF without the RL.",
+     "devices": [
+      "diagram_morph",
+      "recurring_motif",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 32,
+     "role": "method",
+     "headline": "The DPO gradient raises chosen and lowers rejected log-probabilities, weighted by how wrong the implicit reward is.",
+     "summary": "The loss is recalled and its gradient built up with colour-coded terms.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 33,
+     "role": "signpost",
+     "headline": "Section divider for experiments with implementation links.",
+     "summary": "Experiments divider with GitHub and HuggingFace links.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 37,
+     "role": "results",
+     "headline": "DPO gives the best reward-KL trade-off on IMDb sentiment generation.",
+     "summary": "Scatter of reward versus KL for DPO and baselines with callouts added one by one.",
+     "devices": [
+      "chart_annotation",
+      "chart_then_claim",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 41,
+     "role": "results",
+     "headline": "DPO matches or beats PPO on summarisation and dialogue while being simpler and cheaper.",
+     "summary": "Win-rate bar charts for summarisation and dialogue, then a bottom takeaway.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 42,
+     "page_end": 42,
+     "role": "results",
+     "headline": "DPO policies generalise out of distribution as well as PPO.",
+     "summary": "Bar chart of win rates on TL;DR and CNN/DailyMail with a takeaway.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 43,
+     "page_end": 43,
+     "role": "results",
+     "headline": "Strong open models trained by the community use DPO.",
+     "summary": "Logos and images of Zephyr, Mixtral, Tulu v2 and other DPO-trained models.",
+     "devices": []
+    },
+    {
+     "page_start": 44,
+     "page_end": 48,
+     "role": "recap",
+     "headline": "DPO removes the RL loop, is simple and cheap, is principled, and is widely adopted.",
+     "summary": "Takeaways build one item per click, ending with poster details and QR codes.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 49,
+     "page_end": 49,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "NeurIPS bumper frame with Q&A speech.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

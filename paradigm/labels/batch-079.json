@@ -1,0 +1,1266 @@
+{
+ "decks": [
+  {
+   "talk_id": "iclr2023-oral-12591",
+   "contribution": "method",
+   "archetype": "contribution_walkthrough",
+   "archetype_secondary": "paper_order",
+   "hook": "A video teaser of novel-view synthesis from a sculpted point cloud, claiming better quality than NeRF at 100x rendering speed.",
+   "takeaway": "Sculpting an MVS point cloud (pruning outliers, adding points where rendering error is high) plus an SH shader and point dropout lets point-based rendering reach NeRF-level quality while being 100x faster.",
+   "topics": [
+    "novel view synthesis",
+    "point-based rendering",
+    "neural rendering",
+    "3d reconstruction"
+   ],
+   "n_slides": 28,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "View Synthesis with Sculpted Neural Points by Zuo and Deng.",
+     "summary": "Title slide with authors and Princeton logo.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "hook",
+     "headline": "Point-based view synthesis renders novel views with better quality than NeRF and 100x faster.",
+     "summary": "A video clip introduces the novel view synthesis task and the explicit point-cloud approach versus NeRF.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Point-based rendering is fast, has an MVS geometric prior and supports editing, but its quality is low.",
+     "summary": "A bulleted build lists advantages with check marks, then the low-quality drawback with a cross, ending with the question of how to match NeRF quality.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 11,
+     "role": "overview",
+     "headline": "The pipeline builds a featurized point cloud from MVS and renders it through a differentiable rasterizer and a U-Net.",
+     "summary": "Video clips and a pipeline diagram built stage by stage: MVS point extraction, learnable per-point features, soft rasterizer to a 2D feature map, U-Net to RGB.",
+     "devices": [
+      "progressive_build",
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "gap",
+     "headline": "Rendering the raw MVS point cloud directly produces visual artifacts from outliers and holes.",
+     "summary": "A video clip shows artifacts produced when the raw point cloud is used.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 19,
+     "role": "method",
+     "headline": "Point pruning removes points floating in free space by checking projected depth against predicted depth in neighboring views.",
+     "summary": "The sculpting stage is highlighted in the pipeline, then an epipolar diagram and a depth-line animation show which candidate points are kept or removed.",
+     "devices": [
+      "zoom_inset",
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 28,
+     "role": "method",
+     "headline": "Point adding uses rendering-error maps to propose candidate points along camera rays and keeps those that pass a visibility check.",
+     "summary": "A two-stage diagram is built: stage I renders and thresholds an error map, stage II samples candidate points along rays, discards floaters and keeps the closest few.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "qualitative",
+     "headline": "Point sculpting yields better cross-view consistency.",
+     "summary": "A video clip shows rendering results after sculpting.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "signpost",
+     "headline": "Section 3: Improved Rendering Pipeline.",
+     "summary": "Section divider slide.",
+     "devices": []
+    },
+    {
+     "page_start": 31,
+     "page_end": 35,
+     "role": "method",
+     "headline": "A spherical-harmonics shading layer turns per-point feature matrices into view-dependent features.",
+     "summary": "A diagram builds up a 32x9 feature matrix per point, evaluates nine SH basis functions at the view direction, and forms a weighted sum per row.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 37,
+     "role": "qualitative",
+     "headline": "The SH shading layer captures highly view-dependent effects.",
+     "summary": "Video clips rendered with fixed camera while varying the virtual view direction.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 43,
+     "role": "method",
+     "headline": "Point dropout randomly downsamples the cloud during training and averages multiple downsampled renders at inference to curb overfitting.",
+     "summary": "Motivation line on overfitting, then training-phase and inference-phase diagrams are built click by click.",
+     "devices": [
+      "progressive_build",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 44,
+     "page_end": 44,
+     "role": "signpost",
+     "headline": "Section 4: Scene Editing.",
+     "summary": "Section divider slide.",
+     "devices": []
+    },
+    {
+     "page_start": 45,
+     "page_end": 45,
+     "role": "extension",
+     "headline": "The explicit point representation naturally supports scene composition, deformation and erasing.",
+     "summary": "A video clip shows editing operations on rendered scenes.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 46,
+     "page_end": 46,
+     "role": "signpost",
+     "headline": "Section 5: Experiment Results.",
+     "summary": "Section divider slide.",
+     "devices": []
+    },
+    {
+     "page_start": 47,
+     "page_end": 49,
+     "role": "qualitative",
+     "headline": "The method renders sharper details and less flickering than NeRF and prior point-based methods across four datasets.",
+     "summary": "Comparison video clips on DTU, LLFF, NeRF-synthetic and Tanks and Temples against NeRF, NPBG and Point-NeRF.",
+     "devices": [
+      "fullscreen_video",
+      "video_grid"
+     ]
+    },
+    {
+     "page_start": 50,
+     "page_end": 50,
+     "role": "recap",
+     "headline": "The paper delivers a 100x-faster point-based view synthesis method, point sculpting, and an improved SH/dropout rendering pipeline.",
+     "summary": "Bulleted conclusions slide.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 51,
+     "page_end": 51,
+     "role": "closing",
+     "headline": "Thank you; poster #37 and code on GitHub.",
+     "summary": "Thanks slide with poster time, GitHub link and QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 52,
+     "page_end": 52,
+     "role": "non_content",
+     "headline": "ICLR bumper.",
+     "summary": "Venue logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12592",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Why learn algorithms with neural networks: strong generalisation, broader applicability and good priors for prediction tasks.",
+   "takeaway": "Training a neural algorithmic reasoner on a primal problem and its dual jointly (max-flow and min-cut) captures strong duality and yields better solutions and better downstream graph learning.",
+   "topics": [
+    "neural algorithmic reasoning",
+    "graph neural networks",
+    "primal-dual",
+    "max flow"
+   ],
+   "n_slides": 12,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Dual Algorithmic Reasoning by Numeroso, Bacciu and Veličković.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Learning algorithms with neural networks promises out-of-distribution generalisation, wider applicability and useful priors.",
+     "summary": "Three bullets with icons explain the motivation for neural algorithmic reasoning.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Neural algorithmic reasoners use an encode-process-decode architecture trained with step-wise supervision on algorithm trajectories.",
+     "summary": "Diagram of encoder, processor and decoder, then the step-wise supervision on intermediate states is added.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "insight",
+     "headline": "Many algorithmic problems reduce to linear programs, so a problem can be learned together with its dual.",
+     "summary": "Bullets with primal and dual LP formulas and the remark that the dual perspective can be easier.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "method",
+     "headline": "A shared processor with primal and dual decoders learns both problems and their duality gap jointly.",
+     "summary": "Architecture diagram with two decoders outputting primal and dual objectives, then an annotation of the duality gap.",
+     "devices": [
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "Max-flow and min-cut are learned via Ford-Fulkerson, jointly or sequentially, exploiting strong duality.",
+     "summary": "Bullets on the max-flow/min-cut theorem with flow and cut graph illustrations.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 12,
+     "role": "results",
+     "headline": "Learning min-cut jointly with max-flow improves flow prediction and yields solutions close to optimal.",
+     "summary": "Quantitative and qualitative tables on 2-community and bipartite graphs, with boxes and arrows moving across the rows and cells being discussed.",
+     "devices": [
+      "moving_highlight",
+      "table_highlight",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "setup",
+     "headline": "The brain-vessel graph benchmark tests edge classification on graphs 180,000x larger without access to capacities.",
+     "summary": "Bullets on the VesselGraph task and a figure from the benchmark paper.",
+     "devices": [
+      "paper_figure_paste",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 15,
+     "role": "results",
+     "headline": "Pre-trained dual reasoners give a representational advantage over state-of-the-art baselines on brain-vessel classification.",
+     "summary": "Results table, then the DAR row is boxed.",
+     "devices": [
+      "table_highlight",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "recap",
+     "headline": "DAR gives qualitatively better results, captures strong duality and scales to SOTA; weak duality is future work.",
+     "summary": "Bulleted conclusions and take-away messages.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "closing",
+     "headline": "Thanks for your attention; see you at poster #39.",
+     "summary": "Thanks slide with author photos and QR codes.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "non_content",
+     "headline": "ICLR bumper.",
+     "summary": "Venue logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12593",
+   "contribution": "theory",
+   "archetype": "question_driven",
+   "archetype_secondary": "theory_first",
+   "hook": "Momentum is known to help SGD generalise, but no theory explains why; a CIFAR-10 plot shows higher beta gives less variance and more accuracy.",
+   "takeaway": "Heavy-ball momentum (GD+M and SGD+M) follows an O(h^2)-close modified flow whose implicit gradient regularizer is stronger by (1+beta)/(1-beta), explaining flatter minima, better accuracy and lower variance.",
+   "topics": [
+    "optimization",
+    "implicit regularization",
+    "momentum",
+    "sgd",
+    "generalization"
+   ],
+   "n_slides": 15,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Implicit regularization in heavy-ball momentum accelerated SGD.",
+     "summary": "Title slide with authors, affiliations and date.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "gap",
+     "headline": "There is no theoretical answer for how momentum helps generalisation in deep networks.",
+     "summary": "Background bullets: momentum outperforms SGD empirically and its convergence is understood, but its generalisation benefit is not.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "motivating_evidence",
+     "headline": "On CIFAR-10, higher momentum beta gives less test-accuracy variance and higher accuracy.",
+     "summary": "Training curves for several beta values with annotations marking low-beta high variance and better generalisation.",
+     "devices": [
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 6,
+     "role": "context",
+     "headline": "Larger learning rates improve accuracy via implicit gradient regularization, and higher beta reduces variance and raises accuracy.",
+     "summary": "Bullets on prevalent observations built one by one, ending with the contribution line: study why generalisation improves with beta.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 9,
+     "role": "context",
+     "headline": "Gradient descent tracks a modified flow that adds an implicit gradient-norm regularizer (IGR).",
+     "summary": "Contour diagram building GD iterates, gradient flow and the O(h^2)-close modified flow with the IGR term underbraced.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "question",
+     "headline": "Can the heavy-ball momentum trajectory be studied with a modified continuous flow?",
+     "summary": "Single question slide.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 13,
+     "role": "theory",
+     "headline": "Heavy-ball GD+M is globally O(h^2) close to a modified flow containing a momentum IGR term.",
+     "summary": "Equations built in sequence: update rule, O(h)-close ODE, then the O(h^2)-closer ODE with IGR-M underbraced.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 16,
+     "role": "method",
+     "headline": "Compared with GD, momentum scales the force by 1/(1-beta) and the regularizer by (1+beta)/(1-beta), giving faster convergence and better generalisation.",
+     "summary": "A two-panel comparison of GD and GD+M modified flows with force and IGR terms boxed in colour and arrows labelled faster convergence and better generalisation.",
+     "devices": [
+      "side_by_side",
+      "equation_annotation",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 20,
+     "role": "context",
+     "headline": "The IGR penalises sharpness, and flatter minima are known to generalise better.",
+     "summary": "Bullets build the chain gradient norm, sharpness, flatter minima, better generalisation, with loss-landscape images.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 22,
+     "role": "results",
+     "headline": "On a two-parameter toy problem, larger beta converges to flatter minima.",
+     "summary": "Trajectories of GD and GD+M with different beta on a 2D loss heatmap with a closing verdict line.",
+     "devices": [
+      "toy_example",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "question",
+     "headline": "How does implicit regularization change in SGD with momentum?",
+     "summary": "Single question slide.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 25,
+     "role": "theory",
+     "headline": "SGD+M is O(h^2) close to a modified loss trajectory whose force and regularizer depend on weighted historical gradients.",
+     "summary": "Equations for SGD+M updates and the modified flow with force, IGR and historical gradients underbraced.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 29,
+     "role": "method",
+     "headline": "GD, GD+M, SGD and SGD+M modified flows form one family obtained by setting beta to zero or replacing mini-batch with full-batch loss.",
+     "summary": "A 2x2 grid of modified flows is filled in click by click with arrows labelled by the substitutions.",
+     "devices": [
+      "progressive_build",
+      "diagram_morph",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 32,
+     "role": "analysis",
+     "headline": "The theory explains both observations: momentum reduces variance via averaged gradients and strengthens regularization in expectation.",
+     "summary": "Remarks slide reusing the opening CIFAR-10 plot while observations and their explanations are added.",
+     "devices": [
+      "bookend",
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 33,
+     "role": "non_content",
+     "headline": "ICLR bumper.",
+     "summary": "Venue logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12594",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "archetype_secondary": "problem_gap_fix",
+   "hook": "Few-shot semi-supervised tabular learning matters in practice (credit risk, COVID-19 patients) where labels are scarce but unlabeled tables abound.",
+   "takeaway": "Self-generating meta-learning tasks from unlabeled tables by treating randomly chosen columns as pseudo-labels lets a prototypical network excel at few-shot tabular classification.",
+   "topics": [
+    "tabular learning",
+    "few-shot learning",
+    "meta-learning",
+    "semi-supervised learning"
+   ],
+   "n_slides": 17,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "STUNT: Few-shot tabular learning with self-generated tasks from unlabeled tables.",
+     "summary": "Title slide with authors, KAIST and LG AI Research logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Few-shot semi-supervised tabular learning is crucial in applications such as credit risk and new diseases.",
+     "summary": "Bullets on applications, a one-line preview of STUNT, a COVID image and an example patient table.",
+     "devices": [
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Semi- and self-supervised methods that work for images and language bring no meaningful gain over kNN on tabular data.",
+     "summary": "Bullets and a results table comparing supervised and self-supervised methods on tabular datasets.",
+     "devices": [
+      "keyword_color",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "motivating_evidence",
+     "headline": "Unsupervised meta-learning (CACTUs) outperforms self-supervised methods for few-shot tabular learning.",
+     "summary": "Bullets and a table showing CACTUs ahead of SubTab and VIME.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "insight",
+     "headline": "A table's own column feature can serve as a substitute target, generating diverse tasks from unlabeled data.",
+     "summary": "A question line on how to generate tasks, then the idea with an example where blood sugar substitutes for the diabetes label.",
+     "devices": [
+      "question_slide",
+      "running_example",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "overview",
+     "headline": "STUNT generates pseudo-labels by k-means over random column subsets, meta-learns on them and uses the unlabeled set for pseudo-validation.",
+     "summary": "Bulleted framework description with a three-step schematic: select columns, run k-means, self-generated task.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 10,
+     "role": "method",
+     "headline": "Tasks are generated by selecting random columns, perturbing them and clustering them into pseudo-labels.",
+     "summary": "The running patient table is updated click by click: column selection, value replacement, k-means pseudo-labels, final task, with 'Why?' notes.",
+     "devices": [
+      "progressive_build",
+      "running_example",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 14,
+     "role": "method",
+     "headline": "A prototypical network is meta-trained on the generated tasks with support/query splits and a cross-entropy loss.",
+     "summary": "Why ProtoNet is chosen, then the task table split into S and Q, the classifier formula and the loss are added.",
+     "devices": [
+      "progressive_build",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "method",
+     "headline": "At adaptation, the few labeled samples form class prototypes in the learned embedding.",
+     "summary": "Diagram of labeled rows mapped to positive and negative prototypes.",
+     "devices": [
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "results",
+     "headline": "STUNT is effective for 1-shot classification against supervised, semi-, self-supervised and meta-learning baselines.",
+     "summary": "Large results table across datasets, with check marks for methods using labeled validation.",
+     "devices": [
+      "assertion_title",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "results",
+     "headline": "STUNT is effective for 5-shot classification.",
+     "summary": "Results table for the 5-shot setting.",
+     "devices": [
+      "assertion_title",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "results",
+     "headline": "STUNT adapts to multiple tasks at test time without further training.",
+     "summary": "Table of multi-task results on the emotions dataset.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "analysis",
+     "headline": "Pseudo-validation accuracy correlates with test accuracy, making it usable for hyperparameter search and early stopping.",
+     "summary": "Scatter plots of pseudo-validation vs test accuracy and a table comparing last vs early-stopped models.",
+     "devices": [
+      "assertion_title",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "extension",
+     "headline": "Replacing ProtoNet with kNN regression extends STUNT to few-shot tabular regression with competitive MSE.",
+     "summary": "Question and idea lines with a regression results table.",
+     "devices": [
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "recap",
+     "headline": "STUNT is a simple, effective framework for few-shot tabular learning via self-generated tasks.",
+     "summary": "Summary bullets numbering the findings with domain illustrations.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "non_content",
+     "headline": "ICLR bumper.",
+     "summary": "Venue logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12595",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "GNNs were expected to solve link prediction but lag behind simple triangle-counting heuristics.",
+   "takeaway": "Subgraph sketches (MinHash and HyperLogLog) give node features that let message passing count triangles and separate automorphic nodes without edge-conditioned labelling, so ELPH/BUDDY beat SEAL at a fraction of the cost.",
+   "topics": [
+    "graph neural networks",
+    "link prediction",
+    "sketching",
+    "scalability"
+   ],
+   "n_slides": 22,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Graph Neural Networks for Link Prediction with Subgraph Sketching.",
+     "summary": "Title slide with authors and Twitter handles.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "signpost",
+     "headline": "Problems with GNNs for link prediction.",
+     "summary": "Section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Classic GNNs are not clearly better than simple heuristics on OGB link prediction.",
+     "summary": "Table comparing SAGE and GCN with Adamic-Adar and common neighbours.",
+     "devices": [
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Simple link heuristics are weighted counts of triangles through the two endpoints.",
+     "summary": "Bullets defining CN, AA and RA with an annotated triangle graph.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Message-passing GNNs cannot count triangles.",
+     "summary": "Two WL-equivalent graphs with different triangle counts.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 8,
+     "role": "gap",
+     "headline": "Automorphic nodes receive identical representations, so link probability is blind to graph distance.",
+     "summary": "A graph where nodes 2 and 4 share an orbit, with dotted candidate edges added to show equal probabilities.",
+     "devices": [
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "signpost",
+     "headline": "Fixing GNNs for link prediction.",
+     "summary": "Section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "context",
+     "headline": "Labelling nodes by distance to the target edge lets a GNN count triangles and separate automorphic nodes.",
+     "summary": "Graph with distance labels for the target link, then emphasis that every edge has different node features.",
+     "devices": [
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "gap",
+     "headline": "Edge-conditioned node features force relabelling for every edge, destroying scalability.",
+     "summary": "Two labelled graphs for different target edges and bullets on no scalability and subgraph limits.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "insight",
+     "headline": "Augment nodes with features not conditioned on edges that still count triangles and distinguish automorphic nodes.",
+     "summary": "A text-only main-idea slide.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "signpost",
+     "headline": "Subgraph Sketching.",
+     "summary": "Section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "method",
+     "headline": "MinHash signatures estimate Jaccard similarity and merge unions by element-wise min.",
+     "summary": "Bullets with a set diagram and signature illustration.",
+     "devices": []
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "method",
+     "headline": "HyperLogLog sketches estimate set cardinality and merge unions by element-wise max; together they estimate intersections.",
+     "summary": "Bullets with a hash-register table.",
+     "devices": []
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "signpost",
+     "headline": "GNNs with subgraph sketching.",
+     "summary": "Section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 18,
+     "page_end": 19,
+     "role": "method",
+     "headline": "Subgraph feature counts are estimated from MinHash and HyperLogLog intersections of d-hop neighbourhoods.",
+     "summary": "Venn-style neighbourhood diagram with definitions, then the estimation formula is added.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "method",
+     "headline": "ELPH propagates MinHash, HLL and node features by message passing with min, max and mean aggregation.",
+     "summary": "Message-passing diagram with sketch icons per node and update equations.",
+     "devices": []
+    },
+    {
+     "page_start": 21,
+     "page_end": 22,
+     "role": "method",
+     "headline": "Sketch-based node features let ELPH count triangles and distinguish automorphic nodes, making it strictly more expressive than MPNNs.",
+     "summary": "The earlier triangle and automorphic-node graphs return overlaid with neighbourhood sketches.",
+     "devices": [
+      "recurring_motif",
+      "checklist_callback"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "method",
+     "headline": "BUDDY scales ELPH by precomputing hashes and diffused features so no subgraphs are needed.",
+     "summary": "Bullets and diagram on preprocessing and an MLP predictor.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "results",
+     "headline": "ELPH and BUDDY outperform baselines on 5 of 7 datasets and BUDDY runs orders of magnitude faster than SEAL.",
+     "summary": "Bullets beside a results table and a runtime table.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "closing",
+     "headline": "Questions; poster #24 with emails and Twitter handles.",
+     "summary": "Contact slide.",
+     "devices": []
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "non_content",
+     "headline": "ICLR bumper.",
+     "summary": "Venue logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12597",
+   "contribution": "theory",
+   "contribution_secondary": "empirical_study",
+   "archetype": "question_driven",
+   "hook": "Few-shot prompting examples (translation, sentiment, a made-up puzzle) raise the question of how a frozen language model learns in context.",
+   "takeaway": "Transformers can provably implement gradient descent and ridge regression in their activations, and trained transformers' in-context learning matches least squares, ridge or Bayes-optimal predictors depending on data noise and model size.",
+   "topics": [
+    "in-context learning",
+    "transformers",
+    "linear regression",
+    "language models"
+   ],
+   "n_slides": 37,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 2,
+     "role": "title",
+     "headline": "What learning algorithm is in-context learning? Investigations with linear models.",
+     "summary": "Title slide followed by a collaborators slide with photos and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "signpost",
+     "headline": "What is in-context learning?",
+     "summary": "Full-colour section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "context",
+     "headline": "A language model is a probability distribution over word sequences, factored autoregressively by a transformer decoder.",
+     "summary": "Quote box with the LM definition, then the autoregressive factorisation is added.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "context",
+     "headline": "Large language models now pass many simulated exams.",
+     "summary": "A GPT-4 exam results table.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 10,
+     "role": "context",
+     "headline": "Frozen LMs perform in-context learning from few-shot prompts across translation, sentiment and novel puzzles.",
+     "summary": "A prompt box is reused with the answer highlighted, then swapped for sentiment and an invented symbol puzzle.",
+     "devices": [
+      "running_example",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "question",
+     "headline": "Two hypotheses: prompting as task specification versus prompting as learning novel functions.",
+     "summary": "Two slides, each stating one hypothesis in a quote box.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "signpost",
+     "headline": "Roadmap: what is ICL, how can a transformer learn in context, how does it.",
+     "summary": "Three-column roadmap with the first column highlighted.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "question",
+     "headline": "Do transformer LM parameterizations exist that can in-context learn new functions from a large class?",
+     "summary": "A slide titled The Question with the question boxed.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 17,
+     "role": "context",
+     "headline": "In-context learning can be posed in vector space as a fixed transformer decoder minimizing expected error over examples.",
+     "summary": "Diagram of input vectors and targets through a transformer decoder, then the optimisation question is added.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 19,
+     "role": "context",
+     "headline": "With linear functions, gradient descent is a known learner that solves the in-context task.",
+     "summary": "The setup diagram with linear function definitions, then the GD update.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 21,
+     "role": "theory",
+     "headline": "A transformer can implement one step of gradient descent or a ridge-regression update with a constant number of layers.",
+     "summary": "Claim box, then two informal theorems are added.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 28,
+     "role": "method",
+     "headline": "Move, affine and dot-product operators are each implementable by a transformer layer and compose into a GD step.",
+     "summary": "Proof sketch alternating between the GD update with the current term highlighted and diagrams of each primitive operator implemented by attention or MLP.",
+     "devices": [
+      "step_synced_diagram",
+      "keyword_color",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 30,
+     "role": "method",
+     "headline": "A transformer layer can be expressed as a single RAW operator, as also used in looped transformers.",
+     "summary": "Operator formula blurred with a check-the-paper overlay, then a related paper's abstract.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 32,
+     "role": "signpost",
+     "headline": "Roadmap advances to: how does a transformer learn in context?",
+     "summary": "Roadmap with the second column filled in, then a full-colour section divider.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 34,
+     "role": "question",
+     "headline": "Do trained transformers really learn in context using classical algorithms, and do all transformers converge to the same algorithm?",
+     "summary": "Questions listed one at a time.",
+     "devices": [
+      "progressive_build",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 36,
+     "role": "setup",
+     "headline": "Transformers are trained on linear regression sequences and compared with textbook algorithms by squared prediction difference.",
+     "summary": "Training setup diagram, then the SPD metric boxed.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 40,
+     "role": "results",
+     "headline": "Transformer ICL follows the min-norm least-squares solution in the underdetermined regime.",
+     "summary": "SPD plot with kNN, GD, ridge and least-squares curves added one family at a time, ending with a verdict line.",
+     "devices": [
+      "progressive_build",
+      "chart_annotation",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 41,
+     "page_end": 42,
+     "role": "setup",
+     "headline": "With Gaussian noise and priors, the MAP solution of linear regression is ridge with parameter sigma^2/tau^2.",
+     "summary": "Side-by-side noiseless vs noisy data definitions, then the corresponding MAP solutions.",
+     "devices": [
+      "side_by_side",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 43,
+     "page_end": 43,
+     "role": "results",
+     "headline": "In noisy regression, ICL acts like the Bayes predictor: the closest ridge solution is the MAP.",
+     "summary": "Heatmap of inverse SPD across noise ratios with a verdict line.",
+     "devices": [
+      "assertion_title",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 44,
+     "page_end": 44,
+     "role": "results",
+     "headline": "Model capacity affects the learned algorithm, with phase transitions from GD to ridge to least squares as size grows.",
+     "summary": "SPD vs depth and hidden size plots with shaded regimes and a verdict line.",
+     "devices": [
+      "assertion_title",
+      "takeaway_line",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 45,
+     "page_end": 45,
+     "role": "recap",
+     "headline": "ICL can be real learning; transformers can implement SGD and ridge, and trained ones match least squares or Bayes predictors depending on size and noise.",
+     "summary": "Summary in the three roadmap columns.",
+     "devices": [
+      "agenda_progress",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 46,
+     "page_end": 46,
+     "role": "non_content",
+     "headline": "ICLR bumper.",
+     "summary": "Venue logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12598",
+   "contribution": "empirical_study",
+   "contribution_secondary": "theory",
+   "archetype": "diagnosis_then_fix",
+   "hook": "Pre-training plus adaptation has replaced supervised learning, shown through the history of foundation models.",
+   "takeaway": "Contrastive pre-training on more diverse data improves universality but reduces label efficiency on a given task, because it up-weights shared over task-specific features; contrastive regularization during fine-tuning mitigates this.",
+   "topics": [
+    "contrastive learning",
+    "representation learning",
+    "foundation models",
+    "self-supervised learning"
+   ],
+   "n_slides": 10,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The trade-off between universality and label efficiency of representations from contrastive learning.",
+     "summary": "Title slide with a campus photo, authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Deep learning has shifted from supervised learning to pre-training plus adaptation.",
+     "summary": "Paradigm diagram, then a timeline of pre-trained models and highlighted examples (BERT, SimCLR, CLIP, GPT-4).",
+     "devices": [
+      "progressive_build",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Contrastive learning pulls together augmentations of the same image without labels.",
+     "summary": "SimCLR diagram, loss formula and augmentation examples.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 9,
+     "role": "gap",
+     "headline": "Foundation models aim for both universality and label efficiency, but a trade-off exists for contrastive learning.",
+     "summary": "Universality and few-shot figures, then the question whether both can be gained, then the answer with a small trade-off plot.",
+     "devices": [
+      "progressive_build",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "motivating_evidence",
+     "headline": "Adding more diverse pre-training data raises average accuracy over tasks but lowers accuracy on the target task.",
+     "summary": "Dual-axis plots for MoCo on CIFAR-10 and for MoCo v3 and SimSiam on ImageNet-Bird.",
+     "devices": [
+      "chart_annotation",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 13,
+     "role": "theory",
+     "headline": "In a linear data model, pre-training on a mixture of tasks up-weights shared features by O(sqrt(T)) and is O(sqrt(T)) worse on a single task.",
+     "summary": "Feature-block diagram of shared, private and irrelevant features per task, with bullets comparing pre-training on task 1 vs on all tasks.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "method",
+     "headline": "Contrastive regularization during fine-tuning improves label efficiency across modalities.",
+     "summary": "Regularized loss formula, SimCSE and CLIP diagrams, and a small results table.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "recap",
+     "headline": "Take-home: more diverse pre-training data trades target-task label efficiency for universality.",
+     "summary": "The trade-off plot repeated with thanks and poster number.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "non_content",
+     "headline": "ICLR bumper.",
+     "summary": "Venue logo frame.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

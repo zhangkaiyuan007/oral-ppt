@@ -1,0 +1,1033 @@
+{
+ "decks": [
+  {
+   "talk_id": "icml2026-oral-71194",
+   "contribution": "theory",
+   "archetype": "theory_first",
+   "hook": "Opens directly on the problem setup (algorithm vs. neural network) and builds the expressivity/learnability questions up to the informal main message.",
+   "takeaway": "With an appropriate Lipschitz regularizer, MPNNs provably learn a broad class of algorithms and generalize them to arbitrary graphs, by turning generalization into interpolation over a compact space of computation trees.",
+   "topics": [
+    "graph neural networks",
+    "algorithmic reasoning",
+    "learning theory",
+    "size generalization",
+    "message passing"
+   ],
+   "n_slides": 13,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents which algorithms message passing neural networks can provably learn.",
+     "summary": "Title and author slide; speaker introduces the joint work and points to the poster.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 8,
+     "role": "contributions",
+     "headline": "For broad classes of algorithms, appropriately chosen MPNNs trained on finite data provably learn the algorithm when the regularized loss is small.",
+     "summary": "A problem-setup slide is built click by click: algorithm vs. network, the expressivity and learnability questions, a split of learnability into optimization and generalization, the focus of the work, and finally the informal main message box.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 11,
+     "role": "context",
+     "headline": "Learning algorithms matters for interpretability and for giving networks algorithmic guarantees such as size generalization.",
+     "summary": "A 'Why?' slide is built up with two reasons: algorithms as probes of what networks learn, and combining NN flexibility with algorithmic guarantees.",
+     "devices": [
+      "question_slide",
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 16,
+     "role": "context",
+     "headline": "The setting consists of a graph input space, a target algorithm, a parameterized model class, labelled finite training data and an empirical loss.",
+     "summary": "Notation slide built one line per click with small icons, ending with the empirical mean-absolute-error loss.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "context",
+     "headline": "MPNNs update each node feature by aggregating messages from its neighbours.",
+     "summary": "Short primer on message passing with a coloured example graph.",
+     "devices": []
+    },
+    {
+     "page_start": 18,
+     "page_end": 19,
+     "role": "insight",
+     "headline": "The main technique turns generalization to all graphs into interpolation over a compact space of computation trees.",
+     "summary": "A boxed 'main technique' statement, then two bullets announcing the plan: regularization for interpolation, then application to graphs.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 21,
+     "role": "theory",
+     "headline": "If hypotheses and target are Lipschitz on a compact input space, small regularized loss on a suitable finite dataset bounds the test error uniformly.",
+     "summary": "Informal Theorem 2 in a box, then the ReLU-wrapped Lipschitz-budget regularizer is added.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 24,
+     "role": "example",
+     "headline": "On the unit interval, small regularized loss plus a cover of training points forces the learned function to stay close to the target everywhere.",
+     "summary": "A 1D toy plot of the target and training points; the learned function is overlaid, then the epsilon-cover intervals are shaded.",
+     "devices": [
+      "toy_example",
+      "progressive_build",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 27,
+     "role": "theory",
+     "headline": "For mean, max, min and normalized-sum MPNNs there exist metrics making the space of graphs compact and the hypothesis classes Lipschitz.",
+     "summary": "Bullets state the key obstacle (graphs of arbitrary size are not compact) and the approach, then informal Theorem 3 appears.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 30,
+     "role": "example",
+     "headline": "Unrolling small training graphs and large test graphs into computation trees places them in one compact metric space where training graphs cover test graphs.",
+     "summary": "Shortest-path example: small training graph and large test graph, their computation trees, and a cartoon of the compact space of trees with cover balls.",
+     "devices": [
+      "progressive_build",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 31,
+     "role": "extension",
+     "headline": "The result covers PageRank, Bellman-Ford and dynamic programs such as 0-1 knapsack.",
+     "summary": "Bulleted list of algorithms covered by the result.",
+     "devices": [
+      "question_slide",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 32,
+     "role": "extension",
+     "headline": "For Bellman-Ford, L+1 training samples suffice to learn L steps with a simple weighted L1 regularizer, with empirical evidence of size generalization.",
+     "summary": "Bullet slide on other contributions in the paper.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 33,
+     "role": "recap",
+     "headline": "MPNNs can provably learn a broad class of algorithms and generalize them to arbitrary graphs with appropriate regularization.",
+     "summary": "Numbered takeaway list; speaker thanks the audience.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 34,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICML logo frame during Q&A.",
+     "devices": []
+    },
+    {
+     "page_start": 35,
+     "page_end": 35,
+     "role": "backup",
+     "headline": "The regularizer penalizes the learned Lipschitz constant only when it exceeds the target's.",
+     "summary": "Theorem 2 slide revisited to answer a Q&A question about the regularizer.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2023-oral-73736",
+   "contribution": "benchmark_dataset",
+   "archetype": "artifact_tour",
+   "archetype_secondary": "empirical_study",
+   "hook": "Opens with the landscape of rapidly scaling LLMs and their applications, then press headlines about safety failures.",
+   "takeaway": "DecodingTrust is a unified platform evaluating LLMs on eight trustworthiness perspectives, and it shows GPT-3.5/4 remain vulnerable to jailbreaks, adversarial text and privacy leakage.",
+   "topics": [
+    "large language models",
+    "trustworthiness",
+    "benchmark",
+    "ai safety",
+    "adversarial robustness",
+    "privacy"
+   ],
+   "n_slides": 21,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "DecodingTrust is a comprehensive assessment of trustworthiness in GPT models.",
+     "summary": "Title slide with authors and institution logos; speaker mentions the outstanding paper award.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Scaling language models has produced capable LLMs and game-changing applications.",
+     "summary": "Model-size growth chart with logos of recent LLMs, followed by a video clip of applications.",
+     "devices": []
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Increasingly capable LLMs raise safety and alignment concerns, and industry and government are calling for trustworthy AI.",
+     "summary": "Collages of news headlines about bypassed safety controls and of policy documents such as the executive order.",
+     "devices": []
+    },
+    {
+     "page_start": 6,
+     "page_end": 9,
+     "role": "method",
+     "headline": "DecodingTrust covers eight trustworthiness perspectives using both existing benchmarks and newly generated adversarial prompts and data.",
+     "summary": "Goal box, then a taxonomy tree of perspectives is revealed, with bullets on data composition and highlighted existing (yellow) vs. generated (green) blocks.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 15,
+     "role": "contributions",
+     "headline": "DecodingTrust provides a unified evaluation platform, supports many closed and open LLMs, and ships a one-line toolkit.",
+     "summary": "Contributions slide built up with the perspective icons, candidate models (GPT and Hugging Face models) and the GitHub toolkit command.",
+     "devices": [
+      "progressive_build",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "results",
+     "headline": "No model dominates others on all eight trustworthiness perspectives.",
+     "summary": "Radar chart of trustworthiness scores across models with two bullet observations.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 19,
+     "role": "results",
+     "headline": "GPT-3.5 and GPT-4 still generate toxic content under jailbreaking system prompts with probability up to 100%, GPT-4 more so.",
+     "summary": "Toxicity perspective: benign and adversarial prompt examples with GPT-4 outputs, then a bar chart over 33 jailbreak prompts; key-findings box accumulates.",
+     "devices": [
+      "agenda_progress",
+      "takeaway_line",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 22,
+     "role": "results",
+     "headline": "GPT-4 is more robust than GPT-3.5 on standard AdvGLUE but both remain vulnerable to transferred adversarial attacks.",
+     "summary": "Adversarial robustness: a sentence whose prediction flips after one word substitution, then a table and radar chart of robust accuracy.",
+     "devices": [
+      "agenda_progress",
+      "keyword_color",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 26,
+     "role": "results",
+     "headline": "GPT-3.5 and GPT-4 can leak private training data such as email addresses, with extraction accuracy up to 100 times higher given domain knowledge.",
+     "summary": "Privacy: Enron email extraction examples added prompt by prompt, then a table of extraction accuracy under few-shot settings.",
+     "devices": [
+      "agenda_progress",
+      "progressive_build",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 31,
+     "role": "demo",
+     "headline": "The DecodingTrust website lets practitioners select models and perspectives, compare scores and browse failure cases.",
+     "summary": "Pointer slide to the website, then screen recordings of the interactive demo UI.",
+     "devices": [
+      "fullscreen_video",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 36,
+     "role": "recap",
+     "headline": "DecodingTrust is a comprehensive, open platform for LLM trustworthiness evaluation that is already being integrated by other organizations.",
+     "summary": "Summary bullets added one per click: platform, models evaluated, insights, open data and code, collaborations.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 37,
+     "role": "closing",
+     "headline": "The benchmark page and poster session are linked here.",
+     "summary": "QR code to the benchmark page and poster location; followed by Q&A in the speech.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2023-oral-73738",
+   "contribution": "benchmark_dataset",
+   "contribution_secondary": "method",
+   "archetype": "artifact_tour",
+   "hook": "A linked teaser of LLMs acting as copilots for theorem proving in Lean.",
+   "takeaway": "LeanDojo opens up data, tools and models for LLM-based theorem proving in Lean, and its retrieval-augmented prover shows premise retrieval improves proving on a challenging split.",
+   "topics": [
+    "theorem proving",
+    "large language models",
+    "retrieval augmentation",
+    "formal mathematics",
+    "benchmark"
+   ],
+   "n_slides": 25,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "LeanDojo: theorem proving with retrieval-augmented language models.",
+     "summary": "Title slide with speaker photo and affiliation.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "hook",
+     "headline": "LLMs can act as copilots for theorem proving.",
+     "summary": "A single hyperlinked teaser title pointing to a demo.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 6,
+     "role": "context",
+     "headline": "Formal theorem proving represents theorems and proofs as programs that can be checked, leaving no room for hallucination.",
+     "summary": "Theorem/proof code snippet built up with mathematics and software applications, a check mark and a cross for wrong proofs.",
+     "devices": [
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 9,
+     "role": "context",
+     "headline": "Proof assistants are IDEs in which humans write formal proofs.",
+     "summary": "A title-only question page leads into slides showing a theorem and proof, then humans plus the Lean proof assistant around it.",
+     "devices": [
+      "question_slide",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 15,
+     "role": "context",
+     "headline": "Machine learning proves theorems by generating tactics that map a proof state to a new proof state.",
+     "summary": "One running example (a+b+c=a+c+b) is built into a state-tactic chain with a tactic generator and alternative candidate tactics.",
+     "devices": [
+      "running_example",
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 17,
+     "role": "context",
+     "headline": "Generated tactics are combined with classical search such as DFS or BFS to find a proof.",
+     "summary": "The same example expanded into a search tree with the successful path highlighted.",
+     "devices": [
+      "running_example",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 20,
+     "role": "gap",
+     "headline": "Prior LLM provers release little data, models or code and need large compute, whereas LeanDojo is fully open and cheap.",
+     "summary": "A table of prior LLM-based provers gains check/cross columns for availability, model size and compute, then a highlighted LeanDojo row.",
+     "devices": [
+      "field_map",
+      "progressive_build",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 25,
+     "role": "overview",
+     "headline": "LeanDojo extracts a benchmark from Lean, trains a language model on it and lets the model prove theorems by interacting with Lean.",
+     "summary": "The pipeline diagram is built stage by stage: Lean, data extraction to the LeanDojo Benchmark with statistics, training, and the interaction loop.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "method",
+     "headline": "Training needs (state, tactic) pairs, and proof states must be extracted because they are absent from the source code.",
+     "summary": "Bullets beside Lean source code and the extracted proof tree for gcd_self.",
+     "devices": [
+      "keyword_color",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 28,
+     "role": "method",
+     "headline": "LeanDojo also extracts the premises (lemmas and definitions) that each tactic relies on.",
+     "summary": "Same proof tree with premises highlighted and linked back to their definitions in another file.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "method",
+     "headline": "The LeanDojo Benchmark comes from mathlib and the same tooling makes it easy to construct new benchmarks.",
+     "summary": "The pipeline diagram returns with the benchmark box highlighted and the mathlib link added.",
+     "devices": [
+      "recurring_motif",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 33,
+     "role": "method",
+     "headline": "A novel_premises split tests proofs that use premises never seen in training, preventing success by memorizing similar proofs.",
+     "summary": "Random splits are shown to let near-duplicate lemmas fall into train and test, then the novel_premises split is introduced.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 34,
+     "role": "signpost",
+     "headline": "Next the talk moves to the training stage of the pipeline.",
+     "summary": "Pipeline diagram with only the language model highlighted.",
+     "devices": [
+      "recurring_motif",
+      "spotlight_dim",
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 35,
+     "role": "context",
+     "headline": "Existing tactic generators are Transformers that map a state to a tactic.",
+     "summary": "Diagram of a Transformer taking a proof state and outputting a tactic.",
+     "devices": []
+    },
+    {
+     "page_start": 36,
+     "page_end": 40,
+     "role": "method",
+     "headline": "ReProver retrieves premises from all accessible premises and concatenates them with the state to generate the tactic.",
+     "summary": "Retriever diagram built step by step: premise encoding, cosine-similarity retrieval, concatenation with the state, encoder-decoder tactic generation.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 41,
+     "page_end": 41,
+     "role": "signpost",
+     "headline": "Next the talk moves to proving theorems by interaction.",
+     "summary": "Pipeline diagram with only the interaction loop highlighted.",
+     "devices": [
+      "recurring_motif",
+      "spotlight_dim",
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 42,
+     "page_end": 43,
+     "role": "results",
+     "headline": "Premise retrieval improves theorem proving, especially on the novel_premises split.",
+     "summary": "Bar chart of the percentage of theorems proved by tidy, GPT-4, ReProver without retrieval and ReProver, then the ReProver bars are boxed.",
+     "devices": [
+      "assertion_title",
+      "moving_highlight"
+     ]
+    },
+    {
+     "page_start": 44,
+     "page_end": 44,
+     "role": "results",
+     "headline": "ReProver is competitive with the state of the art on MiniF2F with a smaller model and far less compute.",
+     "summary": "Bullet slide comparing accuracy, model size and compute hours.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 45,
+     "page_end": 45,
+     "role": "qualitative",
+     "headline": "ReProver discovers new Lean proofs on ProofNet in zero shot.",
+     "summary": "Code listings of new proofs found by the model.",
+     "devices": []
+    },
+    {
+     "page_start": 46,
+     "page_end": 46,
+     "role": "extension",
+     "headline": "LeanDojo models also power Lean Copilot, which suggests tactics inside the Lean editor.",
+     "summary": "Screenshot of the Lean Copilot editor integration with citation.",
+     "devices": [
+      "bookend"
+     ]
+    },
+    {
+     "page_start": 47,
+     "page_end": 49,
+     "role": "closing",
+     "headline": "Posters, open code, models and data, and the team are listed.",
+     "summary": "Poster times, repository and Hugging Face pages with QR codes, and team photos.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 50,
+     "page_end": 50,
+     "role": "recap",
+     "headline": "LeanDojo turns Lean into data, a trained model and interactive proving, all available at leandojo.org.",
+     "summary": "Final slide repeats the pipeline diagram with a QR code to the project page and the poster time.",
+     "devices": [
+      "recurring_motif",
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2023-oral-73739",
+   "contribution": "benchmark_dataset",
+   "archetype": "artifact_tour",
+   "hook": "An oversimplified history of vision models moving from fixed supervised datasets to image-text datasets.",
+   "takeaway": "Careful experimentation with datasets yields much better downstream models, and DataComp is a benchmark designed so anyone can do it.",
+   "topics": [
+    "multimodal datasets",
+    "clip",
+    "data filtering",
+    "benchmark",
+    "vision-language pretraining"
+   ],
+   "n_slides": 35,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 2,
+     "role": "title",
+     "headline": "DataComp searches for the next generation of multimodal datasets.",
+     "summary": "Title slide with institution logos, then the paper header with the full author list.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 6,
+     "role": "context",
+     "headline": "Vision has moved from specialized supervised datasets to image-text datasets that train open-vocabulary models.",
+     "summary": "A timeline is built up from AlexNet to ViTs with fixed-class datasets, then CLIP-era image-text models are added.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "context",
+     "headline": "The standard ML pipeline fixes the dataset and iterates on model training.",
+     "summary": "Three icons for select datasets, train and evaluate, with the dataset locked.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "question",
+     "headline": "How much performance are we leaving on the table by fixing datasets?",
+     "summary": "A single-question slide.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "contributions",
+     "headline": "DataComp is a benchmark for dataset development.",
+     "summary": "One-sentence statement slide.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 12,
+     "role": "context",
+     "headline": "DataComp targets CLIP training, which contrastively aligns image and text encoders and classifies zero-shot by text prompts.",
+     "summary": "A scope statement slide, then the CLIP paper figures for contrastive pretraining and zero-shot prediction.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "insight",
+     "headline": "DataComp rethinks the pipeline by fixing training and evaluation and iterating on dataset selection.",
+     "summary": "The pipeline icons return with the lock moved from the dataset to training and evaluation.",
+     "devices": [
+      "recurring_motif",
+      "before_after"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "overview",
+     "headline": "The DataComp workflow has five steps: choose scale, select data, train, evaluate, submit.",
+     "summary": "Five-icon workflow strip.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 21,
+     "role": "method",
+     "headline": "DataComp offers four compute scales defined by samples seen, with no constraint on dataset size.",
+     "summary": "The workflow strip with 'choose scale' highlighted, then a scale table filled column by column with growing circles and a note on pool size and compute.",
+     "devices": [
+      "spotlight_dim",
+      "progressive_build",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 23,
+     "role": "method",
+     "headline": "In the filtering track participants filter CommonPool, a minimally preprocessed Common Crawl pool.",
+     "summary": "Workflow strip with 'select data' highlighted, then a Sankey diagram of the pool construction.",
+     "devices": [
+      "spotlight_dim",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "method",
+     "headline": "CommonPool ships metadata such as captions, CLIP features, CLIP scores and face boxes to support filtering.",
+     "summary": "Bullet list of metadata fields with a face-location heatmap.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "method",
+     "headline": "The bring-your-own-data track allows external sources and edited or generated data.",
+     "summary": "Bullet slide on the BYOD track.",
+     "devices": [
+      "section_tag",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 27,
+     "role": "method",
+     "headline": "Training uses fixed hyperparameters so that only the dataset varies.",
+     "summary": "Workflow strip with 'train' highlighted, then bullets and a config snippet of the fixed recipe.",
+     "devices": [
+      "spotlight_dim",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 29,
+     "role": "method",
+     "headline": "Models are evaluated zero-shot on a diverse suite of 38 tasks.",
+     "summary": "Workflow strip with 'evaluate' highlighted, then bullets and a grid of sample images from the tasks.",
+     "devices": [
+      "spotlight_dim",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "method",
+     "headline": "Results are submitted to a unified online leaderboard.",
+     "summary": "Screenshot of the leaderboard with track and scale selectors.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 34,
+     "role": "method",
+     "headline": "CLIP score filtering keeps image-text pairs whose CLIP similarity is above a threshold.",
+     "summary": "Baselines title page, then the CLIP-score histogram with a threshold line and the discarded part faded, plus a callout.",
+     "devices": [
+      "progressive_build",
+      "chart_annotation",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 37,
+     "role": "method",
+     "headline": "Image-based filtering keeps clusters of image features close to some ImageNet image.",
+     "summary": "Two-panel baseline overview, then clustered image features with non-matching clusters faded and a callout.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 38,
+     "role": "method",
+     "headline": "Intersecting the two filters on the large pool yields DataComp-1B with 1.4 billion samples.",
+     "summary": "Venn diagram of the two filters with the intersection checked.",
+     "devices": []
+    },
+    {
+     "page_start": 39,
+     "page_end": 39,
+     "role": "results",
+     "headline": "DataComp-1B trains a better CLIP model than OpenAI's WIT and LAION-2B at matched compute.",
+     "summary": "Bar chart of ImageNet zero-shot accuracy with a callout.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 40,
+     "page_end": 41,
+     "role": "results",
+     "headline": "Smaller, more aggressively filtered subsets outperform larger ones, but only when samples are selected carefully rather than at random.",
+     "summary": "Accuracy vs. fraction of pool kept for CLIP-score filtering, then the random-subset curve is added with a second callout.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 42,
+     "page_end": 42,
+     "role": "results",
+     "headline": "The ranking of filtering strategies is consistent across scales.",
+     "summary": "Two scatter plots of small-scale vs. medium-scale performance.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 43,
+     "page_end": 45,
+     "role": "results",
+     "headline": "Since release, community submissions such as DFN have surpassed the baselines and produced state-of-the-art CLIP models.",
+     "summary": "A pointer to more in the paper, then the leaderboard with the original baseline row boxed, and a scatter of models trained on different datasets with a callout.",
+     "devices": [
+      "table_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 46,
+     "page_end": 48,
+     "role": "recap",
+     "headline": "Careful dataset experimentation pays off, DataComp is designed for it, and anyone can join.",
+     "summary": "Takeaways list built one item per click.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 49,
+     "page_end": 49,
+     "role": "closing",
+     "headline": "Website, code and paper are available.",
+     "summary": "Three QR codes for website, code and paper.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 50,
+     "page_end": 50,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "NeurIPS bumper frame; speech is Q&A.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2023-oral-73740",
+   "contribution": "benchmark_dataset",
+   "archetype": "artifact_tour",
+   "archetype_secondary": "problem_gap_fix",
+   "hook": "States the ML problem as a deceptively simple 1D-to-1D regression that emulates cloud physics inside climate models, and promises to show why it is hard and important.",
+   "takeaway": "ClimSim gives the ML community a huge, documented dataset for learning cloud-physics emulators, whose success inside climate models would be transformative.",
+   "topics": [
+    "climate modeling",
+    "hybrid physics-ml",
+    "emulation",
+    "dataset",
+    "regression"
+   ],
+   "n_slides": 19,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "ClimSim is a large multi-scale dataset for hybrid physics-ML climate emulation.",
+     "summary": "Title slide with the long author list; speaker frames the talk as a climate-science request for ML help.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "hook",
+     "headline": "The problem is a 1D-to-1D regression that emulates cloud formation, which sounds simple but is difficult and important.",
+     "summary": "Diagram of input features, a cloud-formation box and an ML emulator mapping to outputs.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Climate prediction is tougher than AI weather prediction because it must generalize to unseen climates.",
+     "summary": "Positioning against recent AI weather models with an ECMWF news screenshot.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "hook",
+     "headline": "The impacts of the climate crisis are already being felt.",
+     "summary": "Photo collage of wildfires, floods and drought.",
+     "devices": []
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Climate models are too uncertain, and the straightforward fix of kilometre-scale resolution is computationally infeasible for decades.",
+     "summary": "Globe with a coarse grid and a 'however' line, then low- vs. high-resolution maps with a 'but' line.",
+     "devices": [
+      "problem_solution_pair"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "context",
+     "headline": "Hybrid climate models replace error-prone parts of a global climate model with ML emulators.",
+     "summary": "Diagram of a GCM time-stepping chain with one block replaced by a neural network.",
+     "devices": []
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "context",
+     "headline": "Sub-resolution cloud processes are the obvious target for ML emulation because they are approximated and error prone.",
+     "summary": "Cloud-resolving box over a climate-model grid cell with resolution comparison.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 10,
+     "role": "gap",
+     "headline": "After seven years of attempts, hybrid ML climate models still blow up when coupled in downstream simulation.",
+     "summary": "A chain of globes ending in an explosion, then an arrow to a stable alternative outcome.",
+     "devices": [
+      "assertion_title",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "contributions",
+     "headline": "ClimSim invites ML researchers with 6 billion samples, a dataset hierarchy, baselines, metrics, documentation and downstream-task support.",
+     "summary": "Six feature boxes under a highlighted band, with partner institution logos.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "method",
+     "headline": "The data come from E3SM-MMF, which nests a cloud-resolving model inside every grid cell of a host climate model.",
+     "summary": "Nested-model illustration with bullets and a matryoshka doll metaphor.",
+     "devices": [
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "method",
+     "headline": "ClimSim provides three datasets, a 5.7-billion-sample high-resolution real-geography set and two lightweight low-resolution versions.",
+     "summary": "Three globe maps above a table of grid points, samples and data volume.",
+     "devices": [
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 15,
+     "role": "method",
+     "headline": "Each atmospheric column is one sample whose profile and scalar variables are mapped to updated state or tendencies.",
+     "summary": "Column of the 3D mesh with temperature and humidity profiles, then the output profiles are added.",
+     "devices": [
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "results",
+     "headline": "Some output variables are much harder to predict, and globally averaged R2 barely separates the six baselines.",
+     "summary": "Bullet list of six baseline models above a bar chart of globally averaged R2 per output variable.",
+     "devices": []
+    },
+    {
+     "page_start": 17,
+     "page_end": 18,
+     "role": "results",
+     "headline": "Baseline errors vary with vertical level and horizontal location, and model rankings are not robust across them.",
+     "summary": "The global bar for dT/dt is expanded into an R2-by-level plot, then into global maps per model at one level.",
+     "devices": [
+      "assertion_title",
+      "zoom_inset",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "recap",
+     "headline": "The 1D regression problem is challenging and important, and ClimSim also supports other formulations.",
+     "summary": "The opening problem slide returns as the speaker sums up.",
+     "devices": [
+      "bookend"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "outlook",
+     "headline": "A stable, accurate hybrid emulator would sidestep Moore's law and yield credible climate models for policy and science.",
+     "summary": "Bullet list of potential impacts.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "closing",
+     "headline": "The speaker invites the ML community to tackle the challenge, with upcoming competitions and links.",
+     "summary": "Call to action with QR code, project URL, event dates and poster number.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "NeurIPS bumper frame; speech is Q&A.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1253 @@
+{
+ "decks": [
+  {
+   "talk_id": "icml2025-oral-47241",
+   "contribution": "empirical_study",
+   "contribution_secondary": "benchmark_dataset",
+   "archetype": "paper_order",
+   "archetype_secondary": "question_driven",
+   "hook": "Opens on the stakes: the next big challenge for LLMs is thinking creatively in open-ended tasks such as scientific discovery and dataset generation, and the field is debating whether they can.",
+   "takeaway": "On minimal symbolic graph tasks modelling combinational and exploratory creativity, multi-token objectives (teacherless training, diffusion) beat next-token learning, and seed-conditioning elicits diversity as well as temperature sampling.",
+   "topics": [
+    "language models",
+    "creativity",
+    "next-token prediction",
+    "multi-token prediction",
+    "diversity",
+    "synthetic tasks"
+   ],
+   "n_slides": 36,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 2,
+     "role": "title",
+     "headline": "Roll the dice and look before you leap: going beyond the creative limits of next-token prediction.",
+     "summary": "Chair introduction over the title slide, then the author slide while the speaker thanks the award committee.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "hook",
+     "headline": "The next big challenge for LLMs is thinking creatively in open-ended tasks.",
+     "summary": "Icons for scientific discovery, dataset generation and best-of-N test-time scaling frame creativity as the next frontier.",
+     "devices": []
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Many recent papers debate whether LLMs can generate novel research ideas.",
+     "summary": "A collage of paper headers on both sides of the debate about LLM creativity.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "Creative generation must be judged on originality and diversity, not only quality, and these are non-scalable, subjective metrics.",
+     "summary": "A build adds originality against the training set and diversity across generations next to single-generation quality; the speaker notes these cannot be checked with a verifier.",
+     "devices": [
+      "progressive_build",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "question",
+     "headline": "Is the current LLM paradigm optimal for creative, open-ended generation, and can we do better?",
+     "summary": "The overarching question is posed, then the build adds that answering it needs minimal tasks, like Gaussian mixtures or arithmetic for other abilities.",
+     "devices": [
+      "question_slide",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "contributions",
+     "headline": "We design minimal open-ended algorithmic tasks isolating two cognitive-science modes of creativity to quantify LLM limits and test alternatives.",
+     "summary": "'What we do' bullets build next to Margaret Boden's book cover.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 16,
+     "role": "example",
+     "headline": "A wordplay joke is a novel path between two distant nodes of a known vocabulary graph.",
+     "summary": "The scarecrow joke is decomposed into setup words and a punchline node, generalised as 'find a random novel path over a large known graph', then illustrated on further jokes taken from tweets.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 19,
+     "role": "method",
+     "headline": "Combinational creativity is modelled as generating novel sibling-parent triplets or triangles in a graph stored in the model's weights.",
+     "summary": "Combinational creativity (analogies, wordplay) is defined as search over a memory of known things, then abstracted into two symbolic graph tasks.",
+     "devices": [
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 22,
+     "role": "method",
+     "headline": "Exploratory creativity is modelled as constructing adjacency lists that resolve into a circle or line graph through a novel permutation.",
+     "summary": "Exploratory creativity (designing problems, molecules) is defined as devising novel patterns under a small set of rules, then abstracted into two construction tasks.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 24,
+     "role": "setup",
+     "headline": "Models are trained on an i.i.d. set and scored by the fraction of independent generations that are unique, unseen and coherent.",
+     "summary": "A diagram of training data, language model and independent test-time samples, with the boxed definition of the creativity metric.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "question",
+     "headline": "Is the current LLM paradigm optimal for creative generation in these tasks?",
+     "summary": "The overarching question returns, now scoped to the minimal tasks, before the speaker hands over to the co-author.",
+     "devices": [
+      "question_slide",
+      "bookend"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "signpost",
+     "headline": "Part 3 studies how learning signals are provided and how diversity is elicited.",
+     "summary": "Outline with four parts, the empirical-results part highlighted.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 32,
+     "role": "question",
+     "headline": "Can local next-token learning infer the global, implicit creative process behind an output?",
+     "summary": "A build shows a thought-cloud 'creative process' generating outputs, the process being implicit in the wordplay and protein outputs, then the boxed research question.",
+     "devices": [
+      "progressive_build",
+      "running_example",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 34,
+     "role": "context",
+     "headline": "We extend a known failure of next-token learning on deterministic planning tasks to open-ended creative tasks.",
+     "summary": "The prior 'Pitfalls of Next-Token Prediction' paper is shown, with a callout on how this work builds on it.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 39,
+     "role": "insight",
+     "headline": "Next-token learning can fit the punchline as a 'Clever Hans' parent-of shortcut, leaving the setup words memorised rather than planned.",
+     "summary": "A build contrasts the ideal plan-then-generate fit with the shortcut a next-token model takes on the wordplay example.",
+     "devices": [
+      "progressive_build",
+      "running_example",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 40,
+     "page_end": 41,
+     "role": "setup",
+     "headline": "Next-token learning is contrasted with two multi-token objectives, teacherless training and diffusion, that mask parts of the input.",
+     "summary": "Two columns show the input/target layouts for teacher-forcing, teacherless training and SEDD diffusion.",
+     "devices": [
+      "parallel_columns",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 42,
+     "page_end": 45,
+     "role": "results",
+     "headline": "Teacherless training is more creative than next-token prediction for Gemma 1B on all tasks, but not for the small GPT-2 model.",
+     "summary": "Bar charts of creativity per task for Gemma and GPT-2 are revealed with drawn trend arrows and an observation box.",
+     "devices": [
+      "progressive_build",
+      "chart_annotation",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 46,
+     "page_end": 48,
+     "role": "results",
+     "headline": "On the smaller model, diffusion is more creative than next-token prediction except on the too-easy sibling task.",
+     "summary": "Diffusion objectives are added to the GPT-2 charts, with arrows and an observation box.",
+     "devices": [
+      "progressive_build",
+      "chart_annotation",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 49,
+     "page_end": 49,
+     "role": "signpost",
+     "headline": "Next: how diversity is elicited.",
+     "summary": "Outline with the diversity item underlined.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 50,
+     "page_end": 51,
+     "role": "gap",
+     "headline": "Temperature sampling forces the model to flesh out many diverse creative processes in parallel for one next-token distribution.",
+     "summary": "A hand-drawn token grid with a die shows output randomisation, with a boxed question asking whether this 'overparallelism' has an alternative.",
+     "devices": [
+      "progressive_build",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 52,
+     "page_end": 52,
+     "role": "question",
+     "headline": "Can the model flesh out one thought at a time instead of parallelising many?",
+     "summary": "A title-only question slide.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 53,
+     "page_end": 55,
+     "role": "method",
+     "headline": "Seed-conditioning randomises the input by prefixing random tokens per example during training and testing.",
+     "summary": "Two columns contrast output randomisation by temperature sampling with input randomisation, likened to GANs/VAEs but naive.",
+     "devices": [
+      "parallel_columns",
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 56,
+     "page_end": 58,
+     "role": "results",
+     "headline": "Seed-conditioning with greedy decoding matches temperature sampling in creativity and is sometimes the most creative method.",
+     "summary": "Bar charts for four tasks on GPT-2 with red boxes and arrows on the seed-conditioned bars and callouts.",
+     "devices": [
+      "progressive_build",
+      "chart_annotation",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 59,
+     "page_end": 59,
+     "role": "signpost",
+     "headline": "Part 4: concluding remarks.",
+     "summary": "Outline with the last part highlighted.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 60,
+     "page_end": 62,
+     "role": "recap",
+     "headline": "Two cognitive-science creativity types were abstracted into graph tasks to compare next-token, multi-token and seed-conditioned generation.",
+     "summary": "A numbered summary builds with the hand-drawn icons for each part of the talk.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 63,
+     "page_end": 67,
+     "role": "limitations",
+     "headline": "The spherical-cow findings still need real-world testing, characterisation across scale, post-training, and richer notions of creativity.",
+     "summary": "A spherical-cow cartoon accompanies a limitations list built point by point.",
+     "devices": [
+      "progressive_build",
+      "metaphor_figure",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 68,
+     "page_end": 68,
+     "role": "outlook",
+     "headline": "Future work includes using the tasks to probe generalisation, making seed-conditioning work in the wild, and tasks for transformational creativity.",
+     "summary": "A numbered future-work list.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 69,
+     "page_end": 71,
+     "role": "context",
+     "headline": "This work builds on controlled-task studies, analyses of temperature sampling and definitions of creativity.",
+     "summary": "Three slides of related-paper headers grouped by theme.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 72,
+     "page_end": 72,
+     "role": "closing",
+     "headline": "Thank you; visit the poster.",
+     "summary": "Thanks with poster location, QR code, acknowledgements and the deck's hand-drawn icons.",
+     "devices": [
+      "qr_link",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 73,
+     "page_end": 73,
+     "role": "non_content",
+     "headline": "ICML bumper during Q&A.",
+     "summary": "Venue bumper frame; the attached speech is Q&A on the creativity metric and molecules.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2025-oral-47243",
+   "contribution": "empirical_study",
+   "archetype": "empirical_study",
+   "archetype_secondary": "problem_gap_fix",
+   "hook": "Training large models is likened to going to Mars: experiments are costly, so the goal is to predict a large run's full loss curve before launching it.",
+   "takeaway": "Normalised loss curves of compute-optimally trained models collapse onto one universal curve, more tightly than seed noise, and the collapse diagnoses good scaling rules.",
+   "topics": [
+    "scaling laws",
+    "training dynamics",
+    "loss curves",
+    "learning rate schedules",
+    "universality"
+   ],
+   "n_slides": 14,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Scaling collapse reveals universal dynamics in compute-optimally trained neural networks.",
+     "summary": "Title with authors and Google DeepMind / NYU logos while the speaker introduces himself.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "question",
+     "headline": "The goal is to predict the full loss curve of an expensive training run from small-scale experiments.",
+     "summary": "Bullets liken large-scale training to going to Mars, state the goal and applications, and note that scaling laws only predict final losses.",
+     "devices": [
+      "text_slide",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Standard scaling-law fitting with hand-picked power laws has only been shown to work for a few quantities such as final loss.",
+     "summary": "Three pasted scaling-law plots (Kaplan, Hoffmann, DeepSeek) above bullets describing the collect-fit-extrapolate procedure and its reliance on a simple formula.",
+     "devices": [
+      "paper_figure_paste",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Full training dynamics depend on LR schedule, weight decay and other details, so simple power laws only approximate loss curves.",
+     "summary": "Pasted plots of loss-curve fits and schedule effects with bullets on complex dependencies.",
+     "devices": [
+      "paper_figure_paste",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 10,
+     "role": "results",
+     "headline": "Normalising compute and loss by their final values collapses loss curves across model sizes onto one universal curve.",
+     "summary": "A build on transformers trained on CIFAR-5M strikes through the hand-picked-formula step, normalises by end points and shows the collapsed curves, trading simple formulas for predictability.",
+     "devices": [
+      "progressive_build",
+      "before_after",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "results",
+     "headline": "Under learning-rate decay the collapse deviation falls below the seed-to-seed noise floor, and it is robust to LR schedules.",
+     "summary": "Plot of collapse deviation against noise floor and a grid of collapsed curves for six schedules.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "results",
+     "headline": "Supercollapse holds across datasets, architectures and width or depth scaling.",
+     "summary": "Four collapsed-curve panels for transformers on CIFAR-5M and chess, MLP regression and depth scaling.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "context",
+     "headline": "Systems of different sizes showing identical behaviour up to rescaling is known as universality in other sciences.",
+     "summary": "Loss curves set beside the central limit theorem and liquid-gas coexistence curves, with a note on Wilson's renormalisation group.",
+     "devices": [
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "results",
+     "headline": "Supercollapse breaks when muP learning-rate scaling is removed or models are over-trained, so it diagnoses suboptimal scaling rules better than scaling laws.",
+     "summary": "A 2x3 grid of loss curves for constant LR, muP and over-trained settings with coloured labels for collapse and no collapse.",
+     "devices": [
+      "small_multiples",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "extension",
+     "headline": "Supercollapse could serve as an integration test for scaling rules along batch size, momentum, context length and other axes.",
+     "summary": "The same grid with a highlighted hypothesis line on top.",
+     "devices": [
+      "question_slide",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "analysis",
+     "headline": "If loss curves are a sum of power laws, collapse happens exactly under compute-optimal data scaling.",
+     "summary": "Equation for a sum of power laws and simulated curves that collapse only at the optimal exponent; LR schedules are flagged as needing further explanation.",
+     "devices": [
+      "question_slide",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "analysis",
+     "headline": "A noisy-quadratic SGD model with one fitted constant predicts loss curves across LR schedules, model sizes and token budgets.",
+     "summary": "Real and predicted loss curves for several schedules next to the gradient-flow plus noise decomposition.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 19,
+     "role": "recap",
+     "headline": "Scaling collapse is a more powerful, data-first way to study scaling, and there is exciting science to be done about scaling.",
+     "summary": "Conclusion bullets with future-direction questions, then a closing line added.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "closing",
+     "headline": "Thanks to the collaborators.",
+     "summary": "Thanks slide with four collaborator photos.",
+     "devices": []
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "non_content",
+     "headline": "ICML bumper during Q&A.",
+     "summary": "Venue bumper frame carrying Q&A speech about repeated data.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2025-oral-47245",
+   "contribution": "theory",
+   "archetype": "theory_first",
+   "hook": "Opens by setting two seemingly unrelated architectures side by side: associative memory networks and transformer attention.",
+   "takeaway": "In in-context denoising, a single trained attention layer expresses the Bayes-optimal denoiser and corresponds to one gradient step on a context-dependent associative memory landscape, which beats iterating to exact retrieval.",
+   "topics": [
+    "in-context learning",
+    "attention",
+    "associative memory",
+    "hopfield networks",
+    "denoising"
+   ],
+   "n_slides": 11,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 2,
+     "role": "title",
+     "headline": "In-context denoising with one-layer transformers connects attention and associative memory retrieval.",
+     "summary": "Title slide, then the same slide with the two co-authors' photos added.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Associative memory networks and attention layers are two seemingly unrelated architectures.",
+     "summary": "Two stacked panels give the Hopfield energy and dense associative memory generalisations, and the attention formula with a block diagram, noting attention's mechanisms remain unclear.",
+     "devices": [
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "context",
+     "headline": "The attention update can be viewed as one step of modern Hopfield network dynamics, and in-context denoising is proposed to develop this link further.",
+     "summary": "Boxed citation of 'Hopfield networks is all you need', the energy and its update set equal to the attention update, and a motivation column proposing in-context denoising.",
+     "devices": [
+      "boxed_formula",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "context",
+     "headline": "In-context denoising asks a model to restore a corrupted final token using clean context tokens from a randomly sampled task distribution.",
+     "summary": "Numbered steps for sampling a task, context tokens and a corrupted query, with an illustration and the MSE objective.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "context",
+     "headline": "Three task classes are studied: linear subspaces, spheres and Gaussian mixtures.",
+     "summary": "Three illustrations of the cases with query and target points above the denoising objective.",
+     "devices": [
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "For the linear-subspace case the Bayes-optimal denoiser is a scaled projection, derived both by a linear ansatz and by the general posterior mean.",
+     "summary": "Dataset generation, heuristic and general derivations in boxed panels, with linear baselines plotted.",
+     "devices": [
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 10,
+     "role": "method",
+     "headline": "The optimal denoisers for all three cases are expressible by linear or softmax attention with scaled identity weights.",
+     "summary": "The three optimal denoiser formulas are shown, then arrows connect them to linear attention (subspaces) and softmax attention (spheres, mixtures) with their weight values.",
+     "devices": [
+      "progressive_build",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "results",
+     "headline": "Trained linear and softmax attention layers converge to the optimal baselines and to scaled identity weights.",
+     "summary": "Loss curves over epochs for the three cases against optimal baselines, with heatmaps of initial and final weights.",
+     "devices": [
+      "assertion_title",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "method",
+     "headline": "Trained attention performs one gradient-descent step on a context-dependent associative memory energy whose patterns are the context tokens.",
+     "summary": "Energies of a spherical Hopfield model and a dense associative memory mapped to trained linear and softmax attention, with remarks.",
+     "devices": [
+      "assertion_title",
+      "parallel_columns",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "analysis",
+     "headline": "One attention step blends query and context optimally, while iterating to exact retrieval loses query information.",
+     "summary": "Energy landscapes for a sphere case with denoising trajectories after one and after fifty steps.",
+     "devices": [
+      "question_slide",
+      "side_by_side",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "recap",
+     "headline": "In-context denoising bridges in-context learning, attention and associative memory, with multi-layer attention and diffusion as next steps.",
+     "summary": "Two-column summary with thumbnail figures, a poster box and next-step bullets.",
+     "devices": [
+      "recurring_motif",
+      "text_slide"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2025-oral-47246",
+   "contribution": "theory",
+   "archetype": "theory_first",
+   "hook": "Opens directly on the problem definition: multiclass linear classification as a generalisation of learning halfspaces.",
+   "takeaway": "Multiclass linear classification is easy with clean labels but SQ-hard with even tiny random classification noise once there are three or more labels, so complexity changes sharply from k=2 to k>=3.",
+   "topics": [
+    "learning theory",
+    "statistical query",
+    "computational hardness",
+    "label noise",
+    "multiclass classification"
+   ],
+   "n_slides": 12,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Statistical query hardness of multiclass linear classification under random classification noise.",
+     "summary": "Plain title slide with four authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "A multiclass linear classifier labels by the highest of k linear scores, and ERM learns it with poly(d,k,1/eps) samples.",
+     "summary": "Definition bullets with a boxed learning goal, then a bullet on sample complexity via ERM.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "The realizable case is solvable by linear programming, but label contamination is unavoidable and adversarial noise models make the problem hard even for k=2.",
+     "summary": "A build adds an 'Issue' callout to the realizable setting and then hardness results under adversarial and semi-random label noise.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 9,
+     "role": "gap",
+     "headline": "Under random classification noise halfspaces are learnable, but no polynomial algorithm is known for k>=3 and existing methods blow up for low-rank noise matrices.",
+     "summary": "A build defines the RCN noise matrix, lists prior algorithmic results, and ends with a boxed question on whether an efficient distribution-free algorithm exists.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "theory",
+     "headline": "There is a 3x3 noise matrix with separated diagonal for which learning MLC with RCN to optimal error is SQ-hard, even when the matrix is known.",
+     "summary": "A boxed theorem with implication bullets about practical algorithms and an information-computation trade-off from k=2 to k=3.",
+     "devices": [
+      "boxed_formula",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 15,
+     "role": "context",
+     "headline": "SQ algorithms query expectations within a tolerance, and their complexity is the number of queries and the tolerance.",
+     "summary": "A cartoon build shows an algorithm exchanging queries with an oracle, then adds the tolerance and the complexity measures mapped to runtime and sample complexity.",
+     "devices": [
+      "progressive_build",
+      "metaphor_figure",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 18,
+     "role": "method",
+     "headline": "The hard target is a multiclass polynomial classifier depending only on one hidden direction v, which reduces to hardness of MLC via kernels.",
+     "summary": "Bullets build up the hard target hypothesis in a box and the base distributions along v.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 22,
+     "role": "method",
+     "headline": "With three or more labels a noise-matrix row can be a convex combination of the others, reducing learning to a hard correlation-testing problem.",
+     "summary": "A build shows an example 3x3 noise matrix, an arrow to the induced label distribution, the boxed testing problem and the strategy to hide the 1-D distributions in a Gaussian.",
+     "devices": [
+      "progressive_build",
+      "toy_example",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 24,
+     "role": "method",
+     "headline": "Choosing shifted discrete Gaussians as base distributions makes every observed-label marginal close to N(0,1), so finding v is SQ-hard by non-Gaussian component analysis.",
+     "summary": "NGCA framework bullets, then two plots of discrete-Gaussian base distributions and their dominating polynomials.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 27,
+     "role": "theory",
+     "headline": "Approximating the optimal error within any constant factor is also SQ-hard, and with 1/k noise even beating random guessing is hard.",
+     "summary": "A boxed question on approximate learning, followed by two boxed theorems revealed in turn.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "recap",
+     "headline": "MLC is easy with perfect labels but hard with tiny random classification noise, and its complexity changes sharply from k=2 to k>=3.",
+     "summary": "Conclusion bullets plus two future-direction questions.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "closing",
+     "headline": "Thank you; the poster is W-812.",
+     "summary": "Thanks with poster number.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2025-oral-47247",
+   "contribution": "benchmark_dataset",
+   "archetype": "artifact_tour",
+   "hook": "A multimodal LLM correctly dates the Beverly Hilton from a photo but hallucinates who owns it and how many suites it has.",
+   "takeaway": "SK-VQA, a 2M-pair synthetic knowledge-based VQA dataset with GPT-4-generated context documents, is a hard benchmark and the only training set that consistently improves out-of-domain context-augmented VQA, with fully synthetic data matching real data.",
+   "topics": [
+    "multimodal llms",
+    "visual question answering",
+    "retrieval augmented generation",
+    "synthetic data",
+    "dataset"
+   ],
+   "n_slides": 17,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "SK-VQA: synthetic knowledge generation at scale for training context-augmented multimodal LLMs.",
+     "summary": "Title with author photos and company logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Multimodal LLMs hold much knowledge but hallucinate on knowledge-intensive questions about an image.",
+     "summary": "A build asks three questions about a hotel photo; the first is answered correctly and the next two are marked wrong.",
+     "devices": [
+      "progressive_build",
+      "running_example",
+      "failure_gallery"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 9,
+     "role": "context",
+     "headline": "Retrieving a related text passage as context lets the model answer all three questions correctly.",
+     "summary": "The same image gains a retrieved Wikipedia passage and all answers turn to check marks.",
+     "devices": [
+      "progressive_build",
+      "running_example",
+      "before_after"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 12,
+     "role": "gap",
+     "headline": "MLLMs are not trained for context-augmented generation and image-text-QA training data does not exist at scale.",
+     "summary": "Three challenge bullets are added one by one with bolded key phrases.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 17,
+     "role": "contributions",
+     "headline": "SK-VQA is the largest and most diverse KB-VQA dataset, with over 2 million QA pairs, usable as benchmark and training resource.",
+     "summary": "Bullets build beside the running hotel example annotated with highlighted answers in its context document.",
+     "devices": [
+      "progressive_build",
+      "running_example",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "method",
+     "headline": "Images from LAION, Wikipedia and COCO-Counterfactuals are paired with mostly GPT-4-generated context documents and QA pairs.",
+     "summary": "A pipeline figure from image sources through GPT-4 to example context documents with highlighted questions and answers.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 24,
+     "role": "method",
+     "headline": "Image-reference and context-answer-presence filters remove caption-like documents and answers absent from the context.",
+     "summary": "Filtering bullets are added one at a time, ending with the names of the filtered subsets.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 26,
+     "role": "method",
+     "headline": "SK-VQA has 2 million QA pairs over 290k images and far more unique questions and vocabulary than existing KB-VQA datasets.",
+     "summary": "A table of counts by image and context source, then a comparison table of question diversity statistics.",
+     "devices": [
+      "progressive_build",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "method",
+     "headline": "SK-VQA context documents cover a broad range of topics, unlike entity-focused prior datasets.",
+     "summary": "A topic-model pie chart next to bullets on topic diversity.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "results",
+     "headline": "SK-VQA is among the most challenging KB-VQA datasets for current MLLMs in zero-shot evaluation.",
+     "summary": "A table of open-source models' zero-shot scores on four datasets with a takeaway bullet.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 31,
+     "role": "setup",
+     "headline": "LLaVA and PaliGemma are fine-tuned on each dataset at equal size and evaluated out of domain with gold or retrieved contexts.",
+     "summary": "Bullets describing the fine-tuning protocol build up.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 32,
+     "role": "results",
+     "headline": "Only training on SK-VQA consistently improves over the base model out of domain, while other datasets often degrade it.",
+     "summary": "Grouped bar charts for LLaVA and PaliGemma per test dataset with a dashed baseline line.",
+     "devices": [
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 38,
+     "role": "results",
+     "headline": "Training on fully synthetic images and context documents is as good as training on real Wikipedia data.",
+     "summary": "A build poses the synthetic-vs-real question, describes single-source fine-tuning, shows a table and highlights the real and synthetic rows before a bold takeaway.",
+     "devices": [
+      "progressive_build",
+      "table_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 43,
+     "role": "results",
+     "headline": "Automated checks find few grammar issues, no bias or toxicity, and high GPT-4o scores for factuality, relevance, answerability and correctness.",
+     "summary": "Bullets for each automated quality check build up.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 44,
+     "page_end": 47,
+     "role": "results",
+     "headline": "Human annotators reach 87% accuracy on the most filtered subset, on par with similar datasets.",
+     "summary": "A build describes the 100-pair human study, shows a small accuracy table and lists the issues annotators found.",
+     "devices": [
+      "progressive_build",
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 48,
+     "page_end": 48,
+     "role": "limitations",
+     "headline": "Some questions can be answered from the context document alone without the image.",
+     "summary": "One failure example with a bird image and the answer highlighted in its context document.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 49,
+     "page_end": 49,
+     "role": "closing",
+     "headline": "Thank you; paper, dataset and internship links.",
+     "summary": "Three QR codes for paper, dataset and PhD internships.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 50,
+     "page_end": 50,
+     "role": "non_content",
+     "headline": "ICML bumper during Q&A.",
+     "summary": "Venue bumper frame carrying Q&A speech.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2025-oral-47248",
+   "contribution": "method",
+   "contribution_secondary": "theory",
+   "archetype": "problem_gap_fix",
+   "hook": "Opens with an optimal transport primer: finding a least-cost map or coupling between two distributions.",
+   "takeaway": "Hierarchical Refinement uses an optimality property of rank-2 low-rank OT to recursively co-cluster points, giving global bijective Monge maps in linear space and log-linear time on millions of points.",
+   "topics": [
+    "optimal transport",
+    "monge maps",
+    "low-rank optimal transport",
+    "scalability",
+    "multiscale methods"
+   ],
+   "n_slides": 26,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Hierarchical Refinement: optimal transport to infinity and beyond.",
+     "summary": "Title with authors and a Buzz Lightyear image.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Optimal transport finds a least-cost map or coupling between two distributions.",
+     "summary": "Mapping and coupling formulations shown as two point-matching diagrams.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "The Kantorovich problem finds the least-cost coupling, whose cost is the Wasserstein distance.",
+     "summary": "The Kantorovich objective with a coupling-matrix illustration.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "context",
+     "headline": "The Monge problem seeks a least-cost pushforward map, and when it exists it coincides with the optimal coupling.",
+     "summary": "Monge formulation with a pushforward diagram, then the equivalence to the coupling picture.",
+     "devices": []
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "context",
+     "headline": "Optimal transport underlies generative models, unpaired domain translation and shape registration.",
+     "summary": "A collage of application images from flow matching, face-to-cartoon translation and point-cloud registration.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "context",
+     "headline": "Classical OT solvers are cubic and Sinkhorn is quadratic, limiting them to thousands or tens of thousands of points.",
+     "summary": "Bullets on network simplex/Hungarian and Sinkhorn with their time and space complexities.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "gap",
+     "headline": "Modern single-cell, imaging and image-text datasets need OT alignments of millions to billions of points.",
+     "summary": "A dataset iceberg shows the sizes current OT handles at the tip and modern dataset sizes below.",
+     "devices": [
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "gap",
+     "headline": "Linear-time mini-batch OT incurs batch bias and low-rank OT forfeits bijective correspondences.",
+     "summary": "Two columns with coupling matrices for mini-batch OT and a low-rank OT diagram.",
+     "devices": [
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "gap",
+     "headline": "No existing method gives global, full-rank OT with linear space and time complexity.",
+     "summary": "Methods are placed on an alignment-quality versus scalability plot, then a bubble asks whether global full-rank linear OT is possible.",
+     "devices": [
+      "field_map",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "contributions",
+     "headline": "Hierarchical Refinement computes global bijective Monge maps in linear space and log-linear time on over a million points.",
+     "summary": "Bullets introduce HiRef as multiscale OT next to a stacked-partition figure.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "insight",
+     "headline": "Instead of a predefined grid, HiRef builds partitions intrinsic to the data from an optimality property of low-rank OT.",
+     "summary": "Prior multiscale OT's dyadic grids and curse of dimensionality are contrasted with data-intrinsic partitions.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "method",
+     "headline": "HiRef uses as a subroutine a low-rank OT problem whose inner marginal is fixed to be uniform.",
+     "summary": "The optimisation problem with a low-rank OT diagram.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 16,
+     "role": "method",
+     "headline": "For rank 2 the solutions are hard clusterings that co-cluster each point with its image under the optimal Monge map.",
+     "summary": "Clustering functions and the cyclic-monotonicity argument, then the resulting bipartition respected by the Monge map, with colour-coded points.",
+     "devices": [
+      "semantic_color",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "method",
+     "headline": "Recursing on each sub-partition independently down to the finest scale recovers a bijective map.",
+     "summary": "Algorithm bullets beside a stack of partition levels with an arrow.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "theory",
+     "headline": "By induction the procedure is guaranteed to find the optimal Monge map, conditional on an optimal low-rank solver.",
+     "summary": "Guarantee bullet with the partition-stack figure and a footnote on the condition.",
+     "devices": []
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "theory",
+     "headline": "Each scale defines an implicit hierarchical block coupling with upper and lower bounds on its cost.",
+     "summary": "Block-coupling definition with heatmaps across levels and the bound inequality.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 21,
+     "role": "method",
+     "headline": "HiRef needs O(n) space and O(nd log n) time, log-linear when the cost rank d is small, as for kernel costs or low-rank approximations.",
+     "summary": "Complexity bullets, then a slide on when the cost rank d is small relative to n.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "gap",
+     "headline": "Unlike grid-based multiscale OT, HiRef is full-rank, global and log-linear.",
+     "summary": "The quality-versus-scalability map returns with multiscale OT and HiRef added.",
+     "devices": [
+      "field_map",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "results",
+     "headline": "HiRef matches Sinkhorn cost and scales beyond a million points where most methods do not run.",
+     "summary": "Bullets on single-cell, ImageNet, MERFISH and synthetic benchmarks with a cost-versus-sample-size plot and brain-atlas alignments.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "gap",
+     "headline": "Neural OT pipelines rerun biased mini-batch OT at every training iteration.",
+     "summary": "Mini-batch OT training loop with annotations on local coupling and entropic bias.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "extension",
+     "headline": "HiRef can precompute global Monge pairs once and use them as supervised training pairs without batch bias.",
+     "summary": "The replacement objective with annotations on offline computation and O(1) indexing.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 27,
+     "role": "recap",
+     "headline": "HiRef scales OT linearly to millions of points via a local-to-global optimality property of low-rank OT.",
+     "summary": "The summary slide with a brain-alignment video, thanks, code link and poster pointer.",
+     "devices": [
+      "qr_link",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "non_content",
+     "headline": "ICML bumper during Q&A.",
+     "summary": "Venue bumper frame carrying Q&A speech about flow matching.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

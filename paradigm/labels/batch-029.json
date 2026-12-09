@@ -1,0 +1,1133 @@
+{
+ "decks": [
+  {
+   "talk_id": "icml2023-oral-25571",
+   "contribution": "method",
+   "archetype": "example_driven",
+   "hook": "A damped spring toy example where a plain neural network overfits five points and a PINN converges slowly.",
+   "takeaway": "Ehrenpreis-Palamodov lets one build Gaussian process kernels whose every realization exactly solves a given linear constant-coefficient PDE system, beating PINNs by orders of magnitude.",
+   "topics": [
+    "gaussian processes",
+    "partial differential equations",
+    "physics-informed machine learning",
+    "kernel methods"
+   ],
+   "n_slides": 10,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents GP priors for systems of linear PDEs with constant coefficients.",
+     "summary": "Title slide with a Maxwell-equation field figure and author list.",
+     "devices": [
+      "teaser_on_title"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "gap",
+     "headline": "On a damped spring, a neural network only fits the data points and a PINN needs ten times more epochs.",
+     "summary": "Video clip of the toy oscillator: five noisy samples, an unconstrained network that ignores the ODE, and a PINN that fits but is slow and, per the speaker, poorly motivated statistically.",
+     "devices": [
+      "toy_example",
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 7,
+     "role": "example",
+     "headline": "Solving the toy ODE algebraically and putting Gaussian weights on the solution basis gives a GP whose every sample solves the equation and fits quickly.",
+     "summary": "The ODE is recast as a polynomial, its roots give the solution space, and Gaussian coefficients turn that space into a GP prior; a video then shows this GP fitting the five points fast and accurately.",
+     "devices": [
+      "progressive_build",
+      "toy_example",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 12,
+     "role": "method",
+     "headline": "By the Ehrenpreis-Palamodov theorem PDE solutions are Fourier-like integrals, so EPGP learns the measure on top of an algebraic preprocessing step.",
+     "summary": "Build of the integral representation with the algebraic part and the learned measure labelled in colour, the scope (any input/output dimension, number of equations, PDE type) and a boxed definition of EPGP kernels constrained to PDE solutions.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "demo",
+     "headline": "EPGP learns a wave from its first frame and Maxwell's fields from a spiral, then infers the rest of the animation.",
+     "summary": "Video clip of learned wave-equation and Maxwell-equation solutions animated over time.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "results",
+     "headline": "On Maxwell's equations EPGP errors are orders of magnitude below PINN with less training time.",
+     "summary": "Table of RMSE versus number of datapoints for EPGP and PINN, with training time.",
+     "devices": [
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "results",
+     "headline": "On the heat equation EPGP with 10 points matches the best PINN, because it models exponential decay with exponentials.",
+     "summary": "Error-over-time curves for EPGP and PINN at several data sizes, plus solution and difference heatmaps.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 17,
+     "role": "recap",
+     "headline": "EPGP turns any linear constant-coefficient PDE into an exact, algorithmic GP prior that drops into standard GP tooling.",
+     "summary": "Conclusion bullets (EPGP, sparse S-EPGP, fully algorithmic, exact solutions, better than PINN, compatible with GP techniques) with a QR code to the paper website.",
+     "devices": [
+      "qr_link",
+      "text_slide"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2024-oral-35451",
+   "contribution": "method",
+   "contribution_secondary": "empirical_study",
+   "archetype": "problem_gap_fix",
+   "hook": "Asks whether the scaling seen for behaviour-cloning generalist agents like Gato and RT-1 extends to offline actor-critic RL.",
+   "takeaway": "Offline actor-critic with weighted likelihood losses and a Perceiver-style architecture scales like supervised learning and beats behaviour cloning, especially on low-quality data.",
+   "topics": [
+    "offline reinforcement learning",
+    "actor-critic",
+    "scaling laws",
+    "robot learning",
+    "transformers"
+   ],
+   "n_slides": 16,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 3,
+     "role": "title",
+     "headline": "The talk presents offline actor-critic RL scaled to large models by a large DeepMind team.",
+     "summary": "Title slide followed by a team photo slide, on which the four authors attending the conference are circled.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "question",
+     "headline": "The work asks whether scaling properties of large behaviour models extend to actor-critic algorithms.",
+     "summary": "Video clip while the speaker states the premise behind the work.",
+     "devices": []
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Policy improvement via supervised learning struggles with low-quality data and offline multi-task RL has not been scaled or analysed for scaling.",
+     "summary": "Premise/goals bullets reframing imitation as doing better than any expert from all data, then a boxed list of related work with its limitations.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "context",
+     "headline": "Robotics data ranges from expensive expert demos to cheap random exploration data with low success.",
+     "summary": "Cartoon plot of average success in the data against data quality, from expert demos to exploration data.",
+     "devices": [
+      "toy_example",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "gap",
+     "headline": "Behaviour cloning works with high-quality data but its performance falls as data quality decreases.",
+     "summary": "The BC objective is shown in a callout on the cartoon plot, then BC points drop along the data-quality axis.",
+     "devices": [
+      "toy_example",
+      "recurring_motif",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "gap",
+     "headline": "The LLM recipe of BC followed by RL from human feedback is the obvious alternative for improving beyond the data.",
+     "summary": "Callout on the same plot describing RLHF as improving over BC, ending with why one would do anything different.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "gap",
+     "headline": "A two-stage BC+RLHF recipe is complex, needs costly extra robot data, and robot suboptimal data differs from internet text.",
+     "summary": "Callout listing three reasons for a single-stage offline actor-critic approach.",
+     "devices": [
+      "recurring_motif",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 15,
+     "role": "method",
+     "headline": "Perceiver Actor-Critic trains with a weighted sum of BC, policy-improvement and distributional TD likelihood losses that can start as pure BC.",
+     "summary": "The total loss is built term by term with coloured highlights for the BC, Q-weighted policy and critic terms, and the cartoon plot then shows PAC expected to work across data qualities.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 17,
+     "role": "method",
+     "headline": "A Perceiver-style encoder-decoder with cross-attention input fusion and action-conditioned critic queries is what makes it scale.",
+     "summary": "Architecture diagram with modality encoders, latent self-attention and cross-attention decoders for policy and Q; a starburst callout says this, surprisingly, is all that was needed.",
+     "devices": [
+      "paper_figure_paste",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "setup",
+     "headline": "One language- and vision-conditioned model is trained on many simulated and real robot tasks.",
+     "summary": "Video clip of task environments, including a real-robot block stacking task.",
+     "devices": [
+      "video_grid"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "results",
+     "headline": "The actor-critic model matches or beats BC and prior state of the art across task groups, most where data quality is poor.",
+     "summary": "Bar chart of success per task group for prior Gato/RoboCat, own BC and PAC, with data success rates below.",
+     "devices": [
+      "assertion_title",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 21,
+     "role": "results",
+     "headline": "Offline actor-critic shows scaling laws like supervised learning and yields higher return per FLOP than BC up to 1B parameters.",
+     "summary": "Return-versus-FLOPs curves for BC and PAC at several model sizes, then an iso-return contour plot and a banner pointing to the paper for more.",
+     "devices": [
+      "chart_annotation",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "recap",
+     "headline": "Offline actor-critic is a viable alternative to BC for large models if losses are normalised, inputs not discretised and data is sufficient.",
+     "summary": "Summary bullets with practical recommendations and a thank-you.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "non_content",
+     "headline": "Venue frame shown during Q&A.",
+     "summary": "ICML bumper while a question on data coverage is answered.",
+     "devices": []
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "backup",
+     "headline": "The task groups have different data success rates and are balanced only by equal batch weighting.",
+     "summary": "The simulation results slide is revisited to answer a question about task balancing.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2024-oral-35461",
+   "contribution": "theory",
+   "contribution_secondary": "method",
+   "archetype": "problem_gap_fix",
+   "archetype_secondary": "theory_first",
+   "hook": "Contrasts the episodic, stationary environments RL is trained in with the single-life, time-varying real world.",
+   "takeaway": "With multi-step forecasts in non-stationary environments, always updating the policy is suboptimal; an optimal ratio of update and pause iterations follows from the environment's uncertainty.",
+   "topics": [
+    "non-stationary reinforcement learning",
+    "continual learning",
+    "forecasting",
+    "regret analysis"
+   ],
+   "n_slides": 21,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents pausing policy learning in non-stationary RL.",
+     "summary": "Title slide with author photos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "RL is trained in episodic stationary environments but must act in a single-life time-varying world, a gap that must be bridged.",
+     "summary": "A schematic simplified world and a real-city image are built up with their properties and an AI agent bridging them.",
+     "devices": [
+      "progressive_build",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 11,
+     "role": "gap",
+     "headline": "Reactive learning trains on past data and deploys in the future, so it errs when conditions change; proactive learning forecasts the future instead.",
+     "summary": "A past-present-future timeline of data, model and system is reduced to a reactive policy and contrasted with a proactive policy fitted to forecast data.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 13,
+     "role": "context",
+     "headline": "The simplest proactive scheme looks one step ahead and repeats the optimisation each step.",
+     "summary": "Timeline with one-step-ahead forecast data and iterated policies.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 18,
+     "role": "gap",
+     "headline": "Proactive learning faces a trade-off between rapid adaptation and reliable decisions whose balance depends on how fast the environment shifts.",
+     "summary": "A policy-space cartoon of optimisation paths is annotated with overfitting and non-robust regimes next to a balance scale, which grows into a triad with environment shift.",
+     "devices": [
+      "progressive_build",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 20,
+     "role": "context",
+     "headline": "The agent therefore forecasts several steps ahead and incrementally updates towards the target future policy.",
+     "summary": "Timeline with a far-future forecast and a chain of policy iterates.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 23,
+     "role": "insight",
+     "headline": "With multi-step non-stationary prediction, always updating the policy is not optimal; adaptive updating equals constant updating with early stopping.",
+     "summary": "A boxed main-insight statement, a timeline split into optimise and pause phases, and a second boxed statement on early stopping.",
+     "devices": [
+      "takeaway_line",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 37,
+     "role": "example",
+     "headline": "The optimal number of gradient steps at each time should track the environment's aleatoric uncertainty, which is unknown in advance.",
+     "summary": "A 3D policy-space cartoon tracks optimal policies, adds the objective of summed suboptimality gaps, and walks through slow-then-fast and fast-then-slow environments showing how the iteration counts should differ.",
+     "devices": [
+      "progressive_build",
+      "toy_example",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 40,
+     "role": "method",
+     "headline": "Adaptive iteration counts are approximated by a constant step size with early stopping, reducing the problem to choosing the number of update iterations.",
+     "summary": "The same cartoon redrawn with constant steps and an objective with an indicator for the update phase.",
+     "devices": [
+      "diagram_morph",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 41,
+     "page_end": 43,
+     "role": "insight",
+     "headline": "Reaching the next optimum is not desirable because the previous optimal policy is not the best initialisation for the next step.",
+     "summary": "Text slides ask whether always minimising the optimality gap helps continual learning and answer no.",
+     "devices": [
+      "question_slide",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 44,
+     "page_end": 47,
+     "role": "motivating_evidence",
+     "headline": "In a switching-goal cliffworld Q-learning fails after the goal switch while forecasting-based reinitialisation adapts.",
+     "summary": "Gridworld and reward curve, annotated step by step with the goal switch, fixed parameters and a box around the recovered reward.",
+     "devices": [
+      "progressive_build",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 48,
+     "page_end": 50,
+     "role": "method",
+     "headline": "The update/pause problem is relaxed by upper-bounding the regret into policy-optimisation, Q-forecasting and non-stationarity terms.",
+     "summary": "Timeline of update and pause phases with the objective, then the regret bound with each term labelled.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 51,
+     "page_end": 55,
+     "role": "method",
+     "headline": "The three regret terms correspond to rapid adaptation, reliable decisions and environment shift, and strategic pausing balances them.",
+     "summary": "The regret bound is shown with one term at a time highlighted and linked to the earlier balance-scale triad.",
+     "devices": [
+      "spotlight_dim",
+      "recurring_motif",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 56,
+     "page_end": 59,
+     "role": "method",
+     "headline": "The optimal pause length minimising the upper bound has a closed form in the uncertainty of the update and pause phases.",
+     "summary": "A question slide asks whether the upper-bound optimum is meaningful, followed by the closed-form solution with its uncertainty parameters labelled.",
+     "devices": [
+      "question_slide",
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 60,
+     "page_end": 63,
+     "role": "analysis",
+     "headline": "Numerically, the optimal pause length grows with early-stage uncertainty: hold your policy rather than update when the environment is too uncertain.",
+     "summary": "Curves of the upper bound against pause length for different uncertainty ratios, annotated with the trend and a concluding message.",
+     "devices": [
+      "chart_annotation",
+      "takeaway_line",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 64,
+     "page_end": 65,
+     "role": "results",
+     "headline": "In high-dimensional MuJoCo tasks with varying rewards there is an optimal nonzero ratio between pause and update phases.",
+     "summary": "Four reward-versus-update-frequency plots for HalfCheetah and Swimmer, then the best points circled.",
+     "devices": [
+      "small_multiples",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 66,
+     "page_end": 66,
+     "role": "closing",
+     "headline": "Poster location, contact and thanks.",
+     "summary": "Author photos, QR code and poster session details; Q&A follows.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 67,
+     "page_end": 67,
+     "role": "non_content",
+     "headline": "Venue frame during Q&A.",
+     "summary": "ICML bumper while questions on delays and stochastic environments are answered.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2024-oral-35469",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Recalls the pretrain-then-finetune paradigm in computer vision.",
+   "takeaway": "Switching image-GPT's autoregressive target from raw pixels to semantic tokens and adding a discriminative decoder reaches 90% ImageNet top-1 with public data only.",
+   "topics": [
+    "self-supervised learning",
+    "autoregressive pretraining",
+    "visual representation learning",
+    "vision transformers"
+   ],
+   "n_slides": 15,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents D-iGPT, a rejuvenated image-GPT for visual representation learning.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Vision models are pretrained on large datasets and finetuned on downstream tasks.",
+     "summary": "ImageNet pretraining icon, then transfer to segmentation, detection and fine-grained datasets.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 6,
+     "role": "context",
+     "headline": "Autoregressive pretraining drove GPT in NLP and was carried to vision by PixelCNN and iGPT.",
+     "summary": "Video clip on autoregressive LLM pretraining, then bullets and figures on PixelCNN and iGPT next-pixel prediction.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 10,
+     "role": "overview",
+     "headline": "D-iGPT groups patches into clusters, predicts semantic tokens from a discriminatively trained tokenizer, and adds generative and discriminative decoders.",
+     "summary": "The D-iGPT diagram is built up: clustered patches into a ViT, a tokenizer, a generative decoder for next-cluster prediction and a discriminative decoder for visible clusters.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "results",
+     "headline": "D-iGPT ViT-B reaches 86.2% ImageNet top-1 and transfers to outperform previous ViTs on segmentation.",
+     "summary": "Full comparison table with the D-iGPT rows boxed, with bullets added for classification and segmentation.",
+     "devices": [
+      "table_highlight",
+      "paper_table_paste",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 14,
+     "role": "results",
+     "headline": "D-iGPT outperforms supervised and self-supervised models on out-of-domain ImageNet variants.",
+     "summary": "Robustness table, then the D-iGPT rows boxed with a one-line claim.",
+     "devices": [
+      "table_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 16,
+     "role": "results",
+     "headline": "D-iGPT reaches 90% ImageNet top-1 using only public ImageNet-1K/21K data with ViT-H.",
+     "summary": "Comparison table where private-data methods are greyed and D-iGPT rows highlighted, then a bullet with the 90% claim.",
+     "devices": [
+      "spotlight_dim",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "results",
+     "headline": "Linear-probe accuracy grows with larger pretraining data.",
+     "summary": "Line plot of linear-probe top-1 against model size for ImageNet-1K and 21K, with the dataset-scale gap boxed.",
+     "devices": [
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "results",
+     "headline": "D-iGPT improves consistently with bigger model sizes.",
+     "summary": "The same linear-probe plot with the model-scale trend boxed.",
+     "devices": [
+      "chart_annotation",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 21,
+     "role": "ablation",
+     "headline": "Pixel or VQVAE targets make iGPT less effective than MAE, while discriminatively trained tokens make it surpass MAE at lower cost.",
+     "summary": "Ablation table over tokenizers with the pixel/VQVAE rows boxed and then the DINO/CLIP rows, with explanatory bullets.",
+     "devices": [
+      "progressive_build",
+      "table_highlight",
+      "moving_highlight"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "results",
+     "headline": "Under the same CLIP targets, D-iGPT beats masked image modeling and knowledge distillation paradigms.",
+     "summary": "Small table comparing MAE, EVA, KD and D-iGPT on ImageNet and ADE20K with explanatory notes.",
+     "devices": [
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 27,
+     "role": "ablation",
+     "headline": "Generative and discriminative decoders together give the best accuracy, while extra distillation hurts.",
+     "summary": "Decoder ablation table with highlights moving row by row while bullets are added.",
+     "devices": [
+      "progressive_build",
+      "moving_highlight",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "recap",
+     "headline": "Predicting semantic tokens instead of pixels boosts GPT-style vision pretraining to 90.0% top-1 on public data.",
+     "summary": "Two conclusion bullets.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "closing",
+     "headline": "Thanks and contact details for the original authors.",
+     "summary": "Thank-you slide with email and GitHub pointer.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2024-oral-35478",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Opens with background on deep Gaussian processes, inducing points and variational inference.",
+   "takeaway": "Parameterising the inducing-point posterior of deep GPs with a denoising diffusion SDE and a bridge-process ELBO gives better inference than DSVI and IPVI.",
+   "topics": [
+    "deep gaussian processes",
+    "variational inference",
+    "diffusion models",
+    "stochastic differential equations"
+   ],
+   "n_slides": 20,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents denoising diffusion variational inference for inducing points in deep GPs.",
+     "summary": "Title slide with logos and authors.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "gap",
+     "headline": "Existing DGP inference either assumes too simple a posterior (DSVI) or relies on unstable adversarial learning (IPVI).",
+     "summary": "Background bullets on DGPs and variational inference ending with the limitations of traditional methods.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "contributions",
+     "headline": "DDVI parameterises the inducing-point posterior with a denoising diffusion SDE and derives a new variational lower bound.",
+     "summary": "Bullet slides on the proposed method and the list of contributions.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 7,
+     "role": "context",
+     "headline": "GPs, sparse GPs with inducing points and deep GPs define the model whose inducing posterior must be inferred.",
+     "summary": "Formula slides for the GP prior, the sparse GP with inducing variables and the stacked DGP joint density.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "method",
+     "headline": "The inducing-point posterior is sampled by a Markov chain modelled as the time reversal of a forward noising diffusion SDE.",
+     "summary": "Formulas for the sequential latent model and the forward and reverse SDEs, noting that direct sampling is complicated.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "The intractable score is learned by score matching that minimises a KL between path measures.",
+     "summary": "Text slide on the score-matching technique and the difficulty of computing the KL.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "method",
+     "headline": "A Gaussian bridge process makes the KL divergence and the log-likelihood gradient tractable.",
+     "summary": "KL decomposition, bridge process definition with mean and variance ODEs, and its analytical reverse SDE and score.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 15,
+     "role": "method",
+     "headline": "Combining the Girsanov-based KL term and the bridge term yields a new evidence lower bound for DGPs.",
+     "summary": "Derivation of both terms and the resulting ELBO.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "method",
+     "headline": "DDVI is trained by gradient descent on the ELBO using simulated diffusion paths per mini-batch.",
+     "summary": "Algorithm box for the training procedure.",
+     "devices": []
+    },
+    {
+     "page_start": 17,
+     "page_end": 18,
+     "role": "results",
+     "headline": "DDVI gives favourable results against DSVI, IPVI and SGHMC on regression, classification and data recovery.",
+     "summary": "Pasted regression RMSE/NLL plots and classification and reconstruction tables from the paper.",
+     "devices": [
+      "paper_figure_paste",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "closing",
+     "headline": "Thanks and invitation to questions.",
+     "summary": "Thank-you slide.",
+     "devices": []
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "non_content",
+     "headline": "Venue frame during Q&A.",
+     "summary": "ICML bumper shown while a question is asked.",
+     "devices": []
+    },
+    {
+     "page_start": 21,
+     "page_end": 23,
+     "role": "backup",
+     "headline": "Answering a comparison question, the speaker revisits the derivation and the regression experiments.",
+     "summary": "Earlier ELBO derivation and experiment slides are shown again during Q&A.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2024-oral-35488",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Shows that an LLM asked to write Blender code for 'three boxes stacked' produces unstacked boxes.",
+   "takeaway": "An LLM agent that plans scenes as relational graphs, writes Blender code, critiques renders with a VLM and learns a reusable skill library produces more constraint-satisfying 3D scenes.",
+   "topics": [
+    "llm agents",
+    "text-to-3d",
+    "scene generation",
+    "code generation",
+    "vision-language models"
+   ],
+   "n_slides": 19,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents SceneCraft, an LLM agent that writes Blender code for 3D scenes.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "gap",
+     "headline": "Text-to-3D scene generation is hard for LLMs because naively generated Blender code ignores spatial relations.",
+     "summary": "Bullets on the task's challenges beside a query for three stacked boxes and a render where they are not stacked.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "insight",
+     "headline": "Art studios build animations through an iterative pipeline, which SceneCraft emulates with LLM agents.",
+     "summary": "List of animation production stages beside a film still, then boxed and labelled as iterative.",
+     "devices": [
+      "progressive_build",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "overview",
+     "headline": "SceneCraft combines an inner loop that writes and refines Blender code with an outer loop that learns a reusable skill library.",
+     "summary": "Overview diagram of renderer, critic, LLM agent and spatial skill library.",
+     "devices": []
+    },
+    {
+     "page_start": 6,
+     "page_end": 11,
+     "role": "method",
+     "headline": "The inner loop retrieves assets, decomposes the scene, builds a relational scene graph, writes constraint-based Blender code and revises it from VLM critique.",
+     "summary": "A pasted workflow figure, then a diagram built step by step from asset retrieval to scene graph, LLM coder and the render-critique loop over iterations.",
+     "devices": [
+      "paper_figure_paste",
+      "progressive_build",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 13,
+     "role": "example",
+     "headline": "In one self-improvement step the VLM suggests moving the bridge into the background and the re-rendered scene follows.",
+     "summary": "VLM critique text and code next to the before and after renders, then the sequence of iterations.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 15,
+     "role": "method",
+     "headline": "The outer loop updates library functions, e.g. adding orientation similarity to the parallelism relation, for future queries.",
+     "summary": "The overview diagram returns, followed by a code diff of the updated parallelism function and the outer-loop algorithm.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "qualitative",
+     "headline": "SceneCraft satisfies spatial constraints such as stacking and trees along a road better than BlenderGPT.",
+     "summary": "Pairs of BlenderGPT and SceneCraft renders for four queries.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "results",
+     "headline": "SceneCraft beats BlenderGPT on CLIP similarity and constraint score, and removing any component hurts, the inner loop most.",
+     "summary": "Small table with BlenderGPT, SceneCraft and leave-one-out ablations.",
+     "devices": [
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "extension",
+     "headline": "SceneCraft scenes give fine-grained control that improves VideoPoet video generation on the Sintel film.",
+     "summary": "Tables of scene and video metrics with frames from ground truth, text-to-video and scene-to-video generations.",
+     "devices": [
+      "assertion_title",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 21,
+     "role": "qualitative",
+     "headline": "Generated code encodes the query's constraints, such as proximity, alignment and minimum distance.",
+     "summary": "Three examples showing the query, the generated constraint code and the rendered scene.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "recap",
+     "headline": "SceneCraft is a multimodal agent that self-improves and builds a reusable code library without fine-tuning.",
+     "summary": "Video clip while the speaker concludes.",
+     "devices": []
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "closing",
+     "headline": "Poster session pointer and thanks.",
+     "summary": "Slide inviting the audience to the poster.",
+     "devices": []
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "non_content",
+     "headline": "Venue frame during Q&A.",
+     "summary": "ICML bumper during audience questions.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2024-oral-35491",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Points out that existing video understanding stays at shallow perception of simple videos.",
+   "takeaway": "A scene-graph-grounded video MLLM (MotionEpic) driven by a five-step Video-of-Thought reasoning chain from perception to cognition improves complex video QA.",
+   "topics": [
+    "video understanding",
+    "multimodal llms",
+    "chain-of-thought reasoning",
+    "scene graphs",
+    "video question answering"
+   ],
+   "n_slides": 27,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents Video-of-Thought, step-by-step video reasoning from perception to cognition.",
+     "summary": "Title slide with affiliations, a QR code and project, paper and code links.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "gap",
+     "headline": "Existing video understanding handles only perceptual-level understanding of simple videos, while complex videos need spatiotemporal and implication-level reasoning.",
+     "summary": "Motivation bullets contrasting shallow perception with complex video reasoning.",
+     "devices": [
+      "text_slide",
+      "section_tag",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 5,
+     "role": "insight",
+     "headline": "Human video reasoning needs fine-grained pixel perception, commonsense cognition, and a multi-hop procedure from low to high level.",
+     "summary": "Three slides each state one keynote of human cognition next to the same example of a truck tracked, linked to commonsense and answered.",
+     "devices": [
+      "running_example",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "method",
+     "headline": "MotionEpic is a video LLM that takes a text prompt, the video and a spatial-temporal scene graph.",
+     "summary": "Architecture figure of the LLM with video encoder, text prompt and STSG encoder.",
+     "devices": [
+      "paper_figure_paste",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "method",
+     "headline": "Integrating the STSG representation filters background and models compositional spatiotemporal semantics.",
+     "summary": "Overlay of a partial STSG over video frames and its text encoding, then bullets on its advantages.",
+     "devices": [
+      "section_tag",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "Grounding-aware tuning enhances coarse- and fine-grained video-scene correspondence.",
+     "summary": "Bullets listing the tuning objectives for coarse- and fine-grained correspondence.",
+     "devices": [
+      "section_tag",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "overview",
+     "headline": "The Video-of-Thought framework decomposes reasoning into five steps from pixel grounding to semantic comprehension.",
+     "summary": "Full figure of all five reasoning steps with inputs and outputs.",
+     "devices": [
+      "paper_figure_paste",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 15,
+     "role": "method",
+     "headline": "Each VoT step - target identification, object tracking, action analysis, ranked answering and answer verification - feeds the next.",
+     "summary": "One slide per step showing its prompt and output on the same truck-and-neighbourhood question.",
+     "devices": [
+      "running_example",
+      "section_tag",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "setup",
+     "headline": "The evaluation uses complex video QA, with Action Genome and WebVid for grounding-aware tuning.",
+     "summary": "Settings bullets for task, tuning corpus and baselines.",
+     "devices": [
+      "section_tag",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 19,
+     "role": "results",
+     "headline": "MotionEpic with VoT achieves the best scores on STAR, Causal-VidQA and NExT-QA against SoTA and CoT baselines.",
+     "summary": "Three pasted results tables, the last with VoT and CoT rows boxed.",
+     "devices": [
+      "paper_table_paste",
+      "table_highlight",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "results",
+     "headline": "VoT also leads zero-shot video QA.",
+     "summary": "Zero-shot results table.",
+     "devices": [
+      "paper_table_paste",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "analysis",
+     "headline": "Probing shows MotionEpic's grounding of objects, scene-graph triplets and actions.",
+     "summary": "Bar chart of MotionEpic against grounding baselines and humans.",
+     "devices": [
+      "paper_figure_paste",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "ablation",
+     "headline": "Removing grounding-aware tuning objectives lowers zero-shot accuracy.",
+     "summary": "Bar chart of performance drop when each tuning term is ablated.",
+     "devices": [
+      "paper_figure_paste",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "analysis",
+     "headline": "Human evaluation and error breakdown show where VoT improves reasoning over CoT.",
+     "summary": "Table of human evaluation and bar charts of error rates per category.",
+     "devices": [
+      "paper_figure_paste",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 26,
+     "role": "qualitative",
+     "headline": "VoT traces lead to correct answers on complex video questions where other video LLMs fail.",
+     "summary": "A full five-step reasoning trace on one video, then several questions with marks for which model answered correctly.",
+     "devices": [
+      "failure_gallery",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "closing",
+     "headline": "Thanks and Q&A.",
+     "summary": "Thank-you slide.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,936 @@
+{
+ "decks": [
+  {
+   "talk_id": "iclr2023-oral-12763",
+   "contribution": "empirical_study",
+   "contribution_secondary": "method",
+   "archetype": "paper_order",
+   "archetype_secondary": "empirical_study",
+   "hook": "Scaling image models has improved accuracy and transfer; does the same trend hold for learned symmetries?",
+   "takeaway": "Measured with the Lie derivative, models become more equivariant as they become more accurate, with aliasing in activations and normalization layers as the main source of remaining equivariance error.",
+   "topics": [
+    "equivariance",
+    "symmetry",
+    "image classification",
+    "interpretability",
+    "aliasing"
+   ],
+   "n_slides": 12,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk introduces the Lie derivative as a tool for measuring learned equivariance.",
+     "summary": "Title slide with paper title, authors and university logo.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Scaling image models has improved both ImageNet accuracy and out-of-distribution representations.",
+     "summary": "Two pasted plots from prior work show accuracy and transfer improving with model scale; the speaker asks whether learned symmetries follow the same trend.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Invariance keeps the label fixed under a transformation while equivariance moves the features with it.",
+     "summary": "Cat images illustrate translation invariance versus equivariance as the properties the talk wants to measure.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 7,
+     "role": "method",
+     "headline": "The Lie derivative measures equivariance as the derivative of the transform-apply-untransform path with respect to the transformation parameter.",
+     "summary": "A commutative diagram is built click by click (transform, apply f, inverse transform) and ends with the boxed limit definition of the Lie derivative.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "method",
+     "headline": "Measuring equivariance in the continuous limit matches the continuous nature of images and decomposes over layers via the chain rule.",
+     "summary": "Two bullets with a continuous-vs-pixelated surface figure and the chain-rule equation give the reasons for taking the limit.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 12,
+     "role": "results",
+     "headline": "Across hundreds of pretrained models, equivariance error falls as ImageNet accuracy rises, regardless of architecture.",
+     "summary": "A scatter of equivariance error versus accuracy (CNN, ViT, Mixer) is shown with a second discrete consistency metric giving the same trend; the two-result slide returns as a frame.",
+     "devices": [
+      "recurring_motif",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 14,
+     "role": "analysis",
+     "headline": "Activation and normalization layers contribute most of the equivariance error because nonlinearities create high frequencies that alias.",
+     "summary": "Layer-wise stacked bars for several transformations, then Fourier spectra of a sine wave passed through Swish and ReLU to explain aliasing.",
+     "devices": [
+      "progressive_build",
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "recap",
+     "headline": "More accurate models seem to learn implicit anti-aliasing and become more equivariant.",
+     "summary": "The two main result plots return as the speaker summarises the findings so far before the out-of-distribution result.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "results",
+     "headline": "On out-of-distribution data the correlation between accuracy and equivariance breaks down, so learned equivariance is distribution dependent.",
+     "summary": "Five small scatter plots for ImageNet train/test, CIFAR-100, histology and retinopathy; the speaker closes by pointing to the paper.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12764",
+   "contribution": "method",
+   "contribution_secondary": "empirical_study",
+   "archetype": "paper_order",
+   "hook": "Contrast the usual picture of a non-convex loss landscape with the claim that independently trained models share one basin up to permutation.",
+   "takeaway": "Permuting hidden units lets independently trained models be merged in weight space with little or no loss barrier, suggesting a single basin modulo permutation symmetries.",
+   "topics": [
+    "loss landscape",
+    "model merging",
+    "permutation symmetry",
+    "linear mode connectivity",
+    "deep learning theory"
+   ],
+   "n_slides": 15,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Git Re-Basin merges models modulo permutation symmetries.",
+     "summary": "Dark title slide with paper title and authors.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "hook",
+     "headline": "Independently trained models can be teleported into the same basin by permuting hidden units.",
+     "summary": "A rugged 3D loss surface is followed by a cartoon of two basins where permuting model B lands it next to A; the speaker gives scientific and practical reasons to care (federated learning, model soups).",
+     "devices": [
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 7,
+     "role": "context",
+     "headline": "Swapping hidden units gives functionally equivalent models with different parameters, and there are astronomically many such permutations.",
+     "summary": "Two small networks with swapped units are built up with the ResNet50 count of equivalent points and a pointer to related work.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "context",
+     "headline": "The goal is to find the permutation of B that minimises the interpolation loss barrier to A.",
+     "summary": "Hand-drawn figure of equivalent points of B and loss curves along linear interpolation, with and without permutation; the last click adds the band 'How to find pi?'.",
+     "devices": [
+      "progressive_build",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "method",
+     "headline": "Three algorithms find the permutation: activation matching, weight matching and a straight-through estimator.",
+     "summary": "A text list of the three algorithms; the second click dims all but weight matching, which is NP-hard but approximated in seconds.",
+     "devices": [
+      "spotlight_dim",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "signpost",
+     "headline": "Section divider for the experiments.",
+     "summary": "Single line 'selected experiments!'.",
+     "devices": []
+    },
+    {
+     "page_start": 13,
+     "page_end": 16,
+     "role": "results",
+     "headline": "Weight matching removes the loss barrier for an MLP on MNIST and a wide ResNet on CIFAR-10.",
+     "summary": "Interpolation loss curves for naive versus weight-matched merging are filled in click by click on two empty axes.",
+     "devices": [
+      "progressive_build",
+      "before_after",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 18,
+     "role": "results",
+     "headline": "For a CIFAR-10 MLP and ImageNet ResNet50 the barrier is reduced but not eliminated.",
+     "summary": "The same plot layout with harder settings; the barrier on ImageNet drops by about two thirds.",
+     "devices": [
+      "progressive_build",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 21,
+     "role": "results",
+     "headline": "Wider models merge with lower loss barriers.",
+     "summary": "Loss barrier versus width multiplier for VGG-16 and ResNet20 is revealed on empty axes, falling toward zero with width.",
+     "devices": [
+      "assertion_title",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 23,
+     "role": "results",
+     "headline": "Merging models trained on disjoint biased splits of CIFAR-100 gives lower test loss than either input model.",
+     "summary": "Interpolation test-loss curve for split-data training with naive and weight-matching merges, ensembling and combined-data training as references.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 25,
+     "role": "results",
+     "headline": "Merged models are better calibrated than their biased inputs and approach ensembling at half the parameters.",
+     "summary": "Calibration curves on train and test for model A, model B, naive merging and weight matching.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 28,
+     "role": "recap",
+     "headline": "Loss landscapes seem to contain one basin modulo permutation, merging is fast without data, and merged models can outperform their inputs.",
+     "summary": "Three numbered takeaways appear one per click on a full-colour slide.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "closing",
+     "headline": "Authors, poster number and paper link.",
+     "summary": "Author photos, university logo, poster number and a QR code to the paper.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12765",
+   "contribution": "method",
+   "archetype": "question_driven",
+   "archetype_secondary": "paper_order",
+   "hook": "Periodic signals are everywhere, from vital signs to satellite imagery, but labels for them are expensive to collect.",
+   "takeaway": "SimPer learns periodic representations without labels by using frequency-altering augmentations as negatives, a periodicity-aware feature similarity and a generalized contrastive loss.",
+   "topics": [
+    "self-supervised learning",
+    "contrastive learning",
+    "periodic signals",
+    "physiological sensing",
+    "video"
+   ],
+   "n_slides": 21,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "SimPer: simple self-supervised learning of periodic targets.",
+     "summary": "Title slide with author photos, affiliations, oral badge and a QR code to the paper.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "gap",
+     "headline": "Labels for periodic targets such as heart rate, land temperature or motor symptoms are costly and hard to scale.",
+     "summary": "A video clip accompanies the speaker listing periodic applications and why labelling them is hard, motivating self-supervision.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Contrastive SSL methods like SimCLR learn by pulling augmented views together and pushing others apart.",
+     "summary": "An embedding-sphere sketch is built up with positive and negative image views.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Standard augmentations make it hard to tell whether two videos share the same frequency.",
+     "summary": "A video clip shows clips whose speeds are hard to compare, illustrating what standard invariances ignore.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "question",
+     "headline": "How should view construction, feature similarity and the loss be designed for periodic targets?",
+     "summary": "Slide title asks whether SSL works for periodic targets and lists three coloured questions.",
+     "devices": [
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "example",
+     "headline": "Videos with the same activity can differ in frequency and different activities can share it, so frequency must shape the views.",
+     "summary": "A long video clip walks through example videos sped up and slowed down.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 13,
+     "role": "method",
+     "headline": "Speed-changed copies of an input act as negatives (periodicity-variant) while identity-preserving transforms act as positives (periodicity-invariant).",
+     "summary": "A diagram is built stage by stage: input clip, resampled copies at 0.8x/1x/1.5x with their signals, then variant and invariant augmentation boxes.",
+     "devices": [
+      "progressive_build",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 15,
+     "role": "signpost",
+     "headline": "The next part asks how to measure similarity of periodic representations.",
+     "summary": "The augmentation diagram is dimmed under a red question band, followed by a section header on feature similarity.",
+     "devices": [
+      "question_slide",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 20,
+     "role": "method",
+     "headline": "A periodic feature similarity stays high under time shift and reversal and changes smoothly with frequency, unlike cosine similarity.",
+     "summary": "After a video clip, conventional and periodic similarity are compared column by column on anchor, shifted, reversed and frequency-changed features with colour-coded arrows.",
+     "devices": [
+      "progressive_build",
+      "side_by_side",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 25,
+     "role": "method",
+     "headline": "A generalized contrastive loss weights negatives by their continuous frequency difference instead of treating them as equally wrong.",
+     "summary": "Two encoders and speed-labelled features are linked by dotted lines click by click, with the InfoNCE equation and then the generalized loss beside it.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 27,
+     "role": "setup",
+     "headline": "SimPer is evaluated on six periodic datasets across vision, action counting, remote sensing and physiology.",
+     "summary": "A datasets-and-tasks slide followed by a short video clip of the datasets.",
+     "devices": []
+    },
+    {
+     "page_start": 28,
+     "page_end": 30,
+     "role": "results",
+     "headline": "SimPer beats SimCLR, MoCo v2, BYOL and CVRL and even the supervised baseline on heart rate and repetition counting.",
+     "summary": "Bar charts of MAE on UBFC and Countix are revealed with a red dashed supervised reference line.",
+     "devices": [
+      "progressive_build",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 34,
+     "role": "analysis",
+     "headline": "SimPer learns representations ordered by frequency like supervised features, while other SSL methods do not.",
+     "summary": "2D projections of learned features coloured by frequency are added one method at a time, supervised versus self-supervised.",
+     "devices": [
+      "progressive_build",
+      "small_multiples",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 37,
+     "role": "analysis",
+     "headline": "SimPer features generalize to unseen frequency ranges in both interpolation and extrapolation where supervised features fail.",
+     "summary": "Label distributions with held-out ranges next to feature projections for supervised and SimPer, with green/yellow/red boxes marking success or failure.",
+     "devices": [
+      "progressive_build",
+      "annotated_image",
+      "failure_gallery"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 38,
+     "role": "closing",
+     "headline": "Project page and code links.",
+     "summary": "Title restated with QR code and links to project page and code; the speaker thanks the audience.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 39,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12766",
+   "contribution": "theory",
+   "contribution_secondary": "empirical_study",
+   "archetype": "theory_first",
+   "hook": "Recommender systems increasingly shape what people consume, yet their effect on content producers is little studied.",
+   "takeaway": "Modeling producers as players in an exposure game shows that more recommender exploration counterintuitively pushes producers toward homogeneous content.",
+   "topics": [
+    "recommender systems",
+    "game theory",
+    "nash equilibrium",
+    "content creators",
+    "algorithmic auditing"
+   ],
+   "n_slides": 9,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Modeling content creator incentives on algorithm-curated platforms.",
+     "summary": "Title slide with presenter name and author photos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Recommendation influences what people watch, buy and vote for.",
+     "summary": "An empty title slide fills in with screenshots of recommendation feeds; the speaker notes prior work focuses on consumers rather than producers.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 15,
+     "role": "method",
+     "headline": "In an exposure game, producers choose item embeddings to maximise softmax exposure to consumer embeddings and keep adapting their content.",
+     "summary": "A diagram of consumers, recommender, producers and latent space is built click by click with emoji items, then the producer utility formula and a thought bubble 'How do I maximize engagement?' as producers move their items.",
+     "devices": [
+      "progressive_build",
+      "running_example",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 22,
+     "role": "theory",
+     "headline": "Pure Nash equilibria often do not exist, while mixed equilibria always exist but are hard to find.",
+     "summary": "A three-consumer counterexample on the circle is built with producer best responses on the left; cited existence theorems for softmax and hardmax games appear on the right with a red note that proofs are nonconstructive.",
+     "devices": [
+      "progressive_build",
+      "toy_example",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 27,
+     "role": "theory",
+     "headline": "When consumers are similar or the recommender explores a lot, all producers are incentivised to cater to the average consumer.",
+     "summary": "Average-consumer and consumer-similarity notions are introduced as diagrams, then the main theorem box appears with an informal red takeaway line.",
+     "devices": [
+      "assertion_title",
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 29,
+     "role": "results",
+     "headline": "On MovieLens embeddings, higher exploration temperature yields fewer, larger content clusters at equilibrium.",
+     "summary": "Box plots of cluster counts versus temperature for NMF and PMF with bullet setup, then an example equilibrium on synthetic data.",
+     "devices": [
+      "assertion_title",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 31,
+     "role": "extension",
+     "headline": "Exposure games can audit a recommender before deployment, revealing a male-oriented content incentive for NMF but not PMF.",
+     "summary": "Box plots of a gender-orientation score per algorithm and temperature with explanatory bullets; a red annotation explains the y-axis.",
+     "devices": [
+      "progressive_build",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 33,
+     "role": "recap",
+     "headline": "Recommenders induce strong content incentives, exploration homogenises content, and exposure games enable pre-deployment audits.",
+     "summary": "Three takeaway lines appear one by one with the speaker's contact links.",
+     "devices": [
+      "progressive_build",
+      "text_slide",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 34,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICLR logo frame; the attached speech is Q&A.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12767",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "archetype_secondary": "paper_order",
+   "hook": "Transfer learning trains one model to reuse on many downstream tasks.",
+   "takeaway": "A supervised training recipe with multi-crop, an expendable projector and cosine cross-entropy reaches state-of-the-art transfer while keeping ImageNet accuracy.",
+   "topics": [
+    "transfer learning",
+    "supervised learning",
+    "representation learning",
+    "image classification"
+   ],
+   "n_slides": 15,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "No reason for no supervision: improved generalization in supervised models.",
+     "summary": "Title slide over a robot photo with lab logos and a link to code and pretrained models.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Models trained on one task, by supervised or self-supervised learning, are reused on many transfer tasks.",
+     "summary": "A diagram from a training task to a model to a grid of downstream datasets, then two training options are added.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 10,
+     "role": "gap",
+     "headline": "Existing supervised, semi-supervised and self-supervised models trade off ImageNet accuracy against transfer accuracy.",
+     "summary": "A training-versus-transfer plot is filled method by method, the previous state-of-the-art frontier is shaded, and a 'Goal' arrow points beyond it.",
+     "devices": [
+      "progressive_build",
+      "field_map",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 16,
+     "role": "overview",
+     "headline": "The improved supervised setup adds multi-crop augmentation, an expendable projector head and a cosine cross-entropy loss.",
+     "summary": "A ResNet50 diagram grows stage by stage as numbered components are listed, with an inset zoom on the projector architecture.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram",
+      "zoom_inset"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 19,
+     "role": "method",
+     "headline": "The loss is cosine cross-entropy summed over all global and local crops and applied after the projector.",
+     "summary": "The equation is built term by term with bullets for each change.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 21,
+     "role": "overview",
+     "headline": "The recipe changes basic supervised learning in three ways, with optional class prototypes as a fourth.",
+     "summary": "The numbered list with the full pipeline returns, then a fourth optional item is added while the diagram is dimmed.",
+     "devices": [
+      "progressive_build",
+      "checklist_callback",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 23,
+     "role": "method",
+     "headline": "Online Class Means replace learnable class weights with class means from a memory bank of momentum-encoder features.",
+     "summary": "Nearest Class Means is recalled, then its online version is shown with a small architecture diagram and highlighted key words.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 26,
+     "role": "setup",
+     "headline": "Models are trained on ImageNet-1K and evaluated with linear probes on 13 transfer datasets aggregated by log-odds.",
+     "summary": "Training and linear-probe diagram, then a text slide on the evaluation protocol.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 29,
+     "role": "ablation",
+     "headline": "Projector depth controls the trade-off between ImageNet accuracy and transfer accuracy.",
+     "summary": "A dual-axis plot of ImageNet and transfer accuracy versus projector depth is revealed point by point under an observation box.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "analysis",
+     "headline": "The projector also changes the learned representations, raising coding length and spreading singular values.",
+     "summary": "Bar chart of coding length per variant and singular-value curves under an observation box.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 31,
+     "role": "analysis",
+     "headline": "OCM reduces overfitting because prototypes change more than learned weights during training.",
+     "summary": "A plot of per-iteration change in class weights versus prototypes under an observation box.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 36,
+     "role": "results",
+     "headline": "t-ReX models set a new state of the art for transfer while matching supervised ImageNet accuracy.",
+     "summary": "The training-versus-transfer frontier returns and t-ReX variants are added as point clouds, a new shaded frontier and labelled callouts for the best models.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif",
+      "field_map",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 37,
+     "role": "recap",
+     "headline": "Supervised t-ReX models are state of the art for transfer, with the trade-off controlled by projector design.",
+     "summary": "Bullet conclusions listing the recipe components and a link to models.",
+     "devices": [
+      "text_slide",
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12768",
+   "contribution": "method",
+   "contribution_secondary": "theory",
+   "archetype": "paper_order",
+   "archetype_secondary": "contribution_walkthrough",
+   "hook": "Why causality matters in health and revenue settings with many interacting variables.",
+   "takeaway": "Rhino is an identifiable deep temporal causal model that handles nonlinearity, instantaneous effects and history-dependent noise and outperforms causal discovery baselines.",
+   "topics": [
+    "causal discovery",
+    "time series",
+    "variational inference",
+    "normalizing flows",
+    "identifiability"
+   ],
+   "n_slides": 19,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Rhino: deep causal temporal relationship learning with history-dependent noise.",
+     "summary": "Title slide with a rhino photo, presenter and author photos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Causal relations drive decisions in health and revenue, but finding them among many variables is hard.",
+     "summary": "Icon diagrams of patients and treatments and customers and marketing actions under 'Why causality?'.",
+     "devices": [
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "signpost",
+     "headline": "Section divider: temporal causal discovery and the requirements of the model.",
+     "summary": "Divider with a rhino photo.",
+     "devices": []
+    },
+    {
+     "page_start": 4,
+     "page_end": 7,
+     "role": "question",
+     "headline": "A temporal causal model must handle nonlinear effects, instantaneous effects from aggregation, and history-dependent noise.",
+     "summary": "A sales-and-marketing example is built bullet by bullet with an annotated revenue curve, while a checklist of the three requirements fills in at top right; a short video clip follows.",
+     "devices": [
+      "progressive_build",
+      "running_example",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "signpost",
+     "headline": "Section divider: Rhino formulation and inference.",
+     "summary": "Dark divider slide.",
+     "devices": []
+    },
+    {
+     "page_start": 9,
+     "page_end": 10,
+     "role": "contributions",
+     "headline": "Rhino is a deep end-to-end causal framework for temporal settings with theoretical guarantees.",
+     "summary": "A TL;DR box is annotated with orange callouts decomposing it into model, inference and identifiability plus soundness, and the checklist grows.",
+     "devices": [
+      "progressive_build",
+      "checklist_callback"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 13,
+     "role": "method",
+     "headline": "Rhino's temporal SEM combines a nonlinear function of lagged and instantaneous parents with history-dependent transformed noise.",
+     "summary": "The structural equation stays fixed while an orange box moves across its terms and the requirement checklist is ticked.",
+     "devices": [
+      "moving_highlight",
+      "checklist_callback"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "method",
+     "headline": "The noise transformation is a conditional neural spline flow so that it is flexible and has a proper density.",
+     "summary": "Design requirements for g are listed with a green answer box.",
+     "devices": [
+      "checklist_callback"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 17,
+     "role": "method",
+     "headline": "Rhino is trained by maximising an ELBO with an independent Bernoulli posterior over graphs.",
+     "summary": "The joint likelihood, then the ELBO with an underbrace, then a red note that G must be a DAG.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "method",
+     "headline": "A NOTEARS DAG penalty and a domain-knowledge prior constrain the graph.",
+     "summary": "The graph prior equation with underbraces labelling sparsity, DAG constraint and domain knowledge.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 21,
+     "role": "theory",
+     "headline": "Rhino is structurally identifiable under common causal assumptions that typical neural networks satisfy.",
+     "summary": "Theorem 1 is pasted and green boxes move over its assumptions as bullets explain them.",
+     "devices": [
+      "moving_highlight",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 23,
+     "role": "theory",
+     "headline": "Under the same assumptions, optimising the ELBO recovers the true data-generating mechanism.",
+     "summary": "Theorem 2 is pasted with boxes highlighting conditions and conclusion.",
+     "devices": [
+      "moving_highlight",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "signpost",
+     "headline": "Section divider: empirical evaluation.",
+     "summary": "Dark divider slide.",
+     "devices": []
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "results",
+     "headline": "On synthetic data Rhino outperforms baselines and matches PCMCI+ in high dimensions at lower cost.",
+     "summary": "Box plots of F1 for instantaneous, lag and temporal edges at four dimensions with green ellipses around Rhino.",
+     "devices": [
+      "chart_annotation",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "results",
+     "headline": "On DREAM3 gene networks Rhino achieves the best AUROC.",
+     "summary": "A results table with Rhino's row boxed in green.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "results",
+     "headline": "On Netsim fMRI data Rhino reaches near-perfect AUROC of 0.99.",
+     "summary": "A results table with Rhino's row boxed in green.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "recap",
+     "headline": "Rhino is a temporal causal framework that models nonlinearity, instantaneous effects and history-dependent noise.",
+     "summary": "Summary bullets with poster number and QR codes to paper and GitHub.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR logo frame.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

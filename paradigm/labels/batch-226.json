@@ -1,0 +1,866 @@
+{
+ "decks": [
+  {
+   "talk_id": "neurips2023-oral-73845",
+   "contribution": "theory",
+   "contribution_secondary": "method",
+   "archetype": "theory_first",
+   "hook": "Opens with the claim that tighter confidence bounds give better UCB bandit algorithms, shown as a wide vs narrow confidence band.",
+   "takeaway": "A new tail bound for martingale mixtures yields provably tighter confidence sets for linear bandits, improving LinUCB in practice while keeping the O(d sqrt(T) ln T) regret bound.",
+   "topics": [
+    "stochastic linear bandits",
+    "confidence bounds",
+    "martingale concentration",
+    "upper confidence bound",
+    "regret analysis"
+   ],
+   "n_slides": 14,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents improved algorithms for stochastic linear bandits using tail bounds for martingale mixtures.",
+     "summary": "Title slide with authors and affiliation logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "hook",
+     "headline": "Tighter confidence bounds lead to better UCB algorithms for bandits.",
+     "summary": "A wide and a narrow confidence band around a function are marked with a cross and a check; two bullets link confidence bounds to UCB algorithms.",
+     "devices": [
+      "assertion_title",
+      "side_by_side",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 8,
+     "role": "context",
+     "headline": "In a stochastic linear bandit the learner queries actions, receives noisy linear rewards and aims to minimise cumulative regret under sub-Gaussian noise and bounded-norm assumptions.",
+     "summary": "A reward curve over actions is shown while the protocol, goal and assumptions are added line by line.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 12,
+     "role": "context",
+     "headline": "LinUCB builds a confidence set from past data, plays the action maximising the upper confidence bound and observes the reward.",
+     "summary": "The OFUL/LinUCB loop is built step by step next to a plot showing the UCB curve, the chosen action and the observed reward.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 16,
+     "role": "contributions",
+     "headline": "The paper gives new confidence sets from a martingale-mixture tail bound that are provably tighter than OFUL, improve hyperparameter tuning, and keep an O(d sqrt(T) ln T) regret bound.",
+     "summary": "An 'In This Work' bullet list is revealed one contribution per click.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 19,
+     "role": "context",
+     "headline": "The baseline approach bounds the sum of squared errors using only the sub-Gaussian property of the noise.",
+     "summary": "States the general plan of deriving a data-dependent constraint on theta* and the baseline tail bound on the squared-error sum.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 23,
+     "role": "theory",
+     "headline": "A martingale mixture tail bound with data-dependent mean vectors and covariance matrices bounds the squared error by R_MM,t with probability 1-delta.",
+     "summary": "Introduces incrementally updated means and covariances, the standard choice, and then states the new tail bound.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "results",
+     "headline": "The martingale mixture bound is much closer to the true squared error than the baseline tail bound.",
+     "summary": "Two plots over time compare the true squared error, the baseline bound and the new bound for two noise levels.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 28,
+     "role": "method",
+     "headline": "The tail bound defines a confidence set for theta* as the intersection of an ellipsoid and a norm ball.",
+     "summary": "A 2-D parameter plot is built up: theta*, the ellipsoidal set from the bound, and the norm-ball constraint, alongside the set definitions.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 31,
+     "role": "method",
+     "headline": "The CMM-UCB algorithm computes the UCB as a convex program and maximises it over continuous actions via gradients from differentiable convex optimisation.",
+     "summary": "The UCB is drawn as the furthest point of the confidence set in the direction phi(a), with text on gradient-based maximisation using cvxpylayers.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 32,
+     "role": "qualitative",
+     "headline": "CMM-UCB and AMM-UCB produce visibly narrower confidence bands than OFUL on the same data.",
+     "summary": "Three panels show confidence bands around a function for CMM-UCB, AMM-UCB and OFUL.",
+     "devices": [
+      "small_multiples",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 33,
+     "role": "results",
+     "headline": "LinUCB with the new confidence sets reaches higher accuracy than OFUL, IDS and Freq-TS in hyperparameter tuning on three datasets.",
+     "summary": "A table of mean and max test accuracy and accuracy-vs-round curves on Raisin, Maternal and Banknotes.",
+     "devices": [
+      "paper_table_paste",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 36,
+     "role": "theory",
+     "headline": "Bounding regret by confidence widths and applying weak duality gives an O(d sqrt(T) ln T) cumulative regret bound.",
+     "summary": "A three-step regret analysis is revealed step by step, ending in the worst-case bound.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 37,
+     "role": "closing",
+     "headline": "The authors invite the audience to their poster.",
+     "summary": "Poster session information with paper title, poster number and time.",
+     "devices": [
+      "text_slide"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2023-oral-73847",
+   "contribution": "empirical_study",
+   "archetype": "question_driven",
+   "hook": "Asks what it means to understand neural networks and frames interpretability as translating networks into algorithms.",
+   "takeaway": "Even on modular addition, networks learn diverse algorithms (Clock, Pizza, ensembles, non-circular ones) depending on architecture and hyperparameters, so one mechanistic story is not the full picture.",
+   "topics": [
+    "mechanistic interpretability",
+    "modular arithmetic",
+    "transformers",
+    "phase transitions",
+    "algorithm discovery"
+   ],
+   "n_slides": 25,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents the Clock and the Pizza, two stories in mechanistic explanation of networks.",
+     "summary": "Title with clock and pizza icons, author photos and logos.",
+     "devices": [
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "hook",
+     "headline": "Understanding neural networks means translating them into symbolic algorithms.",
+     "summary": "A network diagram is set equal to a question mark and an algorithm flowchart; the speaker states the grand vision of interpretability.",
+     "devices": [
+      "question_slide",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 6,
+     "role": "contributions",
+     "headline": "Networks trained on modular arithmetic are known to implement a Clock, but similar models can implement a different Pizza algorithm.",
+     "summary": "A model block is equated to a clock (Nanda et al.), then a question mark, then clock or pizza, previewing the paper's finding.",
+     "devices": [
+      "progressive_build",
+      "metaphor_figure",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "insight",
+     "headline": "Like physical phases, different hyperparameters lead to different algorithmic phases with transitions between them.",
+     "summary": "A water phase diagram sits next to a hyperparameter phase diagram split into clock and pizza regions.",
+     "devices": [
+      "metaphor_figure",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "context",
+     "headline": "Modular addition maps token pair a, b to (a+b) mod p through trainable embeddings and a model producing logits.",
+     "summary": "Task definition box with examples for p=13 and the embed-model-logit diagram.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 11,
+     "role": "context",
+     "headline": "The Clock algorithm embeds numbers on a circle and adds angles via trigonometric identities that need multiplication, done by attention.",
+     "summary": "A video animation shows angle addition on a clock, then the steps are written out with the multiplicative terms boxed.",
+     "devices": [
+      "equation_annotation",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 13,
+     "role": "question",
+     "headline": "Do a transformer with attention and one with attention replaced by an all-one matrix learn the same algorithm?",
+     "summary": "The question title over two architecture diagrams, the second with the attention block replaced in red.",
+     "devices": [
+      "question_slide",
+      "side_by_side",
+      "diagram_morph"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "method",
+     "headline": "Gradient symmetricity, comparing logit gradients with respect to the two input embeddings, probes for the multiplicative Clock.",
+     "summary": "The probe is defined next to the model diagram, noting that multiplication yields asymmetric gradients.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 17,
+     "role": "results",
+     "headline": "Transformers with attention have asymmetric gradients while models without attention have symmetric ones, so they learn different algorithms.",
+     "summary": "A scatter of gradients for the two models is shown, then circles and the diagonal mark the two groups with their architectures alongside.",
+     "devices": [
+      "chart_annotation",
+      "progressive_build",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 26,
+     "role": "insight",
+     "headline": "The Pizza algorithm takes the midpoint of the two embeddings, so inputs with the same sum line up and the answer is read off by which slice the point falls in.",
+     "summary": "Using 2+5 on the circle, midpoints for outputs 7, 6 and 8 are drawn as parallel lines and slices, with animations; the speaker conjectures Pizza is preferred when multiplication is hard.",
+     "devices": [
+      "running_example",
+      "metaphor_figure",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 29,
+     "role": "method",
+     "headline": "Pizza logits depend on the distance between inputs, which defines a distance irrelevance metric to tell Pizza from Clock.",
+     "summary": "Midpoint vector lengths are illustrated, then logit heatmaps of a Pizza and a Clock model are compared and the metric is named.",
+     "devices": [
+      "side_by_side",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "setup",
+     "headline": "Models are classified at scale by interpolating attention with an attention rate alpha and measuring both metrics.",
+     "summary": "Bullets define the two metrics and the modified attention formula with alpha=1 normal and alpha=0 no attention.",
+     "devices": [
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 31,
+     "role": "results",
+     "headline": "At width 128, models move from Pizza to Clock as the attention rate increases.",
+     "summary": "Two scatter plots of gradient symmetricity and distance irrelevance against alpha with pizza and clock icons.",
+     "devices": [
+      "takeaway_line",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 34,
+     "role": "results",
+     "headline": "Varying width as well gives a two-dimensional phase transition, with Pizza even for normal transformers at large width.",
+     "summary": "Heat-coloured scatter plots over attention rate and width, an extrapolation clip and an annotation marking where normal transformers become Pizza.",
+     "devices": [
+      "chart_annotation",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 37,
+     "role": "signpost",
+     "headline": "The Clock-or-Pizza story is still incomplete: networks may also ensemble algorithms or learn non-circular ones.",
+     "summary": "The network-equals-question image returns and options are added one by one: single circular algorithm, ensembles, non-circular algorithms.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 40,
+     "role": "results",
+     "headline": "Some models contain several pizzas that error-correct each other, reaching near 100% accuracy only with all three.",
+     "summary": "Three embedding circles from principal component pairs, then a Venn diagram of test accuracy for subsets of pizzas.",
+     "devices": [
+      "takeaway_line",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 41,
+     "page_end": 41,
+     "role": "results",
+     "headline": "More than half of the training runs are non-circular models whose embeddings are poorly understood.",
+     "summary": "Examples of non-circular embeddings and the fraction of circular models by attention rate decile.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 42,
+     "page_end": 42,
+     "role": "recap",
+     "headline": "Mechanisms learned by networks are more diverse than thought, and larger-scale characterisations are needed.",
+     "summary": "Conclusion bullets on induction biases, seeds, ensembles and a call for investigations on real tasks.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 43,
+     "page_end": 43,
+     "role": "closing",
+     "headline": "The authors invite the audience to the poster and paper.",
+     "summary": "A Dali-style image with a pizza and a melting clock, poster number and paper QR code.",
+     "devices": [
+      "qr_link",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 44,
+     "page_end": 44,
+     "role": "non_content",
+     "headline": "The venue bumper is shown during Q&A.",
+     "summary": "NeurIPS 2023 bumper frame with the Q&A discussion attached.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2023-oral-73848",
+   "contribution": "method",
+   "archetype": "contribution_walkthrough",
+   "archetype_secondary": "problem_gap_fix",
+   "hook": "Opens with the uses of knowledge graphs in recommendation, LLMs and drug discovery, then a biomedical KG example query.",
+   "takeaway": "Score-based KGE models can be turned into tractable generative circuits (GeKCs) that give calibrated probabilities, enforce logical constraints with guarantees and train faster on large KGs.",
+   "topics": [
+    "knowledge graph embeddings",
+    "probabilistic circuits",
+    "link prediction",
+    "generative models",
+    "neuro-symbolic"
+   ],
+   "n_slides": 28,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk shows how to turn knowledge graph embeddings into generative models.",
+     "summary": "Title slide with authors, affiliations and venue.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Knowledge graphs are used for item recommendation, augmenting LLMs and drug discovery.",
+     "summary": "Three application images with labels and citations.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Link prediction asks for the missing entity of a query triple in a knowledge graph of drugs, proteins and symptoms.",
+     "summary": "A small biomedical KG with its triples, then a query (loxoprofen, interacts, ?).",
+     "devices": [
+      "running_example",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 7,
+     "role": "context",
+     "headline": "KGE models such as ComplEx score triples with embeddings and rank candidate answers by score.",
+     "summary": "The ComplEx score function is introduced and two candidate triples receive scores 2.3 and 1.3.",
+     "devices": [
+      "progressive_build",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 10,
+     "role": "gap",
+     "headline": "KGE scores are hard to interpret and compare, so prediction confidence cannot be measured.",
+     "summary": "Score histograms for two queries differ in scale; the slide calls for probabilities and Issue I is listed.",
+     "devices": [
+      "takeaway_line",
+      "keyword_color",
+      "checklist_callback"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 13,
+     "role": "gap",
+     "headline": "KGE models can predict answers that violate domain constraints such as 'interacts' holding only between drugs and proteins.",
+     "summary": "The top-scored answer on the running KG is crossed out as violating the schema, then Issue II is added.",
+     "devices": [
+      "running_example",
+      "annotated_image",
+      "checklist_callback"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 15,
+     "role": "gap",
+     "headline": "Training KGE models is expensive in time and memory on KGs with millions of entities.",
+     "summary": "A plot of time and memory against number of entities next to Wikidata's size, then Issue III is added.",
+     "devices": [
+      "checklist_callback"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "signpost",
+     "headline": "Solution I is to build generative models of triples (GeKCs) with calibrated probabilities and sampling.",
+     "summary": "The issue list returns as a solutions list with item I filled in.",
+     "devices": [
+      "checklist_callback",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 19,
+     "role": "insight",
+     "headline": "Popular KGE models such as CP, RESCAL, TuckER and ComplEx are circuits.",
+     "summary": "A Venn-style diagram places KGE models inside circuits, then the score functions are drawn as computational graphs.",
+     "devices": [
+      "diagram_morph",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 24,
+     "role": "method",
+     "headline": "Making scores non-negative, best by squaring rather than restricting embeddings, turns KGE circuits into probabilistic circuits with a normaliser Z.",
+     "summary": "The set diagram grows with PCs, non-negative and squared variants, with notes on link-prediction accuracy and the two requirements.",
+     "devices": [
+      "diagram_morph",
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 29,
+     "role": "method",
+     "headline": "The partition function Z can be computed in linear time by pushing the sums through the circuit.",
+     "summary": "The circuit and the formula for Z are rewritten step by step until the sums factorise over entities and relations.",
+     "devices": [
+      "equation_annotation",
+      "progressive_build",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "signpost",
+     "headline": "Solution II integrates constraints such as the domain schema with guarantees.",
+     "summary": "The solutions list returns with item II added.",
+     "devices": [
+      "checklist_callback",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 32,
+     "role": "example",
+     "headline": "With the schema constraint, the violating answer gets probability zero and a valid protein gets positive probability.",
+     "summary": "The running KG example is revisited with the invalid answer at zero probability and COX2 checked as a valid answer.",
+     "devices": [
+      "running_example",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 33,
+     "role": "method",
+     "headline": "Multiplying a GeKC by a circuit encoding the logical constraint yields a model that satisfies the constraint by construction.",
+     "summary": "A diagram combines the constraint indicator circuit with the GeKC into a product circuit.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 34,
+     "role": "signpost",
+     "headline": "Solution III scales to KGs with millions of entities and triples.",
+     "summary": "The solutions list returns with item III added.",
+     "devices": [
+      "checklist_callback",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 36,
+     "role": "results",
+     "headline": "Squared GeKCs train faster and use less memory than ComplEx as entities and batch size grow.",
+     "summary": "Time-and-memory plots with an arrow moving from number of entities to batch size.",
+     "devices": [
+      "moving_highlight",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 38,
+     "role": "method",
+     "headline": "GeKCs can be trained with a weighted pseudo-log-likelihood or with maximum likelihood.",
+     "summary": "The PLL and MLE objectives are shown in turn with highlighted names.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 41,
+     "role": "results",
+     "headline": "GeKCs are competitive with KGE models on link prediction and best on ogbl-biokg.",
+     "summary": "An MRR table across three datasets gets arrows comparing variants, with claims revealed below.",
+     "devices": [
+      "table_highlight",
+      "takeaway_line",
+      "chart_then_claim"
+     ]
+    },
+    {
+     "page_start": 42,
+     "page_end": 43,
+     "role": "results",
+     "headline": "Triples sampled from GeKCs trained by MLE are closer to the data under kernel triple distance than uniform samples.",
+     "summary": "The KTD metric is introduced, then a small table compares uniform and ComplEx2 samples.",
+     "devices": [
+      "progressive_build",
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 44,
+     "page_end": 46,
+     "role": "recap",
+     "headline": "GeKCs give a generative perspective on KGE models, reliable predictions under constraints, and cheaper training.",
+     "summary": "Three takeaways, then pointers to circuit resources, then poster number and QR codes.",
+     "devices": [
+      "checklist_callback",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 47,
+     "page_end": 50,
+     "role": "backup",
+     "headline": "Additional tables report full link-prediction results, instantiation from KGE models, semantic consistency and the effect of constraints on small models.",
+     "summary": "Backup slides with MRR tables, Sem@k scores and a plot of test MRR versus embedding size.",
+     "devices": [
+      "table_highlight"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2023-oral-73849",
+   "contribution": "theory",
+   "archetype": "theory_first",
+   "hook": "Two motivations: explaining why object-centric representation learning disentangles, and how humans recombine concepts like a blue apple.",
+   "takeaway": "For additive decoders, solving the reconstruction problem provably yields disentangled latent blocks and extrapolation to the Cartesian-product extension of the training support.",
+   "topics": [
+    "identifiability",
+    "disentanglement",
+    "object-centric learning",
+    "compositional generalization",
+    "extrapolation"
+   ],
+   "n_slides": 20,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents additive decoders for latent variable identification and Cartesian-product extrapolation.",
+     "summary": "Title slide with authors, logos and the Cartesian-product extension schematic.",
+     "devices": [
+      "teaser_on_title"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Object-centric representation learning disentangles objects without supervision, but there is no rigorous mathematical explanation why.",
+     "summary": "Slot attention outputs are shown, then an arrow notes the lack of explanation.",
+     "devices": [
+      "annotated_image",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "Humans and generative models recombine known concepts in novel ways, but this compositional generalization is not explained mathematically.",
+     "summary": "A colour-by-shape grid adds a blue apple, then a DALL-E avocado armchair and the question 'Can we explain this mathematically?'.",
+     "devices": [
+      "toy_example",
+      "progressive_build",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "contributions",
+     "headline": "Additive decoders are a simple object-centric-like architecture with provable disentanglement and extrapolation guarantees.",
+     "summary": "A single highlighted box states the contribution.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 14,
+     "role": "method",
+     "headline": "An additive decoder writes the observation as a sum of block-specific decoders on non-overlapping latent blocks, like two moving balls.",
+     "summary": "The definition is annotated term by term, then a moving-balls example shows the image as a sum of ball images with arrows to each block.",
+     "devices": [
+      "equation_annotation",
+      "running_example",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 20,
+     "role": "question",
+     "headline": "Does solving the reconstruction problem with an additive decoder guarantee disentanglement of the latent blocks?",
+     "summary": "The question is posed, the encoder-decoder pipeline is drawn, disentangled and entangled outcomes are contrasted, and a callout states the main theoretical result.",
+     "devices": [
+      "question_slide",
+      "progressive_build",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 22,
+     "role": "context",
+     "headline": "A ground-truth additive decoder is assumed to relate images to natural factors of variation.",
+     "summary": "The assumption is stated and the moving-balls example returns as the ground truth model.",
+     "devices": [
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 26,
+     "role": "context",
+     "headline": "A learned decoder is disentangled if each block-specific decoder equals a ground-truth one up to permutation, invertible reparametrisation and constant.",
+     "summary": "A definition box is built up with labelled terms and a callout explaining the invertible transformation.",
+     "devices": [
+      "boxed_formula",
+      "equation_annotation",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 32,
+     "role": "theory",
+     "headline": "Under additivity, sufficient nonlinearity and regularity, solving the reconstruction problem implies disentanglement.",
+     "summary": "The informal theorem is revealed assumption by assumption over dimmed text, ending with a callout that few assumptions are made on the latent distribution.",
+     "devices": [
+      "spotlight_dim",
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 34,
+     "role": "method",
+     "headline": "The guarantee allows dependent latents and an almost arbitrary support.",
+     "summary": "A causal graph over latents and a non-convex support region marked 'This is allowed!'.",
+     "devices": [
+      "assertion_title",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 35,
+     "role": "signpost",
+     "headline": "The talk turns to extrapolation.",
+     "summary": "Section divider titled Extrapolation.",
+     "devices": []
+    },
+    {
+     "page_start": 36,
+     "page_end": 39,
+     "role": "theory",
+     "headline": "Under the same assumptions, the learned decoder matches the ground truth on the Cartesian-product extension of the training support, so it extrapolates.",
+     "summary": "The Cartesian-product extension is defined with an L-shaped support example, then a corollary box states the extrapolation guarantee.",
+     "devices": [
+      "spotlight_dim",
+      "toy_example",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 40,
+     "page_end": 40,
+     "role": "signpost",
+     "headline": "The talk turns to experiments.",
+     "summary": "Section divider titled Experiments.",
+     "devices": []
+    },
+    {
+     "page_start": 41,
+     "page_end": 44,
+     "role": "setup",
+     "headline": "Experiments use moving-balls datasets with scalar latents and block latents in independent and dependent variants.",
+     "summary": "Dataset panels are added one by one with latent dimensions and partitions.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 45,
+     "page_end": 46,
+     "role": "results",
+     "headline": "Additive decoders reach much higher modified MCC than non-additive decoders on all datasets, and each block decoder reconstructs one ball.",
+     "summary": "A two-row MCC table, then rows of original images, reconstructions and block-specific outputs.",
+     "devices": [
+      "minimal_table",
+      "qualitative_grid"
+     ]
+    },
+    {
+     "page_start": 47,
+     "page_end": 48,
+     "role": "setup",
+     "headline": "For extrapolation, images where both balls are high are removed to give an L-shaped training support.",
+     "summary": "The grid of training images has a corner crossed out next to the L-shaped support.",
+     "devices": [
+      "annotated_image",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 49,
+     "page_end": 54,
+     "role": "qualitative",
+     "headline": "The additive decoder is disentangled and generates unseen combinations, while the non-additive decoder is entangled and cannot.",
+     "summary": "Learned latent spaces and generated image grids for both decoders, with callouts on disentanglement and on samples never seen in training.",
+     "devices": [
+      "side_by_side",
+      "annotated_image",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 55,
+     "page_end": 55,
+     "role": "recap",
+     "headline": "Studying identifiability helps understand extrapolation, and additive decoders are a first step toward understanding creativity in generative models.",
+     "summary": "Summary bullets and the L-shape motif placing additive decoders and modern generative AI on theory and empirics axes.",
+     "devices": [
+      "recurring_motif",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 56,
+     "page_end": 56,
+     "role": "non_content",
+     "headline": "The venue bumper is shown during Q&A.",
+     "summary": "NeurIPS 2023 bumper frame with the Q&A discussion attached.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

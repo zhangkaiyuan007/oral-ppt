@@ -1,0 +1,1455 @@
+{
+ "decks": [
+  {
+   "talk_id": "iclr2024-oral-19733",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Opens with why interpretability matters and a two-line statement of what this work does.",
+   "takeaway": "Recasting image attribution as submodular subset selection over sub-regions yields more faithful attributions with fewer regions and exposes the regions that cause wrong predictions.",
+   "topics": [
+    "explainable ai",
+    "image attribution",
+    "submodular optimization",
+    "interpretability"
+   ],
+   "n_slides": 15,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Less is More: fewer interpretable regions via submodular subset selection.",
+     "summary": "Title page with author photos and QR codes for homepage, WeChat, paper and code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Post-hoc attribution explains a model's decision by highlighting the input regions that drive it.",
+     "summary": "Motivates interpretable AI, defines image attribution with a cat example diagram, and shows the three families of existing methods (gradient, Shapley, perturbation).",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Existing attribution methods highlight inaccurate small regions and fail on wrongly predicted samples.",
+     "summary": "Two panels, a correctly and an incorrectly predicted bird, compare a prior attribution map with the authors' region and its confidence curve.",
+     "devices": [
+      "side_by_side",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "contributions",
+     "headline": "Attribution is reformulated as submodular subset selection over image sub-regions with a regional search and a wrong-class-aware submodular function.",
+     "summary": "Boxed one-line solution statement followed by three bullet points on the proposed approach.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "overview",
+     "headline": "The method divides the image into sub-regions, greedily selects them with a submodular function, and evaluates the resulting ranking.",
+     "summary": "Full pipeline figure from input image through element set, submodular function, selection set and insertion-AUC evaluation.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 10,
+     "role": "method",
+     "headline": "Sub-region division, selection with a four-term submodular score, and combination form the three stages of the method.",
+     "summary": "The pipeline figure is dimmed except the current stage while a step bar accumulates; the selection stage shows the confidence, effectiveness, consistency and collaboration score equations.",
+     "devices": [
+      "spotlight_dim",
+      "step_synced_diagram",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "results",
+     "headline": "The method uses fewer image regions yet reaches higher prediction confidence, improving deletion by 4.9% and insertion by 2.5%.",
+     "summary": "Example faces and birds with insertion curves against HSIC-Attribution, plus the paper's deletion/insertion table on three datasets.",
+     "devices": [
+      "takeaway_line",
+      "paper_table_paste",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 13,
+     "role": "qualitative",
+     "headline": "Dark regions found by the method are the cause of the model's prediction errors.",
+     "summary": "Four misclassified birds with prior vs ours attribution and insertion curves; the last click adds the verdict bar.",
+     "devices": [
+      "qualitative_grid",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "results",
+     "headline": "On misclassified samples the method raises average highest confidence by 67.3% and insertion by 40.8%.",
+     "summary": "Paper table comparing attribution methods with and without the approach on discovering the cause of incorrect predictions.",
+     "devices": [
+      "paper_table_paste",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "ablation",
+     "headline": "Different sub-region division methods change attribution quality, with SEED giving the highest insertion AUC.",
+     "summary": "Four panels show the attribution and insertion curve with prior saliency, SLICO, SEED and Segment Anything divisions.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "extension",
+     "headline": "The method also explains the multimodal foundation model ImageBind and scales easily to large models.",
+     "summary": "ImageBind diagram, an attribution on a dog image and its insertion curve.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "recap",
+     "headline": "Submodular subset selection gives a general attribution method that scales to large models and finds causes of wrong predictions.",
+     "summary": "Three summary bullets.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "closing",
+     "headline": "Thank you; the poster is at Hall B #219.",
+     "summary": "Thanks with poster location and QR codes.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2024-oral-19737",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Opens with compositional music generation: a single mixed waveform is hard to control, separate instrument sources are easier.",
+   "takeaway": "One diffusion model over the joint distribution of instrument sources performs total generation, partial generation and source separation by changing only the inference procedure.",
+   "topics": [
+    "music generation",
+    "source separation",
+    "diffusion",
+    "audio"
+   ],
+   "n_slides": 11,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Multi-Source Diffusion Models for simultaneous music generation and separation.",
+     "summary": "Title slide with authors, affiliations and funder logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 8,
+     "role": "context",
+     "headline": "Generating separate instrument sources instead of one mixture makes music generation controllable and enables total and partial generation.",
+     "summary": "Animated waveforms contrast a hard-to-control mixture with separate sources, then define total generation and partial generation (replacing one source while keeping the rest consistent).",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "context",
+     "headline": "Source separation extracts the instrumental sources from a given mixture.",
+     "summary": "Waveform animation splits a mixture into sources to define the separation task.",
+     "devices": []
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "contributions",
+     "headline": "MSDM is the first deep model to perform both generation and separation, adds the partial generation task and a new Dirac sampler for separation.",
+     "summary": "Numbered list of three contributions.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "method",
+     "headline": "A score-matching diffusion model learns the joint distribution of all instrumental sources.",
+     "summary": "Stacked coloured source tracks per diffusion step with the score term highlighted in red in the update equation.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 16,
+     "role": "method",
+     "headline": "Total generation, partial generation and separation differ only in the form of the score used at inference.",
+     "summary": "Animations show unconditional sampling of all sources, inpainting with fixed sources, and sampling conditioned on the mixture.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "method",
+     "headline": "A new Dirac-based approximation of the score given the mixture constrains one source and samples the other N-1.",
+     "summary": "Diagram of separation sampling with the approximate conditional score formula.",
+     "devices": []
+    },
+    {
+     "page_start": 18,
+     "page_end": 20,
+     "role": "results",
+     "headline": "MSDM matches the generative quality of an equivalent model trained on mixtures in FAD and listening tests.",
+     "summary": "Small table of FAD, quality and coherence for MSDM vs mixture model, then an audio generation sample.",
+     "devices": [
+      "minimal_table",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 23,
+     "role": "results",
+     "headline": "Partial generation produces accompaniments with good FAD and listening-test quality and density.",
+     "summary": "Table of FAD per conditioning subset plus listening scores, then a drums-to-piano audio example.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 28,
+     "role": "results",
+     "headline": "ISDM separates bass and drums best and MSDM is competitive with standard Demucs on SI-SDR improvement.",
+     "summary": "Separation table against Demucs baselines with bold best values, followed by playing the input and each separated source.",
+     "devices": [
+      "table_highlight",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "closing",
+     "headline": "Thank you.",
+     "summary": "Thank-you slide with music-note graphic.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2024-oral-19741",
+   "contribution": "empirical_study",
+   "archetype": "empirical_study",
+   "hook": "Opens by defining in-context learning with a country-capital prompt example.",
+   "takeaway": "Transformers learn some Boolean function classes in context near-optimally but fail on parities, attention-free models often match them, and pretrained LLMs can act as learning algorithms on such tasks.",
+   "topics": [
+    "in-context learning",
+    "transformers",
+    "boolean functions",
+    "large language models"
+   ],
+   "n_slides": 12,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Understanding in-context learning in Transformers and LLMs by learning to learn discrete functions.",
+     "summary": "Title slide with authors and Oxford, Mila and Cohere logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Prior work studies in-context learning in a stylised setup where models trained from scratch learn real-valued function classes.",
+     "summary": "Defines in-context learning with a country-capital prompt and summarises the stylised meta-learning framework of recent works.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "contributions",
+     "headline": "This work tests in-context learning of Boolean functions, compares attention-free architectures, teaching sequences and actual LLMs.",
+     "summary": "Four bullets listing the questions the work investigates.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "setup",
+     "headline": "Models are trained from scratch on prompts of Boolean inputs labelled by a sampled target function and evaluated on unseen functions.",
+     "summary": "Prompt format with binary vectors and labels, and an autoregressive model diagram predicting each label.",
+     "devices": []
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "results",
+     "headline": "Transformers are near-optimal in-context learners for some Boolean classes but degrade on complex ones and fail on parities.",
+     "summary": "Bullets with three accuracy-vs-examples plots for conjunctions, integer halfspaces and parities.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "results",
+     "headline": "Attention-free models match Transformers on many tasks but are worse on a few such as nearest neighbour.",
+     "summary": "Three plots comparing Transformer with Hyena, Mamba, RetNet and other architectures.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "question",
+     "headline": "Can pretrained LLMs predict by implementing learning algorithms or do they only index tasks seen during pretraining?",
+     "summary": "Text slide questioning the relevance of the stylised setup to actual LLMs.",
+     "devices": [
+      "question_slide",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "results",
+     "headline": "A frozen GPT-2 with trained input/output layers is competitive with nearest neighbour on conjunctions and solves the nearest-neighbour task.",
+     "summary": "Bullets with accuracy plots against random-init transformer and an attention-pattern diagram.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "results",
+     "headline": "LLaMA-2 and GPT-4 evaluated directly reach nearest-neighbour-level accuracy on conjunctions and majority.",
+     "summary": "Bullets with three majority-task accuracy plots at different dimensions.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "closing",
+     "headline": "Thank you.",
+     "summary": "Thank-you slide.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2024-oral-19742",
+   "contribution": "method",
+   "contribution_secondary": "theory",
+   "archetype": "paper_order",
+   "hook": "Opens with the search for quantum advantage and the limits of noisy intermediate-scale quantum hardware.",
+   "takeaway": "NISQ-TDA estimates Betti numbers with an O(n)-depth quantum circuit, giving a potential speedup without data loading or fault tolerance, and runs on real hardware.",
+   "topics": [
+    "quantum computing",
+    "topological data analysis",
+    "quantum machine learning",
+    "betti numbers"
+   ],
+   "n_slides": 23,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Topological data analysis on noisy quantum computers.",
+     "summary": "Title slide with authors, institutions and venue.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Quantum advantage for commercially valuable problems has not yet been achieved on noisy intermediate-scale quantum machines.",
+     "summary": "Bullets on quantum computing power, the search for speedups and NISQ, with hardware photos.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Topological data analysis captures the shape of data through simplicial complexes, Betti numbers and persistent homology.",
+     "summary": "Primer on simplices, simplicial complexes, Betti numbers of example shapes and the persistent homology pipeline.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "context",
+     "headline": "TDA has shown promising results in many data-science fields.",
+     "summary": "Image grid of applications in materials science, 3D shape analysis, cosmology, genomics, fMRI and transportation.",
+     "devices": []
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "context",
+     "headline": "Betti numbers are the kernel dimensions of combinatorial Laplacians built from boundary maps on the Vietoris-Rips complex.",
+     "summary": "Formal definitions of the complex, chain groups as Hilbert spaces, boundary maps, homology groups and Laplacians.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "signpost",
+     "headline": "NISQ-TDA.",
+     "summary": "Section divider naming the algorithm.",
+     "devices": []
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "contributions",
+     "headline": "NISQ-TDA achieves improved speedup and short depth through three ingredients: fermionic Laplacian representation, rejection-sampling projection and stochastic rank estimation.",
+     "summary": "Statement of the algorithm and its three ingredients with an illustration of the NISQ landscape.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "method",
+     "headline": "The boundary operator is represented with Jordan-Wigner fermionic operators, giving an O(n)-depth circuit without Trotterization error.",
+     "summary": "Derivation of the full boundary operator, the Hermitian B and the Laplacian through projectors.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "method",
+     "headline": "The simplicial complex is constructed by all-pairs testing and rejection sampling with O(n) depth.",
+     "summary": "Bullets describing flag registers, Toffoli checks and two approaches with their qubit and gate costs.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "method",
+     "headline": "A count-register circuit projects a superposition onto the k-simplex subspace with log n extra qubits.",
+     "summary": "Bullets describing the conditional count increment and measurement.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 16,
+     "role": "method",
+     "headline": "The rank of the Laplacian is estimated by a stochastic Chebyshev trace estimator whose moments are computed by qubitization.",
+     "summary": "Rank as trace of a step function, Hutchinson-style estimator with random Hadamard states, and Chebyshev approximation.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "overview",
+     "headline": "The full NISQ-TDA algorithm combines state preparation, projections, qubitization and Chebyshev moments to estimate normalised Betti numbers.",
+     "summary": "Algorithm box with the complete procedure.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "theory",
+     "headline": "With enough random vectors and Chebyshev degree, NISQ-TDA estimates the normalised Betti number within epsilon with high probability.",
+     "summary": "Boxed theorem with error and probability guarantee, plus notes on Hadamard columns and t-designs.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "results",
+     "headline": "NISQ-TDA is potentially the first QML algorithm with O(n) depth and significant speedup over prior quantum TDA.",
+     "summary": "Complexity table versus Lloyd et al. in qubits, gates, depth and time, conditions for speedup, and small plots.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "results",
+     "headline": "The algorithm runs on real quantum hardware with depth scaling linearly in vertices and histograms matching simulation.",
+     "summary": "Depth vs vertices plots and measurement histograms for edge, square and cube complexes.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "results",
+     "headline": "Noisy simulations show how Betti-number error grows with gate noise and shrinks with more random vectors.",
+     "summary": "Error surface over noise levels and a mean/variance plot versus number of random vectors.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "recap",
+     "headline": "NISQ-TDA is a short-depth QML algorithm without data-loading or fault-tolerance needs, demonstrated on hardware and simulation.",
+     "summary": "Summary bullets including applications and future geometric AI problems.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "closing",
+     "headline": "Questions?",
+     "summary": "Questions slide.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2024-oral-19750",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Opens with an executive summary of the problem, the tool and its accuracy, then the loss-versus-energy trade-off of scaling LLMs.",
+   "takeaway": "LLMCarbon predicts both operational and embodied carbon of dense and MoE LLMs from architecture, hardware and data-center inputs within a few percent of reported values.",
+   "topics": [
+    "carbon footprint",
+    "large language models",
+    "sustainable ai",
+    "hardware efficiency",
+    "mixture of experts"
+   ],
+   "n_slides": 20,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "LLMCarbon: modeling the end-to-end carbon footprint of large language models.",
+     "summary": "Title slide with authors and institutions.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "contributions",
+     "headline": "LLMCarbon is an end-to-end carbon projection model for dense and MoE LLMs with high accuracy for operational and embodied carbon.",
+     "summary": "Executive summary bullets on the problem, the proposed model and the results.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Scaling LLMs lowers test loss but raises energy, and the growing emissions must be addressed for sustainable AI.",
+     "summary": "A loss-vs-energy line annotated 'Test loss down, Energy up', followed by photos of pollution, a polar bear and wildfire.",
+     "devices": [
+      "chart_annotation",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 8,
+     "role": "gap",
+     "headline": "Prior carbon modeling tools lack predictive modeling, MoE support, architectural parameters and specialized hardware, which LLMCarbon covers.",
+     "summary": "A checkmark table of mlco2, others and LLMCarbon over six features, with a red highlight moving column by column.",
+     "devices": [
+      "moving_highlight",
+      "field_map"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "overview",
+     "headline": "LLMCarbon chains parameter, FLOP, scaling-law, hardware-efficiency, operational and embodied carbon models to output total CO2eq.",
+     "summary": "Block diagram from LLM architecture, hardware and data-center configuration to total CO2eq.",
+     "devices": []
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "method",
+     "headline": "The parameter model approximates dense parameter count as 12lh^2+Vh and MoE count as a weighted dense/MoE sum.",
+     "summary": "Zoomed parameter-model block with inputs list and formulas for dense and MoE models.",
+     "devices": [
+      "zoom_inset",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 13,
+     "role": "method",
+     "headline": "The FLOP model estimates training compute as 6PD and inference as 2PD.",
+     "summary": "Overview with the FLOP block highlighted and the rest dimmed, then the formulas.",
+     "devices": [
+      "spotlight_dim",
+      "zoom_inset",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 15,
+     "role": "method",
+     "headline": "The Chinchilla scaling law estimates test loss from parameter count and dataset size.",
+     "summary": "Dimmed overview highlighting the neural scaling block, then the loss formula.",
+     "devices": [
+      "spotlight_dim",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 18,
+     "role": "method",
+     "headline": "The hardware efficiency model uses optimal parallel settings and polynomial regression; MoE models reach about 80% of dense efficiency.",
+     "summary": "Highlighted hardware block, then plots of optimal device count and hardware efficiency for dense and MoE models.",
+     "devices": [
+      "spotlight_dim",
+      "recurring_motif",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 21,
+     "role": "method",
+     "headline": "Operational carbon is hardware energy times PUE times the data center's carbon intensity.",
+     "summary": "Highlighted operational carbon block, then equations built up for execution time, energy and CO2eq.",
+     "devices": [
+      "spotlight_dim",
+      "recurring_motif",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 24,
+     "role": "method",
+     "headline": "Embodied carbon is chip area times carbon per area, summed over hardware weighted by lifetime usage.",
+     "summary": "Highlighted embodied carbon block, then chip footprint and total embodied carbon formulas built up.",
+     "devices": [
+      "spotlight_dim",
+      "recurring_motif",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "results",
+     "headline": "LLMCarbon predicts operational emissions of five LLMs within 8.2% of reported values.",
+     "summary": "Paper table of model configurations and actual vs predicted CO2eq, with the LLMCarbon rows circled.",
+     "devices": [
+      "table_highlight",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "results",
+     "headline": "LLMCarbon's embodied carbon estimate for Meta's XLM differs by only -3.05%.",
+     "summary": "Per-hardware embodied carbon table with total vs actual and the disparity in large red text.",
+     "devices": [
+      "big_number"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "closing",
+     "headline": "LLMCarbon: modeling the end-to-end carbon footprint of LLMs.",
+     "summary": "Title slide repeated while the speaker thanks the audience.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2024-oral-19751",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Opens by splitting the dense matching objective into a data term and a prior term and asking whether the prior can be learned more explicitly.",
+   "takeaway": "DiffMatch, a conditional diffusion model over matching fields, learns data and prior terms jointly and gives robust dense correspondence under severe corruptions.",
+   "topics": [
+    "dense correspondence",
+    "diffusion",
+    "optical flow",
+    "computer vision"
+   ],
+   "n_slides": 13,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Diffusion Model for Dense Matching.",
+     "summary": "Title slide with author photos and Korea University.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "insight",
+     "headline": "A conditional generative model can jointly learn the data term and the prior term of the matching objective.",
+     "summary": "MAP objective decomposed with underbraces into data and prior terms under a question title, then the one-line idea is revealed.",
+     "devices": [
+      "question_slide",
+      "equation_annotation",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "contributions",
+     "headline": "DiffMatch estimates correspondences better in textureless regions, repetitive patterns, large displacements and noise.",
+     "summary": "Introduces DiffMatch with a row of warped results from GLU-Net, GOCor, DiffMatch and ground truth.",
+     "devices": [
+      "qualitative_grid"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 7,
+     "role": "method",
+     "headline": "Dense matching is formulated as a diffusion process whose reverse denoising, conditioned on features, finds the MAP matching field.",
+     "summary": "Forward and reverse diffusion equations with feature conditions marked and a row of warped sources across steps; a red line states the MAP interpretation.",
+     "devices": [
+      "equation_annotation",
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 16,
+     "role": "overview",
+     "headline": "The network computes features, a global cost and initial flow, a cheaper local cost, and a conditional diffusion U-Net that iteratively refines the residual.",
+     "summary": "The architecture diagram is built stage by stage with red callouts, including the expensive global cost being replaced by a local cost, ending with the denoising module boxed.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 19,
+     "role": "method",
+     "headline": "A cascaded flow-upsampling stage, pretrained at coarse scale and fine-tuned at fine scale, overcomes the limited input resolution.",
+     "summary": "Coarse diffusion module labelled 'Limited input resolution!' then a second stage added with the pretraining/fine-tuning arrow.",
+     "devices": [
+      "problem_solution_pair",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "method",
+     "headline": "DiffMatch is trained with a regression loss on synthetic image pairs with ground-truth matches.",
+     "summary": "Loss function and a diagram of synthetic pair generation from DPED-CityScape-ADE.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "demo",
+     "headline": "After training, DiffMatch gradually denoises Gaussian noise into an accurate matching field.",
+     "summary": "Video of the denoising process.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "results",
+     "headline": "DiffMatch outperforms discriminative matchers on ImageNet-C corrupted HPatches and ETH3D under severe corruptions.",
+     "summary": "Paper table over corruption types plus a row of warped results.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 24,
+     "role": "qualitative",
+     "headline": "Under noise and weather corruptions DiffMatch produces more feasible matches than prior discriminative methods.",
+     "summary": "Grids of source, target and warped results for GLU-Net, GOCor and DiffMatch per corruption on HPatches and ETH3D.",
+     "devices": [
+      "qualitative_grid"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 27,
+     "role": "recap",
+     "headline": "DiffMatch jointly learns data and prior terms, adds cascaded flow upsampling, and achieves state of the art on several benchmarks.",
+     "summary": "Three numbered summary points revealed one per click.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "closing",
+     "headline": "The project website is ku-cvlab.github.io/DiffMatch.",
+     "summary": "Website link.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2024-oral-19753",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Opens with LLM knowledge failures such as hallucination, illustrated with news headlines about chatbots making things up.",
+   "takeaway": "Plugging a pool of small, independently trained specialized LMs into a general LLM, with selectors and bottom-up or top-down integration, fills knowledge gaps in a modular and collaborative way.",
+   "topics": [
+    "large language models",
+    "knowledge augmentation",
+    "modular language models",
+    "retrieval augmentation",
+    "factuality"
+   ],
+   "n_slides": 17,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Knowledge Card: filling LLMs' knowledge gaps with plug-in specialized language models.",
+     "summary": "Title slide with author photos and institution logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "LLM knowledge suffers from hallucination, long-tail facts, costly updates and missing domain-specific information.",
+     "summary": "List of knowledge failures beside news headlines on chatbot hallucination; the last click notes two lines of work that try to fix this.",
+     "devices": [
+      "text_slide",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Existing work either retrieves documents from general corpora or prompts the LLM to generate knowledge paragraphs first.",
+     "summary": "Retrieval (#1) and generate (#2) approaches, each with a pasted paper figure.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "Existing systems fail to reflect that knowledge is modular and collaborative.",
+     "summary": "'However' slides with coloured domain blocks for modular knowledge and a hands photo for collaborative knowledge.",
+     "devices": [
+      "keyword_color",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "Knowledge cards are small LMs independently trained on specialized knowledge corpora.",
+     "summary": "Bullets and a coloured row of domain cards.",
+     "devices": [
+      "section_tag",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "Relevance, pruning and factuality selectors filter generated knowledge documents for quality.",
+     "summary": "Stacked funnel of the three selectors.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "The bottom-up approach synthesises knowledge from all cards, filters it and prepends it to the LLM context.",
+     "summary": "Bottom-up pipeline figure from cards through selectors to the LLM.",
+     "devices": [
+      "section_tag",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "method",
+     "headline": "The top-down approach lets the LLM decide whether it needs more information and which card to activate.",
+     "summary": "Top-down flow figure with yes/no questions and card selection.",
+     "devices": [
+      "section_tag",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "setup",
+     "headline": "A Codex plus OPT-1.3B prototype is evaluated on MMLU, misinformation detection and MidtermQA against vanilla, retrieval and generated-knowledge baselines.",
+     "summary": "Bullet list of implementation, datasets and baselines.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "results",
+     "headline": "Knowledge Card improves MMLU accuracy across all four domains.",
+     "summary": "Bar chart with baseline and Knowledge Card groups bracketed, plus four small per-domain charts.",
+     "devices": [
+      "chart_annotation",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "results",
+     "headline": "On misinformation detection the bottom-up approach gives the largest gains, showing the value of multi-domain synthesis.",
+     "summary": "Balanced-accuracy bar chart with baseline and Knowledge Card brackets and three smaller variant charts.",
+     "devices": [
+      "chart_annotation",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "setup",
+     "headline": "MidtermQA is a new dataset on the 2022 US midterm elections for testing temporal knowledge update.",
+     "summary": "Dataset statistics table and example open-book, two-way and four-way questions.",
+     "devices": []
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "results",
+     "headline": "Adding one 1B-parameter card trained on midterm news updates the LLM's knowledge and answers recent-event questions correctly.",
+     "summary": "Bar chart of MidtermQA accuracy and a table where Codex is wrong and Knowledge Card right.",
+     "devices": [
+      "chart_annotation",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "recap",
+     "headline": "Knowledge Card is a community-driven way to give LLMs modular and collaborative knowledge from small specialized LMs.",
+     "summary": "Summary statement with coloured keywords, three ticked bullets and QR codes for paper and code.",
+     "devices": [
+      "keyword_color",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "closing",
+     "headline": "Thank you.",
+     "summary": "Thanks slide with title, author photos and QR codes.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2024-oral-19755",
+   "contribution": "method",
+   "contribution_secondary": "theory",
+   "archetype": "diagnosis_then_fix",
+   "hook": "Opens with acknowledgements of authors and supporting institutions, then defines the diffusion process and Lipschitz singularity.",
+   "takeaway": "Diffusion networks have infinite Lipschitz constants near time zero because of the noise schedule, and sharing timestep conditions in the early interval (E-TSDM) removes the singularity and improves stability, FID and fast samplers.",
+   "topics": [
+    "diffusion models",
+    "lipschitz continuity",
+    "generative models",
+    "numerical stability"
+   ],
+   "n_slides": 11,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 2,
+     "role": "title",
+     "headline": "Lipschitz singularities in diffusion models: discussion of the problem and solutions.",
+     "summary": "Title slide followed by an author and institution page with photos and company/university logos.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "A diffusion SDE is reversed with a score-matching denoising network under a noise schedule alpha_t, sigma_t.",
+     "summary": "Boxed SDE and reverse-process equations with bullet definitions of the network and schedule.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "context",
+     "headline": "A Lipschitz singularity in time causes inaccuracy with skipped timesteps, numerical instability and weaker ODE solvers.",
+     "summary": "Boxed definition of Lipschitz singularity with its possible consequences.",
+     "devices": [
+      "boxed_formula",
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 7,
+     "role": "motivating_evidence",
+     "headline": "Diffusion networks always show very large Lipschitz constants near the zero time point.",
+     "summary": "Plot of measured Lipschitz constants of the U-Net versus timestep, introduced around an animation clip.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 10,
+     "role": "motivating_evidence",
+     "headline": "The singularity comes from the noise schedule: differentiating the score expression yields a 1/sqrt(1-alpha_t^2) factor that diverges at t=0.",
+     "summary": "Equations are built up step by step under the question title 'Where Does It Come From?'.",
+     "devices": [
+      "question_slide",
+      "progressive_build",
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 13,
+     "role": "method",
+     "headline": "E-TSDM shares one timestep condition over each early interval, flattening early changes and provably easing the singularity.",
+     "summary": "Diagram contrasting DDPM and E-TSDM conditioning at early timesteps, revealed after an animation, with three bullets.",
+     "devices": [
+      "side_by_side",
+      "progressive_build",
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 15,
+     "role": "results",
+     "headline": "E-TSDM is up to 40% more stable than DDPM when network inputs are perturbed with noise.",
+     "summary": "Perturbation-error vs noise-std plot built up with annotated percentage gaps between DDPM and E-TSDM.",
+     "devices": [
+      "chart_annotation",
+      "progressive_build",
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 17,
+     "role": "results",
+     "headline": "E-TSDM significantly improves FID, lowers Lipschitz constants and improves fast ODE solvers.",
+     "summary": "Bar chart of FIDs, Lipschitz curves and a sampler table with bold E-TSDM values, preceded by a short clip.",
+     "devices": [
+      "table_highlight",
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "closing",
+     "headline": "Thank you.",
+     "summary": "END slide with thanks.",
+     "devices": [
+      "agenda_progress"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2024-oral-19756",
+   "contribution": "system",
+   "contribution_secondary": "method",
+   "archetype": "paper_order",
+   "hook": "Opens with an 'Introduction' slide asking what an agent and a multi-agent system are.",
+   "takeaway": "Encoding human standard operating procedures into role-specialised LLM agents with structured communication and executable feedback lets MetaGPT produce working software with fewer hallucination-driven errors.",
+   "topics": [
+    "llm agents",
+    "multi-agent collaboration",
+    "code generation",
+    "software engineering"
+   ],
+   "n_slides": 17,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "MetaGPT: meta programming for a multi-agent collaborative framework.",
+     "summary": "Title with author list and contact email.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "An agent is an LLM-driven actor and a multi-agent system connects many of them.",
+     "summary": "Two questions with a simple agent-to-network icon and a pasted agent framework diagram.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Multi-agent LLM systems suffer from hallucinations and inconsistency, especially with long context.",
+     "summary": "Single statement with the two problem words in large coloured text.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "insight",
+     "headline": "Human teams coordinate through standard operating procedures that assign roles and hand-offs.",
+     "summary": "Cartoon of a software company's roles passing work along an SOP.",
+     "devices": [
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "overview",
+     "headline": "MetaGPT implements SOPs so role agents from product manager to QA engineer decompose and pass along a development task.",
+     "summary": "Paper figure of the SOP-driven agent workflow with a bold explanatory paragraph.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "example",
+     "headline": "A user hires a team of role agents and runs a project in a few lines of code.",
+     "summary": "Python snippet creating a company, hiring roles, investing and running a project.",
+     "devices": []
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "method",
+     "headline": "Each agent has a specialised role, context and skills and follows a react-style think-act loop with shared memory.",
+     "summary": "Class diagram of the software company roles, then chat screenshots beside bullets on role playing, react-style mechanism and workflow.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "Structured communication interfaces, publish-subscribe messaging, executable feedback and iterative programming coordinate the agents.",
+     "summary": "Paper figure of the shared message pool and the executable-feedback loop with four numbered mechanisms.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "results",
+     "headline": "MetaGPT reaches 85.9% Pass@1 on HumanEval and 87.7% on MBPP with high executability and productivity.",
+     "summary": "Bar chart against prior code models plus a SoftwareDev statistics table and numeric callouts.",
+     "devices": [
+      "keyword_color",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "ablation",
+     "headline": "Adding roles and executable feedback each improve executability and Pass@1 while cutting human revisions.",
+     "summary": "Pasted capability and ablation tables with ticked ablation-study bullets.",
+     "devices": [
+      "paper_table_paste",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "qualitative",
+     "headline": "MetaGPT generates complete architecture designs from a one-line prompt.",
+     "summary": "A generated system design diagram for a game with cost notes.",
+     "devices": []
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "qualitative",
+     "headline": "Agents carry out the development procedure step by step in a shared workspace.",
+     "summary": "Screenshot of the development interface with agent messages and code.",
+     "devices": []
+    },
+    {
+     "page_start": 14,
+     "page_end": 15,
+     "role": "qualitative",
+     "headline": "MetaGPT produces diverse working software such as games and web apps.",
+     "summary": "Collage of generated applications and screenshots of four running generated programs.",
+     "devices": []
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "outlook",
+     "headline": "Future work targets more complex software, data understanding, recursive self-improvement and automatic agent orchestration.",
+     "summary": "Four coloured future-direction lines.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "closing",
+     "headline": "Thanks; the poster is at Halle B #131.",
+     "summary": "Author photos, institution logos, poster location and a QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2024-oral-19761",
+   "contribution": "empirical_study",
+   "contribution_secondary": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Opens with a diagram contrasting training from random initialization on dedicated tasks with the standard pretrain-then-finetune practice.",
+   "takeaway": "Evaluating long-sequence architectures from scratch misstates their ability; self-pretraining on the task data closes most gaps, letting Transformers match state of the art on LRA and simple diagonal RNNs match S4.",
+   "topics": [
+    "long-range dependencies",
+    "self-pretraining",
+    "state space models",
+    "transformers",
+    "evaluation methodology"
+   ],
+   "n_slides": 13,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Never train from scratch: fair comparison of long sequence models requires data-driven priors.",
+     "summary": "Title slide with authors and institution logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "New architectures are still evaluated from random initialization although real-world practice pretrains first.",
+     "summary": "A flow diagram is built up: random initialization feeding inductive-bias tasks, then pretraining on the Pile and ImageNet feeding downstream tasks, side by side.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "context",
+     "headline": "Long Range Arena is the standard benchmark of tasks requiring long-range dependencies, trained from random initialization.",
+     "summary": "The diagram's from-scratch branch is relabelled with the LRA tasks.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "context",
+     "headline": "Transformers performed poorly on LRA, prompting new architectures that score highly when trained from scratch.",
+     "summary": "LRA results table of Transformer variants, then the table is dimmed and SPADE, MEGA and S4 rows are added on top.",
+     "devices": [
+      "paper_table_paste",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 10,
+     "role": "gap",
+     "headline": "Poor from-scratch LRA results contradict pretrained Transformers' strength on long-range tasks, a discrepancy caused by ignoring the pretraining objective.",
+     "summary": "Bar chart with bad LRA performance against good protein folding, code completion and summarisation, then the two-branch diagram returns.",
+     "devices": [
+      "chart_annotation",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 14,
+     "role": "insight",
+     "headline": "Self-pretraining with a denoising objective on the downstream data itself gives a data-driven prior for fair evaluation.",
+     "summary": "The diagram morphs so each task pretrains on its own data; denoising image examples contrast standard pretraining with self-pretraining.",
+     "devices": [
+      "diagram_morph",
+      "recurring_motif",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 17,
+     "role": "results",
+     "headline": "Self-pretraining raises Transformers' average LRA score by over 30% to state-of-the-art level and improves S4, including a 20% gain on PathX-256.",
+     "summary": "Bar chart built up from from-scratch Transformer and S4 to self-pretrained bars and the PathX-256 task.",
+     "devices": [
+      "progressive_build",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 20,
+     "role": "context",
+     "headline": "S4 reparameterises a linear RNN with theory-derived initialisation, while DLR replaces this with a single diagonal matrix.",
+     "summary": "Linear RNN recurrence followed by the S4 and DLR parameterisations added side by side.",
+     "devices": [
+      "progressive_build",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 22,
+     "role": "results",
+     "headline": "With self-pretraining the simpler DLR comes within about 1% of S4, so pretraining can replace handcrafted biases.",
+     "summary": "Bar chart of DLR and S4 trained from scratch, then self-pretrained bars added.",
+     "devices": [
+      "progressive_build",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "closing",
+     "headline": "Thanks; code and contacts are linked.",
+     "summary": "Code link and contact emails.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  }
+ ]
+}

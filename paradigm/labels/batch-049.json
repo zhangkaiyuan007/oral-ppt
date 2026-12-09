@@ -1,0 +1,180 @@
+{"decks": [
+{
+  "talk_id": "rss2020-oral-101",
+  "contribution": "method", "archetype": "problem_gap_fix",
+  "hook": "A robot learns to catch a ball in the lab with RL but misses once the wall colour changes in deployment.",
+  "takeaway": "Minimising mutual information between task-relevant variables and the state yields task-driven policies that stay robust to irrelevant environment changes.",
+  "topics": ["reinforcement learning", "information bottleneck", "robust control", "policy gradient"],
+  "n_slides": 13,
+  "segments": [
+    {"page_start": 1, "page_end": 1, "role": "title", "headline": "Learning task-driven control policies via information bottlenecks.", "summary": "Title slide with authors and lab logos.", "devices": []},
+    {"page_start": 2, "page_end": 2, "role": "gap", "headline": "Policies learned with RL from high-dimensional sensors overfit to the training environment and fail when irrelevant factors such as wall colour change.", "summary": "Cartoon of a robot and ball in front of a brick wall; the speaker explains that the lab-trained policy misses the ball in a new environment.", "devices": ["metaphor_figure"]},
+    {"page_start": 3, "page_end": 4, "role": "insight", "headline": "The gaze heuristic catches a ball by keeping a single task-relevant angle constant, so it works in any environment.", "summary": "Two-click build of the cartoon with the gaze line to the ball, illustrating a policy that depends only on one task-relevant variable.", "devices": ["progressive_build", "metaphor_figure"]},
+    {"page_start": 5, "page_end": 5, "role": "question", "headline": "The goal is to automatically learn task-driven policies for any task.", "summary": "One-line goal statement on an otherwise empty slide.", "devices": ["keyword_color"]},
+    {"page_start": 6, "page_end": 6, "role": "method", "headline": "Task-relevant variables are found by minimising their mutual information with the state subject to an expected-cost constraint, solved with a policy-gradient-style algorithm.", "summary": "Optimisation problem with a block diagram of state, task-relevant variables and control; key insight and the TDPG algorithm are named.", "devices": ["keyword_color"]},
+    {"page_start": 7, "page_end": 7, "role": "signpost", "headline": "The approach is applied to three empirical examples.", "summary": "Section divider 'Empirical Examples'.", "devices": []},
+    {"page_start": 8, "page_end": 8, "role": "setup", "headline": "In the lava problem the robot must reach a goal on a line without falling into lava using noisy state estimates.", "summary": "Schematic of the lava problem with wall, robot and lava.", "devices": []},
+    {"page_start": 9, "page_end": 9, "role": "analysis", "headline": "The learned task-driven policy bumps into the wall to localise itself, making it invariant to estimation noise.", "summary": "Same schematic showing the learned open-loop behaviour of the task-driven policy.", "devices": ["recurring_motif"]},
+    {"page_start": 10, "page_end": 10, "role": "results", "headline": "In mug grasping the task-driven policy outperforms policy gradient under unseen rotations while both degrade similarly under translations.", "summary": "Simulated grasping scene, depth observation and a small table of success rates for training, increased rotation and translation.", "devices": []},
+    {"page_start": 11, "page_end": 12, "role": "setup", "headline": "The ball-catching task is trained in a brick-wall environment from camera observations.", "summary": "Third-person view and example observation of the ball-catching simulation, then a placeholder for the training-environment trial video.", "devices": []},
+    {"page_start": 13, "page_end": 13, "role": "demo", "headline": "Both policies catch the ball on the training texture, but policy gradient starts failing on a new backdrop.", "summary": "Side-by-side videos of TDPG and PG catching the ball.", "devices": ["side_by_side", "video_grid"]},
+    {"page_start": 14, "page_end": 14, "role": "results", "headline": "TDPG outperforms policy gradient on all test textures except one that is red like the training texture.", "summary": "Training texture next to a grid of test textures, the ones where TDPG wins outlined in green.", "devices": ["small_multiples"]},
+    {"page_start": 15, "page_end": 15, "role": "recap", "headline": "The work formalises task-driven policy learning, gives a tractable RL algorithm, and demonstrates robustness in several scenarios.", "summary": "Three-item contributions summary with small figures; the speaker thanks the audience and points to the poster session.", "devices": ["keyword_color", "text_slide"]}
+  ]
+},
+{
+  "talk_id": "rss2020-oral-102",
+  "contribution": "method", "archetype": "paper_order",
+  "hook": "A new home robot is asked to put the tray on the divan, among objects it has never seen or heard named.",
+  "takeaway": "Symbols for planning and their language groundings can be learned jointly from a few unstructured demonstration-instruction pairs and used to follow commands in novel environments.",
+  "topics": ["language grounding", "symbol learning", "learning from demonstration", "robot navigation", "planning"],
+  "n_slides": 12,
+  "segments": [
+    {"page_start": 1, "page_end": 1, "role": "title", "headline": "Simultaneously learning transferable symbols and language groundings from perceptual data for instruction following.", "summary": "Title slide with authors and affiliations.", "devices": []},
+    {"page_start": 2, "page_end": 3, "role": "hook", "headline": "A home robot asked to put the tray on the divan must ground unfamiliar words, objects and skills it has never seen.", "summary": "Cartoon robot receiving a spoken request, built up with photos of novel household objects; the speaker lists the problems the robot faces and the objectives of the work.", "devices": ["progressive_build", "metaphor_figure"]},
+    {"page_start": 4, "page_end": 4, "role": "gap", "headline": "The number of latent symbols is unknown, they have no labels, data are high-dimensional, and only a few demonstrations are available.", "summary": "Bullet list of issues.", "devices": ["text_slide"]},
+    {"page_start": 5, "page_end": 7, "role": "gap", "headline": "Prior symbol-learning work ignores language, while language-grounding work needs prespecified symbols or thousands of demonstrations.", "summary": "Three related-work slides, each grouping citations with a bracket and a red limitation line.", "devices": ["keyword_color", "field_map"]},
+    {"page_start": 8, "page_end": 9, "role": "example", "headline": "A 'go straight and take a right' demonstration is segmented into skills whose terminal states become symbols that the command is translated into.", "summary": "Corridor map with a demonstrated trajectory split into segments, then terminal-state images linked to the command by a translation arrow.", "devices": ["running_example", "annotated_image"]},
+    {"page_start": 10, "page_end": 11, "role": "overview", "headline": "The pipeline segments demonstrations, clusters termination states into symbol classifiers, and translates language into symbol sequences for a planner.", "summary": "Block-diagram schematic shown twice with a blue box moving from the clustering branch to the language-translation branch.", "devices": ["moving_highlight"]},
+    {"page_start": 12, "page_end": 13, "role": "setup", "headline": "Demonstrations were collected by teleoperating a robot around campus and annotated with commands on Mechanical Turk.", "summary": "Video of the teleoperated corridor data collection.", "devices": ["fullscreen_video"]},
+    {"page_start": 14, "page_end": 15, "role": "demo", "headline": "Learned symbols let the robot follow turn and longer navigation commands in novel corridors.", "summary": "Command terminal followed by video of the robot navigating a hallway; the speech over the last frame also summarises results and conclusions.", "devices": ["fullscreen_video"]}
+  ]
+},
+{
+  "talk_id": "rss2020-oral-103",
+  "contribution": "empirical_study", "contribution_secondary": "system", "archetype": "paper_order",
+  "hook": "Intergroup bias appears in children as young as five while ever more children live outside their birth country.",
+  "takeaway": "A social robot that perceives group dynamics in a music puzzle and balances participation can encourage inclusion of out-group children and more prosocial behaviour.",
+  "topics": ["human-robot interaction", "social robotics", "child-robot interaction", "group dynamics", "inclusion"],
+  "n_slides": 8,
+  "segments": [
+    {"page_start": 1, "page_end": 1, "role": "title", "headline": "A social robot mediator to foster collaboration and inclusion among children.", "summary": "Title slide with author photos and contact.", "devices": []},
+    {"page_start": 2, "page_end": 3, "role": "context", "headline": "Intergroup bias arises early in children and the number of migrant children is growing, raising the question whether a robot can help overcome it.", "summary": "Two-click motivation slide with 'us vs. them' figurines, a robot among people and a globe.", "devices": ["progressive_build"]},
+    {"page_start": 4, "page_end": 5, "role": "method", "headline": "The robot mediates a music-based cube puzzle by asking the least-active child to place a cube in the least-explored region to balance participation.", "summary": "Build from the robot's goal bullet to a photo of the game board with cubes.", "devices": ["progressive_build"]},
+    {"page_start": 6, "page_end": 8, "role": "setup", "headline": "A between-subjects study compared a mediating robot with a random-suggestion control in groups of one newly arrived and two other children.", "summary": "Mediation vs control condition columns, then participant numbers built up with an icon diagram of out-group and in-group classrooms.", "devices": ["parallel_columns", "progressive_build"]},
+    {"page_start": 9, "page_end": 10, "role": "results", "headline": "The mediating robot most often targeted the out-group child, showing it perceived the group imbalance.", "summary": "Results bullet built up with a radar chart of robot interventions per player.", "devices": ["progressive_build"]},
+    {"page_start": 11, "page_end": 11, "role": "results", "headline": "With the mediating robot, out-group children acted more outgoing and in-group children collaborated more.", "summary": "Bullets and two radar charts of cube placements for in-group and out-group players; the speech adds sticker-allocation findings.", "devices": ["small_multiples"]},
+    {"page_start": 12, "page_end": 13, "role": "recap", "headline": "The robot can capture group dynamics through cube movements and take steps towards inclusion and collaboration.", "summary": "Main findings built as two icon-labelled callout boxes.", "devices": ["progressive_build", "takeaway_line"]}
+  ]
+},
+{
+  "talk_id": "rss2020-oral-11",
+  "contribution": "method", "archetype": "paper_order",
+  "hook": "People with physical disabilities controlling assistive arms must both reach goals and precisely manipulate, and latent actions alone leave precise manipulation hard.",
+  "takeaway": "Conditioning learned latent actions on the robot's goal belief, with an entropy term, lets users perform precise assistive manipulation while still able to change goals.",
+  "topics": ["shared autonomy", "assistive robotics", "latent actions", "teleoperation", "representation learning"],
+  "n_slides": 9,
+  "segments": [
+    {"page_start": 1, "page_end": 1, "role": "title", "headline": "Shared autonomy with learned latent actions.", "summary": "Title slide with lab logos; the speaker already outlines the two challenges of assistive control and the prior latent-action work.", "devices": []},
+    {"page_start": 2, "page_end": 2, "role": "contributions", "headline": "Combining learned latent actions with shared autonomy enables precise assistive manipulation.", "summary": "One-sentence claim on a dark slide with coloured key terms.", "devices": ["keyword_color", "assertion_title"]},
+    {"page_start": 3, "page_end": 3, "role": "example", "headline": "While eating dinner, the robot's belief over goals on the plate sharpens as the user moves toward one food item.", "summary": "Photo of a dinner tray with user-plus-robot icon used to explain goal belief.", "devices": ["running_example"]},
+    {"page_start": 4, "page_end": 7, "role": "method", "headline": "Demonstrations are embedded into a low-dimensional latent action space whose decoder is conditioned on state and goal belief.", "summary": "Encoder-decoder diagram built up over four clicks from demonstrations to latent z, context and reconstructed action, ending with robot pouring frames.", "devices": ["progressive_build"]},
+    {"page_start": 8, "page_end": 8, "role": "theory", "headline": "The robot converges to the human's goal with uniformly ultimately bounded error that shrinks as confidence grows.", "summary": "Convergence bound from a Lyapunov stability analysis, with the next item dimmed.", "devices": ["spotlight_dim", "keyword_color"]},
+    {"page_start": 9, "page_end": 9, "role": "method", "headline": "Adding an entropy term over goals to the loss keeps latent actions able to change goals.", "summary": "Same slide with the changing-goals item and its loss highlighted and the convergence item dimmed.", "devices": ["spotlight_dim", "boxed_formula"]},
+    {"page_start": 10, "page_end": 10, "role": "ablation", "headline": "Without entropy a simulated human who changes goals late gets stuck, while with entropy they can always reach the new goal.", "summary": "Robot photo and two confidence-over-time plots without and with entropy; the speech also narrates a user-study video of an eating task.", "devices": ["side_by_side"]},
+    {"page_start": 11, "page_end": 11, "role": "recap", "headline": "Combining latent actions with shared autonomy enables precise assistive manipulation.", "summary": "The opening claim slide returns as the summary.", "devices": ["bookend", "keyword_color"]},
+    {"page_start": 12, "page_end": 12, "role": "non_content", "headline": "Conference sponsor frame.", "summary": "Sponsor logos of the venue recording.", "devices": []}
+  ]
+},
+{
+  "talk_id": "rss2020-oral-12",
+  "contribution": "method", "archetype": "paper_order",
+  "hook": "Two robots must identify which objects in their own views are the same, despite objects only one robot sees and noisy perception.",
+  "takeaway": "Regularised graph matching that accounts for perception uncertainty and non-covisible objects identifies correspondences better than prior matching and re-identification methods.",
+  "topics": ["collaborative perception", "graph matching", "multi-robot systems", "correspondence identification"],
+  "n_slides": 1,
+  "segments": [
+    {"page_start": 1, "page_end": 1, "role": "title", "headline": "Regularized graph matching for correspondence identification under uncertainty in collaborative perception.", "summary": "Only keyframe is the title slide; the entire talk (problem, formulation, regularisers, experiments) is spoken over it.", "devices": []}
+  ]
+},
+{
+  "talk_id": "rss2020-oral-13",
+  "contribution": "method", "contribution_secondary": "empirical_study", "archetype": "diagnosis_then_fix",
+  "hook": "Limbless robot gaits are superpositions of horizontal and vertical body waves with a few key parameters.",
+  "takeaway": "Turning that emerges in low-wave-number gaits stems from static instability, and modulating the vertical wave stabilises the gait and removes the frequency dependence.",
+  "topics": ["limbless locomotion", "snake robots", "gait design", "static stability", "geometric mechanics"],
+  "n_slides": 10,
+  "segments": [
+    {"page_start": 1, "page_end": 1, "role": "title", "headline": "Frequency modulation of body waves to improve performance of limbless robots.", "summary": "Title slide with authors and affiliations.", "devices": []},
+    {"page_start": 2, "page_end": 3, "role": "context", "headline": "Limbless gaits such as sidewinding and frequency turning are superpositions of lateral and vertical travelling waves set by wave numbers and phase lag.", "summary": "Paper figures of the two-wave gait template and parameter definitions, then a sidewinding photo with gait formulas.", "devices": ["paper_figure_paste"]},
+    {"page_start": 4, "page_end": 4, "role": "motivating_evidence", "headline": "The range of wave numbers with emergent turning overlaps the range of statically unstable gaits.", "summary": "Two stacked plots of static stability and body rotation versus wave number with the overlapping ranges marked.", "devices": ["chart_annotation"]},
+    {"page_start": 5, "page_end": 6, "role": "analysis", "headline": "The emergent turning vanishes at high temporal frequency, confirming that dynamic stability compensates for lost static stability.", "summary": "Side-by-side robot videos at 0.2 Hz and 1.4 Hz, then plots of rotation per cycle against temporal frequency for both gaits.", "devices": ["side_by_side", "paper_figure_paste"]},
+    {"page_start": 7, "page_end": 8, "role": "method", "headline": "Increasing the vertical wave number and choosing the phase with geometric mechanics stabilises statically unstable gaits.", "summary": "Contact-pattern sketches for two vertical wave numbers, built up with a geometric-mechanics height function.", "devices": ["progressive_build", "before_after"]},
+    {"page_start": 9, "page_end": 9, "role": "results", "headline": "Stabilised gaits have rotation per cycle independent of temporal frequency.", "summary": "Rotation-per-cycle plots against temporal frequency for the stabilised gaits.", "devices": ["paper_figure_paste"]},
+    {"page_start": 10, "page_end": 10, "role": "recap", "headline": "The work expands the limbless gait family and shows the effect of static stability in robot implementation.", "summary": "Discussion bullets summarising the contributions.", "devices": ["text_slide"]},
+    {"page_start": 11, "page_end": 11, "role": "non_content", "headline": "Conference sponsor frame.", "summary": "Sponsor logos of the venue recording.", "devices": []}
+  ]
+},
+{
+  "talk_id": "rss2020-oral-14",
+  "contribution": "method", "archetype": "paper_order",
+  "hook": "Modular robots that combine into a larger robot, as in Disney's Big Hero 6.",
+  "takeaway": "Active subtraction, where excluded modules remove themselves sequentially or in parallel, provides a reliable route to self-reconfiguration.",
+  "topics": ["modular robots", "self-reconfiguration", "distributed algorithms", "multi-robot systems"],
+  "n_slides": 15,
+  "segments": [
+    {"page_start": 1, "page_end": 1, "role": "title", "headline": "Self-reconfiguration in two dimensions via active subtraction with modular robots.", "summary": "Title slide with authors and logos.", "devices": []},
+    {"page_start": 2, "page_end": 2, "role": "signpost", "headline": "Introduction.", "summary": "Section divider.", "devices": []},
+    {"page_start": 3, "page_end": 3, "role": "gap", "headline": "Additive reconfiguration is complex and unreliable, and passive subtraction needs modules removed externally, motivating active subtraction.", "summary": "Big Hero 6 movie clip of microbots; the speaker contrasts additive, passive subtractive and the proposed active subtractive reconfiguration.", "devices": ["fullscreen_video"]},
+    {"page_start": 4, "page_end": 4, "role": "signpost", "headline": "Module details.", "summary": "Section divider.", "devices": []},
+    {"page_start": 5, "page_end": 5, "role": "context", "headline": "Modules start in a vertical 2D rectangle, each marked as included or excluded from the target shape.", "summary": "Grid of modules with excluded modules shaded.", "devices": []},
+    {"page_start": 6, "page_end": 6, "role": "signpost", "headline": "The solutions.", "summary": "Section divider.", "devices": []},
+    {"page_start": 7, "page_end": 7, "role": "overview", "headline": "Two solutions are presented: sequential and parallel active subtraction.", "summary": "Animation of modules leaving the grid one by one under 'Sequential Movement'.", "devices": []},
+    {"page_start": 8, "page_end": 8, "role": "signpost", "headline": "Sequential active subtraction.", "summary": "Section divider.", "devices": []},
+    {"page_start": 9, "page_end": 9, "role": "method", "headline": "In SAS a single leader module selects which excluded module is removed next.", "summary": "Module grid with leader module and next excluded module labelled.", "devices": ["annotated_image", "recurring_motif"]},
+    {"page_start": 10, "page_end": 10, "role": "signpost", "headline": "Active excluded module.", "summary": "Section divider.", "devices": []},
+    {"page_start": 11, "page_end": 11, "role": "method", "headline": "The moving module uses only its Moore neighbourhood to find its next free position.", "summary": "Eight-cell Moore neighbourhood diagram around a module.", "devices": []},
+    {"page_start": 12, "page_end": 12, "role": "signpost", "headline": "Parallel active subtraction.", "summary": "Section divider.", "devices": []},
+    {"page_start": 13, "page_end": 13, "role": "method", "headline": "In PAS the leader simulates SAS to get removal order and travel times, then delays start times to avoid collisions.", "summary": "Module grid annotated with start times per excluded module.", "devices": ["annotated_image", "recurring_motif"]},
+    {"page_start": 14, "page_end": 14, "role": "signpost", "headline": "Simulation studies.", "summary": "Section divider; the speaker notes the solutions are proved in the paper.", "devices": []},
+    {"page_start": 15, "page_end": 15, "role": "demo", "headline": "Parallel subtraction reconfigures shapes much faster than sequential subtraction without collisions.", "summary": "Side-by-side simulation animations of sequential and parallel reconfiguration; the speech ends with a summary and future work.", "devices": ["side_by_side", "video_grid"]}
+  ]
+},
+{
+  "talk_id": "rss2020-oral-15",
+  "contribution": "method", "archetype": "paper_order",
+  "hook": "A free-floating space robot grasping a target satellite deviates from its planned trajectory if it hits a kinematic singularity.",
+  "takeaway": "Interval arithmetic and Taylor models give guaranteed singularity maps of free-floating space robots that can constrain gradient-based planning to singularity-free trajectories.",
+  "topics": ["space robotics", "kinematic singularities", "trajectory planning", "interval analysis", "free-floating manipulators"],
+  "n_slides": 8,
+  "segments": [
+    {"page_start": 1, "page_end": 1, "role": "title", "headline": "Singularity maps of space robots and their application to gradient-based trajectory planning.", "summary": "Title slide with authors, affiliations and Earth image.", "devices": []},
+    {"page_start": 2, "page_end": 3, "role": "context", "headline": "The objectives are to identify singularities of free-floating space robots and plan singularity-free motion.", "summary": "Diagram of a free-floating robot grasping a target, built up with an objectives box.", "devices": ["progressive_build"]},
+    {"page_start": 4, "page_end": 7, "role": "gap", "headline": "Analytical methods cannot handle complex Jacobians, optimisation methods give no guarantees, and formal numerical methods do not apply directly to free-floating robots.", "summary": "Related-work boxes built up one category at a time with check and cross lists.", "devices": ["progressive_build", "field_map", "parallel_columns"]},
+    {"page_start": 8, "page_end": 9, "role": "method", "headline": "Interval arithmetic and Taylor models in a branch-and-bound search isolate regions guaranteed free of singularities, yielding singularity maps.", "summary": "Formal methods and algorithm boxes built up with a branch-and-bound illustration.", "devices": ["progressive_build", "text_slide"]},
+    {"page_start": 10, "page_end": 11, "role": "results", "headline": "For a 3-DOF planar robot, Taylor models compute the map in a small fraction of the interval-arithmetic time.", "summary": "Setup box built up with map plots and computation times (3300 s vs 225 s).", "devices": ["progressive_build", "keyword_color"]},
+    {"page_start": 12, "page_end": 13, "role": "results", "headline": "A singularity map is obtained for a 6-DOF arm on a 6-DOF free-floating base.", "summary": "Setup box built up with projections of the 6-DOF singularity map and computation time.", "devices": ["progressive_build", "small_multiples"]},
+    {"page_start": 14, "page_end": 15, "role": "results", "headline": "Using the singularity map as a constraint keeps gradient-based planning singularity-free, while a manipulability constraint can cross a singularity.", "summary": "Optimisation problem built up with trajectory and distance plots comparing map and manipulability constraints.", "devices": ["progressive_build", "keyword_color"]},
+    {"page_start": 16, "page_end": 17, "role": "recap", "headline": "The work gives the first singularity map for a 6-DOF free-floating space robot and shows its use in trajectory planning.", "summary": "Conclusion bullets built up with future work and thanks.", "devices": ["progressive_build", "text_slide"]}
+  ]
+},
+{
+  "talk_id": "rss2020-oral-16",
+  "contribution": "method", "archetype": "paper_order", "archetype_secondary": "question_driven",
+  "hook": "A user wants to instruct a home robot in natural language and teach it by demonstration.",
+  "takeaway": "LTL progression against demonstration trajectories gives weak supervision for grounding language to temporal logic without annotated specifications.",
+  "topics": ["language grounding", "linear temporal logic", "semantic parsing", "weak supervision", "robot navigation"],
+  "n_slides": 10,
+  "segments": [
+    {"page_start": 1, "page_end": 1, "role": "title", "headline": "Grounding language to non-Markovian tasks with no supervision of task specifications.", "summary": "Title slide with author names and university crest.", "devices": []},
+    {"page_start": 2, "page_end": 2, "role": "example", "headline": "A command like 'stay in the green room until the battery is charged, then go to the red room' must be turned into an LTL formula matching a demonstration.", "summary": "Grid-world rooms with a trajectory, speech bubbles of the instruction and its LTL form.", "devices": ["metaphor_figure"]},
+    {"page_start": 3, "page_end": 3, "role": "overview", "headline": "The model maps language to a logical form via a generative model and weak supervision from trajectories.", "summary": "Pipeline line with two boxes: generative and weak supervision (of LTL).", "devices": []},
+    {"page_start": 4, "page_end": 4, "role": "context", "headline": "Weakly supervised semantic parsing learns latent logical forms from utterance-execution pairs with RL or maximum marginal likelihood.", "summary": "Data definition and standard paradigms from prior work.", "devices": ["text_slide"]},
+    {"page_start": 5, "page_end": 6, "role": "method", "headline": "LTL progression evaluates a candidate formula against a trajectory, giving a true/false reward for training.", "summary": "Question title 'How to get (weak) supervision?', answered with an LTL example, a progressed trajectory and progression rules.", "devices": ["question_slide"]},
+    {"page_start": 7, "page_end": 9, "role": "method", "headline": "Trajectories are simulated at scale by shortest-path variants on graphs over real maps, and humans only annotate them with language.", "summary": "Question band 'How to get trajectories at scale?', then OSM map, graph and simulated paths.", "devices": ["question_slide", "progressive_build"]},
+    {"page_start": 10, "page_end": 10, "role": "results", "headline": "On real OpenStreetMap environments the model outperforms the baseline in nearly all cities.", "summary": "Table of accuracies per city for ours vs baseline; the preceding speech also reports SAIL results.", "devices": ["paper_table_paste"]},
+    {"page_start": 11, "page_end": 11, "role": "demo", "headline": "A simulated drone follows unseen natural-language commands in six real-world maps.", "summary": "Grid of drone simulation videos over six city maps.", "devices": ["video_grid"]}
+  ]
+},
+{
+  "talk_id": "rss2020-oral-17",
+  "contribution": "theory", "archetype": "theory_first",
+  "hook": "Swarm robotics trades sophisticated robots for many simple ones, claimed to be fault tolerant, but larger swarms also bring more crashes and obstruction.",
+  "takeaway": "A simple local two-layer algorithm achieves uniform dispersion almost surely in about n/(1-c) time despite crashes, asynchrony and obstruction.",
+  "topics": ["swarm robotics", "uniform dispersion", "distributed algorithms", "fault tolerance", "coverage"],
+  "n_slides": 1,
+  "segments": [
+    {"page_start": 1, "page_end": 1, "role": "title", "headline": "Fast uniform dispersion of a crash-prone swarm.", "summary": "Only keyframe is the title slide with a strip of dispersion simulation snapshots; the entire talk (problem, algorithm, bound) is spoken over it.", "devices": ["teaser_on_title"]}
+  ]
+}
+]}

@@ -1,0 +1,1528 @@
+{
+ "decks": [
+  {
+   "talk_id": "icml2023-oral-25487",
+   "contribution": "benchmark_dataset",
+   "contribution_secondary": "empirical_study",
+   "archetype": "artifact_tour",
+   "hook": "States the goal of building tooling for studying how LLM properties emerge during training.",
+   "takeaway": "Pythia, a suite of identically trained LLMs with public data order and 154 checkpoints each, enables causal studies of training dynamics such as bias intervention, memorization and term-frequency effects.",
+   "topics": [
+    "large language models",
+    "interpretability",
+    "training dynamics",
+    "model suites",
+    "memorization"
+   ],
+   "n_slides": 11,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Pythia is a suite for analyzing LLMs across training and scaling.",
+     "summary": "Title slide with EleutherAI logo; speaker introduces the talk.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Interpretability research needs to know how model properties arise during training, not only in finished models.",
+     "summary": "Bullets on studying pre-existing models versus correcting models during training, memorization and causal data effects.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Existing open model suites lack public data, reproducible training or consistency across sizes.",
+     "summary": "Bullets list the three missing features; prior work with checkpoints was done at large tech companies on non-public models.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "method",
+     "headline": "Pythia is the only suite meeting all requirements, releasing 154 checkpoints per model across eight sizes.",
+     "summary": "A table compares GPT-2, GPT-3, OPT, T5, BLOOM and Pythia on the requirements, then a pasted table lists the architecture of each model size.",
+     "devices": [
+      "field_map",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "results",
+     "headline": "Pythia models match other LLMs of the same compute despite design choices made for scientific use.",
+     "summary": "Accuracy versus compute plot against BLOOM, OPT and RWKV, with bullets on parallel attention, rotary embeddings and large batch.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 9,
+     "role": "results",
+     "headline": "Swapping gendered pronouns for the last 7% of training reduces bias only in larger models.",
+     "summary": "WinoBias accuracy over training with intervention curves; a callout marks the point where data is altered and training rerun.",
+     "devices": [
+      "question_slide",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "results",
+     "headline": "Memorized sequences are spread uniformly through the training corpus rather than concentrated at its end.",
+     "summary": "QQ plot of memorized data point positions against a uniform distribution.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "context",
+     "headline": "Prior work shows QA accuracy correlates with how often the answer appears in pre-training data.",
+     "summary": "Pasted figure from Kandpal et al. on BLOOM accuracy versus number of relevant documents.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 19,
+     "role": "results",
+     "headline": "The term-frequency correlation strengthens over training, and appears early for small models.",
+     "summary": "One slide of TriviaQA accuracy per model size and checkpoint, kept on screen across video keyframes while the speaker walks through the curves.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "non_content",
+     "headline": "ICML bumper shown during Q&A.",
+     "summary": "Venue bumper frame; a question about learning-rate annealing is asked.",
+     "devices": []
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "backup",
+     "headline": "The listed learning rate is the peak value, scaled per model size with a shared schedule.",
+     "summary": "The architecture table is revisited to answer the Q&A question.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2023-oral-25488",
+   "contribution": "theory",
+   "archetype": "theory_first",
+   "archetype_secondary": "question_driven",
+   "hook": "Asks what the best achievable accuracy from 600 training samples is, and gives an empirical answer of about 82%.",
+   "takeaway": "For data generated by deep random networks of extensive width, closed-form Bayes-optimal errors can be conjectured via a Gaussian equivalence, and simple ERM methods attain or nearly attain them.",
+   "topics": [
+    "learning theory",
+    "bayes-optimal error",
+    "random neural networks",
+    "high-dimensional statistics",
+    "statistical physics"
+   ],
+   "n_slides": 12,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Bayes-optimal learning of deep random networks of extensive width.",
+     "summary": "Title, authors and EPFL affiliation with small network icons.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "hook",
+     "headline": "Empirically, the best accuracy reachable from 600 samples is around 82%, but there is no theory for it.",
+     "summary": "An image grid with a question, then a learning curve with the empirical answer revealed.",
+     "devices": [
+      "question_slide",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "Theory exists for width much smaller or much larger than dimension, while the width-comparable-to-dimension regime is open.",
+     "summary": "Random networks are arranged by width regime with references; the extensive-width regime is added last and highlighted.",
+     "devices": [
+      "field_map",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 11,
+     "role": "context",
+     "headline": "The setting is Gaussian data, a deep random target network and n samples in the proportional extensive-width limit.",
+     "summary": "Data, target, training set and the proportional limit are added step by step, ending with the limit in a box.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 13,
+     "role": "method",
+     "headline": "The deep random target has the same Bayes-optimal error as an equivalent noisy generalized linear model.",
+     "summary": "The deep network and its linear equivalent are set side by side with an approximately-equal sign; a note says the parameters depend on architecture and activations.",
+     "devices": [
+      "side_by_side",
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 15,
+     "role": "method",
+     "headline": "The equivalence yields closed-form Bayes-optimal error formulas for regression and classification, matching simulations.",
+     "summary": "Formulas for regression and classification, then a test-error curve comparing theory with MCMC.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "question",
+     "headline": "Two questions: is there a sharp characterization of the Bayes-optimal error, and how do practical ERM methods compare?",
+     "summary": "Question list with Q1 ticked.",
+     "devices": [
+      "question_slide",
+      "checklist_callback"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "results",
+     "headline": "Optimally regularized ridge and kernel regression are Bayes optimal.",
+     "summary": "Test error versus samples per dimension for a depth-3 tanh target, with a coloured verdict beside the plot.",
+     "devices": [
+      "takeaway_line",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "results",
+     "headline": "Optimally regularized logistic and ridge classification come close to Bayes optimal.",
+     "summary": "Classification test error curves with an inset and a verdict line.",
+     "devices": [
+      "takeaway_line",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "limitations",
+     "headline": "When samples scale as dimension squared, higher-order statistics are learned and the Gaussian equivalence breaks down.",
+     "summary": "Two test-error plots for ReLU and erf targets with a coloured note on where the theory fails.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "recap",
+     "headline": "The talk conjectures closed-form Bayes-optimal errors that simple ERM achieves, leaving finite-width super-linear regimes open.",
+     "summary": "Takeaways and future-work boxes.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "closing",
+     "headline": "Thanks and poster pointers.",
+     "summary": "Thank-you slide with poster numbers and times.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2023-oral-25489",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Opens with AI accelerating biology, from protein folding to its inverse, sequence design.",
+   "takeaway": "Implanting a lightweight structural adapter into a frozen protein language model and decoding by iterative refinement gives a structure-based protein sequence designer that outperforms prior models.",
+   "topics": [
+    "protein design",
+    "protein language models",
+    "inverse folding",
+    "generative models",
+    "computational biology"
+   ],
+   "n_slides": 14,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Structure-informed language models are protein designers.",
+     "summary": "Title slide with authors and ByteDance and UW-Madison logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Inverse folding finds an amino acid sequence that folds into a desired structure.",
+     "summary": "The folding arrow from sequence to 3D structure is shown, then the reverse arrow for sequence design is added.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "context",
+     "headline": "Structure-based sequence design is learned as a probabilistic model from structure-sequence pairs, typically with graph-to-sequence autoregressive models.",
+     "summary": "Definition with a schematic, then existing works with pasted architecture figures.",
+     "devices": [
+      "progressive_build",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 11,
+     "role": "gap",
+     "headline": "Current models suffer from scarce structures, uninformative flexible regions and one-sided autoregressive context.",
+     "summary": "Three challenge columns appear one by one, ending with a coloured line that evolutionary sequence knowledge should be used.",
+     "devices": [
+      "progressive_build",
+      "parallel_columns",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 14,
+     "role": "insight",
+     "headline": "Protein language models trained on massive sequences already know sequences best, so they could serve as designers.",
+     "summary": "Slogan and pLM figure, then a question box asking whether pLMs can be better structure-based designers.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 18,
+     "role": "overview",
+     "headline": "LM-Design implants a structural adapter between a structure encoder and a frozen pLM decoder.",
+     "summary": "The architecture diagram is built and annotated with the role of each component.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "method",
+     "headline": "LM-Design trains with conditional masked language modeling and samples by full-sequence iterative refinement.",
+     "summary": "Training objective and refinement equations next to the architecture.",
+     "devices": []
+    },
+    {
+     "page_start": 20,
+     "page_end": 23,
+     "role": "results",
+     "headline": "LM-Design improves recovery over state of the art by 4-12%, data- and parameter-efficiently.",
+     "summary": "Result tables are swapped in with bullets added on non-AR modeling, efficiency, modularity and protein complexes, with highlighted rows.",
+     "devices": [
+      "assertion_title",
+      "progressive_build",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "results",
+     "headline": "Folding models confirm designed sequences fold into the target structures with high confidence.",
+     "summary": "Self-consistency TM-score table and pLDDT histogram.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "ablation",
+     "headline": "More refinement iterations give more accurate and diverse sequences.",
+     "summary": "Plots of recovery versus iterations and the accuracy-diversity trade-off.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "results",
+     "headline": "LM-Design benefits from scaling data and pLM size.",
+     "summary": "Plots of performance versus augmented data and model size.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "analysis",
+     "headline": "LM-Design uses both structural and sequential information and is sensitive to structure changes.",
+     "summary": "Analysis plots of recovery by structural context and structure perturbation.",
+     "devices": [
+      "paper_figure_paste",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "results",
+     "headline": "LM-Design generalizes zero-shot to other proteins, de novo proteins and antibody CDRs.",
+     "summary": "Three result figures for held-out sets, de novo proteins and CDR inpainting.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "recap",
+     "headline": "pLMs are gold mines for biological sequences and iterative refinement beats autoregression.",
+     "summary": "Takeaways with the architecture figure and QR codes for paper and code.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2023-oral-25491",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Asks whether anything other than the Transformer can scale and in-context learn, and break attention's quadratic cost.",
+   "takeaway": "Hyena, built from implicitly parametrized long convolutions and data-controlled gating, matches attention quality at subquadratic cost and gets faster with longer sequences.",
+   "topics": [
+    "sequence modeling",
+    "long convolutions",
+    "attention alternatives",
+    "language models",
+    "efficiency"
+   ],
+   "n_slides": 17,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Hyena Hierarchy: towards larger convolutional language models.",
+     "summary": "Plain title slide with authors.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "question",
+     "headline": "Are there architectures beyond Transformers that scale, in-context learn and break the quadratic barrier?",
+     "summary": "Motivation slide with two question boxes.",
+     "devices": [
+      "question_slide",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Efficient attention approximations still trail dense attention by a wide perplexity gap.",
+     "summary": "Bullets on quadratic scaling and a small perplexity table, ending with the goal of a new replacement from scratch.",
+     "devices": [
+      "minimal_table",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Long-context applications such as genomics, long documents and agent memory would benefit.",
+     "summary": "Images of application domains.",
+     "devices": []
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Self-attention is a data-controlled linear operator built from query, key and value projections.",
+     "summary": "Equations with coloured labels for query, key and value.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "question",
+     "headline": "A replacement should keep attention's data control, unrestricted context and sublinear parameters while removing quadratic cost.",
+     "summary": "Properties listed with check marks, and the quadratic costs with crosses.",
+     "devices": [
+      "checklist_callback"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "overview",
+     "headline": "Hyena defines a data-controlled operator as a product of diagonal and Toeplitz matrices evaluated in subquadratic time.",
+     "summary": "Decomposition equation with matrix visualizations of each factor.",
+     "devices": []
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "context",
+     "headline": "Explicit convolution filters scale parameters with length, while state-space models parametrize filters implicitly.",
+     "summary": "Convolution in Toeplitz form with cross marks, then the SSM recurrence and convolution forms.",
+     "devices": []
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "Hyena filters are FFNs of positional encodings modulated by an exponential decay window.",
+     "summary": "Filter equation with coloured annotated terms and a check list of properties.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "method",
+     "headline": "Diagonal terms come from projections followed by short explicit convolutions.",
+     "summary": "Equation and notes on short convolutions for local changes.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "overview",
+     "headline": "The assembled operator keeps all attention properties at O(LD^2 + DL log L) cost.",
+     "summary": "Operator equation, ticked property list and a boxed informal theorem on diagonal-circulant products.",
+     "devices": [
+      "checklist_callback",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "results",
+     "headline": "Hyena solves associative recall at long sequence lengths where other operators fail.",
+     "summary": "Recall accuracy plots across parametrizations and a table of sequence lengths across models.",
+     "devices": [
+      "paper_figure_paste",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "results",
+     "headline": "At equal FLOPs, Hyena reaches the same loss as GPT on The Pile.",
+     "summary": "Loss versus FLOPs for Hyena and GPT.",
+     "devices": []
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "results",
+     "headline": "Hyena matches ViT on ImageNet and improves with context up to 1M tokens on genomics.",
+     "summary": "Pasted ImageNet table and a perplexity versus context plot.",
+     "devices": [
+      "paper_table_paste",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "results",
+     "headline": "Hyena becomes faster than FlashAttention beyond a few thousand tokens.",
+     "summary": "Common questions and runtime benchmark plots.",
+     "devices": []
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "closing",
+     "headline": "Thanks.",
+     "summary": "Thank-you slide with a grid of filter visualizations.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2023-oral-25492",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Opens with a one-slide overview of the problem, approach and advantages of GibbsDDRM.",
+   "takeaway": "A partially collapsed Gibbs sampler with a pre-trained diffusion model solves blind linear inverse problems without fine-tuning, using only a simple prior on the operator.",
+   "topics": [
+    "diffusion models",
+    "inverse problems",
+    "blind deblurring",
+    "gibbs sampling",
+    "speech dereverberation"
+   ],
+   "n_slides": 13,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "GibbsDDRM: a partially collapsed Gibbs sampler for blind inverse problems with diffusion restoration.",
+     "summary": "Sony AI title slide with authors.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "contributions",
+     "headline": "GibbsDDRM samples the posterior of blind inverse problems with a pre-trained diffusion model and needs no fine-tuning.",
+     "summary": "Summary slide with problem, approach and advantages, and example images.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Diffusion-based methods solve inverse problems, but assume the degradation operator is known.",
+     "summary": "DDRM and DPS examples with a coloured line stating the blind setting is considered.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "context",
+     "headline": "The task is to sample data and operator parameters from their joint posterior in blind linear inverse problems.",
+     "summary": "Measurement model with known and unknown parts and the joint distribution.",
+     "devices": []
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "method",
+     "headline": "A partially collapsed Gibbs sampler gives tractable conditionals that still sample from the true posterior.",
+     "summary": "The objective and why naive and blocked Gibbs fail, then naive Gibbs and PCGS set side by side.",
+     "devices": [
+      "side_by_side",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "Data and latent variables are sampled with the DDRM conditional.",
+     "summary": "Algorithm listing with the x_t sampling step highlighted and illustrated.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "Operator parameters are sampled by Langevin dynamics on an approximated score.",
+     "summary": "Algorithm listing with the phi step highlighted and its score equation.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "analysis",
+     "headline": "The operator estimate and image sharpen together as sampling iterates.",
+     "summary": "Rows of intermediate images and kernels over iterations for deblurring.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "results",
+     "headline": "GibbsDDRM achieves the lowest LPIPS on blind deblurring with comparable FID.",
+     "summary": "Quantitative table with highlighted cells and a qualitative comparison grid.",
+     "devices": [
+      "table_highlight",
+      "qualitative_grid"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "results",
+     "headline": "GibbsDDRM achieves the highest SRMR and lowest FAD on vocal dereverberation.",
+     "summary": "Table with highlighted cells and a QR code to audio samples.",
+     "devices": [
+      "table_highlight",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "recap",
+     "headline": "GibbsDDRM is a problem-agnostic, fine-tuning-free approach to blind inverse problems.",
+     "summary": "The overview slide reused as summary, with poster time.",
+     "devices": [
+      "recurring_motif",
+      "bookend"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "closing",
+     "headline": "Sony end card.",
+     "summary": "Logo-only closing slide.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2023-oral-25493",
+   "contribution": "theory",
+   "archetype": "contribution_walkthrough",
+   "archetype_secondary": "problem_gap_fix",
+   "hook": "Points out that Nesterov's strongly convex method with mu=0 does not reduce to the convex method.",
+   "takeaway": "A unified Bregman Lagrangian yields an ODE and an accelerated gradient method that reduce to both AGM-C and AGM-SC and achieve the better of their rates.",
+   "topics": [
+    "convex optimization",
+    "accelerated gradient methods",
+    "ode models",
+    "lagrangian mechanics",
+    "convergence rates"
+   ],
+   "n_slides": 16,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Unifying Nesterov's accelerated gradient methods for convex and strongly convex objectives.",
+     "summary": "Title, authors and affiliation.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Nesterov's method has separate convex and strongly convex variants for smooth optimization.",
+     "summary": "Problem setting and both AGM updates, with a box noting they are inconsistent.",
+     "devices": [
+      "side_by_side",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "The ODE and Lagrangian views also fail to unify, and each method wins in a different mu regime.",
+     "summary": "Inconsistency in ODE models and Lagrangians, then convergence plots for large and small mu ending in a question.",
+     "devices": [
+      "takeaway_line",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "contributions",
+     "headline": "The paper proposes a unified Lagrangian, ODE, AGM, tensor method and gradient-norm ODE.",
+     "summary": "The question restated above a bullet list of proposed contributions.",
+     "devices": [
+      "question_slide",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "theory",
+     "headline": "The unified Bregman Lagrangian flow converges at rate O(e^{-beta(t)}).",
+     "summary": "Lagrangian, its flow, and a boxed convergence theorem.",
+     "devices": [
+      "boxed_formula",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "The unified flow reduces to the first Lagrangian flow at mu=0 and the second as t grows.",
+     "summary": "The three flows stacked with the differing terms in red and a reduction box.",
+     "devices": [
+      "equation_annotation",
+      "takeaway_line",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "theory",
+     "headline": "The unified AGM ODE converges at O(min{1/t^2, e^{-sqrt(mu) t}}).",
+     "summary": "Parameter choice, the unified ODE and a boxed theorem.",
+     "devices": [
+      "boxed_formula",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "The unified ODE's damping coefficient interpolates between the two known ODEs.",
+     "summary": "The three ODEs and a plot of the damping coefficient over time.",
+     "devices": [
+      "equation_annotation",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "theory",
+     "headline": "The unified AGM converges at O(min{1/k^2, (1-sqrt(mu/L))^k}).",
+     "summary": "Algorithm update and boxed convergence theorem.",
+     "devices": [
+      "boxed_formula",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "method",
+     "headline": "The unified AGM reduces to AGM-C at mu=0 and to AGM-SC as k grows.",
+     "summary": "Both known algorithms beside the unified one with the momentum term in red, and a reduction box.",
+     "devices": [
+      "side_by_side",
+      "equation_annotation",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "theory",
+     "headline": "The unified accelerated tensor method extends the result to higher-order smoothness.",
+     "summary": "Higher-order assumptions and a boxed theorem for continuous and discrete rates.",
+     "devices": [
+      "boxed_formula",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "method",
+     "headline": "AGM-C and OGM-G ODEs are related by time reversal and anti-transposed H-kernels.",
+     "summary": "H-kernel definition and both ODEs with red terms, ending in a box of symmetric relationships.",
+     "devices": [
+      "equation_annotation",
+      "takeaway_line",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "theory",
+     "headline": "The unified AGM-G ODE minimizes gradient norm at O(min{1/T^2, e^{-sqrt(mu) T}}).",
+     "summary": "Applying the symmetry to the unified ODE and a boxed theorem.",
+     "devices": [
+      "boxed_formula",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "results",
+     "headline": "Unified AGM matches the better of AGM-C and AGM-SC in both mu regimes.",
+     "summary": "Logistic regression convergence plots for large and small mu with a verdict box.",
+     "devices": [
+      "takeaway_line",
+      "bookend"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "recap",
+     "headline": "The framework handles convex and strongly convex cases in a unified way across five results.",
+     "summary": "Conclusion box listing contributions and acknowledgement.",
+     "devices": [
+      "text_slide"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2023-oral-25494",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Asks how machine learning can be done without leaking private data.",
+   "takeaway": "HETAL makes homomorphic-encryption-based transfer learning practical through a wide-range softmax approximation and fast encrypted matrix multiplication, fine-tuning on encrypted features in about an hour.",
+   "topics": [
+    "privacy-preserving machine learning",
+    "homomorphic encryption",
+    "transfer learning",
+    "secure computation"
+   ],
+   "n_slides": 16,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "HETAL: efficient privacy-preserving transfer learning with homomorphic encryption.",
+     "summary": "Title slide with authors and institution logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Privacy-preserving ML approaches include federated learning, differential privacy and homomorphic encryption.",
+     "summary": "Question box above a list of PPML approaches, with HE in bold.",
+     "devices": [
+      "question_slide",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Homomorphic encryption computes on encrypted data, and CKKS supports SIMD arithmetic suited to ML.",
+     "summary": "Encrypt-compute-decrypt diagram, then bullets on CKKS operations.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "question",
+     "headline": "Since HE is computationally expensive, can HE-based PPML be made practical?",
+     "summary": "One bullet on cost and a question box.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "overview",
+     "headline": "HETAL fine-tunes a classifier on the server using encrypted features from a client-side pre-trained extractor.",
+     "summary": "Client-server protocol figure.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "contributions",
+     "headline": "HETAL contributes encrypted early stopping and encrypted fine-tuning with softmax approximation and efficient matrix multiplication.",
+     "summary": "Bullet list of components.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "Domain extension plus normalization approximates softmax on [-128,128] with small error.",
+     "summary": "Bullets on the approximation and its error.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "theory",
+     "headline": "The approximation error is bounded by a constant independent of the domain extension index.",
+     "summary": "Theorem statement in a box.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "method",
+     "headline": "DiagABT and DiagATB compute encrypted matrix products with masking, tiling, complexification and partial rotation.",
+     "summary": "Bullets on the algorithms, then a pasted algorithm figure.",
+     "devices": [
+      "text_slide",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "results",
+     "headline": "The new matrix multiplication algorithms are 1.8 to 324 times faster than baselines.",
+     "summary": "Speed-up table with bold best values.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "results",
+     "headline": "HETAL fine-tunes on encrypted features in about an hour with at most 0.51% accuracy drop.",
+     "summary": "Claim sentence above a table over five datasets.",
+     "devices": [
+      "paper_table_paste",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "recap",
+     "headline": "HETAL's efficiency comes from softmax approximation and encrypted matrix multiplication.",
+     "summary": "Summary bullets.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "outlook",
+     "headline": "Further work includes faster matrix multiplication, other classifiers and real applications.",
+     "summary": "'Are we done? NO!' above a future-work list.",
+     "devices": [
+      "question_slide",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "closing",
+     "headline": "HETAL will be integrated into the AutoFHE product.",
+     "summary": "Product pointer with a QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2023-oral-25495",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Opens with the adversarial pig-to-airliner example of networks fragile to small input perturbations.",
+   "takeaway": "A complete, unconstrained parameterization of the SDP Lipschitz condition via a Cayley transform makes Lipschitz-bounded networks trainable by plain gradient descent at scale, with tighter bounds.",
+   "topics": [
+    "lipschitz networks",
+    "adversarial robustness",
+    "semidefinite programming",
+    "certified robustness",
+    "network parameterization"
+   ],
+   "n_slides": 10,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Direct parameterization of Lipschitz-bounded deep networks.",
+     "summary": "Title with authors and University of Sydney and ICML logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "gap",
+     "headline": "Neural networks can be fragile: a tiny input perturbation changes the output a lot.",
+     "summary": "Pig image plus noise classified as airliner, with coloured cause and effect lines.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "The task is to learn a network minimizing loss subject to a prescribed Lipschitz bound.",
+     "summary": "Boxed problem statement with the constraint in red, and other applications of Lipschitz bounds.",
+     "devices": [
+      "boxed_formula",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Tight SDP-based Lipschitz bounds are only tractable for small networks.",
+     "summary": "Trade-off bullets from exact to spectral norm bounds, the SDP condition in a box and a red limitation line.",
+     "devices": [
+      "takeaway_line",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 9,
+     "role": "method",
+     "headline": "Parametrizing the SDP matrix via square-root factors and a Cayley transform gives unconstrained weights that satisfy it.",
+     "summary": "The technical slide with sparsity patterns of the factors, with the speaker flipping back to the SDP slide to point out its block structure.",
+     "devices": [
+      "annotated_image",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "theory",
+     "headline": "The parameterization is complete: weights satisfy the SDP condition if and only if they come from it.",
+     "summary": "Boxed main theorem, notes on prior subsets, and the sandwich layer diagram.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "results",
+     "headline": "On a toy step function with bound 10, the method reaches slope 9.4 while others reach 4.8 to 6.8.",
+     "summary": "Fitted curves of several methods against the best possible fit.",
+     "devices": [
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "results",
+     "headline": "On Tiny-ImageNet the sandwich CNN beats SLL in empirical robust accuracy by about 5%.",
+     "summary": "Bar chart of clean and adversarial accuracy.",
+     "devices": []
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "results",
+     "headline": "A 12-layer 39M-parameter model achieves better certified accuracy than a 1.1B-parameter SLL model.",
+     "summary": "Bar chart of certified accuracy with bullets comparing model sizes.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "extension",
+     "headline": "The same ideas give recurrent equilibrium networks with guaranteed stability for dynamical systems.",
+     "summary": "Plug for a related paper with a PDE state-estimation heat map.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2023-oral-25497",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "archetype_secondary": "problem_gap_fix",
+   "hook": "Introduces speech-to-text translation and its reliance on ASR and MT auxiliary tasks.",
+   "takeaway": "Siamese pre-training with CTC and optimal transport aligns speech and text encoders, reducing the modality gap and matching multi-task systems without changing the ST model.",
+   "topics": [
+    "speech translation",
+    "pre-training",
+    "optimal transport",
+    "ctc",
+    "modality gap"
+   ],
+   "n_slides": 14,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Pre-training for speech translation: CTC meets optimal transport.",
+     "summary": "Title with author photos and logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Speech translation usually relies on ASR and MT through pre-training or multi-task learning.",
+     "summary": "Task illustration and bullets.",
+     "devices": [
+      "section_tag",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Pre-training discards alignment and has a high modality gap, while multi-task learning is costly to train.",
+     "summary": "Pre-training and multi-task pipelines side by side, with check and cross lists revealed under each.",
+     "devices": [
+      "side_by_side",
+      "problem_solution_pair",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "contributions",
+     "headline": "Siamese pre-training with CTC and OT keeps all the advantages without the drawbacks.",
+     "summary": "Ticked list mirroring the earlier pros and cons.",
+     "devices": [
+      "checklist_callback"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "context",
+     "headline": "CTC predicts a token per time step and collapses them into the output.",
+     "summary": "CTC diagram and equations.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "An ASR encoder trained with CTC learns alignment without a decoder, but the MT encoder is still discarded.",
+     "summary": "Diagram with the decoder greyed and check and cross lines.",
+     "devices": [
+      "diagram_morph",
+      "problem_solution_pair"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "context",
+     "headline": "Discrete optimal transport finds a minimum-cost plan between two distributions.",
+     "summary": "Definitions and a transport illustration, then the objective revealed.",
+     "devices": [
+      "progressive_build",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 12,
+     "role": "method",
+     "headline": "An OT loss between speech and text encoder features pulls them together and yields an alignment map.",
+     "summary": "Siamese network diagram, then definitions, the OT loss and interpretation revealed in turn.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 15,
+     "role": "method",
+     "headline": "Adding normalized positions to the OT cost enforces monotonic alignment.",
+     "summary": "Motivation, idea with the cost formula, and intuition revealed in turn.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 17,
+     "role": "overview",
+     "headline": "MT pre-training, ASR pre-training with CTC and OT, then ST training reuses all components.",
+     "summary": "Three-stage recipe diagram with ticked benefits revealed.",
+     "devices": [
+      "progressive_build",
+      "checklist_callback"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "results",
+     "headline": "Siamese pre-training beats CE and CTC pre-training and is competitive with SoTA without external data.",
+     "summary": "Text summary of the main experimental findings.",
+     "devices": [
+      "text_slide",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "results",
+     "headline": "With a larger model, the method matches multi-task systems trained with external data on MuST-C.",
+     "summary": "Full BLEU table with a coloured note.",
+     "devices": [
+      "paper_table_paste",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "recap",
+     "headline": "CTC-trained encoders are stronger and OT is effective for cross-modal alignment.",
+     "summary": "Takeaway bullets with coloured phrases.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "closing",
+     "headline": "Thanks, with code and models link.",
+     "summary": "Thank-you slide with a GitHub URL.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2023-oral-25498",
+   "contribution": "empirical_study",
+   "contribution_secondary": "theory",
+   "archetype": "question_driven",
+   "hook": "States the conventional wisdom that pre-training loss predicts downstream performance.",
+   "takeaway": "Models with the same architecture and pre-training loss can differ downstream; SGD/AdamW implicitly prefer flatter minima, and flatter models transfer better.",
+   "topics": [
+    "language models",
+    "pre-training",
+    "implicit bias",
+    "flat minima",
+    "transfer learning"
+   ],
+   "n_slides": 16,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Same pre-training loss, better downstream: implicit bias matters for language models.",
+     "summary": "Title with author photos and arXiv link.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Common practice and theory use pre-training loss as an indicator of downstream performance.",
+     "summary": "Bullets added with OPT training logs, scaling-law plots and theory references.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "Models with different architectures but the same loss differ downstream; can it happen with the same architecture?",
+     "summary": "Prior negative evidence, then a boxed question for this paper.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "contributions",
+     "headline": "Same-loss, same-architecture models do differ downstream, produced by longer training, algorithm choice and scale.",
+     "summary": "Bullets with the finding and three procedures.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 12,
+     "role": "setup",
+     "headline": "Simplified and real datasets, a saturation regime, and varying steps, algorithms and model sizes.",
+     "summary": "Datasets and tasks tables built up, then the varied pre-training factors.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "results",
+     "headline": "After the pre-training loss plateaus, downstream performance keeps improving.",
+     "summary": "Pre-training loss and linear probe accuracy over steps on three settings.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "results",
+     "headline": "Adversarial algorithms and a lookup table match the loss but are much worse downstream.",
+     "summary": "Table of loss and accuracy per algorithm and regularization, with bullets.",
+     "devices": [
+      "assertion_title",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "results",
+     "headline": "Larger models are better downstream even when the loss is saturated.",
+     "summary": "Loss and accuracy against model size on three settings.",
+     "devices": [
+      "assertion_title",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 17,
+     "role": "recap",
+     "headline": "Implicit bias exists in MLM: algorithms break ties among global minimizers differently; what is its role?",
+     "summary": "Ticked finding with explanation, then a question mark item added.",
+     "devices": [
+      "checklist_callback",
+      "question_slide",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 20,
+     "role": "theory",
+     "headline": "In the saturation regime, SGD approximately follows gradient flow on the Hessian trace, so it seeks flat minima.",
+     "summary": "Bullets on transferring implicit-bias tools, Bartlett identity, and a boxed informal theorem revealed last.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 22,
+     "role": "recap",
+     "headline": "Implicit bias exists and SGD leads to flatter models; next is whether flatness correlates with downstream.",
+     "summary": "Two ticked findings then a question item.",
+     "devices": [
+      "checklist_callback",
+      "question_slide",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 24,
+     "role": "analysis",
+     "headline": "Flatter models have better downstream performance across steps, algorithms and model sizes.",
+     "summary": "Accuracy and Hessian trace plots with a table of trace per algorithm, then the model-size comparison.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 28,
+     "role": "theory",
+     "headline": "On a toy MLP, the flattest solution provably extrapolates to the whole domain, unlike memorizing solutions.",
+     "summary": "Toy problem, model, training distribution and theorem added step by step.",
+     "devices": [
+      "progressive_build",
+      "toy_example",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "recap",
+     "headline": "SGD prefers flatter minima, which transfer better; Adam theory and better pre-training algorithms remain open.",
+     "summary": "Summary and open questions.",
+     "devices": [
+      "text_slide"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,881 @@
+{
+ "decks": [
+  {
+   "talk_id": "icml2024-oral-35514",
+   "contribution": "method",
+   "contribution_secondary": "theory",
+   "archetype": "theory_first",
+   "hook": "Opens with background on black-box tuning (hyperparameters, building controllers) where the objective is a human's latent, non-evaluable comfort.",
+   "takeaway": "A computationally efficient, optimistic preferential BO algorithm built on a likelihood-based confidence set comes with the first cumulative regret bound for preferential BO.",
+   "topics": [
+    "bayesian optimization",
+    "preference learning",
+    "regret bounds",
+    "kernel methods"
+   ],
+   "n_slides": 11,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents Principled Preferential Bayesian Optimization.",
+     "summary": "Title slide with authors, presenter and institution logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "When the objective is a human's latent preference, it cannot be evaluated directly and is highly personalised, so standard BO does not apply.",
+     "summary": "A built-up background slide contrasts tuning network hyperparameters (black-box, expensive) with tuning controllers for thermal comfort, whose latent function allows no direct evaluation.",
+     "devices": [
+      "progressive_build",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "context",
+     "headline": "The goal is to find the most preferred action from pairwise preference feedback, assuming a latent utility in a bounded RKHS ball.",
+     "summary": "Examples of comparison feedback (thermostat, ChatGPT responses, sushi) motivate preference feedback; the goal and RKHS assumptions are then stated.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 14,
+     "role": "context",
+     "headline": "Under the Bradley-Terry model, the probability that x is preferred over x' is a sigmoid of the utility difference.",
+     "summary": "The Bradley-Terry preference model and its link function are built up with a sigmoid plot, an annotation of the probability term, the intuition, and the single-pair likelihood.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 19,
+     "role": "method",
+     "headline": "Maximum likelihood over the RKHS yields a confidence set that contains the true function with high probability and shrinks with more samples.",
+     "summary": "The log-likelihood of preference data, MLE over the RKHS and the likelihood-based confidence set are built up, ending with plots of the set shrinking around the ground truth at 5, 10 and 15 samples.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 28,
+     "role": "method",
+     "headline": "The algorithm is optimistic in the face of uncertainty and mirrors GP-UCB step by step.",
+     "summary": "Algorithm pseudocode is revealed line by line, each line linked by an arrow to its analogue in GP-UCB BO (sequential sampling, GP-UCB, sample, posterior).",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 34,
+     "role": "theory",
+     "headline": "With high probability the cumulative regret is sublinear, matching GP-UCB's structure up to a T^(1/4) factor; this is the first such bound for preferential BO.",
+     "summary": "The regret definition and high-probability bound are shown, compared term by term with GP-UCB, and specialised to linear and RBF kernels, closing with a boxed first-of-its-kind claim.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 37,
+     "role": "method",
+     "headline": "By the representer theorem, both infinite-dimensional problems become finite convex programs.",
+     "summary": "The MLE and acquisition problems are restated, the representer theorem is boxed, and the tractable convex reformulations are shown.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 41,
+     "role": "results",
+     "headline": "On toy functions and GP samples, the algorithm locates the optimum and achieves lower cumulative and simple regret than existing methods.",
+     "summary": "An update visualisation (with an animation) shows the MLE model converging to the maximiser; regret curves on GP-sampled functions are then added against baselines.",
+     "devices": [
+      "progressive_build",
+      "toy_example",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 42,
+     "page_end": 46,
+     "role": "results",
+     "headline": "In a 4-D thermal-comfort simulation the algorithm finds the comfort-maximising condition from preference queries.",
+     "summary": "An icon-based scene of an occupant, the ASHRAE comfort model and a 'which condition do you prefer' query is built up, then the four control variables and a simple-regret plot against baselines.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 47,
+     "page_end": 48,
+     "role": "recap",
+     "headline": "The work gives an efficient preferential BO algorithm and the first information-theoretic cumulative regret bound for it.",
+     "summary": "Conclusion slide with two take-away bullets revealed in turn and QR codes for paper and GitHub.",
+     "devices": [
+      "progressive_build",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 49,
+     "page_end": 49,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame shown while a question is asked.",
+     "devices": []
+    },
+    {
+     "page_start": 50,
+     "page_end": 52,
+     "role": "backup",
+     "headline": "Earlier slides are revisited to answer questions on noise and the regret bound.",
+     "summary": "During Q&A the Bradley-Terry and regret-bound slides are shown again, with a bumper frame between them.",
+     "devices": []
+    },
+    {
+     "page_start": 53,
+     "page_end": 53,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame shown during the last question.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2024-oral-35515",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "archetype_secondary": "contribution_walkthrough",
+   "hook": "Opens by building up the existing one-model-per-(dataset, context length, prediction length) forecasting paradigm until the grid of models multiplies.",
+   "takeaway": "Moirai, a masked-encoder Transformer with multi patch-size projections, any-variate attention and a mixture output, pretrained on the LOTSA archive, serves as one universal forecaster.",
+   "topics": [
+    "time series forecasting",
+    "foundation models",
+    "transformers",
+    "pretraining"
+   ],
+   "n_slides": 17,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents unified training of universal time series forecasting Transformers.",
+     "summary": "Illustrated title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Current deep forecasting trains one model per dataset, context length and prediction length, so the number of models multiplies.",
+     "summary": "The existing paradigm is built up row by row and then column by column across Electricity and Traffic settings, each with its own model icon.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "insight",
+     "headline": "A single large time series model can forecast any dataset at any horizon.",
+     "summary": "A schematic sends many datasets into one large time series model with multiple forecast horizons out.",
+     "devices": []
+    },
+    {
+     "page_start": 7,
+     "page_end": 10,
+     "role": "gap",
+     "headline": "Universal forecasting faces three challenges: multiple frequencies, any-variate inputs and varying distributions.",
+     "summary": "Multiple domains feed one universal forecaster; the three challenges are revealed one per click, with earlier ones dimmed.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 13,
+     "role": "overview",
+     "headline": "Moirai is a masked-encoder Transformer that patches multivariate series, flattens them and predicts mixture distributions over a masked horizon.",
+     "summary": "The full Moirai architecture diagram is shown, then dimmed except the patch embedding and the prediction horizon.",
+     "devices": [
+      "spotlight_dim",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 15,
+     "role": "method",
+     "headline": "Multiple input/output patch projections map frequency to patch size: low frequency gets smaller patches, high frequency larger ones.",
+     "summary": "The projection layers are highlighted on the architecture diagram, followed by the frequency-to-patch-size mapping.",
+     "devices": [
+      "spotlight_dim",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 26,
+     "role": "method",
+     "headline": "Any-variate attention flattens variates into one sequence, applies RoPE in time and binary attention biases across variates to stay permutation-equivariant and unbounded.",
+     "summary": "The variates are flattened onto the diagram, positional-encoding requirements are listed, and the attention score is built up with RoPE and binary attention-bias terms illustrated on a query-key grid.",
+     "devices": [
+      "spotlight_dim",
+      "equation_annotation",
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 29,
+     "role": "method",
+     "headline": "The output is a mixture of Student's t, negative binomial, log-normal and low-variance Gaussian distributions.",
+     "summary": "The mixture-distribution head is highlighted on the architecture, the components are listed and the mixture equation is annotated.",
+     "devices": [
+      "spotlight_dim",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "gap",
+     "headline": "Prior time series pretraining works lack combinations of any-variate, probabilistic, flexible-distribution and open-source large data.",
+     "summary": "A check/cross table compares prior pretrained forecasters and their pretraining data with Moirai.",
+     "devices": [
+      "field_map"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 31,
+     "role": "method",
+     "headline": "LOTSA is a large open archive of time series covering many domains and frequencies.",
+     "summary": "Key statistics tables of the LOTSA archive by domain and by frequency.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 32,
+     "role": "method",
+     "headline": "Training caps very large datasets and randomly samples context/prediction lengths and variate combinations.",
+     "summary": "Bulleted training details with a table of model sizes.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 33,
+     "role": "results",
+     "headline": "One Moirai model performs best on aggregate in-distribution Monash results against per-dataset baselines.",
+     "summary": "Bar chart aggregated over 29 Monash datasets with Moirai bars boxed, and bullets explaining the protocol.",
+     "devices": [
+      "paper_figure_paste",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 34,
+     "role": "results",
+     "headline": "Zero-shot Moirai is competitive with full-shot baselines on out-of-distribution probabilistic forecasting.",
+     "summary": "A full results table from the paper for out-of-distribution forecasting.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 35,
+     "role": "analysis",
+     "headline": "Increasing context length does not hurt Moirai's performance.",
+     "summary": "MAE against context length on three datasets with bullet observations.",
+     "devices": [
+      "paper_figure_paste",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 39,
+     "role": "recap",
+     "headline": "Moirai and the LOTSA data enable universal forecasting, with limitations in cross-frequency heuristics and high-dimensional series.",
+     "summary": "The conclusion is built in three steps (Moirai, LOTSA, limitations and future work) with earlier items dimmed, ending with a thank-you overlay and repository link.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim",
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2024-oral-35516",
+   "contribution": "theory",
+   "archetype": "theory_first",
+   "hook": "Opens directly with the finite-sum convex optimisation problem and its machine learning instances.",
+   "takeaway": "Proximal shuffling gradient methods admit the first last-iterate convergence rates, which are near-optimal and faster than proximal SGD for large T.",
+   "topics": [
+    "convex optimization",
+    "shuffling gradient methods",
+    "convergence rates",
+    "stochastic gradient descent"
+   ],
+   "n_slides": 13,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk is about last-iterate convergence of shuffling gradient methods.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Many ML problems are finite-sum convex problems, and convergence is measured by the function value gap.",
+     "summary": "The finite-sum goal is stated with SVM, Lasso and LAD examples and a remark that the function value gap is stronger than squared distance.",
+     "devices": [
+      "recurring_motif",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Proximal SGD is the textbook method, with known 1/sqrt(T) and 1/T rates.",
+     "summary": "Gradient descent is dismissed for large n and the proximal SGD update and its convergence rates are stated.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "context",
+     "headline": "In practice people run shuffling gradient methods with random reshuffle, shuffle once or incremental permutations.",
+     "summary": "Pseudocode for the shuffling gradient method with the three permutation schemes.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "context",
+     "headline": "The difficulty is that shuffled gradients are biased, but convergence of shuffling methods has since been extensively studied.",
+     "summary": "Bullets on the bias issue and the seminal random-reshuffling paper.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "Prior work lacks last-iterate rates without strong convexity, function-value rates with it, optimal parameter dependence, and general regularisers.",
+     "summary": "Two text slides list the open problems, including that the reduction to psi = 0 breaks smoothness for Lasso.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "The paper studies a general proximal shuffling gradient method that recovers ProxRR, ProxSO and proximal IG.",
+     "summary": "Pseudocode with a proximal step per epoch and the algorithms recovered by different permutation choices.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 11,
+     "role": "theory",
+     "headline": "The last iterate converges at near-optimal rates for every permutation and faster for uniform permutations, beating proximal SGD for large T.",
+     "summary": "Assumptions and simplified theorems for the convex and strongly convex cases, with 'Regardless' highlighted and a comparison with proximal SGD added.",
+     "devices": [
+      "assertion_title",
+      "keyword_color",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "results",
+     "headline": "The rates match existing lower bounds in n, K and problem parameters, and improve parameter dependence where lower bounds are unknown.",
+     "summary": "Text slide comparing the new rates to lower bounds and prior upper bounds, plus a note on non-smooth results.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "recap",
+     "headline": "The paper provides the first and optimal last-iterate results for proximal shuffling gradient methods, with open questions remaining.",
+     "summary": "Conclusion with potential directions such as removing the polylog factor and parameter-free step sizes.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "closing",
+     "headline": "Thank you.",
+     "summary": "Thank-you slide with an email address.",
+     "devices": []
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame while a question is asked.",
+     "devices": []
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "backup",
+     "headline": "The proximal SGD slide is revisited to answer a question on practical implications.",
+     "summary": "During Q&A the speaker returns to the 'How to solve it?' slide.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2024-oral-35517",
+   "contribution": "position",
+   "contribution_secondary": "empirical_study",
+   "archetype": "position_argument",
+   "hook": "Opens by introducing in-context learning in LLMs and the popular claim that it is implicit gradient descent.",
+   "takeaway": "Showing that Transformers can express gradient descent on a structured ICL objective does not show that pretrained LLMs do in-context learning by gradient descent.",
+   "topics": [
+    "in-context learning",
+    "large language models",
+    "gradient descent",
+    "interpretability"
+   ],
+   "n_slides": 22,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk asks whether pretrained Transformers learn in context by gradient descent.",
+     "summary": "Title slide with venue logo, title and authors.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Language models trained for next-word prediction also learn new input-output relations from in-context examples.",
+     "summary": "An LLM continues a sentence, then answers city and translation queries from demonstrations, built up click by click.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 9,
+     "role": "context",
+     "headline": "Unlike traditional training followed by inference, an LLM performs both at test time without updating parameters.",
+     "summary": "A diagram builds conventional gradient-descent training and inference, then the LLM taking pairs plus query in one pass, boxed as training plus inference.",
+     "devices": [
+      "progressive_build",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 13,
+     "role": "context",
+     "headline": "The ICL-equals-GD argument says the LLM contains an internal model that is updated by gradient descent in the forward pass.",
+     "summary": "The hypothesised internal model inside the LLM is built up with the in-context update step.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 15,
+     "role": "gap",
+     "headline": "These theories rest on oversimplified and unrealistic assumptions, so the functional nature of ICL remains unclear.",
+     "summary": "A statement in coloured keywords is followed by a callout box stating the position.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 19,
+     "role": "context",
+     "headline": "The line of work went from attention as dual GD, to hand-crafted GD weights, to claims that trained Transformers match GD.",
+     "summary": "A numbered timeline of three papers is revealed with arrows between them.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "signpost",
+     "headline": "The 'ICL objective' problem.",
+     "summary": "Section divider naming the problem.",
+     "devices": []
+    },
+    {
+     "page_start": 21,
+     "page_end": 23,
+     "role": "context",
+     "headline": "Transformers pretrained with the causal LM objective on unstructured sequences yield emergent ICL.",
+     "summary": "The CLM objective is shown with a next-token diagram and a takeaway callout.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 29,
+     "role": "gap",
+     "headline": "Transformers trained with the ICL objective on structured prompts yield non-emergent meta-learning, here named ICL-hat.",
+     "summary": "The structured-prompt objective is built up with its diagram, coloured bullets, a 'new terminology' callout and a takeaway box.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line",
+      "keyword_color",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "insight",
+     "headline": "Emergent ICL and non-emergent ICL-hat are different phenomena.",
+     "summary": "The two training diagrams are set side by side with a large not-equal sign.",
+     "devices": [
+      "side_by_side",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 33,
+     "role": "gap",
+     "headline": "Prior work implies ICL-GD equivalence for any weights and task but only shows that some weights exist for ICL-hat.",
+     "summary": "'What they imply' and 'What they show' boxes are revealed, followed by a callout that expressive capacity does not imply LLMs simulate GD.",
+     "devices": [
+      "progressive_build",
+      "side_by_side",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 38,
+     "role": "results",
+     "headline": "ICL in LLaMA is far more order-sensitive than GD, SGD or Adam, so ICL is likely not equivalent to GD.",
+     "summary": "An order-sensitivity plot is built up curve by curve with bullets marking which formulations are contradicted or undermined, ending in a verdict box.",
+     "devices": [
+      "progressive_build",
+      "chart_then_claim",
+      "keyword_color",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 41,
+     "role": "results",
+     "headline": "Hand-constructed GD weights are highly sparse while real LLM weights are dense.",
+     "summary": "The sparse constructions are shown with boxed zero blocks, then a sparsity-ratio plot for LLaMA weights against theory lines.",
+     "devices": [
+      "annotated_image",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 42,
+     "page_end": 44,
+     "role": "results",
+     "headline": "ICL ability stays stable while weights keep changing, so equivalence for one sparse parameter choice is not enough.",
+     "summary": "Accuracy and parameter difference over pretraining checkpoints are plotted, then the observation and a verdict box are added.",
+     "devices": [
+      "chart_then_claim",
+      "takeaway_line",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 45,
+     "page_end": 45,
+     "role": "setup",
+     "headline": "ICL and GD outputs are compared with accuracy, token overlap and overlap cosine similarity.",
+     "summary": "Three coarse-to-fine metrics are defined with a token-distribution illustration.",
+     "devices": []
+    },
+    {
+     "page_start": 46,
+     "page_end": 49,
+     "role": "results",
+     "headline": "ICL outperforms GD fine-tuning and its outputs consistently disagree with GD outputs.",
+     "summary": "Accuracy, token overlap and overlap cosine similarity curves are shown with arrows and labelled regions marking the gap between ICL and GD.",
+     "devices": [
+      "progressive_build",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 50,
+     "page_end": 52,
+     "role": "recap",
+     "headline": "Recent ICL studies do not align with emergent ICL, expressivity does not imply LLMs do GD, and theory should keep parallels to real settings.",
+     "summary": "Three summary points are revealed in turn with coloured keywords and suggested terminology.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 53,
+     "page_end": 53,
+     "role": "closing",
+     "headline": "Thank you.",
+     "summary": "Thank-you slide with QR codes for the paper and contact.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 54,
+     "page_end": 54,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame while a question is asked.",
+     "devices": []
+    },
+    {
+     "page_start": 55,
+     "page_end": 55,
+     "role": "backup",
+     "headline": "The order-sensitivity slide is revisited to answer a question on SGD and Adam.",
+     "summary": "During Q&A the speaker returns to the order-sensitivity plot.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2024-oral-35518",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Opens by showing that the CLIP vision encoder now powers LVLMs such as LLaVA, and that an imperceptible perturbation makes LLaVA output a phishing link.",
+   "takeaway": "Unsupervised adversarial fine-tuning that keeps embeddings close to the original (FARE) yields a robust CLIP that can be plugged into LVLMs without retraining while keeping clean performance.",
+   "topics": [
+    "adversarial robustness",
+    "clip",
+    "vision-language models",
+    "fine-tuning"
+   ],
+   "n_slides": 14,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents Robust CLIP via unsupervised adversarial fine-tuning of vision embeddings.",
+     "summary": "Title slide with institution logos and author photos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "The CLIP vision encoder is used for zero-shot classification and inside large vision-language models such as LLaVA.",
+     "summary": "The CLIP architecture diagram is shown, then the LLaVA 1.5 architecture is added with the vision encoder highlighted.",
+     "devices": [
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "CLIP is not adversarially robust, so an imperceptible perturbation makes LLaVA output a phishing link.",
+     "summary": "An original image with a correct LLaVA caption is shown, then an adversarial image whose output is a malicious URL.",
+     "devices": [
+      "progressive_build",
+      "before_after"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "question",
+     "headline": "The goal is a CLIP model with high clean performance and robustness in zero-shot classification and downstream models.",
+     "summary": "A single boxed goal with three numbered requirements.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "Supervised adversarial fine-tuning (TeCoA) lets embeddings shift arbitrarily, harming zero-shot tasks and downstream models.",
+     "summary": "The TeCoA loss is shown with a callout box stating the drawback.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "FARE fine-tunes the encoder so adversarial embeddings stay close to the original encoder's embeddings, without labels.",
+     "summary": "Bullets and the FARE loss with a callout on preserving downstream performance and swapping encoders in LVLMs.",
+     "devices": [
+      "boxed_formula",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "setup",
+     "headline": "Encoders are fine-tuned on ImageNet and evaluated on 13 zero-shot datasets and LLaVA VQA, captioning and hallucination tasks.",
+     "summary": "Two-column text slide with training and evaluation settings.",
+     "devices": [
+      "parallel_columns",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 12,
+     "role": "results",
+     "headline": "FARE keeps clean performance near original CLIP while being more robust than TeCoA across classification and LVLM tasks.",
+     "summary": "A radar chart of clean and adversarial scores is built up model by model: CLIP, TeCoA, then FARE.",
+     "devices": [
+      "progressive_build",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "analysis",
+     "headline": "FARE has much lower clean and adversarial embedding loss, confirming embeddings stay stable.",
+     "summary": "Bar chart of clean and adversarial embedding losses for CLIP, TeCoA and FARE.",
+     "devices": []
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "setup",
+     "headline": "Stealthy targeted attacks force an LVLM to output a chosen harmful string with an imperceptible perturbation.",
+     "summary": "The attack is explained on the street-scene example with original and adversarial outputs.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "results",
+     "headline": "Targeted attacks succeed 100% against original CLIP and 0% against TeCoA and FARE.",
+     "summary": "Table of six harmful target strings with success rates per encoder.",
+     "devices": []
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "qualitative",
+     "headline": "Both robust encoders resist the attack but only FARE also produces a high-quality clean caption.",
+     "summary": "Example outputs for original and adversarial images from TeCoA-CLIP and FARE-CLIP with a callout box.",
+     "devices": [
+      "side_by_side",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "recap",
+     "headline": "FARE achieves state-of-the-art robustness for zero-shot classification and LVLMs while keeping clean performance, and applies to any vision encoder.",
+     "summary": "Conclusion box with two points, a shield icon and a generality note.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "closing",
+     "headline": "Models and code are available, with further poster sessions.",
+     "summary": "Pointers to code, poster sessions and follow-up work with a QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame while a question is asked.",
+     "devices": []
+    },
+    {
+     "page_start": 20,
+     "page_end": 22,
+     "role": "backup",
+     "headline": "Results and targeted-attack slides are revisited to answer questions.",
+     "summary": "During Q&A the radar chart and targeted-attack slides are shown again.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

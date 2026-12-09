@@ -1,0 +1,194 @@
+{"decks": [
+{
+  "talk_id": "rss2021-oral-s74",
+  "contribution": "method", "archetype": "paper_order",
+  "hook": "A legged robot that should learn to walk outdoors, where data and rewards are hard to get, motivates training in a lab or simulator and transferring.",
+  "takeaway": "Iteratively grounding the source environment with learned action and visual transformations lets a policy transfer across visual and dynamics gaps at once.",
+  "topics": ["sim-to-real transfer", "domain adaptation", "reinforcement learning", "image translation"],
+  "n_slides": 15,
+  "segments": [
+    {"page_start": 1, "page_end": 1, "role": "title", "headline": "This talk presents policy transfer across visual and dynamics domain gaps via iterative grounding.", "summary": "Title slide with authors and affiliation.", "devices": []},
+    {"page_start": 2, "page_end": 2, "role": "gap", "headline": "Realistic transfer settings have both a visual and a dynamics gap, while prior work handles only one of them.", "summary": "Training versus deployment environment pictured with pros and cons; the speaker splits the difference into visual and dynamics gaps and notes prior work addresses only one.", "devices": ["side_by_side", "keyword_color"]},
+    {"page_start": 3, "page_end": 3, "role": "contributions", "headline": "The method tackles the visual gap and the dynamics gap at the same time.", "summary": "A one-line text slide previewing the solution's scope.", "devices": ["keyword_color"]},
+    {"page_start": 4, "page_end": 5, "role": "context", "headline": "Transfer means a source-trained policy must work in a target environment separated by a visual and a dynamics gap.", "summary": "Source and target environment loops are drawn, then boxes mark the visual gap and the dynamics gap between them.", "devices": ["question_slide", "progressive_build", "keyword_color"]},
+    {"page_start": 6, "page_end": 7, "role": "method", "headline": "A GARAT action transformation maps target observation-action pairs to source actions that reproduce the same transition.", "summary": "An action transformation module is added to the source loop, then a zoomed panel shows the GARAT action transformation.", "devices": ["diagram_morph", "zoom_inset"]},
+    {"page_start": 8, "page_end": 9, "role": "method", "headline": "A CycleGAN visual transformation with a state reconstruction loss translates images between the two visual domains.", "summary": "A visual transformation module is added on the source output, then zoomed into CycleGAN with state reconstruction regularization.", "devices": ["diagram_morph", "zoom_inset"]},
+    {"page_start": 10, "page_end": 10, "role": "overview", "headline": "The source environment plus both transformations form a grounded environment that matches the target.", "summary": "The grounded environment box is drawn around both transformations and set approximately equal to the target environment.", "devices": ["diagram_morph"]},
+    {"page_start": 11, "page_end": 11, "role": "overview", "headline": "IDAPT alternates source-environment grounding and policy training, using the policy to gather task-relevant data for the next round.", "summary": "Full IDAPT loop diagram with the grounding phase and the policy training phase.", "devices": []},
+    {"page_start": 12, "page_end": 13, "role": "setup", "headline": "Tasks are run in target environments with easy and hard visual and dynamics gaps.", "summary": "Grid of source, target-easy and target-hard environments for several tasks; the speaker then says IDAPT outperforms baselines over iterations.", "devices": ["small_multiples"]},
+    {"page_start": 14, "page_end": 14, "role": "analysis", "headline": "Further grounding iterations fix the translated puck position and raise target success.", "summary": "Translated vs target images after the first and the last grounding step next to a success-rate curve over grounding steps.", "devices": ["question_slide", "before_after"]},
+    {"page_start": 15, "page_end": 15, "role": "recap", "headline": "IDAPT transfers policies across visual and physical gaps and outperforms baselines on new sim-to-sim benchmarks.", "summary": "Three-bullet conclusion slide.", "devices": ["text_slide", "keyword_color"]},
+    {"page_start": 16, "page_end": 16, "role": "closing", "headline": "More details are on the project website.", "summary": "Title repeated with a project link.", "devices": ["qr_link"]},
+    {"page_start": 17, "page_end": 17, "role": "non_content", "headline": "Venue sponsor bumper.", "summary": "RSS sponsor frame.", "devices": []}
+  ]
+},
+{
+  "talk_id": "rss2021-oral-s75",
+  "contribution": "method", "archetype": "paper_order", "archetype_secondary": "question_driven",
+  "hook": "States the goal of reward functions that generalize across tasks, objects and environments.",
+  "takeaway": "Training a video-similarity discriminator on diverse in-the-wild human videos roughly doubles robot generalization to new environments and tasks.",
+  "topics": ["reward learning", "learning from human videos", "robot manipulation", "visual model predictive control"],
+  "n_slides": 18,
+  "segments": [
+    {"page_start": 1, "page_end": 1, "role": "title", "headline": "This talk presents learning generalizable robotic reward functions from in-the-wild human videos.", "summary": "Title slide with author photos and project link.", "devices": ["qr_link"]},
+    {"page_start": 2, "page_end": 3, "role": "question", "headline": "The goal is a reward function that generalizes across tasks, objects and environments.", "summary": "Goal statement with images added for tasks, objects and environments.", "devices": ["progressive_build", "keyword_color"]},
+    {"page_start": 4, "page_end": 4, "role": "context", "headline": "Large diverse datasets have driven generalization in vision and NLP.", "summary": "ImageNet and a scaling plot illustrate the role of large and diverse data.", "devices": ["keyword_color"]},
+    {"page_start": 5, "page_end": 5, "role": "gap", "headline": "In-the-wild human videos are abundant but bring domain shift, no shared action space and noise.", "summary": "Collage of Something-Something videos beside a list of challenges.", "devices": ["question_slide"]},
+    {"page_start": 6, "page_end": 7, "role": "insight", "headline": "A discriminator that judges whether two videos do the same task gives a domain-agnostic reward.", "summary": "Key idea of DVD, then example video pairs labelled 1 or 0 by task identity.", "devices": ["question_slide", "keyword_color", "progressive_build"]},
+    {"page_start": 8, "page_end": 11, "role": "method", "headline": "At test time DVD scores trajectories sampled from a visual dynamics model against a human demo inside MPC.", "summary": "A human video, sampled actions, a visual dynamics model, predicted trajectories and their DVD scores are added step by step.", "devices": ["progressive_build", "step_synced_diagram"]},
+    {"page_start": 12, "page_end": 12, "role": "setup", "headline": "Environment generalization is tested on three tasks in three progressively harder unseen environments.", "summary": "Training environment and three test environments with the task list; the speaker states the hypothesis that human data improves generalization.", "devices": []},
+    {"page_start": 13, "page_end": 13, "role": "results", "headline": "Training with human videos improves environment generalization by over 20%.", "summary": "Bar chart comparing robot-only and robot-plus-human training across environments.", "devices": ["question_slide", "takeaway_line", "keyword_color"]},
+    {"page_start": 14, "page_end": 18, "role": "demo", "headline": "Given a human video, DVD lets the agent close a drawer, push a cup and turn a faucet in unseen environments.", "summary": "Human demonstration videos for three tasks followed by the simulated agent completing them.", "devices": ["video_grid"]},
+    {"page_start": 19, "page_end": 19, "role": "setup", "headline": "Task generalization is tested on held-out tasks with training on other tasks plus varying amounts of human video.", "summary": "Training and testing task lists.", "devices": ["question_slide"]},
+    {"page_start": 20, "page_end": 20, "role": "results", "headline": "Training with human videos improves task generalization by over 20%.", "summary": "Results table with highlighted robot-only and human-data rows and a takeaway line.", "devices": ["table_highlight", "takeaway_line", "keyword_color"]},
+    {"page_start": 21, "page_end": 21, "role": "setup", "headline": "On a real WidowX robot DVD is trained on human videos and 80 robot videos of two tasks.", "summary": "Training task clips for the real robot.", "devices": ["question_slide"]},
+    {"page_start": 22, "page_end": 22, "role": "demo", "headline": "The real robot closes a toy kitchen door and moves a tissue box from a human video in a new environment.", "summary": "Test videos of the real robot completing a seen and an unseen task.", "devices": ["video_grid"]},
+    {"page_start": 23, "page_end": 23, "role": "limitations", "headline": "Visual planning errors can still cause failures even when DVD gives a good reward.", "summary": "Two failure clips on the real robot.", "devices": ["failure_gallery"]},
+    {"page_start": 24, "page_end": 24, "role": "results", "headline": "Human videos roughly double real-robot success on environment and task generalization.", "summary": "Small table of real-robot success out of 20 trials with a takeaway sentence.", "devices": ["minimal_table", "takeaway_line", "keyword_color"]},
+    {"page_start": 25, "page_end": 25, "role": "non_content", "headline": "Venue sponsor bumper.", "summary": "RSS sponsor frame.", "devices": []}
+  ]
+},
+{
+  "talk_id": "rss2021-oral-s76",
+  "contribution": "method", "archetype": "paper_order",
+  "hook": "Opens on a 360-camera video of outdoor localization while stating that visual localization suffers under seasonal, lighting and geometry changes.",
+  "takeaway": "Separating geometry from condition features and matching them against a lidar map gives image-to-range localization robust to appearance changes.",
+  "topics": ["visual localization", "cross-domain matching", "360 camera", "lidar maps", "spherical convolution"],
+  "n_slides": 2,
+  "segments": [
+    {"page_start": 1, "page_end": 1, "role": "overview", "headline": "A domain-transfer module extracts geometry features from a 360 image and localizes by matching them to a 3D map.", "summary": "A video frame of 360-camera localization on a campus path while the speaker summarizes the problem and the whole pipeline.", "devices": ["fullscreen_video"]},
+    {"page_start": 2, "page_end": 3, "role": "method", "headline": "The domain transfer module separates geometry features from condition features and uses spherical convolution to predict range images.", "summary": "Architecture diagram with a feature-separation inset, then a grid of range and condition images is added; the speaker goes on to narrate demos on trails, campus and indoors.", "devices": ["paper_figure_paste", "progressive_build"]}
+  ]
+},
+{
+  "talk_id": "rss2021-oral-s77",
+  "contribution": "method", "archetype": "paper_order",
+  "hook": "Robots share environments with other agents whose coupled decisions, like overtaking on a highway, are modeled as dynamic games.",
+  "takeaway": "Jointly estimating states, inputs and objectives under equilibrium constraints recovers player objectives from noisy partial observations better than a sequential baseline.",
+  "topics": ["dynamic games", "inverse optimal control", "multi-agent interaction", "trajectory prediction"],
+  "n_slides": 4,
+  "segments": [
+    {"page_start": 1, "page_end": 1, "role": "method", "headline": "The inverse game is solved as a constrained likelihood maximization whose constraints are the local Nash equilibrium conditions.", "summary": "Camera frame showing the inverse dynamic game problem slide; the speaker introduces dynamic games, the inverse problem and the joint estimation formulation with first-order equilibrium constraints.", "devices": ["question_slide"]},
+    {"page_start": 2, "page_end": 2, "role": "results", "headline": "Joint estimation identifies true objectives more accurately than a sequential baseline across noise levels.", "summary": "Monte Carlo plot of parameter estimation error versus observation noise for ours and the baseline.", "devices": []},
+    {"page_start": 3, "page_end": 3, "role": "results", "headline": "Estimated objectives give much lower trajectory prediction error than the baseline.", "summary": "Position prediction error plot with a red takeaway line.", "devices": ["takeaway_line"]},
+    {"page_start": 4, "page_end": 4, "role": "recap", "headline": "The method jointly estimates objectives and trajectories accurately in the presence of noise, and code is released.", "summary": "Camera frame with a summary bullet slide.", "devices": ["text_slide"]}
+  ]
+},
+{
+  "talk_id": "rss2021-oral-s78",
+  "contribution": "method", "archetype": "paper_order",
+  "hook": "An optimization over high-order differential quantities needs gradients that current tools obtain only numerically or by automatic differentiation.",
+  "takeaway": "The N-order comprehensive motion transformation matrix yields exact analytical Jacobians and gradients for high-order dynamics.",
+  "topics": ["robot dynamics", "kinematics", "analytical derivatives", "optimal control"],
+  "n_slides": 10,
+  "segments": [
+    {"page_start": 1, "page_end": 1, "role": "title", "headline": "This talk presents generalized comprehensive motion theory for high-order differential dynamics.", "summary": "Title slide with affiliation and authors.", "devices": []},
+    {"page_start": 2, "page_end": 2, "role": "gap", "headline": "Gradients of high-order differential costs are only available numerically or by automatic differentiation, while N-CMTM gives them analytically.", "summary": "Bullet slide with the optimization problem, its gradient, the question how to compute it, and the N-CMTM answer.", "devices": ["text_slide"]},
+    {"page_start": 3, "page_end": 4, "role": "method", "headline": "N-CMTM extends the homogeneous transformation matrix to carry velocities, accelerations and all higher derivatives.", "summary": "Frame-transformation diagram, then expanded with stacked derivative vectors and boxed composition rules.", "devices": ["progressive_build", "boxed_formula"]},
+    {"page_start": 5, "page_end": 7, "role": "method", "headline": "N-CMTM is built recursively from joint motion quantities defined on a four-link model.", "summary": "Four-link model with joint definitions and motion-subspace matrices added bullet by bullet; the speaker describes the recursive construction.", "devices": ["progressive_build", "running_example"]},
+    {"page_start": 8, "page_end": 9, "role": "method", "headline": "Comprehensive link and joint motion vectors are related by a matrix L and its inverse, mirroring classical mechanics.", "summary": "Classic and N-CMTM equations side by side, then arrows lead to the matrix forms.", "devices": ["side_by_side", "progressive_build"]},
+    {"page_start": 10, "page_end": 10, "role": "method", "headline": "A chain of comprehensive Jacobians maps joint motion to link motion, momentum, force and torque.", "summary": "List of comprehensive Jacobian definitions with their block matrices.", "devices": []},
+    {"page_start": 11, "page_end": 11, "role": "example", "headline": "The motion of link 3 is computed as a matrix product of N-CMTM and G.", "summary": "Worked example on the four-link model with the full matrix written out.", "devices": ["running_example"]},
+    {"page_start": 12, "page_end": 13, "role": "method", "headline": "Differentiating the basic Jacobian relation n times links it to the comprehensive basic Jacobian.", "summary": "Derivation chain built with arrows from the basic Jacobian to its comprehensive matrix form.", "devices": ["progressive_build"]},
+    {"page_start": 14, "page_end": 14, "role": "method", "headline": "Each bracket of the motivating gradient is read off a comprehensive Jacobian.", "summary": "Gradient terms mapped to the basic, link-force and torque Jacobians with a boxed reminder of the indexing rule.", "devices": ["takeaway_line", "bookend"]},
+    {"page_start": 15, "page_end": 15, "role": "recap", "headline": "The paper delivers a set of N-CMTM tools and two open-source C++ libraries.", "summary": "Diagram summarizing all tools and spaces with links to the libraries; the speaker thanks the audience.", "devices": ["qr_link"]},
+    {"page_start": 16, "page_end": 16, "role": "non_content", "headline": "Venue sponsor bumper.", "summary": "RSS sponsor frame.", "devices": []}
+  ]
+},
+{
+  "talk_id": "rss2021-oral-s79",
+  "contribution": "method", "archetype": "problem_gap_fix",
+  "hook": "States up front that Stackelberg games for interactive decisions can suffer from a previously unidentified issue called conflict.",
+  "takeaway": "Augmented altruism resolves leader-follower conflict in interactive driving and approximates human decisions.",
+  "topics": ["game theory", "autonomous driving", "human-robot interaction", "decision making"],
+  "n_slides": 1,
+  "segments": [
+    {"page_start": 1, "page_end": 1, "role": "title", "headline": "This talk presents resolving conflict in decision-making for autonomous driving.", "summary": "The only keyframe is the title slide; the whole talk (conflict definition, area-of-conflict measure, altruism models, human-subject results, conclusion) is narrated over it.", "devices": []}
+  ]
+},
+{
+  "talk_id": "rss2021-oral-s8",
+  "contribution": "method", "archetype": "problem_gap_fix",
+  "hook": "A video of a user asking the robot to pass the remote controller in a cluttered scene.",
+  "takeaway": "Placing a POMDP planner on top of learned perception models lets the robot ask questions and clear clutter, outperforming a learning-only baseline.",
+  "topics": ["visual grounding", "robot grasping", "pomdp", "human-robot interaction"],
+  "n_slides": 10,
+  "segments": [
+    {"page_start": 1, "page_end": 2, "role": "hook", "headline": "Passing a requested object in clutter requires grounding language, recognizing objects and respecting physical relations.", "summary": "Video of a user asking the robot for the remote controller while the speaker introduces the talk and lists the challenges.", "devices": ["fullscreen_video"]},
+    {"page_start": 3, "page_end": 5, "role": "context", "headline": "Learned detection, visual grounding and relation networks make this task approachable.", "summary": "Data-driven approach: object detection, visual grounding and relation detection modules added one by one.", "devices": ["progressive_build"]},
+    {"page_start": 6, "page_end": 6, "role": "gap", "headline": "Learned models are unreliable, so detection failures, relation errors, ambiguity and occlusion create uncertainty.", "summary": "Cluttered image beside a list of failure sources summed up as uncertainty.", "devices": ["question_slide", "text_slide"]},
+    {"page_start": 7, "page_end": 8, "role": "insight", "headline": "A POMDP on top of learned models combines learning for high-dimensional inputs with planning for information gathering.", "summary": "Learning and planning boxes linked by a POMDP arrow with their respective strengths.", "devices": []},
+    {"page_start": 9, "page_end": 11, "role": "overview", "headline": "The planner maintains a belief graph from learned scores and asks a question when uncertainty is high or grasps when it is low.", "summary": "The full pipeline from image and instruction to learned scores, belief update, question asking and grasping is built up on one diagram.", "devices": ["progressive_build", "step_synced_diagram"]},
+    {"page_start": 12, "page_end": 12, "role": "setup", "headline": "Ten cluttered scenes are each tested with ten participants giving free-form instructions.", "summary": "Grid of experimental scene photos with an example instruction.", "devices": ["small_multiples"]},
+    {"page_start": 13, "page_end": 13, "role": "results", "headline": "INVIGORATE outperforms the learning-only baseline with p < 0.01.", "summary": "Small success-rate table against the baseline with a red p-value note.", "devices": ["minimal_table", "keyword_color"]},
+    {"page_start": 14, "page_end": 14, "role": "ablation", "headline": "History reduces the number of questions and interaction reduces failure rate.", "summary": "Bar charts of ablated variants with a p-value marker.", "devices": ["chart_annotation"]},
+    {"page_start": 15, "page_end": 15, "role": "demo", "headline": "The robot clears clutter to find a hidden target and asks a question to resolve ambiguity.", "summary": "Full-frame video of two interactive grasping episodes.", "devices": ["fullscreen_video"]},
+    {"page_start": 16, "page_end": 16, "role": "closing", "headline": "Thank you.", "summary": "Thank-you slide.", "devices": []},
+    {"page_start": 17, "page_end": 17, "role": "non_content", "headline": "Venue sponsor bumper.", "summary": "RSS sponsor frame.", "devices": []}
+  ]
+},
+{
+  "talk_id": "rss2021-oral-s80",
+  "contribution": "method", "archetype": "problem_gap_fix",
+  "hook": "A robot shipped to help a person dress has only a factory human model and must collect data safely with that person.",
+  "takeaway": "Redefining safety as collision avoidance or safe impact lets an MPC planner keep a high-probability safety guarantee while staying efficient under human-model uncertainty.",
+  "topics": ["human-robot interaction", "safe motion planning", "model predictive control", "gaussian processes", "assistive robotics"],
+  "n_slides": 17,
+  "segments": [
+    {"page_start": 1, "page_end": 1, "role": "title", "headline": "This talk presents provably safe and efficient motion planning with uncertain human dynamics.", "summary": "Title slide; the speaker describes the robot-assisted dressing scenario.", "devices": ["qr_link"]},
+    {"page_start": 2, "page_end": 2, "role": "hook", "headline": "A mismatched human model can lead to unsafe robot actions, so safety is the goal.", "summary": "Large text 'Human Physical Safety' with a warning sign.", "devices": ["keyword_color"]},
+    {"page_start": 3, "page_end": 4, "role": "context", "headline": "Human-aware motion planners define safety as avoiding collisions with predicted human motion.", "summary": "Cartoon running example of a robot plan to a goal, then a predicted hand trajectory is added.", "devices": ["running_example", "progressive_build", "metaphor_figure"]},
+    {"page_start": 5, "page_end": 5, "role": "gap", "headline": "In practice the human model is imperfect.", "summary": "The predicted hand trajectory is replaced by question marks.", "devices": ["running_example"]},
+    {"page_start": 6, "page_end": 7, "role": "gap", "headline": "Avoiding the whole uncertain human region is overly conservative and inefficient.", "summary": "Uncertainty is drawn as a widening hand region, then a callout marks the planner as overly conservative.", "devices": ["running_example", "progressive_build", "keyword_color"]},
+    {"page_start": 8, "page_end": 8, "role": "gap", "headline": "Under uncertainty the dressing robot freezes and cannot make progress.", "summary": "Video of the freezing robot problem in a dressing task.", "devices": []},
+    {"page_start": 9, "page_end": 13, "role": "insight", "headline": "Redefining safety as collision avoidance or safe impact lets the robot progress despite a large uncertain region.", "summary": "The goal of safety and efficiency is stated, the key insight callout is added, the two definitions from motion planning and compliant control are merged, and the running example shows the robot advancing.", "devices": ["progressive_build", "keyword_color", "semantic_color", "running_example"]},
+    {"page_start": 14, "page_end": 14, "role": "contributions", "headline": "An MPC algorithm gives a high-probability safety guarantee under the new definition.", "summary": "The goal and insight slide returns with a callout for MPC with a high-probability safety guarantee.", "devices": ["recurring_motif", "keyword_color"]},
+    {"page_start": 15, "page_end": 16, "role": "method", "headline": "Human motion is modeled as a deterministic smooth function learned with a Gaussian process.", "summary": "Human dynamics equation with the GP term labelled, then the velocity approximation with the time-step labelled.", "devices": ["equation_annotation", "boxed_formula"]},
+    {"page_start": 17, "page_end": 19, "role": "method", "headline": "Ellipsoids outer-approximate reachable future human positions and velocities.", "summary": "Predicted hand samples with uncertainty callout, then position ellipsoids and velocity-space ellipsoids.", "devices": ["annotated_image"]},
+    {"page_start": 20, "page_end": 20, "role": "theory", "headline": "With high probability, all future human positions and velocities lie inside the ellipsoids.", "summary": "Corollary 1 stated in text.", "devices": ["text_slide"]},
+    {"page_start": 21, "page_end": 23, "role": "method", "headline": "Collision-avoidance and safe-impact constraints are combined disjunctively as surrogate constraints in the MPC.", "summary": "Collision-avoidance constraint, then safe-impact constraint, then an OR joining them into surrogate constraints; the speaker then concludes and narrates a comparison video and the dressing motivation.", "devices": ["progressive_build", "parallel_columns", "semantic_color"]}
+  ]
+},
+{
+  "talk_id": "rss2021-oral-s81",
+  "contribution": "method", "archetype": "paper_order",
+  "hook": "Introduces entropy-guided control improvisation as declarative synthesis of randomized controllers from a specification and a world model.",
+  "takeaway": "Control improvisation extends to stochastic games via entropy-matching improvisers computed from convex Pareto fronts, scaling linearly in game size.",
+  "topics": ["controller synthesis", "formal methods", "stochastic games", "maximum entropy"],
+  "n_slides": 16,
+  "segments": [
+    {"page_start": 1, "page_end": 1, "role": "title", "headline": "This talk presents entropy-guided control improvisation.", "summary": "Title with a small synthesis schematic and author photos.", "devices": []},
+    {"page_start": 2, "page_end": 4, "role": "context", "headline": "Declarative synthesis turns a specification and a world model into a correct-by-construction controller.", "summary": "Specification and world model feed a synthesis block producing a control policy, with parts dimmed and re-highlighted.", "devices": ["spotlight_dim", "recurring_motif"]},
+    {"page_start": 5, "page_end": 5, "role": "context", "headline": "Randomized controllers are wanted for test harnesses, unpredictable patrolling and behavior prediction.", "summary": "Icons for three example domains.", "devices": []},
+    {"page_start": 6, "page_end": 7, "role": "gap", "headline": "Prior control improvisation was limited to deterministic two-player games.", "summary": "The synthesis diagram is relabelled with hard, soft and randomness constraints, then dimmed except the deterministic two-player world model.", "devices": ["diagram_morph", "spotlight_dim"]},
+    {"page_start": 8, "page_end": 8, "role": "contributions", "headline": "This work extends control improvisation to stochastic games.", "summary": "Contribution slide: the world model box becomes a stochastic game.", "devices": []},
+    {"page_start": 9, "page_end": 10, "role": "context", "headline": "Stochastic games generalize two-player games, MDPs and interval MDPs and arise from scarce data or model compression.", "summary": "A stochastic game with arrows to the formalisms it generalizes, then to sources such as data scarcity and model compression.", "devices": []},
+    {"page_start": 11, "page_end": 14, "role": "context", "headline": "Specifications are time-bounded with a hard constraint, a probability-thresholded soft constraint and a causal-entropy randomness constraint.", "summary": "A specification icon is revisited for each constraint type with an example, ending on the causal entropy threshold formula.", "devices": ["spotlight_dim", "boxed_formula"]},
+    {"page_start": 15, "page_end": 15, "role": "method", "headline": "Synthesis preprocesses the game into an acyclic one and reduces to assigning transition probabilities at ego states.", "summary": "Synthesis process diagram from constraints and stochastic game to an improviser.", "devices": ["recurring_motif"]},
+    {"page_start": 16, "page_end": 18, "role": "method", "headline": "The achievable entropy-versus-win-probability set is downward closed and convex.", "summary": "A trade-off plot is drawn with axes, an achievable point and the region under it.", "devices": ["progressive_build"]},
+    {"page_start": 19, "page_end": 20, "role": "method", "headline": "For MDPs, points on the Pareto front come from smooth Bellman backups along an optimization direction.", "summary": "MDP graph beside the filled Pareto region with a direction arrow.", "devices": ["spotlight_dim"]},
+    {"page_start": 21, "page_end": 24, "role": "method", "headline": "Entropy-matching improvisers assume an entropy-minimizing environment and replan when it deviates.", "summary": "Stochastic game beside the trade-off plot, with the front then expanded as the environment deviates.", "devices": ["spotlight_dim", "progressive_build"]},
+    {"page_start": 25, "page_end": 25, "role": "method", "headline": "Convexity allows computing Pareto fronts per node in lexicographic order.", "summary": "Game graph with small Pareto fronts drawn on each node.", "devices": []},
+    {"page_start": 26, "page_end": 27, "role": "setup", "headline": "Benchmarks synthesize a test harness for a delivery drone with interval-known switching probability.", "summary": "The synthesis diagram returns with a drone delivery scenario, then an animation of the patrolling drone.", "devices": ["recurring_motif"]},
+    {"page_start": 28, "page_end": 28, "role": "results", "headline": "Synthesis time grows linearly in game size.", "summary": "Scatter plot of synthesis time against BDD nodes with a linear fit and an assertion title.", "devices": ["assertion_title"]},
+    {"page_start": 29, "page_end": 29, "role": "closing", "headline": "Code and slides are available online.", "summary": "Thanks-for-watching slide with authors and links.", "devices": ["qr_link"]},
+    {"page_start": 30, "page_end": 30, "role": "non_content", "headline": "Venue sponsor bumper.", "summary": "RSS sponsor frame.", "devices": []}
+  ]
+},
+{
+  "talk_id": "rss2021-oral-s82",
+  "contribution": "system", "archetype": "paper_order",
+  "hook": "Droplet is introduced as the first autonomous underwater assembly system for modular structures with a free-floating robot.",
+  "takeaway": "Passive error-correcting blocks and opportune dropping let a free-floating underwater robot assemble structures reliably despite poor sensing.",
+  "topics": ["underwater robotics", "robotic assembly", "collective construction", "manipulation"],
+  "n_slides": 5,
+  "segments": [
+    {"page_start": 1, "page_end": 1, "role": "title", "headline": "This talk presents Droplet, towards autonomous underwater assembly of modular structures.", "summary": "Title over an underwater background image of the robot.", "devices": ["teaser_on_title"]},
+    {"page_start": 2, "page_end": 2, "role": "contributions", "headline": "Droplet is a first step toward autonomous underwater construction despite poor visibility, limited communication and currents.", "summary": "Contribution bullets with applications and underwater challenges next to a sped-up assembly video.", "devices": ["text_slide"]},
+    {"page_start": 3, "page_end": 3, "role": "method", "headline": "Passive error-correcting blocks and opportune dropping make assembly robust to position noise.", "summary": "Core-idea bullets with clips of error correction in placement and grasping; the speaker also explains the drop tolerance region, its failure probability and the experiments including 100 of 100 repeated placements.", "devices": ["text_slide"]},
+    {"page_start": 4, "page_end": 4, "role": "outlook", "headline": "Next steps are cement blocks with active buoyancy compensation and field trials in ocean currents.", "summary": "Photos of prototype cement blocks and a field trial.", "devices": []},
+    {"page_start": 5, "page_end": 5, "role": "closing", "headline": "The author invites discussion and collaboration.", "summary": "Contact slide with topics of interest and an email address.", "devices": ["text_slide"]},
+    {"page_start": 6, "page_end": 6, "role": "non_content", "headline": "Venue sponsor bumper.", "summary": "RSS sponsor frame.", "devices": []}
+  ]
+}
+]}

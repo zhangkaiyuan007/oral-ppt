@@ -1,0 +1,852 @@
+{
+ "decks": [
+  {
+   "talk_id": "iclr2023-oral-12578",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Title and co-author slide, then the question of how to design efficient RNN architectures.",
+   "takeaway": "Adding a biologically inspired event-generating mechanism to the GRU makes both inference and BPTT training sparse while keeping competitive accuracy.",
+   "topics": [
+    "recurrent neural networks",
+    "activity sparsity",
+    "event-based computation",
+    "neuromorphic computing",
+    "sparse backpropagation"
+   ],
+   "n_slides": 12,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents efficient recurrent architectures through activity sparsity and sparse BPTT.",
+     "summary": "Title slide with speaker and affiliation.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "title",
+     "headline": "This is joint work with collaborators from TU Dresden and RUB.",
+     "summary": "Co-author photos, paper and code links; second click adds a hiring note.",
+     "devices": [
+      "progressive_build",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 7,
+     "role": "question",
+     "headline": "RNNs suit low-resource sequence tasks but sequential dependence still bottlenecks them, so the goal is to cut communication, computation and memory in both passes using biological inspiration.",
+     "summary": "Title question 'How can we design efficient RNN architectures?' with bullets added one at a time ending in 'Biologically inspired!'.",
+     "devices": [
+      "question_slide",
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 11,
+     "role": "insight",
+     "headline": "Biological neurons transmit activity only when needed via discrete events, so units only update on incoming events.",
+     "summary": "A cortical spike trace with bullets on activity sparsity and event-based communication revealed one per click.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 14,
+     "role": "method",
+     "headline": "EGRU adds an event-generating threshold and reset to the standard GRU equations.",
+     "summary": "GRU equations and diagram with update/reset gates and output highlighted; last click notes GRU is a forward-Euler discretisation of a continuous-time model.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 22,
+     "role": "method",
+     "headline": "In continuous time, EGRU events allow exact gradient updates via the adjoint method and implicit function theorem.",
+     "summary": "Event sending/receiving equations built up with labelled terms beside an EGRU diagram, ending with the adjoint-based gradient expression.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 27,
+     "role": "method",
+     "headline": "In discrete-time simulation a surrogate gradient handles the threshold and keeps the BPTT backward pass sparse.",
+     "summary": "Forward and backward unrolled network diagrams built up, with bullets on the dead-neuron problem and surrogate gradient support.",
+     "devices": [
+      "progressive_build",
+      "diagram_morph"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 33,
+     "role": "results",
+     "headline": "EGRU sets a new state of the art on DVS128 gesture with far fewer effective MACs and high activity sparsity.",
+     "summary": "Event-camera input plot and comparison table against LSTM/GRU baselines; boxes move across MACs, accuracy and sparsity columns, last click adds an activity raster.",
+     "devices": [
+      "progressive_build",
+      "moving_highlight",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 35,
+     "role": "results",
+     "headline": "On PTB and WikiText-2 EGRU matches LSTM-based perplexity with much less computation, trading accuracy against backward sparsity via surrogate gradient width.",
+     "summary": "Language modelling table, then a plot of perplexity and backward sparsity versus surrogate gradient width.",
+     "devices": [
+      "progressive_build",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 38,
+     "role": "recap",
+     "headline": "EGRU gives sparse activity and learning updates, less computation at competitive accuracy, a continuous-time form and neuromorphic friendliness.",
+     "summary": "Summary bullets built up one at a time.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 39,
+     "role": "closing",
+     "headline": "Thank you; questions welcome at poster #81.",
+     "summary": "Thanks slide with poster number and time.",
+     "devices": []
+    },
+    {
+     "page_start": 40,
+     "page_end": 40,
+     "role": "non_content",
+     "headline": "ICLR bumper.",
+     "summary": "Venue logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12579",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Vision-language pretraining has achieved remarkable success, shown as a timeline of models.",
+   "takeaway": "Learning multiple prompts per class and matching them to local visual features with optimal transport improves few-shot prompt learning.",
+   "topics": [
+    "vision-language models",
+    "prompt learning",
+    "optimal transport",
+    "few-shot learning"
+   ],
+   "n_slides": 19,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "PLOT: prompt learning with optimal transport for vision-language models.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Vision-language pretrained models like CLIP align image and text and show strong zero-shot generalisation.",
+     "summary": "CLIP-style matching diagram with a timeline of VLP models, then CLIP's zero-shot transfer examples.",
+     "devices": [
+      "field_map",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Prompt learning adapts a frozen VLP model by tuning input textual templates.",
+     "summary": "A video clip transition, then a CoOp-style diagram of learnable context vectors matched to the image feature.",
+     "devices": []
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "A single learned sentence is insufficient to describe a class with many intrinsic characteristics and contexts.",
+     "summary": "'Our Motivation' slide with a brambling photo labelled by four different descriptive prompts; followed by a video clip.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "gap",
+     "headline": "Naively matching multiple prompts to the global visual feature collapses them onto the same point.",
+     "summary": "'Naive Proposals' slide asking whether to match each prompt to the global feature, with an animated 2D plot showing prompts converging.",
+     "devices": [
+      "toy_example",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "insight",
+     "headline": "Local features matter, so prompt learning becomes a fine-grained set-to-set matching between prompts and local patches.",
+     "summary": "'Our Insights' slide with image to local text-patch matching and a bipartite set-matching sketch.",
+     "devices": []
+    },
+    {
+     "page_start": 11,
+     "page_end": 13,
+     "role": "overview",
+     "headline": "PLOT initialises multiple prompts, obtains local feature sets and computes an optimal transport distance between them.",
+     "summary": "Overall framework diagram built up step by step with matching bullets.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 16,
+     "role": "method",
+     "headline": "OT gives the distance between prompt and visual feature sets with cost 1 minus cosine similarity, solved by Sinkhorn.",
+     "summary": "OT definition with a sand-moving illustration, then discrete distributions, cost and transport plan equations built up.",
+     "devices": [
+      "metaphor_figure",
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "method",
+     "headline": "Training alternates an inner Sinkhorn loop for the transport plan and an outer loop optimising the prompts.",
+     "summary": "Algorithm box from the paper annotated with brackets for inner and outer loops.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 19,
+     "role": "analysis",
+     "headline": "Transport plans for different prompts attend to different attributes such as head, tail, wings and environment.",
+     "summary": "Heatmaps of transport plans per prompt on four ImageNet classes, second click enlarges brambling attribute maps.",
+     "devices": [
+      "zoom_inset",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "analysis",
+     "headline": "Nearest words of the learned context vectors are mostly uninterpretable but some are meaningful.",
+     "summary": "Table of nearest words for 16 context vectors of 4 prompts linked to example images.",
+     "devices": []
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "setup",
+     "headline": "PLOT is evaluated on 11 few-shot classification datasets.",
+     "summary": "Grid of sample images from the 11 datasets.",
+     "devices": []
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "results",
+     "headline": "PLOT gives about 3% 1-shot improvement over CoOp and CoCoOp averaged over 11 datasets.",
+     "summary": "Few-shot accuracy curves for all datasets with an enlarged average plot.",
+     "devices": [
+      "zoom_inset",
+      "keyword_color",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "results",
+     "headline": "PLOT is more robust than CoOp on four ImageNet domain-shift datasets.",
+     "summary": "Small robustness table comparing CLIP+CoOp and CLIP+PLOT.",
+     "devices": [
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 27,
+     "role": "ablation",
+     "headline": "Matching multiple prompts to the global feature, diversity constraints or local features alone do not explain the gains.",
+     "summary": "One ablation table on three datasets; each click poses a question with a yes/no answer and highlights the relevant rows.",
+     "devices": [
+      "moving_highlight",
+      "table_highlight",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "extension",
+     "headline": "PLOT also improves the adapter-based Tip-Adapter method.",
+     "summary": "Adapter variant diagram with a small table of averages and a callout.",
+     "devices": [
+      "question_slide",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "results",
+     "headline": "PLOT adds only about 10% inference and 5% training time over CoOp.",
+     "summary": "Question-and-answer header with a timing table across prompt counts.",
+     "devices": [
+      "question_slide",
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "closing",
+     "headline": "Thanks for listening; see poster #66.",
+     "summary": "Thanks slide with QR code, OpenReview link and poster thumbnail.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12582",
+   "contribution": "empirical_study",
+   "contribution_secondary": "method",
+   "archetype": "question_driven",
+   "hook": "CNNs solve object recognition and model primate vision, but are we really done? Three explanatory gaps say no.",
+   "takeaway": "Fine-tuning CNN representations toward macaque IT recordings makes them more IT-like on held-out animals and images, more human-like in behaviour and more adversarially robust.",
+   "topics": [
+    "computational neuroscience",
+    "neural alignment",
+    "adversarial robustness",
+    "primate vision",
+    "representational similarity"
+   ],
+   "n_slides": 17,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Aligning model and macaque IT representations improves behavioural alignment and adversarial robustness.",
+     "summary": "Title slide with authors and institution logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Despite their success, CNNs leave adversarial-robustness, neural-predictivity and behavioural-predictivity gaps.",
+     "summary": "CNN diagram and macaque brain built up; numbered red badges add adversarial example and neural/behavioural predictivity charts, ending with a half-full glass.",
+     "devices": [
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "insight",
+     "headline": "Since primate vision is robust, closing the neural and behavioural gaps may also make models more robust.",
+     "summary": "The three gaps regrouped beside the brain with 'primate vision is fairly robust', then boxed into two groups.",
+     "devices": [
+      "progressive_build",
+      "diagram_morph"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 13,
+     "role": "insight",
+     "headline": "Instead of compressing large neural datasets into conclusions, the data can directly update the model hypotheses.",
+     "summary": "The hypothesis-experiment-data-analysis loop built up with highlights moving along it, ending with a red 'update?' arrow from data back to the models.",
+     "devices": [
+      "progressive_build",
+      "diagram_morph",
+      "moving_highlight"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 15,
+     "role": "setup",
+     "headline": "Training uses IT recordings from three macaques, and testing uses held-out animals, images and image domains.",
+     "summary": "Brain schematics of train and held-out test animals with image and neuron counts; second click highlights the test-set differences.",
+     "devices": [
+      "moving_highlight"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "overview",
+     "headline": "The base model is fine-tuned with a CKA-based IT similarity loss alongside the ImageNet classification loss.",
+     "summary": "System diagram from images and implanted macaques to IT similarity loss and classification loss on the base model.",
+     "devices": []
+    },
+    {
+     "page_start": 17,
+     "page_end": 22,
+     "role": "example",
+     "headline": "CKA pushes the model's representational geometry toward the hierarchical geometry seen in primate IT.",
+     "summary": "Toy two-neuron scatter plots of cats, dogs, cars and trucks for the model and for primate IT, built up and ending with an arrow from model to IT-like geometry.",
+     "devices": [
+      "toy_example",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 24,
+     "role": "question",
+     "headline": "Three questions: can models become more IT-like, more human-aligned and more robust?",
+     "summary": "Numbered key questions added one per click.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 26,
+     "role": "setup",
+     "headline": "IT similarity is tested on 320 held-out images from two held-out animals.",
+     "summary": "Question title, then test images and held-out animal schematics.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 32,
+     "role": "results",
+     "headline": "IT-aligned models become more IT-like on new animals and images as more gradient steps use IT data, while random or shuffled targets reduce similarity.",
+     "summary": "Similarity-versus-steps curves built up by IT-loss fraction, then random and shuffled controls, then a second test animal.",
+     "devices": [
+      "assertion_title",
+      "progressive_build",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 34,
+     "role": "setup",
+     "headline": "The next test uses 200 held-out natural images.",
+     "summary": "Question title, then an example natural image withheld from training.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 35,
+     "role": "results",
+     "headline": "IT similarity also improves on held-out natural images, to a lesser degree.",
+     "summary": "Curves for two test macaques on natural images with controls.",
+     "devices": [
+      "assertion_title",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 38,
+     "role": "setup",
+     "headline": "Behavioural alignment is measured on a two-alternative object recognition task given to humans and models.",
+     "summary": "Title, then a task frame with an object and choice, then a video clip of the task.",
+     "devices": []
+    },
+    {
+     "page_start": 39,
+     "page_end": 40,
+     "role": "results",
+     "headline": "IT-aligned models make more human-like mistakes as IT similarity increases.",
+     "summary": "Human and model task schematic beside a scatter of behavioural alignment versus IT similarity, filled in by IT-data condition.",
+     "devices": [
+      "assertion_title",
+      "progressive_build",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 41,
+     "page_end": 45,
+     "role": "results",
+     "headline": "More IT similarity leads to higher adversarial accuracy under PGD attacks.",
+     "summary": "PGD perturbation schematic beside an adversarial accuracy versus IT similarity scatter built up with circled conditions, controls and a trend arrow with r and p.",
+     "devices": [
+      "question_slide",
+      "progressive_build",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 46,
+     "page_end": 47,
+     "role": "extension",
+     "headline": "The paper also shows adversarial training improves robustness but not IT similarity, and full attack-strength curves.",
+     "summary": "Pointer to additional results in the paper.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 48,
+     "page_end": 48,
+     "role": "closing",
+     "headline": "Thanks to co-authors and sponsors.",
+     "summary": "Thank-you slide with co-author photos and institution logos.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12583",
+   "contribution": "method",
+   "contribution_secondary": "theory",
+   "archetype": "problem_gap_fix",
+   "hook": "Federated model training involves multiple parties and many communication rounds for a single hyperparameter setting.",
+   "takeaway": "FLoRA aggregates per-party local HPO loss surfaces so federated hyperparameter optimisation needs only one federated training run, with a bounded optimality gap.",
+   "topics": [
+    "federated learning",
+    "hyperparameter optimization",
+    "loss surface aggregation",
+    "automl"
+   ],
+   "n_slides": 12,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Single-shot general hyperparameter optimisation for federated learning.",
+     "summary": "Title slide with author photos and poster number.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Federated training orchestrates multiple clients over many communication rounds for one fixed hyperparameter.",
+     "summary": "Bullets beside a diagram of parties and aggregator built up.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 9,
+     "role": "context",
+     "headline": "Standard HPO iterates initial design, training and scoring, loss-surface fitting and selection until the budget is used.",
+     "summary": "HPO loop diagram built up box by box in sync with bullets.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "gap",
+     "headline": "Multi-shot federated HPO puts federated training inside the loop, causing heavy communication overhead.",
+     "summary": "The HPO loop redrawn with federated training replacing model training and two bullets on infeasibility.",
+     "devices": [
+      "diagram_morph",
+      "recurring_motif",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 15,
+     "role": "overview",
+     "headline": "FLoRA runs per-client local HPO, aggregates the loss surfaces at the aggregator, picks one hyperparameter and trains once.",
+     "summary": "Party/aggregator diagram built up stage by stage with mini HPO loops per party, upward arrows, aggregation schemes and a final single federated training.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "method",
+     "headline": "FLoRA is single-shot, model-agnostic, needs no weight sharing and adds little communication.",
+     "summary": "Advantages bullet list.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 23,
+     "role": "theory",
+     "headline": "FLoRA's optimality gap is bounded by data heterogeneity, proximity to locally seen HPs and loss-surface approximation, and shrinks under IID data and non-parametric surfaces.",
+     "summary": "Theoretical guarantee built up from FLoRA and optimal loss to a bound whose terms are boxed and labelled one by one, then struck out under assumptions.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "results",
+     "headline": "Across 3 model types and 7 OpenML datasets FLoRA beats the single-shot baseline, with APLM best.",
+     "summary": "Bullets on the setup and a win/tie/loss table with the APLM column boxed.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "results",
+     "headline": "FLoRA performance drops as heterogeneity rises, with MPLM and APLM degrading most gracefully.",
+     "summary": "Bullets beside a table across parties and heterogeneity levels.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "results",
+     "headline": "Multi-shot federated HPO needs much more communication to match FLoRA's regret.",
+     "summary": "Scatter of relative regret versus communication overhead for single-shot, multi-shot and FLoRA per dataset.",
+     "devices": [
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "recap",
+     "headline": "FLoRA is single-shot, model-agnostic, theoretically guaranteed and empirically strong, but cannot tune aggregator-only hyperparameters.",
+     "summary": "Conclusion list of capabilities and limitations beside a QR code.",
+     "devices": [
+      "qr_link",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "non_content",
+     "headline": "ICLR bumper.",
+     "summary": "Venue logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12584",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Pretrained models power many applications but all have a knowledge cutoff.",
+   "takeaway": "Retrieving library documentation and conditioning the generator on it lets code models use unseen libraries and APIs.",
+   "topics": [
+    "code generation",
+    "retrieval-augmented generation",
+    "large language models",
+    "documentation"
+   ],
+   "n_slides": 15,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "DocPrompting: generating code by retrieving the docs.",
+     "summary": "Title slide with author photos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Pretrained models are used for QA, summarisation and code generation.",
+     "summary": "Bullets with clip-art images.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Models have a knowledge cutoff and inherently cannot generalise to new knowledge.",
+     "summary": "A timeline built up with existing knowledge, a knowledge update, and a crossed arrow from the model.",
+     "devices": [
+      "progressive_build",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 9,
+     "role": "gap",
+     "headline": "Code models miss new libraries and API updates; even GPT-4 does not know PyTorch 2.0.",
+     "summary": "The timeline reused for libraries and APIs, adding a GPT-4 screenshot, then the question of how to teach models unseen libraries.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 12,
+     "role": "insight",
+     "headline": "Developers read docs for new information, and docs are available at release with fewer resource constraints.",
+     "summary": "A documentation entry annotated with usage and argument breakdowns, plus bullets.",
+     "devices": [
+      "annotated_image",
+      "progressive_build",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 16,
+     "role": "overview",
+     "headline": "DocPrompting retrieves relevant docs for an NL intent from a documentation pool.",
+     "summary": "An NL intent, documentation pool and retriever built up with ticks on relevant docs.",
+     "devices": [
+      "progressive_build",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 21,
+     "role": "method",
+     "headline": "Oracle doc supervision is almost free: simple heuristics map NL-code pairs to docs.",
+     "summary": "NL and code example built up with a heuristics label leading to the oracle doc.",
+     "devices": [
+      "progressive_build",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 26,
+     "role": "method",
+     "headline": "The retriever is trained with contrastive learning using in-batch negatives.",
+     "summary": "Intent and docs placed in a representation space, with relevant points pulled together.",
+     "devices": [
+      "progressive_build",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "method",
+     "headline": "The generator maximises the likelihood of code given the intent plus relevant and irrelevant docs.",
+     "summary": "Generator diagram with ticked and crossed docs and the target code.",
+     "devices": [
+      "running_example",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 33,
+     "role": "method",
+     "headline": "DocPrompting is model-agnostic, instantiated with sparse and dense retrievers and several generators, using fusion-in-decoder for T5.",
+     "summary": "Retriever and generator boxes with lists built up, ending with a fusion-in-decoder sketch.",
+     "devices": [
+      "progressive_build",
+      "assertion_title",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 37,
+     "role": "setup",
+     "headline": "Two benchmarks test unseen bash commands and unseen Python APIs, with oracle docs and public data.",
+     "summary": "Benchmarks title, then NL-code examples for bash and Python with notes.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 40,
+     "role": "results",
+     "headline": "DocPrompting raises exact match on shell scripting for every base model, most for small ones.",
+     "summary": "Bar chart with baseline bars first and DocPrompting bars added.",
+     "devices": [
+      "progressive_build",
+      "chart_then_claim"
+     ]
+    },
+    {
+     "page_start": 41,
+     "page_end": 42,
+     "role": "results",
+     "headline": "DocPrompting also improves Python programming BLEU and execution-based pass@k.",
+     "summary": "BLEU bar chart, then a pass@k curve added.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 43,
+     "page_end": 44,
+     "role": "analysis",
+     "headline": "Documentation bridges NL and programs, raising n-gram overlap with the code.",
+     "summary": "NL-Docs-Code icon diagram above a unigram recall bar chart built up.",
+     "devices": [
+      "assertion_title",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 45,
+     "page_end": 45,
+     "role": "closing",
+     "headline": "Thanks; more in the paper, and code, data and models are released.",
+     "summary": "Thanks slide listing further paper content, GitHub link and QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  }
+ ]
+}

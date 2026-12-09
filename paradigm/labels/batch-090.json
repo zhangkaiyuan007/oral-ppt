@@ -1,0 +1,1210 @@
+{
+ "decks": [
+  {
+   "talk_id": "iclr2023-oral-12685",
+   "contribution": "method",
+   "contribution_secondary": "theory",
+   "archetype": "contribution_walkthrough",
+   "archetype_secondary": "question_driven",
+   "hook": "Opens with the goal of self-supervised learning and the Siamese invariance recipe.",
+   "takeaway": "Many SSL regularizers are MMD-to-uniform-on-the-hypersphere losses under different rotation-invariant kernels, and a truncated Legendre kernel is competitive.",
+   "topics": [
+    "self-supervised learning",
+    "representation learning",
+    "kernel methods",
+    "maximum mean discrepancy"
+   ],
+   "n_slides": 15,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents self-supervised learning with rotation-invariant kernels.",
+     "summary": "Title page with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 5,
+     "role": "context",
+     "headline": "SSL learns augmentation-invariant representations with a Siamese network but must avoid collapse to a low-dimensional subspace.",
+     "summary": "A Siamese pipeline is built up click by click; the last click adds a callout to avoid low-dimensional representations.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 10,
+     "role": "context",
+     "headline": "Existing SSL methods differ in how they regularize the embedding distribution, leaving open what a good regularization is.",
+     "summary": "The same pipeline diagram gets regularization labels and a growing list of contrastive, distillation and information-maximization methods, ending with a question box.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 15,
+     "role": "contributions",
+     "headline": "Viewing regularization as MMD to the uniform distribution unifies prior regularizers, reduces the choice to a kernel choice and yields a new kernel.",
+     "summary": "Kernel point of view with a hypersphere/RKHS schematic, then a numbered list: unification table, good kernel choices, a new competitive kernel.",
+     "devices": [
+      "progressive_build",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 19,
+     "role": "method",
+     "headline": "Using the Legendre expansion of rotation-invariant kernels, the MMD to uniform has a simple form whose batch estimator is the proposed regularization loss.",
+     "summary": "Schoenberg's characterization, the MMD expression and the boxed proposed loss with an energy-functional interpretation.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 24,
+     "role": "method",
+     "headline": "Sample-contrastive, alignment-uniformity and information-maximization losses correspond to quadratic, RBF and linear+quadratic kernels.",
+     "summary": "The SSL objective is shown and each prior loss is mapped to its kernel line by line, ending with the VICReg covariance equivalence.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 27,
+     "role": "results",
+     "headline": "A truncated Legendre kernel with the first three orders matches SimCLR, AUH and VICReg on ResNet-18 linear probing.",
+     "summary": "Question-titled slide introduces the truncated Legendre kernel and a table sweeping order L and embedding dimension against baselines, with a conclusion line.",
+     "devices": [
+      "question_slide",
+      "takeaway_line",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 29,
+     "role": "results",
+     "headline": "SFRIK is competitive on ImageNet-1k transfer and semi-supervised benchmarks and is faster and lighter in memory than VICReg.",
+     "summary": "Paper table of ResNet-50 results, then a memory/time comparison via the kernel trick.",
+     "devices": [
+      "paper_table_paste",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 32,
+     "role": "recap",
+     "headline": "Existing regularizers minimize MMD to the uniform distribution under different kernels, and a truncated Legendre kernel is competitive.",
+     "summary": "Conclusion slide built up with the schematic, the takeaway and perspectives.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 33,
+     "role": "closing",
+     "headline": "Thanks and poster pointer.",
+     "summary": "Thank-you page with title and poster number.",
+     "devices": []
+    },
+    {
+     "page_start": 34,
+     "page_end": 34,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR logo frame.",
+     "devices": []
+    },
+    {
+     "page_start": 35,
+     "page_end": 35,
+     "role": "backup",
+     "headline": "The truncated Legendre kernel results slide is revisited during Q&A.",
+     "summary": "Kernel-choice table shown again after the closing.",
+     "devices": []
+    },
+    {
+     "page_start": 36,
+     "page_end": 36,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR logo frame.",
+     "devices": []
+    },
+    {
+     "page_start": 37,
+     "page_end": 38,
+     "role": "backup",
+     "headline": "Unification slides are revisited during Q&A.",
+     "summary": "Former-methods-to-kernels and unification slides shown again after the closing.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12688",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Opens by defining graph-structured objects with a molecule example.",
+   "takeaway": "Relational attention adds edge vectors to standard transformer attention and outperforms prior models on CLRS-30.",
+   "topics": [
+    "graph neural networks",
+    "transformers",
+    "attention",
+    "algorithmic reasoning"
+   ],
+   "n_slides": 15,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents relational attention for graph-structured tasks.",
+     "summary": "Title with speaker photos and affiliation.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Graphs can be processed by local message passing or by transformers' global attention.",
+     "summary": "Hand-drawn molecule diagrams contrast local message passing with global attention.",
+     "devices": [
+      "recurring_motif",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Global attention loses graph structure, and prior work either encodes the graph as a set or modifies the transformer.",
+     "summary": "The two families of prior approaches are listed with a diagram and the Graph Transformer architecture.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "No prior model combines full transformer machinery with round-trip node-edge communication; the Relational Transformer fills that quadrant.",
+     "summary": "A table of prior work along two axes has an empty cell marked with question marks, then filled with RT.",
+     "devices": [
+      "field_map",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 11,
+     "role": "method",
+     "headline": "Relational attention computes queries, keys and values from edge vectors too and updates edges each layer, keeping dot-product attention.",
+     "summary": "Standard attention diagram is shown, then mirrored by relational attention with the edge vector added and edge-update equations.",
+     "devices": [
+      "side_by_side",
+      "diagram_morph",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 17,
+     "role": "setup",
+     "headline": "CLRS-30 satisfies three benchmark criteria: reasoning, diversity of graph problems and complex relational characteristics.",
+     "summary": "Three criteria are listed one per click and then ticked off as the CLRS benchmark is introduced.",
+     "devices": [
+      "progressive_build",
+      "checklist_callback",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 19,
+     "role": "setup",
+     "headline": "Each CLRS-30 step is a graph-to-graph prediction across diverse algorithm classes.",
+     "summary": "Bellman-Ford steps and a full task table illustrate the task specification.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "results",
+     "headline": "RT outperforms the top baseline by 17% and is best on 6 of 8 algorithm classes.",
+     "summary": "Main results with a bar ranking and a per-class table.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "results",
+     "headline": "RT also beats GCN/GAT on end-to-end shortest path and cuts relative error by 15% on Sokoban.",
+     "summary": "Two further experiments summarized with a bar chart and text.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "recap",
+     "headline": "RT is a native graph processor achieving state of the art on CLRS-30, IterGNN and Sokoban.",
+     "summary": "Summary bullets with code link, QR code and acknowledgements.",
+     "devices": [
+      "qr_link",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12689",
+   "contribution": "empirical_study",
+   "contribution_secondary": "method",
+   "archetype": "diagnosis_then_fix",
+   "hook": "Opens by defining differential privacy and its motivation.",
+   "takeaway": "Direction errors from per-sample gradient clipping are the main source of disparate impact in DP-SGD, and global clipping removes them without group labels.",
+   "topics": [
+    "differential privacy",
+    "fairness",
+    "dp-sgd",
+    "gradient clipping"
+   ],
+   "n_slides": 15,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk attributes disparate impact in differential privacy to gradient misalignment.",
+     "summary": "Title page with authors and company logo.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Differential privacy quantifies privacy loss when data is used in statistical analysis.",
+     "summary": "Schematic of outputs with and without one person's data, with the formal definition spoken.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Adding DP widens the accuracy gap between demographic groups.",
+     "summary": "Bar charts from prior work show accuracy gaps growing with privacy.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "signpost",
+     "headline": "Agenda: background, direction vs magnitude error, new clipping method, results.",
+     "summary": "Overview bullet list.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "context",
+     "headline": "DP-SGD adds per-sample clipping and Gaussian noise to SGD.",
+     "summary": "Flow diagram of DP-SGD steps with clipping and noise highlighted.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "Per-sample clipping causes disparate impact through a feedback loop that hurts groups with large gradients.",
+     "summary": "Prior-work plots link gradient norm to higher loss, then a cycle diagram of the unfairness loop.",
+     "devices": [
+      "chart_annotation",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "insight",
+     "headline": "Clipping distorts the averaged gradient through a direction error and a magnitude error.",
+     "summary": "Vector schematic of gradients with and without clipping, decomposed into two error types.",
+     "devices": [
+      "assertion_title",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "motivating_evidence",
+     "headline": "Isolating the two errors shows direction error hurts accuracy more because it leads to worse optima.",
+     "summary": "Loss-landscape cartoon and a small table comparing magnitude-only and direction-only updates.",
+     "devices": [
+      "assertion_title",
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "Global clipping scales all gradients to preserve the average direction, and global-adaptive clipping picks the scale privately each step.",
+     "summary": "Vector schematics compare DP-SGD per-sample clipping with global and global-adaptive clipping.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "setup",
+     "headline": "Fairness is measured by excessive risk gap and privacy cost gap between groups.",
+     "summary": "Metric definitions with an annotated bar chart.",
+     "devices": []
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "results",
+     "headline": "Global clipping significantly improves fairness on MNIST and global-adaptive clipping also improves utility.",
+     "summary": "Full performance/fairness table with the proposed row boxed and a takeaway caption.",
+     "devices": [
+      "table_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "analysis",
+     "headline": "Global clipping almost eliminates direction error, while its added magnitude error fades during training.",
+     "summary": "Grid of training curves on Adult with arrows and callouts.",
+     "devices": [
+      "chart_annotation",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "recap",
+     "headline": "Direction errors drive unfairness in DP-SGD and global clipping fixes them without group labels.",
+     "summary": "Conclusion bullets with a thank-you and poster box.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12690",
+   "contribution": "theory",
+   "archetype": "theory_first",
+   "archetype_secondary": "question_driven",
+   "hook": "A warm-up toy: logistic regression converges to the max L2 margin, but a reparameterized model does not.",
+   "takeaway": "For quasi-homogeneous networks gradient flow maximizes margin under an asymmetric norm on the fastest-scaling parameters, which can hurt robustness and explains neural collapse.",
+   "topics": [
+    "implicit bias",
+    "deep learning theory",
+    "maximum margin",
+    "gradient flow",
+    "neural collapse"
+   ],
+   "n_slides": 22,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents the asymmetric maximum margin bias of quasi-homogeneous networks.",
+     "summary": "Title page with authors and university.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 5,
+     "role": "example",
+     "headline": "On separable data, gradient flow on logistic regression converges in direction to the max L2-margin solution.",
+     "summary": "Toy 2D dataset and parameter-space plot are built up, then an animation of training.",
+     "devices": [
+      "toy_example",
+      "running_example",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "Overparameterizing the coefficients as a product breaks convergence to the max L2-margin solution.",
+     "summary": "The same toy with a product parameterization and an animation landing elsewhere.",
+     "devices": [
+      "toy_example",
+      "running_example",
+      "before_after"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "question",
+     "headline": "How does a network's parameterization influence the implicit maximum-margin bias of gradient flow?",
+     "summary": "A slide carrying only the research question.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 12,
+     "role": "gap",
+     "headline": "Max-margin results cover logistic regression and homogeneous models but not models with biases, residuals or normalization; this work covers quasi-homogeneous models.",
+     "summary": "Prior results are added line by line, then the open question, then the answer introducing quasi-homogeneous models.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 14,
+     "role": "method",
+     "headline": "Quasi-homogeneous models allow different parameters to scale at different rates under a matrix Lambda.",
+     "summary": "Side-by-side scaling definitions and loss-landscape plots for homogeneous and quasi-homogeneous models, then an animation.",
+     "devices": [
+      "side_by_side",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "theory",
+     "headline": "Gradient flow on quasi-homogeneous models converges to a KKT point of margin maximization under the Lambda-max norm.",
+     "summary": "Lyu & Li's theorem and the new theorem stacked with colour-coded boxed optimization problems.",
+     "devices": [
+      "side_by_side",
+      "boxed_formula",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 17,
+     "role": "limitations",
+     "headline": "The theorem needs extra assumptions, most restrictively conditional separability by the fastest-scaling parameters.",
+     "summary": "Assumption lists in two coloured boxes; the next click greys out all but conditional separability.",
+     "devices": [
+      "spotlight_dim",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "theory",
+     "headline": "Without conditional separability, a cascading minimization conjecture predicts convergence on a sub-network.",
+     "summary": "Conjecture statement with a boxed optimization problem.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 20,
+     "role": "example",
+     "headline": "In the toy problem the quasi-homogeneous model maximizes margin while minimizing an asymmetric norm, setting beta1 to zero.",
+     "summary": "Toy decision boundary and a margin-vs-norm plot, then an animation of the two models.",
+     "devices": [
+      "running_example",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 30,
+     "role": "analysis",
+     "headline": "Quasi-homogeneity can degrade robustness: on two-ball data its margin is smaller than the homogeneous max-margin solution, matching theorem and conjecture.",
+     "summary": "An illustrative two-ball setup and the two model optimization problems are built up, then distance-vs-radius plots compare theory and experiment with animations.",
+     "devices": [
+      "assertion_title",
+      "progressive_build",
+      "toy_example",
+      "semantic_color",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 33,
+     "role": "context",
+     "headline": "Neural collapse makes last-layer features and weights converge to a simplex.",
+     "summary": "Prior-work figure and the four neural-collapse properties.",
+     "devices": [
+      "progressive_build",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 41,
+     "role": "analysis",
+     "headline": "Quasi-homogeneity with normalization layers implies neural collapse because gradient flow minimizes last-layer norm while maximizing margin.",
+     "summary": "Bullets build the argument with a network diagram and colour-annotated optimization, then a simplex picture and animation.",
+     "devices": [
+      "assertion_title",
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 42,
+     "page_end": 42,
+     "role": "outlook",
+     "headline": "Future work: drop conditional separability, extend to SGD, relate to robustness and generalization, apply quasi-homogeneity elsewhere.",
+     "summary": "Numbered list of future directions.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 43,
+     "page_end": 43,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICLR logo frame with Q&A speech.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12691",
+   "contribution": "benchmark_dataset",
+   "archetype": "artifact_tour",
+   "hook": "Chain-of-thought prompting results from prior work motivate probing LLM reasoning.",
+   "takeaway": "WikiWhy's why-question explanations are a hard reasoning benchmark that current GPT-3 models answer poorly.",
+   "topics": [
+    "question answering",
+    "explanation",
+    "causal reasoning",
+    "large language models",
+    "benchmark"
+   ],
+   "n_slides": 16,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents WikiWhy for answering and explaining cause-and-effect questions.",
+     "summary": "Title page.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Chain-of-thought prompting has shown LLM reasoning gains.",
+     "summary": "Pasted figures from two chain-of-thought papers.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "LLMs are black boxes and factoid QA can be solved by degenerate strategies, so it cannot separate memorization from reasoning.",
+     "summary": "Black-box diagram with bullets on interpretability and QA limits, ending with a question band.",
+     "devices": [
+      "recurring_motif",
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "insight",
+     "headline": "Asking for an explanation of why requires applying underlying mechanics, giving interpretability and diagnosis.",
+     "summary": "Bullets framing explanation as a task.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "method",
+     "headline": "WikiWhy contains over 9,000 why question-answer-rationale triples built from Wikipedia passages.",
+     "summary": "One example passage, question, answer and reasoning chain in coloured boxes.",
+     "devices": [
+      "keyword_color",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "Compared to related explanation benchmarks, WikiWhy covers more domains with detailed explanations.",
+     "summary": "Table of related datasets with the WikiWhy row bolded and a caption.",
+     "devices": [
+      "field_map",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "Data come from Wikipedia passages filtered and annotated on MTurk with final validation.",
+     "summary": "Timeline-style pipeline graphic.",
+     "devices": []
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "The explanation task between cause and effect requires application and reduces memorization and artifact exploitation.",
+     "summary": "Bullets contrasting vanilla QA with the explanation task.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "Explanations take step-sequence or rationale-set topologies.",
+     "summary": "Two example explanation structures with diagrams.",
+     "devices": []
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "setup",
+     "headline": "An automatic metric aligns predicted and reference explanation elements, ordered or unordered.",
+     "summary": "Alignment diagram between reference and predicted sentences.",
+     "devices": []
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "results",
+     "headline": "GPT-3 baselines score low on explanation-only and answer-and-explain tasks.",
+     "summary": "Bar charts of ordered and unordered F1 per model.",
+     "devices": []
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "results",
+     "headline": "Human evaluators judge most GPT-3 explanations incorrect.",
+     "summary": "Human evaluation tables with one cell highlighted.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "outlook",
+     "headline": "Future work will test newer models, prompting techniques and better metrics.",
+     "summary": "Three columns of future work items.",
+     "devices": [
+      "parallel_columns",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "closing",
+     "headline": "Thanks, poster session and links.",
+     "summary": "Thank-you page with QR code and repository links.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "non_content",
+     "headline": "University logo end frame.",
+     "summary": "Logo page.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12692",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Asks why we should estimate the best possible performance, citing near-zero SOTA errors and test-set overfitting.",
+   "takeaway": "With soft labels the Bayes error can be estimated directly, model- and instance-free, showing recent networks are already close to it.",
+   "topics": [
+    "bayes error",
+    "binary classification",
+    "soft labels",
+    "evaluation"
+   ],
+   "n_slides": 10,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk asks whether deep network performance is too good to be true and proposes direct Bayes error estimation.",
+     "summary": "Title page with authors, affiliations and session.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "hook",
+     "headline": "Estimating the irreducible error reveals the remaining gap for SOTA models and can flag test-set overfitting.",
+     "summary": "Question title with a table of SOTA test errors and venue logos.",
+     "devices": [
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Bayes error is the infimum of expected 0-1 loss, achieved by the Bayes classifier.",
+     "summary": "Definitions with notation, keywords coloured.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "method",
+     "headline": "Given clean soft labels, averaging min(c,1-c) gives an unbiased, consistent, model-free and instance-free estimator.",
+     "summary": "The Bayes error expression and the proposed estimator connected by an arrow, with properties listed.",
+     "devices": [
+      "boxed_formula",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 8,
+     "role": "results",
+     "headline": "On synthetic data the estimator recovers the true Bayes error with few samples while classifier-based baselines need many more.",
+     "summary": "An empty plot gains the true Bayes error line, then the proposed method, then all baselines.",
+     "devices": [
+      "progressive_build",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "Variants handle noisy soft labels, multiple hard labels and positive-confidence data.",
+     "summary": "Bullets with estimator formulas and stated properties.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "results",
+     "headline": "On CIFAR-10H and the new Fashion-MNIST-H, recent networks' test error is already close to the estimated Bayes error.",
+     "summary": "Bar chart of model errors vs estimate and a small table, with callouts.",
+     "devices": [
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "extension",
+     "headline": "Estimated from reviewer scores, the Bayes error of ICLR acceptance decisions is 6-10% and stable across years.",
+     "summary": "Bullets and a table of yearly estimates.",
+     "devices": [
+      "minimal_table",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "recap",
+     "headline": "Bayes error can be estimated instance- and model-free, and recent networks are near it on benchmarks.",
+     "summary": "Summary bullets with QR codes for paper, code, dataset and poster.",
+     "devices": [
+      "qr_link",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12693",
+   "contribution": "method",
+   "contribution_secondary": "theory",
+   "archetype": "problem_gap_fix",
+   "hook": "Opens with the safety and cost of online exploration, motivating offline RL.",
+   "takeaway": "Implicit value regularization yields in-sample offline RL algorithms (SQL, EQL) that never query out-of-distribution actions and perform strongly on D4RL.",
+   "topics": [
+    "offline reinforcement learning",
+    "value regularization",
+    "in-sample learning",
+    "q-learning"
+   ],
+   "n_slides": 17,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents offline RL with no OOD actions via implicit value regularization.",
+     "summary": "Title page.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Offline RL learns policies from logged data because online exploration is unsafe or costly.",
+     "summary": "Video clip keyframe while the speaker motivates offline RL.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Actor-critic evaluation queries actions outside the data distribution, and errors cannot be corrected offline.",
+     "summary": "Bellman equation with the OOD term highlighted and Q-value plots.",
+     "devices": [
+      "equation_annotation",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Behavior regularization must be carefully tuned and still admits OOD actions, raising whether learning can use only dataset samples.",
+     "summary": "Bullets on prior regularization families ending with a highlighted question.",
+     "devices": [
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "contributions",
+     "headline": "An implicit value regularization framework yields in-sample learning and two algorithms, SQL and EQL.",
+     "summary": "Numbered contributions and the regularized objective equated to a value regularization.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "theory",
+     "headline": "Under the stated assumption, the optimal policy and values of the IVR framework can be learned in-sample from the behavior policy.",
+     "summary": "Assumption and Theorem 1 with the behavior-policy terms highlighted on the second click.",
+     "devices": [
+      "equation_annotation",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 11,
+     "role": "method",
+     "headline": "Choosing an alpha-divergence regularizer gives a zero-forcing support constraint, and CQL corresponds to alpha = -1.",
+     "summary": "Question-titled slide adds the alpha-divergence family plot and the CQL objective.",
+     "devices": [
+      "question_slide",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 17,
+     "role": "method",
+     "headline": "With alpha = -1, Sparse Q-Learning solves V by an optimization whose sparsity filters bad actions.",
+     "summary": "Equations of SQL are built up, the hard-to-solve term is resolved, and the sparsity and 1/2 terms are highlighted.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 21,
+     "role": "gap",
+     "headline": "SQL is an in-sample version of CQL, while IQL is heuristic with misaligned constraints and two hyperparameters.",
+     "summary": "Connections to prior work built up, with SQL and IQL objectives side by side, then a video clip.",
+     "devices": [
+      "progressive_build",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "method",
+     "headline": "With alpha = 0 the framework gives Exponential Q-Learning.",
+     "summary": "EQL objectives listed.",
+     "devices": []
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "results",
+     "headline": "SQL and EQL achieve strong results on D4RL.",
+     "summary": "Full D4RL table with best entries highlighted.",
+     "devices": [
+      "assertion_title",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "results",
+     "headline": "SQL is robust on noisy datasets, even with only random data.",
+     "summary": "Bar charts and value-map visualisations for noisy datasets.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "recap",
+     "headline": "Implicit value regularization naturally results in in-sample learning in offline RL.",
+     "summary": "Takeaway with poster thumbnail, QR code and poster session.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICLR logo frame with Q&A speech.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12695",
+   "contribution": "empirical_study",
+   "contribution_secondary": "method",
+   "archetype": "empirical_study",
+   "hook": "A three-column slide of motivations, contributions and results.",
+   "takeaway": "Relaxing the Ramanujan bound with IMDB and adding NaRC lets graph structure alone rank pruning-at-initialization masks, and skip connections change how structure relates to performance.",
+   "topics": [
+    "network pruning",
+    "pruning at initialization",
+    "ramanujan graphs",
+    "spectral graph theory",
+    "sparsity"
+   ],
+   "n_slides": 18,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk revisits pruning at initialization through Ramanujan graphs.",
+     "summary": "Title page.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "contributions",
+     "headline": "Graph topology is an underused signal for PaI, and the work proposes IMDB and NaRC that correlate with performance.",
+     "summary": "Three parallel columns: motivations, contributions, results.",
+     "devices": [
+      "parallel_columns",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 8,
+     "role": "context",
+     "headline": "Bipartite graphs, expanders, Ramanujan graphs and the difference of bound are defined.",
+     "summary": "Pasted definitions with a highlight box moving from one definition to the next.",
+     "devices": [
+      "moving_highlight",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 14,
+     "role": "theory",
+     "headline": "Lemma 1 shows the Ramanujan upper bound is conservatively small for irregular sparse graphs, dismissing valid expanders.",
+     "summary": "Lemma and proof steps with boxes moving across the inequalities, ending on the high-sparsity limitation.",
+     "devices": [
+      "moving_highlight",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 17,
+     "role": "method",
+     "headline": "IMDB averages the Ramanujan bound over regular subgraphs to relax the bound for irregular graphs.",
+     "summary": "Definition of IMDB with its formula and the original bound for comparison.",
+     "devices": [
+      "moving_highlight"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 21,
+     "role": "setup",
+     "headline": "The plot shows performance (solid, left axis) and Ramanujan bound (dashed, right axis) versus density for PaI methods.",
+     "summary": "Annotation boxes are added on the chart axes and legend one by one.",
+     "devices": [
+      "progressive_build",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 27,
+     "role": "results",
+     "headline": "Performance and Ramanujan bound both rise with density but disagree at fixed density, whereas IMDB ranks masks consistently with performance.",
+     "summary": "Intuitions are ticked or crossed beside the chart, then the plot switches to IMDB on two networks, ending with a single takeaway line.",
+     "devices": [
+      "chart_annotation",
+      "checklist_callback",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 29,
+     "role": "method",
+     "headline": "The normalized random coefficient from the expander mixing lemma measures how random a sparse graph is.",
+     "summary": "Definition and derived coefficient formula.",
+     "devices": []
+    },
+    {
+     "page_start": 30,
+     "page_end": 35,
+     "role": "analysis",
+     "headline": "NaRC and IMDB correlate positively with performance on VGG16 but NaRC reverses on ResNet34 due to skip connections.",
+     "summary": "Scatter-line plots for VGG16 and ResNet34 with arrows added across clicks.",
+     "devices": [
+      "chart_annotation",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 36,
+     "role": "recap",
+     "headline": "Sparser models without skips need expansive masks; skip connections compensate for randomness; structure alone can indicate performance.",
+     "summary": "Question-titled takeaway list.",
+     "devices": [
+      "question_slide",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 37,
+     "role": "recap",
+     "headline": "IMDB relaxes the Ramanujan bound and NaRC quantifies randomness, giving a weight-independent view of PaI.",
+     "summary": "Conclusion bullets.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 38,
+     "role": "closing",
+     "headline": "End page with QR code.",
+     "summary": "END title with QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 39,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR logo frame.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

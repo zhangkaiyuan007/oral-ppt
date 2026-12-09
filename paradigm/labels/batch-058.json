@@ -1,0 +1,1206 @@
+{
+ "decks": [
+  {
+   "talk_id": "rss2020-oral-99",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Over the title slide the speaker poses the task of pushing an unknown object to the table edge, which requires knowing its mass and friction.",
+   "takeaway": "A differentiable LCP-based simulator over a cuboid decomposition identifies an object's mass and friction distribution from few observed motions, which then enables planning stable sliding pushes.",
+   "topics": [
+    "robot manipulation",
+    "differentiable physics",
+    "system identification",
+    "nonprehensile pushing"
+   ],
+   "n_slides": 7,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Learning to slide unknown objects with differentiable physics simulations is presented by Rutgers authors.",
+     "summary": "Title slide; the speaker introduces the pushing-to-edge task and the idea of decomposing the object into many cuboids whose masses and frictions are identified.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "method",
+     "headline": "A differentiable physics simulator returns the next state together with its gradient, so the reality gap can be minimised by gradient descent on physics parameters.",
+     "summary": "A block diagram of the simulator (parameters, state, action to next state) is extended with the gradient of the reality-gap loss and an update arrow.",
+     "devices": [
+      "diagram_morph",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "method",
+     "headline": "The gradient of the loss with respect to friction coefficients has a closed form and is used in projected gradient descent with an upper bound on mass.",
+     "summary": "Closed-form derivative equations with red labels for the simulation-to-reality gap, gradient step, projection and upper bound.",
+     "devices": [
+      "equation_annotation",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "qualitative",
+     "headline": "Gradient descent recovers a mass distribution close to the true one for a range of household objects.",
+     "summary": "A grid of objects with their initial model and successive gradient-descent steps shown as colour maps across columns.",
+     "devices": [
+      "small_multiples",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "method",
+     "headline": "The identified mass and friction model is used to select a stable goal configuration and waypoint poses from RRT*.",
+     "summary": "A table rendering with the hammer, the selected stable goal configuration and RRT* waypoint poses added on the second click.",
+     "devices": [
+      "annotated_image",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 10,
+     "role": "method",
+     "headline": "Pushing actions are optimised locally by varying the contact point and keeping the one that reduces distance to the next waypoint.",
+     "summary": "A close-up of contact point selection relative to the centre of mass, then a bar chart of distance to waypoint for neighbouring actions; the speaker then mentions the real sliding experiment and that the mass upper bound helps.",
+     "devices": [
+      "annotated_image",
+      "takeaway_line"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2021-oral-s1",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Opens with the challenge that manipulation planners need domain knowledge and RL needs dense rewards, while humans naturally give only sparse rewards.",
+   "takeaway": "Maximising empowerment between robot actions and object states lets agents learn sparse-reward manipulation faster than other intrinsic-motivation methods.",
+   "topics": [
+    "reinforcement learning",
+    "intrinsic motivation",
+    "empowerment",
+    "sparse rewards",
+    "robot manipulation"
+   ],
+   "n_slides": 7,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "An empowerment-based solution to robotic manipulation tasks with sparse rewards is presented by MIT authors.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "gap",
+     "headline": "Learning manipulation tasks from sparse rewards without task-specific prior knowledge is hard for current planning and RL approaches.",
+     "summary": "A cartoon of robots in a factory and household scenes; the speaker lists limits of TAMP and RL and states the goal of minimal supervision and the proposed empowerment-based exploration.",
+     "devices": [
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 5,
+     "role": "method",
+     "headline": "Empowerment is computed as mutual information between robot actions and extrinsic object states only, so the agent cannot trivially maximise it through its own state.",
+     "summary": "Bullets define empowerment and the pose assumption; a state-space split into intrinsic and extrinsic states and a simplified definition diagram are added.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 9,
+     "role": "example",
+     "headline": "Empowerment is zero when the robot ignores the object, low when it interacts randomly and high when it pushes or lifts predictably.",
+     "summary": "Simulated robot images for three interaction cases are added column by column with captions.",
+     "devices": [
+      "progressive_build",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "extension",
+     "headline": "Combined with DIAYN, empowerment makes the learned skills interact with the object instead of only moving the arm.",
+     "summary": "Two videos compare skills learned with empowerment plus DIAYN against DIAYN alone.",
+     "devices": [
+      "side_by_side",
+      "video_grid"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "recap",
+     "headline": "Empowerment-based intrinsic motivation focuses the agent on controllable states and learns faster than state-of-the-art sparse-reward methods.",
+     "summary": "A bulleted Key Takeaways slide read out as the conclusion.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "non_content",
+     "headline": "Sponsor frame.",
+     "summary": "Conference sponsor logos.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2021-oral-s10",
+   "contribution": "method",
+   "archetype": "contribution_walkthrough",
+   "hook": "Unpacks the title word by word: category-level perception, joint pose and shape, robustness to outliers.",
+   "takeaway": "Decoupling rotation from translation and shape gives a certifiably optimal pose-and-shape solver, which combined with graph-theoretic outlier rejection stays robust to most outliers.",
+   "topics": [
+    "3d object perception",
+    "pose estimation",
+    "certifiable optimization",
+    "outlier robustness",
+    "autonomous driving"
+   ],
+   "n_slides": 9,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Optimal pose and shape estimation for category-level 3D object perception is presented by MIT SPARK Lab.",
+     "summary": "Title slide with a car keypoint and shape-interpolation figure.",
+     "devices": [
+      "teaser_on_title"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "The task is to estimate a 6-DoF pose and shape of an object of a known category despite intra-class variability and outliers.",
+     "summary": "The title is annotated with coloured keywords and arrows explaining each term, then a car with pose axes is added as an example.",
+     "devices": [
+      "keyword_color",
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Multi-stage methods are hard to solve and outlier-sensitive and end-to-end methods need extensive labels, so the authors give the first certifiably optimal multi-stage solver.",
+     "summary": "Prior method groups are added with red drawback lines, then a box summarising the authors' PACE* and PACE# solvers.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 10,
+     "role": "method",
+     "headline": "The object's keypoints are modelled as a linear combination of a library of CAD models (active shape model).",
+     "summary": "Coloured car CAD models b1..bK appear, then sensor data with keypoints and the active-shape-model equation.",
+     "devices": [
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 14,
+     "role": "method",
+     "headline": "Linear combinations of CAD models interpolate between car shapes, which makes the shape model expressive.",
+     "summary": "Video frames morph a 3D car mesh as the highlighted library model changes from Audi Q7 to Hyundai Sonata and Suzuki Alto.",
+     "devices": [
+      "moving_highlight"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 16,
+     "role": "method",
+     "headline": "Contribution 1: translation and shape have closed forms and rotation is solved by a tight SDP relaxation, giving a certifiably optimal solver.",
+     "summary": "The pose-and-shape cost function is shown with solver bullets, then a frame diagram of rotation and translation is added.",
+     "devices": [
+      "boxed_formula",
+      "progressive_build",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 20,
+     "role": "method",
+     "headline": "Contribution 2: graph-theoretic outlier rejection and graduated non-convexity make the solver robust to gross outliers.",
+     "summary": "A pipeline from sensor data and keypoint predictions through outlier rejection to graduated non-convexity is built step by step with matching bullets; the speaker then reports results on PASCAL3D+ and ApolloScape.",
+     "devices": [
+      "step_synced_diagram",
+      "progressive_build",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "closing",
+     "headline": "Thank you; the paper link is given.",
+     "summary": "Thanks slide repeating the title figure with a QR code and arXiv link.",
+     "devices": [
+      "qr_link",
+      "bookend"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "non_content",
+     "headline": "Sponsor frame.",
+     "summary": "Conference sponsor logos.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2021-oral-s11",
+   "contribution": "method",
+   "contribution_secondary": "theory",
+   "archetype": "problem_gap_fix",
+   "hook": "Opens with deep RL as a promising route to controllers and the key challenge of ensuring safety on a real robot.",
+   "takeaway": "Checking recoverability with multiple random simulations of the backup policy extends model predictive shielding to stochastic dynamics with high-probability safety guarantees.",
+   "topics": [
+    "safe reinforcement learning",
+    "shielding",
+    "model predictive control",
+    "stochastic dynamics",
+    "robot safety"
+   ],
+   "n_slides": 11,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Safe reinforcement learning via statistical model predictive shielding is presented by UPenn authors.",
+     "summary": "Title slide.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "gap",
+     "headline": "Deep RL can synthesize controllers for hard settings, but ensuring safety when deployed on a real robot is a key challenge.",
+     "summary": "Bullets on goals and safety properties next to a drone photo.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Shielding composes a performant but unsafe learned policy with a provably safe backup policy that can stop the system from recoverable states.",
+     "summary": "Green and red bullets list pros and cons of each policy, then a cartoon of a robot stopping before an obstacle defines recoverability.",
+     "devices": [
+      "keyword_color",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Existing shielding needs the recoverable set, which is hard to compute in closed form and intractable to check by simulation under stochastic dynamics.",
+     "summary": "Algorithm, invariant theorem and a red Challenge bullet followed by the authors' approach of sampling plus concentration inequalities.",
+     "devices": [
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "context",
+     "headline": "Model predictive shielding simulates one step of the learned policy and then the backup policy to check recoverability, using the learned policy only if the check passes.",
+     "summary": "A cartoon of a simulated trajectory hitting an obstacle, then a boxed rule with check and cross marks.",
+     "devices": [
+      "metaphor_figure",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "method",
+     "headline": "Stochasticity is handled by simulating multiple random samples and declaring a state recoverable only if all of them are safe.",
+     "summary": "Hand-drawn dice icons with check marks are added one per sample; one failure makes the conjunction a cross.",
+     "devices": [
+      "progressive_build",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "theory",
+     "headline": "With the chosen number of samples the robot is safe with probability at least 1-epsilon over dynamics and 1-delta over sampling.",
+     "summary": "A single lemma equation stated as the guarantee.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "demo",
+     "headline": "On cart-pole the shield switches from the learned controller to the backup controller when safety can no longer be ensured.",
+     "summary": "A cart-pole simulation video narrated by the speaker, who then thanks the audience.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "non_content",
+     "headline": "Sponsor frame.",
+     "summary": "Conference sponsor logos.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2021-oral-s12",
+   "contribution": "system",
+   "contribution_secondary": "method",
+   "archetype": "artifact_tour",
+   "hook": "Over the title slide: many robotics problems are optimisations that involve physics steps, but rich physics engines are non-differentiable.",
+   "takeaway": "Nimble is a fast, easy-to-install differentiable fork of DART whose sparsity-exploiting LCP gradients follow from clamping versus separating contacts.",
+   "topics": [
+    "differentiable physics",
+    "simulation",
+    "robotics",
+    "contact dynamics",
+    "optimization"
+   ],
+   "n_slides": 12,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Fast and feature-complete differentiable physics for articulated rigid bodies with contact is presented by Stanford authors.",
+     "summary": "Title slide with a robot image; the speaker motivates gradients through physics engines.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Without a differentiable engine one must use finite differencing or gradient-free methods, which are both inefficient and approximate.",
+     "summary": "Two bullets, then a red verdict and a cartoon of slow manual computation.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "question",
+     "headline": "A differentiable physics engine should support complex robotics tasks, be fast, open source and easy to install and use.",
+     "summary": "A checklist of requirements with empty checkboxes.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "contributions",
+     "headline": "The authors present Nimble, an open-source differentiable fork of DART, at nimblephysics.org.",
+     "summary": "The Nimble logo and URL.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "method",
+     "headline": "Nimble installs with pip and its timestep function takes and returns PyTorch tensors so gradients flow through mixed graphs.",
+     "summary": "Install and usage bullets with a diagram of tensors flowing into and out of the Nimble timestep.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "Nimble meets each stated requirement: articulated bodies, hard contacts, many colliders, speed, open source and ease of use.",
+     "summary": "The requirements list returns with green ticks and a hand-written 'We hope you think so' on the last item.",
+     "devices": [
+      "checklist_callback"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "method",
+     "headline": "Nimble's speed comes mainly from a novel sparsity-exploiting derivation of LCP gradients plus hand-tuned C++.",
+     "summary": "Two bullets on how Nimble is fast, the first bolded on the second click; the speaker also quotes 88x and 22x speed-ups over finite differencing.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 13,
+     "role": "insight",
+     "headline": "Clamping contacts have zero gradient along the contact while separating contacts drop out, which yields sparsity.",
+     "summary": "A ball on a floor and against a ceiling with an epsilon force is drawn, with bullets revealing that acceleration stays zero (clamping) or changes (separating).",
+     "devices": [
+      "toy_example",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 15,
+     "role": "closing",
+     "headline": "Other technical details are in the paper; try Nimble at nimblephysics.org.",
+     "summary": "A pointer to the paper, then the Nimble logo and URL again.",
+     "devices": [
+      "qr_link",
+      "bookend"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "non_content",
+     "headline": "Sponsor frame.",
+     "summary": "Conference sponsor logos.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2021-oral-s13",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Opens with the speaker's broad research question of how to automatically generate scenarios that test the limits of HRI systems.",
+   "takeaway": "Framing scenario generation as quality diversity search with MAP-Elites reveals diverse and unexpected failures of shared autonomy algorithms that user studies and single-objective optimisation miss.",
+   "topics": [
+    "human-robot interaction",
+    "shared autonomy",
+    "quality diversity",
+    "scenario generation",
+    "testing"
+   ],
+   "n_slides": 13,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Evaluating HRI algorithms in shared autonomy via quality diversity scenario generation is presented by USC authors.",
+     "summary": "Title slide.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "question",
+     "headline": "How can we automatically generate scenarios to understand and test the limits of complex HRI systems?",
+     "summary": "A broad research question with coloured keywords over human and robot-arm icons.",
+     "devices": [
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "In shared autonomy the robot infers the user's goal from joystick inputs and assists in picking up the intended object.",
+     "summary": "A figure from prior shared autonomy work with intent belief bubbles.",
+     "devices": []
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "User studies with neatly placed objects cannot cover the space of configurations, so possible failures remain unknown.",
+     "summary": "A robot lab photo under the question of what failures are possible; the speaker defines a scenario as joystick inputs plus object locations.",
+     "devices": [
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Maximising completion time alone yields adversarial or random human actions and objects placed close together.",
+     "summary": "Text slide with the objective and the degenerate results.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "method",
+     "headline": "Scenario generation is framed as quality diversity with MAP-Elites, maximising completion time while diversifying over object distance and human variation.",
+     "summary": "A MAP-Elites figure from prior work, then a bullet list of the two measures.",
+     "devices": [
+      "paper_figure_paste",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "results",
+     "headline": "MAP-Elites fills a map of scenarios over object distance and human variation, coloured by completion time.",
+     "summary": "A heat map archive with annotated example scenarios.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "demo",
+     "headline": "Generated scenarios are executed on a real robot controlled through a joystick.",
+     "summary": "A video of the robot arm with the user's goal labelled.",
+     "devices": [
+      "fullscreen_video",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "qualitative",
+     "headline": "A high-variation scenario produces an expected failure where the user first heads to the wrong object and then fights the system.",
+     "summary": "The heat map with one highlighted cell, then the robot video of that scenario.",
+     "devices": [
+      "moving_highlight",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 13,
+     "role": "qualitative",
+     "headline": "A surprising failure appears even with near-optimal human actions when a second object sits in front of the goal.",
+     "summary": "The heat map with a different highlighted cell, then the robot video; the speaker explains the distance-based cost causes it and points to a related paper.",
+     "devices": [
+      "moving_highlight",
+      "recurring_motif"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2021-oral-s14",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Opens on a robot building a block tower and the idea of planning in an abstract action space.",
+   "takeaway": "A robot can autonomously and data-efficiently learn which abstract plans are feasible by choosing experiments that maximise information gain over an ensemble of GNN feasibility models, and use the model for downstream tower tasks.",
+   "topics": [
+    "robot manipulation",
+    "active learning",
+    "task and motion planning",
+    "graph neural networks",
+    "self-supervised learning"
+   ],
+   "n_slides": 20,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Active learning of abstract plan feasibility is presented by MIT authors.",
+     "summary": "Title slide.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Tower building is planned as an abstract ordering of blocks followed by low-level motion planning, and hidden weights shift each block's centre of mass.",
+     "summary": "A robot video with thought bubbles showing a low-level plan and then a cut-away block with an internal weight.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Plan feasibility cannot be judged accurately by a simple physics simulator because of execution and estimation noise, so it must be learned.",
+     "summary": "The robot video with a bubble of candidate tower plans under 'Considering Plan Feasibility'.",
+     "devices": []
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "question",
+     "headline": "Feasibility learning must capture system noise and collect data efficiently and autonomously, since each real tower can take ten minutes.",
+     "summary": "A sped-up robot video next to a list of key attributes.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "overview",
+     "headline": "The experimentation phase loops select, execute and label, and train, before the feasibility model is used in an evaluation phase.",
+     "summary": "A loop diagram of the experimentation phase with the evaluation phase greyed out.",
+     "devices": [
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "method",
+     "headline": "Plans are selected to maximise BALD, where ensemble members are individually confident but collectively disagree.",
+     "summary": "An ensemble of graph networks predicting feasibility for a plan, then the BALD objective with coloured terms.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "method",
+     "headline": "Plans are scored by expected information gain weighted by the predicted feasibility of each sub-plan, since long plans often fail early.",
+     "summary": "Towers of increasing height, then a scoring equation with underlined terms for expected feasibility and information gain.",
+     "devices": [
+      "equation_annotation",
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "method",
+     "headline": "The robot executes the selected plans and an external monitor labels their feasibility.",
+     "summary": "Execute-and-label icon with a sped-up robot video and a true/false label.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "method",
+     "headline": "Labeled executions are added to the data pool and the feasibility ensemble is retrained.",
+     "summary": "Feasible and infeasible towers in green and red boxes feeding an ensemble.",
+     "devices": [
+      "semantic_color",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "overview",
+     "headline": "The robot repeats the whole active learning loop autonomously, resetting the environment between experiments.",
+     "summary": "The experimentation loop diagram with a robot video in the centre.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "setup",
+     "headline": "The feasibility model was trained from 400 real towers collected over 55 hours.",
+     "summary": "A grid of robot stacking videos with the dataset statistics.",
+     "devices": [
+      "video_grid"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 17,
+     "role": "method",
+     "headline": "In evaluation the learned model filters sampled plans and the planner executes the feasible one with maximum task reward.",
+     "summary": "The loop diagram with the experimentation phase greyed and evaluation highlighted, then feasible and infeasible candidates leading to the max-reward tower.",
+     "devices": [
+      "spotlight_dim",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "setup",
+     "headline": "The model is evaluated on longest overhang, tallest tower and maximum unsupported area tasks.",
+     "summary": "Three robot videos of downstream tasks.",
+     "devices": [
+      "video_grid"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 20,
+     "role": "results",
+     "headline": "On longest overhang the learned model produces fewer collapsed towers than a physics simulator.",
+     "summary": "Rows of tower executions for the simulator and the learned model; collapsed towers are then marked red.",
+     "devices": [
+      "side_by_side",
+      "failure_gallery",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 25,
+     "role": "recap",
+     "headline": "An integrated robotic system learns abstract plan feasibility by self-supervised experimentation and improves data efficiency by maximising information gain.",
+     "summary": "Summary bullets are added one by one beside a robot video while the speaker stresses that real data collection cannot be parallelised.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "closing",
+     "headline": "Thank you; see the paper for details.",
+     "summary": "Thanks slide over the robot video.",
+     "devices": []
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "non_content",
+     "headline": "Sponsor frame.",
+     "summary": "Conference sponsor logos.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2021-oral-s16",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Opens with fleets of networked robots, from drones to the Mars rover, that send rich sensor data to the cloud.",
+   "takeaway": "Co-designing the encoder and decoder with the downstream task loss transmits only task-relevant pixels, cutting bandwidth and compute while keeping task accuracy.",
+   "topics": [
+    "cloud robotics",
+    "video compression",
+    "task-aware representation",
+    "edge computing"
+   ],
+   "n_slides": 7,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Co-design of communication and machine inference for cloud robotics is presented by NEC and Stanford authors.",
+     "summary": "Title slide with a small robot-to-cloud pipeline diagram.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "question",
+     "headline": "If the consumer of the video is a machine rather than the human eye, what is a concise task-relevant representation of the sensor data?",
+     "summary": "The title strikes 'Human' for 'Machine'; robots, a local encoder and compressed video to a cloud model are added, ending in a question band; the speaker contrasts pixel reconstruction loss with a task loss.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "method",
+     "headline": "A learnable encoder and decoder are trained before a frozen cloud task network with a weighted task plus reconstruction loss, guided by task sensitivity to pixel distortions.",
+     "summary": "An encoder-decoder-task network diagram with colour-coded bullets and a Key Idea line.",
+     "devices": [
+      "keyword_color",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 9,
+     "role": "results",
+     "headline": "For linear systems the optimal task-aware encoding is an SVD and it reaches low task loss at small bottleneck sizes.",
+     "summary": "A loss versus bottleneck-dimension plot appears under the title, then a bottom line states the lower task and reconstruction loss.",
+     "devices": [
+      "chart_then_claim",
+      "takeaway_line",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "setup",
+     "headline": "Mars terrain classification is run on a low-power edge TPU.",
+     "summary": "Sample HiRISE terrain classes and a TPU device image.",
+     "devices": []
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "results",
+     "headline": "The approach can flexibly split computation between robot and server, saving power and compute.",
+     "summary": "Original and modified network diagrams, then a bar chart of compute share per bottleneck size.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 14,
+     "role": "results",
+     "headline": "Focusing on task-relevant features helps neural motion planning generalise, including to Mars terrain.",
+     "summary": "Planned paths with a hypothesis band, then a bar chart of error rates on seen, unseen and Mars environments; the talk ends here.",
+     "devices": [
+      "takeaway_line",
+      "progressive_build"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2021-oral-s17",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "archetype_secondary": "question_driven",
+   "hook": "Opens on a video of a robot following typed free-form language instructions on the title slide.",
+   "takeaway": "Training one latent goal-conditioned policy on play data relabeled with image goals plus less than 1% crowdsourced language lets a robot follow free-form language over long horizons.",
+   "topics": [
+    "imitation learning",
+    "language conditioning",
+    "robot manipulation",
+    "play data"
+   ],
+   "n_slides": 13,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 2,
+     "role": "title",
+     "headline": "Language conditioned imitation learning over unstructured data is presented by Robotics at Google.",
+     "summary": "Title slide with a video of a robot following an instruction.",
+     "devices": [
+      "teaser_on_title",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Scaling robot learning means many skills, onboard perception and natural task specification through free-form language.",
+     "summary": "An axis for many skills is extended with arrows for perception and task specification.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Conventional multitask imitation needs many curated demonstrations per task and inflexible one-hot task ids.",
+     "summary": "A pipeline of labeled demonstrations to multitask imitation conditioned on task ids.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Relabeled imitation over play data scales collection but must be conditioned on goal images, which are impractical in open-world settings.",
+     "summary": "A pipeline from teleoperated play to relabeled imitation conditioned on goal images.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "question",
+     "headline": "How can we learn many useful behaviors from unstructured data and condition them on free-form natural language?",
+     "summary": "Two questions as the main content with coloured keywords.",
+     "devices": [
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "overview",
+     "headline": "The approach pairs play with crowdsourced language, trains one policy on image and language goals, and follows language at test time.",
+     "summary": "A three-panel diagram of the three steps.",
+     "devices": [
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 13,
+     "role": "method",
+     "headline": "Seven hours of play are cut into windows relabeled with goal images, and under 1% are annotated with crowdsourced instructions, giving two datasets.",
+     "summary": "Teleoperated play is split into windows, a few are shown to annotators with speech bubbles, and two datasets appear.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "method",
+     "headline": "Multicontext imitation trains a single latent goal-conditioned policy on both datasets with encoders mapping images and language to a shared goal space.",
+     "summary": "A network diagram with image and language datasets feeding the shared goal; the speaker then shows a test-time typing example and reports results.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "results",
+     "headline": "Language-conditioned policies trained on unstructured demos outperform those trained on task demos over long instruction chains.",
+     "summary": "A line plot of subtasks completed versus instructions in a row with labelled curves beside a test-time video.",
+     "devices": [
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 17,
+     "role": "extension",
+     "headline": "Adding a large pretrained language model lets the agent follow thousands of unseen synonym instructions in 16 languages zero-shot.",
+     "summary": "A diagram with a pretrained language model encoding varied instructions, then a video of multilingual commands and an outcome line.",
+     "devices": [
+      "takeaway_line",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "closing",
+     "headline": "Thanks; the project page is language-play.github.io.",
+     "summary": "Thanks slide with author photos and project link.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "non_content",
+     "headline": "Sponsor frame.",
+     "summary": "Conference sponsor logos.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2021-oral-s18",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Over the title, the speaker notes that a robot that knows humans will make space for it can plan much shorter safe paths in dense crowds.",
+   "takeaway": "Coupling prediction and planning in the space of preference distributions, with an analytical risk-reducing update, gives a crowd navigation planner competitive with human performance.",
+   "topics": [
+    "crowd navigation",
+    "motion planning",
+    "human motion prediction",
+    "social navigation"
+   ],
+   "n_slides": 18,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Move beyond trajectories: distribution space coupling for crowd navigation is presented by Northwestern and Caltech authors.",
+     "summary": "Title slide with coloured preference distributions of agents.",
+     "devices": [
+      "teaser_on_title"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Coupled prediction and planning first defines a preference distribution per agent, then a risk function, then a joint trajectory optimisation.",
+     "summary": "A robot and a human with arrows, then each CPAP step on its own slide with distributions and a collision-likelihood curve.",
+     "devices": [
+      "assertion_title",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Trajectory-based CPAP uses a single trajectory per agent, assuming humans move exactly as predicted, which is rarely true.",
+     "summary": "The two agents with single arrows; the speaker then states the idea of using preference distributions instead.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "example",
+     "headline": "A toy problem with two agents on a one-dimensional trajectory is used to explain the method.",
+     "summary": "Two Gaussian preference curves for the two agents.",
+     "devices": [
+      "toy_example",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "The joint expected value of the interaction function measures how dangerous two preference distributions are.",
+     "summary": "The overlap of the two curves is shaded magenta and labelled joint expected risk.",
+     "devices": [
+      "toy_example",
+      "running_example",
+      "chart_annotation",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "KL divergence measures how far an agent's new preference deviates from its original one.",
+     "summary": "The original and new preferences of one agent with the deviation shaded and labelled.",
+     "devices": [
+      "toy_example",
+      "running_example",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "method",
+     "headline": "The objective minimises joint expected risk while regularising preference deviation, updated agent by agent with iterative best response.",
+     "summary": "Three plots linked by labelled arrows for objective and regulariser.",
+     "devices": [
+      "running_example",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "method",
+     "headline": "Each sub-objective has an analytical global minimum used as the update rule, which provably reduces joint risk.",
+     "summary": "Updated and original preferences of the two agents.",
+     "devices": [
+      "running_example",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 14,
+     "role": "method",
+     "headline": "The update works for any type of distribution and any number of agents.",
+     "summary": "Preferences of several agents at iteration 1 and iteration 10.",
+     "devices": [
+      "before_after",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "method",
+     "headline": "DistNav approximates the update by Monte Carlo sampling for high-dimensional trajectories using Gaussian process preferences.",
+     "summary": "Sampled trajectory distributions of several agents in two scenes.",
+     "devices": []
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "setup",
+     "headline": "On a dense subset of the ETH dataset one pedestrian is replaced by the robot with the same start and goal, allowing comparison with humans.",
+     "summary": "An annotated scene showing the removed human trajectory and the robot trajectory.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "results",
+     "headline": "DistNav is competitive with human performance and outperforms planners and RL baselines on safety and efficiency.",
+     "summary": "A results table with human and DistNav rows boxed in red; the speaker adds simulated crowd evaluations.",
+     "devices": [
+      "table_highlight",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "closing",
+     "headline": "Thanks; more details are on the project website.",
+     "summary": "Thanks slide with a link.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "non_content",
+     "headline": "Sponsor frame.",
+     "summary": "Conference sponsor logos.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

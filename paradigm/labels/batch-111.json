@@ -1,0 +1,1197 @@
+{
+ "decks": [
+  {
+   "talk_id": "iclr2025-oral-31772",
+   "contribution": "empirical_study",
+   "contribution_secondary": "method",
+   "archetype": "question_driven",
+   "hook": "Time-dependent PDEs model many real-world phenomena and are increasingly learned with data-driven neural operators.",
+   "takeaway": "Under partial observability (low resolution, noise), neural operators that keep memory of past states beat Markovian ones, and current PDE benchmarks are too smooth to show it.",
+   "topics": [
+    "neural operators",
+    "pdes",
+    "sequence models",
+    "state space models",
+    "scientific machine learning"
+   ],
+   "n_slides": 21,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk studies when memory of past states helps model time-dependent PDEs.",
+     "summary": "Title slide with authors from CMU and Cartesia AI.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Neural operator learning approximates the PDE evolution operator so a network can roll out future states from past ones.",
+     "summary": "Video and slides show PDE applications, the ML-for-PDEs setting and the governing equation with initial and boundary conditions, discretised into a sequence to be predicted step by step.",
+     "devices": []
+    },
+    {
+     "page_start": 5,
+     "page_end": 7,
+     "role": "context",
+     "headline": "Neural PDE solvers either predict the next state from the current one only (Markovian) or from a window of past states.",
+     "summary": "A build adds the non-Markovian sequence variant beside the Markovian neural operator, each with its update equation.",
+     "devices": [
+      "progressive_build",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 11,
+     "role": "insight",
+     "headline": "When the system is only partially observed, the unobserved component can be compensated by memory of past states.",
+     "summary": "Under the question title, observed data is shown as a coarse projection of the true field; the final click adds the boxed claim that memory compensates for what is unobserved.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 16,
+     "role": "context",
+     "headline": "By the Mori-Zwanzig theory, observed dynamics decompose into a Markov term, a memory term over time and an unrecoverable noise term.",
+     "summary": "The operator is split into observed and unobserved parts, the generalized Langevin equation is built up term by term and then summarised in words.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 20,
+     "role": "method",
+     "headline": "Adding a sequence-mixing memory layer (S4) to a Markovian neural operator (FFNO) yields the Memory Neural Operator S4FFNO.",
+     "summary": "The standard encoder-operator-decoder solver diagram gains a memory layer between time steps; labels combine Markovian model plus sequence mixer into the named architecture.",
+     "devices": [
+      "diagram_morph",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 23,
+     "role": "setup",
+     "headline": "The first study uses the 1D Kuramoto-Sivashinsky equation at low resolution, where lower viscosity means more high-frequency content.",
+     "summary": "Section title, the KS equation and a video of evolving 1D signals introduce the benchmark and the role of viscosity.",
+     "devices": []
+    },
+    {
+     "page_start": 24,
+     "page_end": 25,
+     "role": "results",
+     "headline": "At low grid resolutions the memory model S4FFNO consistently outperforms Markovian baselines, and the gap widens at lower viscosity.",
+     "summary": "Spectrum plots and nRMSE-versus-resolution curves for two viscosities compare S4FFNO against FFNO and other baselines.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 27,
+     "role": "setup",
+     "headline": "The second study adds observation noise to 2D Navier-Stokes data.",
+     "summary": "Section title and a vorticity video introduce the 2D Navier-Stokes dataset.",
+     "devices": []
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "results",
+     "headline": "With increasing observation noise, models with memory consistently beat Markovian ones, more so at low viscosity.",
+     "summary": "Two error-versus-noise plots compare FFNO and S4FFNO at two viscosities.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 30,
+     "role": "analysis",
+     "headline": "Existing PDE datasets must be downsampled to tiny grids before they show any meaningful partial observability.",
+     "summary": "A quantity omega_f, the ratio of unobserved frequency energy to total energy, is defined and then tabulated across standard 1D datasets and resolutions as a heatmap.",
+     "devices": [
+      "question_slide",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 31,
+     "role": "analysis",
+     "headline": "The benefit of memory grows as omega_f increases and resolution decreases.",
+     "summary": "A scatter plot of the S4FFNO-FFNO error difference against omega_f on KS data, coloured by resolution.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 32,
+     "role": "recap",
+     "headline": "Memory clearly helps time-dependent PDE modelling under partial observability, provably so even for simple linear PDEs, and better benchmarks are needed.",
+     "summary": "Conclusion bullets summarise the empirical finding, a theoretical result not presented, and the call for harder datasets; the speaker points to the poster.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 33,
+     "role": "non_content",
+     "headline": "ICLR bumper shown during Q&A.",
+     "summary": "Venue bumper frame; the attached speech is audience Q&A.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31773",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Two chart-QA examples show that chart understanding mixes OCR-like reading and visual reasoning.",
+   "takeaway": "Replacing the MLLM connector with a mixture of experts, each initialised by aligning on a different chart representation (table, JSON, code), adapts to charts without losing general capability.",
+   "topics": [
+    "multimodal llm",
+    "chart understanding",
+    "mixture of experts",
+    "vision-language alignment"
+   ],
+   "n_slides": 13,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "ChartMoE is a mixture of diversely aligned expert connectors for chart understanding.",
+     "summary": "Title slide with authors and presenter affiliation.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Chart QA with MLLMs covers both OCR-style lookup and visual reasoning questions.",
+     "summary": "Two example charts with questions from ChartQA and ChartBench.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Directly fine-tuning the connector projector on chart data costs the model general capability.",
+     "summary": "Bullets on the downstream alignment paradigm beside the standard MLLM architecture and a bar chart of MMBench performance.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "method",
+     "headline": "A mixture-of-experts connector keeps the original projector as one expert and sparsely adapts the others to charts.",
+     "summary": "Bullets restate the fine-tuning problem and then the MoE remedy next to the ChartMoE architecture diagram.",
+     "devices": [
+      "problem_solution_pair",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "method",
+     "headline": "Experts should be diversely aligned rather than randomly initialised, co-upcycled or split by chart type or task type.",
+     "summary": "Alternative initialisation options are listed with a training-loss comparison, then chart-type and task-type alignment are rejected for load balancing and data scarcity with an expert-distribution plot.",
+     "devices": [
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "Each expert is pre-aligned by training the connector to translate charts into a different format: table, JSON or code.",
+     "summary": "Four parallel ViT-connector-LLM diagrams show alignment with table, JSON and code, and the combined ChartMoE.",
+     "devices": [
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "overview",
+     "headline": "ChartMoE is trained in three stages: alignment instructions, alignment pretraining and supervised fine-tuning.",
+     "summary": "The full training pipeline figure from the paper.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "Alignment data is generated by producing chart, CSV, JSON and code quadruples through a collection pipeline.",
+     "summary": "Data collection flow diagram with example CSV, JSON and plotting code.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "results",
+     "headline": "ChartMoE improves ChartQA by 12.64 points and ChartBench by 3.26 points over the baseline.",
+     "summary": "Two bar charts of performance gains with the headline numbers set below them.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "analysis",
+     "headline": "Different experts attend to different chart regions according to their alignment.",
+     "summary": "Grid of chart images overlaid with top-1 expert selections per token.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "qualitative",
+     "headline": "ChartMoE handles chart QA, editing, highlighting and transformation requests.",
+     "summary": "Collage of example inputs and outputs across chart tasks.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "closing",
+     "headline": "Thanks with QR codes and a job-market note.",
+     "summary": "Thank-you slide with four QR codes.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31774",
+   "contribution": "system",
+   "archetype": "contribution_walkthrough",
+   "hook": "Emergence is ubiquitous, from snowflakes to flocks, and understanding it touches the origins of life and intelligence.",
+   "takeaway": "CAX is a flexible, fast, hardware-accelerated JAX library for cellular automata that makes new NCA experiments, such as a 50k-parameter NCA beating GPT-4 on 1D-ARC, a few lines of code.",
+   "topics": [
+    "cellular automata",
+    "artificial life",
+    "neural cellular automata",
+    "jax",
+    "open-source library"
+   ],
+   "n_slides": 32,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "CAX accelerates cellular automata in JAX.",
+     "summary": "Title slide with logo, authors, Imperial branding and a GitHub QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 5,
+     "role": "hook",
+     "headline": "Emergence is everywhere and understanding it could unravel the origin of life, intelligence and consciousness.",
+     "summary": "Bullets and photos (snowflakes, flocks, fish, morphogenesis) are added one by one while earlier ones are greyed.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 12,
+     "role": "context",
+     "headline": "Cellular automata like the Game of Life show that simple local rules can produce arbitrarily complex behaviour, even a Turing machine.",
+     "summary": "A title page leads into the Game of Life rules on a grid, a highlighted cell and successive steps, then videos of glider guns and a Turing machine built in Life.",
+     "devices": [
+      "progressive_build",
+      "running_example",
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 15,
+     "role": "context",
+     "headline": "Neural cellular automata learn CA rules with backpropagation, spawning many recent papers.",
+     "summary": "The rule is shown as parameterisable by a network, then Growing NCA grows a pattern from a single cell.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 17,
+     "role": "gap",
+     "headline": "The absence of a hardware-accelerated cellular automata library limits exploration, collaboration and reproducibility.",
+     "summary": "A single sentence is built up with three consequences.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 19,
+     "role": "contributions",
+     "headline": "CAX is an open-source, high-performance, flexible, tested library meant to become the standard artificial-life framework.",
+     "summary": "Feature bullets are added one by one next to the CAX logo.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 22,
+     "role": "contributions",
+     "headline": "The paper also presents three novel experiments, including a 50k-parameter NCA that beats GPT-4 on 1D-ARC.",
+     "summary": "Three panels for diffusing NCA, self-autoencoding NCA and 1D-ARC NCA, with the GPT-4 result added last.",
+     "devices": [
+      "progressive_build",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 25,
+     "role": "method",
+     "headline": "CAX supports discrete, continuous and neural models in any number of dimensions, and particle systems, under one API.",
+     "summary": "A support list grows with example image panels while earlier items grey out.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 29,
+     "role": "method",
+     "headline": "Every system in CAX is a perceive module followed by an update module, which makes existing models easy to extend.",
+     "summary": "The perceive-update diagram is built block by block with colour-matched bullet text.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 32,
+     "role": "method",
+     "headline": "CAX ships with more than 15 ready-to-use systems.",
+     "summary": "A grid of model visualisations animates across pages.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 33,
+     "role": "method",
+     "headline": "CAX is built on JAX and Flax for vectorisation across CPU, GPU and TPU.",
+     "summary": "JAX and Flax logos joined by a plus sign.",
+     "devices": [
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 35,
+     "role": "results",
+     "headline": "CAX runs elementary and Life automata orders of magnitude faster than CellPyLib and trains some NCAs 1.5x faster than TensorFlow.",
+     "summary": "Two bar charts of steps per second against CellPyLib and of training speed against official TensorFlow implementations.",
+     "devices": []
+    },
+    {
+     "page_start": 36,
+     "page_end": 36,
+     "role": "method",
+     "headline": "Every CAX model comes with a tested, documented notebook that runs on Colab.",
+     "summary": "Screenshot of the implemented-models table with Colab links.",
+     "devices": []
+    },
+    {
+     "page_start": 37,
+     "page_end": 37,
+     "role": "signpost",
+     "headline": "The talk now walks through the three novel experiments.",
+     "summary": "Numbered list of the three experiments with a QR code and an Open-in-Colab button.",
+     "devices": [
+      "qr_link",
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 40,
+     "role": "method",
+     "headline": "Diffusing NCA trains the rule to denoise from noise to a target pattern instead of growing from a single cell.",
+     "summary": "Growing and diffusing panels animate side by side towards the gecko pattern.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 41,
+     "page_end": 43,
+     "role": "qualitative",
+     "headline": "Unlike growing NCA, diffusing NCA stays stable and recovers the target from an out-of-distribution state.",
+     "summary": "A tailless gecko explodes under growing NCA but converges under diffusing NCA.",
+     "devices": [
+      "side_by_side",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 44,
+     "page_end": 44,
+     "role": "method",
+     "headline": "A 3D NCA must copy an MNIST digit to the opposite face through a single-pixel hole, forcing it to learn to encode and decode.",
+     "summary": "Cube diagram with the digit face, the masked middle and the target face.",
+     "devices": []
+    },
+    {
+     "page_start": 45,
+     "page_end": 45,
+     "role": "qualitative",
+     "headline": "The trained NCA reproduces MNIST digits on the opposite face.",
+     "summary": "Row of input digits above the reconstructed digits.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 46,
+     "page_end": 46,
+     "role": "setup",
+     "headline": "1D-ARC is a one-dimensional version of ARC with tasks such as moving, filling, hollowing and denoising.",
+     "summary": "Example input/output pairs for several 1D-ARC tasks.",
+     "devices": []
+    },
+    {
+     "page_start": 47,
+     "page_end": 48,
+     "role": "method",
+     "headline": "Each 1D-ARC grid is treated as the state of a 1D NCA whose local rule is applied repeatedly to reach the answer.",
+     "summary": "An input row is shown, then NCA steps are stacked below it.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 49,
+     "page_end": 51,
+     "role": "analysis",
+     "headline": "Rolling out the NCA over time exposes its step-by-step reasoning on each task.",
+     "summary": "Space-time rollouts for several tasks accumulate across pages.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 52,
+     "page_end": 52,
+     "role": "results",
+     "headline": "A 1D-ARC NCA with fewer than 50k parameters outperforms GPT-4 overall.",
+     "summary": "Per-task accuracy table of GPT-4 versus NCA with a parameter-count note.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 53,
+     "page_end": 53,
+     "role": "closing",
+     "headline": "Try CAX yourself via the GitHub QR code.",
+     "summary": "Closing slide with QR code to the repository.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 54,
+     "page_end": 54,
+     "role": "non_content",
+     "headline": "ICLR bumper shown during Q&A.",
+     "summary": "Venue bumper; the attached speech is a question about the choice of JAX.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31775",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "archetype_secondary": "paper_order",
+   "hook": "ControlNets are widely used by artists and designers, but training them for each new backbone is expensive.",
+   "takeaway": "A lightweight adapter that maps pretrained image ControlNets onto any image or video diffusion backbone matches ControlNet quality at a fraction of the training cost and supports many controls and tasks.",
+   "topics": [
+    "diffusion models",
+    "controllable generation",
+    "video generation",
+    "adapters",
+    "image generation"
+   ],
+   "n_slides": 24,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Ctrl-Adapter is an efficient and versatile framework for adapting diverse controls to any diffusion model.",
+     "summary": "Title slide with authors and UNC and ICLR logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Training a ControlNet costs hundreds of GPU hours per backbone, newer backbones are larger, and video ControlNets must also keep temporal consistency.",
+     "summary": "Background bullets are built up one by one, earlier ones greyed, next to the ControlNet architecture figure, ending on the video-consistency problem.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "question",
+     "headline": "The goal is a lightweight adapter that reuses pretrained image ControlNets for efficient control of any new image or video backbone.",
+     "summary": "A single goal sentence with coloured key phrases, followed by a video while the speaker lists the target skills.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "signpost",
+     "headline": "Section divider for the model architecture.",
+     "summary": "Title-only section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 10,
+     "page_end": 13,
+     "role": "method",
+     "headline": "Trainable Ctrl-Adapter blocks map frozen ControlNet features into the frozen backbone, so only the adapters receive gradients.",
+     "summary": "The architecture diagram is built from backbone and ControlNet to inserted adapter blocks, their internal layers and the gradient path.",
+     "devices": [
+      "progressive_build",
+      "zoom_inset"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 15,
+     "role": "qualitative",
+     "headline": "Ctrl-Adapter reaches good colour and style within minutes where a PixArt ControlNet still struggles after 20 minutes.",
+     "summary": "Sample grids at increasing training steps for PixArt ControlNet, then Ctrl-Adapter added beside it.",
+     "devices": [
+      "side_by_side",
+      "qualitative_grid",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "results",
+     "headline": "Ctrl-Adapter trained for 10 GPU hours outperforms an SDXL ControlNet trained for 700.",
+     "summary": "Optical-flow error and SSIM versus training GPU hours for video and image control, with a callout.",
+     "devices": [
+      "takeaway_line",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "signpost",
+     "headline": "Section divider for results and visualizations.",
+     "summary": "Title-only section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "qualitative",
+     "headline": "Ctrl-Adapter produces controlled videos on both UNet and DiT video backbones.",
+     "summary": "Video of generated controlled videos for several backbones.",
+     "devices": []
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "results",
+     "headline": "Ctrl-Adapter on three video backbones beats prior controllable video baselines in motion control error.",
+     "summary": "Bar chart of motion control error on depth and Canny conditions.",
+     "devices": [
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "qualitative",
+     "headline": "Ctrl-Adapter on SDXL and PixArt-alpha generates images following various controls.",
+     "summary": "Table of prompts, control maps and generated images.",
+     "devices": []
+    },
+    {
+     "page_start": 21,
+     "page_end": 22,
+     "role": "results",
+     "headline": "Image Ctrl-Adapters match or beat the original ControlNets and outperform prior controllable image baselines.",
+     "summary": "Bar chart first against the original ControlNets, then extended with other baselines.",
+     "devices": [
+      "progressive_build",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "method",
+     "headline": "Multiple ControlNets can be combined through learned weights, with patch-level Q-Former aggregation working best.",
+     "summary": "Diagram of three aggregation variants for multiple conditions.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 26,
+     "role": "qualitative",
+     "headline": "Adding more control conditions removes artifacts such as a blurred building and a wrong purse colour.",
+     "summary": "Generated frames with one, two and four conditions are added with emoji-annotated artifacts.",
+     "devices": [
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "results",
+     "headline": "Ctrl-Adapter with sparse key-frame control matches task-specific SparseCtrl and generalises zero-shot to unseen conditions.",
+     "summary": "Video clip while the speaker describes sparse-frame control and zero-shot transfer.",
+     "devices": []
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "signpost",
+     "headline": "Section divider for downstream tasks beyond spatial control.",
+     "summary": "Title-only section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 29,
+     "page_end": 32,
+     "role": "extension",
+     "headline": "Reusing different ControlNets enables video editing, text-guided motion control and video style transfer.",
+     "summary": "Videos of editing and motion control, then initial frames, their shuffled style images and stylised videos.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 33,
+     "role": "recap",
+     "headline": "Ctrl-Adapter matches pretrained ControlNets at much lower training cost and is versatile across conditions, architectures, backbones and tasks.",
+     "summary": "Summary bullets under efficiency and versatility.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 34,
+     "role": "method",
+     "headline": "Further techniques include patch-level MoE routing, inverse timestep sampling and skipping noisy latents.",
+     "summary": "Bullet list of technical details skipped in the talk.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 35,
+     "role": "closing",
+     "headline": "Thanks with a project-page QR code.",
+     "summary": "Thank-you slide with QR code and URL.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 36,
+     "role": "non_content",
+     "headline": "ICLR bumper shown during Q&A.",
+     "summary": "Venue bumper; the attached speech is audience Q&A.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31776",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "archetype_secondary": "contribution_walkthrough",
+   "hook": "Synchronization appears everywhere in nature, from brains to fireflies to flocks of birds.",
+   "takeaway": "Generalising Kuramoto oscillators to N-dimensional hyperspherical neurons gives networks that learn object-binding features, reason better at test time and make robust, calibrated predictions.",
+   "topics": [
+    "neural architectures",
+    "kuramoto oscillators",
+    "synchronization",
+    "object discovery",
+    "reasoning",
+    "robustness"
+   ],
+   "n_slides": 25,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Artificial Kuramoto Oscillatory Neurons bring synchronization dynamics into neural networks.",
+     "summary": "Title slide with author photos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 6,
+     "role": "hook",
+     "headline": "Synchronization occurs everywhere, in brains, fireflies, flocks and cooperating animals, and underpins key neural mechanisms.",
+     "summary": "Images are added one by one under a single bullet, then a bullet on winner-take-all, binding and compression.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "context",
+     "headline": "The 1975 Kuramoto model describes synchronization as a balance between coupling strength and natural frequency.",
+     "summary": "The Kuramoto equation with annotated terms, followed by a video of weak versus strong coupling.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "contributions",
+     "headline": "AKOrN is a generalised Kuramoto dynamics tested on object discovery, OOD reasoning and robust, calibrated prediction.",
+     "summary": "Bullet list of the key capabilities investigated.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 12,
+     "role": "method",
+     "headline": "AKOrN extends Kuramoto phases to N-dimensional unit-norm neurons with coupling, a conditional bias and natural frequency.",
+     "summary": "Hypersphere schematic and the AKOrN update equation, with terms labelled one by one.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 14,
+     "role": "example",
+     "headline": "Given a fish-silhouette conditional bias, AKOrN oscillators form travelling waves that encode the shape.",
+     "summary": "Input mask and random oscillator states, then a video of the oscillator dynamics.",
+     "devices": [
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "overview",
+     "headline": "AKOrN layers are stacked in a network that processes oscillators and conditional stimuli in two streams.",
+     "summary": "Full network diagram with explanatory bullets.",
+     "devices": []
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "method",
+     "headline": "Initial oscillators are sampled uniformly on the sphere and the initial conditional signal comes from a linear or conv layer.",
+     "summary": "Network diagram with the input stage boxed.",
+     "devices": [
+      "moving_highlight"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "method",
+     "headline": "Oscillators are updated T times per layer with a discretised ODE.",
+     "summary": "Network diagram with the Kuramoto layer boxed and the update equation.",
+     "devices": [
+      "moving_highlight"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "method",
+     "headline": "A readout module creates the next conditional signal from the updated oscillators.",
+     "summary": "Network diagram with the readout module boxed.",
+     "devices": [
+      "moving_highlight"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 21,
+     "role": "method",
+     "headline": "Stacked Kuramoto-plus-readout layers produce a final conditional signal used for the task, with all parameters learned by backpropagation.",
+     "summary": "Last layers boxed while bullets are added.",
+     "devices": [
+      "moving_highlight",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "signpost",
+     "headline": "Section divider for experiments.",
+     "summary": "Title-only divider.",
+     "devices": []
+    },
+    {
+     "page_start": 23,
+     "page_end": 24,
+     "role": "setup",
+     "headline": "Object discovery trains models with SimCLR and measures alignment between clustered features and ground-truth masks.",
+     "summary": "SimCLR diagram, then evaluation bullets with the readout highlighted.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "qualitative",
+     "headline": "AKOrN clusters align with individual objects where self-attention merges or fragments them.",
+     "summary": "Rows of input, self-attention clusters, AKOrN clusters and ground-truth masks.",
+     "devices": [
+      "assertion_title",
+      "qualitative_grid"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "results",
+     "headline": "AKOrN scales to natural images and is best or second best among object discovery methods on PascalVOC and COCO.",
+     "summary": "Cluster images beside a results table.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "analysis",
+     "headline": "Oscillators in early layers capture local high-frequency features while deeper layers form global low-frequency waves.",
+     "summary": "Video of oscillator states across layers.",
+     "devices": []
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "setup",
+     "headline": "Sudoku tests reasoning, with an OOD test set that gives fewer digits than training.",
+     "summary": "Task bullets and example training and OOD boards.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 31,
+     "role": "results",
+     "headline": "Extending AKOrN updates at test time raises board accuracy from 18% to 52%, while self-attention collapses past 32 steps.",
+     "summary": "Bullets and a board example are built up, ending on accuracy versus number of updates for AKOrN and self-attention.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 32,
+     "role": "analysis",
+     "headline": "The oscillator energy separates correct from wrong boards.",
+     "summary": "Energy histogram coloured by correct and wrong predictions with the energy formula.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 33,
+     "role": "results",
+     "headline": "Picking the lowest-energy sample among many raises accuracy from 52% to 90%.",
+     "summary": "Accuracy versus number of oscillator samples.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 34,
+     "role": "results",
+     "headline": "AKOrN achieves the best OOD Sudoku accuracy, ahead of diffusion, transformer and energy-based models.",
+     "summary": "Bar chart of board accuracy across methods.",
+     "devices": []
+    },
+    {
+     "page_start": 35,
+     "page_end": 36,
+     "role": "results",
+     "headline": "On CIFAR-10, AKOrN is robust to strong random perturbations, helped by the natural-frequency term, and is well calibrated.",
+     "summary": "Robustness bars including component variants, then reliability diagrams against baselines.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 37,
+     "role": "non_content",
+     "headline": "ICLR bumper while the speaker thanks the audience.",
+     "summary": "Venue bumper; Q&A begins.",
+     "devices": []
+    },
+    {
+     "page_start": 38,
+     "page_end": 41,
+     "role": "backup",
+     "headline": "Slides revisited to answer questions about baselines, training signal, slot numbers and the network.",
+     "summary": "Earlier object discovery, SimCLR, natural-image and network slides shown again during Q&A.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31777",
+   "contribution": "theory",
+   "archetype": "theory_first",
+   "hook": "Chain of thought is known to improve multi-step reasoning, yet theory explaining why is limited.",
+   "takeaway": "Training a one-layer transformer to generate intermediate parities lets it solve k-parity with polynomial samples and logarithmic steps, whereas end-to-end learning needs exponential resources.",
+   "topics": [
+    "learning theory",
+    "transformers",
+    "chain of thought",
+    "parity",
+    "optimization"
+   ],
+   "n_slides": 19,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Transformers provably solve parity efficiently with chain of thought.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Prompting or fine-tuning LLMs on chain-of-thought traces greatly improves multi-step reasoning.",
+     "summary": "Bullets with a standard versus chain-of-thought prompting figure.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Existing theory covers expressivity, but optimization guarantees for recursively applied transformers are hard to obtain.",
+     "summary": "Bullets on prior theoretical work with the optimization difficulty highlighted, ending with the research question in italics.",
+     "devices": [
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "contributions",
+     "headline": "With CoT, a one-layer transformer solves k-parity in one step with teacher forcing, or log(k) steps with self-consistency, where gradient methods otherwise need exponential resources.",
+     "summary": "Bullet list of contributions with a small parity example.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "context",
+     "headline": "k-parity asks for the product of an unknown size-k subset of d bits, which gradient-based algorithms need exponential queries to learn.",
+     "summary": "Formal setup with a sample-bits table and the heuristic lower bound highlighted.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "theory",
+     "headline": "A finite-sample statistical-query bound shows that iterative gradient-based learners need exponentially many queries for parity.",
+     "summary": "Definitions of the gradient oracle, then a boxed theorem on learning parities with empirical loss.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "insight",
+     "headline": "Parity can be decomposed into a tree of 2-parity subtasks that a model could solve one level at a time.",
+     "summary": "Binary tree of intermediate parities over 16 bits with bullets.",
+     "devices": [
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 11,
+     "role": "method",
+     "headline": "A one-layer softmax transformer with dummy tokens for intermediate parities and a fixed link function computes each new parity from two earlier tokens.",
+     "summary": "Transformer diagram with tokens and positional encodings built up, then the reparameterised attention and feedforward equations.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 15,
+     "role": "theory",
+     "headline": "With teacher forcing and loss on all intermediate states, one gradient step from d^2 samples solves parity.",
+     "summary": "Teacher forcing is defined, the boxed theorem is stated, a proof sketch shows the gradient signal dominates, and the theorem slide returns.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "gap",
+     "headline": "Without teacher forcing, errors in early reasoning steps accumulate exponentially through the chain.",
+     "summary": "Bullets on exposure bias and end-to-end chain generation with an RNN diagram.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 18,
+     "role": "method",
+     "headline": "Weight quantization, stricter autoregressive structure and a self-consistency filter make the model learn one tree level at a time.",
+     "summary": "Bullets with attention-mask diagrams, the curriculum phrase highlighted.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "theory",
+     "headline": "Without teacher forcing but with self-consistency, d^2 samples and log2(k) gradient steps suffice to solve parity.",
+     "summary": "Boxed theorem with a highlighted bottom line on polynomial samples and logarithmic runtime.",
+     "devices": [
+      "boxed_formula",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "results",
+     "headline": "In simulation, end-to-end training fails while CoT with teacher forcing or self-consistency learns parity.",
+     "summary": "Training curves for direct, CoT, CoT plus teacher forcing and CoT plus consistency models.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "recap",
+     "headline": "Training explicitly for CoT generation provably helps multi-step tasks, and controlling error accumulation is key.",
+     "summary": "Two takeaway bullets.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "non_content",
+     "headline": "ICLR bumper shown during Q&A.",
+     "summary": "Venue bumper; the attached speech is audience Q&A.",
+     "devices": []
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "backup",
+     "headline": "The task-decomposition slide is revisited to answer a question about the link function.",
+     "summary": "Parity tree slide shown again during Q&A.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

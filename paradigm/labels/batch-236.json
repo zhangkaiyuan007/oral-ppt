@@ -1,0 +1,1033 @@
+{
+ "decks": [
+  {
+   "talk_id": "neurips2024-oral-97966",
+   "contribution": "method",
+   "contribution_secondary": "empirical_study",
+   "archetype": "diagnosis_then_fix",
+   "hook": "A raccoon-astronaut sample generated without and with classifier-free guidance shows how much guidance fixes image quality.",
+   "takeaway": "CFG improves image quality because a worse unconditional model pulls samples toward the data core; guiding with a smaller, less-trained version of the same model isolates that effect without reducing variation.",
+   "topics": [
+    "diffusion models",
+    "classifier-free guidance",
+    "image generation",
+    "sampling"
+   ],
+   "n_slides": 42,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Guiding a diffusion model with a bad version of itself is the subject of this talk.",
+     "summary": "Title slide with authors and NVIDIA/Aalto affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "hook",
+     "headline": "Diffusion sampling without guidance gives a broken image, and turning on CFG fixes it.",
+     "summary": "The same raccoon-astronaut prompt is shown with guidance off and then on.",
+     "devices": [
+      "before_after",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "signpost",
+     "headline": "The talk analyses CFG, uncovers the true reason for its quality gains, and proposes autoguidance.",
+     "summary": "Agenda slide with three bullets.",
+     "devices": [
+      "agenda_progress",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 8,
+     "role": "context",
+     "headline": "Diffusion sampling iteratively denoises and re-noises an image, and flow matching works the same way.",
+     "summary": "A strip of noisy and denoised images illustrates the sampling loop, narrowing to one denoising step where guidance is applied.",
+     "devices": [
+      "progressive_build",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 11,
+     "role": "context",
+     "headline": "CFG evaluates the denoiser with and without the prompt and extrapolates their difference.",
+     "summary": "The guidance step is built up with denoised images with and without prompt and an arrow extrapolating to 'even more prompt'.",
+     "devices": [
+      "progressive_build",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 13,
+     "role": "question",
+     "headline": "Why does boosting prompt alignment also eliminate image artifacts?",
+     "summary": "A 'But wait...' slide poses the puzzle and reveals that these are secretly two distinct mechanisms.",
+     "devices": [
+      "question_slide",
+      "keyword_color",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "gap",
+     "headline": "Strong CFG oversimplifies the image into a cartoon, so its quality effect should be isolated.",
+     "summary": "A pirate-ship prompt degrades into a cartoon as CFG increases.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 17,
+     "role": "insight",
+     "headline": "CFG secretly overdrives the difference between a well-trained model and an under-trained one.",
+     "summary": "The CFG diagram is relabelled: the unprompted branch is an under-trained model on a hard task, the prompted one the well-trained model.",
+     "devices": [
+      "diagram_morph",
+      "recurring_motif",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 20,
+     "role": "method",
+     "headline": "Autoguidance guides a model with a smaller or earlier-snapshot bad version of itself on the same prompt.",
+     "summary": "The same diagram is redrawn with bad-quality and good-quality models, instantiated as an early checkpoint and a smaller network.",
+     "devices": [
+      "diagram_morph",
+      "recurring_motif",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 22,
+     "role": "qualitative",
+     "headline": "Autoguidance sharpens the pirate ship without simplifying its content.",
+     "summary": "The pirate-ship prompt is shown with autoguidance at increasing strength.",
+     "devices": [
+      "recurring_motif",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "signpost",
+     "headline": "The next section examines how classifier-free guidance works.",
+     "summary": "Section divider 'Understanding Classifier-Free Guidance'.",
+     "devices": []
+    },
+    {
+     "page_start": 24,
+     "page_end": 31,
+     "role": "context",
+     "headline": "Diffusion on a 2D fractal toy distribution with two classes reverses a noising process by following score vectors.",
+     "summary": "An animated tree-shaped 2D distribution is introduced, split into two classes, noised and sampled along learned score vectors.",
+     "devices": [
+      "toy_example",
+      "running_example",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 36,
+     "role": "motivating_evidence",
+     "headline": "The learned model scatters samples into low-probability regions, and these outliers correspond to bad images.",
+     "summary": "Generated points are compared to ground truth on the toy; red circles and image insets link outliers to malformed cat images.",
+     "devices": [
+      "toy_example",
+      "annotated_image",
+      "zoom_inset"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 42,
+     "role": "motivating_evidence",
+     "headline": "Besides cutting out the class boundary, CFG concentrates samples toward the core, and this removes outliers.",
+     "summary": "Conditional and unconditional densities and the guided score are shown; the effect list strikes out boundary cutting and keeps concentration as the quality cause.",
+     "devices": [
+      "toy_example",
+      "recurring_motif",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 43,
+     "page_end": 49,
+     "role": "insight",
+     "headline": "CFG concentrates data because the unconditional model is a looser fit whose scores are weaker, and guidance amplifies that difference.",
+     "summary": "Close-ups of the learned conditional and unconditional densities show the gentler slopes of the bad model and the inward-pointing guidance field.",
+     "devices": [
+      "question_slide",
+      "toy_example",
+      "zoom_inset"
+     ]
+    },
+    {
+     "page_start": 50,
+     "page_end": 52,
+     "role": "method",
+     "headline": "Guiding with a low-quality conditional model reproduces the concentration without cutting the distribution.",
+     "summary": "On the toy, an unconditional guide is replaced by a weaker conditional one, and the autoguidance result is set next to CFG.",
+     "devices": [
+      "toy_example",
+      "side_by_side",
+      "diagram_morph"
+     ]
+    },
+    {
+     "page_start": 53,
+     "page_end": 53,
+     "role": "signpost",
+     "headline": "The next section covers the method in practice.",
+     "summary": "Section divider 'Our method (practice)'.",
+     "devices": []
+    },
+    {
+     "page_start": 54,
+     "page_end": 58,
+     "role": "method",
+     "headline": "The guiding model must suffer from artifacts compatible with those of the main model.",
+     "summary": "A small and a large network with underfitting artifacts combine into a better result, while a hand-engineered dropout model yields the worst of both worlds.",
+     "devices": [
+      "progressive_build",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 59,
+     "page_end": 60,
+     "role": "analysis",
+     "headline": "Autoguidance undoes damage from synthetic degradations when both models share them.",
+     "summary": "An experiment adds noise or dropout to both networks and shows guidance cancels the damage, while mixing degradation types does not.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 61,
+     "page_end": 62,
+     "role": "ablation",
+     "headline": "Reduced capacity and less training make good guiding models, while manual degradations, quantization, smaller data and different model generations do not.",
+     "summary": "Bullet list of which 'bad models' worked and which did not, with the combination highlighted.",
+     "devices": [
+      "text_slide",
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 63,
+     "page_end": 63,
+     "role": "setup",
+     "headline": "On ImageNet-512, EDM2-S is guided by EDM2-XS trained for about 6% of the time.",
+     "summary": "Example recipe slide naming the main and guiding models.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 64,
+     "page_end": 70,
+     "role": "results",
+     "headline": "Autoguidance avoids CFG's FID trade-off and reaches much lower FID and FD-DINOv2.",
+     "summary": "FID versus guidance strength is built up: CFG improving images then declining variation, then the autoguidance curve below it, repeated for FD-DINOv2.",
+     "devices": [
+      "progressive_build",
+      "chart_annotation",
+      "chart_then_claim"
+     ]
+    },
+    {
+     "page_start": 71,
+     "page_end": 73,
+     "role": "results",
+     "headline": "Autoguidance sets a state-of-the-art FID of 1.25-1.34 on ImageNet-512 and also works for unconditional generation.",
+     "summary": "A table grows with EDM2-S and EDM2-XXL rows, ablations of training/capacity reduction, and an unconditional model row.",
+     "devices": [
+      "progressive_build",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 74,
+     "page_end": 77,
+     "role": "qualitative",
+     "headline": "Autoguidance improves quality like CFG without changing the colouring or identity of the subject.",
+     "summary": "Rows of tree-frog and mushroom samples at increasing guidance for CFG and autoguidance, with arrows on the frog colouring.",
+     "devices": [
+      "qualitative_grid",
+      "annotated_image",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 78,
+     "page_end": 78,
+     "role": "extension",
+     "headline": "Mixing autoguidance with CFG gives a control space between prompt strength and quality.",
+     "summary": "A grid of pirate-ship samples varies guidance strength against the CFG-autoguidance mix.",
+     "devices": [
+      "small_multiples",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 79,
+     "page_end": 79,
+     "role": "recap",
+     "headline": "Autoguidance gives explicit control over the quality-variation trade-off and broader applicability than CFG.",
+     "summary": "Conclusions bullet slide.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 80,
+     "page_end": 80,
+     "role": "closing",
+     "headline": "The poster and code repository are where to find more.",
+     "summary": "Thanks slide with poster number and GitHub link.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 81,
+     "page_end": 81,
+     "role": "non_content",
+     "headline": "The venue frame is shown during Q&A.",
+     "summary": "NeurIPS bumper during audience questions.",
+     "devices": []
+    },
+    {
+     "page_start": 82,
+     "page_end": 82,
+     "role": "backup",
+     "headline": "Synthetic degradations of both networks are cancelled by autoguidance.",
+     "summary": "The synthetic-degradation experiment slide is revisited during Q&A with FID values per configuration.",
+     "devices": []
+    },
+    {
+     "page_start": 83,
+     "page_end": 83,
+     "role": "non_content",
+     "headline": "The session closes.",
+     "summary": "NeurIPS bumper at session end.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2024-oral-97967",
+   "contribution": "benchmark_dataset",
+   "archetype": "artifact_tour",
+   "hook": "A two-panel 'Yes, But' comic that humans find ironic is shown next to GPT-4's wrong reading of it.",
+   "takeaway": "YesBut, a benchmark of two-panel juxtaposition comics with layered annotations, shows that current VLMs struggle with deep narrative reasoning about humorous contradictions.",
+   "topics": [
+    "vision-language models",
+    "humor understanding",
+    "benchmark",
+    "multimodal reasoning"
+   ],
+   "n_slides": 12,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Can AI models understand humorous contradictions in juxtaposition comics?",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Humans easily see the ironic contrast in a two-panel comic, but GPT-4 misreads it.",
+     "summary": "A comic about stopping for ducks and then eating Peking duck is explained, then GPT-4's unrelated interpretation is shown with underlined errors.",
+     "devices": [
+      "progressive_build",
+      "running_example",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Understanding juxtaposition humor requires human norms and nonlinear reasoning.",
+     "summary": "Two columns list the challenges of human norms and nonlinear reasoning.",
+     "devices": [
+      "parallel_columns",
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "contributions",
+     "headline": "YesBut is a dataset of two-panel comics with contradictory narratives annotated from literal to deep semantics.",
+     "summary": "Bullet slide introducing the YesBut dataset beside the running comic.",
+     "devices": [
+      "text_slide",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "Each sample carries a literal description, the contradiction, the underlying philosophy and a title.",
+     "summary": "Dataset overview with a numbered list and an annotated example.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 11,
+     "role": "method",
+     "headline": "Annotations are produced by human-AI collaborative writing followed by cross-verification quality checks.",
+     "summary": "The construction pipeline is built step by step: GPT-4 drafts edited by humans, philosophy and title generation, then cross verification.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 15,
+     "role": "method",
+     "headline": "Four tasks test literal description, contradiction generation, philosophy selection and title matching.",
+     "summary": "Task labels are added one by one beside the running comic.",
+     "devices": [
+      "progressive_build",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 17,
+     "role": "gap",
+     "headline": "Juxtaposition humor demands correct visual interpretation, nonlinear reasoning and comprehension of human norms, and solving it matters for social AI.",
+     "summary": "A requirements diagram is followed by a list of why it matters.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "results",
+     "headline": "Larger models produce better literal descriptions and contradictions.",
+     "summary": "The main results table with the description and contradiction columns boxed and a 'Model size matters' label.",
+     "devices": [
+      "table_highlight",
+      "moving_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "results",
+     "headline": "Philosophy selection and title matching remain hard, with reasoning-oriented models doing best.",
+     "summary": "The same table with the deep-reasoning columns boxed.",
+     "devices": [
+      "table_highlight",
+      "moving_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "results",
+     "headline": "Text-only LLMs given human descriptions match or beat VLMs, pointing at perception.",
+     "summary": "The same table with LLaVA and Mistral rows boxed under 'Importance of description'.",
+     "devices": [
+      "table_highlight",
+      "moving_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "results",
+     "headline": "Adding human-written literal descriptions significantly improves VLM deep reasoning.",
+     "summary": "Bar charts of image-only versus image-plus-oracle-description accuracy with bullet conclusions.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 31,
+     "role": "analysis",
+     "headline": "VLM failures fall into visual misinterpretation, shallow relationship reasoning and hallucination.",
+     "summary": "A list of failure types is built item by item, each with a sample comic, human reference and failing model outputs, plus an implication line.",
+     "devices": [
+      "progressive_build",
+      "failure_gallery",
+      "keyword_color",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 32,
+     "role": "closing",
+     "headline": "The project website and data are linked for questions.",
+     "summary": "Questions slide with two QR codes.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 33,
+     "role": "non_content",
+     "headline": "The venue frame is shown during Q&A.",
+     "summary": "NeurIPS bumper during audience questions.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2024-oral-97968",
+   "contribution": "empirical_study",
+   "archetype": "question_driven",
+   "hook": "The emergence of in-context learning in GPT-3 and the hypothesis that it arises from composing simple skills.",
+   "takeaway": "Transformers trained on many linear modular tasks learn in-context out-of-distribution generalization, with 2-layer models implementing ratio matching and deeper models transitioning to modular regression through interpretable skills.",
+   "topics": [
+    "in-context learning",
+    "grokking",
+    "mechanistic interpretability",
+    "modular arithmetic",
+    "transformers"
+   ],
+   "n_slides": 27,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Learning to grok: emergence of in-context learning and skill composition in modular arithmetic.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "In-context learning emerges with scale, and one hypothesis says complex skills are composed from simple ones.",
+     "summary": "A rising arrow timeline places GPT-3, emergent-abilities and skill-composition papers with pasted figures.",
+     "devices": [
+      "field_map",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "ICL studies lack interpretable settings while modular-arithmetic interpretability studies only classification, so this work combines them.",
+     "summary": "A scatter of prior work by model scale and task complexity with this work marked.",
+     "devices": [
+      "field_map"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Modular addition is a table-filling task known for abrupt grokking transitions.",
+     "summary": "Modular addition tables with masked cells and a grokking accuracy curve.",
+     "devices": []
+    },
+    {
+     "page_start": 5,
+     "page_end": 8,
+     "role": "setup",
+     "headline": "Linear modular functions with hidden task vectors give in-distribution vs out-of-distribution and train vs test splits.",
+     "summary": "The big table of task tables, the two generalization notions with a split table, and a special batch design are shown.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "results",
+     "headline": "With enough pre-training tasks, models generalize in context to unseen task vectors.",
+     "summary": "A phase diagram over number of example pairs and number of in-distribution tasks with labelled phases.",
+     "devices": [
+      "chart_annotation",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "results",
+     "headline": "Out-of-distribution loss shows double descent and in-context ability can be transient.",
+     "summary": "A phase diagram row is zoomed into a double-descent curve and a training-time loss curve.",
+     "devices": [
+      "chart_annotation",
+      "zoom_inset"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "question",
+     "headline": "Would a transformer solve these equations like a human with Gaussian elimination or differently?",
+     "summary": "A human and a robot face the same set of sequences, the robot's approach shown as a question mark.",
+     "devices": [
+      "question_slide",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 13,
+     "role": "analysis",
+     "headline": "A 2-layer model's correct predictions form one line per in-context example.",
+     "summary": "Prediction grids over all queries for a fixed 1-shot and 13-shot context show lines and ask what they mean.",
+     "devices": [
+      "annotated_image",
+      "recurring_motif",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 17,
+     "role": "analysis",
+     "headline": "The 2-layer model implements ratio matching, rescaling each in-context example separately.",
+     "summary": "The ratio-matching algorithm is built up step by step and linked to the lines in the prediction grid.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "analysis",
+     "headline": "More depth unlocks a different algorithm, modular regression.",
+     "summary": "Depth-2 and depth-4 prediction grids are compared, the 4-layer model transitioning from ratio matching to modular regression.",
+     "devices": [
+      "assertion_title",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "recap",
+     "headline": "2-layer models only ratio-match while deeper models combine examples and transition to modular regression.",
+     "summary": "Summary of the closed-box interpretability results with grids and bullets.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "question",
+     "headline": "What simple skills does the model compose?",
+     "summary": "A skill list maps modular map, division and addition onto ratio matching and modular regression.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "analysis",
+     "headline": "Embeddings lie on circles ordered by discrete logarithm, enabling modular operations.",
+     "summary": "PCA of embeddings shows two circles beside the model schematic.",
+     "devices": [
+      "assertion_title",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "analysis",
+     "headline": "The first attention head moves x tokens to y positions like an induction head.",
+     "summary": "Attention pattern heatmap of the important head.",
+     "devices": [
+      "assertion_title",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "analysis",
+     "headline": "The (x,y) features of that head live on a circle of circles.",
+     "summary": "PCA of concatenated features reveals a circle-of-circle structure.",
+     "devices": [
+      "assertion_title",
+      "zoom_inset"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "analysis",
+     "headline": "The circle-of-circle structure emerges as the number of in-distribution tasks grows.",
+     "summary": "Attention patterns and PCA plots across memorization to o.o.d. generalization phases.",
+     "devices": [
+      "assertion_title",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 26,
+     "role": "analysis",
+     "headline": "The first MLP creates identical features whenever y/x ratios match.",
+     "summary": "A cosine-similarity matrix of MLP features is shown raw and schematised.",
+     "devices": [
+      "assertion_title",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "analysis",
+     "headline": "The second layer compares ratios with attention heads and ratio-specific neurons, implementing ratio matching.",
+     "summary": "Attention heatmaps and neuron activation grids for the second layer.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "analysis",
+     "headline": "Output features show one line per in-context example, confirming ratio matching.",
+     "summary": "Cosine-similarity grids for 2, 5 and 16 shots with lines annotated.",
+     "devices": [
+      "chart_annotation",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "analysis",
+     "headline": "The 4-layer model contains the 2-layer features and has extra depth to process them.",
+     "summary": "Neuron activation grids of the 4-layer model next to the 2-layer ones.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "analysis",
+     "headline": "Extra depth enables a transition from ratio matching to modular regression.",
+     "summary": "Near-output similarity grids change pattern with more shots.",
+     "devices": [
+      "assertion_title",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 31,
+     "role": "closing",
+     "headline": "The poster, links and authors on the job market close the talk.",
+     "summary": "Thanks slide with poster location, emails and QR codes.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 32,
+     "role": "non_content",
+     "headline": "The venue frame is shown during Q&A.",
+     "summary": "NeurIPS bumper during audience questions.",
+     "devices": []
+    },
+    {
+     "page_start": 33,
+     "page_end": 33,
+     "role": "backup",
+     "headline": "The 4-layer model contains the 2-layer features.",
+     "summary": "A slide revisited during Q&A.",
+     "devices": []
+    },
+    {
+     "page_start": 34,
+     "page_end": 34,
+     "role": "non_content",
+     "headline": "The venue frame is shown during Q&A.",
+     "summary": "NeurIPS bumper during audience questions.",
+     "devices": []
+    },
+    {
+     "page_start": 35,
+     "page_end": 35,
+     "role": "backup",
+     "headline": "A rectangular task-sampling design was used in training.",
+     "summary": "The thanks slide is revisited during Q&A to discuss the task-sampling scheme.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2024-oral-97969",
+   "contribution": "method",
+   "contribution_secondary": "theory",
+   "archetype": "question_driven",
+   "hook": "A coffee-or-coke choice shows that binary choices miss how strongly a person prefers one option.",
+   "takeaway": "Combining human response times with choices through an EZ-diffusion-based linear estimator improves preference learning, especially for queries with strong preferences.",
+   "topics": [
+    "preference learning",
+    "linear bandits",
+    "human response time",
+    "drift diffusion model"
+   ],
+   "n_slides": 18,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Enhancing preference-based linear bandits via human response time.",
+     "summary": "Title slide with author photos and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Binary choices are widely used to align recommender systems, LLMs and robots with human preferences.",
+     "summary": "Examples from Netflix, an LLM preference interface and robot path comparison.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Choices reveal which option is preferred but not how strongly.",
+     "summary": "A coffee-or-coke question illustrates the missing preference strength; the title states the work resolves it with response times.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "insight",
+     "headline": "A slow choice signals a weak preference and a fast choice a strong one.",
+     "summary": "A video clip illustrates choosing coffee quickly or after hesitation.",
+     "devices": []
+    },
+    {
+     "page_start": 5,
+     "page_end": 9,
+     "role": "question",
+     "headline": "How should response times be combined with choices, and when do they improve preference learning?",
+     "summary": "Two research questions are built up, with a schematic of improvement rising with preference strength.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 14,
+     "role": "context",
+     "headline": "The problem is a linear bandit in which each query returns a choice and a response time within a time budget.",
+     "summary": "Notation and the interaction loop are built up, ending with the two algorithm steps of estimating theta and choosing queries.",
+     "devices": [
+      "progressive_build",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 19,
+     "role": "context",
+     "headline": "The EZ-diffusion model links utility differences to both choices and response times.",
+     "summary": "Evidence accumulation is drawn as a noisy path hitting upper or lower barriers, with the utility difference boxed as the key parameter.",
+     "devices": [
+      "progressive_build",
+      "assertion_title",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 23,
+     "role": "insight",
+     "headline": "Utility difference magnitude is proportional to expected choice and inversely proportional to expected response time.",
+     "summary": "Expected choice and response time curves are drawn over utility difference with weak and strong preference regions marked.",
+     "devices": [
+      "progressive_build",
+      "assertion_title",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 29,
+     "role": "method",
+     "headline": "The new estimator regresses the ratio of expected choice to expected response time linearly, while prior methods use logistic regression on choices only.",
+     "summary": "The identity is labelled input, coefficient and target, then contrasted with the Bradley-Terry logistic estimator.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 34,
+     "role": "insight",
+     "headline": "For strong preferences choices saturate while response times still vary, so they complement choices.",
+     "summary": "The expected choice curve is probed at weak and strong preference points, then the response time curve is added.",
+     "devices": [
+      "progressive_build",
+      "assertion_title",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 41,
+     "role": "setup",
+     "headline": "A synthetic bandit problem scaled from weak to strong preference compares the two estimators by error probability.",
+     "summary": "The scaling factor, experimental design, sampling, estimation and performance measure are added step by step.",
+     "devices": [
+      "progressive_build",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 42,
+     "page_end": 45,
+     "role": "results",
+     "headline": "Choice-only error plateaus as preferences strengthen while adding response times keeps reducing it.",
+     "summary": "Error probability versus scaling factor is drawn for the choice-only estimator then the combined one.",
+     "devices": [
+      "progressive_build",
+      "assertion_title",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 46,
+     "page_end": 48,
+     "role": "theory",
+     "headline": "The asymptotic variance with choices only shows that strongly preferred queries carry little information.",
+     "summary": "The asymptotic normality statement and variance expression are shown with the weight term plotted over utility difference.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 49,
+     "page_end": 52,
+     "role": "theory",
+     "headline": "An upper bound on the asymptotic variance with response times shows they add information for strong preferences.",
+     "summary": "The bound with response-time weight is added and its constant line compared with the choice-only weight curve.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 53,
+     "page_end": 55,
+     "role": "limitations",
+     "headline": "The bound cannot settle whether response times help for weak preferences.",
+     "summary": "Arrows mark the weak-preference region and the inequality is highlighted as only an upper bound.",
+     "devices": [
+      "assertion_title",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 56,
+     "page_end": 59,
+     "role": "method",
+     "headline": "Both estimators are plugged into generalized successive elimination under a fixed time budget.",
+     "summary": "The phase loop of design, sampling, estimation and elimination is built up with the performance measure.",
+     "devices": [
+      "progressive_build",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 60,
+     "page_end": 62,
+     "role": "results",
+     "headline": "Using response times consistently lowers best-arm identification error on three real datasets.",
+     "summary": "Bar plots of error per budget for three datasets are filled in for both estimators.",
+     "devices": [
+      "progressive_build",
+      "assertion_title",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 63,
+     "page_end": 64,
+     "role": "recap",
+     "headline": "This is the first use of response times for preference learning, verified by the model, experiments and asymptotic theory.",
+     "summary": "Key contributions bullets with QR and poster details, then thumbnails of the three supporting plots.",
+     "devices": [
+      "qr_link",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 65,
+     "page_end": 65,
+     "role": "non_content",
+     "headline": "The venue frame is shown during Q&A.",
+     "summary": "NeurIPS bumper during audience questions.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

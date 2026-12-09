@@ -1,0 +1,1352 @@
+{
+ "decks": [
+  {
+   "talk_id": "iclr2024-oral-19762",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Opens on probabilistic modelling tasks that need diverse high-scoring solutions and introduces GFlowNets as the tool for them.",
+   "takeaway": "Learning a local credit network that decomposes the terminal energy gives GFlowNets informative per-action credits and improves training.",
+   "topics": [
+    "gflownets",
+    "credit assignment",
+    "generative models",
+    "molecule generation",
+    "energy decomposition"
+   ],
+   "n_slides": 24,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Learning energy decompositions enables partial inference in GFlowNets.",
+     "summary": "Title page with authors, POSTECH and KAIST logos and a QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Many real-world problems require diverse high-scoring solutions.",
+     "summary": "Image grid of scientific discovery and algorithmic problems as probabilistic modelling tasks.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "context",
+     "headline": "GFlowNets generate objects by a sequence of actions and sample from a Boltzmann distribution over energies.",
+     "summary": "Two-part build: the action-sequence graph, then the energy-proportional distribution over terminal objects.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Assigning many action probabilities solely from the terminal energy makes credit assignment hard.",
+     "summary": "Defines credit assignment on a trajectory diagram, then reveals that associating each action with the observed energy is challenging.",
+     "devices": [
+      "progressive_build",
+      "annotated_image",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "contributions",
+     "headline": "We train GFlowNets with local credits that decompose the energy, enabling partial inference before the terminal state.",
+     "summary": "Key contributions slide: energy written as a sum of per-action local credits and the resulting assignment of action probabilities.",
+     "devices": [
+      "boxed_formula",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "signpost",
+     "headline": "The method section begins.",
+     "summary": "Section divider repeating the title with '(method)'.",
+     "devices": []
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "context",
+     "headline": "GFlowNets train a forward policy on transitions so that terminal flows match exp(-energy).",
+     "summary": "Preliminaries: the flow-matching style objective with flow estimate and backward policy.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "question",
+     "headline": "Partial inference needs answers to how to train with local credits and how to evaluate them.",
+     "summary": "Conventional training versus partial inference diagrams, followed by the two questions (a) and (b) that structure the method.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "method",
+     "headline": "Replacing the terminal energy by local credits in the objective still yields the correct distribution when credits sum to the energy.",
+     "summary": "Key component (a): local credits inserted in the training objective, then the necessary condition that their sum equals the energy is revealed in a box.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "context",
+     "headline": "Prior work evaluates local credits heuristically as energy differences between consecutive states.",
+     "summary": "Heuristic local credit formula with a molecular generation example of adding a fragment.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 16,
+     "role": "gap",
+     "headline": "Heuristic energy-difference credits can be uninformative, e.g. they cannot identify the benefit of repeating the same item.",
+     "summary": "Bag toy problem built step by step: intermediate energies are zero, so the heuristic credits give no signal until the terminal step.",
+     "devices": [
+      "toy_example",
+      "progressive_build",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "insight",
+     "headline": "Learned credits regularised to identify terminal energies can reveal the underlying contribution of each action.",
+     "summary": "Same bag toy problem showing learned non-zero local credits that grow as identical items accumulate.",
+     "devices": [
+      "running_example",
+      "toy_example",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 20,
+     "role": "method",
+     "headline": "A local credit network is trained so that the sum of its credits over a trajectory approximates the terminal energy.",
+     "summary": "Pipeline with local credit network, then the decomposition objective revealed by build.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 22,
+     "role": "method",
+     "headline": "Dropout-style regularisation keeps the decomposition from relying on a few specific local credits.",
+     "summary": "Key component (b): stochastic masking in the decomposition objective, with question marks then the regularised loss.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "overview",
+     "headline": "LED-GFN alternates between training the local credit network and the GFlowNet policy.",
+     "summary": "Overall algorithm diagram with both objectives.",
+     "devices": []
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "setup",
+     "headline": "LED-GFN is evaluated on bag, molecule, RNA sequence and set generation by modes discovered and top-100 quality.",
+     "summary": "Icons of the four task families and the metrics.",
+     "devices": []
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "results",
+     "headline": "On the bag task LED-GFN outperforms baselines defined with heuristic local credits.",
+     "summary": "Curves for DB- and SubTB-based objectives against FL baselines.",
+     "devices": [
+      "paper_figure_paste",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "results",
+     "headline": "LED-GFN excels at generating molecules and RNA sequences.",
+     "summary": "Mode-count and top-100 curves against many GFlowNet and RL baselines.",
+     "devices": [
+      "paper_figure_paste",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "results",
+     "headline": "Where baselines use hand-crafted local credits, LED-GFN still performs similarly.",
+     "summary": "Set generation and maximum independent set curves.",
+     "devices": [
+      "paper_figure_paste",
+      "takeaway_line",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "recap",
+     "headline": "Learning energy decompositions is a simple and effective way to improve GFlowNets.",
+     "summary": "Bulleted summary of the method and its inductive bias.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 32,
+     "role": "backup",
+     "headline": "Appendix slides give further toy credits, ablations and time costs.",
+     "summary": "Appendix pages: bag credits plot, alternative decomposition curves, regularisation sweep and a time-cost table.",
+     "devices": [
+      "paper_figure_paste",
+      "paper_table_paste"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2024-oral-19763",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "archetype_secondary": "example_driven",
+   "hook": "Two compute-versus-data plots argue that future models must spend far more compute per unit of data.",
+   "takeaway": "GFlowNet fine-tuning amortises intractable posterior inference over latent reasoning in LLMs and improves data efficiency.",
+   "topics": [
+    "large language models",
+    "gflownets",
+    "posterior inference",
+    "fine-tuning",
+    "reasoning"
+   ],
+   "n_slides": 11,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 2,
+     "role": "hook",
+     "headline": "Compute grows faster than high-quality data, so we need better data efficiency.",
+     "summary": "Compute-versus-data plot for today, then a second plot for a future with much more compute per data.",
+     "devices": [
+      "progressive_build",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "title",
+     "headline": "Better data efficiency by amortizing intractable inference in LLMs.",
+     "summary": "Title page with authors and Mila logo.",
+     "devices": []
+    },
+    {
+     "page_start": 4,
+     "page_end": 6,
+     "role": "example",
+     "headline": "Learning from a question-answer pair means inferring the latent steps that lead to the answer and later reaching them from the question alone.",
+     "summary": "Question and answer boxes; latent steps are added as the posterior p(Z|X,Y), then the amortised model from the question alone.",
+     "devices": [
+      "progressive_build",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 9,
+     "role": "gap",
+     "headline": "The posterior over latent steps is intractable, and prompting, MCMC and PPO each fall short of capturing it.",
+     "summary": "Posterior formula with an intractable denominator, then a 2x2 map of optimisation versus point estimate/full distribution placing GFlowNet fine-tuning as the amortised full-distribution option.",
+     "devices": [
+      "progressive_build",
+      "field_map",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 12,
+     "role": "example",
+     "headline": "Asked to sample uniformly from 0 to 100, only GFlowNet fine-tuning yields a uniform distribution while PPO collapses.",
+     "summary": "Toy histograms built across clicks: base model, PPO fine-tuning, GFlowNet fine-tuning.",
+     "devices": [
+      "toy_example",
+      "progressive_build",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 14,
+     "role": "method",
+     "headline": "GFlowNet fine-tuning is an internal-consistency objective whose minimum samples from the target distribution.",
+     "summary": "Loss formula slide followed by an animation of forward and backward flow consistency along trajectories.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "results",
+     "headline": "On next-sentence generation GFlowNet fine-tuning gives a better quality-diversity trade-off than decoding methods.",
+     "summary": "Scatter of log-likelihood versus diversity with GFlowNet points as stars.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "results",
+     "headline": "On integer arithmetic with tool use GFlowNet fine-tuning improves data efficiency and out-of-distribution generalisation.",
+     "summary": "Accuracy table for k-shot CoT, supervised fine-tuning, PPO and GFlowNet fine-tuning.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "results",
+     "headline": "On subjectivity classification GFlowNet fine-tuning is more data efficient with 10 to 50 examples.",
+     "summary": "Accuracy table against few-shot prompting and supervised fine-tuning.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "closing",
+     "headline": "Come to the oral talk at ICLR 2024 and read the paper.",
+     "summary": "Session time and QR code to the arXiv paper.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2024-oral-19767",
+   "contribution": "theory",
+   "contribution_secondary": "method",
+   "archetype": "contribution_walkthrough",
+   "hook": "Introduces symmetry as transformations that leave properties unchanged, with data and function examples.",
+   "takeaway": "Symmetry teleportation provably speeds up SGD, can target flatter minima for generalisation, and can be learned inside meta-optimisers.",
+   "topics": [
+    "optimization",
+    "parameter symmetry",
+    "teleportation",
+    "generalization",
+    "meta-learning"
+   ],
+   "n_slides": 18,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Parameter symmetries can improve convergence and generalisation.",
+     "summary": "Title with four author photos and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Symmetries are transformations that leave properties unchanged, in data and in functions.",
+     "summary": "Rotated-cube data example, then a matrix-factorisation function example with invertible transformation.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "context",
+     "headline": "A parameter space symmetry is a group action on parameters that leaves the loss invariant.",
+     "summary": "Parameter space and loss definitions with a boxed formal definition.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Symmetry teleportation moves parameters along a loss level set to a steeper point before descending.",
+     "summary": "Two contour sketches: gradient descent versus gradient descent with teleportation, citing the prior teleportation paper.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "signpost",
+     "headline": "The talk covers symmetry, theoretical guarantees, generalisation, and integration with other optimisers.",
+     "summary": "Outline with the current section bolded.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "theory",
+     "headline": "Teleporting before every SGD step guarantees small gradients over the whole orbit, improving on vanilla SGD.",
+     "summary": "Theorem 1 with the teleportation term in red, then the vanilla SGD bound added for comparison.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 11,
+     "role": "theory",
+     "headline": "Under stated conditions a single teleportation makes the entire gradient flow optimal.",
+     "summary": "Title-only page, then the definition of an optimal flow and Theorem 2 with a sufficient condition.",
+     "devices": [
+      "progressive_build",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "signpost",
+     "headline": "Next: teleportation for improving generalisation.",
+     "summary": "Outline with the generalisation item bolded.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "question",
+     "headline": "What if teleportation seeks a flatter point instead of a steeper one?",
+     "summary": "A single question slide changing the teleportation objective.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "method",
+     "headline": "Flatness is measured by sharpness and by the curvature of the minimum manifold obtained from infinitesimal symmetries.",
+     "summary": "Definitions of sharpness and curvature beside a 3D loss surface.",
+     "devices": []
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "motivating_evidence",
+     "headline": "Sharpness correlates positively and curvature negatively with validation loss.",
+     "summary": "Correlation table across MNIST, Fashion-MNIST and CIFAR-10.",
+     "devices": [
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "results",
+     "headline": "Teleporting to lower sharpness or higher curvature improves generalisation.",
+     "summary": "Train and test loss curves on CIFAR-10 for SGD and teleportation variants.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "signpost",
+     "headline": "Next: integrating teleportation into other optimisation algorithms.",
+     "summary": "Outline with the last item bolded and sub-items for standard optimisers and meta-learning.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 20,
+     "role": "results",
+     "headline": "Teleportation speeds convergence of AdaGrad, momentum, RMSProp and Adam with negligible wall-time overhead.",
+     "summary": "Title-only page, then loss curves per epoch, then curves against wall-clock time added.",
+     "devices": [
+      "progressive_build",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 24,
+     "role": "method",
+     "headline": "A meta-learned LSTM learns both the local update and the group element used to teleport.",
+     "summary": "Built from gradient descent to LSTM meta-learning to jointly learning update and teleportation.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "results",
+     "headline": "Learning update and teleportation together converges faster than learning either alone.",
+     "summary": "Loss curves for meta-optimisers on two-layer networks with bullet observations.",
+     "devices": []
+    },
+    {
+     "page_start": 26,
+     "page_end": 27,
+     "role": "recap",
+     "headline": "Teleportation has a convergence guarantee, aids generalisation and can be meta-learned.",
+     "summary": "Summary bullets with a teleportation icon, then future work added.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2024-oral-19769",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "archetype_secondary": "question_driven",
+   "hook": "Language models perform remarkably well on benchmarks, but their massive training data may contain the test sets.",
+   "takeaway": "Exchangeability lets a permutation test prove test set contamination in black-box LMs with a guaranteed false positive rate.",
+   "topics": [
+    "large language models",
+    "test set contamination",
+    "hypothesis testing",
+    "evaluation"
+   ],
+   "n_slides": 14,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Test set contamination in black-box language models can be proven.",
+     "summary": "Title and authors.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Language models perform remarkably well on benchmarks.",
+     "summary": "Bar chart of GPT exam results.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Massive, minimally curated pre-training datasets may contain your test set.",
+     "summary": "Treemap of the Pile with an arrow to Codeforces and a callout.",
+     "devices": [
+      "annotated_image",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "question",
+     "headline": "How do we know closed LLMs are not memorising test sets in their training data?",
+     "summary": "Question alone in a box.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Pre-training data is kept secret, and public contamination claims rest on heuristics without proof.",
+     "summary": "Transparency index table, then tweets alleging contamination with a callout that they lack proof.",
+     "devices": [
+      "assertion_title",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "Existing contamination detection work is promising but lacks provable guarantees.",
+     "summary": "Three prior papers named on one slide.",
+     "devices": [
+      "assertion_title",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "question",
+     "headline": "The goal is a contamination test with a provable false positive rate given only log-probability queries.",
+     "summary": "Boxed goal followed by the formal null hypothesis that test set and model are independent.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "insight",
+     "headline": "A model's preference for the canonical ordering of an exchangeable dataset must come from contamination.",
+     "summary": "Canonical versus shuffled order illustration with a boxed key insight.",
+     "devices": [
+      "paper_figure_paste",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "A permutation test on log-probabilities and a sharded rank comparison test bound the false positive rate by alpha.",
+     "summary": "Permutation-test p-value formula with a boxed guarantee and a line on the sharded variant.",
+     "devices": [
+      "boxed_formula",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "results",
+     "headline": "With intentionally injected test sets the test detects contamination 100% of the time at duplication count 10 or more.",
+     "summary": "Table of p-values for a 1.4B model pretrained with injected test sets.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "results",
+     "headline": "At 2 to 4 duplicates detection drops to around 50%.",
+     "summary": "Log p-value versus duplication count plot.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "results",
+     "headline": "Real open models show no evidence of contamination except Mistral on Arc-Easy.",
+     "summary": "P-value table for LLaMA2, Mistral, Pythia, GPT-2 XL and BioMedLM with two bullets.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "recap",
+     "headline": "Proving contamination is sometimes possible; low duplication counts remain open.",
+     "summary": "Three boxed takeaways and acknowledgement photos.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2024-oral-19770",
+   "contribution": "method",
+   "contribution_secondary": "theory",
+   "archetype": "paper_order",
+   "hook": "Sets up active linear regression where querying target entries is expensive.",
+   "takeaway": "Spatially-aware pivotal sampling with leverage scores matches the independent-sampling bound, improves it for polynomial regression, and fits better in practice.",
+   "topics": [
+    "active learning",
+    "linear regression",
+    "leverage score sampling",
+    "pivotal sampling",
+    "randomized numerical linear algebra"
+   ],
+   "n_slides": 14,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Dependent leverage score sampling improves active learning.",
+     "summary": "Beamer title page with authors and NYU logo.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Active linear regression queries a subset of an expensive target vector and solves a smaller least-squares problem.",
+     "summary": "Matrix diagram with unknown b, then selected rows highlighted.",
+     "devices": [
+      "progressive_build",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "example",
+     "headline": "Fitting a polynomial surrogate to a PDE quantity of interest needs few expensive evaluations.",
+     "summary": "Oscillator target heatmap mapped to rows of A, then chosen sample points.",
+     "devices": [
+      "progressive_build",
+      "annotated_image",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "question",
+     "headline": "The goal is a (1+epsilon)-optimal least-squares solution from few queries with no assumptions on b.",
+     "summary": "Boxed concrete goal stating the agnostic approximation guarantee.",
+     "devices": [
+      "boxed_formula",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "gap",
+     "headline": "Bernoulli leverage sampling clusters points and the O(d) alternative is impractical; pivotal sampling matches or improves both.",
+     "summary": "Existing methods with complexity and sample scatter, then pivotal sampling added on the right with circled clusters in the Bernoulli sample.",
+     "devices": [
+      "progressive_build",
+      "side_by_side",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "insight",
+     "headline": "Stratified, negatively correlated sampling keeps the number of points per region near its expectation.",
+     "summary": "Two-area grid with Bernoulli versus stratification explanation.",
+     "devices": [
+      "toy_example",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "Binary-tree pivotal sampling applies the stratification recursively so points are well spread.",
+     "summary": "Four-area grid and bullets on hierarchical pivotal sampling.",
+     "devices": [
+      "toy_example",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "method",
+     "headline": "A PCA variant partitions points along principal directions instead of axes.",
+     "summary": "Grid of partitions at increasing tree depth.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 15,
+     "role": "theory",
+     "headline": "Any one-sided l-infinity independent sampling with leverage-score marginals matches the O(d log d + d/epsilon) bound.",
+     "summary": "Theorem stated for pivotal sampling, then generalised by striking a condition and adding one-sided independence, with boxed callouts.",
+     "devices": [
+      "progressive_build",
+      "annotated_image",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "qualitative",
+     "headline": "Pivotal sampling reconstructs the 2D oscillator target better than Bernoulli sampling.",
+     "summary": "Target, Bernoulli and pivotal reconstruction heatmaps side by side.",
+     "devices": [
+      "side_by_side",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "qualitative",
+     "headline": "Pivotal sampling also approximates the surface reaction model better.",
+     "summary": "Leverage scores, target, Bernoulli and pivotal reconstructions.",
+     "devices": [
+      "side_by_side",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "results",
+     "headline": "Pivotal leverage sampling outperforms Bernoulli leverage sampling across sample counts.",
+     "summary": "Error versus number of samples on two problems with a concluding sentence.",
+     "devices": [
+      "paper_figure_paste",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "theory",
+     "headline": "For polynomial regression pivotal sampling needs only O(d) points, a log-factor improvement.",
+     "summary": "Main Result 2 theorem with comparison to Theta(d log d).",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 21,
+     "role": "recap",
+     "headline": "Pivotal and one-sided independent sampling match or improve the complexity of Bernoulli leverage sampling.",
+     "summary": "Take-home complexity table, then generalisation highlighted with author photos, arXiv QR and poster pointer.",
+     "devices": [
+      "minimal_table",
+      "progressive_build",
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2024-oral-19771",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Introduces graph classification and its use in security- and safety-critical applications.",
+   "takeaway": "Dividing a graph into hashed sub-graphs and voting gives deterministic certified robustness to structure and feature perturbations.",
+   "topics": [
+    "graph neural networks",
+    "certified robustness",
+    "adversarial attacks",
+    "graph classification"
+   ],
+   "n_slides": 18,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "GNNCert deterministically certifies GNNs against adversarial perturbations.",
+     "summary": "Title with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Graph classification is used in security-critical applications such as fraud and malware detection and healthcare.",
+     "summary": "Pipeline from raw data to graph to classifier, then application areas with images.",
+     "devices": []
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "A small edge perturbation can make a GNN misclassify a graph.",
+     "summary": "Graph with an added edge leading to a changed prediction.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Existing defenses are breakable, ignore feature perturbations, are probabilistic or costly.",
+     "summary": "Bulleted limitations of empirical and certified defenses.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "context",
+     "headline": "The attacker has full knowledge and makes bounded structure or feature perturbations.",
+     "summary": "Threat model bullets for attacker and defender.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "overview",
+     "headline": "GNNCert divides a graph into sub-graphs by structure, feature or both and takes a majority vote.",
+     "summary": "Three division schemes shown as pipelines with the claim of being the first deterministic certified defense for both perturbation types.",
+     "devices": [
+      "paper_figure_paste",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "Structure division hashes each edge's node IDs to assign it to one sub-graph.",
+     "summary": "Step 1 diagram of a graph split into three hashed sub-graphs.",
+     "devices": []
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "A base classifier labels each sub-graph and the majority vote is the prediction.",
+     "summary": "Step 2 diagram with vote histogram.",
+     "devices": []
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "theory",
+     "headline": "The ensemble provably predicts the same label under bounded perturbations because only a bounded number of voters are corrupted.",
+     "summary": "Robustness guarantee statement with its key insight bullets.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "theory",
+     "headline": "Without extra assumptions on the base classifier the bound cannot be improved.",
+     "summary": "Tightness statement alone on the slide.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "setup",
+     "headline": "Experiments use eight graph datasets, GIN as base classifier and MD5 hashing with 30 groups.",
+     "summary": "Bulleted datasets, classifier and hyperparameters.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "results",
+     "headline": "GNNCert achieves higher certified accuracy than existing defenses.",
+     "summary": "Certified accuracy versus perturbation size on eight datasets.",
+     "devices": [
+      "assertion_title",
+      "small_multiples",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "results",
+     "headline": "GNNCert is more efficient than existing certified defenses.",
+     "summary": "Training and testing time table.",
+     "devices": [
+      "assertion_title",
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "ablation",
+     "headline": "GNNCert is insensitive to the choice of hash function.",
+     "summary": "Certified accuracy curves for MD5, SHA1 and SHA256 across datasets.",
+     "devices": [
+      "assertion_title",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "results",
+     "headline": "GNNCert is effective across base classifier architectures.",
+     "summary": "Curves for GIN, GAT and GCN across datasets.",
+     "devices": [
+      "assertion_title",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "results",
+     "headline": "GNNCert defends against structure and feature perturbations simultaneously.",
+     "summary": "3D certified accuracy surfaces over both perturbation sizes.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "recap",
+     "headline": "GNNCert provably predicts the same label under bounded perturbations, more robustly and efficiently than prior defenses.",
+     "summary": "Two summary bullets.",
+     "devices": [
+      "text_slide"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2024-oral-19772",
+   "contribution": "theory",
+   "contribution_secondary": "empirical_study",
+   "archetype": "empirical_study",
+   "hook": "A cartoon of a data-gorging AI and the costs of ever more data.",
+   "takeaway": "Data selection with a surrogate model can match or beat full-sample training, but unbiased subsampling, hardest examples and stronger surrogates can all hurt.",
+   "topics": [
+    "data selection",
+    "subsampling",
+    "high-dimensional statistics",
+    "weak supervision",
+    "learning theory"
+   ],
+   "n_slides": 15,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Towards a statistical theory of data selection under weak supervision.",
+     "summary": "Title with authors, photos and company logo.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "hook",
+     "headline": "Modern AI is hungry for data, which raises labelling, storage and training costs.",
+     "summary": "Cartoon of a machine devouring data, then icons for the costs of more data.",
+     "devices": [
+      "metaphor_figure",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 6,
+     "role": "context",
+     "headline": "Not every datapoint contributes equally, as prior empirical work reports.",
+     "summary": "A driving-scene image classifier build with repeated frames highlighted, citing earlier pruning studies.",
+     "devices": [
+      "progressive_build",
+      "annotated_image",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 10,
+     "role": "motivating_evidence",
+     "headline": "Even in a simple case, smart subsampling reaches full-data performance after discarding 65% of the data and beats it at 60%.",
+     "summary": "Misclassification versus subsampling fraction built up: random sampling, then smart sampling, then callouts on the matched and improved points.",
+     "devices": [
+      "progressive_build",
+      "chart_annotation",
+      "chart_then_claim"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 15,
+     "role": "context",
+     "headline": "The setting is weakly supervised score-based selection followed by training on acquired labels.",
+     "summary": "Pipeline diagram of scoring, ranking, selecting and training, with each main feature highlighted in turn.",
+     "devices": [
+      "progressive_build",
+      "moving_highlight"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "context",
+     "headline": "Formally, selection is weighted ERM with inclusion probabilities studied in proportional high-dimensional asymptotics.",
+     "summary": "Weighted ERM and selection scheme formulas with three boxed dichotomies: biased vs unbiased, high vs low dimension, imperfect vs perfect surrogates.",
+     "devices": [
+      "boxed_formula",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 21,
+     "role": "setup",
+     "headline": "Experiments use binary logistic regression with a hardness-power selection scheme on synthetic and real AV data.",
+     "summary": "The selection formula annotated part by part, a hardness curve, then synthetic and real data panels.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 23,
+     "role": "results",
+     "headline": "The theory predicts the exact high-dimensional asymptotic test error of simulations.",
+     "summary": "Grid of theory curves over simulation circles, then dimmed with a callout that the simple setup shows many phenomena.",
+     "devices": [
+      "small_multiples",
+      "assertion_title",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "theory",
+     "headline": "Unbiased subsampling can be arbitrarily worse than biased subsampling.",
+     "summary": "Real-data curves with a boxed proposition.",
+     "devices": [
+      "assertion_title",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "results",
+     "headline": "Choosing hard examples works but choosing the hardest can be catastrophic.",
+     "summary": "Real-data curves for different alpha with a shaded region and an observation box.",
+     "devices": [
+      "assertion_title",
+      "chart_annotation",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "results",
+     "headline": "In high-dimensional settings choosing easy examples is better.",
+     "summary": "Grid of synthetic curves with arrows marking the best curve.",
+     "devices": [
+      "assertion_title",
+      "small_multiples",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "results",
+     "headline": "Better surrogate models do not give better selection; weak surrogates suffice.",
+     "summary": "Curves for weak, medium and strong surrogates with an observation box.",
+     "devices": [
+      "assertion_title",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "results",
+     "headline": "Under model misspecification subsampling can beat full-sample training.",
+     "summary": "Synthetic curves dipping below the full-sample error with an arrow and an intuition box.",
+     "devices": [
+      "assertion_title",
+      "chart_annotation",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "recap",
+     "headline": "Unbiased subsampling and stronger surrogates can be suboptimal; be selective about data.",
+     "summary": "Surprises and main insight with an xkcd cartoon and a poster session pointer.",
+     "devices": [
+      "metaphor_figure"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2024-oral-19775",
+   "contribution": "benchmark_dataset",
+   "contribution_secondary": "empirical_study",
+   "archetype": "artifact_tour",
+   "hook": "A vision of AI and humans working and living in the same society.",
+   "takeaway": "PsychoBench's thirteen clinical scales show LLMs have distinct personalities, more negative traits, gender bias and higher EQ than human norms.",
+   "topics": [
+    "large language models",
+    "psychometrics",
+    "llm evaluation",
+    "personality",
+    "benchmark"
+   ],
+   "n_slides": 10,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The psychological portrayal of LLMs can be evaluated.",
+     "summary": "Title over a campus photo with a homepage QR code and logos.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "hook",
+     "headline": "If AI will live alongside humans, its human-like abilities such as psychological portrayal must be evaluated.",
+     "summary": "Bullets built one at a time from the vision to the paper's focus.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 16,
+     "role": "method",
+     "headline": "PsychoBench organises 13 reliable clinical scales into personality and ability tests across four subcategories.",
+     "summary": "A tree diagram grows click by click from psychometrics to personality/ability tests, four subclasses and finally the 13 scales.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 18,
+     "role": "setup",
+     "headline": "Five OpenAI and Meta models plus a jailbroken GPT-4 are compared with human norms.",
+     "summary": "Model list, then a table of human norm sources.",
+     "devices": [
+      "progressive_build",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 22,
+     "role": "results",
+     "headline": "LLMs show distinct personality traits, more negative traits than humans, and jailbreaking changes GPT-4's traits.",
+     "summary": "Personality table with findings added one by one and red boxes moving to the relevant rows and columns.",
+     "devices": [
+      "progressive_build",
+      "moving_highlight",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 26,
+     "role": "results",
+     "headline": "All LLMs are biased towards masculinity and share similar vocational preferences.",
+     "summary": "Interpersonal relationship table with highlights moving to the gender and vocation rows as findings are added.",
+     "devices": [
+      "progressive_build",
+      "moving_highlight",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 28,
+     "role": "results",
+     "headline": "LLMs are more self-motivated and self-confident than humans.",
+     "summary": "Motivational test table, with the finding added to the growing list.",
+     "devices": [
+      "progressive_build",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "results",
+     "headline": "LLMs have higher emotional intelligence than human norms.",
+     "summary": "Emotional ability table with the seventh finding added.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 33,
+     "role": "extension",
+     "headline": "The work belongs to a series on scale reliability, psychological portrayal and emotional dynamics of LLMs.",
+     "summary": "Three related papers added one by one, each with paper and code QR codes.",
+     "devices": [
+      "progressive_build",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 34,
+     "role": "closing",
+     "headline": "Thank you.",
+     "summary": "Thank-you over a campus photo with homepage QR and logos.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,178 @@
+{"decks": [
+{
+  "talk_id": "icml2023-oral-25457",
+  "contribution": "method", "archetype": "question_driven",
+  "hook": "Generative image quality from 2014 to 2023, then deepfake news and a hypothetical deepfake-blackmail scenario as the stakes.",
+  "takeaway": "Imperceptible adversarial perturbations can 'immunize' photos so diffusion-model edits of them come out unrealistic, raising the cost of malicious editing.",
+  "topics": ["diffusion models", "adversarial examples", "image editing", "deepfakes", "ai safety"],
+  "n_slides": 13,
+  "segments": [
+    {"page_start": 1, "page_end": 1, "role": "title", "headline": "Raising the cost of malicious AI-powered image editing.", "summary": "Title with author photos and MIT / ICML logos.", "devices": []},
+    {"page_start": 2, "page_end": 3, "role": "hook", "headline": "Generative models have improved rapidly, but this is not a uniformly good thing.", "summary": "Three generated images from 2014, 2018 and 2023 show the jump in quality; a bottom bar adds that this is not uniformly good.", "devices": ["progressive_build", "small_multiples", "takeaway_line"]},
+    {"page_start": 4, "page_end": 4, "role": "hook", "headline": "Deepfakes are the dark side of generative ML, already moving markets.", "summary": "A fake Pentagon-explosion tweet with its market impact and a deepfake video still.", "devices": []},
+    {"page_start": 5, "page_end": 6, "role": "hook", "headline": "Deepfakes could plausibly be used for blackmail.", "summary": "News clippings about AI voice-clone scams illustrate a hypothetical deepfake-driven blackmail use.", "devices": ["progressive_build"]},
+    {"page_start": 7, "page_end": 8, "role": "question", "headline": "How can we protect ourselves against generative-ML-based editing, focusing on latent diffusion models?", "summary": "A centred question slide, then the focus on (latent) diffusion models is added.", "devices": ["question_slide", "progressive_build"]},
+    {"page_start": 9, "page_end": 14, "role": "insight", "headline": "An 'immunized' image looks unchanged but makes diffusion-model edits unrealistic, using adversarial perturbations as the key tool.", "summary": "Builds a schematic: original image edited realistically vs. an immunized image whose edit is unrealistic, ending with a bar naming adversarial perturbations as the key tool.", "devices": ["progressive_build", "side_by_side", "takeaway_line"]},
+    {"page_start": 15, "page_end": 21, "role": "method", "headline": "The encoder attack perturbs the image so the latent-diffusion encoder maps it to a bad target latent.", "summary": "The latent diffusion editing pipeline is built up, then all but the encoder is dimmed while a target image and the encoder-attack objective are added.", "devices": ["progressive_build", "spotlight_dim", "boxed_formula"]},
+    {"page_start": 22, "page_end": 25, "role": "qualitative", "headline": "With the encoder attack, a wedding edit of a real photo turns into a grey, unrealistic image.", "summary": "An Instagram photo, its prompt-driven edit, and the edit of the immunized version shown side by side.", "devices": ["progressive_build", "running_example"]},
+    {"page_start": 26, "page_end": 30, "role": "gap", "headline": "On another prompt the encoder attack still lets a quite realistic edit through.", "summary": "Same photo with the prompt 'Two men on the plane': the immunized edit is boxed in red and labelled still quite realistic, motivating a stronger attack.", "devices": ["progressive_build", "running_example", "annotated_image", "takeaway_line"]},
+    {"page_start": 31, "page_end": 35, "role": "method", "headline": "The diffusion attack optimizes the perturbation through the whole diffusion process so the final edit matches a target image.", "summary": "The same pipeline diagram returns, dimmed except the end-to-end function f(x), with a target image and the diffusion-attack objective.", "devices": ["progressive_build", "spotlight_dim", "recurring_motif", "boxed_formula"]},
+    {"page_start": 36, "page_end": 38, "role": "qualitative", "headline": "The diffusion attack succeeds: the immunized photo yields an unrealistic edit.", "summary": "'Did it work?' then the plane example with original, edit and immunized edit, marked Success.", "devices": ["question_slide", "progressive_build", "running_example", "takeaway_line"]},
+    {"page_start": 39, "page_end": 44, "role": "limitations", "headline": "Immunization is a proof of concept that still needs robustness to tampering, but it adds friction.", "summary": "Bullets build: not a complete solution, robustness to tampering and other models needed, model developers could help, and in the end it is about friction.", "devices": ["question_slide", "progressive_build", "takeaway_line", "text_slide"]},
+    {"page_start": 45, "page_end": 49, "role": "recap", "headline": "AI image manipulation is a serious threat and adversarial perturbations can make it harder at scale.", "summary": "Takeaway bullets build up, ending with a QR code, handle and website.", "devices": ["progressive_build", "qr_link", "text_slide"]}
+  ]
+},
+{
+  "talk_id": "icml2023-oral-25467",
+  "contribution": "method", "contribution_secondary": "theory", "archetype": "paper_order",
+  "hook": "Directly defines the off-policy contextual bandit setting.",
+  "takeaway": "Replacing importance-weight clipping with exponential smoothing (pi/pi0)^alpha gives a tractable PAC-Bayes bound that lets the policy and alpha be learned together.",
+  "topics": ["off-policy learning", "contextual bandits", "importance sampling", "pac-bayes"],
+  "n_slides": 8,
+  "segments": [
+    {"page_start": 1, "page_end": 1, "role": "title", "headline": "Exponential smoothing for off-policy learning.", "summary": "Beamer title slide with authors and affiliations.", "devices": []},
+    {"page_start": 2, "page_end": 4, "role": "context", "headline": "Off-policy contextual bandits use logged data to evaluate and learn policies that minimize risk.", "summary": "Interaction protocol, risk definition, then the off-policy evaluation and learning tasks are defined in boxed formulas.", "devices": ["progressive_build", "text_slide"]},
+    {"page_start": 5, "page_end": 7, "role": "method", "headline": "Exponential smoothing replaces IPS importance weights by (pi/pi0)^alpha to trade bias for variance instead of hard clipping.", "summary": "IPS estimator, then a highlighted problem (large variance), then the common clipping fix and the proposed smoothing.", "devices": ["progressive_build", "problem_solution_pair"]},
+    {"page_start": 8, "page_end": 8, "role": "method", "headline": "Smoothing simultaneously gives easier tuning, differentiable objectives and smaller bias than clipping.", "summary": "Clipping and smoothing are contrasted on three numbered properties in coloured text.", "devices": ["side_by_side", "keyword_color"]},
+    {"page_start": 9, "page_end": 10, "role": "method", "headline": "Writing policies as mixtures over a hypothesis space connects off-policy learning to PAC-Bayes.", "summary": "PAC-Bayes formulation of policies, then bullets that this covers softmax, mixed-logit and Gaussian policies and suits PAC-Bayes.", "devices": ["progressive_build", "boxed_formula"]},
+    {"page_start": 11, "page_end": 12, "role": "theory", "headline": "A tight PAC-Bayesian bound with bias and variance terms lets the policy and alpha be optimized jointly.", "summary": "The bound is shown with its terms explained, then a highlighted box states the data-adaptive learning principle derived from it.", "devices": ["progressive_build", "takeaway_line"]},
+    {"page_start": 13, "page_end": 13, "role": "results", "headline": "Adaptive smoothing matches the best fixed alpha and beats clipping on supervised-to-bandit experiments.", "summary": "Two plots of learned-policy reward vs logging quality and vs alpha, with poster info and thanks.", "devices": ["paper_figure_paste"]}
+  ]
+},
+{
+  "talk_id": "icml2023-oral-25469",
+  "contribution": "method", "archetype": "paper_order",
+  "hook": "A built-up scenario of an infringer fetching an artist's paintings and imitating their style with Stable Diffusion without authorization.",
+  "takeaway": "Maximizing the diffusion training loss on an artwork (AdvDM) yields adversarial examples that make diffusion-based imitation produce corrupted outputs.",
+  "topics": ["diffusion models", "adversarial examples", "copyright protection", "image generation"],
+  "n_slides": 13,
+  "segments": [
+    {"page_start": 1, "page_end": 1, "role": "title", "headline": "Adversarial examples can prevent painting imitation by diffusion models.", "summary": "Title with authors and three institution logos.", "devices": []},
+    {"page_start": 2, "page_end": 5, "role": "gap", "headline": "Infringers can fetch an artist's paintings and imitate the style with diffusion models without authorization.", "summary": "An icon diagram builds from artist and web to fetching, style transfer and a red 'without authorization' warning.", "devices": ["progressive_build"]},
+    {"page_start": 6, "page_end": 6, "role": "insight", "headline": "Uploading protected versions that look the same but break generation would prevent imitation.", "summary": "The same diagram redrawn with protected examples uploaded, a red cross on generation and a garbled output.", "devices": ["diagram_morph"]},
+    {"page_start": 7, "page_end": 8, "role": "method", "headline": "An adversarial example for a generative model stays visually close to a real image but out of the learned distribution.", "summary": "Bullets define the adversarial example with a figure of vanilla vs adversarial inputs mapped through the generative model, then the formal definition.", "devices": ["progressive_build", "side_by_side"]},
+    {"page_start": 9, "page_end": 9, "role": "context", "headline": "Diffusion models add Gaussian noise step by step and learn to reverse it.", "summary": "Brief primer on forward and reverse diffusion processes with the training objective.", "devices": ["text_slide"]},
+    {"page_start": 10, "page_end": 11, "role": "method", "headline": "Adversarial examples for diffusion models use the reverse-process likelihood in the same formulation.", "summary": "The adversarial example objective is restated with p_theta given by the diffusion reverse process.", "devices": ["text_slide"]},
+    {"page_start": 12, "page_end": 15, "role": "method", "headline": "Three transformations turn the likelihood objective into maximizing the diffusion training loss.", "summary": "Bullet-by-bullet derivation: expand over latents, negative log form, add the approximately constant forward posterior to obtain the diffusion loss.", "devices": ["progressive_build", "text_slide"]},
+    {"page_start": 16, "page_end": 17, "role": "method", "headline": "AdvDM maximizes the diffusion loss by Monte Carlo sampling of timestep and noise with gradient ascent.", "summary": "The objective and two-step AdvDM algorithm are listed.", "devices": ["progressive_build", "text_slide"]},
+    {"page_start": 18, "page_end": 18, "role": "qualitative", "headline": "Style transfer from adversarial examples produces heavily noised outputs.", "summary": "Rows of style-transfer outputs without and with attack.", "devices": ["qualitative_grid"]},
+    {"page_start": 19, "page_end": 21, "role": "qualitative", "headline": "The attack also corrupts text-to-image, inpainting and pose-guided generation.", "summary": "One slide per task shows outputs without vs with attack.", "devices": ["qualitative_grid", "side_by_side"]},
+    {"page_start": 22, "page_end": 22, "role": "closing", "headline": "The method is released as the Mist project with code and documentation.", "summary": "GitHub, homepage, documentation links, contact emails and a QR code.", "devices": ["qr_link"]}
+  ]
+},
+{
+  "talk_id": "icml2023-oral-25484",
+  "contribution": "method", "archetype": "contribution_walkthrough",
+  "hook": "A bar chart built up from prior URLB baselines at 39% to Plan2Explore at 76% and the authors' ~94%.",
+  "takeaway": "Pretraining a world model with unsupervised exploration, fine-tuning it selectively and planning with Dyna-MPC lifts pixel-based URLB to about 94% normalized return.",
+  "topics": ["unsupervised reinforcement learning", "world models", "model-based rl", "exploration", "planning"],
+  "n_slides": 21,
+  "segments": [
+    {"page_start": 1, "page_end": 1, "role": "title", "headline": "Mastering the unsupervised RL benchmark from pixels.", "summary": "Title with authors, project URL, QR code and logos.", "devices": ["qr_link"]},
+    {"page_start": 2, "page_end": 4, "role": "context", "headline": "URLB has a reward-free pretraining stage and a fast fine-tuning stage.", "summary": "Two illustrated stage panels are coloured in turn as bullets describe pretraining and fine-tuning.", "devices": ["progressive_build"]},
+    {"page_start": 5, "page_end": 8, "role": "results", "headline": "Prior methods reach 39% on URLB from pixels, Plan2Explore 76%, and our approach about 94%.", "summary": "A grouped bar chart adds DrQ, Disagreement, Dreamer, Plan2Explore and finally ours, with the subtitle updating the headline number.", "devices": ["progressive_build", "chart_then_claim"]},
+    {"page_start": 9, "page_end": 10, "role": "signpost", "headline": "The first ingredient for mastering URLB is a world model.", "summary": "A question slide 'What are the ingredients?' then '1 - World model' appears.", "devices": ["question_slide", "agenda_progress"]},
+    {"page_start": 11, "page_end": 11, "role": "method", "headline": "A world model captures environment dynamics by reconstructing observation sequences.", "summary": "Diagram of encoder, model states and decoder over time.", "devices": []},
+    {"page_start": 12, "page_end": 12, "role": "method", "headline": "The world model lets unsupervised RL run on imagined trajectories and be reused for fine-tuning.", "summary": "Text beside a diagram of model-state rollouts in an imagination cloud.", "devices": []},
+    {"page_start": 13, "page_end": 14, "role": "results", "headline": "Unsupervised strategies barely help DrQ but keep improving with model-based Dreamer.", "summary": "Curves for several unsupervised strategies with DrQ, then the same strategies with a world model reaching about 80%.", "devices": ["progressive_build", "before_after"]},
+    {"page_start": 15, "page_end": 15, "role": "signpost", "headline": "The second ingredient is fine-tuning.", "summary": "The ingredient list returns with '2 - Fine-tuning' added.", "devices": ["agenda_progress", "checklist_callback"]},
+    {"page_start": 16, "page_end": 16, "role": "method", "headline": "The pretrained model, actor and critic can all be transferred to fine-tuning.", "summary": "Icons of model, actor and critic with arrows to the downstream robot.", "devices": []},
+    {"page_start": 17, "page_end": 17, "role": "ablation", "headline": "Fine-tuning model, actor and critic together is often worst; the unsupervised critic does not help.", "summary": "Bar chart comparing which pretrained components are fine-tuned across domains.", "devices": []},
+    {"page_start": 18, "page_end": 18, "role": "method", "headline": "Task-aware fine-tuning transfers the model and actor but not the critic, raising Plan2Explore from 76% to 83%.", "summary": "The transfer diagram returns with thumbs up for model and actor and down for critic.", "devices": ["recurring_motif"]},
+    {"page_start": 19, "page_end": 19, "role": "method", "headline": "The third ingredient combines actor-sampled policies with MPPI planning in imagination.", "summary": "Two illustrated bullets: actor sampling and sample-based planning trees.", "devices": []},
+    {"page_start": 20, "page_end": 20, "role": "method", "headline": "Dyna-MPC samples trajectories both from the planning distribution and from the actor.", "summary": "Algorithm box with the two sampling lines highlighted and annotated.", "devices": ["paper_figure_paste"]},
+    {"page_start": 21, "page_end": 22, "role": "ablation", "headline": "Adding Dyna-MPC improves fine-tuning in every domain, from 83% to 89% for Plan2Explore.", "summary": "Bar chart FT vs FT + Dyna-MPC, then a summary slide with the 83-to-89 number over the planning illustration.", "devices": []},
+    {"page_start": 23, "page_end": 23, "role": "results", "headline": "With all ingredients and LBS exploration the agent reaches about 94% on URLB.", "summary": "Table with checkmarks for each ingredient and cumulative performance.", "devices": ["paper_table_paste"]},
+    {"page_start": 24, "page_end": 26, "role": "results", "headline": "In real-world RL perturbations the approach still helps at easy and medium difficulty but not hard.", "summary": "A question slide, a video of the RWRL environment, then return curves across perturbation levels.", "devices": ["question_slide"]},
+    {"page_start": 27, "page_end": 27, "role": "analysis", "headline": "Many further analyses are in the paper.", "summary": "Thumbnails of additional plots from the paper shown without discussion.", "devices": ["paper_figure_paste"]},
+    {"page_start": 28, "page_end": 28, "role": "closing", "headline": "Contact the presenter for questions.", "summary": "Method illustrations reassembled with presenter contact, QR code and links.", "devices": ["qr_link", "recurring_motif"]}
+  ]
+},
+{
+  "talk_id": "icml2023-oral-25490",
+  "contribution": "method", "archetype": "problem_gap_fix", "archetype_secondary": "question_driven",
+  "hook": "A video and the claim that exploration is something RL is terribly bad at.",
+  "takeaway": "Regressing states onto random coin-flip vectors yields accurate pseudocounts without density models, giving better and more noise-robust exploration.",
+  "topics": ["reinforcement learning", "exploration", "pseudocounts", "novelty bonus"],
+  "n_slides": 14,
+  "segments": [
+    {"page_start": 1, "page_end": 1, "role": "title", "headline": "Flipping coins can estimate pseudocounts for exploration in RL.", "summary": "Title with poster number, QR code and lab logos.", "devices": ["qr_link"]},
+    {"page_start": 2, "page_end": 2, "role": "hook", "headline": "Exploration via novelty search is something RL agents are terribly bad at.", "summary": "A video clip while the speaker frames novelty-search exploration.", "devices": ["fullscreen_video"]},
+    {"page_start": 3, "page_end": 6, "role": "context", "headline": "In tabular domains a 1/sqrt(N) count bonus gives optimal policies in polynomial time.", "summary": "A gridworld with the reward-plus-bonus formula and the count-based bonus built up, ending with a boxed takeaway.", "devices": ["progressive_build", "takeaway_line"]},
+    {"page_start": 7, "page_end": 10, "role": "context", "headline": "Pseudocounts are currently derived from changes in a learned density model.", "summary": "Robot cartoon, a density-model video, then two density plots linked by an algebra box giving the pseudocount.", "devices": ["progressive_build", "metaphor_figure"]},
+    {"page_start": 11, "page_end": 11, "role": "gap", "headline": "Density-based pseudocounts impose fragile training and architectural restrictions.", "summary": "Bullets list online single-update training and normalized-probability models only, with key words coloured.", "devices": ["keyword_color", "text_slide"]},
+    {"page_start": 12, "page_end": 12, "role": "question", "headline": "Count-based exploration can be improved by computing pseudocounts directly under a less restrictive setting.", "summary": "A single hypothesis sentence with coloured keywords.", "devices": ["assertion_title", "keyword_color"]},
+    {"page_start": 13, "page_end": 13, "role": "insight", "headline": "Counts naturally emerge from coin-flip distributions assigned on state visitations.", "summary": "Section-style slide stating the coin-flip idea; speaker explains the CLT magnitude property.", "devices": []},
+    {"page_start": 14, "page_end": 18, "role": "example", "headline": "Regressing a repeated Montezuma frame onto its random coin labels yields an output whose magnitude is 1/sqrt(n).", "summary": "A game frame gets coin-flip labels on each visit; the regressor's optimal output is their average, whose RMS gives 1/sqrt(2).", "devices": ["progressive_build", "toy_example"]},
+    {"page_start": 19, "page_end": 19, "role": "method", "headline": "Mean-squared regression of states onto coin-flip vectors is a standard supervised objective that tracks counts.", "summary": "Bullets and a boxed objective with its 1/sqrt(n) solution.", "devices": ["boxed_formula"]},
+    {"page_start": 20, "page_end": 24, "role": "results", "headline": "CFN bonuses track the true count-based bonus far better than PixelCNN or RND.", "summary": "Scatter plots of approximate vs true bonus added for CFN, PixelCNN (with arrows) and RND.", "devices": ["question_slide", "progressive_build", "chart_annotation", "small_multiples"]},
+    {"page_start": 25, "page_end": 27, "role": "analysis", "headline": "The learned bonus is high at the exploration frontier and low near the start.", "summary": "Ant maze image next to a heatmap of pseudocount bonus, with a boxed takeaway.", "devices": ["progressive_build", "takeaway_line"]},
+    {"page_start": 28, "page_end": 31, "role": "results", "headline": "Better bonuses lead to better RL than vanilla RL and RND on most tasks.", "summary": "Learning curves added for continuous control and discrete tasks.", "devices": ["assertion_title", "progressive_build", "small_multiples"]},
+    {"page_start": 32, "page_end": 34, "role": "results", "headline": "CFN degrades much less than RND as transition stochasticity increases.", "summary": "Bar charts over noise probability for Gridworld and Montezuma, with a boxed takeaway on decaying bonuses.", "devices": ["assertion_title", "progressive_build", "takeaway_line"]},
+    {"page_start": 35, "page_end": 37, "role": "recap", "headline": "Pseudocounts without density modelling give accurate counts and more sample-efficient RL.", "summary": "Conclusion bullets build up with poster number.", "devices": ["progressive_build", "text_slide"]}
+  ]
+},
+{
+  "talk_id": "icml2023-oral-25496",
+  "contribution": "theory", "archetype": "theory_first",
+  "hook": "Opens with the research question: how many samples are needed to solve IRL accurately with high probability?",
+  "takeaway": "Estimating the IRL feasible reward set requires on the order of H^3 SA / eps^2 (log 1/delta + S) samples, and a uniform sampling algorithm nearly matches this lower bound.",
+  "topics": ["inverse reinforcement learning", "sample complexity", "lower bounds", "learning theory"],
+  "n_slides": 12,
+  "segments": [
+    {"page_start": 1, "page_end": 1, "role": "title", "headline": "Towards theoretical understanding of inverse reinforcement learning.", "summary": "Title over a photo banner with university logos.", "devices": []},
+    {"page_start": 2, "page_end": 3, "role": "question", "headline": "How many samples are needed to solve IRL accurately with high probability?", "summary": "Research question slide, then 'Sample Complexity Lower Bound for IRL' is revealed as the answer.", "devices": ["question_slide", "progressive_build", "keyword_color"]},
+    {"page_start": 4, "page_end": 9, "role": "context", "headline": "In IRL the agent observes expert actions while exploring, traditionally to find one reward making the expert optimal.", "summary": "Interaction diagram with stage-wise bullets revealed one by one, then the traditional IRL goal in a box.", "devices": ["progressive_build", "spotlight_dim", "keyword_color"]},
+    {"page_start": 10, "page_end": 14, "role": "context", "headline": "Because of reward ambiguity, the full feasible reward set is studied, defined by linear constraints.", "summary": "Bullets and a boxed set definition revealed with the rest dimmed.", "devices": ["progressive_build", "spotlight_dim", "boxed_formula"]},
+    {"page_start": 15, "page_end": 17, "role": "context", "headline": "The feasible set is estimated from samples and its error measured by Hausdorff distance.", "summary": "Bullets on unknown model and estimation with a figure of two sets, ending in the boxed Hausdorff distance.", "devices": ["progressive_build", "spotlight_dim", "boxed_formula"]},
+    {"page_start": 18, "page_end": 19, "role": "context", "headline": "An algorithm is (eps, delta)-PAC if its estimated set is eps-close with probability 1-delta; we seek a lower bound on its samples.", "summary": "PAC definition box, then the target form of the sample complexity lower bound.", "devices": ["progressive_build", "boxed_formula"]},
+    {"page_start": 20, "page_end": 22, "role": "theory", "headline": "Any PAC IRL algorithm needs Omega(H^3 SA/eps^2 (log 1/delta + S)) samples, H^2 for time-homogeneous transitions.", "summary": "Theorem box with the two cases revealed in turn.", "devices": ["progressive_build", "spotlight_dim"]},
+    {"page_start": 23, "page_end": 27, "role": "theory", "headline": "In the small-delta regime, Theta(A) hard instances with Bretagnolle-Huber give the log(1/delta) term.", "summary": "Proof sketch bullets revealed beside a small MDP construction, ending with the boxed bound.", "devices": ["progressive_build", "spotlight_dim", "toy_example"]},
+    {"page_start": 28, "page_end": 32, "role": "theory", "headline": "In the large-delta regime, Theta(2^S) instances via Hamming packing and Fano give the S term.", "summary": "Second proof sketch with a multi-state construction and the boxed bound.", "devices": ["progressive_build", "spotlight_dim", "toy_example"]},
+    {"page_start": 33, "page_end": 35, "role": "extension", "headline": "The paper also covers Lipschitz properties, a nearly matching uniform sampling algorithm and other reward dissimilarities.", "summary": "Three bullets of results not presented, revealed one at a time.", "devices": ["progressive_build", "spotlight_dim", "text_slide"]},
+    {"page_start": 36, "page_end": 36, "role": "closing", "headline": "Thank you for your attention.", "summary": "Thanks with contact, link and QR code.", "devices": ["qr_link"]},
+    {"page_start": 37, "page_end": 37, "role": "non_content", "headline": "References.", "summary": "Bibliography page.", "devices": []}
+  ]
+},
+{
+  "talk_id": "icml2023-oral-25502",
+  "contribution": "method", "archetype": "paper_order",
+  "hook": "The trend toward unified models in NLP and in speech.",
+  "takeaway": "One encoder-decoder pretrained on speech and text across 100+ languages with unified losses and gradual fine-tuning sets new multilingual speech-translation SOTA.",
+  "topics": ["speech-text pretraining", "multilingual", "multitask learning", "speech translation"],
+  "n_slides": 10,
+  "segments": [
+    {"page_start": 1, "page_end": 1, "role": "title", "headline": "Mu2SLAM: multitask, multilingual speech and language models.", "summary": "Dark title slide with coloured initials of the acronym.", "devices": ["keyword_color"]},
+    {"page_start": 2, "page_end": 2, "role": "context", "headline": "NLP and speech have both moved toward unified models for all tasks.", "summary": "Bullets beside BERT, T5 and GPT architecture sketches.", "devices": []},
+    {"page_start": 3, "page_end": 3, "role": "gap", "headline": "Prior speech-text pretraining is speech-centric, rarely multilingual or multitask, and uses modality-specific designs.", "summary": "Four motivation bullets.", "devices": ["text_slide"]},
+    {"page_start": 4, "page_end": 4, "role": "overview", "headline": "Mu2SLAM pretrains one encoder-decoder on four data types with unified MLM, T5 and alignment losses over 100+ languages.", "summary": "Diagram of speech-only, text-only, speech-text and text-text data feeding an encoder-decoder, with bullets on losses.", "devices": []},
+    {"page_start": 5, "page_end": 5, "role": "method", "headline": "Gradual fine-tuning on all labeled tasks before each task mitigates the pretrain-finetune mismatch.", "summary": "Direct and gradual fine-tuning pipelines drawn one above the other.", "devices": ["side_by_side"]},
+    {"page_start": 6, "page_end": 6, "role": "setup", "headline": "Two pretrained vocabularies and three fine-tuning methods are compared on CoVoST 2.", "summary": "Bullets list models and fine-tuning methods beside the results table.", "devices": ["paper_table_paste"]},
+    {"page_start": 7, "page_end": 9, "role": "results", "headline": "Mu2SLAM beats similar-size SOTA with direct fine-tuning and sets new SOTA with gradual fine-tuning.", "summary": "A red box moves down the table across the three fine-tuning blocks.", "devices": ["moving_highlight", "table_highlight"]},
+    {"page_start": 10, "page_end": 10, "role": "results", "headline": "Mu2SLAM is strong on speech recognition and narrows the gap to text-only models on text benchmarks.", "summary": "Four small pasted tables for ST, ASR, text classification and QA.", "devices": ["paper_table_paste"]},
+    {"page_start": 11, "page_end": 11, "role": "recap", "headline": "Mu2SLAM unifies speech and text pretraining; next steps are decoder-only, larger scale and more languages.", "summary": "Conclusion and future-work bullets.", "devices": ["text_slide"]},
+    {"page_start": 12, "page_end": 12, "role": "closing", "headline": "Thanks.", "summary": "Dark thanks slide.", "devices": []}
+  ]
+},
+{
+  "talk_id": "icml2023-oral-25521",
+  "contribution": "empirical_study", "contribution_secondary": "method", "archetype": "demo_first",
+  "hook": "The history of Go AI: AlphaGo beats Lee Sedol and KataGo far surpasses AlphaGo.",
+  "takeaway": "Superhuman Go AIs have bad worst-case performance, and automated red-teaming with adversarial policies is a powerful way to find such failures.",
+  "topics": ["adversarial policies", "go", "robustness", "red-teaming", "reinforcement learning"],
+  "n_slides": 14,
+  "segments": [
+    {"page_start": 1, "page_end": 1, "role": "title", "headline": "Adversarial policies beat superhuman Go AIs.", "summary": "Title with authors, contact and website.", "devices": []},
+    {"page_start": 2, "page_end": 4, "role": "context", "headline": "Go AIs went from beating Lee Sedol to KataGo beating AlphaGo 99.9995% of the time.", "summary": "A Go board, the AlphaGo vs Lee Sedol photo, and a cartoon human < AlphaGo << KataGo with the win rate.", "devices": ["metaphor_figure", "big_number"]},
+    {"page_start": 5, "page_end": 5, "role": "question", "headline": "Do current superhuman AI systems have good worst-case performance? No, for Go AIs.", "summary": "Question with 'worst-case' in red and the answer below.", "devices": ["question_slide", "keyword_color"]},
+    {"page_start": 6, "page_end": 7, "role": "demo", "headline": "An adversary kills KataGo's cyclic groups because KataGo misjudges cyclic shapes as safe.", "summary": "An animated game board shows the adversary smothering KataGo's circle; marked stones will die.", "devices": ["annotated_image"]},
+    {"page_start": 8, "page_end": 9, "role": "insight", "headline": "The exploit was found by training an adversary that simulates the victim when searching.", "summary": "Cartoon of KataGo victim vs adversary bot, then a thought bubble of the victim inside the adversary.", "devices": ["progressive_build", "metaphor_figure"]},
+    {"page_start": 10, "page_end": 10, "role": "overview", "headline": "Adversarial AlphaZero iterates search-augmented play against KataGo and imitation training.", "summary": "Loop diagram from AdvNet to AdvNet with adversarial tree search, data generation and AdvNet++.", "devices": []},
+    {"page_start": 11, "page_end": 11, "role": "results", "headline": "With a curriculum over KataGo checkpoints the adversary goes from losing to winning.", "summary": "Win-rate vs training steps for several KataGo versions with curriculum lines.", "devices": ["paper_figure_paste"]},
+    {"page_start": 12, "page_end": 14, "role": "method", "headline": "Adversarial MCTS simulates the victim on its turns, in a fast approximate or slow accurate variant.", "summary": "The training loop returns with tree search arrowed in red, then vanilla vs adversarial MCTS trees and two variants labelled approximate/fast and accurate/slow.", "devices": ["recurring_motif", "side_by_side", "progressive_build"]},
+    {"page_start": 15, "page_end": 15, "role": "results", "headline": "Adversarial training defends KataGo, but re-attacking again wins via the same cyclic exploit.", "summary": "Two plots: adversary win rate dropping after adversarial training, then climbing again after fine-tuning.", "devices": ["paper_figure_paste"]},
+    {"page_start": 16, "page_end": 16, "role": "recap", "headline": "Superhuman Go AIs have bad worst-case performance, and automated red-teaming is a powerful technique.", "summary": "Two large statements on a black slide, the second in red.", "devices": ["assertion_title", "keyword_color"]},
+    {"page_start": 17, "page_end": 17, "role": "closing", "headline": "Visit the website, paper and poster.", "summary": "Links, poster time and team photos.", "devices": []}
+  ]
+}
+]}

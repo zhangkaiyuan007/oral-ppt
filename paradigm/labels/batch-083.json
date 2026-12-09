@@ -1,0 +1,1304 @@
+{
+ "decks": [
+  {
+   "talk_id": "iclr2023-oral-12628",
+   "contribution": "theory",
+   "contribution_secondary": "method",
+   "archetype": "theory_first",
+   "hook": "Transformers are the backbone of state-of-the-art AI, yet self-attention lacks a principled theoretical framework.",
+   "takeaway": "Self-attention is the support vector expansion of a support vector regression problem, so attention and neural-network layers are primal-dual of each other, which yields a recipe for designing new attentions.",
+   "topics": [
+    "transformers",
+    "self-attention",
+    "support vector regression",
+    "primal-dual optimization"
+   ],
+   "n_slides": 24,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents a primal-dual framework connecting transformers and neural networks.",
+     "summary": "Title slide with authors and UCLA, Rice and UT Austin logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Transformers built on self-attention are the backbone of current AI models.",
+     "summary": "Transformers are introduced as the state-of-the-art model across domains, then the self-attention formula and a transformer layer are written out.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "A coherent, principled framework to study self-attention is currently lacking.",
+     "summary": "Text slide stating that understanding of self-attention is missing and development is engineering-based, with the key sentence in red.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "signpost",
+     "headline": "The next section develops the primal-dual connection between transformers and neural networks.",
+     "summary": "Section divider slide.",
+     "devices": []
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "context",
+     "headline": "Support vector regression fits a function within an epsilon tube using slack variables.",
+     "summary": "Background slide on support vector regression with a cartoon plot of the epsilon tube and the primal optimisation problem.",
+     "devices": []
+    },
+    {
+     "page_start": 7,
+     "page_end": 11,
+     "role": "method",
+     "headline": "Writing the Lagrangian of an SVR with a neural-network-layer primal yields a support vector expansion that becomes softmax attention for a Gaussian kernel.",
+     "summary": "Step-by-step derivation: the primal function, the SVR problem, the Lagrangian, the saddle-point conditions, and the resulting expansion that equals self-attention for a particular basis function.",
+     "devices": []
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "theory",
+     "headline": "Under the chosen kernel and normalisation, the support vector expansion of the SVR has the form of softmax attention.",
+     "summary": "The result is stated as a boxed theorem.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "method",
+     "headline": "An attention layer and a neural network layer are primal-dual of each other, giving a principled recipe to derive attention from a layer and an SVR problem.",
+     "summary": "Text slide stating the primal-dual principle and how new attentions can be invented by modifying the primal layer or the SVR problem.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "method",
+     "headline": "Linear, sparse, multi-head and residual self-attention can all be derived as support vector expansions.",
+     "summary": "A list of popular attention mechanisms recovered by the framework.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 17,
+     "role": "method",
+     "headline": "Adding batch normalisation to the primal layer yields Batch Normalized Attention, which rescales query-key similarity by key statistics.",
+     "summary": "The primal function with normalisation, the boxed definition of Attention-BN and its expanded dot product with interpretation.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "method",
+     "headline": "Training several SVRs on different amounts of data yields Attention with Scaled Heads.",
+     "summary": "Boxed definition of Attention-SH with a one-line explanation.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "signpost",
+     "headline": "The talk moves to experimental results.",
+     "summary": "Section divider titled Experimental Results.",
+     "devices": []
+    },
+    {
+     "page_start": 20,
+     "page_end": 21,
+     "role": "results",
+     "headline": "Attention-BN, -SH and their combination outperform softmax attention on UEA time series and Long Range Arena.",
+     "summary": "Accuracy tables against the softmax baseline on two benchmarks.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "analysis",
+     "headline": "The new attentions have larger L2 distances between heads, indicating less head redundancy.",
+     "summary": "A small table of head-distance statistics on the retrieval task.",
+     "devices": [
+      "paper_table_paste",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "results",
+     "headline": "The combined Attention-BN+SH reduces FLOPs and memory relative to softmax attention across model sizes and sequence lengths.",
+     "summary": "Efficiency plots of FLOP and memory ratios.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "recap",
+     "headline": "Self-attention derives from SVR, giving a primal-dual framework and two new, better attentions.",
+     "summary": "Conclusion bullets with key phrases coloured, plus one line of future work on robust transformers.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "closing",
+     "headline": "The title slide returns to end the talk.",
+     "summary": "The title slide is shown again.",
+     "devices": []
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12629",
+   "contribution": "method",
+   "contribution_secondary": "theory",
+   "archetype": "problem_gap_fix",
+   "hook": "Variational inequalities give one framework for minimisation, min-max games, GANs and multi-agent RL.",
+   "takeaway": "ACVI is the first first-order method for variational inequalities with general constraints: it avoids projection zig-zagging, comes with convergence rates matching known lower bounds, and converges where baselines do not.",
+   "topics": [
+    "variational inequalities",
+    "constrained optimization",
+    "interior point methods",
+    "min-max games"
+   ],
+   "n_slides": 19,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents a first-order interior-point-based method for constrained variational inequalities.",
+     "summary": "Title slide with a saddle surface figure, authors and Berkeley logo.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Variational inequalities are a unifying framework for minimisation, min-max games, GANs and multi-agent RL.",
+     "summary": "The VI definition with a geometric figure, then bullets listing the problem classes it covers, revealed one at a time.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "example",
+     "headline": "A bilinear game on the probability simplex is a constrained VI.",
+     "summary": "A 1000-dimensional bilinear game is written as a VI with its operator, noting minimisation as the gradient special case.",
+     "devices": [
+      "running_example",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "signpost",
+     "headline": "The next section deals with general-form constraints.",
+     "summary": "Section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 9,
+     "page_end": 17,
+     "role": "gap",
+     "headline": "No first-order method exists for VIs with general constraints: projection methods zig-zag and need second order for general constraints, interior point methods are second order.",
+     "summary": "Built over many clicks: the bilinear example is recalled, the general constrained domain is defined, then projection-based and interior point methods are listed in two columns of pros and cons with a zig-zag trajectory cartoon, ending with the problem statement.",
+     "devices": [
+      "progressive_build",
+      "parallel_columns",
+      "takeaway_line",
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "signpost",
+     "headline": "The proposed method is ACVI, an ADMM-based method for constrained VIs.",
+     "summary": "Section divider naming the method.",
+     "devices": []
+    },
+    {
+     "page_start": 19,
+     "page_end": 22,
+     "role": "method",
+     "headline": "ACVI is derived from the KKT conditions with a primal-dual approach that avoids second-order derivatives, and on a toy saddle it reaches the solution without zig-zagging.",
+     "summary": "Two bullets on the derivation, then a 3D saddle surface where the projection-based trajectory zig-zags and ACVI goes straight to the solution, zoomed in on the last page.",
+     "devices": [
+      "progressive_build",
+      "toy_example",
+      "zoom_inset"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 25,
+     "role": "method",
+     "headline": "ACVI has two nested loops: an outer loop decreasing the barrier weight as in interior point methods and an inner primal-dual loop approximating the central path.",
+     "summary": "A vector-field plot with the central path and ACVI iterates, and the nested-loop pseudocode annotated step by step.",
+     "devices": [
+      "progressive_build",
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "results",
+     "headline": "On the high-dimensional bilinear game ACVI needs less CPU time and fewer iterations than projection-based methods.",
+     "summary": "Two plots of CPU time versus relative error and iterations versus rotational intensity, comparing ACVI to GDA, EG, OGDA and LA4-GDA.",
+     "devices": [
+      "running_example",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 28,
+     "role": "results",
+     "headline": "Beyond the theory's assumptions ACVI converges on games where baseline methods cycle and fail.",
+     "summary": "Trajectory plots on the Forsaken game, Von Neumann's ratio game and a toy GAN under different constraints.",
+     "devices": [
+      "small_multiples",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "theory",
+     "headline": "ACVI converges at rate O(1/sqrt(K)) for monotone operators, matching the known lower bound.",
+     "summary": "Convergence conditions and the rate bound stated beneath the trajectory plots, with highlights of the analysis.",
+     "devices": []
+    },
+    {
+     "page_start": 30,
+     "page_end": 31,
+     "role": "recap",
+     "headline": "ACVI is the only first-order method for constrained VIs, with convergence guarantees and strong numerics.",
+     "summary": "Concluding remarks bullets revealed in two steps.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 32,
+     "role": "closing",
+     "headline": "Thanks to collaborators and funder, with a link to the code.",
+     "summary": "Author photos, a QR code to the GitHub repository and the funder logo.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 33,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12630",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Text-attributed graphs, where each node carries text, are common in citation graphs and knowledge graphs.",
+   "takeaway": "GLEM alternately trains a language model and a GNN in a variational EM framework, each on the other's pseudo-labels, combining text and structure scalably and reaching state of the art on OGB datasets.",
+   "topics": [
+    "graph neural networks",
+    "language models",
+    "text-attributed graphs",
+    "variational em",
+    "node classification"
+   ],
+   "n_slides": 17,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents learning on large-scale text-attributed graphs via variational inference.",
+     "summary": "Title slide with authors and Mila and Microsoft Research logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Node classification on text-attributed graphs classifies nodes of a partially labelled graph whose nodes carry text.",
+     "summary": "Definition of TAGs with citation-graph and knowledge-graph pictures, then the node classification task.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Language models model text but ignore structure, while GNNs model structure but depend on fixed text representations.",
+     "summary": "Two schematic panels contrast the LM and the GNN with check and cross marks for structure and language modelling, summarised on a third slide.",
+     "devices": [
+      "progressive_build",
+      "side_by_side",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 12,
+     "role": "gap",
+     "headline": "Jointly training LM and GNN does not scale, and existing fixes that restrict the GNN or freeze the LM lose information.",
+     "summary": "Bullets build up the naive joint solution, its scalability problem and the two restricting workarounds with their drawbacks, ending with the question of fusing GNN and LM effectively and scalably.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "overview",
+     "headline": "GLEM uses a variational EM framework that alternately trains the GNN and LM, so each is trained separately and scales.",
+     "summary": "Core idea sentence with a diagram of the E-step training the LM and the M-step training the GNN, exchanging pseudo-labels.",
+     "devices": []
+    },
+    {
+     "page_start": 14,
+     "page_end": 17,
+     "role": "method",
+     "headline": "Maximising an ELBO lets a GNN parameterise the joint label distribution and an LM parameterise the variational distribution.",
+     "summary": "The ELBO is written and its terms are boxed and labelled as graph learning and language learning, then optimisation by alternating E and M steps is stated.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 23,
+     "role": "method",
+     "headline": "The E-step trains a transformer LM with mean-field factorisation to approximate the posterior, using GNN pseudo-labels and gold labels.",
+     "summary": "The E-step objective is built term by term: mean field, text modelling, reverse-KL objective, then gold labels.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 26,
+     "role": "method",
+     "headline": "The M-step trains the GNN on a pseudo-likelihood ELBO balancing gold and LM pseudo-labels.",
+     "summary": "The M-step objective with annotation of structure modelling, then the balancing term.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "overview",
+     "headline": "In GLEM the LM is trained on GNN pseudo-labels and the GNN on LM pseudo-labels, both with gold labels.",
+     "summary": "Summary of the framework repeating the EM diagram.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 31,
+     "role": "results",
+     "headline": "GLEM is as scalable as GNN or LM training alone, improves both modules, and reaches state of the art on three OGB datasets.",
+     "summary": "Benefits bullets built one at a time with a training-paradigm comparison table, a table with improvement columns boxed, OGB leaderboard screenshots and further findings on structure-free inference and convergence.",
+     "devices": [
+      "progressive_build",
+      "table_highlight",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 32,
+     "role": "recap",
+     "headline": "GLEM combines graph and language learning effectively and scalably via variational EM.",
+     "summary": "Summary slide covering task, limitations of existing work, the framework and experiments.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 33,
+     "role": "closing",
+     "headline": "Thanks with links to paper, code and contact.",
+     "summary": "Thanks slide with links.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 34,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12631",
+   "contribution": "theory",
+   "contribution_secondary": "method",
+   "archetype": "theory_first",
+   "hook": "Neural network classifiers can be fooled by small adversarial perturbations, so certified robustness is needed.",
+   "takeaway": "A single semidefinite condition makes layers 1-Lipschitz, unifies prior 1-Lipschitz layers as special cases, and yields a new SDP-based Lipschitz layer that reaches state-of-the-art certified accuracy.",
+   "topics": [
+    "lipschitz neural networks",
+    "certified robustness",
+    "adversarial attacks",
+    "semidefinite programming"
+   ],
+   "n_slides": 19,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents a unified algebraic perspective on Lipschitz neural networks.",
+     "summary": "Title slide with authors and affiliation logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "context",
+     "headline": "A classifier is certifiably robust at radius epsilon if no L2 perturbation within epsilon changes its prediction.",
+     "summary": "Classification setup, the adversarial stop-sign example with the definition of an adversarial attack, then the definition of certified robustness.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Certified robustness is obtained either with Lipschitz networks or randomized smoothing, each with its trade-off.",
+     "summary": "A boxed list of the two approaches with their properties.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "context",
+     "headline": "A network with a low Lipschitz constant is less sensitive to small input perturbations.",
+     "summary": "Definition of the Lipschitz constant, followed by a coloured takeaway.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "context",
+     "headline": "With 1-Lipschitz layers certification reduces to computing the margin, since computing the Lipschitz constant is NP-hard.",
+     "summary": "A prior-work proposition linking margin and Lipschitz constant to certification, the problem that computing the constant is NP-hard, and properties of 1-Lipschitz networks.",
+     "devices": [
+      "boxed_formula",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "gap",
+     "headline": "Prior 1-Lipschitz layers use very different constructions: spectral normalisation, orthogonal weights, almost-orthogonal scaling and convex potential layers.",
+     "summary": "A numbered list of previous approaches with citations.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "question",
+     "headline": "Can we devise a principled method for developing 1-Lipschitz networks?",
+     "summary": "A slide carrying only the question.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "theory",
+     "headline": "If W^T W - T is negative semidefinite for a nonsingular diagonal T, two layer forms are 1-Lipschitz.",
+     "summary": "The main theorem in a box, with a coloured line saying it unifies all previous approaches.",
+     "devices": [
+      "boxed_formula",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 16,
+     "role": "method",
+     "headline": "Spectral normalisation, orthogonal, almost-orthogonal and convex potential layers are each recovered by a particular choice of T.",
+     "summary": "One slide per prior layer showing the choice of T that recovers it.",
+     "devices": []
+    },
+    {
+     "page_start": 17,
+     "page_end": 18,
+     "role": "method",
+     "headline": "Choosing T with an almost-orthogonal-style scaling in the residual form gives a new SDP-based Lipschitz layer.",
+     "summary": "The general residual layer raises the question of how to choose T, then the new SLL layer is shown in a framed box.",
+     "devices": [
+      "boxed_formula",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "results",
+     "headline": "The SLL layer outperforms previous approaches in provable accuracy on CIFAR-10 and is scalable and efficient.",
+     "summary": "A results table of natural and provable accuracy, parameters and time per epoch, with a coloured verdict below.",
+     "devices": [
+      "takeaway_line",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 22,
+     "role": "theory",
+     "headline": "A generalised layer Hx + G sigma(W^T x + b) is 1-Lipschitz if a matrix inequality holds.",
+     "summary": "A question about further generalisation, the layer definition, then the general theorem.",
+     "devices": [
+      "progressive_build",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 24,
+     "role": "recap",
+     "headline": "The work gives a unifying algebraic condition for 1-Lipschitz layers and a new efficient 1-Lipschitz layer.",
+     "summary": "Conclusion box with two points revealed one at a time.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "outlook",
+     "headline": "Can 1-Lipschitz networks be devised with a global rather than layer-wise constraint?",
+     "summary": "Future-work question set alone in colour.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "closing",
+     "headline": "Thank you.",
+     "summary": "Thank-you slide.",
+     "devices": []
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12632",
+   "contribution": "theory",
+   "archetype": "theory_first",
+   "hook": "Backpropagation is the gold standard but biologically implausible; plausible alternatives exist, but it is unclear what dynamics they produce.",
+   "takeaway": "A dynamical mean field theory for wide networks under many learning rules shows that feature learning accelerates training by increasing gradient/pseudo-gradient alignment, and that larger initial forward-backward correlation weakens feature learning.",
+   "topics": [
+    "learning rules",
+    "dynamical mean field theory",
+    "feature learning",
+    "feedback alignment",
+    "wide neural networks"
+   ],
+   "n_slides": 12,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk studies how the learning rule shapes representation dynamics in wide networks.",
+     "summary": "Title slide with authors and Harvard logo.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Backpropagation needs weight transport, while Hebbian learning and feedback alignment variants avoid it, raising the question of what dynamics they produce.",
+     "summary": "Four circuit diagrams side by side for backprop, Hebbian learning, direct feedback alignment and rho-feedback alignment, then a question revealed below.",
+     "devices": [
+      "parallel_columns",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 10,
+     "role": "context",
+     "headline": "A wide network in mean-field scaling is trained by a learning rule whose weight updates use pseudo-gradients approximating true gradients.",
+     "summary": "The wide MLP definition, mean-field parameterisation, width limit, loss and pseudo-gradient update rule are added one equation at a time.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 15,
+     "role": "method",
+     "headline": "Predictions evolve through an effective NTK built from gradient/pseudo-gradient and feature kernels, so alignment between gradients and pseudo-gradients governs learning speed.",
+     "summary": "The prediction dynamics and effective NTK are built up, followed by an arrow schematic of gradient versus pseudo-gradient alignment improving with feature learning, derived via a path integral.",
+     "devices": [
+      "progressive_build",
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 17,
+     "role": "results",
+     "headline": "The DMFT solution matches simulated training loss and gradient-pseudogradient alignment in a width-2000 ReLU network.",
+     "summary": "Loss and alignment curves for GD, FA, GLN and Hebbian learning with theory overlaid, then kernel matrices from simulation and theory.",
+     "devices": [
+      "progressive_build",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 22,
+     "role": "analysis",
+     "headline": "In the lazy limit each learning rule acts as kernel regression with a fixed kernel, and rho-FA interpolates between Hebbian/DFA (rho=0) and gradient descent (rho=1).",
+     "summary": "The lazy-limit predictor is derived, then kernel plots across rho and depth with notes on equivalences.",
+     "devices": [
+      "progressive_build",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 24,
+     "role": "analysis",
+     "headline": "Feature learning increases gradient-pseudogradient alignment and speeds up training.",
+     "summary": "Loss and alignment curves for a depth-4 tanh DFA network across richness parameter gamma, then kernel alignment and final kernel matrices.",
+     "devices": [
+      "assertion_title",
+      "progressive_build",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 27,
+     "role": "analysis",
+     "headline": "Larger initial correlation rho reduces feature learning, and alignment scales as gamma squared in the weak regime but rule-dependently in the strong regime.",
+     "summary": "Closed-form final alignments for GD and rho-FA in a solvable two-layer model, plots confirming them, and the scaling regimes.",
+     "devices": [
+      "assertion_title",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 31,
+     "role": "recap",
+     "headline": "A DMFT characterises learning dynamics across rules; feature learning enhances alignment and larger rho weakens feature learning.",
+     "summary": "Conclusion list growing one point at a time.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 32,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12633",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Benchmarks are validated by their curators, but internet-scale data cannot be inspected by hand.",
+   "takeaway": "MAP-D infers hidden metadata such as typical, atypical, corrupted or mislabelled examples from per-example loss trajectories and a small probe suite, enabling scalable data auditing and downstream interventions.",
+   "topics": [
+    "data auditing",
+    "training dynamics",
+    "data subsets",
+    "label noise"
+   ],
+   "n_slides": 26,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents metadata archaeology for unearthing data subsets from training dynamics.",
+     "summary": "Title slide with author photos and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "signpost",
+     "headline": "The first section motivates the problem.",
+     "summary": "Section divider titled Problem motivation.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Standard benchmark datasets are validated by their curators.",
+     "summary": "ImageNet and CelebA images with bullets on curator validation.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Internet-scale data is crawled, low-quality and too large to validate manually.",
+     "summary": "Bullet list ending with a coloured question about using models to audit large datasets.",
+     "devices": [
+      "text_slide",
+      "keyword_color",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "signpost",
+     "headline": "A concrete classification example follows.",
+     "summary": "Section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "example",
+     "headline": "Standard classification ignores sub-groups such as typical, atypical, corrupted and mislabelled examples within a class.",
+     "summary": "A toilet-tissue class is used to show different sub-groups in the data, first in a classification pipeline sketch and then with example images per sub-group.",
+     "devices": [
+      "assertion_title",
+      "running_example",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "question",
+     "headline": "The goal is to infer hidden, relational metadata that marks these sub-groups.",
+     "summary": "Bullets defining relational metadata and the dataset augmented with metadata.",
+     "devices": [
+      "assertion_title",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "signpost",
+     "headline": "An overview of prior work follows.",
+     "summary": "Section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "gap",
+     "headline": "Prior work treats each metadata property in isolation, ranking examples along a single axis.",
+     "summary": "Bullets listing typical/atypical, clean/mislabelled, ID/OOD and majority/minority methods, ending with the aim of a consolidated framework.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "signpost",
+     "headline": "The approach section begins.",
+     "summary": "Section divider titled Our approach.",
+     "devices": []
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "contributions",
+     "headline": "The paper coins the task of metadata archaeology: inferring characteristics of data subsets.",
+     "summary": "Definition of the new term with the toilet-tissue sub-group images again and a question on how to do it.",
+     "devices": [
+      "running_example",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "insight",
+     "headline": "Per-example loss trajectories over training reflect both the population and the label, so they can reveal relational metadata.",
+     "summary": "Bullets positing loss trajectories as the signal and pointing to probe suites as the way to read them.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "method",
+     "headline": "A probe suite is a small set of examples with known metadata, here created automatically.",
+     "summary": "Bullets on curating probes with example images for typical, atypical, corrupted, random-label, OOD and random-input probes.",
+     "devices": []
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "method",
+     "headline": "MAP-D assigns metadata with a k-NN classifier over loss trajectories using the probe suite as reference.",
+     "summary": "Two dashed boxes with the equations for computing trajectories and k-NN assignment.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "analysis",
+     "headline": "Probe categories have distinct loss profiles over training.",
+     "summary": "Mean and individual loss trajectories per probe category for ResNet-50 on ImageNet.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "results",
+     "headline": "MAP-D assigns metadata with high accuracy on a held-out probe test set.",
+     "summary": "Bullets with a confusion matrix.",
+     "devices": []
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "signpost",
+     "headline": "The results section begins.",
+     "summary": "Section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "qualitative",
+     "headline": "MAP-D surfaces typical, corrupted, atypical and random-output examples from ImageNet classes.",
+     "summary": "An image grid of surfaced examples per probe category and class.",
+     "devices": [
+      "qualitative_grid"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "results",
+     "headline": "MAP-D is on par with specialised label-noise correction methods on CIFAR-10 and CIFAR-100.",
+     "summary": "Accuracy versus noise-level plots against label-correction baselines.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "ablation",
+     "headline": "Replacing MAP-D's probability estimates with binary predictions hurts label correction.",
+     "summary": "A plot comparing MAP-D with a binary-prediction variant and a baseline.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "results",
+     "headline": "MAP-D-based prioritized training speeds up training on noisy data.",
+     "summary": "Bullets with the scoring formula and an accuracy-over-epochs plot.",
+     "devices": [
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "results",
+     "headline": "MAP-D identifies minority-group samples better than early-stopping-based methods.",
+     "summary": "ROC curves on Waterbirds and CelebA.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "signpost",
+     "headline": "Concluding remarks follow.",
+     "summary": "Section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "recap",
+     "headline": "MAP-D is a simple, competitive approach that handles multiple metadata categories at once and supports data auditing and interventions.",
+     "summary": "Conclusion bullets.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "closing",
+     "headline": "Readers are pointed to the paper and webpage.",
+     "summary": "Title header with a link to the project webpage.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12634",
+   "contribution": "method",
+   "contribution_secondary": "theory",
+   "archetype": "problem_gap_fix",
+   "hook": "Machine learning on eigenvector data is common, from PCA to Laplacian eigenvectors used as graph positional encodings.",
+   "takeaway": "SignNet and BasisNet build sign and basis invariance into networks on eigenvectors, are universal via a decomposition theorem, and improve graph learning both theoretically and empirically.",
+   "topics": [
+    "graph neural networks",
+    "positional encodings",
+    "invariant networks",
+    "spectral graph theory"
+   ],
+   "n_slides": 25,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents sign and basis invariant networks for spectral graph representation learning.",
+     "summary": "Title slide with author photos and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Learning with eigenvector data is common: PCA, matrix factorisation and Laplacian eigenvectors.",
+     "summary": "Three icons for the kinds of eigenvector data.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Laplacian eigenvectors capture local and global graph structure useful for prediction.",
+     "summary": "A graph and its Laplacian, then low- and high-frequency eigenvector visualisations added in steps.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "context",
+     "headline": "Laplacian eigenvectors are used as positional encodings added as node features to GNNs or transformers.",
+     "summary": "A model diagram with adjacency, node features and eigenvectors feeding a prediction model.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "signpost",
+     "headline": "The problem is handling invariances in eigenvectors.",
+     "summary": "Section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 8,
+     "page_end": 13,
+     "role": "question",
+     "headline": "A model on eigenvectors must be invariant to sign flips and to basis changes within eigenspaces, across multiple subspaces and with permutation equivariance.",
+     "summary": "Sign invariance and basis invariance are introduced with geometric sketches and the required invariance equations appear in green boxes, generalised to multiple eigenspaces and permutation equivariance.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "signpost",
+     "headline": "Next, invariant functions on one eigenspace are parameterised.",
+     "summary": "Section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "method",
+     "headline": "phi(v) + phi(-v) is a sign invariant model that is universal when phi is universal.",
+     "summary": "Want/model lines with highlighted equations and a theorem box.",
+     "devices": [
+      "boxed_formula",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "method",
+     "headline": "phi(V V^T) is a basis invariant model that is universal when phi is universal.",
+     "summary": "Parallel want/model layout for basis invariance with a theorem box.",
+     "devices": [
+      "boxed_formula",
+      "semantic_color",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "signpost",
+     "headline": "Next, invariant functions on multiple eigenspaces.",
+     "summary": "Section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 18,
+     "page_end": 19,
+     "role": "theory",
+     "headline": "Any continuous function invariant to a product of groups decomposes into per-subgroup invariant functions aggregated by rho, so the multi-eigenspace case reduces to the single one.",
+     "summary": "The goal equation, then the informal decomposition theorem in a box with its takeaway.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 21,
+     "role": "method",
+     "headline": "SignNet processes each eigenvector with phi(v)+phi(-v) and aggregates with rho.",
+     "summary": "The SignNet formula, then a cartoon of eigenvectors passing through phi and rho.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "method",
+     "headline": "BasisNet processes each eigenspace projector with an invariant graph network and aggregates with rho.",
+     "summary": "The BasisNet formula with choices of phi and rho.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "theory",
+     "headline": "SignNet and BasisNet are universal approximators of invariant eigenvector functions.",
+     "summary": "Theorem statement with a tensor illustration and footnotes on permutation equivariance.",
+     "devices": []
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "signpost",
+     "headline": "Next, theoretical and empirical strength for graph learning.",
+     "summary": "Section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "overview",
+     "headline": "SignNet turns Laplacian eigenvectors into invariant positional encodings for a downstream GNN or transformer.",
+     "summary": "The earlier positional-encoding diagram with a SignNet block inserted.",
+     "devices": [
+      "diagram_morph",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "results",
+     "headline": "On ZINC, SignNet beats all eigenvector baselines and is the best positional encoding.",
+     "summary": "Bar chart of test MAE across four base models with the SignNet legend entries boxed.",
+     "devices": [
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "method",
+     "headline": "SignNet and BasisNet can universally approximate existing graph positional encodings.",
+     "summary": "Bullets listing heat-kernel, random-walk, diffusion and PageRank encodings.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 29,
+     "role": "results",
+     "headline": "SignNet and BasisNet approximate spectral graph convolutions and regress them well on image graphs.",
+     "summary": "The spectral filter equation, then image-filter examples and a bar chart against MPNN and spectral GNN.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 31,
+     "role": "results",
+     "headline": "BasisNet can compute spectral graph invariants that message passing GNNs cannot, and SignNet improves substructure counting.",
+     "summary": "Statement on graph angles, then a bar chart of counting-substructure error.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 32,
+     "role": "closing",
+     "headline": "See the paper and links for more.",
+     "summary": "Eigenvector visualisations on molecules and a mesh with Twitter, GitHub and arXiv links.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 33,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR logo frame.",
+     "devices": []
+    },
+    {
+     "page_start": 34,
+     "page_end": 34,
+     "role": "backup",
+     "headline": "Laplacian eigenvectors capture local and global structure.",
+     "summary": "The Laplacian eigenvector slide revisited after the closing.",
+     "devices": []
+    },
+    {
+     "page_start": 35,
+     "page_end": 35,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR logo frame.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

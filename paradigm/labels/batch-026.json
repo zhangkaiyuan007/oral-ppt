@@ -1,0 +1,1183 @@
+{
+ "decks": [
+  {
+   "talk_id": "iclr2026-oral-10011454",
+   "contribution": "method",
+   "contribution_secondary": "benchmark_dataset",
+   "archetype": "contribution_walkthrough",
+   "hook": "A presenter standing in for the authors introduces deepfakes as a growing concern with AIGC and goes straight to two motivating issues.",
+   "takeaway": "Training an MLLM detector to reason with human-like thinking patterns (fast judgment, planning, reasoning, reflection, conclusion) generalizes better to unseen forgeries and domains, as measured on the new HydraFake protocol.",
+   "topics": [
+    "deepfake detection",
+    "multimodal large language models",
+    "reasoning",
+    "reinforcement learning",
+    "benchmark"
+   ],
+   "n_slides": 10,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents Veritas, a deepfake detector based on pattern-aware reasoning.",
+     "summary": "Title slide with institutional logos and authors; the presenter explains he is speaking on the authors' behalf.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Current deepfake benchmarks are unrigorous and current MLLM detectors use language only for post-hoc explanation, so neither generalizes.",
+     "summary": "A Motivation slide built in two steps: training on one dataset with outdated tests, where more training sources even lower performance (boxed table), then MLLM methods that only explain post hoc.",
+     "devices": [
+      "progressive_build",
+      "table_highlight",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 6,
+     "role": "contributions",
+     "headline": "The paper contributes the HydraFake dataset, the Veritas model and improved cross-forgery and cross-domain generalization.",
+     "summary": "A numbered contribution list revealed one item per click with bolded key terms.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "HydraFake combines classic, high-quality and self-reproduced advanced deepfakes with a four-level evaluation protocol on which SOTA detectors drop on cross-forgery and cross-domain tests.",
+     "summary": "The dataset slide shows data collection sources, the hierarchical protocol, the forgery-type wheel and a bar chart of SOTA detectors degrading.",
+     "devices": [
+      "paper_figure_paste",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "Veritas organises reasoning into human-inspired patterns (fast judgment, planning, reasoning, reflection, conclusion), which generalize better than post-hoc or free-form reasoning.",
+     "summary": "The speaker motivates the five thinking patterns from how humans inspect faces, walks through a reasoning example on a fake face, and points to a small table comparing reasoning formats.",
+     "devices": [
+      "paper_figure_paste",
+      "table_highlight",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 10,
+     "role": "method",
+     "headline": "A two-stage pipeline of cold-start SFT with mixed non-preference optimization and pattern-aware GRPO rewards prevents reasoning shortcuts.",
+     "summary": "A question about reasoning versus memorizing is posed, then the reasoning-shortcut problem and the two-stage training pipeline figure are added.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "results",
+     "headline": "Veritas outperforms vision-only detectors and zero-shot or fine-tuned MLLMs, with zero-shot MLLMs below 75% average accuracy.",
+     "summary": "A full comparison table plus training-strategy line and bar charts, with three bottom-line conclusions.",
+     "devices": [
+      "paper_table_paste",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "results",
+     "headline": "Although trained only on facial deepfakes, Veritas generalizes to general AIGC detection.",
+     "summary": "A benchmark table on general AIGC detection alongside two document-image examples with the model's reasoning, which the speaker walks through.",
+     "devices": [
+      "paper_table_paste",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "limitations",
+     "headline": "Reasoning still helps on deepfakes too realistic for humans because the model reasons over imperceptible perceptual evidence.",
+     "summary": "An anticipated objection posed as a question, answered with zoomed-in crops of subtle artifacts and the model's reasoning text; framed as an open question.",
+     "devices": [
+      "question_slide",
+      "zoom_inset",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "closing",
+     "headline": "All code, data and models are open-sourced; contact the authors with questions.",
+     "summary": "Q&A slide with GitHub and WeChat QR codes and an email address.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10011624",
+   "contribution": "method",
+   "contribution_secondary": "benchmark_dataset",
+   "archetype": "problem_gap_fix",
+   "hook": "A robot entering a home needs both navigation and manipulation knowledge, raising the question of how to represent indoor scenes compactly; the answer is a scene graph.",
+   "takeaway": "A task-oriented scene graph that unifies spatial and functional edges with part-level nodes, generated by an RL-tuned 7B VLM, lets the model plan as well as frontier closed models.",
+   "topics": [
+    "embodied task planning",
+    "scene graphs",
+    "vision-language models",
+    "reinforcement learning",
+    "mobile manipulation"
+   ],
+   "n_slides": 16,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "MomaGraph is a state-aware unified scene graph built with VLMs for embodied task planning.",
+     "summary": "Title slide with authors, project link, QR code and university logos.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 6,
+     "role": "context",
+     "headline": "A mobile manipulator needs both spatial layout for navigation and affordances for manipulation, and scene graphs are the natural compact representation.",
+     "summary": "A build adds navigation and manipulation images, then dims them under the question of the most compact representation and reveals 'Scene Graph' as the answer.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 9,
+     "role": "gap",
+     "headline": "Existing scene graphs encode only spatial or only functional edges, so each misses half of what a robot needs.",
+     "summary": "Spatial-only graphs (geometry, no operability) and functional-only graphs (usage, no spatial constraints) are added row by row.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "gap",
+     "headline": "Existing graphs treat objects as monolithic nodes, while robots interact with parts such as handles and knobs.",
+     "summary": "Object images are followed by a gallery of part classes with a bottom line that parts are more elementary than object categories.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "gap",
+     "headline": "Existing scene graphs are static and weakly task-relevant, so MomaGraph is introduced to fix all three limitations.",
+     "summary": "A 70-second video segment covers the static-scene and task-relevance limitations and introduces MomaGraph's unified edges.",
+     "devices": []
+    },
+    {
+     "page_start": 13,
+     "page_end": 14,
+     "role": "method",
+     "headline": "MomaGraph is an instruction-conditioned graph of task-relevant objects and parts with directed spatial and functional edges.",
+     "summary": "The formal definition of the graph is shown with highlight boxes moving from the node set to the edge sets and instruction.",
+     "devices": [
+      "moving_highlight",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "insight",
+     "headline": "Pretrained VLMs already supply grounding, reasoning and commonsense priors about how objects function, so they can generate MomaGraphs.",
+     "summary": "A large-model landscape figure with a one-line caption stating the insight.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 17,
+     "role": "overview",
+     "headline": "MomaGraph-R1 is Qwen2.5-VL-7B fine-tuned with DAPO and a graph-based reward, then used in a graph-then-plan framework.",
+     "summary": "The training diagram is shown, then the graph-then-plan inference stage is added on the right.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "method",
+     "headline": "MomaGraph-Scenes is the first large-scale dataset of task-driven scene graphs with spatial and functional edges and part-level nodes.",
+     "summary": "A video segment while the speaker describes the training dataset and its annotation depth.",
+     "devices": []
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "setup",
+     "headline": "MomaGraph-Bench tests six reasoning capabilities in four difficulty tiers on unseen scenes.",
+     "summary": "A grid of six colour-coded example task cards.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 21,
+     "role": "results",
+     "headline": "Planning with graphs beats planning without, and the 7B MomaGraph-R1 matches GPT-5 and Claude 4.5 Sonnet overall.",
+     "summary": "The main benchmark table, then a red box around the overall column.",
+     "devices": [
+      "table_highlight",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "setup",
+     "headline": "MomaGraph-R1 is deployed on a RoboEra Q5 robot for two local and two remote interaction tasks.",
+     "summary": "A robot photo next to four task images with predicted graph snippets.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "demo",
+     "headline": "The robot zero-shot opens a cabinet, turns on a TV, opens a microwave and presses an elevator button.",
+     "summary": "A real-robot video with the speaker narrating each task.",
+     "devices": []
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "recap",
+     "headline": "Unifying spatial and functional relationships in one task-oriented graph lets a 7B model plan like closed SOTA systems, and all assets are released.",
+     "summary": "Closing slide with title, poster time and QR code while the speaker summarizes the work.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICLR bumper frame; attached speech is audience Q&A about spatial understanding and relationship granularity.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10011644",
+   "contribution": "empirical_study",
+   "archetype": "empirical_study",
+   "archetype_secondary": "example_driven",
+   "hook": "Humans perceive structured objects and relations rather than pixels, and cognitive science proposes content-independent spatial indices; do VLMs use something similar?",
+   "takeaway": "VLMs bind objects through content-independent position IDs processed by a three-stage symbolic circuit (ID retrieval, ID selection, feature retrieval) that can be edited to steer and repair behaviour.",
+   "topics": [
+    "mechanistic interpretability",
+    "vision-language models",
+    "binding",
+    "symbolic processing",
+    "multi-object reasoning"
+   ],
+   "n_slides": 22,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk studies emergent symbol processing in vision language models.",
+     "summary": "Title slide with authors and institution logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "hook",
+     "headline": "Human vision parses scenes into discrete objects and relations rather than a bag of features.",
+     "summary": "Side-by-side of what hits the retina and what you perceive, with segmented objects and relation arrows.",
+     "devices": [
+      "side_by_side",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Cognitive science proposes content-independent spatial indices that act like pointers to objects.",
+     "summary": "A photo with rays from the eye to indexed objects; the speaker asks whether VLMs rely on a similar mechanism.",
+     "devices": [
+      "annotated_image",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 6,
+     "role": "example",
+     "headline": "In a scene-description task the model must name the missing object, and it refers to objects through position IDs.",
+     "summary": "A toy image with an orange square and purple triangle, a prompt with a blank, the answer, then ID labels on each object.",
+     "devices": [
+      "progressive_build",
+      "toy_example",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 12,
+     "role": "insight",
+     "headline": "VLMs solve the task with a three-stage circuit: ID retrieval, ID selection by elimination, and feature retrieval via the selected pointer.",
+     "summary": "The circuit diagram is built head group by head group over the running toy example until the answer is produced.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 14,
+     "role": "insight",
+     "headline": "Position IDs are content-independent, like variables in a symbolic architecture.",
+     "summary": "An animation swaps object order and identity, ending on the same circuit with a banana and apple.",
+     "devices": [
+      "recurring_motif",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 18,
+     "role": "results",
+     "headline": "PCA shows intermediate layers organised by target position and later layers by target features.",
+     "summary": "The circuit diagram is dimmed except the relevant part while PCA clusters for intermediate and late layers are added.",
+     "devices": [
+      "spotlight_dim",
+      "progressive_build",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 23,
+     "role": "results",
+     "headline": "RSA finds three signatures: position at prompt tokens in early layers, target position at the last token in middle layers, target features in late layers.",
+     "summary": "Correlation-by-layer curves are added one per stage while the matching part of the dimmed circuit diagram is highlighted.",
+     "devices": [
+      "moving_highlight",
+      "spotlight_dim",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 25,
+     "role": "results",
+     "headline": "Causal mediation isolates the attention heads responsible for each stage.",
+     "summary": "A heatmap of heads by layer coloured by stage, with the feature-retrieval heads circled.",
+     "devices": [
+      "spotlight_dim",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 30,
+     "role": "results",
+     "headline": "Patching averaged position IDs makes the model repeat the wrong object across all three stages and all models, so the IDs are content-independent.",
+     "summary": "A real-image example with arrows marking the patched ID, a short animation, then a bar chart of intervention accuracy per model and stage.",
+     "devices": [
+      "annotated_image",
+      "progressive_build",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 37,
+     "role": "results",
+     "headline": "Patching clean position IDs from a high-entropy scene recovers up to 50% of the low-entropy performance gap.",
+     "summary": "High- and low-entropy displays side by side, animations of extracting and patching IDs, then a bar chart of intervention efficacy.",
+     "devices": [
+      "side_by_side",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 39,
+     "role": "results",
+     "headline": "The circuit is also causally involved in spatial reasoning, counting and 3D and real-image variants.",
+     "summary": "A title-only page followed by examples of task types and stimulus domains.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 40,
+     "page_end": 45,
+     "role": "recap",
+     "headline": "VLMs develop pointer-like mechanisms; a three-stage circuit was identified and causally validated, with open questions about time, parts and the origin of IDs.",
+     "summary": "Conclusion bullets revealed one by one, followed by open questions added one by one.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 46,
+     "page_end": 47,
+     "role": "closing",
+     "headline": "Thanks to collaborators and an invitation to the poster.",
+     "summary": "Photos of the co-authors, then a Questions slide with poster time.",
+     "devices": []
+    },
+    {
+     "page_start": 48,
+     "page_end": 48,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICLR bumper frame with attached audience Q&A about smaller models and augmentation robustness.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10011760",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "FlashWorld turns a single image or text prompt into a high-quality 3D Gaussian scene in seconds.",
+   "takeaway": "Distilling a high-quality multi-view-oriented teacher into a 3D-oriented few-step student gives 3D-consistent, high-quality scenes in seconds instead of minutes.",
+   "topics": [
+    "3d scene generation",
+    "diffusion",
+    "distillation",
+    "gaussian splatting",
+    "text-to-3d"
+   ],
+   "n_slides": 6,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "FlashWorld generates high-quality 3D scenes within seconds.",
+     "summary": "Title slide showing the input prompt and image and a mosaic of generated scenes.",
+     "devices": [
+      "teaser_on_title"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "gap",
+     "headline": "Multi-view-oriented methods look good but are inconsistent, 3D-oriented methods are consistent but lower quality, and both are slow; FlashWorld bridges them by cross-mode distillation.",
+     "summary": "A six-minute video segment in which the speaker spends most time on the two paradigms and their limits, then introduces DMD distillation from an MV teacher to a 3D student.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "qualitative",
+     "headline": "FlashWorld recovers thin railings, bushes and antennae that baselines blur.",
+     "summary": "Image-to-3D outputs of ours above CAT3D, Bolt3D and Wonderland on the same inputs.",
+     "devices": [
+      "qualitative_grid",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "qualitative",
+     "headline": "Close-ups and text-to-3D results show sharp repetitive structures and fine fur detail.",
+     "summary": "A two-minute video segment walking through a close-up case and text-to-3D samples, ending with a pointer to the live demo.",
+     "devices": []
+    },
+    {
+     "page_start": 5,
+     "page_end": 7,
+     "role": "closing",
+     "headline": "Code and an interactive demo are open-sourced; thanks to collaborators.",
+     "summary": "Thank-you slide with a demo screenshot, arXiv and GitHub QR codes and logos, with a short demo clip in between.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10011956",
+   "contribution": "theory",
+   "archetype": "theory_first",
+   "hook": "The talk opens with the question 'What is machine unlearning?' and the right to be forgotten.",
+   "takeaway": "Gaussian certifiability is the canonical notion for high-dimensional unlearning, and with it a single noisy Newton step achieves both certifiability and vanishing generalization error divergence.",
+   "topics": [
+    "machine unlearning",
+    "differential privacy",
+    "hypothesis testing",
+    "high-dimensional statistics",
+    "newton method"
+   ],
+   "n_slides": 16,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents Gaussian certified unlearning in high dimensions via hypothesis testing.",
+     "summary": "Beamer title slide with a section navigation strip at the top.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Unlearning must remove deleted users' influence without the prohibitive cost of retraining.",
+     "summary": "A question-only page followed by a bullet slide on motivation and goal of machine unlearning.",
+     "devices": [
+      "question_slide",
+      "text_slide",
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Data follow a GLM, training is regularized ERM, and unlearning is a randomized map from the trained model, deleted data and Hessian information.",
+     "summary": "Formal problem set-up with boxed RERM, retraining and unlearning definitions.",
+     "devices": [
+      "boxed_formula",
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "question",
+     "headline": "An unlearning algorithm must be efficient, certified and accurate.",
+     "summary": "The unlearning map shown alone with the three requirements in bold.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "Certifiability is defined as an adversary being unable to distinguish retrained from unlearned outputs in a hypothesis test.",
+     "summary": "Bullets and a boxed H0 vs H1 test.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "f-certifiability bounds the Neyman-Pearson trade-off curve and recovers (epsilon, delta)-certifiability as a special case.",
+     "summary": "Boxed definitions of f-certifiability and the trade-off function.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "Gaussian certifiability is the canonical choice in high dimensions because log-concave mechanisms behave like Gaussian ones.",
+     "summary": "Three bullets and a boxed Gaussian trade-off curve.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "context",
+     "headline": "Accuracy is measured by the generalization error divergence between unlearned and retrained models.",
+     "summary": "GED definition from prior work, boxed, with the remark that pure noise is certifiable but useless.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "method",
+     "headline": "The algorithm takes one Newton step on the remaining data and adds calibrated Gaussian noise.",
+     "summary": "Two boxed steps with the noise calibration constants.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "theory",
+     "headline": "One noisy Newton step achieves Gaussian certifiability and vanishing GED under stated assumptions.",
+     "summary": "Two boxed theorem statements with explicit rates.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "recap",
+     "headline": "One step suffices where prior work needed two, because Gaussian certifiability avoids the sub-optimality of (epsilon, delta)-certifiability.",
+     "summary": "Bullet slide stating the overall message and comparison with Zou et al. 2025.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "results",
+     "headline": "On high-dimensional IMDb the Gaussian framework has lower GED than (epsilon, delta) unlearning, while on MNIST the notions are comparable.",
+     "summary": "Two GED-vs-epsilon plots pasted from the paper with caption.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "outlook",
+     "headline": "Future work extends the framework to non-convex losses, first-order methods, online unlearning and other regimes.",
+     "summary": "A short bullet list of future directions.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "non_content",
+     "headline": "References.",
+     "summary": "Bibliography page.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2023-oral-25429",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Models handle text and natural images well but fail when language is situated inside images, shown as three side-by-side QA examples.",
+   "takeaway": "Pretraining an image-to-text model to parse masked web screenshots into simplified HTML gives a general pixel-only foundation for visually situated language.",
+   "topics": [
+    "visual language understanding",
+    "pretraining",
+    "document understanding",
+    "user interfaces",
+    "vision transformers"
+   ],
+   "n_slides": 18,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Pix2Struct uses screenshot parsing as pretraining for visual language understanding.",
+     "summary": "Title slide with authors.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Models answer text questions and natural-image questions but not questions about language inside images; the work takes a first step towards that goal.",
+     "summary": "Three QA columns are filled in one by one, the third left unanswered, then dimmed under a callout stating the goal.",
+     "devices": [
+      "progressive_build",
+      "parallel_columns",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "context",
+     "headline": "Visually situated language is ubiquitous, from slides and receipts to memes and menus.",
+     "summary": "A grid of example images of visually situated language.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "insight",
+     "headline": "Understanding interfaces visually generalizes across similar interfaces better than code or OCR.",
+     "summary": "Two map app screenshots beside three options marked with emoji: code hard, OCR lossy, visual natural.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "gap",
+     "headline": "Visual language understanding is hard because it needs fine-grained details such as small text and composed elements.",
+     "summary": "A challenge bullet list beside a map screenshot, then a red ellipse marking a small detail.",
+     "devices": [
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "Pix2Struct is a standard image-to-text encoder-decoder with high input resolution and aspect-ratio-preserving variable-resolution patches.",
+     "summary": "Architecture bullets and an input-to-output example.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "context",
+     "headline": "NLP pretrains by predicting masked spans in natural text and fine-tunes by predicting task outputs.",
+     "summary": "Masked-span and QA examples added side by side.",
+     "devices": [
+      "progressive_build",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "method",
+     "headline": "Screenshot parsing pretrains the model to predict simplified HTML from masked web screenshots.",
+     "summary": "A web page screenshot with an arrow to its pseudo-HTML output, with masked text recovered.",
+     "devices": [
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "method",
+     "headline": "Fine-tuning predicts task outputs from task images, with text inputs rendered on the image.",
+     "summary": "A food-chain diagram question mapped to the answer 'carnivore'.",
+     "devices": []
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "analysis",
+     "headline": "Pretraining predictions show the model linking visual elements to text, filling masks and recovering document structure.",
+     "summary": "A screenshot and its predicted HTML with red circles linking logo, masked text and structure.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "method",
+     "headline": "A warm-up stage that teaches reading synthetic rendered text stabilises training.",
+     "summary": "Bullets on curriculum learning with a rendered-text example.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "overview",
+     "headline": "The approach is warm-up reading, screenshot-parsing pretraining, then fine-tuning.",
+     "summary": "Approach summary diagram reassembling the stages.",
+     "devices": []
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "results",
+     "headline": "Pix2Struct beats the pixel-only SOTA Donut on all nine tasks across four domains and sets SOTA on six.",
+     "summary": "A bar chart of task scores against Donut with three bullet conclusions.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 23,
+     "role": "qualitative",
+     "headline": "Pix2Struct ties fine-grained visual elements together to answer infographic, UI captioning and chart questions.",
+     "summary": "Infographic VQA, Screen2Words and ChartQA examples with the predicted answer and the relevant region boxed.",
+     "devices": [
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "outlook",
+     "headline": "Visually situated language is gaining attention; Pix2Struct underlies later figure-understanding and pixel-based agent work.",
+     "summary": "A timeline of related work from 2016 to 2023 with this work and its follow-ups marked.",
+     "devices": [
+      "field_map"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "closing",
+     "headline": "Thanks.",
+     "summary": "A plain thank-you slide.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2023-oral-25454",
+   "contribution": "method",
+   "archetype": "example_driven",
+   "archetype_secondary": "question_driven",
+   "hook": "RL is data-hungry while huge amounts of passive video data from humans, robots and the web go unused.",
+   "takeaway": "RL itself is a powerful pretraining mechanism: intention-conditioned value functions learned by TD on action-free video give representations that speed up downstream RL.",
+   "topics": [
+    "reinforcement learning",
+    "representation learning",
+    "learning from videos",
+    "value functions",
+    "pretraining"
+   ],
+   "n_slides": 19,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk is about RL from passive data via latent intentions.",
+     "summary": "Title slide with a handwritten note that passive data means videos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "hook",
+     "headline": "Vast passive data exists in human videos, driving logs, robot videos and web corpora.",
+     "summary": "Image clusters of human, robot and web data appear one group per click.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Passive data comes from other agents, tasks and embodiments, with no actions and no rewards, so it is unclear what an RL agent should learn from it.",
+     "summary": "Two dark big-text slides naming the mismatches and 'no actions, no rewards, observation only'.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "question",
+     "headline": "Rather than how to learn from passive data, ask what an agent can learn from it.",
+     "summary": "Two question slides, the second replacing 'How' with 'What' in colour.",
+     "devices": [
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 11,
+     "role": "example",
+     "headline": "A kitchen robot can learn what can be done, what happens when a task is done and how to do tasks.",
+     "summary": "A cartoon robot whose thought bubble fills with decision-making questions.",
+     "devices": [
+      "progressive_build",
+      "metaphor_figure",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "overview",
+     "headline": "ICVF pretrains on passive data and its representation is used for downstream RL.",
+     "summary": "Pipeline diagram from passive data to the intention-conditioned value function to downstream RL.",
+     "devices": []
+    },
+    {
+     "page_start": 13,
+     "page_end": 17,
+     "role": "insight",
+     "headline": "All these questions share one pattern: the expected value of task A given the agent is trying to solve task B.",
+     "summary": "The kitchen cartoon returns with the pattern in a box, and highlight boxes move across the questions with task A and task B labels.",
+     "devices": [
+      "moving_highlight",
+      "running_example",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 19,
+     "role": "method",
+     "headline": "The ICVF models the value of an outcome state when acting to solve an intended task.",
+     "summary": "The ICVF diagram with the kitchen example, then its definition with underbraced terms.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 22,
+     "role": "method",
+     "headline": "The ICVF generalises the Q function to passive data by replacing rewards with outcomes and actions with intentions.",
+     "summary": "Q(s,a) with its terms coloured, then crossed out and replaced to give V(s,s+,z) learned from video.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "before_after"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 24,
+     "role": "method",
+     "headline": "The ICVF is trained with TD learning without actions.",
+     "summary": "The value function, then its TD backup with underbraced terms.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "setup",
+     "headline": "Experiments measure downstream RL performance and representation quality of the pretrained ICVF features.",
+     "summary": "The overview pipeline returns while the speaker states the two evaluation questions.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 27,
+     "role": "results",
+     "headline": "On D4RL AntMaze, ICVF pretraining beats reconstruction, contrastive and temporal-prediction baselines in both performance and representation quality.",
+     "summary": "Downstream curves, representation quality, ablations and table with a QR code, followed by a short clip.",
+     "devices": [
+      "paper_figure_paste",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "results",
+     "headline": "On XMagical from images, ICVF shines when learning from videos of other embodiments.",
+     "summary": "Same- vs cross-embodiment curves with example frames and a QR code.",
+     "devices": [
+      "paper_figure_paste",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "results",
+     "headline": "Even messy YouTube Atari videos yield representations that help downstream decision making.",
+     "summary": "Bar charts for four Atari games with sample frames and a QR code.",
+     "devices": [
+      "paper_figure_paste",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 33,
+     "role": "outlook",
+     "headline": "Future work: internet scale, beyond representations and one unified pretraining-to-finetuning algorithm.",
+     "summary": "'In the future...' with three directions added one at a time.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 35,
+     "role": "recap",
+     "headline": "If you want RL downstream, pre-train with RL.",
+     "summary": "A two-line takeaway, then dimmed with 'Thank you!' added.",
+     "devices": [
+      "takeaway_line",
+      "keyword_color",
+      "progressive_build"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2023-oral-25455",
+   "contribution": "theory",
+   "archetype": "problem_gap_fix",
+   "archetype_secondary": "theory_first",
+   "hook": "The speaker states this is a theoretical RL paper on tabular MDPs with potentially adversarial rewards.",
+   "takeaway": "Policy optimization can achieve best-of-both-worlds regret in fixed and adversarial MDPs by jointly and adaptively designing the exploration bonus and the regularization.",
+   "topics": [
+    "reinforcement learning theory",
+    "policy optimization",
+    "adversarial mdps",
+    "regret bounds",
+    "exploration"
+   ],
+   "n_slides": 9,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents best-of-both-worlds policy optimization.",
+     "summary": "Plain title slide with authors.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "The setting is fixed-horizon tabular MDPs with possibly adversarial rewards and regret minimization.",
+     "summary": "Setting bullets, then the regret definition with coloured policy and learner terms.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "Prior methods get log T regret only with fixed rewards or need the transition model; policy optimization achieves sqrt T in both, and this work adds log T in the fixed regime.",
+     "summary": "A comparison table of fixed-reward vs adversarial regret filled one method per click, ending with the improvement in red.",
+     "devices": [
+      "progressive_build",
+      "field_map",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 10,
+     "role": "gap",
+     "headline": "Standard policy optimization like PPO lacks exploration, so its regret scales with the distribution mismatch coefficient.",
+     "summary": "The PPO update with an underbraced Q estimator, then 'Issue: lack exploration' and the mismatch coefficient.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 13,
+     "role": "context",
+     "headline": "Prior work adds an exploration bonus that acts as a Q function of an artificial reward and removes the distribution mismatch.",
+     "summary": "The update with the bonus term in red, then a box defining the bonus and the conclusion.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 16,
+     "role": "gap",
+     "headline": "The bonus gives near-optimal adversarial regret but over-explores in fixed-reward MDPs, leaving open whether both properties are possible.",
+     "summary": "Luo et al.'s bound, the over-exploration issue, then a box linking sample efficiency and robustness with a question mark.",
+     "devices": [
+      "progressive_build",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 18,
+     "role": "method",
+     "headline": "Adaptively setting the KL regularization weight and an entropy-scaled bonus achieves the best of both worlds.",
+     "summary": "The jointly designed update with bonus in red and regularization in blue, then the KL-case definitions.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "method",
+     "headline": "Using a Tsallis-entropy Bregman divergence as regularizer gives a slightly better bound.",
+     "summary": "The same update with the Tsallis-case definitions.",
+     "devices": [
+      "semantic_color",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 21,
+     "role": "recap",
+     "headline": "Policy optimization achieves the best of both worlds by jointly designing bonus and regularization adaptively.",
+     "summary": "Summary bullets, then a poster pointer added.",
+     "devices": [
+      "text_slide",
+      "keyword_color",
+      "progressive_build"
+     ]
+    }
+   ]
+  }
+ ]
+}

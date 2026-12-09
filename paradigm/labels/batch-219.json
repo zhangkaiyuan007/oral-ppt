@@ -1,0 +1,724 @@
+{
+ "decks": [
+  {
+   "talk_id": "icml2026-oral-71189",
+   "contribution": "method",
+   "archetype": "diagnosis_then_fix",
+   "archetype_secondary": "problem_gap_fix",
+   "hook": "Builds up the risks of text-to-image models (copyrighted styles, NSFW content, identities) and ends on the question 'Can we make the model forget what it should not generate?'",
+   "takeaway": "Erase concepts by rotating weight directions with an orthogonal, closed-form edit that preserves the angular geometry of the weights.",
+   "topics": [
+    "diffusion models",
+    "concept erasure",
+    "model editing",
+    "text-to-image generation",
+    "ai safety"
+   ],
+   "n_slides": 13,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Orthogonal Concept Erasure for Diffusion Models is presented at ICML 2026.",
+     "summary": "Title slide with authors, USTC and Ant Group affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 6,
+     "role": "hook",
+     "headline": "Powerful text-to-image models can generate copyrighted, unsafe or identity-revealing content, so models must be made to forget.",
+     "summary": "Bullets and icons for three risk types are added one by one, ending with a red question on whether the model can forget what it should not generate.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "context",
+     "headline": "Concept erasure must map target concepts to anchors while leaving non-target concepts unchanged.",
+     "summary": "Defines the two objectives of concept erasure with before/after image pairs for erased and retained concepts.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 16,
+     "role": "gap",
+     "headline": "Training-based erasure is flexible but needs iterative fine-tuning, while closed-form editing is efficient but imprecise and damages retained concepts.",
+     "summary": "ESD's negative-guidance objective and UCE's closed-form cross-attention update are built up equation by equation, each annotated with green check and red cross pros and cons.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 19,
+     "role": "motivating_evidence",
+     "headline": "A toy perturbation study shows that weight direction controls semantics and angular geometry preserves generation quality.",
+     "summary": "The authors perturb cross-attention weights by magnitude scaling, neuron-wise rotation and layer-wise rotation and show generated cats; a boxed note states the two observations.",
+     "devices": [
+      "progressive_build",
+      "toy_example",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 24,
+     "role": "insight",
+     "headline": "Orthogonal updates rotate directions while exactly preserving norms and pairwise angles, unlike additive updates.",
+     "summary": "Additive and orthogonal updates are compared column by column on direction, magnitude and angular geometry with struck-through red versus green labels, ending in an underlined takeaway.",
+     "devices": [
+      "progressive_build",
+      "side_by_side",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 28,
+     "role": "method",
+     "headline": "Replacing UCE's additive update with an orthogonal transform turns erasure into a classical orthogonal Procrustes problem with a closed-form solution.",
+     "summary": "The additive objective is rewritten with an orthogonal matrix P and reduced to a red-boxed Procrustes problem.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 34,
+     "role": "method",
+     "headline": "For many concepts, OCE suppresses the target subspace outside the anchor subspace instead of matching vectors, and still has a closed-form solution.",
+     "summary": "Vector-wise alignment is shown to create conflicting constraints at scale; target and anchor subspaces are constructed and the subspace-suppression objective is rewritten as a trace maximisation solved via SVD.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 37,
+     "role": "results",
+     "headline": "OCE balances target erasure and non-target preservation on object, style, implicit and NSFW erasure.",
+     "summary": "Paper tables for CIFAR-10 object erasure, artistic style erasure and NSFW erasure are added one after another, with paper colour shading on key columns.",
+     "devices": [
+      "progressive_build",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 39,
+     "role": "results",
+     "headline": "OCE keeps target accuracy low and preserves other identities when erasing up to 100 celebrities, with edits taking seconds.",
+     "summary": "Multi-concept erasure figure and table for 10, 50 and 100 celebrities compared with baselines.",
+     "devices": [
+      "progressive_build",
+      "paper_figure_paste",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 40,
+     "page_end": 40,
+     "role": "qualitative",
+     "headline": "OCE transfers to FLUX and erases objects, styles, celebrities and implicit concepts.",
+     "summary": "Before/after image panels on FLUX for each erasure type, with the erased concept labelled in red.",
+     "devices": [
+      "paper_figure_paste",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 41,
+     "page_end": 42,
+     "role": "recap",
+     "headline": "OCE reframes concept erasure as geometry-aware orthogonal parameter editing that scales to multi-concept removal via subspaces.",
+     "summary": "Conclusion bullets followed by a coloured takeaway line 'Rotate directions. Preserve geometry. Erase concepts.'",
+     "devices": [
+      "progressive_build",
+      "takeaway_line",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 43,
+     "page_end": 43,
+     "role": "non_content",
+     "headline": "The ICML bumper frame accompanies the Q&A.",
+     "summary": "Venue bumper during thanks and audience questions.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2026-oral-71191",
+   "contribution": "theory",
+   "archetype": "theory_first",
+   "hook": "Presents the puzzle that two diffusion models trained on disjoint data generate nearly identical images from the same noise seed.",
+   "takeaway": "Random matrix theory on linear diffusion models predicts how consistency varies across directions, and these predictions partly carry over to deep diffusion models.",
+   "topics": [
+    "diffusion models",
+    "random matrix theory",
+    "generalization",
+    "deep learning theory"
+   ],
+   "n_slides": 13,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "A random matrix perspective explains the consistency of diffusion models.",
+     "summary": "Title slide with authors, Harvard affiliation and photos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 9,
+     "role": "hook",
+     "headline": "Diffusion models trained on non-overlapping data splits produce near-identical samples from the same seed, unlike any training image.",
+     "summary": "After a video clip, a diagram builds up splitting the training data, training two models and sampling from the same seed, then reveals matching faces and their distant nearest training neighbours.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 12,
+     "role": "context",
+     "headline": "A linear diffusion model has a closed-form Wiener-filter denoiser and sampling map that depend only on the data mean and covariance.",
+     "summary": "Equations for the affine denoiser, optimal linear denoiser, PF-ODE sampling map and Gaussian summary statistics are added in turn.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 15,
+     "role": "motivating_evidence",
+     "headline": "Linear diffusion models are consistent with expressive architectures, closer to them than to any training image.",
+     "summary": "Generated faces from UNet, DiT and the linear model are added side by side, then a pixel-distance matrix quantifies the convergence.",
+     "devices": [
+      "progressive_build",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 20,
+     "role": "question",
+     "headline": "The goal is to compute the dataset-induced variance and bias of the finite-sample denoiser and generation map.",
+     "summary": "A roadmap pipeline from training distribution to samples, empirical moments and denoiser is built up, noting trivial consistency at large n, then the target quantities (variance, expectation, bias) are added as coloured boxes.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 26,
+     "role": "method",
+     "headline": "Deterministic equivalence replaces sample-covariance fluctuations by the population covariance at a larger, isotropic effective noise scale.",
+     "summary": "The high-dimensional limit is stated and the deterministic-equivalence relation is built up with coloured annotations for the fluctuation and the effective noise, plus the Gaussian universality assumption.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 30,
+     "role": "theory",
+     "headline": "Asymptotic formulas for the mean and fluctuation of the denoiser and generation map split into overshrinkage, anisotropy and inhomogeneity terms.",
+     "summary": "A table of theoretical results is filled in and its terms are highlighted in three colours named overshrinkage, anisotropy and inhomogeneity.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 33,
+     "role": "theory",
+     "headline": "Finite data over-shrinks low-variance directions, and sample variability is larger along top principal components and for seeds aligned with them.",
+     "summary": "Each qualitative consequence is added as a colour-tagged bullet next to theory-versus-empirical plots.",
+     "devices": [
+      "progressive_build",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 36,
+     "role": "results",
+     "headline": "Random matrix theory modestly but significantly predicts per-direction variance and per-seed consistency of deep UNet diffusion models.",
+     "summary": "Violin plots show deep-model samples approaching the linear prediction at large N, plus scatter and scaling plots of predicted versus measured variance.",
+     "devices": [
+      "progressive_build",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 38,
+     "role": "recap",
+     "headline": "Shared Gaussian statistics capture part of the inhomogeneity in consistency, while higher-order moments make deep models less consistent.",
+     "summary": "Takeaway and limitation bullets beside a diagram linking dataset splits, Gaussian statistics, the linear map and the deep model.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 39,
+     "role": "closing",
+     "headline": "The work was led by Binxu Wang with Cengiz Pehlevan and supported by the Kempner Institute.",
+     "summary": "Acknowledgements slide with photos and logos.",
+     "devices": []
+    },
+    {
+     "page_start": 40,
+     "page_end": 40,
+     "role": "non_content",
+     "headline": "The ICML bumper frame accompanies the Q&A.",
+     "summary": "Venue bumper during audience questions.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2026-oral-71192",
+   "contribution": "theory",
+   "archetype": "theory_first",
+   "hook": "States the aim of understanding how transformers use context, then defines the setup of absorbing part of the context into a weight update with identical outputs.",
+   "takeaway": "Any residual block whose MLP is input- and output-controllable can absorb context into an exact rank-one parameter update, made numerically stable for low precision.",
+   "topics": [
+    "transformers",
+    "in-context learning",
+    "weight updates",
+    "interpretability",
+    "deep learning theory"
+   ],
+   "n_slides": 15,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Context and parameter updates are equivalent in modern transformer blocks.",
+     "summary": "Title slide with authors.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Removing a sub-context Y and updating the parameters by dθ should give the same logits as the full context.",
+     "summary": "A token strip, reduced context and two transformer boxes are built up, ending with a dotted red arrow from Y into the parameter update.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 8,
+     "role": "context",
+     "headline": "A general block is abstracted as a contextual block A(C,x) followed by an MLP block, so attention can be any mixer and context any modality.",
+     "summary": "Gemma-3 block diagram with callouts added noting the contextual block could be a state-space model or include image context.",
+     "devices": [
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 11,
+     "role": "context",
+     "headline": "For a simple one-layer transformer, prior work gives a rank-one weight update plus a bias update that absorbs the context.",
+     "summary": "The Dherin et al. block equation is shown with coloured terms and the closed-form ΔW and Δb′ updates.",
+     "devices": [
+      "progressive_build",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 14,
+     "role": "method",
+     "headline": "Gemma's gated, RMS-normed MLP without biases also admits an exact update by moving terms into the post-norm scale vector.",
+     "summary": "Gemma MLP block equation and diagram, then the corresponding ΔW and Δm equations.",
+     "devices": [
+      "progressive_build",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 17,
+     "role": "method",
+     "headline": "Input and output controllability let arbitrary input or output changes be absorbed into weight updates, which is what the simple update does.",
+     "summary": "Two controllability definitions with blue and red annotated terms, then the earlier simple-transformer update is shown again to read it as this mechanism.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 19,
+     "role": "theory",
+     "headline": "If g is output-controllable and f is input-controllable, a residual block can always absorb the context into parameter updates.",
+     "summary": "Slide titled 'Unified Theorem for Residual Blocks' with the block diagram and the resulting Δy, Δz and parameter updates.",
+     "devices": [
+      "progressive_build",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 24,
+     "role": "method",
+     "headline": "Applying the update block by block makes activations match after every layer, using corrected activations rather than a plain context-free pass.",
+     "summary": "A multi-layer diagram is built up with and without context and the per-layer deltas, ending with a callout on the subtlety.",
+     "devices": [
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 27,
+     "role": "results",
+     "headline": "On Gemma 1B the exact updates lose token matching in low precision, while stable updates restore near-perfect matching.",
+     "summary": "Per-token logit-difference plots for one prompt with the stable-update legend circled, then a summary over five prompts.",
+     "devices": [
+      "progressive_build",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "results",
+     "headline": "The same equivalence holds when the absorbed context is an image.",
+     "summary": "Logit-difference plots for an image prompt.",
+     "devices": []
+    },
+    {
+     "page_start": 29,
+     "page_end": 33,
+     "role": "method",
+     "headline": "Approximately inverting RMS norm to find a target hidden state avoids the element-wise division and gives a stable rank-one update.",
+     "summary": "The division term is circled in red as the source of instability, then the numbered steps of the stable update are added.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 36,
+     "role": "recap",
+     "headline": "Context can be absorbed into the parameters of any modern block, stable updates fix low precision, and a follow-up extends beyond next-token prediction.",
+     "summary": "Summary built from thumbnails of earlier figures with QR codes to the paper and the follow-up.",
+     "devices": [
+      "progressive_build",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 37,
+     "role": "non_content",
+     "headline": "The ICML bumper frame accompanies the Q&A.",
+     "summary": "Venue bumper during audience questions.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2026-oral-71193",
+   "contribution": "empirical_study",
+   "contribution_secondary": "theory",
+   "archetype": "question_driven",
+   "archetype_secondary": "example_driven",
+   "hook": "Asks 'Do LLMs reason or memorize?' and has the audience memorise a table of equations, then vote on how a transformer would learn it.",
+   "takeaway": "Initialization scale controls whether networks memorize or reason through condensation, and in attention it drives repeated cycles of focusing on and diluting from frequent tokens.",
+   "topics": [
+    "training dynamics",
+    "attention",
+    "initialization",
+    "condensation",
+    "reasoning",
+    "deep learning theory"
+   ],
+   "n_slides": 43,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Focus and Dilution describes the multi-stage learning process of attention.",
+     "summary": "Title slide with authors and Shanghai Jiao Tong University affiliation.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "hook",
+     "headline": "Whether LLMs reason or memorize can be made concrete by defining the two through examples.",
+     "summary": "Two text slides with the questions 'LLMs Reason or Memorize?' and 'What is Memorization & Reasoning?'.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 15,
+     "role": "example",
+     "headline": "The same data can be stored by memorization, function relations, symmetry or composition, ordered by memory versus reasoning complexity.",
+     "summary": "A table of equations is progressively reorganised into function relations, symmetries and four elementary composition functions, with arrows for reasoning and memory complexity and a highlighted 'How will a Transformer do?' band for an audience vote.",
+     "devices": [
+      "progressive_build",
+      "running_example",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 21,
+     "role": "motivating_evidence",
+     "headline": "Increasing the initialization hyperparameter γ moves a transformer from memorization to function relations, symmetry and composition.",
+     "summary": "After a 'key hyperparameter γ' slide, the same example slide is shown with each solution highlighted as an arrow for growing γ, ending with the statement 'γ tunes the reasoning depth of a model'.",
+     "devices": [
+      "running_example",
+      "progressive_build",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 23,
+     "role": "method",
+     "headline": "The γ-initialization draws weights from a Gaussian with standard deviation (1/d_in)^γ.",
+     "summary": "Definition slide advocating γ-initialization with the network and initialization formula, γ in red.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 26,
+     "role": "insight",
+     "headline": "With small initialization, neurons in a layer condense to the same direction, so the effective network is much smaller.",
+     "summary": "A video of neurons condensing on a 1D fit, a schematic of five neurons clustering into two, and Breiman's overparameterization question with highlighted text answered by condensation.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 32,
+     "role": "analysis",
+     "headline": "Small initialization condenses to low complexity and learns composition, larger initialization learns symmetric maps, and very large initialization memorizes.",
+     "summary": "Three rows (small, large, very large initialization) are filled in step by step as chains from condensation to complexity to what is learned.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 35,
+     "role": "results",
+     "headline": "γ=1 initialization gives lower loss across model sizes and better reasoning benchmarks than standard initialization.",
+     "summary": "Scaling-law plot with annotations and a benchmark table with gains, under titles 'γ = 1 significantly better'.",
+     "devices": [
+      "assertion_title",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 37,
+     "role": "analysis",
+     "headline": "With small initialization, weight matrices condense on gradually more directions during training.",
+     "summary": "Column-correlation plots over training for small and standard initialization, with a red label added.",
+     "devices": [
+      "progressive_build",
+      "paper_figure_paste",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 41,
+     "role": "results",
+     "headline": "Increasing γ lets a conditional diffusion model generalise compositionally on a task previously reported as a failure mode.",
+     "summary": "A shape/size/colour cube with seen and unseen cases and failed samples is built up, training data circled, then a row of outputs across initialization scales reaching the target.",
+     "devices": [
+      "progressive_build",
+      "annotated_image",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 42,
+     "page_end": 42,
+     "role": "recap",
+     "headline": "The talk advocates a simple γ-initialization for better reasoning and scaling.",
+     "summary": "The γ-initialization definition slide returns as the section's takeaway.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 43,
+     "page_end": 43,
+     "role": "analysis",
+     "headline": "For two-layer ReLU networks, small initialization falls in a condensed regime of the phase diagram.",
+     "summary": "Phase diagram of initialization separating linear, critical and condensed regimes.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 44,
+     "page_end": 44,
+     "role": "question",
+     "headline": "Why does condensation happen?",
+     "summary": "A single-line question slide.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 45,
+     "page_end": 46,
+     "role": "context",
+     "headline": "Condensation has been studied from fully connected to convolutional networks and embeddings, and this paper visualises it in transformers.",
+     "summary": "A timeline FNN to CNN to Embedding to Transformer with the group's papers listed, this paper highlighted in red.",
+     "devices": [
+      "field_map"
+     ]
+    },
+    {
+     "page_start": 47,
+     "page_end": 49,
+     "role": "context",
+     "headline": "The study uses a one-layer transformer on Markov sequences with one high-frequency token and cross-entropy on the last token.",
+     "summary": "Model, data and loss definitions are added one at a time.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 50,
+     "page_end": 52,
+     "role": "analysis",
+     "headline": "In the first stage W_Q and W_K stay random while embeddings condense, giving uniform attention.",
+     "summary": "Gradient expressions at zero, a loss curve with column-correlation insets boxed in red, and attention heatmaps over training with the first phase boxed.",
+     "devices": [
+      "progressive_build",
+      "chart_annotation",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 53,
+     "page_end": 59,
+     "role": "analysis",
+     "headline": "In the second stage a critical point set by the data distribution makes all tokens focus attention on the most frequent token.",
+     "summary": "Attention heatmaps with a new phase boxed, the existence of a second critical point with the high-frequency term boxed, per-type loss curves and W_Q, W_K condensing on two directions.",
+     "devices": [
+      "chart_annotation",
+      "equation_annotation",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 60,
+     "page_end": 62,
+     "role": "analysis",
+     "headline": "In the third stage attention of low-frequency tokens dilutes as their embeddings move away from the frequent token.",
+     "summary": "Attention heatmaps with the dilution phase in a dashed box, embedding trajectories circled, and the loss curve with W_0 condensing on more directions.",
+     "devices": [
+      "chart_annotation",
+      "annotated_image",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 63,
+     "page_end": 65,
+     "role": "analysis",
+     "headline": "A new embedding direction then emerges and the focus-and-dilute cycle repeats on the next most frequent tokens.",
+     "summary": "Embedding scatter plots for stages 3 and 4 with direction annotations, then text describing the repeating cycle.",
+     "devices": [
+      "annotated_image",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 66,
+     "page_end": 69,
+     "role": "analysis",
+     "headline": "On WikiText, a token's attention goes from uniform to focusing on whitespace, dilutes, and then focuses on the second most frequent token.",
+     "summary": "The same attention-over-training heatmap is shown with a red box moving down the training steps, with a video clip in between.",
+     "devices": [
+      "moving_highlight",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 70,
+     "page_end": 71,
+     "role": "extension",
+     "headline": "The group is building a website of deep learning phenomena, including the frequency principle.",
+     "summary": "Screenshot of the dlphenomena.wiki site and a frequency-principle example of a network fitting an image from coarse to fine.",
+     "devices": []
+    },
+    {
+     "page_start": 72,
+     "page_end": 72,
+     "role": "closing",
+     "headline": "A course, a book, an open-access journal and the poster session are available.",
+     "summary": "QR codes for the YouTube course and book, journal cover and poster location.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 73,
+     "page_end": 73,
+     "role": "recap",
+     "headline": "Reasoning ability depends on initialization through condensation, and attention trains by focusing and diluting.",
+     "summary": "Conclusion slide summarising condensation, γ-initialization and the one-layer transformer study, with acknowledgements; Q&A follows.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 74,
+     "page_end": 74,
+     "role": "backup",
+     "headline": "γ=1 sits at a phase transition with the best final loss, trading off condensation against trainability.",
+     "summary": "Backup plot of final loss versus initialization scale shown during Q&A.",
+     "devices": [
+      "chart_annotation"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1036 @@
+{
+ "decks": [
+  {
+   "talk_id": "iclr2023-oral-12719",
+   "contribution": "empirical_study",
+   "contribution_secondary": "method",
+   "archetype": "contribution_walkthrough",
+   "archetype_secondary": "diagnosis_then_fix",
+   "hook": "Opens on the rapid improvement of large pretrained models and asks how to best leverage them when adapting to downstream tasks.",
+   "takeaway": "Mitigating feature distortion alone does not give safe adaptation; LP+FT variants whose linear probe also avoids simplicity bias keep generalization and help safety.",
+   "topics": [
+    "transfer learning",
+    "fine-tuning",
+    "linear probing",
+    "simplicity bias",
+    "robustness",
+    "out-of-distribution generalization"
+   ],
+   "n_slides": 18,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "A closer look at model adaptation using feature distortion and simplicity bias.",
+     "summary": "Title slide with paper title, author photos and lab logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Large-scale pretrained models have improved rapidly, raising the question of how to leverage them for downstream transfer.",
+     "summary": "Bullets on data, architectures and self-supervised learning, ending in a boxed question about adaptation.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 6,
+     "role": "context",
+     "headline": "Linear probing beats fine-tuning out of distribution while fine-tuning wins in distribution.",
+     "summary": "Builds the two adaptation protocols, LP and FT, with network cartoons and adds the ID and OOD accuracy comparisons from prior work.",
+     "devices": [
+      "progressive_build",
+      "side_by_side",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 10,
+     "role": "context",
+     "headline": "Fine-tuning distorts pretrained features in the OOD subspace, and controlling this distortion improves both ID and OOD accuracy.",
+     "summary": "Prior-work feature-distortion figure is built up for FT and LP, ending with the LP+FT idea as the remedy.",
+     "devices": [
+      "progressive_build",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "gap",
+     "headline": "OOD generalization is only one aspect of downstream performance; adapted models should also be safe and reliable.",
+     "summary": "A boxed statement with example images of corruption, adversarial and anomaly inputs over the LP to LP+FT diagram.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 15,
+     "role": "contributions",
+     "headline": "The paper contributes a joint safety-generalization analysis, a simplicity-bias perspective with modified protocols, and an evaluation of the LP+FT family.",
+     "summary": "Numbered contribution list revealed one item per click.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 18,
+     "role": "setup",
+     "headline": "Three protocols are compared with two backbones on three ID/OOD dataset pairs using generalization and safety metrics.",
+     "summary": "Protocols, models, datasets table and metric lists are added one block at a time.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 21,
+     "role": "results",
+     "headline": "Mitigating feature distortion is not enough for safe adaptation, but LP+FT is a good start.",
+     "summary": "A question box, then an average-rank heatmap over metrics with check marks, then a verdict line.",
+     "devices": [
+      "question_slide",
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "signpost",
+     "headline": "The talk moves to the second contribution, mitigating simplicity bias and feature distortion.",
+     "summary": "Contribution list returns with item 2 highlighted and the others greyed.",
+     "devices": [
+      "checklist_callback",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 26,
+     "role": "insight",
+     "headline": "Avoiding simplicity bias is the complementary perspective needed alongside feature distortion for safe adaptation.",
+     "summary": "A three-box chain is built from 'distortion is not sufficient' to 'simplicity bias', with a prior-work figure of simple versus complex features.",
+     "devices": [
+      "progressive_build",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 29,
+     "role": "insight",
+     "headline": "Better linear probes for LP+FT can avoid both feature distortion and simplicity bias.",
+     "summary": "A boxed question leads by arrow to 'Better LPs for LP+FT', followed by three reasons for modifying the LP step.",
+     "devices": [
+      "question_slide",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 35,
+     "role": "method",
+     "headline": "Three LP variants (VAT, UDP, Soup) target simplicity bias by perturbing hidden representations, maximizing margin, or averaging diverse sparse classifiers.",
+     "summary": "Each variant is added as a column with its objective, diagram and a one-line purpose box.",
+     "devices": [
+      "progressive_build",
+      "parallel_columns",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 42,
+     "role": "results",
+     "headline": "On the synthetic Dominoes dataset the LP variants improve randomized OOD accuracy over vanilla LP+FT across correlation levels.",
+     "summary": "The Dominoes setup is built from ID and OOD image pairs, then bar charts for three correlation levels are added and boxed.",
+     "devices": [
+      "progressive_build",
+      "chart_annotation",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 43,
+     "page_end": 43,
+     "role": "signpost",
+     "headline": "The talk moves to the third contribution, evaluating the LP+FT family.",
+     "summary": "Contribution list returns with item 3 highlighted.",
+     "devices": [
+      "checklist_callback",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 44,
+     "page_end": 44,
+     "role": "setup",
+     "headline": "The LP(*)+FT variants are evaluated with the same models, datasets and metrics as the joint analysis.",
+     "summary": "The earlier setup slide is reused with protocols replaced by the LP+FT family.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 45,
+     "page_end": 48,
+     "role": "results",
+     "headline": "LP(*)+FT variants perform at least comparably to vanilla LP+FT, with the VAT variant improving ID, OOD and corruption accuracy on DomainNet.",
+     "summary": "Per-dataset result tables are added one at a time, each with a callout verdict.",
+     "devices": [
+      "progressive_build",
+      "paper_table_paste",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 49,
+     "page_end": 49,
+     "role": "recap",
+     "headline": "The contributions are the joint analysis, LP(x) variants for simplicity bias and feature distortion, and the evaluation of the LP+FT family.",
+     "summary": "Contribution summary beside a thank-you box with contact and QR code.",
+     "devices": [
+      "qr_link",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 50,
+     "page_end": 50,
+     "role": "non_content",
+     "headline": "ICLR venue bumper.",
+     "summary": "Conference logo frame after the talk.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12720",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Opens with the beta-VAE objective and the rate-distortion curve traced by training many VAEs with different KL weights.",
+   "takeaway": "A response hypernetwork lets one Multi-Rate VAE training run produce the whole rate-distortion curve at small parameter and time cost.",
+   "topics": [
+    "variational autoencoders",
+    "rate-distortion",
+    "hypernetworks",
+    "hyperparameter tuning",
+    "generative models"
+   ],
+   "n_slides": 17,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Multi-Rate VAE: train once, get the full rate-distortion curve.",
+     "summary": "Title slide with authors and institution logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "VAEs are trained with the beta-VAE objective, where beta trades off distortion and rate.",
+     "summary": "The beta-VAE loss with distortion and rate terms labelled by underbraces.",
+     "devices": [
+      "equation_annotation",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Training VAEs at different beta values traces out a rate-distortion curve.",
+     "summary": "A rate-distortion plot with points for different beta and matching face samples.",
+     "devices": []
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "The KL weight beta changes model behaviour substantially and requires careful tuning, which means training many VAEs.",
+     "summary": "Bullets on low-distortion and low-rate regimes with samples per beta, then a takeaway line on tuning beta.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "insight",
+     "headline": "If the response function from beta to optimal parameters could be learned directly, one training run would cover all trade-offs.",
+     "summary": "Defines encoder and decoder response functions, then shows loss landscapes across beta with the response curve and poses the idea as a question.",
+     "devices": [
+      "progressive_build",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "method",
+     "headline": "MR-VAEs model the response function with a hypernetwork that gates each layer's weights and biases by a function of log beta.",
+     "summary": "Equations for the beta-conditioned weight and bias, then the equivalent pre-activation gating form.",
+     "devices": [
+      "equation_annotation",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "The parameterization is a beta-dependent gate on each base layer, adding about 3% parameters and exactly representing linear VAE response functions.",
+     "summary": "Block diagram of base layer and beta gating path with two bullets on cost and exactness.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "results",
+     "headline": "MR-VAEs add only a small memory and computation overhead across architectures.",
+     "summary": "A table of parameter counts for beta-VAE and MR-VAE with percentage increase.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 13,
+     "role": "method",
+     "headline": "MR-VAEs are trained with an objective analogous to self-tuning networks, sampling beta per example in each minibatch.",
+     "summary": "The global response-function objective, then the training algorithm in pseudocode.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "results",
+     "headline": "A single MR-VAE run recovers a competitive rate-distortion curve that otherwise needs many retrained beta-VAEs.",
+     "summary": "A table of parameters, training time and curve availability beside a rate-distortion plot comparing methods.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "results",
+     "headline": "The same competitive rate-distortion curves hold across image and text tasks and architectures.",
+     "summary": "A grid of rate-distortion plots for several datasets.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "qualitative",
+     "headline": "One MR-VAE generates samples at various rates, with similar outputs for a shared latent code.",
+     "summary": "Image grids by beta for beta-VAEs and an MR-VAE.",
+     "devices": [
+      "side_by_side",
+      "qualitative_grid"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "extension",
+     "headline": "Because MR-VAEs learn all beta values at once, proxy metrics such as FID can be analysed against beta after one run.",
+     "summary": "FID versus beta plots for two datasets.",
+     "devices": []
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "ablation",
+     "headline": "MR-VAEs are robust to the choice of the beta sampling range.",
+     "summary": "Two rate-distortion plots varying the lower and upper sampling bounds, with overlapping curves.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "closing",
+     "headline": "More experiments and analysis are in the paper.",
+     "summary": "Pointer to the paper with a QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12721",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Real-robot clips show the same robot moving differently on different floors and with an obstructed wheel.",
+   "takeaway": "Embedding the observed impact of actions instead of their semantics, with an order-invariant transformer actor, makes navigation agents robust to unseen motion drifts.",
+   "topics": [
+    "embodied ai",
+    "visual navigation",
+    "reinforcement learning",
+    "robustness",
+    "action embeddings"
+   ],
+   "n_slides": 30,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Moving forward by moving backward: embedding action impact over action semantics.",
+     "summary": "Title slide with authors, affiliations, project link and QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 5,
+     "role": "hook",
+     "headline": "The same robot moves faster, slower or drifts depending on the floor and wheel obstructions.",
+     "summary": "Side-by-side robot photos labelled faster/slower, video clips, and photos of a taped wheel.",
+     "devices": [
+      "side_by_side",
+      "annotated_image",
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 10,
+     "role": "context",
+     "headline": "Motion drifts change how far a move or rotate action actually takes the agent.",
+     "summary": "Cartoon of an agent moving 0.2 m with positive and negative drifts, then rotation drifts, followed by a clip.",
+     "devices": [
+      "progressive_build",
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 14,
+     "role": "context",
+     "headline": "Training samples small movement and rotation drifts while testing uses drifts from unseen ranges.",
+     "summary": "Formal problem statement built up: drift distributions at training, actuator-noise comparison, and unseen drifts at testing.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 17,
+     "role": "insight",
+     "headline": "Under drift, a rotate-90 action actually rotates by 75 to 105 degrees, so the agent should encode action impact rather than action semantics.",
+     "summary": "Clock icons show the outcomes of rotate-90 and rotate-60 under drift; the action labels are struck through and replaced by 'Action Impact'.",
+     "devices": [
+      "progressive_build",
+      "running_example",
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 20,
+     "role": "insight",
+     "headline": "Each action-impact embedding dimension records the observed outcome of that action, so embeddings carry impact, not semantics.",
+     "summary": "An embedding table where the highlighted row moves as different actions are taken, with the impact clock beside it and a closing statement.",
+     "devices": [
+      "moving_highlight",
+      "running_example",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 24,
+     "role": "gap",
+     "headline": "A conventional linear actor has fixed weights per action and so memorizes action semantics, ignoring the impact embeddings.",
+     "summary": "Embeddings feed a linear actor; weight vectors for individual actions are highlighted, ending with a 'However' line.",
+     "devices": [
+      "progressive_build",
+      "moving_highlight",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "method",
+     "headline": "Replacing the linear actor with a transformer shares weights across actions and avoids memorizing semantics.",
+     "summary": "Same embedding schematic with the linear block redrawn as a transformer.",
+     "devices": [
+      "diagram_morph",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 28,
+     "role": "overview",
+     "headline": "The Action Adaptive Policy adds an action-impact encoder and an order-invariant head to a regular navigation policy.",
+     "summary": "A regular policy diagram, then the AAP diagram with new modules in purple and a caption on the encoder's role.",
+     "devices": [
+      "diagram_morph",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 32,
+     "role": "method",
+     "headline": "The action-impact encoder summarizes the state change from consecutive observations and writes it into the embedding slot of the executed action.",
+     "summary": "The encoder diagram is built up from inputs to feature extraction and RNN update, with a short animation clip.",
+     "devices": [
+      "progressive_build",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 33,
+     "role": "method",
+     "headline": "The order-invariant head is a transformer over action embeddings that replaces the linear actor.",
+     "summary": "Policy network diagram with the head enlarged in an inset showing the transformer layers.",
+     "devices": [
+      "zoom_inset"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 34,
+     "role": "setup",
+     "headline": "Experiments use the RoboTHOR, Habitat and PettingZoo environments.",
+     "summary": "Three environment logos with citations.",
+     "devices": []
+    },
+    {
+     "page_start": 35,
+     "page_end": 37,
+     "role": "results",
+     "headline": "AAP outperforms baselines across unseen rotation drifts on PointNav and ObjectNav in RoboTHOR and on PointNav in Habitat.",
+     "summary": "Success-rate curves over drift magnitude with the training range marked.",
+     "devices": [
+      "chart_annotation",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 39,
+     "role": "setup",
+     "headline": "In a harder setting the agent has its left-turn or right-turn actions disabled.",
+     "summary": "Two text blocks describing the disabled-action conditions.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 40,
+     "page_end": 40,
+     "role": "results",
+     "headline": "With turn actions disabled, AAP keeps about 96% PointNav success while baselines fall below 30%.",
+     "summary": "Table of success rates with the AAP row in red.",
+     "devices": [
+      "table_highlight",
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 41,
+     "page_end": 42,
+     "role": "demo",
+     "headline": "Episodes show the agent turning right to escape a corner without left turns and finding a basketball under a large rotation drift.",
+     "summary": "Two labelled first-person frames followed by a video clip.",
+     "devices": [
+      "video_grid"
+     ]
+    },
+    {
+     "page_start": 43,
+     "page_end": 44,
+     "role": "setup",
+     "headline": "A real-world RoboTHOR test trains in ProcTHOR and asks the robot to find an apple or chair from two start locations.",
+     "summary": "Photo of the real room and a floor plan with start positions.",
+     "devices": [
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 45,
+     "page_end": 45,
+     "role": "results",
+     "headline": "In the real world AAP reaches 65% success versus 30% and 25% for EmbCLIP baselines.",
+     "summary": "Three-row success-rate table.",
+     "devices": [
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 46,
+     "page_end": 47,
+     "role": "demo",
+     "headline": "The real robot finds the chair under a 60-degree rotation drift.",
+     "summary": "Robot camera view and top-down view, followed by a video clip.",
+     "devices": [
+      "video_grid"
+     ]
+    },
+    {
+     "page_start": 48,
+     "page_end": 48,
+     "role": "closing",
+     "headline": "Poster number, project link and authors.",
+     "summary": "Repeat of the title slide with poster number and QR code.",
+     "devices": [
+      "qr_link",
+      "bookend"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12722",
+   "contribution": "benchmark_dataset",
+   "contribution_secondary": "empirical_study",
+   "archetype": "question_driven",
+   "hook": "Opens with Codex pass rates on HumanEval rising smoothly with model size.",
+   "takeaway": "Transpiling execution-based Python benchmarks into 10+ languages enables multilingual evaluation, which shows large multilingual models beat monolingual ones and generalize out of domain through knowledge spillover.",
+   "topics": [
+    "code generation",
+    "language models",
+    "benchmarks",
+    "multilingual evaluation",
+    "program synthesis"
+   ],
+   "n_slides": 17,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Multi-lingual evaluation of code generation models.",
+     "summary": "Title slide with speaker and author list.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Codex pass rate on HumanEval increases smoothly with model size.",
+     "summary": "A pass@1 table by model size beside a plot against log model size.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Measuring code generation needs only simple function-completion programs evaluated against test cases, as in HumanEval and MBPP.",
+     "summary": "A question title with its answer, a prompt and completion example, and bullets on existing datasets.",
+     "devices": [
+      "question_slide",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "method",
+     "headline": "Evaluation scales to other languages by transpiling prompts and test cases through an abstract representation.",
+     "summary": "A question title answered by an AST hub diagram to several languages, with the two properties that make it feasible.",
+     "devices": [
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "method",
+     "headline": "The conversion maps the Python signature, docstring and test cases into each target language with type inference.",
+     "summary": "Original Python data and converted Java data side by side with labelled parts.",
+     "devices": [
+      "side_by_side",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "results",
+     "headline": "Multilingual models above 2.7B parameters consistently outperform the best monolingual models.",
+     "summary": "A question title with answer, compute-allocation diagram and pass-rate plots by model size.",
+     "devices": [
+      "question_slide",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "results",
+     "headline": "Models achieve non-zero pass rates on languages they were not trained on.",
+     "summary": "A question title with a grid of pass-rate plots across languages and green takeaway text.",
+     "devices": [
+      "question_slide",
+      "small_multiples",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 10,
+     "role": "analysis",
+     "headline": "Out-of-domain generalization is explained by knowledge spillover: training data in one language contains code from others.",
+     "summary": "Example of JavaScript embedded in a Python script, then a mental-model figure of overlapping language knowledge, then linked to the pass-rate plots.",
+     "devices": [
+      "question_slide",
+      "metaphor_figure",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "results",
+     "headline": "Access to a reference solution in another language makes zero-shot translation much more accurate.",
+     "summary": "Three paper plots on translation pass rates, source-language effects and per-problem solve rates, each with a caption.",
+     "devices": [
+      "paper_figure_paste",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "results",
+     "headline": "Few-shot prompting improves out-of-domain performance mainly by reducing non-assertion errors.",
+     "summary": "A question title with three plots and green takeaway captions.",
+     "devices": [
+      "question_slide",
+      "paper_figure_paste",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "method",
+     "headline": "Sampling and filtering by converted test cases bootstraps synthetic canonical solutions for other evaluation types.",
+     "summary": "Data conversion diagram extended with a model producing filtered solutions.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "results",
+     "headline": "Conditioning on more right context makes code insertion more accurate.",
+     "summary": "Pasted paper tables on insertion accuracy with a takeaway.",
+     "devices": [
+      "paper_table_paste",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "results",
+     "headline": "Multilingual models are consistently more robust to prompt perturbation.",
+     "summary": "A bar-and-line chart on MBJSP with a takeaway.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "extension",
+     "headline": "The MXEval datasets and evaluation code supporting 10+ languages are released.",
+     "summary": "QR codes for Hugging Face and GitHub with bullets on datasets, languages and tasks.",
+     "devices": [
+      "qr_link",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "results",
+     "headline": "ChatGPT and GPT-4 perform well across 10+ languages on multilingual HumanEval, and one-shot prompting helps them follow the format.",
+     "summary": "A table of pass rates by language and model with notes and a blog QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "closing",
+     "headline": "Pointer to the datasets and code.",
+     "summary": "The release slide shown again while the speaker thanks the audience.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "non_content",
+     "headline": "ICLR venue bumper during Q&A.",
+     "summary": "Conference logo frame; the speech is Q&A.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12723",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Opens with how powerful and widely used deep networks are, yet how hard they are to understand.",
+   "takeaway": "CLIP-Dissect labels individual neurons with open-vocabulary concepts using CLIP, with no labelled data or training, more accurately and over 10x faster than prior methods.",
+   "topics": [
+    "interpretability",
+    "neuron descriptions",
+    "clip",
+    "vision models",
+    "network dissection"
+   ],
+   "n_slides": 19,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "CLIP-Dissect: automatic description of neuron representations in deep vision networks.",
+     "summary": "Title slide with authors, photos, ICLR logo and arXiv/GitHub links.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "DNNs are powerful and widely used, yet it is very hard to understand why and how they work.",
+     "summary": "A motivation bullet, then a second bullet with a comic and architecture diagrams.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 7,
+     "role": "context",
+     "headline": "Understanding DNNs matters for safety, trust, debugging and designing better models.",
+     "summary": "Reasons are added one image column at a time with icons and check-mark bullets.",
+     "devices": [
+      "progressive_build",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 10,
+     "role": "context",
+     "headline": "Inspired by neuroscience, the work studies the function of individual hidden neurons.",
+     "summary": "A bullet, a brain region map, then an arrow to a network with a gymnastics neuron and its top images.",
+     "devices": [
+      "progressive_build",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 13,
+     "role": "gap",
+     "headline": "Existing studies of individual neurons rely on manual inspection, which is interesting but time consuming.",
+     "summary": "Bullet on manual inspection with a citation list and the Spiderman neuron example.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 20,
+     "role": "gap",
+     "headline": "Automated neuron description methods need labelled concept data or a trained generative model and struggle to generalize.",
+     "summary": "Network Dissection and MILAN are described in two columns with their limitations listed one by one.",
+     "devices": [
+      "progressive_build",
+      "parallel_columns",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 22,
+     "role": "contributions",
+     "headline": "CLIP-Dissect fully automates neuron description and is label-free, training-free and open-vocabulary.",
+     "summary": "The method figure, then dimmed with a yellow benefits box on top.",
+     "devices": [
+      "spotlight_dim",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 25,
+     "role": "method",
+     "headline": "CLIP-Dissect takes any concept set, any unlabelled probing dataset and any vision network.",
+     "summary": "The three inputs are listed one per click with icons and highlighted properties.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 30,
+     "role": "method",
+     "headline": "The algorithm computes a CLIP concept-activation matrix, records neuron activations and labels each neuron with its most similar concept.",
+     "summary": "The pipeline figure stays fixed while each step is boxed and its bullet revealed.",
+     "devices": [
+      "step_synced_diagram",
+      "moving_highlight",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 35,
+     "role": "method",
+     "headline": "The choice of similarity function is crucial, and the proposed soft WPMI works best among four options.",
+     "summary": "Four similarity functions are added as numbered formula boxes, ending with an example neuron where soft WPMI succeeds and cosine fails.",
+     "devices": [
+      "progressive_build",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 36,
+     "role": "method",
+     "headline": "The output is a text description of each neuron, covering diverse and complex concepts.",
+     "summary": "Two neurons with top activating images and assigned concepts.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 41,
+     "role": "setup",
+     "headline": "Final-layer neurons with known class labels serve as ground truth, scored by embedding similarity and accuracy.",
+     "summary": "The key idea, a sea-lion neuron example, then a table of labels from each method with similarity scores added column by column.",
+     "devices": [
+      "progressive_build",
+      "running_example",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 42,
+     "page_end": 42,
+     "role": "results",
+     "headline": "On ResNet-50 final-layer neurons CLIP-Dissect has higher similarity to ground truth than Network Dissection and MILAN.",
+     "summary": "Two bar charts of CLIP and mpnet cosine similarity by method.",
+     "devices": []
+    },
+    {
+     "page_start": 43,
+     "page_end": 45,
+     "role": "results",
+     "headline": "On ResNet-18 Places CLIP-Dissect beats Network Dissection and is more than 10x faster than baselines.",
+     "summary": "Accuracy table, then a runtime table with the highlight and a green takeaway line.",
+     "devices": [
+      "progressive_build",
+      "table_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 46,
+     "page_end": 49,
+     "role": "qualitative",
+     "headline": "CLIP-Dissect descriptions of hidden-layer neurons usually match the highly activating images.",
+     "summary": "Image rows for neurons of several layers and models with labels from each method, then a green verdict line.",
+     "devices": [
+      "qualitative_grid",
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 50,
+     "page_end": 52,
+     "role": "results",
+     "headline": "In a crowdsourced MTurk study raters mostly agreed with CLIP-Dissect descriptions.",
+     "summary": "Study setup with an example question, then a bar chart of average ratings versus a random baseline.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 53,
+     "page_end": 53,
+     "role": "extension",
+     "headline": "Using CLIP-Dissect reveals that the stronger the weight between two neurons, the more similar their concepts.",
+     "summary": "Diagram of the two highest weights in ResNet-50's final layer connecting neurons with matching concepts.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 54,
+     "page_end": 54,
+     "role": "recap",
+     "headline": "CLIP-Dissect gives high-quality neuron descriptions, is computationally efficient and flexible.",
+     "summary": "Three numbered benefit columns with icons, poster number and links.",
+     "devices": [
+      "parallel_columns",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 55,
+     "page_end": 55,
+     "role": "non_content",
+     "headline": "ICLR venue bumper.",
+     "summary": "Conference logo frame after the talk.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

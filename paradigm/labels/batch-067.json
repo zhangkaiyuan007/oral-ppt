@@ -1,0 +1,1164 @@
+{
+ "decks": [
+  {
+   "talk_id": "rss2022-oral-s10-09",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "An ice-cream-scooping robot that fails under changed conditions or new user preferences, plus a lab robot passing too close to fragile objects.",
+   "takeaway": "Learning a language-parameterised residual cost term lets users correct, constrain and modify a robot planner's behaviour at test time.",
+   "topics": [
+    "robot motion planning",
+    "natural language feedback",
+    "cost function learning",
+    "human-robot interaction"
+   ],
+   "n_slides": 20,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "non_content",
+     "headline": "The session chair introduces the talk over a camera view.",
+     "summary": "Camera-only frame of the speaker at the podium while the chair announces the talk.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "hook",
+     "headline": "A robot that usually works can still fail when conditions or user preferences change.",
+     "summary": "An ice-cream-scooping scenario with a user request, followed by lab photos of a robot moving too close to fragile objects.",
+     "devices": []
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Fixing a failing planner today requires an engineer to rewrite hand-specified cost functions, which ordinary users cannot do.",
+     "summary": "A bullet list of why planners fail (distribution shift, changed preferences, planner failure), then a cartoon of a confused robot and a frustrated engineer.",
+     "devices": [
+      "text_slide",
+      "question_slide",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "contributions",
+     "headline": "Language, which people already use to adjust plans together, can be used to correct, constrain and modify robot plans at test time.",
+     "summary": "A photo of people cooking together motivates language as a concise feedback channel, then a single colour-coded statement of the talk's goal.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 11,
+     "role": "gap",
+     "headline": "Prior corrective-feedback work uses joysticks or demonstrations, and language-feedback work only changes goals, not constraints.",
+     "summary": "A citation list is progressively annotated with icons for physical corrections and language feedback, with ticks and crosses for what each supports.",
+     "devices": [
+      "progressive_build",
+      "field_map"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 13,
+     "role": "context",
+     "headline": "A robot's planning objective is a composition of several cost terms optimised by a planner.",
+     "summary": "Robot objective equals a sum of costs shown as cost maps, then expanded into goal, self-collision, joint-limit and collision terms.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "method",
+     "headline": "A learned residual feedback cost plus a switch on the goal cost lets feedback both add constraints and change goals.",
+     "summary": "The objective equation gains a red 'Feedback Cost' term and a switch on the goal cost, annotated as language-parameterised.",
+     "devices": [
+      "equation_annotation",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 17,
+     "role": "method",
+     "headline": "A network maps the language correction and the robot and environment state to a residual cost map that the planner adds to its other costs.",
+     "summary": "The feedback cost is written as a function of language, environment and robot state, then built up as a network diagram feeding a motion planner.",
+     "devices": [
+      "boxed_formula",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "method",
+     "headline": "The cost network is trained on procedurally generated environments with templated language covering many expression types.",
+     "summary": "Grids of synthetic scenes and example cost maps per feedback type.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "setup",
+     "headline": "Testing uses held-out virtual environments and real tabletop scenes with unseen instructions, objects, clutter and poses.",
+     "summary": "Example simulated and real test scenes beside a list of what is unseen.",
+     "devices": []
+    },
+    {
+     "page_start": 20,
+     "page_end": 22,
+     "role": "example",
+     "headline": "At inference the model turns an instruction and the scene into a cost map, and the planner rolls out a trajectory with it.",
+     "summary": "One instance is walked through step by step: the input scene and instruction, the generated cost map, then the executed real-robot trajectory.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "qualitative",
+     "headline": "With a language correction the robot takes a path far away from the fragile objects.",
+     "summary": "Two real-robot photos for 'go from under the meat can' returning to the earlier fragile-objects scenario.",
+     "devices": [
+      "bookend",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "signpost",
+     "headline": "The talk moves to results.",
+     "summary": "Section divider titled 'Results'.",
+     "devices": []
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "qualitative",
+     "headline": "One language correction applies across multiple environments at once.",
+     "summary": "A 2x2 grid of real-robot scenes executing the same correction.",
+     "devices": [
+      "assertion_title",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 27,
+     "role": "qualitative",
+     "headline": "Language feedback can control parameters such as speed along the path.",
+     "summary": "Two rollouts for 'go slower' and 'go faster', with the trajectory drawn in on the second click.",
+     "devices": [
+      "progressive_build",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "qualitative",
+     "headline": "Multiple language corrections can be composed at the same time.",
+     "summary": "A rollout for 'stay away from the cheez-it and go slower'.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "recap",
+     "headline": "The method corrects robot plans from language by learning a language-parameterised additive cost term.",
+     "summary": "A What/How/Why summary table, followed by thanks and a poster pointer.",
+     "devices": [
+      "keyword_color",
+      "text_slide"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2022-oral-s11-01",
+   "contribution": "empirical_study",
+   "contribution_secondary": "benchmark_dataset",
+   "archetype": "empirical_study",
+   "hook": "Tactile sensing is usually used reactively; predicting tactile signals would enable proactive manipulation control.",
+   "takeaway": "Comparing tactile prediction models on a new pick-and-move dataset shows that action-conditioned models predict tactile change ahead of time and support slip prediction, while standard metrics can mislead.",
+   "topics": [
+    "tactile sensing",
+    "tactile prediction",
+    "slip detection",
+    "robot manipulation",
+    "video prediction"
+   ],
+   "n_slides": 9,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Action-conditioned tactile prediction, with slip prediction as a case study.",
+     "summary": "Title slide with authors and photos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "gap",
+     "headline": "Tactile sensing is applied reactively today, whereas tactile prediction would allow proactive control.",
+     "summary": "Bullets contrasting reactive and proactive tactile control above robot photos.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "contributions",
+     "headline": "The work contributes a tactile prediction dataset, a comparison of prediction models and a slip-prediction test.",
+     "summary": "A bullet list of three contributions with a small figure from prior predictive-touch work.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "setup",
+     "headline": "The data are pseudo-random teleoperated pick-and-move trials designed to create slip, recorded with a magnetic tactile sensor.",
+     "summary": "Video of a pick-and-move trial beside the synchronised shear-x, shear-y and normal force tactile frames.",
+     "devices": [
+      "video_grid"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 8,
+     "role": "setup",
+     "headline": "The setup records a low-resolution magnetic tactile skin, the robot state and ArUco-marker slip labels.",
+     "summary": "A robot photo whose parts are linked by red arrows to panels for the tactile sensor, robot task-space pose and ArUco marker, added one per click.",
+     "devices": [
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "setup",
+     "headline": "Existing tactile and video prediction models, simple baselines and two new action-conditioned models are compared.",
+     "summary": "Architecture diagrams of ACTP and ACTVP beside a feature table of all compared models.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "results",
+     "headline": "The video predictor scores best on standard metrics, but the action-conditioned model gives smoother, earlier predictions of tactile change.",
+     "summary": "A results table with highlighted rows and plots of predicted vs ground-truth tactile signals over time.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "results",
+     "headline": "Slip classification on predicted tactile horizons works, with ACTP among the best models.",
+     "summary": "A bar chart of slip prediction performance per model and time-series plots of predictions and slip classifications.",
+     "devices": []
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "recap",
+     "headline": "The comparison found the best model, standard metrics can mislead, and slip can be predicted; non-flat objects are future work.",
+     "summary": "Summary bullets and a future work list.",
+     "devices": [
+      "text_slide"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2022-oral-s11-02",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Defining grasp detection as learning a grasp function from an image.",
+   "takeaway": "Building rotation and translation equivariance into the grasp network makes grasp learning sample-efficient enough to train from scratch on a physical robot in about 1.5 hours.",
+   "topics": [
+    "robotic grasping",
+    "equivariant neural networks",
+    "sample efficiency",
+    "reinforcement learning"
+   ],
+   "n_slides": 11,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "non_content",
+     "headline": "The session chair introduces the speaker over a camera view.",
+     "summary": "Camera-only frame of the chair at the podium.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "title",
+     "headline": "Sample efficient grasp learning using equivariant models.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Grasp detection learns a network that maps an image to a grasp position and orientation.",
+     "summary": "A diagram of image state s going through network q to grasp action a, with the definitions.",
+     "devices": []
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Current grasp detection needs millions of samples or hundreds of robot hours and suffers a sim-to-real gap, while this method needs only hundreds of grasps.",
+     "summary": "Two columns of ticks and warning marks comparing current methods with the proposed method.",
+     "devices": [
+      "side_by_side",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "insight",
+     "headline": "The grasp function is equivariant: rotating or translating the image rotates or translates the grasp correspondingly.",
+     "summary": "A commutative diagram of an image and its transformed copy with their grasps, and the equivariance equation.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "method",
+     "headline": "Equivariance is enforced by implementing the grasp network as an equivariant neural network.",
+     "summary": "A commutative diagram of the network's outputs on an image and its rotated copy.",
+     "devices": []
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "context",
+     "headline": "Equivariant networks use convolution filters that are rotated as well as translated.",
+     "summary": "Background diagram of rotated filter copies producing feature channels.",
+     "devices": []
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "Once trained, the network generalises to any translated or rotated version of an image.",
+     "summary": "One input image with arrows to several rotated and translated grasp outcomes.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 10,
+     "role": "method",
+     "headline": "The method uses depth images and a two-stage ASR architecture, a D4-equivariant network for position and a C16-equivariant network for rotation.",
+     "summary": "A depth image next to the RGB photo, then the two-stage architecture diagram with crops and argmax.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "setup",
+     "headline": "The method is trained from scratch on a physical robot with 15 training objects and tested on 15 novel objects.",
+     "summary": "Photos of the training and testing object sets.",
+     "devices": []
+    },
+    {
+     "page_start": 12,
+     "page_end": 18,
+     "role": "results",
+     "headline": "Training from scratch reaches about 90% in roughly 90 minutes and 95% on novel clutter, with a higher learning curve than baselines.",
+     "summary": "A training video advancing beside a fixed learning-curve plot comparing the method with baselines; the speaker closes with a poster and code pointer over the video's end card.",
+     "devices": [
+      "assertion_title"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2022-oral-s11-03",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "A video of a person shaking a container to tell how much liquid is left and how viscous it is.",
+   "takeaway": "A physics-inspired model, a damped oscillation fitted to dynamic tactile signals, lets a robot estimate liquid viscosity and height data-efficiently and transfer across liquids and containers.",
+   "topics": [
+    "tactile sensing",
+    "liquid property estimation",
+    "physics-inspired learning",
+    "robot perception"
+   ],
+   "n_slides": 14,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 2,
+     "role": "non_content",
+     "headline": "The session chair introduces the talk over camera views.",
+     "summary": "Camera-only frames of the chair and speaker before the slides appear.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "hook",
+     "headline": "Humans can judge liquid amount and viscosity by shaking a container, and robots should too.",
+     "summary": "A video of a person shaking a bottle with the questions 'how much liquid is left?' and 'how viscous is it?'.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 6,
+     "role": "context",
+     "headline": "The task is to estimate liquid viscosity and volume from how different liquids move when the container is shaken.",
+     "summary": "Bottles of water, oil and detergent, then arrows to the two target properties.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "Data-driven methods are data-hungry and inaccurate, and physics-based methods need precisely known containers.",
+     "summary": "Two panels of prior work with red limitations, and a bottom line stating the combined approach.",
+     "devices": [
+      "side_by_side",
+      "takeaway_line",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "method",
+     "headline": "Modelling the liquid as a second-order system shows decay rate is governed by viscosity and oscillation frequency by surface height.",
+     "summary": "A video of oscillating liquid, then a container diagram with work-energy equations and labelled terms.",
+     "devices": [
+      "equation_annotation",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 12,
+     "role": "method",
+     "headline": "The gripper perturbs the bottle, tracks GelSight markers and fits a damped oscillation, and the decay and frequency are mapped to viscosity and height by learning.",
+     "summary": "The approach is built up step by step: grasp, tactile images, the fitted damped signal and the learned mappings.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 15,
+     "role": "results",
+     "headline": "Water, oil and detergent are classified with 100% accuracy from only 24 training points.",
+     "summary": "Per-liquid tactile images and fitted signals, then a scatter plot of decay rate vs frequency with class regions.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 17,
+     "role": "results",
+     "headline": "Sugar concentration is regressed with 15.3% MAE and log viscosity with 0.16 MAE.",
+     "summary": "Bottles at different concentrations with their fitted signals and error numbers.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 19,
+     "role": "results",
+     "headline": "Liquid height is regressed with 0.56 mm MAE, near the ruler's precision.",
+     "summary": "Bottles at different heights with their fitted signals and the error.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "results",
+     "headline": "A model trained on sugar water estimates height and viscosity of unseen liquids.",
+     "summary": "A predicted vs ground-truth plot and a small error table for olive oil, corn oil and mirin.",
+     "devices": [
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 22,
+     "role": "results",
+     "headline": "The method generalises to other containers and transfers to a new container with 15 fine-tuning samples.",
+     "summary": "Photos of cuboid and cylinder containers with errors, then the affine transfer between containers.",
+     "devices": []
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "recap",
+     "headline": "A physics-inspired liquid-container model enables tactile viscosity and height estimation that generalises across liquids and containers.",
+     "summary": "Three conclusion bullets.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "closing",
+     "headline": "Thanks for watching.",
+     "summary": "Title and authors repeated with a thank-you line.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2022-oral-s11-04",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Eddy-current forces on conductive objects, motivated by cleaning up tumbling space debris.",
+   "takeaway": "A continuous model of eddy-current force and torque for arbitrary rotation axes, with adaptive control, enables manipulation of unknown and non-spherical conductive objects.",
+   "topics": [
+    "magnetic manipulation",
+    "eddy currents",
+    "adaptive control",
+    "space debris"
+   ],
+   "n_slides": 15,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 2,
+     "role": "non_content",
+     "headline": "The session chair introduces the talk over camera views.",
+     "summary": "Camera-only frames before the slides appear.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "title",
+     "headline": "Adaptive manipulation of conductive, nonmagnetic objects via a continuous model of magnetically induced force and torque.",
+     "summary": "Title slide with authors and logos.",
+     "devices": []
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "context",
+     "headline": "A moving magnetic source induces eddy currents that create force and torque on conductive objects.",
+     "summary": "A diagram of a magnet over a conductive plate with induced currents.",
+     "devices": []
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "hook",
+     "headline": "Thousands of tumbling aluminium and titanium debris pieces in orbit are dangerous to grasp physically.",
+     "summary": "Space debris statistics beside an ESA image of debris around Earth.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "context",
+     "headline": "The authors' previous model gives force and torque for three discrete rotation configurations, inverted by an optimisation-based controller.",
+     "summary": "Force-torque equations with three actions, then the control optimisation problem.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "context",
+     "headline": "The previous model manipulated a sphere in 6-DOF in simulation and on a water surface.",
+     "summary": "Simulation animation of six magnets around a sphere, then a physical floating demonstration.",
+     "devices": []
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "gap",
+     "headline": "The previous model covers only three rotation axes, while the proposed model supports arbitrary rotation axes.",
+     "summary": "Previous and proposed models drawn side by side with force and torque arrows.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "method",
+     "headline": "Force-torque data at intermediate axis angles are collected with bench-top tests and FEA simulation.",
+     "summary": "An annotated photo of the bench-top setup with a cubic magnet and copper sphere.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "method",
+     "headline": "The data follow sinusoidal trends, so the old model's values at 0, 90 and 180 degrees are interpolated with trigonometric functions.",
+     "summary": "Plots of force and torque components vs angle beside the interpolation equations.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "method",
+     "headline": "The model is rewritten from spherical coordinates into the magnet source frame.",
+     "summary": "Frame-conversion equations with a 3D diagram of magnet and sphere.",
+     "devices": []
+    },
+    {
+     "page_start": 14,
+     "page_end": 15,
+     "role": "method",
+     "headline": "The continuous model lets the controller search each magnet's whole control space, removing three discrete actions and shrinking the search.",
+     "summary": "The original control problem, then crossed out with an arrow to the new force-torque optimisation.",
+     "devices": [
+      "before_after",
+      "problem_solution_pair"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 17,
+     "role": "gap",
+     "headline": "So far only known spheres were manipulated, but the goal is arbitrary real objects.",
+     "summary": "The original sphere crossed out with an arrow to photos of new objects.",
+     "devices": [
+      "problem_solution_pair"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "method",
+     "headline": "Unknown object properties are identified online by a least-squares fit of the force-torque model to observed motion.",
+     "summary": "The parameter-fitting loss and argmin equation.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 22,
+     "role": "demo",
+     "headline": "The adaptive controller manipulates spheres and non-spheres alike from the same initial model and gains.",
+     "summary": "A sped-up 2x2 grid of overhead videos of four objects being manipulated, with estimated 'ghost' objects overlaid.",
+     "devices": [
+      "video_grid"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "recap",
+     "headline": "The work extends the modelled region, adds adaptive control for unknown spheres and shows the first non-spherical eddy-current manipulation.",
+     "summary": "Title repeated with three summary bullets and a poster pointer.",
+     "devices": [
+      "text_slide"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2022-oral-s11-05",
+   "contribution": "method",
+   "archetype": "contribution_walkthrough",
+   "hook": "Robot swarms are small and cheap, so crossing gaps in the terrain is hard, and ants solve it by self-assembly.",
+   "takeaway": "Force-aware distributed rules let self-assembling robots optimise a bridge by releasing unneeded agents and deconstruct it column-wise without collapse.",
+   "topics": [
+    "swarm robotics",
+    "self-assembly",
+    "distributed algorithms",
+    "multi-robot systems"
+   ],
+   "n_slides": 4,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "non_content",
+     "headline": "Blank camera frame before the talk starts.",
+     "summary": "Camera frame of the empty stage.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 7,
+     "role": "context",
+     "headline": "Robot swarms are small and cheap, so crossing gaps calls for ant-inspired self-assembly.",
+     "summary": "Camera-only frames while the speaker explains swarm robotics and self-assembly; the slides are not visible.",
+     "devices": []
+    },
+    {
+     "page_start": 8,
+     "page_end": 13,
+     "role": "context",
+     "headline": "Building on a force-aware cantilever construction, the talk poses two new problems: optimising a bridge and deconstructing it.",
+     "summary": "Camera frames, then a problem-definition slide where the bridge of agents and a phase strip (construction, optimisation, deconstruction) are built up, with measured link forces.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "method",
+     "headline": "Agents switching between releasing, gathering, placing and swapping modes reduce a bridge from about 100 to 26 agents while keeping it stable.",
+     "summary": "A mode state diagram beside a simulation video coloured by link criticalness and plots of moment and axial force.",
+     "devices": []
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "method",
+     "headline": "A force-releasing mode and an equivalent-unsupported-cantilever test let agents deconstruct the bridge column-wise without collapse.",
+     "summary": "The same layout with the new mode added and a simulation video of deconstruction.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "recap",
+     "headline": "The paper also covers optimal bridges and conflict resolution, and real-robot implementation is future work.",
+     "summary": "Conclusion bullets with photos of physical robot modules.",
+     "devices": [
+      "text_slide"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2022-oral-s11-06",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Footage of a real game of tag, where competitive play requires unpredictability.",
+   "takeaway": "Combining differentiable bimatrix games with trajectory optimisation in a structured learning framework makes mixed strategies for trajectory games efficient to compute.",
+   "topics": [
+    "game theory",
+    "trajectory games",
+    "multi-agent planning",
+    "differentiable optimization"
+   ],
+   "n_slides": 8,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "non_content",
+     "headline": "The session chair introduces the talk over a camera view.",
+     "summary": "Camera-only frame.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "title",
+     "headline": "Learning mixed strategies in trajectory games.",
+     "summary": "Title slide with authors and logos.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "hook",
+     "headline": "Competitive tag requires players to stay unpredictable.",
+     "summary": "Video clips from a world chase tag competition.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "The standard trajectory game formulation only yields deterministic strategies that a competitive opponent can exploit.",
+     "summary": "Tag cast as a coupled optimisation with a pursuer-evader plot, ending with a highlighted challenge and the goal of computing mixed strategies.",
+     "devices": [
+      "running_example",
+      "keyword_color",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "method",
+     "headline": "A lifted formulation lets players optimise expected cost over a categorical distribution of trajectory candidates, at the cost of a much larger problem.",
+     "summary": "Lifted game equations with the evader randomising between left and right, and a highlighted challenge line.",
+     "devices": [
+      "running_example",
+      "takeaway_line",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "Equilibrium mixing weights come from a differentiable bimatrix game, whose gradients train trajectory generators with a differentiable trajectory optimisation layer.",
+     "summary": "A computation graph from generators through trajectory optimisation layers to cost matrices and the bimatrix game.",
+     "devices": []
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "demo",
+     "headline": "The method learns competitive mixed strategies for tag from scratch in about two minutes of self-play.",
+     "summary": "An animation of pursuer and evader trajectories during receding-horizon self-play.",
+     "devices": [
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "results",
+     "headline": "Learned candidates beat sampling, lifting gives a competitive edge over pure Nash, and the method scales to many-player settings.",
+     "summary": "Three panels with a chart, a small table and a 10-player scenario, each with a one-line verdict.",
+     "devices": [
+      "parallel_columns",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "recap",
+     "headline": "Mixed strategies for competitive play are computed efficiently by combining differentiable games with trajectory optimisation.",
+     "summary": "A takeaway sentence with project website and QR code.",
+     "devices": [
+      "qr_link",
+      "keyword_color"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2022-oral-s11-07",
+   "contribution": "method",
+   "archetype": "question_driven",
+   "archetype_secondary": "contribution_walkthrough",
+   "hook": "Connectivity is key for multi-robot exploration of harsh, remote environments such as subterranean caves.",
+   "takeaway": "Encoding onboard lidar point clouds into propagation features (PropEM) and learning from them (PropEM-L) predicts radio signal strength far better than conventional models and adapts online.",
+   "topics": [
+    "multi-robot exploration",
+    "radio signal propagation",
+    "communication-aware planning",
+    "lidar",
+    "machine learning"
+   ],
+   "n_slides": 9,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 28,
+     "role": "non_content",
+     "headline": "These pages belong to the preceding talk and the chair's introduction, not to the PropEM-L talk.",
+     "summary": "Pages 1-25 are a complete separate talk (decentralized safe multi-agent control with deep FBSDEs and ADMM) spliced into this deck; pages 26-28 are camera frames of the chair introducing the virtual talk.",
+     "devices": []
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "title",
+     "headline": "PropEM-L: radio propagation environment modeling and learning for communication-aware multi-robot exploration.",
+     "summary": "Title slide with authors and affiliations, with the speaker's webcam inset.",
+     "devices": []
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "hook",
+     "headline": "Connectivity is key for multi-robot exploration of harsh, remote environments.",
+     "summary": "Photos of robots in subterranean environments with a one-line caption.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 32,
+     "role": "context",
+     "headline": "Predicting signal strength supports communication-aware decisions by robots and situational awareness for operators.",
+     "summary": "The question 'Why predict radio signal strength?' with icon graphs, then a signal-strength map added.",
+     "devices": [
+      "question_slide",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 34,
+     "role": "context",
+     "headline": "Signal propagation is multi-scale (path loss, shadowing, multipath), and data-driven maps exist for static transmitters in known maps.",
+     "summary": "A received-power vs log-distance plot with coloured components, then a prior-work 3D signal map added.",
+     "devices": [
+      "question_slide",
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 35,
+     "role": "question",
+     "headline": "Can onboard lidar improve signal strength prediction?",
+     "summary": "A slide with only the question.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 37,
+     "role": "method",
+     "headline": "PropEM turns sparse point clouds and radio parameters into propagation features such as line of sight, occupied space and reflection and diffraction loss.",
+     "summary": "An input-output block diagram for PropEM, then a 3D occupancy grid used for ray tracing added below.",
+     "devices": [
+      "progressive_build",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 38,
+     "role": "method",
+     "headline": "PropEM-L learns to predict received signal strength from the PropEM features.",
+     "summary": "A block diagram from the features through learning to RSS prediction.",
+     "devices": [
+      "section_tag",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 39,
+     "role": "results",
+     "headline": "The learned model on all PropEM features reaches 3.73 dB average error, versus 6.5-12 dB for conventional models.",
+     "summary": "Two time-series plots of conventional and neural network predictions against measurements, with a bolded verdict below.",
+     "devices": [
+      "side_by_side",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 40,
+     "page_end": 40,
+     "role": "recap",
+     "headline": "PropEM-L uses lidar point clouds to model propagation, combines conventional modelling with learning, and adapts online.",
+     "summary": "Summary bullets with contact and acknowledgements.",
+     "devices": [
+      "text_slide"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2022-oral-s2-05",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "A robot trying to unfold a shirt cannot see its occluded regions.",
+   "takeaway": "Self-supervised test-time fine-tuning of a mesh reconstruction network recovers the full cloth from arbitrary crumpled configurations and, with a learned mesh dynamics model, gives state-of-the-art cloth manipulation.",
+   "topics": [
+    "cloth manipulation",
+    "deformable objects",
+    "3d reconstruction",
+    "test-time optimization",
+    "model-based planning"
+   ],
+   "n_slides": 13,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "non_content",
+     "headline": "The session chair introduces the talk over a camera view.",
+     "summary": "Camera-only frame.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "title",
+     "headline": "Mesh-based dynamics with occlusion reasoning for cloth manipulation.",
+     "summary": "Title slide with authors and logos.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Occlusion makes robot cloth manipulation difficult because occluded regions must be inferred.",
+     "summary": "A robot and a crumpled shirt with occluded regions marked.",
+     "devices": [
+      "assertion_title",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Explicit reconstruction with a neural network is very hard because of deformability, high dimensionality and occlusion ambiguity.",
+     "summary": "A point cloud passed through a network to a mesh, beside a list of challenges.",
+     "devices": []
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Prior work lifts the cloth to reduce occlusion, which makes manipulation open-loop without visual feedback.",
+     "summary": "A pipeline from prior work with state estimation and open-loop manipulation boxed.",
+     "devices": [
+      "assertion_title",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "insight",
+     "headline": "Reconstructing crumpled cloth from arbitrary configurations is possible by refining a network's estimate with self-supervised test-time fine-tuning.",
+     "summary": "The earlier network-to-mesh figure extended with an 'Our insight' fine-tuning block, under a question title.",
+     "devices": [
+      "question_slide",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "A unidirectional Chamfer distance aligns the predicted mesh with the partial point cloud.",
+     "summary": "The network-to-mesh figure with a bracket labelled with the loss.",
+     "devices": [
+      "recurring_motif",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "A mapping consistency loss enforces agreement between observation-to-canonical and canonical-to-observation mappings.",
+     "summary": "A diagram of the two-way mapping through canonical space with the loss.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "setup",
+     "headline": "Evaluation uses cloth flattening and a new cloth canonicalisation task.",
+     "summary": "Illustrations of the two tasks and the garment categories.",
+     "devices": []
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "overview",
+     "headline": "The fine-tuned mesh feeds a learned graph dynamics model that plans robot actions.",
+     "summary": "The full pipeline from network through fine-tuning to the dynamics model and robot action.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "results",
+     "headline": "The method outperforms baselines without occlusion reasoning or test-time fine-tuning in simulation.",
+     "summary": "A bar chart of normalised improvement per method.",
+     "devices": [
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "qualitative",
+     "headline": "Self-supervised test-time fine-tuning visibly improves the reconstructed mesh.",
+     "summary": "RGB input, initial mesh, fine-tuned mesh (boxed) and ground truth in a row.",
+     "devices": [
+      "assertion_title",
+      "before_after"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "demo",
+     "headline": "The model also works for real-world cloth flattening.",
+     "summary": "Side-by-side real execution and model rollout video.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "recap",
+     "headline": "The method reconstructs full cloth from crumpled configurations with test-time optimisation and uses it for cloth manipulation.",
+     "summary": "Conclusion bullets with the reconstruction row repeated.",
+     "devices": [
+      "text_slide",
+      "recurring_motif"
+     ]
+    }
+   ]
+  }
+ ]
+}

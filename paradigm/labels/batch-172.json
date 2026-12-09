@@ -1,0 +1,1332 @@
+{
+ "decks": [
+  {
+   "talk_id": "icml2024-oral-35473",
+   "contribution": "method",
+   "contribution_secondary": "theory",
+   "archetype": "paper_order",
+   "hook": "Brief primer on score-based generative models, then a motivating question about data dimensionality tending to infinity.",
+   "takeaway": "Recasting diffusion as a mean-field interacting-particle system gives a score-matching objective that stays robust as point-cloud cardinality grows.",
+   "topics": [
+    "diffusion models",
+    "mean-field theory",
+    "3d point cloud generation",
+    "score matching",
+    "propagation of chaos"
+   ],
+   "n_slides": 16,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Mean-field Chaos Diffusion Models is presented by its three authors.",
+     "summary": "Title slide with author photos and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Score-based models minimise relative entropy by matching a neural score to the true score.",
+     "summary": "Forward and reverse SDEs and the equivalence between relative-entropy minimisation and score matching are recapped.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "insight",
+     "headline": "Diffusion models can stay robust as dimensionality tends to infinity by taking a microscopic, mean-field-theory view.",
+     "summary": "A question about preserving performance as data dimension grows is posed, then answered on the next click with the mean-field perspective.",
+     "devices": [
+      "question_slide",
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "method",
+     "headline": "Data are modelled as an exchangeable N-particle mean-field SDE system whose empirical measure converges to a mean-field limit.",
+     "summary": "The forward-reverse SDEs are decomposed into interacting particles with exchangeability, and point clouds are treated as probability measures converging to surfaces.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "The training goal becomes minimising chaotic entropy, the per-particle relative entropy in the mean-field limit.",
+     "summary": "Chaotic entropy is defined and the objective reformulated as its minimisation over path measures.",
+     "devices": [
+      "boxed_formula",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "theory",
+     "headline": "A Wasserstein-gradient variational equation (Theorem 3.1) is well defined even in the mean-field regime where the time-derivative approach fails.",
+     "summary": "Two ways of deriving the variational equation are contrasted with sad/happy icons, and an informal theorem bounds chaotic-entropy dynamics.",
+     "devices": [
+      "problem_solution_pair",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "theory",
+     "headline": "Minimising chaotic entropy is equivalent to minimising mean-field score matching up to errors vanishing in N (Proposition 3.4).",
+     "summary": "The mean-field score-matching objective is introduced and an informal proposition upper-bounds chaotic entropy by it.",
+     "devices": [
+      "boxed_formula",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "Particle branching duplicates each particle to reach high cardinality at reduced computational cost.",
+     "summary": "The branching scheme that iteratively grows the point set is illustrated with a schematic.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "theory",
+     "headline": "The proposed mean-field SDEs satisfy propagation of chaos with an explicit bound.",
+     "summary": "Kac's definition of chaos is shown with his photo, followed by the propagation-of-chaos bound.",
+     "devices": [
+      "boxed_formula",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "theory",
+     "headline": "The mean-field score-matching objective concentrates around its mean-field limit.",
+     "summary": "A Bakry-Emery criterion for time-inhomogeneous dynamics yields a concentration inequality.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "results",
+     "headline": "On Gaussian-mixture data the model stays robust as cardinality N grows, unlike other diffusion models.",
+     "summary": "Line plots compare error against log N and dimension for several baselines.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "qualitative",
+     "headline": "Iterated particle branching grows human-anatomy shapes to ever higher point counts.",
+     "summary": "A row of generated anatomy point clouds at increasing N is shown.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "results",
+     "headline": "MF-CDMs outperform state-of-the-art 3D diffusion models on ShapeNet and MedShapeNet.",
+     "summary": "An EMD/CD table compares against VP-SDE, CLD, DPM, PVD and LION with the method's row underlined.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "closing",
+     "headline": "Thank you and poster location.",
+     "summary": "Thank-you slide with poster location.",
+     "devices": []
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame shown while questions on scaling and extensions are answered.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2024-oral-35474",
+   "contribution": "method",
+   "contribution_secondary": "theory",
+   "archetype": "example_driven",
+   "archetype_secondary": "problem_gap_fix",
+   "hook": "Long-term outcomes matter but experiments are short: how can we measure long-term effects of long-term treatments?",
+   "takeaway": "Framing the experiment as an MDP and identifying the long-term ATE as a difference in Q functions estimates effects of any-duration treatments from a short experiment without surrogacy assumptions.",
+   "topics": [
+    "causal inference",
+    "offline reinforcement learning",
+    "a/b testing",
+    "long-term treatment effects",
+    "surrogates"
+   ],
+   "n_slides": 15,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Inferring long-term causal effects of long-term treatments from short-term experiments.",
+     "summary": "Title slide with authors and venue.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "question",
+     "headline": "How can the causal effect of a long-term treatment on long-term outcomes be measured when experiments are short?",
+     "summary": "Long-term outcomes and long-term treatments are motivated, ending with the research question.",
+     "devices": [
+      "text_slide",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Surrogate methods only hold for short-term treatments, yet many treatments of interest are long-term.",
+     "summary": "Surrogacy assumption satisfied vs violated is shown with causal graphs.",
+     "devices": [
+      "side_by_side",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "contributions",
+     "headline": "The paper delivers an estimator needing no surrogacy assumptions or observational data, with identification proofs, an efficient estimator, and simulations.",
+     "summary": "A bullet list of what is in the paper.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "context",
+     "headline": "The environment is an MDP over user states, and the ideal estimand would come from a long-term RCT comparing cumulative rewards.",
+     "summary": "A streaming-user cartoon with emoji states illustrates states, actions, rewards and the long-term ATE of an ideal long RCT.",
+     "devices": [
+      "running_example",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "insight",
+     "headline": "A short-term test on everyone lets one stitch together Markov chains that mimic a long-term RCT.",
+     "summary": "The same cartoon shows a short test across many users and how transitions chain into treatment and control trajectories.",
+     "devices": [
+      "running_example",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "insight",
+     "headline": "Mixing treated and untreated transitions generalises the estimate to any-duration treatment regimes from a single experiment.",
+     "summary": "Two-period treatment regimes are composed from the chain pieces, motivating Q functions and policies.",
+     "devices": [
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "gap",
+     "headline": "Fitting separate Markov chains is impractical with many continuous states, so ML-based Q-function approximators from offline RL are needed.",
+     "summary": "Bullet list of obstacles followed by the solution and requirement.",
+     "devices": [
+      "text_slide",
+      "problem_solution_pair"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "context",
+     "headline": "The estimand is the difference in long-term discounted potential outcomes under a T-period treatment policy.",
+     "summary": "Formal estimand definition and additive-reward assumption.",
+     "devices": [
+      "assertion_title",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "theory",
+     "headline": "The long-term ATE is identified as a difference in Q functions of an equivalent stationary policy (Theorem 1).",
+     "summary": "Lemma 1 and Theorem 1 are pasted from the paper.",
+     "devices": [
+      "assertion_title",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "setup",
+     "headline": "Simulated long-run experiments compare the method and a surrogate baseline against the true infinite-horizon ATE from a two-period experiment.",
+     "summary": "Bullet description of the simulation protocol and colour coding.",
+     "devices": [
+      "text_slide",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "results",
+     "headline": "On a toy MDP the method matches the true long-term ATE for all treatment durations while the surrogate stays flat.",
+     "summary": "Line plot of estimated outcome vs treatment duration with a short description of the toy chain.",
+     "devices": []
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "results",
+     "headline": "On a sepsis simulator the method tracks the true ATE where the surrogate index does not.",
+     "summary": "Box plots of estimates for two treatment arms.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2024-oral-35475",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Primer on black-box vs explainable vs post-hoc explanation models, built one box at a time.",
+   "takeaway": "L-MAC produces faithful, understandable and listenable post-hoc explanations for audio classifiers, beating saliency baselines in- and out-of-domain.",
+   "topics": [
+    "explainable ai",
+    "audio classification",
+    "saliency maps",
+    "post-hoc explanation"
+   ],
+   "n_slides": 18,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Listenable Maps for Audio Classifiers.",
+     "summary": "Title slide with authors, photos and lab logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Post-hoc explanations add an explainer next to a black-box model instead of replacing it.",
+     "summary": "Black-box, explainable and post-hoc pipelines are added one row at a time.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 7,
+     "role": "context",
+     "headline": "Saliency maps are common in vision, and faithful, understandable explanations matter in critical domains.",
+     "summary": "Vision saliency examples are shown and requirements of faithfulness and understandability are added as bullets.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 10,
+     "role": "contributions",
+     "headline": "The paper contributes a faithful post-hoc audio explainer that is domain-agnostic, listenable, and improved by fine-tuning.",
+     "summary": "Contribution bullets are added beside an input spectrogram and its explanation.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 14,
+     "role": "question",
+     "headline": "Explanations for audio classifiers should be faithful, listenable and understandable.",
+     "summary": "A requirement list is built one item per click.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 17,
+     "role": "overview",
+     "headline": "L-MAC decodes classifier embeddings into a mask applied to the input and scored by the classifier through a masking loss.",
+     "summary": "The pipeline diagram is built stage by stage: classifier, decoder producing a mask, masked input fed back with a masking loss.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 21,
+     "role": "method",
+     "headline": "The objective maximises classifier agreement on the masked-in input, minimises it on the masked-out input, and regularises the mask.",
+     "summary": "Spectrograms of input, mask and masked signals sit above an objective whose terms are added and labelled one at a time.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 23,
+     "role": "method",
+     "headline": "Applying the mask to the linear spectrogram and inverting with phase yields listenable explanations.",
+     "summary": "The pipeline diagram is redrawn with an STFT/ISTFT path, highlighted in a red box, with the listenable explanation formula.",
+     "devices": [
+      "diagram_morph",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "setup",
+     "headline": "Faithfulness is measured with five metrics and understandability with sparseness and complexity.",
+     "summary": "Bullet list of evaluation metrics.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 27,
+     "role": "method",
+     "headline": "An L1 term and a second-stage fine-tuning loss toward the clean signal improve understandability.",
+     "summary": "The objective is extended with labelled regulariser and fine-tuning terms, then a spectrogram example compares no fine-tuning vs fine-tuning.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "before_after"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 29,
+     "role": "setup",
+     "headline": "Explanations are produced for ESC50 and US8k classifiers in in-domain and out-of-domain mixture settings.",
+     "summary": "Bullets on datasets and ID/OOD protocols.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 33,
+     "role": "results",
+     "headline": "In-domain, L-MAC leads faithfulness metrics, fine-tuning costs little faithfulness, and listenable masks keep classifier alignment.",
+     "summary": "A full metrics table is shown, then rows and columns are boxed as observation bullets appear.",
+     "devices": [
+      "progressive_build",
+      "table_highlight",
+      "chart_then_claim",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 35,
+     "role": "results",
+     "headline": "Out of domain on audio mixtures, L-MAC keeps the same advantage, also on US8k.",
+     "summary": "The OOD metrics table with a red verdict line added.",
+     "devices": [
+      "takeaway_line",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 37,
+     "role": "results",
+     "headline": "Listeners rate L-MAC explanations above L2I in a user study.",
+     "summary": "The user-study questions are shown, then MOS bar charts for two recording sets with audio links.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 40,
+     "role": "recap",
+     "headline": "L-MAC is a SOTA, representation-agnostic post-hoc explainer giving listenable, faithful explanations, released in SpeechBrain.",
+     "summary": "Conclusion bullets, then a follow-up zero-shot work diagram, repeated on the thanks/questions slide.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 41,
+     "page_end": 42,
+     "role": "backup",
+     "headline": "Additional contaminated-ESC50 results confirm L-MAC's faithfulness advantage.",
+     "summary": "Appendix tables with more numbers and audio links.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2024-oral-35476",
+   "contribution": "position",
+   "archetype": "position_argument",
+   "hook": "Put yourself in the shoes of a researcher collecting a geographically diverse dataset: the word can mean many things.",
+   "takeaway": "Dataset creators should treat collection as measurement: define diversity concretely, justify its operationalization, and evaluate reliability and validity.",
+   "topics": [
+    "datasets",
+    "dataset diversity",
+    "measurement theory",
+    "responsible ai",
+    "data collection"
+   ],
+   "n_slides": 19,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Position: measure dataset diversity, don't just claim it.",
+     "summary": "Title slide with authors; the speaker previews the whole argument and the 135-dataset review.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 5,
+     "role": "example",
+     "headline": "Even a seemingly clear goal like geographic diversity admits several definitions shaped by the collector's positionality.",
+     "summary": "A researcher icon gains columns of country flags, terrain and building-style options one click at a time.",
+     "devices": [
+      "progressive_build",
+      "running_example",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "context",
+     "headline": "Datasets are value-laden and political: choices across the lifecycle reflect positionality and wider values.",
+     "summary": "A dataset-lifecycle wheel, then the same wheel dimmed with surrounding value sources.",
+     "devices": [
+      "assertion_title",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "gap",
+     "headline": "Diversity is a loaded term referring to many different concepts.",
+     "summary": "Icons for composition, source, domain, subject and annotator around the word diversity.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "gap",
+     "headline": "Without precise definitions we no longer know what we measure, undermining validity and transparency.",
+     "summary": "A face-analysis image illustrates proxies for abstract constructs; the speaker introduces measurement theory as the remedy.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "context",
+     "headline": "Measurement theory moves from latent abstract constructs to observable variables, e.g. socioeconomic status to occupation, education, income.",
+     "summary": "An abstract blob mapping to indicators, then the same schematic filled with the SES example.",
+     "devices": [
+      "recurring_motif",
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 13,
+     "role": "insight",
+     "headline": "Data collection itself is a measurement process, extending prior uses of measurement theory in ML.",
+     "summary": "Prior applications (metrics, constructs, benchmarks) are shown, then a highlighted fourth tile adds dataset collection.",
+     "devices": [
+      "moving_highlight"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 17,
+     "role": "overview",
+     "headline": "Dataset collection maps onto four measurement steps: conceptualize, operationalize, evaluate reliability, evaluate validity.",
+     "summary": "A chevron pipeline is built one stage per click.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 19,
+     "role": "gap",
+     "headline": "During conceptualization diversity is conflated with scale and with lack of bias.",
+     "summary": "Two pills (scale is not diversity, diversity is not unbiased) gain illustrations from the geographic running example.",
+     "devices": [
+      "assertion_title",
+      "running_example",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "motivating_evidence",
+     "headline": "Only 56.3% of reviewed datasets give details on quality-control practices.",
+     "summary": "A large statistic over a stock photo; the speaker ties it to devaluation of data work and opacity.",
+     "devices": [
+      "big_number",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "method",
+     "headline": "Reliability should be evaluated with inter-annotator agreement, test-retest and split-half reliability.",
+     "summary": "Three icons for recommended reliability checks.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "motivating_evidence",
+     "headline": "48.5% of datasets validate themselves by testing a newly proposed model, measuring the wrong construct.",
+     "summary": "A large statistic over a tape-measure photo.",
+     "devices": [
+      "big_number",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "method",
+     "headline": "Validity should be checked by directly measuring data diversity and by cross-dataset generalization.",
+     "summary": "Two icons for recommended validity checks.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "limitations",
+     "headline": "Not all datasets are value-laden, diversity is never-ending, and the framework can justify bad definitions.",
+     "summary": "Numbered list of alternative perspectives.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "recap",
+     "headline": "Measurement theory gives clear definitions and stronger validation methods across all four collection steps.",
+     "summary": "A summary poster of pitfalls and recommendations per step with a QR code and contact info.",
+     "devices": [
+      "qr_link",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame shown while questions are answered.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2024-oral-35477",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Map of clients doing local training and privately exchanging knowledge in personalized federated learning.",
+   "takeaway": "A generative bridge function conditioned on architecture graphs and task embeddings lets clients with different computation flows share knowledge in multimodal federated learning.",
+   "topics": [
+    "federated learning",
+    "multimodal learning",
+    "hypernetworks",
+    "graph learning"
+   ],
+   "n_slides": 21,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "FedMBridge: Bridgeable Multimodal Federated Learning.",
+     "summary": "Title slide; a stand-in presenter introduces the absent authors.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Personalized federated learning lets clients train personal models while privately exchanging learned knowledge.",
+     "summary": "A US map with client regions, then arrows for private knowledge exchange.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Multimodal federated learning has clients working on different modalities and tasks.",
+     "summary": "The map annotated with video captioning, text-image classification and video generation clients.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "context",
+     "headline": "Prior multimodal FL work handles statistical heterogeneity and backbone heterogeneity.",
+     "summary": "Related-work slides with client diagrams highlighting label/task differences and then modality-specific backbones.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "Prior work assumes shareable building blocks, so it cannot handle clients whose depth, width and topology differ.",
+     "summary": "The prior setting is crossed out next to the relaxed computation-flow heterogeneity setting.",
+     "devices": [
+      "side_by_side",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "context",
+     "headline": "The studied setting combines statistical and computation-flow heterogeneity.",
+     "summary": "A client diagram branches into the two heterogeneity patterns with use cases.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "gap",
+     "headline": "Feature-sharing and explicit weight-sharing methods do not transfer: they need public data or make sharing expensive.",
+     "summary": "Two method families with boxed downsides and a red 'none applicable' callout.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "question",
+     "headline": "How can clients share knowledge efficiently when both heterogeneity patterns coexist?",
+     "summary": "The key challenge is posed as a boxed question, then restated on the global objective with annotated terms.",
+     "devices": [
+      "question_slide",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "method",
+     "headline": "A global bridge function generates each client's weights from its metadata, carrying implicit shared knowledge.",
+     "summary": "The bridge-function definition with colour-labelled terms linked to the objective.",
+     "devices": [
+      "equation_annotation",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 15,
+     "role": "method",
+     "headline": "The bridge is conditioned on an architecture graph embedding and a task embedding of local data statistics.",
+     "summary": "Input conditions are introduced, then each representation gets its own panel while the other bullet is greyed.",
+     "devices": [
+      "spotlight_dim",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 17,
+     "role": "method",
+     "headline": "Layer-role embeddings from a graph network are concatenated with the task embedding to generate per-layer weights.",
+     "summary": "Model design figure with the two steps highlighted in turn.",
+     "devices": [
+      "moving_highlight",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "method",
+     "headline": "Each round, clients receive generated weights, update locally, and the server back-propagates updates into the bridge function.",
+     "summary": "A four-step training workflow figure with update equations.",
+     "devices": [
+      "paper_figure_paste",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 20,
+     "role": "results",
+     "headline": "FedMBridge reaches higher accuracy than distillation and supernet baselines at comparable or lower compute time.",
+     "summary": "Main results table with boxed rows and coloured takeaway bullets.",
+     "devices": [
+      "table_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "results",
+     "headline": "Per-stage time and memory costs are better than or similar to baselines.",
+     "summary": "Bar charts of time and space complexity per communication stage.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "closing",
+     "headline": "Thanks and Q&A.",
+     "summary": "Thank-you slide.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2024-oral-35479",
+   "contribution": "position",
+   "archetype": "position_argument",
+   "hook": "Defining what 'open' foundation models means and why policymakers are asking about their benefits and risks.",
+   "takeaway": "Debates about open foundation models should be judged by marginal risk relative to existing technology and closed models, which most prior work has not assessed.",
+   "topics": [
+    "open foundation models",
+    "ai policy",
+    "risk assessment",
+    "misuse",
+    "ai safety"
+   ],
+   "n_slides": 15,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 2,
+     "role": "title",
+     "headline": "On the Societal Impact of Open Foundation Models, by a large cross-sector author team.",
+     "summary": "Title slide followed by the full author and affiliation page.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Open foundation models are those with widely available weights on a gradient of release levels.",
+     "summary": "A gradient-of-access figure with example models.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Top-level policymakers are actively asking about the benefits and risks of open-weight models.",
+     "summary": "An excerpt from a US executive order.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "insight",
+     "headline": "Five distinctive properties of open models (broad access, customizability, local inference, irrevocability, hard monitoring) mediate their impact.",
+     "summary": "Numbered list of properties.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 9,
+     "role": "analysis",
+     "headline": "The five properties map onto four benefits: distributing who defines acceptable behaviour, innovation, science and transparency.",
+     "summary": "A properties-to-benefits diagram adds one benefit and its arrows per click, with notes that other assets also matter.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "gap",
+     "headline": "Headline claims that open models enable bioweapons rest on information already available on the web.",
+     "summary": "A paper on LLM biosecurity risk, then a highlighted excerpt noting the same pointers come from browsing Wikipedia.",
+     "devices": [
+      "annotated_image",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "method",
+     "headline": "A six-step threat-model framework centres on the marginal risk of open models over existing technology and closed models.",
+     "summary": "Numbered list of framework questions.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 15,
+     "role": "motivating_evidence",
+     "headline": "Most prior work on misuse risks does not assess marginal risk.",
+     "summary": "A table of seven risk papers gains an evidence column and then the full framework columns, with the marginal-risk column highlighted.",
+     "devices": [
+      "progressive_build",
+      "table_highlight",
+      "assertion_title",
+      "field_map"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 18,
+     "role": "example",
+     "headline": "A RAND red-team study shows what a marginal-risk study looks like: no significant uplift from LLMs for bioweapon planning.",
+     "summary": "The report cover is shown, then its key quotations appear.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "limitations",
+     "headline": "For cybersecurity, closed and open models both find a vulnerability, and closed models cannot tell attackers from defenders.",
+     "summary": "Side-by-side screenshots of GPT-4 and Llama 3 answering the same vulnerability prompt.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "recap",
+     "headline": "Researchers should clarify marginal risk, red-team offensively, build resilience, and get safe harbors.",
+     "summary": "Recommendation bullets with a QR code.",
+     "devices": [
+      "qr_link",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "outlook",
+     "headline": "Marginal risk already shapes policy: over 50 of 331 NTIA comments refer to it.",
+     "summary": "Screenshot of the NTIA request with comment counts.",
+     "devices": []
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "recap",
+     "headline": "Recommendations are shown again for discussion.",
+     "summary": "The recommendation slide with QR code returns as the chair opens Q&A.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame during the panel questions.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2024-oral-35480",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "archetype_secondary": "problem_gap_fix",
+   "hook": "LLMs' training data and model sizes keep growing while deployment targets are resource-constrained.",
+   "takeaway": "Retaining information in both the quantized weights (ICQ) and the LoRA adapter (IEC) makes low-bit LoRA-finetuned LLMs markedly more accurate at negligible cost.",
+   "topics": [
+    "llm quantization",
+    "lora",
+    "parameter-efficient fine-tuning",
+    "model compression",
+    "information theory"
+   ],
+   "n_slides": 20,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Accurate LoRA-Finetuning Quantization of LLMs via Information Retention.",
+     "summary": "Title slide with authors and affiliations over a campus photo.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Huge LLM cost conflicts with diverse, resource-constrained deployment scenarios.",
+     "summary": "Growth charts of data and model size, then photos of devices, then a red 'significant conflicts exist' label between them.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Low-bit quantization shrinks LLaMA2-13B from about 48 GB to 6 GB.",
+     "summary": "A memory-size diagram with numbers for float32, bfloat16 and int4.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Quantized networks gain efficiency but suffer serious accuracy drops.",
+     "summary": "Icon rows contrast full-precision and quantized network properties.",
+     "devices": [
+      "side_by_side",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "context",
+     "headline": "LoRA-finetuning quantization combines NormalFloat post-training quantization with low-rank adapters.",
+     "summary": "Preliminary equations beside a LoRA diagram.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "overview",
+     "headline": "IR-QLoRA combines Information Calibration Quantization with an Information Elastic Connection.",
+     "summary": "Overview figure of both components.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 10,
+     "role": "gap",
+     "headline": "Quantization degeneration comes from information loss, since low-bit weights carry far less entropy.",
+     "summary": "Mutual-information equations next to a LoRA diagram with the adapter dimmed, then a red verdict line.",
+     "devices": [
+      "spotlight_dim",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 13,
+     "role": "method",
+     "headline": "ICQ adds a calibration constant per block chosen to maximise the entropy of quantized weights.",
+     "summary": "The ICQ figure and equations are built up, then the two-step solver with histograms showing higher entropy than vanilla.",
+     "devices": [
+      "progressive_build",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 16,
+     "role": "gap",
+     "headline": "LoRA's low-rank transformation cannot access the original information extracted by the LLM.",
+     "summary": "The LoRA diagram with pretrained weights dimmed gains red annotations 'low-rank' and 'not accessible' and a red verdict.",
+     "devices": [
+      "spotlight_dim",
+      "annotated_image",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 19,
+     "role": "method",
+     "headline": "IEC adds parameter-free connections that let LoRA matrices directly use the original features.",
+     "summary": "IEC figure with equations built up, then a figure of the parameter-free transformation.",
+     "devices": [
+      "progressive_build",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "results",
+     "headline": "IR-QLoRA beats LoRA-finetuning quantization baselines on MMLU across LLaMA sizes and bit widths.",
+     "summary": "Large Alpaca and Flan v2 tables with the method rows boxed.",
+     "devices": [
+      "table_highlight",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "results",
+     "headline": "IR-QLoRA keeps the best average accuracy on zero-shot commonsense QA benchmarks.",
+     "summary": "A results table on CommonsenseQA benchmarks.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "ablation",
+     "headline": "Both ICQ and IEC contribute accuracy with negligible parameter and time overhead.",
+     "summary": "Ablation accuracy table beside an efficiency table.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 24,
+     "role": "analysis",
+     "headline": "ICQ-quantized weights have consistently higher entropy than vanilla across layers.",
+     "summary": "A per-layer entropy line chart, then red arrows marking the gap.",
+     "devices": [
+      "chart_then_claim",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 26,
+     "role": "qualitative",
+     "headline": "On real prompts IR-QLoRA answers correctly and describes scenes better than the QLoRA baseline.",
+     "summary": "Tables of model outputs on a maths word problem and a descriptive prompt with errors marked in red.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "closing",
+     "headline": "Thank you and links to paper and code.",
+     "summary": "Thank-you slide with presenter info and QR codes.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame while questions on overhead and lower bit widths are answered.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2024-oral-35481",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "State of music generation before this work: short, unstructured, mono, low-sample-rate outputs.",
+   "takeaway": "A latent diffusion model with timing embeddings generates 95-second, 44.1 kHz stereo music with structure in about eight seconds.",
+   "topics": [
+    "audio generation",
+    "music generation",
+    "latent diffusion",
+    "text-to-audio"
+   ],
+   "n_slides": 11,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Fast Timing-Conditioned Latent Audio Diffusion.",
+     "summary": "Plain title slide; the speaker notes it is the Stable Audio 1.0 paper.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "gap",
+     "headline": "Prior music generators produce short clips without defined start or end, in mono or fake stereo, below CD quality.",
+     "summary": "Bullet list of limitations of prior models.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "question",
+     "headline": "The targets are over 90 seconds of output, well-defined start and end, and 44.1 kHz stereo.",
+     "summary": "Bullet list of requirements.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "overview",
+     "headline": "The system is a CLAP-conditioned latent diffusion U-Net over a convolutional VAE latent.",
+     "summary": "Architecture diagram with component sizes.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "method",
+     "headline": "Timing embeddings for seconds-start and seconds-total let a fixed-window model generate variable-length audio.",
+     "summary": "Bullets and a diagram of training windows padded with silence.",
+     "devices": []
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "setup",
+     "headline": "Training uses 806k licensed stock audio files with rich natural-language metadata.",
+     "summary": "Bullet list of dataset statistics.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "results",
+     "headline": "Stable Audio reaches state-of-the-art metrics and generates 95 seconds in about 8 seconds.",
+     "summary": "Table of FD, KL, CLAP score and inference time against AudioLDM2 and MusicGen.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "results",
+     "headline": "Listeners rate Stable Audio higher on quality, stereo correctness and song structure.",
+     "summary": "Subjective listening-test table across MusicCaps and AudioCaps.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "demo",
+     "headline": "Generated drum solo and long-prompt disco track are played.",
+     "summary": "Audio-playback slide with prompts as captions.",
+     "devices": []
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "outlook",
+     "headline": "Follow-up work extends length to 4:45, moves to transformers and releases open weights.",
+     "summary": "Bullet list of further work.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame while questions on length extrapolation are answered.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

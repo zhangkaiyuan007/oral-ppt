@@ -1,0 +1,1532 @@
+{
+ "decks": [
+  {
+   "talk_id": "neurips2025-oral-117310",
+   "contribution": "method",
+   "contribution_secondary": "benchmark_dataset",
+   "archetype": "problem_gap_fix",
+   "archetype_secondary": "paper_order",
+   "hook": "Opens on a mosaic of clinical images asking whether an AI system can help doctors quickly review a patient's multimodal history, with emergency-room and two-minute-consultation stakes.",
+   "takeaway": "Re-weighting GRPO rewards by domain scarcity and difficulty (DRPO) lets one multimodal LLM reason across images, video and time series and improves the neglected modalities.",
+   "topics": [
+    "medical ai",
+    "multimodal llm",
+    "reinforcement learning",
+    "grpo",
+    "clinical diagnosis"
+   ],
+   "n_slides": 24,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 3,
+     "role": "hook",
+     "headline": "Doctors facing long multimodal health records under time pressure need an AI that gives a quick initial diagnosis.",
+     "summary": "A background slide of medical image tiles asks whether AI can help doctors quickly view the patient history; the speaker describes emergency departments and under-resourced clinics (p2 is a video-clip placeholder).",
+     "devices": []
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Classifier models cover only trained diseases and LLM-based models struggle with multimodal clinical inputs such as time series.",
+     "summary": "Bullets on traditional classifiers versus LLM-based models next to a grid of clinical modalities.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Encoder-classifier models are not interpretable and cannot do the multi-step reasoning some clinical questions require.",
+     "summary": "Argues for reasoning MLLMs with a chest X-ray and ECG question whose model reasoning text is highlighted.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "question",
+     "headline": "The aim is a multimodal LLM that reasons across modalities.",
+     "summary": "A full-colour statement slide giving the project's aim.",
+     "devices": []
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "overview",
+     "headline": "QoQ-Med encodes time series, 2D/3D images and video into one LLM sequence and outputs reasoning, regions and a diagnosis.",
+     "summary": "The paper's architecture figure; the speaker walks through encoders, projectors and the LLM backbone.",
+     "devices": [
+      "paper_figure_paste",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "Training uses three simple rewards: accuracy, bounding-box IoU alignment and reasoning length.",
+     "summary": "Numbered reward list with icon labels and small image examples.",
+     "devices": []
+    },
+    {
+     "page_start": 9,
+     "page_end": 10,
+     "role": "method",
+     "headline": "The CLIMB dataset provides 4.57M annotated samples from 44 public datasets totalling 19 TB.",
+     "summary": "Pasted dataset composition wheel and samples, then bar charts comparing scale with other clinical datasets.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "extension",
+     "headline": "A public CLIMB code repo downloads and processes the datasets with one script.",
+     "summary": "Repo pointer with QR code and GitHub star count.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "question",
+     "headline": "The open question is how to train one model on such heterogeneous data.",
+     "summary": "A full-colour slide titled 'How to train this model?'.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 14,
+     "role": "motivating_evidence",
+     "headline": "Vanilla GRPO improves easy, abundant domains like chest X-ray but not hard, scarce ones like ultrasound.",
+     "summary": "After a video-clip placeholder, two of the authors' training curves contrast chest X-ray and ultrasound accuracy under GRPO.",
+     "devices": [
+      "side_by_side",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "gap",
+     "headline": "Because GRPO weights all samples equally, easy abundant questions dominate training on heterogeneous medical data.",
+     "summary": "Bullets plus a row of question boxes where easy ones crowd out the hard one.",
+     "devices": []
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "method",
+     "headline": "DRPO up-weights scarce, hard questions via hierarchical clustering by domain and reward pattern.",
+     "summary": "The paper's DRPO training figure with annotated clustering and scaling formulas.",
+     "devices": [
+      "paper_figure_paste",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "results",
+     "headline": "A 32B DRPO model beats GRPO, open medical models and closed models such as GPT-4o, especially on ultrasound and CT.",
+     "summary": "Bar chart and radar chart from the paper with arrows to the improvements in rare modalities.",
+     "devices": [
+      "paper_figure_paste",
+      "chart_annotation",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "results",
+     "headline": "DRPO outperforms SFT, PPO and critic-free RL baselines across modalities.",
+     "summary": "Full results table pasted from the paper.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "results",
+     "headline": "DRPO adds under 1% compute overhead while improving ECG accuracy and box localisation.",
+     "summary": "Three bar charts on ECG accuracy, IoU and per-step reward time.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 22,
+     "role": "qualitative",
+     "headline": "Clinician annotation finds about 45% of reasoning highly relevant, and examples show the model citing image and ECG evidence.",
+     "summary": "Three reasoning-trace examples (brain MRI, X-ray plus ECG, ICU stay) with relevance highlighted in colour.",
+     "devices": [
+      "annotated_image",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "limitations",
+     "headline": "The model sometimes finds the right feature but still reaches a wrong diagnosis.",
+     "summary": "An error example on a chest X-ray with highlighted reasoning.",
+     "devices": [
+      "annotated_image",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "extension",
+     "headline": "A MIRL code repo provides RL training on VeRL for more modalities including audio and time series.",
+     "summary": "Repo pointer with QR code and feature bullets.",
+     "devices": [
+      "qr_link",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "closing",
+     "headline": "Thanks to collaborators, an internship ad and a poster pointer.",
+     "summary": "Photos of collaborators with contact email.",
+     "devices": []
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "NeurIPS bumper frame while audience questions are asked.",
+     "devices": []
+    },
+    {
+     "page_start": 27,
+     "page_end": 29,
+     "role": "backup",
+     "headline": "Earlier architecture and dataset slides and a modality-ablation table are revisited to answer questions.",
+     "summary": "During Q&A the speaker returns to the architecture and CLIMB slides and shows a backup table on multimodal performance.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "non_content",
+     "headline": "Venue bumper at end of Q&A.",
+     "summary": "NeurIPS bumper frame as the chair closes the session.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2025-oral-117338",
+   "contribution": "system",
+   "archetype": "problem_gap_fix",
+   "archetype_secondary": "paper_order",
+   "hook": "Opens by introducing multimodal LLMs and noting that their extra components make serving slower and more resource-intensive.",
+   "takeaway": "Decoupling text-only from multimodal requests and elastically reallocating GPUs across modalities and stages (EMP) cuts MLLM serving latency up to 4.2x and raises throughput up to 4.5x.",
+   "topics": [
+    "llm serving",
+    "multimodal llm",
+    "systems",
+    "gpu scheduling",
+    "inference efficiency"
+   ],
+   "n_slides": 17,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "ElasticMM serves multimodal LLMs efficiently with elastic multimodal parallelism.",
+     "summary": "Title slide with authors and institution logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Multimodal LLMs extend LLMs with extra components, making them larger and costlier to serve.",
+     "summary": "Bullets beside a model-progress map and a GPT-4o / LLaVA example.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "MLLM inference runs image preprocessing, vision encoding and LLM generation in sequence.",
+     "summary": "Three-stage bullet list above a pipeline diagram.",
+     "devices": []
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "context",
+     "headline": "MLLMs come in decoder-only and encoder-decoder variants that treat vision tokens differently.",
+     "summary": "Two architecture diagrams with explanatory bullets.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "MLLM inference adds encoding latency, much longer contexts and heterogeneous request mixes.",
+     "summary": "A build listing three overheads under latency and CDF charts.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "vLLM, SGLang and similar systems are tightly coupled and serve text-only and multimodal requests alike, hurting efficiency.",
+     "summary": "Bullets on service-level and architecture-level limits beside system logos.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "insight",
+     "headline": "Modality-aware decoupling plus elastic resource reallocation are the two key ideas.",
+     "summary": "Text slide with Key Insight 1, a limitation of static allocation, and Key Insight 2 in coloured keywords.",
+     "devices": [
+      "text_slide",
+      "keyword_color",
+      "problem_solution_pair"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "overview",
+     "headline": "EMP separates requests by modality and schedules GPUs elastically at the modality and stage levels.",
+     "summary": "Bullets on two-level scheduling beside the system diagram.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "Modality-aware load balancing combines proactive planning by burst tolerance with reactive scaling.",
+     "summary": "Workload trace, group diagram and burst-tolerance formula.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "method",
+     "headline": "Elastic partition scheduling allocates stages and auto-scales decode with a gain-cost model.",
+     "summary": "Scheduling timeline figure with gain and cost equations.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "method",
+     "headline": "A unified prefix cache and non-blocking encoding further cut multimodal inference overhead.",
+     "summary": "Two bullets describing the system optimisations.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "setup",
+     "headline": "Evaluated on 8 H800 GPUs against vLLM and DistServe with Llama-3.2-Vision and Qwen2.5-VL.",
+     "summary": "Plain list of test bed, baselines, models and datasets.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "results",
+     "headline": "ElasticMM reduces time-to-first-token up to 4.2x versus vLLM and 2.6x versus DistServe.",
+     "summary": "Grid of latency-vs-request-rate plots with the headline speedups in colour below.",
+     "devices": [
+      "small_multiples",
+      "keyword_color",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "results",
+     "headline": "ElasticMM improves throughput up to 4.5x and 2.3x under relaxed and strict SLOs.",
+     "summary": "Bar charts of goodput with a coloured takeaway line.",
+     "devices": [
+      "takeaway_line",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "ablation",
+     "headline": "Elastic allocation beats every static ratio, and the prefix cache and non-blocking encoding each lower latency.",
+     "summary": "Ablation curves with two bullet conclusions.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "recap",
+     "headline": "Decoupled, elastic serving via EMP gives strong latency and throughput gains.",
+     "summary": "Three-line summary over the system diagram.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "closing",
+     "headline": "Thanks with contact and GitHub link.",
+     "summary": "Thank-you slide with institutional logos.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2025-oral-117509",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Opens by defining a vehicle trajectory as a sequence of location-time pairs and listing the rich information and tasks it supports.",
+   "takeaway": "Modelling POI and road context with relative spatial encoding and a context MoE, and unifying tasks as masked generation, lets one trajectory model transfer across regions and tasks.",
+   "topics": [
+    "trajectory learning",
+    "spatiotemporal data",
+    "transfer learning",
+    "mixture of experts",
+    "intelligent transportation"
+   ],
+   "n_slides": 23,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "TransferTraj is a vehicle trajectory model built for region and task transferability.",
+     "summary": "Title slide with university logos and campus banner.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Vehicle trajectories carry rich spatiotemporal information that supports many downstream tasks.",
+     "summary": "Introduction slides define a trajectory, list extractable information and show four task families.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Task-specific trajectory models are costly to maintain and need much data in every region.",
+     "summary": "A trajectory diagram feeding separate models per task, then a callout box stating the drawbacks.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "question",
+     "headline": "The goal is one trajectory model that transfers across regions and tasks without retraining.",
+     "summary": "Definitions of cross-region and cross-task transfer with an illustration, followed by the two advantages of transferability.",
+     "devices": [
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "gap",
+     "headline": "Region transfer is hard because spatial context differs, and task transfer is hard because input-output structures differ.",
+     "summary": "Two bolded challenge bullets.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "overview",
+     "headline": "TransferTraj combines a region-transferable encoder (RTTE) with a task-transferable input-output scheme.",
+     "summary": "Full framework figure with a one-line caption.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "method",
+     "headline": "Each trajectory point is represented by spatial, temporal, POI and road-network modalities.",
+     "summary": "Modality definitions with formulas beside the input part of the framework figure.",
+     "devices": [
+      "zoom_inset"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "method",
+     "headline": "Spatial coordinates are made relative and POI/road text is embedded semantically.",
+     "summary": "Encoding rules for the four modalities beside the framework input.",
+     "devices": [
+      "zoom_inset"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 14,
+     "role": "method",
+     "headline": "TRIE injects a learnable spatio-temporal rotation into attention so it models relative spatial relations.",
+     "summary": "Rotation-matrix construction, then the derivation showing attention depends on relative position.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "method",
+     "headline": "A spatial-context MoE routes points to experts for different local environments.",
+     "summary": "Motivating text on shared local contexts plus routing equations.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 17,
+     "role": "method",
+     "headline": "Two masks turn diverse generative tasks into one self-supervised masked objective.",
+     "summary": "Masking definitions on a model diagram, then the random sub-trajectory masking strategy.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "method",
+     "headline": "Trajectory recovery, prediction and travel-time estimation become different masks of the same problem.",
+     "summary": "Three parallel diagrams showing the mask for each task.",
+     "devices": [
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "setup",
+     "headline": "Evaluation uses taxi trajectories from Chengdu, Xi'an and Porto.",
+     "summary": "Dataset statistics table.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 22,
+     "role": "results",
+     "headline": "Without fine-tuning TransferTraj already beats baselines on trajectory prediction, and fine-tuning adds over 20%.",
+     "summary": "Results table builds with red boxes on TransferTraj rows and a caption added.",
+     "devices": [
+      "table_highlight",
+      "progressive_build",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "results",
+     "headline": "TransferTraj transfers to trajectory recovery and travel-time estimation, improving 17.87% and 7.94% after fine-tuning.",
+     "summary": "Two pasted tables with a short text verdict.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "results",
+     "headline": "In zero- and few-shot region transfer TransferTraj outperforms baselines.",
+     "summary": "Two pasted region-transfer tables.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "analysis",
+     "headline": "Removing any component hurts, and expert activations differ by spatial density, showing experts learn distinct patterns.",
+     "summary": "Ablation table and expert-activation bar charts with one-line verdicts.",
+     "devices": [
+      "takeaway_line",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "closing",
+     "headline": "Thanks with QR codes for the paper and WeChat.",
+     "summary": "Thank-you slide with two QR codes.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2025-oral-117512",
+   "contribution": "theory",
+   "archetype": "theory_first",
+   "archetype_secondary": "question_driven",
+   "hook": "A classroom analogy: students who ask questions do better, so is there always a benefit to asking questions?",
+   "takeaway": "Agnostic active learning has optimal query complexity d*beta^2/eps^2 plus a lower-order term, so it beats passive learning for every concept class.",
+   "topics": [
+    "active learning",
+    "learning theory",
+    "pac learning",
+    "sample complexity",
+    "query complexity"
+   ],
+   "n_slides": 19,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Agnostic active learning is always better than passive learning.",
+     "summary": "Title slide.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "hook",
+     "headline": "Students who ask questions tend to do better than those who silently take notes.",
+     "summary": "Two classroom photos: passive students, then a student raising her hand.",
+     "devices": [
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "question",
+     "headline": "Can active learning reach comparable error with fewer labels than passive learning?",
+     "summary": "Two single-question slides, general then machine-learning version.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 8,
+     "role": "context",
+     "headline": "Active learning queries labels interactively, and the question is how many queries suffice compared with passive samples.",
+     "summary": "Cartoon diagram built up from passive learning to the active query loop, ending with two theoretical questions.",
+     "devices": [
+      "progressive_build",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "context",
+     "headline": "In the agnostic PAC setting the learner must reach error within eps of the best concept in the class.",
+     "summary": "Formal definitions with a small cartoon.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "context",
+     "headline": "Two decades of work produced A^2, general bounds and the disagreement coefficient.",
+     "summary": "Bulleted history of agnostic active learning.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "gap",
+     "headline": "All previous active upper bounds can be no better than passive, leaving two questions open that this work answers with yes.",
+     "summary": "A table of passive, lower-bound and prior active rates, then a new row for this work and 'Both YES'.",
+     "devices": [
+      "field_map",
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 14,
+     "role": "theory",
+     "headline": "The optimal query complexity is d*beta^2/eps^2 plus a d/eps term, strictly better than passive for eps << beta << 1.",
+     "summary": "Boxed main theorem, then a comparison with the passive rate.",
+     "devices": [
+      "boxed_formula",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "overview",
+     "headline": "The new algorithm combines localization, the AVID principle and an early-stopping case.",
+     "summary": "List of three ingredients.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "method",
+     "headline": "AVID isolates high-variance regions into Delta and spends more queries there.",
+     "summary": "Pseudocode beside the AVID principle bullets.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 22,
+     "role": "method",
+     "headline": "Separate error estimates in Delta and its complement prune bad concepts each round when the diameter condition holds.",
+     "summary": "The pseudocode stays fixed while highlights move across lines and the explanation builds up step by step.",
+     "devices": [
+      "moving_highlight",
+      "step_synced_diagram",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "method",
+     "headline": "Violating pairs' disagreement regions are set aside into Delta to enforce the diameter condition.",
+     "summary": "Highlighted while-loop with explanation bullets.",
+     "devices": [
+      "moving_highlight",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 26,
+     "role": "method",
+     "headline": "Queries per round match the target bound provided P(Delta) is O(beta), which holds if each added region has conditional error at least 1/10.",
+     "summary": "Query count is derived next to highlighted pseudocode lines, ending with the conditional 'if' marked in red.",
+     "devices": [
+      "moving_highlight",
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 28,
+     "role": "method",
+     "headline": "If the condition fails, a spliced decision-list predictor beats h* and is returned early, so P(Delta)=O(beta) otherwise.",
+     "summary": "Case argument followed by the h_hat_k construction highlighted in the pseudocode.",
+     "devices": [
+      "moving_highlight",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 33,
+     "role": "recap",
+     "headline": "Active learning beats passive for every class; a refined lower-order term holds for finite star number and open questions remain.",
+     "summary": "Summary builds with the extension theorem, open questions and a poster pointer.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 34,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "NeurIPS bumper frame while a question is answered.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2025-oral-117576",
+   "contribution": "theory",
+   "contribution_secondary": "method",
+   "archetype": "diagnosis_then_fix",
+   "archetype_secondary": "theory_first",
+   "hook": "Opens on the energy footprint of ChatGPT queries as the reason to look for more efficient AI hardware.",
+   "takeaway": "Asymmetric response functions make analog SGD implicitly penalise distance from the device's symmetric point, and a bilevel residual-learning scheme that shifts the optimum to that point restores exact convergence.",
+   "topics": [
+    "analog computing",
+    "in-memory computing",
+    "optimization",
+    "convergence analysis",
+    "hardware-aware training"
+   ],
+   "n_slides": 24,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Analog training on non-ideal resistive elements is governed by device response functions.",
+     "summary": "Title slide with author photos and institution logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "hook",
+     "headline": "AI queries consume substantial energy, rising sharply with long context.",
+     "summary": "Bar chart of energy per ChatGPT query compared to everyday uses.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Matrix-vector multiplication dominates computation across CNNs, RNNs and transformers.",
+     "summary": "Stacked bar chart of execution-time breakdown.",
+     "devices": [
+      "assertion_title",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 6,
+     "role": "context",
+     "headline": "Analog crossbars compute matrix-vector products directly via Ohm's and Kirchhoff's laws.",
+     "summary": "A crossbar diagram builds with equation labels for voltage, conductance and current.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "context",
+     "headline": "Analog hardware is 10-100x more energy-efficient than GPUs for inference, and IBM has a prototype chip.",
+     "summary": "Bar chart versus NVIDIA A100 with bottom takeaway, then a chip photo added.",
+     "devices": [
+      "takeaway_line",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 10,
+     "role": "question",
+     "headline": "When will analog training chips arrive, given that training must manipulate conductances?",
+     "summary": "A question slide that builds to the training objective and the need to change weights on the crossbar.",
+     "devices": [
+      "question_slide",
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "gap",
+     "headline": "Weights are updated by voltage pulses, but the conductance changes imperfectly with each pulse.",
+     "summary": "Pulse-update diagram builds to a challenge box with a resistive-element illustration.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 14,
+     "role": "context",
+     "headline": "Non-ideal updates are characterised by weight-dependent response functions q+ and q-.",
+     "summary": "After a video placeholder, a response curve with the update formula and the question how response functions affect training.",
+     "devices": [
+      "question_slide",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 16,
+     "role": "context",
+     "headline": "Benign devices may have non-linear, asymmetric response functions satisfying boundedness and positivity.",
+     "summary": "Three response-function plots, then the two assumptions added.",
+     "devices": [
+      "progressive_build",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 18,
+     "role": "context",
+     "headline": "The update decomposes into symmetric and asymmetric parts giving one unified form.",
+     "summary": "A compact update rule builds into the symmetric decomposition.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 20,
+     "role": "gap",
+     "headline": "Analog SGD scales the gradient by F(W) and adds a hardware bias term whose impact is unknown.",
+     "summary": "Analog SGD formula with colour-coded matrix scaling and bias, then a cartoon optimizer and the question.",
+     "devices": [
+      "equation_annotation",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 23,
+     "role": "gap",
+     "headline": "Unlike AdamW's designed scaling, analog SGD's bias is an uncontrolled hardware artifact, so a new analysis is needed.",
+     "summary": "Analog SGD and AdamW updates side by side with matching colours, building to the conclusion.",
+     "devices": [
+      "equation_annotation",
+      "side_by_side",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 26,
+     "role": "insight",
+     "headline": "At the optimum, asymmetric responses suppress positive and amplify negative updates, pulling weights toward the symmetric point.",
+     "summary": "A response curve with the current weight marked builds to the drift toward the symmetric point.",
+     "devices": [
+      "toy_example",
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 30,
+     "role": "theory",
+     "headline": "Analog SGD implicitly optimises the objective plus a penalty on distance from the symmetric point, so it misses the optimum.",
+     "summary": "Theorem 1 box with terms progressively labelled as implicit penalty and gradient noise, then the observation and question.",
+     "devices": [
+      "equation_annotation",
+      "progressive_build",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 33,
+     "role": "insight",
+     "headline": "Shifting the problem so its optimum coincides with the symmetric point removes the harm of the implicit penalty.",
+     "summary": "3D loss surfaces before and after the shift with the optimal and symmetric points marked.",
+     "devices": [
+      "before_after",
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 37,
+     "role": "method",
+     "headline": "Jointly optimise a shifted problem in P and the residual between W and W*, which reduces to driving P toward the symmetric point.",
+     "summary": "Step 1 and Step 2 objectives build with colour-coded terms and arrows.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 39,
+     "role": "method",
+     "headline": "Both levels admit simple gradients, using P as a proxy for the unknown optimum.",
+     "summary": "Gradient derivation for each objective with labelled arrows.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 40,
+     "page_end": 41,
+     "role": "method",
+     "headline": "The bilevel residual-learning algorithm alternates analog updates of P and W.",
+     "summary": "Problem statement and two boxed update rules, with the residual term then labelled.",
+     "devices": [
+      "boxed_formula",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 42,
+     "page_end": 43,
+     "role": "theory",
+     "headline": "Residual learning converges exactly at rate O(1/K), with a bound much more sensitive to the hardware condition number than to the objective's.",
+     "summary": "Theorem 2 box with labelled objectives, then the bound with the two condition numbers defined.",
+     "devices": [
+      "boxed_formula",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 44,
+     "page_end": 44,
+     "role": "setup",
+     "headline": "Simulations use IBM's open-source analog hardware acceleration kit (AIHWKit).",
+     "summary": "Toolkit figure and award with a caption line.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 45,
+     "page_end": 45,
+     "role": "results",
+     "headline": "Residual learning outperforms plain analog SGD on CIFAR fine-tuning with ResNets and MobileNets.",
+     "summary": "Two results tables with a bottom takeaway.",
+     "devices": [
+      "paper_table_paste",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 46,
+     "page_end": 46,
+     "role": "recap",
+     "headline": "Bilevel training eliminates the error caused by hardware-induced perturbation.",
+     "summary": "Summary schematic of the two levels with a takeaway line.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 47,
+     "page_end": 47,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "NeurIPS bumper frame while a question is answered.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2025-oral-117604",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Opens with a one-paragraph summary of FuXi-Ocean: 6-hourly, 1/12-degree global forecasts down to 1500 m via a mixture-of-time module.",
+   "takeaway": "A purely ocean-driven deep model with a mixture-of-time module produces 6-hourly eddy-resolving global ocean forecasts to 1500 m that are competitive with operational systems.",
+   "topics": [
+    "ocean forecasting",
+    "weather and climate",
+    "spatiotemporal forecasting",
+    "deep learning",
+    "earth science"
+   ],
+   "n_slides": 18,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "FuXi-Ocean is the first data-driven global ocean model with 6-hourly forecasts.",
+     "summary": "Title slide with a globe graphic, one-line claim and paper QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "signpost",
+     "headline": "The talk covers forecasting, limitations, FuXi-Ocean, experiments and future work.",
+     "summary": "Numbered contents list beside an ocean photo.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Ocean forecasting maps past high-resolution 4D ocean states to the next state.",
+     "summary": "Video-clip placeholder while the speaker defines variables, depths and resolution.",
+     "devices": []
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Ocean forecasts matter for disasters, maritime safety, fisheries and climate.",
+     "summary": "Four illustrated application panels.",
+     "devices": [
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Numerical ocean models are costly at eddy-resolving resolution and trade accuracy for resolution.",
+     "summary": "Two columns of limitations beside a traditional-versus-data-driven graphic.",
+     "devices": []
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Existing data-driven models are daily, shallow and depend on atmospheric inputs.",
+     "summary": "Limitation boxes plus a comparison table of models with FuXi-Ocean in the last row.",
+     "devices": [
+      "field_map",
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "contributions",
+     "headline": "FuXi-Ocean gives 6-hourly forecasts to 1500 m using only ocean variables.",
+     "summary": "Three comparison panels on temporal resolution, depth and inputs.",
+     "devices": []
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "setup",
+     "headline": "Training and testing use HYCOM reanalysis 2006-2015 and Argo observations for real-world evaluation.",
+     "summary": "Training and testing bullets with maps.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "motivating_evidence",
+     "headline": "A persistence test shows periodicity differs across depths and variables.",
+     "summary": "Persistence RMSE curves at surface and 1500 m with bullet findings.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "overview",
+     "headline": "The architecture encodes four 6-hourly snapshots, predicts with context-modulated attention, and decodes to full resolution.",
+     "summary": "Full architecture diagram.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "method",
+     "headline": "The mixture-of-time module selects per channel which temporal context to use.",
+     "summary": "Architecture with the MoT module enlarged below and its equations.",
+     "devices": [
+      "zoom_inset",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "results",
+     "headline": "Surface errors stay small at short lead times and concentrate in western boundary currents later.",
+     "summary": "Grid of global RMSE maps by variable and lead time with key findings.",
+     "devices": [
+      "small_multiples",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "results",
+     "headline": "Errors grow smoothly with depth and lead time, peaking in the thermocline.",
+     "summary": "Depth-dependent RMSE profiles across lead times with key findings.",
+     "devices": [
+      "small_multiples",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "ablation",
+     "headline": "Removing MoT clearly degrades accuracy for all variables.",
+     "summary": "Ablation curves for five variables with key findings.",
+     "devices": [
+      "small_multiples",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "results",
+     "headline": "Against operational systems in the IV-TT framework FuXi-Ocean has lower SST error.",
+     "summary": "SST RMSE versus lead time with key findings.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "qualitative",
+     "headline": "SST forecasts stay stable under Typhoon Arere.",
+     "summary": "Map panels comparing forecasts and observations with key findings.",
+     "devices": [
+      "qualitative_grid"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "outlook",
+     "headline": "FuXi-Ocean can support operational forecasting and extend to more data and full Earth-system prediction.",
+     "summary": "Video-clip placeholder while the speaker gives broader impact and future work.",
+     "devices": []
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "closing",
+     "headline": "Thank-you slide.",
+     "summary": "Title repeated with 'Thanks For Your Attention!'.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2025-oral-117616",
+   "contribution": "theory",
+   "archetype": "example_driven",
+   "archetype_secondary": "theory_first",
+   "hook": "Frames transformer tokens as interacting particles on a sphere and shows a simulation in which clusters form and merge across depth.",
+   "takeaway": "When temperature and token count diverge together, mean-field transformer dynamics split into alignment, heat and pairing phases on separate time scales, unifying earlier limits.",
+   "topics": [
+    "transformers",
+    "mean-field theory",
+    "interacting particle systems",
+    "pde",
+    "representation dynamics"
+   ],
+   "n_slides": 40,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "A multiscale analysis of mean-field transformers in the moderate interaction regime.",
+     "summary": "Plain title slide.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "The model keeps self-attention, residuals and layer norm and drops feed-forward layers, masks and RoPE.",
+     "summary": "Yes/No columns of included and excluded components.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Tokens are embedded on a sphere and updated by attention, residual and layer norm with shared weights.",
+     "summary": "Bullets with equations beside a transformer block with the feed-forward crossed out.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Tokens are particles on a sphere interacting through self-attention, with depth as time.",
+     "summary": "Discrete-time update equation with a 'Time = Depth' tag, then a video clip of varied behaviours.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 8,
+     "role": "context",
+     "headline": "In the infinite-depth limit the dynamics become an ODE system and then a mean-field transformer PDE.",
+     "summary": "ResNet versus ODE figure, the ODE system with the attention term labelled, and the continuity PDE with its vector field highlighted.",
+     "devices": [
+      "equation_annotation",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "signpost",
+     "headline": "A multiscale analysis.",
+     "summary": "Title-only section divider; the speaker says a regime simplifies the equation.",
+     "devices": []
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "motivating_evidence",
+     "headline": "A simulation shows separate time scales: collapse to a circle, cluster formation, then pairwise merging.",
+     "summary": "A video clip of 10,000 particles, then interaction energy on a log time axis with snapshots at each plateau.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "question",
+     "headline": "How can this phenomenon be explained mathematically?",
+     "summary": "A single centred question.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 14,
+     "role": "insight",
+     "headline": "The moderate interaction regime lets temperature and token count diverge together, between the hardmax and mean-field limits.",
+     "summary": "Cartoons of the hardmax and mean-field limits, then the moderate regime revealed in the middle.",
+     "devices": [
+      "field_map",
+      "progressive_build",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "context",
+     "headline": "Long-context methods such as SSMax and YaRN already scale beta with log N, i.e. this regime.",
+     "summary": "Text with the SSMax formula highlighted.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "signpost",
+     "headline": "The alignment phase.",
+     "summary": "Section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 17,
+     "page_end": 19,
+     "role": "theory",
+     "headline": "On O(1) time the transformer PDE converges to a transport equation and tokens collapse to the leading eigenspace E_max.",
+     "summary": "Assumptions, the limiting-PDE theorem and the asymptotic theorem with key terms highlighted.",
+     "devices": [
+      "equation_annotation",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 23,
+     "role": "qualitative",
+     "headline": "Simulations collapse to a 1D axis, or to a rotating great circle, as the theorem predicts.",
+     "summary": "Simulation parameters with highlighted matrix entries and sphere snapshots, each followed by a video clip.",
+     "devices": [
+      "video_grid",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "recap",
+     "headline": "The alignment phase explains the fastest time scale of the opening simulation.",
+     "summary": "The opening simulation plot returns with the alignment phase marked on the time axis.",
+     "devices": [
+      "recurring_motif",
+      "checklist_callback"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "signpost",
+     "headline": "The heat phase.",
+     "summary": "Section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 26,
+     "page_end": 29,
+     "role": "theory",
+     "headline": "On O(beta) time the dynamics follow a forward or backward heat equation on the sphere, with Gaussian-mixture solutions.",
+     "summary": "Assumptions, time rescaling, the heat-equation theorem and a family of explicit solutions.",
+     "devices": [
+      "boxed_formula",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 33,
+     "role": "qualitative",
+     "headline": "Particle histograms and clusters match the analytical heat-equation solutions in the forward and backward regimes.",
+     "summary": "Histograms against analytical curves, a backward-regime simulation and video, then rows comparing simulation with the analytical solution.",
+     "devices": [
+      "small_multiples",
+      "before_after"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 34,
+     "role": "recap",
+     "headline": "The heat phase explains the second time scale in which clusters emerge.",
+     "summary": "The simulation plot returns with alignment and heat phases marked.",
+     "devices": [
+      "recurring_motif",
+      "checklist_callback"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 35,
+     "role": "signpost",
+     "headline": "The pairing phase.",
+     "summary": "Section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 36,
+     "page_end": 37,
+     "role": "theory",
+     "headline": "On exponentially long time scales only the two closest clusters move and merge along a geodesic.",
+     "summary": "Assumption of an empirical cluster measure, then the pairing theorem with the time rescaling highlighted.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 38,
+     "role": "recap",
+     "headline": "Three phases on separate time scales explain the opening simulation.",
+     "summary": "The simulation plot returns with all three phases marked.",
+     "devices": [
+      "recurring_motif",
+      "bookend",
+      "checklist_callback"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 39,
+     "role": "limitations",
+     "headline": "Feed-forward layers and multi-head attention are still missing before this reaches real LLMs.",
+     "summary": "A 'Conclusions' divider while the speaker lists missing steps.",
+     "devices": []
+    },
+    {
+     "page_start": 40,
+     "page_end": 40,
+     "role": "non_content",
+     "headline": "Bibliography of the interacting-particle literature.",
+     "summary": "Reference list.",
+     "devices": []
+    },
+    {
+     "page_start": 41,
+     "page_end": 41,
+     "role": "closing",
+     "headline": "Thanks and invitation to questions.",
+     "summary": "Video-clip placeholder while the speaker thanks the audience.",
+     "devices": []
+    },
+    {
+     "page_start": 42,
+     "page_end": 42,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "NeurIPS bumper frame during Q&A.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

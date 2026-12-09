@@ -1,0 +1,611 @@
+{
+ "decks": [
+  {
+   "talk_id": "neurips2023-oral-73866",
+   "contribution": "method",
+   "contribution_secondary": "system",
+   "archetype": "problem_gap_fix",
+   "archetype_secondary": "example_driven",
+   "hook": "A bullet primer on Bayesian statistics ending with the claim that exact inference is possible for many discrete models.",
+   "takeaway": "Representing distributions by probability generating functions makes exact Bayesian inference possible for discrete models with infinite support, automated in the Genfer tool.",
+   "topics": [
+    "probabilistic programming",
+    "bayesian inference",
+    "exact inference",
+    "generating functions",
+    "automatic differentiation"
+   ],
+   "n_slides": 15,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents exact Bayesian inference on discrete models via probability generating functions.",
+     "summary": "Title slide with authors, affiliations and NeurIPS 2023.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Posterior inference rarely has analytical solutions, so practice relies on approximate methods, yet exact inference is possible for many discrete models.",
+     "summary": "Bullets built one per click recall Bayes' law, the difficulty of computing posteriors and the use of MCMC/VI, closing with a 'Our work' line claiming exact inference.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 15,
+     "role": "contributions",
+     "headline": "Exact inference is possible for a large class of discrete models with infinite support, automated in a tool competitive with Monte Carlo and often faster than exact methods.",
+     "summary": "Contribution text with bolded keywords next to a pipeline diagram (problem -> probabilistic program -> generating function -> masses/moments) built stage by stage and wrapped as the Genfer tool.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 22,
+     "role": "example",
+     "headline": "A Poisson population observed with 10% detection probability is a simple inference problem with an infinite-support latent variable.",
+     "summary": "Bullets build an animal-population story, then its compact program and Bayes' rule for the posterior.",
+     "devices": [
+      "progressive_build",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "gap",
+     "headline": "Marginalising a variable with infinite support requires an infinite sum that is hard to compute.",
+     "summary": "The example program with the infinite sum for the normalising constant.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 27,
+     "role": "gap",
+     "headline": "None of the existing exact inference tools (Dice, SPPL, PSI) handles this simple example.",
+     "summary": "Tool logos added one per click, each with a red cross and the reason it fails on the example.",
+     "devices": [
+      "progressive_build",
+      "failure_gallery",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 33,
+     "role": "context",
+     "headline": "Probability generating functions have closed forms for many distributions and operations, including marginalisation and Bayes' rule.",
+     "summary": "Primer on generating functions: definition, discrete and multivariate case, closed-form operations and a table of distribution generating functions.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 42,
+     "role": "method",
+     "headline": "The probabilistic programming language supports discrete and continuous priors, stochastic branching, affine transformations and discrete observations.",
+     "summary": "An extended population program with a disaster branch is built line by line, then its supported features are listed beside it; the pipeline diagram stays in the corner.",
+     "devices": [
+      "progressive_build",
+      "running_example",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 43,
+     "page_end": 49,
+     "role": "method",
+     "headline": "Each program statement transforms the generating function while preserving its closed form, from which masses and moments are extracted by differentiation.",
+     "summary": "Bullets explain the translation to generating functions and extraction of probabilities and moments next to the pipeline diagram.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 50,
+     "page_end": 54,
+     "role": "method",
+     "headline": "Taylor-polynomial automatic differentiation makes running time polynomial in observed values but exponential in the number of variables.",
+     "summary": "Bullets on why symbolic derivatives blow up and the O(s*d^(n+3)) running time of the AD approach.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 55,
+     "page_end": 62,
+     "role": "limitations",
+     "headline": "Exactness is paid for with running time exponential in the number of variables and a restricted language without posterior densities.",
+     "summary": "Bullet list of performance and expressiveness limitations built one item per click.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 63,
+     "page_end": 64,
+     "role": "results",
+     "headline": "On bounded-support benchmarks Genfer is usually faster than existing exact inference tools.",
+     "summary": "Runtime table comparing Genfer with Dice, Prodigy and PSI in floating-point and rational arithmetic.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 65,
+     "page_end": 66,
+     "role": "results",
+     "headline": "On infinite-support time-series models Genfer has zero error at running time competitive with Monte Carlo methods.",
+     "summary": "Three scatter plots of error vs. time for Monte Carlo samplers and Genfer on population models.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 67,
+     "page_end": 68,
+     "role": "results",
+     "headline": "Genfer stays competitive on switchpoint, mixture and HMM models for which no exact solutions were known before.",
+     "summary": "Three more error-vs-time plots, then a line stating that no exact solutions were known before.",
+     "devices": [
+      "small_multiples",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 69,
+     "page_end": 69,
+     "role": "recap",
+     "headline": "A new framework gives exact Bayesian inference for discrete models with infinite support, with competitive performance, automated in Genfer.",
+     "summary": "Conclusion bullets beside the full pipeline diagram, with QR codes to paper and GitHub.",
+     "devices": [
+      "recurring_motif",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 70,
+     "page_end": 70,
+     "role": "non_content",
+     "headline": "The conference bumper closes the recording during Q&A.",
+     "summary": "NeurIPS bumper frame; attached speech is audience Q&A.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2023-oral-73867",
+   "contribution": "theory",
+   "archetype": "question_driven",
+   "hook": "Background on sharpness and generalization, leading to the question whether any sharpness measure always correlates with generalization.",
+   "takeaway": "Whether flattest minimizers or sharpness minimization generalize depends subtly on architecture and data, so sharpness alone does not explain generalization.",
+   "topics": [
+    "deep learning theory",
+    "sharpness",
+    "generalization",
+    "sharpness-aware minimization",
+    "implicit bias"
+   ],
+   "n_slides": 13,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk shows sharpness minimization algorithms do not only minimize sharpness to achieve better generalization.",
+     "summary": "Title slide with authors, affiliations and NeurIPS 2023.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 7,
+     "role": "context",
+     "headline": "Sharpness, a function of the loss Hessian, is the best-correlated complexity measure for generalization, raising whether some measure always correlates.",
+     "summary": "Bullets built per click on implicit bias, flat vs sharp minima with landscape images, worst- and average-direction sharpness, ending with a boxed Question 0.",
+     "devices": [
+      "progressive_build",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 10,
+     "role": "gap",
+     "headline": "No sharpness measure always correlates with generalization: rescaling inflates sharpness without changing the function, and correlation vanishes for ViTs.",
+     "summary": "Question 0 box answered 'No' with the rescaling example and citations.",
+     "devices": [
+      "question_slide",
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 14,
+     "role": "context",
+     "headline": "Sharpness-aware minimization is a highly effective regularizer and provably penalizes worst- or average-direction sharpness, motivating whether all flattest minimizers generalize.",
+     "summary": "SAM update rule and uses, the authors' earlier informal theorem in a box, then Question 1 in a box.",
+     "devices": [
+      "progressive_build",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 19,
+     "role": "contributions",
+     "headline": "Not all flattest minimizers generalize, even for 2-layer ReLU nets with bias, while removing bias makes all flattest solutions provably generalize.",
+     "summary": "Question 1 slide built up with the focus on average-direction sharpness, prior positive results and a green 'This Work' box with the two answers.",
+     "devices": [
+      "question_slide",
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 23,
+     "role": "theory",
+     "headline": "With bias, a flattest minimizer exists that is wrong everywhere outside the training set, and 1-SAM loses validation accuracy as sharpness drops.",
+     "summary": "Assertion title, Setup 1 box (2-bit parity, 2-layer ReLU with bias), Theorem 1 box, then GD+WD vs 1-SAM training curves.",
+     "devices": [
+      "assertion_title",
+      "progressive_build",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 27,
+     "role": "theory",
+     "headline": "Removing the bias in the same setup makes every flattest minimizer generalize, and 1-SAM finds generalizing solutions.",
+     "summary": "Setup 2 box, Theorem 2 sample-complexity statement and training curves with an Experiment 2 box.",
+     "devices": [
+      "progressive_build",
+      "semantic_color",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 33,
+     "role": "theory",
+     "headline": "With LayerNorm, non-generalizing flattest minimizers exist, yet sharpness minimization still finds generalizing solutions.",
+     "summary": "After a blank transition frame, Question 2 is posed and answered 'No' via Setup 3, Theorem 3 and a 1-SAM experiment box.",
+     "devices": [
+      "question_slide",
+      "progressive_build",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 38,
+     "role": "theory",
+     "headline": "For data size beyond d log d, the trace of the Hessian concentrates to a weighted L2 norm, so flattest minimizers generalize like min-norm solutions.",
+     "summary": "Proof sketch of the upper bound: Theorem 2, Lemma 1 on Hessian trace, then derivation steps in a green box.",
+     "devices": [
+      "progressive_build",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 43,
+     "role": "theory",
+     "headline": "A non-generalizing flattest minimizer is a memorizing network in which each training point activates its own hidden neuron, which bias makes possible.",
+     "summary": "Definition of memorizing network illustrated by network diagrams with each training point lighting a different neuron, then Theorem 1 strengthened and a remark on extensions.",
+     "devices": [
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 44,
+     "page_end": 47,
+     "role": "theory",
+     "headline": "Swapping sum and minimum and a per-sample Cauchy-Schwarz bound give a lower bound on sharpness that memorizing networks attain.",
+     "summary": "Proof sketch of the lower bound with inequalities built step by step and a remark that generalizing flattest solutions also exist.",
+     "devices": [
+      "progressive_build",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 48,
+     "page_end": 52,
+     "role": "recap",
+     "headline": "Whether sharpness minimization implies generalization depends on architecture and data, and it may help even when bad flattest minimizers exist.",
+     "summary": "Check/cross table of architectures vs whether flattest minimizers and SAM generalize with highlighted rows, then takeaway bullets, future work and a poster pointer.",
+     "devices": [
+      "table_highlight",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 53,
+     "page_end": 53,
+     "role": "non_content",
+     "headline": "The conference bumper closes the recording during Q&A.",
+     "summary": "NeurIPS bumper frame; attached speech is audience Q&A.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2023-oral-73868",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "archetype_secondary": "paper_order",
+   "hook": "A user asks an LLM to buy a discounted laptop and the LLM replies that this is beyond its capabilities.",
+   "takeaway": "Representing tools as learned token embeddings (toolkens) lets a frozen LLM call massive tool sets plug-and-play, outperforming fine-tuning and in-context baselines.",
+   "topics": [
+    "large language models",
+    "tool learning",
+    "tool embeddings",
+    "embodied planning",
+    "knowledge base qa"
+   ],
+   "n_slides": 22,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk introduces ToolkenGPT, augmenting frozen language models with massive tools via tool embeddings.",
+     "summary": "Title slide with logo, affiliations and author photos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Even strong LLMs fail on real-world requests that need accurate math, up-to-date knowledge and real-world actions.",
+     "summary": "A chat exchange in which the LLM declines a laptop purchase request, with the missing abilities listed per click.",
+     "devices": [
+      "progressive_build",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "context",
+     "headline": "Augmenting LLMs with external tools such as calculators, databases and robot APIs can unlock these abilities.",
+     "summary": "The ability list is paired with tool icons beside the same chat.",
+     "devices": [
+      "progressive_build",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "gap",
+     "headline": "Fine-tuning LLMs on tool demonstrations is expensive and must be redone whenever the tool set changes.",
+     "summary": "The chat is answered via fine-tuning on demonstrations, then 'But' bullets list cost and lack of plug-and-play.",
+     "devices": [
+      "progressive_build",
+      "running_example",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 12,
+     "role": "gap",
+     "headline": "In-context learning of tools gives only shallow understanding and cannot handle large tool sets within one context window.",
+     "summary": "Demonstrations are placed in a context window, then 'But' bullets list shallow understanding and limited tools.",
+     "devices": [
+      "progressive_build",
+      "running_example",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "question",
+     "headline": "A tool-learning method should keep the LM frozen, scale to massive tools, be plug-and-play and learn deep understanding.",
+     "summary": "A question asking for a method that overcomes the limitations, followed by four requirement bullets.",
+     "devices": [
+      "question_slide",
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 18,
+     "role": "insight",
+     "headline": "If tools have their own embeddings, a tool call can be predicted like the next word token, a 'toolken'.",
+     "summary": "Recall of next-token prediction on a math word problem, built up with the embedding matrix and token distribution, then the toolken idea.",
+     "devices": [
+      "progressive_build",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 23,
+     "role": "overview",
+     "headline": "At inference the LM predicts a toolken, fills its arguments in a separate tool mode by in-context learning, executes the call and returns the result.",
+     "summary": "One diagram of word and toolken embeddings with the math problem is extended across three step slides for toolken prediction, argument generation and execution.",
+     "devices": [
+      "step_synced_diagram",
+      "running_example",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 26,
+     "role": "method",
+     "headline": "Toolken embeddings are trained with next-token prediction on target sequences labelled with tool calls, from demonstrations or synthetic data.",
+     "summary": "Input and target sequences shown word by word with toolken and mask positions, and a callout on data sources.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 35,
+     "role": "method",
+     "headline": "Only toolken embeddings are updated while the LLM stays frozen, giving plug-and-play tools and training cost close to inference.",
+     "summary": "A training-step diagram builds initialization, forward pass, CE loss and backward pass with frozen and trainable parts marked, then callouts on the advantages.",
+     "devices": [
+      "progressive_build",
+      "annotated_image",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 36,
+     "role": "setup",
+     "headline": "LLaMA-13B/33B are equipped with math tools, knowledge-base tools and robotic actions.",
+     "summary": "A LLaMA image surrounded by three tool icons.",
+     "devices": []
+    },
+    {
+     "page_start": 37,
+     "page_end": 39,
+     "role": "results",
+     "headline": "ToolkenGPT outperforms tool-learning baselines on math reasoning, especially with complex tools, and lets LLaMA-33B beat GPT-3.5.",
+     "summary": "The running math question, then a bar chart with a callout stating the gains.",
+     "devices": [
+      "chart_annotation",
+      "takeaway_line",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 40,
+     "page_end": 43,
+     "role": "results",
+     "headline": "With only synthetic data ToolkenGPT beats all baselines on knowledge-base QA and scales to over 200 tools.",
+     "summary": "A sports QA example answered with a KB toolken, then accuracy vs number of tools with a callout.",
+     "devices": [
+      "chart_annotation",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 44,
+     "page_end": 50,
+     "role": "example",
+     "headline": "In-context planning produces ungrounded objects and misunderstood actions, which toolken vocabularies and training on demonstrations remove.",
+     "summary": "An embodied plan generated by in-context learning is annotated with its errors, then the toolken plan with green-check explanations.",
+     "devices": [
+      "progressive_build",
+      "annotated_image",
+      "problem_solution_pair"
+     ]
+    },
+    {
+     "page_start": 51,
+     "page_end": 51,
+     "role": "results",
+     "headline": "ToolkenGPT improves grounding, executability and success in embodied plan generation over baselines.",
+     "summary": "Bar chart vs in-context learning and translation baselines with a callout.",
+     "devices": [
+      "chart_annotation",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 52,
+     "page_end": 53,
+     "role": "recap",
+     "headline": "ToolkenGPT embeds tools as tokens, giving frozen, massive, plug-and-play tool use with strong results across domains.",
+     "summary": "Summary bullets with QR codes, then a future-work line on multi-step tool planning.",
+     "devices": [
+      "qr_link",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 54,
+     "page_end": 55,
+     "role": "outlook",
+     "headline": "The authors' related work on reasoning as planning with a world model and the LLM Reasoners library points to multi-step planning.",
+     "summary": "Title block of the related paper, then a screenshot of the LLM Reasoners library.",
+     "devices": []
+    },
+    {
+     "page_start": 56,
+     "page_end": 56,
+     "role": "recap",
+     "headline": "Stronger tools could also be embedded as tokens.",
+     "summary": "The summary slide returns with a second future-work bullet and QR codes.",
+     "devices": [
+      "qr_link",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 57,
+     "page_end": 58,
+     "role": "outlook",
+     "headline": "Similar token ideas already extend LLMs to robot actions (RT-2) and image generation (DreamLLM).",
+     "summary": "Quote and action-token figure from RT-2, then the DreamLLM architecture figure.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 59,
+     "page_end": 59,
+     "role": "recap",
+     "headline": "Future work could even embed multiple LLM agents as tools.",
+     "summary": "The summary slide with a third future-work bullet and QR codes.",
+     "devices": [
+      "qr_link",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 60,
+     "page_end": 60,
+     "role": "non_content",
+     "headline": "The conference bumper frame appears during Q&A.",
+     "summary": "NeurIPS bumper frame; attached speech is audience Q&A.",
+     "devices": []
+    },
+    {
+     "page_start": 61,
+     "page_end": 62,
+     "role": "backup",
+     "headline": "Experiment slides are revisited during Q&A.",
+     "summary": "The embodied-planning example and a combined experiments summary slide are shown again while answering questions.",
+     "devices": []
+    },
+    {
+     "page_start": 63,
+     "page_end": 63,
+     "role": "non_content",
+     "headline": "The conference bumper ends the recording.",
+     "summary": "NeurIPS bumper frame; attached speech is Q&A.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

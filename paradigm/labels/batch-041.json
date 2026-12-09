@@ -1,0 +1,934 @@
+{
+ "decks": [
+  {
+   "talk_id": "neurips2023-oral-73877",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "A video montage of generative AI producing images, videos and 3D assets, followed by the question 'What if we can generate/breed soft robots?'",
+   "takeaway": "Augmenting a pretrained 3D diffusion model with physics simulation, via embedding optimization and differentiable-physics-guided sampling, generates functional soft robots that co-design shape and control.",
+   "topics": [
+    "soft robot co-design",
+    "diffusion models",
+    "differentiable simulation",
+    "3d generation",
+    "robot morphology"
+   ],
+   "n_slides": 21,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "DiffuseBot breeds soft robots with physics-augmented generative diffusion models.",
+     "summary": "Title slide with author photos and affiliations over a background of generated robots; the speaker introduces the paper and coauthors.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "hook",
+     "headline": "Generative AI has transformed digital content creation across images, video and 3D assets.",
+     "summary": "A video clip on recent generative AI progress opens the talk.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 5,
+     "role": "insight",
+     "headline": "Generative models lack any notion of physics, so physics-based simulation should augment generation to yield robots that can be fabricated.",
+     "summary": "A three-panel chain is built up: generative diffusion model, physics-based simulation adding physical utility, and a real 3D-printed robot, under a red warning that generative AI has no notion of physics.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "context",
+     "headline": "The central problem is co-designing soft robot morphology and behaviour concurrently.",
+     "summary": "A video clip introduces soft robot co-design and announces that existing work falls into two categories.",
+     "devices": []
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "Search-based co-design is inefficient at high resolution while gradient-based co-design gets stuck in local optima.",
+     "summary": "Prior soft-robot co-design methods are shown in two columns of paper figures, with the speaker stating each family's limitation.",
+     "devices": [
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 10,
+     "role": "insight",
+     "headline": "Diffusion-based generative modeling helps co-design by supplying 3D geometry priors, a flexible yet efficient search space, and text conditioning for human input.",
+     "summary": "Three advantages of diffusion models are added one bullet and image at a time.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 13,
+     "role": "context",
+     "headline": "Diffusion models learn to denoise one step at a time and sample by iterative denoising.",
+     "summary": "A primer on the forward and reverse diffusion processes, then the training objective and sampling procedure, built up in boxes.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "gap",
+     "headline": "The technical challenge is connecting diffusion generation, which works for digital content, to physical utility.",
+     "summary": "A video clip over which the speaker states the challenge of bringing physical utility into diffusion generation.",
+     "devices": []
+    },
+    {
+     "page_start": 15,
+     "page_end": 21,
+     "role": "overview",
+     "headline": "DiffuseBot wraps an off-the-shelf 3D diffusion model with embedding optimization, diffusion as co-design, robotizing and physical simulation.",
+     "summary": "The pipeline diagram is assembled stage by stage, each stage labelled and explained (A: embedding optimization, B: co-design gradients), ending with robotized samples simulated as soft robots.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 28,
+     "role": "method",
+     "headline": "Embedding optimization retargets the diffusion loss to an online-learning objective over generated designs weighted by simulated task performance.",
+     "summary": "Equations are built up from the regular diffusion loss, flagging that no dataset of functional robot designs exists, to the online learning problem and Algorithm 1, with a thumbnail of the overview highlighting the component.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 31,
+     "role": "method",
+     "headline": "Diffusion as co-design reformulates denoising sampling as MCMC-like gradient-based design and control optimization using differentiable physics.",
+     "summary": "Colour-coded design and control update equations are shown with the physics gradient in red, followed by Algorithm 2, beside the highlighted overview thumbnail.",
+     "devices": [
+      "equation_annotation",
+      "semantic_color",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 35,
+     "role": "method",
+     "headline": "Robotizing converts noisy diffusion samples into simulatable soft robots with solid geometry, clustered actuators and optimizable stiffness.",
+     "summary": "The three aspects of a soft robot design are handled in turn: Poisson reconstruction of noisy samples, clustering for actuator placement, and stiffness as trainable parameters.",
+     "devices": [
+      "progressive_build",
+      "before_after"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 36,
+     "role": "demo",
+     "headline": "DiffuseBot robots perform balancing, landing, crawling, hurdling, gripping and box-moving tasks.",
+     "summary": "A video clip shows generated soft robots executing a range of simulated physical tasks.",
+     "devices": []
+    },
+    {
+     "page_start": 37,
+     "page_end": 37,
+     "role": "results",
+     "headline": "DiffuseBot outperforms particle, voxel, implicit-function and prior co-design baselines across passive dynamics, locomotion and manipulation tasks.",
+     "summary": "A comparison table from the paper with a sentence on the benefit of large-scale 3D priors.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 38,
+     "role": "ablation",
+     "headline": "Both embedding optimization and diffusion as co-design improve task performance, though per-sample gains are not always monotonic.",
+     "summary": "An ablation table toggling the two techniques with bullet observations about stochasticity and gradient quality.",
+     "devices": [
+      "paper_table_paste",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 40,
+     "role": "analysis",
+     "headline": "Robot designs evolve through the diffusion sampling process toward task-suited bodies and actuator layouts.",
+     "summary": "Video clips show robots changing across sampling steps with passive parts in red and actuators in other colours.",
+     "devices": []
+    },
+    {
+     "page_start": 41,
+     "page_end": 42,
+     "role": "extension",
+     "headline": "Physics-derived objectives can be combined with textual human feedback, e.g. adding a pair of wings to a hurdling robot.",
+     "summary": "An image grid pairs DiffuseBot robots with text-conditioned variants, with dashed boxes marking the added parts.",
+     "devices": [
+      "qualitative_grid",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 43,
+     "page_end": 43,
+     "role": "demo",
+     "headline": "A DiffuseBot-designed soft gripper fabricated with a 3D printer picks up a variety of objects.",
+     "summary": "A video clip of the physically fabricated tendon-driven gripper grasping objects.",
+     "devices": []
+    },
+    {
+     "page_start": 44,
+     "page_end": 44,
+     "role": "recap",
+     "headline": "DiffuseBot combines diffusion generation with physics simulation for soft robot co-design, validated in simulation, with text conditioning and a physical prototype.",
+     "summary": "Summary bullets with keyword underlining beside a column of robot images.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 45,
+     "page_end": 45,
+     "role": "closing",
+     "headline": "Thanks; project website and poster location.",
+     "summary": "QR code, project URL, poster number and team photos.",
+     "devices": []
+    },
+    {
+     "page_start": 46,
+     "page_end": 46,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "NeurIPS bumper frame while the session chair and speaker hold Q&A.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2024-oral-97945",
+   "contribution": "method",
+   "archetype": "contribution_walkthrough",
+   "archetype_secondary": "problem_gap_fix",
+   "hook": "A survey of the three paradigms for open-world 3D generation, narrowing to feed-forward sparse-view reconstruction.",
+   "takeaway": "Explicit 3D inductive biases in input, representation, supervision and refinement let MeshFormer produce sharp meshes while training on 8 GPUs in 2 days instead of 100+.",
+   "topics": [
+    "3d generation",
+    "sparse-view reconstruction",
+    "mesh generation",
+    "3d inductive bias",
+    "diffusion models"
+   ],
+   "n_slides": 26,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "MeshFormer generates high-quality meshes with a 3D-guided reconstruction model.",
+     "summary": "Title slide over a collage of generated meshes; the speaker introduces the work.",
+     "devices": [
+      "teaser_on_title"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Open-world 3D generation splits into SDS optimization, 3D-native generative models, and multi-view prediction plus sparse-view reconstruction.",
+     "summary": "The speaker walks through three paradigms and their trade-offs, settling on the multi-view plus reconstruction paradigm for speed and generalizability.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "context",
+     "headline": "The task is a feed-forward model mapping sparse posed multi-view images to a 3D mesh.",
+     "summary": "Task definition slide with input images, a network icon and an output mesh.",
+     "devices": []
+    },
+    {
+     "page_start": 6,
+     "page_end": 9,
+     "role": "gap",
+     "headline": "Sparse-view reconstruction is hard: little overlap, a need for strong priors, and imperfect poses and inconsistent generated views.",
+     "summary": "Challenges are added one bullet at a time over the same input-network-mesh figure.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 12,
+     "role": "gap",
+     "headline": "Large reconstruction models need 100+ GPUs to train and yield NeRF/3DGS outputs from which clean meshes are hard to extract.",
+     "summary": "LRM-style methods are introduced, then their training cost and mesh artifacts are added, ending with a row of normal maps comparing baselines with ours.",
+     "devices": [
+      "progressive_build",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 14,
+     "role": "question",
+     "headline": "Do we really need 100+ GPUs to train a black-box model, or can 3D-native inductive bias make training efficient and geometry better?",
+     "summary": "A question title over a black-box figure, then black box versus 3D native bias.",
+     "devices": [
+      "question_slide",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 18,
+     "role": "contributions",
+     "headline": "MeshFormer integrates explicit 3D priors, which enable training on 8 H100s in 2 days and sharp geometric details.",
+     "summary": "The four 3D priors are listed, then arrows add 'efficient training' and 'sharp geometry details' with a collage of outputs.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "qualitative",
+     "headline": "MeshFormer outputs meshes with sharp geometric details from sparse views in a single feed-forward pass.",
+     "summary": "A video clip of generated textured meshes and normals before the method is explained.",
+     "devices": []
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "signpost",
+     "headline": "The method is organised around four kinds of 3D inductive bias.",
+     "summary": "A four-quadrant figure: input guidance, representation and structure, supervision, geometry refinement.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 23,
+     "role": "method",
+     "headline": "Multi-view normal maps predicted by 2D diffusion models are added as input to guide local geometry.",
+     "summary": "Normal maps join RGB inputs; 2D data vastly outnumbers 3D data; outputs with and without normal input are compared.",
+     "devices": [
+      "progressive_build",
+      "section_tag",
+      "before_after"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "signpost",
+     "headline": "Next: representation and structure.",
+     "summary": "The four-quadrant figure with the representation quadrant highlighted and others dimmed.",
+     "devices": [
+      "agenda_progress",
+      "spotlight_dim",
+      "checklist_callback"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 26,
+     "role": "method",
+     "headline": "Sparse 3D voxels with sparse convolution plus transformer layers and explicit projection-based feature aggregation replace triplanes and Plücker rays.",
+     "summary": "Contrast bullets ('Triplane vs. 3D sparse voxels', 'Plücker ray vs. epipolar projection') are added over the paper's architecture figure.",
+     "devices": [
+      "progressive_build",
+      "paper_figure_paste",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "signpost",
+     "headline": "Next: supervision.",
+     "summary": "The four-quadrant figure with the supervision quadrant highlighted.",
+     "devices": [
+      "agenda_progress",
+      "spotlight_dim",
+      "checklist_callback"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 32,
+     "role": "method",
+     "headline": "3D-native SDF supervision with surface rendering enables unified single-stage mesh training without a NeRF stage.",
+     "summary": "Previous two-stage training (NeRF then mesh) is built up block by block and contrasted with a mesh-only single stage, then the SDF loss plus surface rendering head is shown.",
+     "devices": [
+      "progressive_build",
+      "side_by_side",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 33,
+     "role": "signpost",
+     "headline": "Next: geometry refinement.",
+     "summary": "The four-quadrant figure with the geometry refinement quadrant highlighted.",
+     "devices": [
+      "agenda_progress",
+      "spotlight_dim",
+      "checklist_callback"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 36,
+     "role": "insight",
+     "headline": "Learning fine geometry directly is much harder than learning colour, so high-frequency detail should be learned as a texture.",
+     "summary": "A question 'How to get fine-grained sharp geometry?' is followed by 'learning geometry >> much harder than learning color'.",
+     "devices": [
+      "question_slide",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 39,
+     "role": "method",
+     "headline": "An extra head predicts a 3D normal texture, which is used to optimize mesh vertices with traditional geometry algorithms.",
+     "summary": "Network outputs are built up block by block: SDF mesh, RGB texture, then the new normal texture, then vertex optimization.",
+     "devices": [
+      "progressive_build",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 40,
+     "page_end": 40,
+     "role": "qualitative",
+     "headline": "Aligning the mesh to the learned normal texture makes the geometry much sharper.",
+     "summary": "A video clip contrasting geometry before and after normal-guided refinement.",
+     "devices": []
+    },
+    {
+     "page_start": 41,
+     "page_end": 44,
+     "role": "recap",
+     "headline": "Explicit 3D priors give sharp details, efficient 8xH100 training and a convenient single-stage pipeline.",
+     "summary": "Summary slide builds the benefits one at a time over a collage of results.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 45,
+     "page_end": 45,
+     "role": "qualitative",
+     "headline": "Baselines capture global shape but MeshFormer's local geometric details are much better.",
+     "summary": "A video clip comparing MeshFormer with recent baselines.",
+     "devices": []
+    },
+    {
+     "page_start": 46,
+     "page_end": 46,
+     "role": "non_content",
+     "headline": "Venue bumper during closing remarks and Q&A.",
+     "summary": "NeurIPS bumper frame while the speaker closes and answers questions.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2024-oral-97949",
+   "contribution": "method",
+   "archetype": "contribution_walkthrough",
+   "archetype_secondary": "problem_gap_fix",
+   "hook": "A results overview: ultra-fast one-step image samples and bar charts of state-of-the-art FID on ImageNet and COCO.",
+   "takeaway": "Matching the teacher's output distribution, stabilized with a two-timescale update and a GAN loss and extended with backward simulation, distills diffusion models into few-step generators that rival or beat their teachers.",
+   "topics": [
+    "diffusion distillation",
+    "image generation",
+    "few-step sampling",
+    "distribution matching",
+    "gan"
+   ],
+   "n_slides": 46,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 3,
+     "role": "title",
+     "headline": "Improved Distribution Matching Distillation for fast image synthesis.",
+     "summary": "Title slide with author photos; the presenter introduces himself as standing in for the first author and describes DMD.",
+     "devices": []
+    },
+    {
+     "page_start": 4,
+     "page_end": 7,
+     "role": "hook",
+     "headline": "DMD one-step generators are extremely fast and reach state-of-the-art quality, even outperforming their teachers with a few steps.",
+     "summary": "After a clip on the slowness of iterative diffusion sampling, a results overview adds sample images and FID bar charts.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "gap",
+     "headline": "Existing distillation tries to copy the teacher's exact noise-to-image trajectories, which is unnecessarily hard.",
+     "summary": "A trajectory figure from noise distribution to image distribution, then the pointwise mapping that prior distillation targets.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "insight",
+     "headline": "DMD only needs to match the teacher's output distribution, not its pointwise mapping.",
+     "summary": "The trajectory figure is ghosted except the output distribution under a claim title.",
+     "devices": [
+      "spotlight_dim",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 13,
+     "role": "signpost",
+     "headline": "The talk covers DMD's key idea, then stable distillation without paired data.",
+     "summary": "An outline built with two items, then a section divider for distribution matching distillation.",
+     "devices": [
+      "progressive_build",
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 19,
+     "role": "method",
+     "headline": "The KL gradient between student and teacher distributions equals a difference of two score functions, which two diffusion models can approximate.",
+     "summary": "The KL divergence is written out with labelled terms, its gradient derived as a score difference, then the key insight is boxed over the dimmed equations.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 25,
+     "role": "gap",
+     "headline": "Supervising the one-step generator with only the pretrained real score collapses samples toward the nearest mode.",
+     "summary": "The question 'Can we supervise a 1-step generator using a single pretrained score function?' is answered with the pipeline and a 2D toy simulation where fake samples collapse.",
+     "devices": [
+      "question_slide",
+      "toy_example",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 30,
+     "role": "method",
+     "headline": "A second score network trained on generated images supplies the fake score; generator and fake score are optimized alternately.",
+     "summary": "The pipeline diagram adds a fake score network, the score difference, and then alternating updates highlighted in turn.",
+     "devices": [
+      "diagram_morph",
+      "spotlight_dim",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 35,
+     "role": "method",
+     "headline": "Distribution matching improves coverage but still drops a mode, so a regression loss on noise-image pairs is added.",
+     "summary": "The 2D toy shows better coverage with one dropped mode, then the regression regularizer on paired data is introduced in clips.",
+     "devices": [
+      "toy_example",
+      "running_example",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 36,
+     "role": "demo",
+     "headline": "The one-step generator matches 50-step Stable Diffusion quality at about 30x speed.",
+     "summary": "A side-by-side video of the generation process of the teacher and the distilled model in real time.",
+     "devices": []
+    },
+    {
+     "page_start": 37,
+     "page_end": 37,
+     "role": "gap",
+     "headline": "DMDv1's regression loss contradicts distribution matching, is costly to build, and the method is one-step only.",
+     "summary": "A bullet list of limitations of the first version.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 38,
+     "role": "signpost",
+     "headline": "Improved Distribution Matching Distillation.",
+     "summary": "Section divider for the improved version.",
+     "devices": []
+    },
+    {
+     "page_start": 39,
+     "page_end": 39,
+     "role": "motivating_evidence",
+     "headline": "Removing the regression loss makes training unstable, with generated brightness oscillating.",
+     "summary": "A video clip in which the speaker presents their measurement of oscillating sample brightness without the regression loss.",
+     "devices": []
+    },
+    {
+     "page_start": 40,
+     "page_end": 40,
+     "role": "signpost",
+     "headline": "Improvement 1: stable training without ODE regression loss.",
+     "summary": "Section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 41,
+     "page_end": 42,
+     "role": "method",
+     "headline": "A two-timescale update rule, five fake-score updates per generator update, removes training oscillations.",
+     "summary": "The undertrained fake score is explained, then the pipeline is shown with update counts and the oscillating brightness plot.",
+     "devices": [
+      "chart_annotation",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 43,
+     "page_end": 46,
+     "role": "method",
+     "headline": "Replacing the regression loss with a GAN loss against real images restores mode coverage and lets the student surpass the teacher.",
+     "summary": "The GAN discriminator is introduced in clips, then a no-GAN versus with-GAN image pair shows more natural colours and textures.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 47,
+     "page_end": 47,
+     "role": "signpost",
+     "headline": "Improvement 2: multi-step generation.",
+     "summary": "Section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 48,
+     "page_end": 51,
+     "role": "motivating_evidence",
+     "headline": "In a full text-to-image pipeline, going from 4 steps to 1 only gives a 30% speedup while visibly hurting quality.",
+     "summary": "A latency bar shows the expected 4x speedup, then the full pipeline breakdown shows only 30%, followed by a clip comparing one-step and four-step samples.",
+     "devices": [
+      "progressive_build",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 52,
+     "page_end": 54,
+     "role": "gap",
+     "headline": "Standard multi-step distillation trains on noised ground truth, a mismatch with inference that breaks large-scale structure.",
+     "summary": "The standard training input is shown, then a sample with merged dinosaur and face marked by a red arrow.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 55,
+     "page_end": 57,
+     "role": "method",
+     "headline": "Backward simulation runs the student's own few steps during training so training inputs match inference, fixing broken structures.",
+     "summary": "The training diagram is built with dimmed future steps, then a clip compares results with and without backward simulation.",
+     "devices": [
+      "spotlight_dim",
+      "progressive_build",
+      "before_after"
+     ]
+    },
+    {
+     "page_start": 58,
+     "page_end": 58,
+     "role": "signpost",
+     "headline": "Results.",
+     "summary": "Section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 59,
+     "page_end": 60,
+     "role": "results",
+     "headline": "DMD2 achieves state-of-the-art one-step FID on ImageNet and COCO-30K, beating other distillation methods and its teacher.",
+     "summary": "Bar charts of FID per method with ours as the highlighted last bar.",
+     "devices": [
+      "assertion_title",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 61,
+     "page_end": 64,
+     "role": "qualitative",
+     "headline": "The 4-step DMD2 model looks more realistic than its SDXL teacher and avoids artifacts of SDXL-Lightning.",
+     "summary": "Side-by-side image pairs against the teacher and SDXL-Lightning, an arrow on an extra hand, then more samples.",
+     "devices": [
+      "side_by_side",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 65,
+     "page_end": 65,
+     "role": "recap",
+     "headline": "DMD distills diffusion models into fast one- or few-step generators matching teacher quality, validated on benchmarks and in production.",
+     "summary": "Summary bullets with QR code, poster details and a note on the first author's job search.",
+     "devices": [
+      "qr_link",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 66,
+     "page_end": 66,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "NeurIPS bumper frame while questions are answered.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2024-oral-97951",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "A definition of 3D referring expression segmentation contrasted with 3D instance and semantic segmentation.",
+   "takeaway": "Explicitly modeling the spatial positions of all mentioned entities, supervised by rule-based target selection from dependency trees, gives state-of-the-art end-to-end 3D referring expression segmentation.",
+   "topics": [
+    "3d referring expression segmentation",
+    "point clouds",
+    "vision-language",
+    "spatial reasoning",
+    "weak supervision"
+   ],
+   "n_slides": 21,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "RG-SAN: Rule-Guided Spatial Awareness Network for end-to-end 3D referring expression segmentation.",
+     "summary": "Title slide with authors, affiliations and a GitHub QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "3D-RES segments the specific instance described by a referring expression in a point cloud, unlike instance or semantic segmentation.",
+     "summary": "Two panels contrast 3D-RES with 3D visual segmentation; the speaker lists robot and driving applications.",
+     "devices": [
+      "side_by_side",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Most referring expressions contain spatial information, yet previous end-to-end methods ignore it and confuse entities.",
+     "summary": "A pie chart shows 92% of ScanRefer descriptions are spatial and an example scene colours target and auxiliary entities; an inset then compares the previous method's output with ours.",
+     "devices": [
+      "progressive_build",
+      "side_by_side",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 7,
+     "role": "demo",
+     "headline": "A demo video shows how RG-SAN works and sample results.",
+     "summary": "A 'Method - Demo' slide followed by video clips.",
+     "devices": []
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "overview",
+     "headline": "RG-SAN has visual and textual feature extraction, a text-driven localization module, and rule-guided weak supervision.",
+     "summary": "The paper's full architecture diagram.",
+     "devices": [
+      "paper_figure_paste",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "Text is parsed into dependency trees and the point cloud is pooled into superpoint features.",
+     "summary": "Dependency parsing figure and superpoint segmentation of a scene.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "overview",
+     "headline": "The two main contributions are the text-driven localization module and rule-guided weak supervision.",
+     "summary": "The architecture diagram with the two modules boxed.",
+     "devices": [
+      "paper_figure_paste",
+      "moving_highlight"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "method",
+     "headline": "The text-driven localization module initializes each entity's position from a spatial probability distribution and refines it iteratively.",
+     "summary": "Equations for position initialization and refinement beside the module diagram with the relevant part boxed.",
+     "devices": [
+      "moving_highlight"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "method",
+     "headline": "Absolute and relative positional encodings in attention support spatial interactions and speed up refinement.",
+     "summary": "Positional encoding equations beside the diagram with the attention parts boxed.",
+     "devices": [
+      "moving_highlight"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "method",
+     "headline": "Rule-based target selection on dependency trees identifies the referred noun with 93.4% accuracy.",
+     "summary": "Dependency-tree combination, the selection algorithm and a callout on accuracy and speed.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "method",
+     "headline": "The target noun's mask and position are supervised with BCE, Dice and L1 losses.",
+     "summary": "Loss equations beside the supervision diagram and algorithm.",
+     "devices": []
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "setup",
+     "headline": "Evaluation on ScanRefer and ReferIt3D with mIoU and Acc@kIoU.",
+     "summary": "Bullets listing datasets, metrics and implementation details.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "results",
+     "headline": "RG-SAN reaches state-of-the-art 3D-RES performance with fast inference, even beating LLM-based methods.",
+     "summary": "The paper's comparison table with our row boxed in red.",
+     "devices": [
+      "table_highlight",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "ablation",
+     "headline": "Ablations on ScanRefer confirm the effectiveness of each module.",
+     "summary": "Several ablation tables from the paper.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "qualitative",
+     "headline": "RG-SAN segments each mentioned noun correctly where 3D-STMN merges them.",
+     "summary": "A grid of descriptions, scenes, ground truth, 3D-STMN and RG-SAN outputs with predicted locations.",
+     "devices": [
+      "qualitative_grid"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "analysis",
+     "headline": "Attention maps show the model responding to the referred entities.",
+     "summary": "Visualizations of attention maps and predicted masks.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "closing",
+     "headline": "Thanks; project website QR code.",
+     "summary": "Title repeated with thanks and a QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "NeurIPS bumper frame during questions.",
+     "devices": []
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "backup",
+     "headline": "The method slide is revisited to answer how position probabilities are obtained.",
+     "summary": "The TLM and RWS diagram shown again during Q&A.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1084 @@
+{
+ "decks": [
+  {
+   "talk_id": "neurips2024-oral-98023",
+   "contribution": "benchmark_dataset",
+   "contribution_secondary": "empirical_study",
+   "archetype": "artifact_tour",
+   "hook": "Announces the Brain Treebank as a multimodal treebank paired with neural recordings and likens it to ImageNet for studying language in the brain.",
+   "takeaway": "The Brain Treebank provides 40 hours of annotated movie-watching intracranial recordings so that ML researchers can ask questions about language in the brain without running their own experiments.",
+   "topics": [
+    "neuroscience",
+    "intracranial recordings",
+    "language",
+    "dataset",
+    "self-supervised learning"
+   ],
+   "n_slides": 25,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 2,
+     "role": "title",
+     "headline": "The Brain Treebank is presented on behalf of a large interdisciplinary team.",
+     "summary": "Title slide with institutional logos followed by a grid of author photos.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "contributions",
+     "headline": "The Brain Treebank pairs a parsed treebank with movie video, audio and neural recordings.",
+     "summary": "Equation-style header Treebank + Neural recordings + Video + Audio over a movie strip and waveform; the second click adds the neural response trace.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "contributions",
+     "headline": "The resource bundles scale, annotations, code and foundation models for ML researchers.",
+     "summary": "Four labelled clusters list what is released: data scale, annotation types, analysis code and BrainBERT/Population Transformer models.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 9,
+     "role": "context",
+     "headline": "Neuroscience and NLP now probe black-box systems with the same layer-wise decoding techniques.",
+     "summary": "Built slide: modern NLP models work but are not understood; a BERT probing chart is shown, then a brain decoding map is placed next to it.",
+     "devices": [
+      "progressive_build",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "Data are recorded intracranially from epilepsy patients at high temporal resolution.",
+     "summary": "X-ray images of implanted electrodes with subject statistics; the speaker also notes that intracranial language experiments are usually small.",
+     "devices": []
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "method",
+     "headline": "About 40 hours of movie watching by 10 subjects yield 1,688 electrodes and 223k words.",
+     "summary": "Grid of movie posters with dataset counts; movies trade control for large amounts of naturalistic data.",
+     "devices": [
+      "big_number"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "method",
+     "headline": "Every word is aligned to the audio track at the word level with a released tool.",
+     "summary": "Spectrogram with word alignment boundaries and a link to the annotation tool.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "method",
+     "headline": "Every sentence is parsed into Universal Dependencies and manually corrected, making it the 3rd largest English UD treebank.",
+     "summary": "Screenshot of a dependency-parse annotation interface.",
+     "devices": []
+    },
+    {
+     "page_start": 14,
+     "page_end": 15,
+     "role": "analysis",
+     "headline": "Single-electrode responses to words are visible without machine learning, peaking 200-300 ms after onset.",
+     "summary": "Raster of per-word activity for one electrode; the second click adds the mean evoked trace with a significance marker.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "method",
+     "headline": "Sixteen visual, audio, word and language confound features are precomputed for every word.",
+     "summary": "Panels illustrate face count, optical flow, pitch, volume, part of speech and GPT-2 surprisal annotations.",
+     "devices": []
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "analysis",
+     "headline": "A GLM shows linguistic features such as sentence position and part of speech drive word responses most.",
+     "summary": "Horizontal bar chart of GLM beta magnitudes across the 16 features, linguistic features coloured blue.",
+     "devices": [
+      "semantic_color",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "analysis",
+     "headline": "Subsetting by sentence position reveals different responses at sentence onsets, midsets and offsets.",
+     "summary": "Three rasters with mean traces for words at the beginning, middle and end of sentences.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "analysis",
+     "headline": "Across the brain, many electrodes respond to word position even after combining controls.",
+     "summary": "Brain surface maps marking electrodes significant by GLM and those passing all controls.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 21,
+     "role": "analysis",
+     "headline": "A sliding linear decoder shows when sentence-onset information becomes available.",
+     "summary": "A title-only page leads into a plot of decoder ROC-AUC over time; the speaker then raises the trade-off between simple and complex decoders.",
+     "devices": []
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "method",
+     "headline": "BrainBERT learns self-supervised representations of intracranial activity with a masked spectrogram objective.",
+     "summary": "Architecture diagram from masked time-frequency input through BrainBERT to a spectrogram prediction head.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 24,
+     "role": "results",
+     "headline": "BrainBERT features reach about 0.9 AUC on sentence onset, beating deep and linear decoders with a tenth of the data.",
+     "summary": "Learning curve of ROC-AUC vs training examples; the second click adds the Deep NN and linear baselines.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "results",
+     "headline": "Across the brain, linear decoding on BrainBERT embeddings improves over decoding raw activity.",
+     "summary": "Two pairs of brain maps coloured by ROC-AUC for linear decoding and BrainBERT.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "analysis",
+     "headline": "Intrinsic dimensionality of BrainBERT embeddings is highest in supramarginal gyrus and lateral orbitofrontal cortex.",
+     "summary": "Brain map coloured by intrinsic dimension with the top decile circled.",
+     "devices": []
+    },
+    {
+     "page_start": 27,
+     "page_end": 28,
+     "role": "extension",
+     "headline": "A Population Transformer under review produces representations of arbitrary electrode ensembles.",
+     "summary": "Diagram builds from a single BrainBERT channel to many channels feeding a Population Transformer.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 30,
+     "role": "setup",
+     "headline": "A skeleton experiment contrasts linear concatenation with nonlinear vision-language combination to locate multimodal sites.",
+     "summary": "Pipeline from vision and text encoders to a linear concatenation predicting neural activity; the second click adds the nonlinear combination variant.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 31,
+     "role": "analysis",
+     "headline": "Candidate multimodal sites are concentrated in the temporal lobe.",
+     "summary": "Brain regions coloured by percentage of multimodal electrodes.",
+     "devices": []
+    },
+    {
+     "page_start": 32,
+     "page_end": 32,
+     "role": "results",
+     "headline": "The brain can benchmark models by which multimodal model best predicts each electrode.",
+     "summary": "Brain map with each electrode coloured by the best-predicting model from a suite.",
+     "devices": []
+    },
+    {
+     "page_start": 33,
+     "page_end": 34,
+     "role": "outlook",
+     "headline": "The Brain Treebank will grow into a living resource with a leaderboard spanning every layer of language.",
+     "summary": "Leaderboard title then a parsed example sentence annotated with word segmentation, phonemes, parse, POS and semantics layers.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 35,
+     "role": "closing",
+     "headline": "The team invites questions and points to the project website.",
+     "summary": "Author photos around a QR code and URL.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 36,
+     "role": "non_content",
+     "headline": "Venue bumper during the Q&A.",
+     "summary": "NeurIPS bumper frame with audience questions in the speech.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2024-oral-98025",
+   "contribution": "benchmark_dataset",
+   "contribution_secondary": "empirical_study",
+   "archetype": "artifact_tour",
+   "hook": "Gives the audience three things to take away up front: human feedback is central but human factors are ignored, PRISM fixes this, and who gives feedback matters.",
+   "takeaway": "It matters which humans provide what feedback: PRISM maps 1,500 diverse participants' ratings to detailed profiles and shows model rankings and welfare shift with who is asked.",
+   "topics": [
+    "llm alignment",
+    "human feedback",
+    "dataset",
+    "pluralistic alignment",
+    "preference learning"
+   ],
+   "n_slides": 36,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 3,
+     "role": "title",
+     "headline": "PRISM is presented with thanks to coauthors, institutions and partners.",
+     "summary": "Title slide, a network of coauthor photos and a wall of supporter logos.",
+     "devices": []
+    },
+    {
+     "page_start": 4,
+     "page_end": 7,
+     "role": "contributions",
+     "headline": "Human factors are ignored in human feedback; PRISM is a 1,500-person profiled dataset; who gives feedback matters.",
+     "summary": "Three numbered takeaways are revealed one per click with bolded key phrases.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "signpost",
+     "headline": "The talk covers motivation, composition, case studies and intended impact.",
+     "summary": "Four-node timeline of the talk sections, reused as a progress strip at the bottom of later slides.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 11,
+     "role": "context",
+     "headline": "Human preference judgements give the reward signal for RLHF and direct alignment algorithms.",
+     "summary": "A Training box builds problem then solution, with a pasted RLHF pipeline figure.",
+     "devices": [
+      "progressive_build",
+      "problem_solution_pair",
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 13,
+     "role": "context",
+     "headline": "Models trained with human feedback are preferred by humans and drive the uptake of public chat models.",
+     "summary": "Pasted summarisation preference plot, then a ChatGPT visitor growth chart.",
+     "devices": [
+      "paper_figure_paste",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 16,
+     "role": "context",
+     "headline": "Human pairwise judgements also rank LLMs in evaluation arenas.",
+     "summary": "An Evaluation box is added next to Training and builds to a solution with a Chatbot Arena screenshot.",
+     "devices": [
+      "progressive_build",
+      "problem_solution_pair",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 18,
+     "role": "question",
+     "headline": "Who are the humans providing the human feedback?",
+     "summary": "Large question slide; the second click answers that existing data could not tell, so the authors made PRISM.",
+     "devices": [
+      "question_slide",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 21,
+     "role": "gap",
+     "headline": "Earlier feedback came from small samples in few countries, whereas PRISM spans many countries.",
+     "summary": "Issue 1 bullet, then a world map of prior rater locations labelled Baseline and a PRISM map with a 'Better!' tag.",
+     "devices": [
+      "before_after",
+      "checklist_callback"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 24,
+     "role": "gap",
+     "headline": "Earlier preference ratings were decontextualised, while PRISM links every rating to a participant profile.",
+     "summary": "Issue 2 is added to the list; an anonymous hh-rlhf viewer is contrasted with the PRISM viewer linked to a survey.",
+     "devices": [
+      "side_by_side",
+      "checklist_callback",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 30,
+     "role": "gap",
+     "headline": "Earlier datasets skew to value-bland task domains, whereas PRISM covers controversial and value-laden topics.",
+     "summary": "Issue 3 is added; prior dataset papers are shown as baseline, then a topic cluster map of PRISM with circled controversial, value-laden and neutral clusters.",
+     "devices": [
+      "checklist_callback",
+      "moving_highlight",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 32,
+     "role": "overview",
+     "headline": "PRISM consists of a survey of stated preferences linked to live conversations with revealed preferences.",
+     "summary": "Two numbered circles, Survey and Live Convos, joined by an arrow.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 37,
+     "role": "overview",
+     "headline": "Participants complete a detailed survey, then rate four sampled LLMs in multi-turn conversations and give fine-grained feedback.",
+     "summary": "The collection pipeline is built stage by stage on one diagram, with a zoom-in on the survey contents.",
+     "devices": [
+      "progressive_build",
+      "zoom_inset"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 38,
+     "role": "method",
+     "headline": "PRISM covers 1,500 people from 75 countries, 21 LLMs and 68k utterance-feedback pairs.",
+     "summary": "Six coloured tiles with large counts.",
+     "devices": [
+      "big_number"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 40,
+     "role": "signpost",
+     "headline": "The paper investigates three case studies on dialogue, preference and outcome diversity.",
+     "summary": "Title then a list of the three case studies.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 41,
+     "page_end": 41,
+     "role": "signpost",
+     "headline": "Case Study II asks how stable and universal human preferences are.",
+     "summary": "Section divider with the case-study question.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 42,
+     "page_end": 42,
+     "role": "setup",
+     "headline": "Leaderboards are usually collapsed to a single rank.",
+     "summary": "The PRISM model leaderboard shown as one row of ranked circles.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 43,
+     "page_end": 57,
+     "role": "results",
+     "headline": "Model ranks shift by up to plus or minus eight places depending on sample, conversation context and annotator group.",
+     "summary": "One figure is built across clicks: bootstrap subsampling of 100 people, rank centrality, then panels for conversation type and annotator region, with red circles moving to the models that change rank.",
+     "devices": [
+      "progressive_build",
+      "chart_annotation",
+      "moving_highlight",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 58,
+     "page_end": 58,
+     "role": "signpost",
+     "headline": "Case Study III asks why noisy, context-dependent preferences matter.",
+     "summary": "Section divider with the case-study question.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 59,
+     "page_end": 62,
+     "role": "setup",
+     "headline": "PRISM is subset to estimate the welfare a population gets from a model chosen by a group in the seat of power.",
+     "summary": "Icon diagram builds from seat-of-power and welfare groups to sampling ratings, choosing a model and computing mean ratings.",
+     "devices": [
+      "progressive_build",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 63,
+     "page_end": 65,
+     "role": "results",
+     "headline": "Smaller samples do worse, and demographically narrow samples can look optimal while hiding worse welfare for out-groups.",
+     "summary": "Circle diagrams compare small vs large samples, then an in-group vs out-group split with tick and cross marks.",
+     "devices": [
+      "progressive_build",
+      "assertion_title",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 66,
+     "page_end": 66,
+     "role": "recap",
+     "headline": "It matters which humans provide what feedback.",
+     "summary": "TLDR slide restating the main message.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 67,
+     "page_end": 67,
+     "role": "outlook",
+     "headline": "The paper explores only a fraction of what the dataset allows.",
+     "summary": "Cartoon of dots of growing size: what fits in a paper, what was explored and what is left to find.",
+     "devices": [
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 68,
+     "page_end": 69,
+     "role": "results",
+     "headline": "PRISM has already been used by more than 30 papers and downloaded over 12,000 times.",
+     "summary": "List of follow-up papers using PRISM and a photo of a hand-held counter showing downloads.",
+     "devices": [
+      "big_number"
+     ]
+    },
+    {
+     "page_start": 70,
+     "page_end": 72,
+     "role": "outlook",
+     "headline": "Successful participation means being asked and being heard, and the community must now act on the data.",
+     "summary": "Equation-style slide builds: participation equals being asked (PRISM) plus being heard (this community).",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 73,
+     "page_end": 73,
+     "role": "closing",
+     "headline": "Download PRISM and get in touch.",
+     "summary": "Thank-you slide with QR codes for the dataset and contact links.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 74,
+     "page_end": 74,
+     "role": "non_content",
+     "headline": "Venue bumper during the Q&A.",
+     "summary": "NeurIPS bumper frame with Q&A speech.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2024-oral-98026",
+   "contribution": "benchmark_dataset",
+   "contribution_secondary": "empirical_study",
+   "archetype": "artifact_tour",
+   "hook": "Opens with a Background divider and a built diagram of an LLM exchanging text observations and actions with an environment.",
+   "takeaway": "Evaluating LLM agents needs fine-grained progress metrics and per-ability analysis, which AgentBoard provides across diverse multi-turn tasks.",
+   "topics": [
+    "llm agents",
+    "benchmark",
+    "evaluation",
+    "multi-turn interaction",
+    "planning"
+   ],
+   "n_slides": 42,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "AgentBoard is an analytical evaluation board for multi-turn LLM agents.",
+     "summary": "Title with author photos and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "signpost",
+     "headline": "Background section divider.",
+     "summary": "Single word 'Background' on a blank slide.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 6,
+     "role": "context",
+     "headline": "Autoregressive LLMs can reason and plan, so they can act as agents interacting with environments.",
+     "summary": "LLM and environment icons gain observation and action arrows one per click, ending with a summary callout.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "context",
+     "headline": "LLM agent systems combine many modules around the LLM.",
+     "summary": "Pasted agent-architecture figure from prior work.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "context",
+     "headline": "A simple, unified agent design isolates the varying agentic abilities of different LLMs.",
+     "summary": "The agent loop diagram returns under 'Evaluating LLM as Agents' and gains a callout.",
+     "devices": [
+      "recurring_motif",
+      "takeaway_line",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "question",
+     "headline": "How to comprehensively benchmark LLMs as agents?",
+     "summary": "Large question on an otherwise empty slide.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 14,
+     "role": "contributions",
+     "headline": "AgentBoard aims to compare key agentic abilities of LLMs with unified and diverse tasks.",
+     "summary": "Goal and 'Our Work: AgentBoard' boxes are revealed, then the first feature bullet.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 16,
+     "role": "question",
+     "headline": "LLM agents are generalists, so they must be evaluated on a diverse set of tasks.",
+     "summary": "Three environment screenshots, then a callout stating the requirement.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 19,
+     "role": "contributions",
+     "headline": "AgentBoard tasks are multi-turn and partially observable.",
+     "summary": "The motivation list returns with the features added in red.",
+     "devices": [
+      "checklist_callback",
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 24,
+     "role": "method",
+     "headline": "Agent evaluation requires multi-turn interaction in partially observable environments.",
+     "summary": "A maze cartoon shows the agent exploring; action/observation steps are revealed in sync with its path.",
+     "devices": [
+      "step_synced_diagram",
+      "metaphor_figure",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 26,
+     "role": "method",
+     "headline": "AgentBoard covers 9 tasks and 1,012 environments in a unified multi-turn natural-language format.",
+     "summary": "Task-category panel (web, embodied, tool, game) with a side box switching from diversity statistics to unified formatting.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 30,
+     "role": "method",
+     "headline": "The LLM is prompted with goal, observation and memory, and emits one action per turn.",
+     "summary": "Framework diagram with a science-world prompt; the generated action and resulting observation are revealed click by click.",
+     "devices": [
+      "progressive_build",
+      "running_example",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 32,
+     "role": "contributions",
+     "headline": "AgentBoard also provides fine-grained evaluation metrics.",
+     "summary": "The motivation list returns with a second feature added.",
+     "devices": [
+      "checklist_callback",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 34,
+     "role": "gap",
+     "headline": "Success rate is not discriminative enough for open-source models.",
+     "summary": "Pasted AgentBench score chart; the open-source block is boxed and a callout states the problem.",
+     "devices": [
+      "paper_figure_paste",
+      "table_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 35,
+     "role": "method",
+     "headline": "Progress rate reflects goal attainment at intermediate stages where success rate stays zero.",
+     "summary": "A strip of frames for 'put a clean bowl in the fridge' labelled with success and progress rate at each step.",
+     "devices": [
+      "running_example",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 39,
+     "role": "method",
+     "headline": "Progress rate matches the current state against the goal state, by direct similarity or annotated subgoals.",
+     "summary": "A formula f(goal state, current state) is shown, then examples of state matching on a spreadsheet and web shopping and subgoal matching on the bowl task.",
+     "devices": [
+      "boxed_formula",
+      "running_example",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 40,
+     "page_end": 43,
+     "role": "results",
+     "headline": "Proprietary models lead, progress rate separates open models, coding skill and agent tuning help.",
+     "summary": "One bar chart of progress and success rate per model stays fixed while a red box and takeaway line move across clicks.",
+     "devices": [
+      "moving_highlight",
+      "takeaway_line",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 44,
+     "page_end": 44,
+     "role": "signpost",
+     "headline": "Analytical benchmarking asks what makes an LLM better as an agent.",
+     "summary": "Section divider phrased as a question.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 45,
+     "page_end": 45,
+     "role": "results",
+     "headline": "Better LLMs on MMLU are not necessarily better agents.",
+     "summary": "Scatter of MMLU vs AgentBoard progress rate with a dotted line through balanced models.",
+     "devices": [
+      "assertion_title",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 46,
+     "page_end": 46,
+     "role": "question",
+     "headline": "Understanding why some LLMs are better agents requires evaluating each ability separately.",
+     "summary": "Question title with a callout stating the requirement.",
+     "devices": [
+      "question_slide",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 47,
+     "page_end": 49,
+     "role": "method",
+     "headline": "Grounding tests whether an LLM maps high-level plans to executable steps.",
+     "summary": "Web shopping screenshot with available actions; a correct action is highlighted and an invalid one crossed out.",
+     "devices": [
+      "progressive_build",
+      "annotated_image",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 50,
+     "page_end": 50,
+     "role": "results",
+     "headline": "Grounding accuracy is crucial to agent performance and weak in open-source models.",
+     "summary": "Bar chart of grounding accuracy with the open-source block boxed.",
+     "devices": [
+      "table_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 51,
+     "page_end": 52,
+     "role": "method",
+     "headline": "Reflection lets an LLM correct its actions after unexpected feedback.",
+     "summary": "The agent loop diagram returns with unexpected feedback, then a revised action.",
+     "devices": [
+      "recurring_motif",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 53,
+     "page_end": 54,
+     "role": "results",
+     "headline": "Open-source models saturate after about 6 steps while GPT-4 keeps improving through 30.",
+     "summary": "Progress rate vs interaction steps, overall and per task.",
+     "devices": [
+      "takeaway_line",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 55,
+     "page_end": 55,
+     "role": "method",
+     "headline": "Planning decomposes a complex goal into manageable subgoals.",
+     "summary": "Frames of the bowl task labelled with subgoals.",
+     "devices": [
+      "running_example",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 56,
+     "page_end": 56,
+     "role": "results",
+     "headline": "All LLMs perform badly as task complexity grows.",
+     "summary": "Heatmap of performance on easy vs hard tasks per model.",
+     "devices": [
+      "question_slide",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 57,
+     "page_end": 57,
+     "role": "results",
+     "headline": "Effective agent models show balanced capabilities across all abilities.",
+     "summary": "Two radar charts of six abilities across models.",
+     "devices": [
+      "assertion_title",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 58,
+     "page_end": 58,
+     "role": "signpost",
+     "headline": "Convenient analysis and visualization section divider.",
+     "summary": "Divider slide.",
+     "devices": []
+    },
+    {
+     "page_start": 59,
+     "page_end": 60,
+     "role": "extension",
+     "headline": "AgentBoard runs and visualizes all analyses on WandB with a single command.",
+     "summary": "Callout then a screenshot of the visualization board with trajectory details.",
+     "devices": []
+    },
+    {
+     "page_start": 61,
+     "page_end": 61,
+     "role": "recap",
+     "headline": "Agents need fine-grained, ability-level evaluation of the process as well as the final result.",
+     "summary": "Three takeaway bullets.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 62,
+     "page_end": 62,
+     "role": "closing",
+     "headline": "Homepage and code links.",
+     "summary": "Two QR codes.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2025-oral-115063",
+   "contribution": "method",
+   "contribution_secondary": "theory",
+   "archetype": "problem_gap_fix",
+   "archetype_secondary": "example_driven",
+   "hook": "Starts from a running example of the authors' disagreements about San Diego sightseeing drawn as a signed graph.",
+   "takeaway": "Modelling opinions as intervals that overlap for positive edges and are disjoint for negative ones captures non-transitive conflicts that correlation clustering cannot, with 38% fewer disagreements on real networks.",
+   "topics": [
+    "signed graphs",
+    "correlation clustering",
+    "approximation algorithms",
+    "social networks",
+    "opinion modeling"
+   ],
+   "n_slides": 15,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Discovering opinion intervals from conflicts in signed graphs.",
+     "summary": "Title with author photos and institution logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 5,
+     "role": "example",
+     "headline": "Interactions among the authors form a signed graph whose individual opinions we want to discover.",
+     "summary": "Author photos are connected into a signed graph with green and red edges as bullets define signs and the goal.",
+     "devices": [
+      "progressive_build",
+      "running_example",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "context",
+     "headline": "Correlation clustering partitions vertices so positive edges fall within and negative edges between groups.",
+     "summary": "Formal definition beside the graph, then grey cluster blobs drawn over it.",
+     "devices": [
+      "running_example",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "gap",
+     "headline": "When one edge turns negative, disjoint clusters can no longer represent the non-transitive interactions.",
+     "summary": "The food-preferences graph flips one edge; the clustering blob is drawn and a Problem line states the limitation.",
+     "devices": [
+      "running_example",
+      "before_after",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 13,
+     "role": "method",
+     "headline": "Best Interval Approximation assigns each person an interval that overlaps for positive and is disjoint for negative edges.",
+     "summary": "Definition replaces correlation clustering; intervals are drawn under the graph, and bullets add that it is more expressive and captures tolerance.",
+     "devices": [
+      "progressive_build",
+      "running_example",
+      "diagram_morph"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 17,
+     "role": "theory",
+     "headline": "Best Interval Approximation is NP-hard and admits no constant-factor approximation, even on chordless cycles.",
+     "summary": "Theorem box with bullets added per click and two cycle graphs as hard instances.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "signpost",
+     "headline": "Algorithms section divider.",
+     "summary": "Divider slide.",
+     "devices": []
+    },
+    {
+     "page_start": 19,
+     "page_end": 20,
+     "role": "method",
+     "headline": "For complete graphs with a fixed interval configuration a PTAS samples, solves and greedily assigns subsets.",
+     "summary": "Numbered algorithm steps beside a partition sketch; the sampling and brute-force steps are then boxed.",
+     "devices": [
+      "step_synced_diagram",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "method",
+     "headline": "Reusing the partial solution instead of solving samples gives a scalable heuristic for general graphs.",
+     "summary": "Same algorithm slide with the sampling step replaced by reuse and 'complete' struck out.",
+     "devices": [
+      "diagram_morph",
+      "before_after"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "signpost",
+     "headline": "Experiments section divider.",
+     "summary": "Divider slide.",
+     "devices": []
+    },
+    {
+     "page_start": 23,
+     "page_end": 24,
+     "role": "results",
+     "headline": "Opinion intervals yield 38% fewer violated edges than correlation clustering across eight real networks.",
+     "summary": "Bar chart per dataset of violated edges; the Bundestag bar is then highlighted.",
+     "devices": [
+      "assertion_title",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "setup",
+     "headline": "The Bundestag dataset is a signed graph from historic co-voting of 630 legislators.",
+     "summary": "Bullets on the multi-party system beside a parliament seat chart.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "qualitative",
+     "headline": "The intervals reconstruct the German political spectrum from left to far right.",
+     "summary": "Legislators' intervals coloured by party, ordered along the opinion axis.",
+     "devices": [
+      "assertion_title",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "recap",
+     "headline": "The paper introduces Best Interval Approximation, a PTAS for a restricted setting and scalable heuristics, leaving open questions.",
+     "summary": "Conclusion list followed by open questions on guarantees, learning intervals and higher dimensions.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "closing",
+     "headline": "Thanks with a paper QR code and poster number.",
+     "summary": "Title, QR code and the running-example graph with intervals.",
+     "devices": [
+      "qr_link",
+      "bookend"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "non_content",
+     "headline": "Venue bumper during the Q&A.",
+     "summary": "NeurIPS bumper frame with Q&A speech.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

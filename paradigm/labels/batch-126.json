@@ -1,0 +1,949 @@
+{
+ "decks": [
+  {
+   "talk_id": "iclr2025-oral-31889",
+   "contribution": "theory",
+   "contribution_secondary": "method",
+   "archetype": "problem_gap_fix",
+   "archetype_secondary": "question_driven",
+   "hook": "Opens with a neutral primer on graphs as abstractions for molecules, social networks and knowledge graphs.",
+   "takeaway": "Higher-order message passing is blind to basic topological invariants, and plugging expressive GNNs into augmented Hasse graphs removes these blindspots.",
+   "topics": [
+    "topological deep learning",
+    "graph neural networks",
+    "expressivity",
+    "simplicial complexes",
+    "message passing"
+   ],
+   "n_slides": 23,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Topological Blindspots studies the expressivity of topological deep learning.",
+     "summary": "Title slide with paper name, author photos and affiliation logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Graphs encode relational data and message-passing GNNs are the standard architecture on them.",
+     "summary": "Introduces graphs as abstractions in chemistry, social networks and knowledge graphs, then the MPNN update equation.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "MPNNs cannot distinguish simple non-isomorphic graphs such as one cycle versus two disjoint cycles.",
+     "summary": "States the expressivity limitation of MPNNs with the classic cycle example and notes that expressive GNNs were proposed to fix it.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "context",
+     "headline": "Topological complexes generalise graphs with higher-order cells such as rings in molecules.",
+     "summary": "Explains that graphs miss higher-order relations, introduces cells and models a molecule as a complex.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "context",
+     "headline": "Topological deep learning applies higher-order message passing over the connectivity structures of a complex.",
+     "summary": "Summarises the core ideas of TDL and shows the HOMP update equation with its parts labelled.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "context",
+     "headline": "Topology studies invariants preserved under continuous deformation.",
+     "summary": "An interlude slide defining topological invariants with images of deformable shapes.",
+     "devices": []
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "question",
+     "headline": "The talk asks whether TDL models can actually distinguish objects that differ in topological invariants.",
+     "summary": "Poses the motivating question in a highlighted band with a cylinder vs Moebius strip inequality.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 13,
+     "role": "theory",
+     "headline": "Higher-order message passing cannot distinguish complexes that differ in orientability or homology.",
+     "summary": "States Theorem 4.3 on topological blindspots, then illustrates it with the cylinder/Moebius strip pair and tori with different homology.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "recap",
+     "headline": "HOMP has fundamental topological expressivity limits, and fixing them can yield more powerful models.",
+     "summary": "A mid-talk RECAP slide summarising the argument so far as bullets.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "insight",
+     "headline": "Expressivity limits in GNNs were solved before, so the fix is to reuse those expressive graph methods.",
+     "summary": "Points to prior expressive GNN techniques as inspiration for the topological setting.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "method",
+     "headline": "Connectivity patterns of a complex are encoded as augmented Hasse graphs.",
+     "summary": "Shows how cells connected via shared lower cells are translated into a family of graphs.",
+     "devices": []
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "method",
+     "headline": "Expressive GNNs (IGN, subgraph GNN) are applied on augmented Hasse graphs and integrated into HOMP, giving MCN and SMCN.",
+     "summary": "Diagram of the resulting architecture with the two named variants coloured.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "method",
+     "headline": "Plugging expressive GNNs into TDL pipelines distinguishes the cylinder and Moebius strip, captures 2D-manifold homology and counts components.",
+     "summary": "Lists the improved expressivity properties with check marks over the previously indistinguishable shapes.",
+     "devices": []
+    },
+    {
+     "page_start": 19,
+     "page_end": 21,
+     "role": "example",
+     "headline": "Detecting boundary cells reduces the cylinder/Moebius case to two cycles versus one cycle, which expressive GNNs separate.",
+     "summary": "Walks step by step through how the model distinguishes the cylinder from the Moebius strip.",
+     "devices": [
+      "running_example",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "results",
+     "headline": "On the torus pair dataset SMCN separates all 223 pairs while CIN separates none.",
+     "summary": "Describes the synthetic torus dataset and shows a two-row accuracy table.",
+     "devices": [
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "results",
+     "headline": "SMCN outperforms MPNNs, HOMP and expressive GNNs on molecular regression and classification.",
+     "summary": "Full paper table of molecular benchmark results with baseline families colour-coded.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "closing",
+     "headline": "Thanks for listening, with code and paper links.",
+     "summary": "Thank-you slide with QR codes and handles.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR logo frame shown during Q&A.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31890",
+   "contribution": "empirical_study",
+   "archetype": "empirical_study",
+   "hook": "Opens with historical background on copy and pointer mechanisms in language models.",
+   "takeaway": "A small, universal set of attention heads performs retrieval from long context, and masking them breaks extraction and chain-of-thought reasoning.",
+   "topics": [
+    "large language models",
+    "long context",
+    "mechanistic interpretability",
+    "attention heads",
+    "retrieval"
+   ],
+   "n_slides": 16,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Retrieval heads mechanistically explain long-context factuality.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Long-context LLMs retrieve well on needle-in-a-haystack, but the attention structures responsible are unknown.",
+     "summary": "Background on copy mechanisms, NIAH results and the FFN-vs-attention division of labour, ending with the question whether attention contains retrieval structures.",
+     "devices": [
+      "paper_figure_paste",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "setup",
+     "headline": "Retrieval heads are detected with about 600 NIAH instances across four model families, six scales and several post-training variants.",
+     "summary": "Describes the NIAH-based detection setup and the table of models covered.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "method",
+     "headline": "A head's retrieval score is the fraction of needle tokens it copies by placing maximal attention on them.",
+     "summary": "Defines the token-inclusion and maximal-attention criteria and the retrieval score formula.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "results",
+     "headline": "Retrieval heads are universal across models and sparse: only 3-6% have a strong retrieval score.",
+     "summary": "Ring charts and heatmaps of retrieval scores across many models.",
+     "devices": [
+      "small_multiples",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "results",
+     "headline": "Top retrieval heads activate consistently while other heads activate dynamically depending on context.",
+     "summary": "Bar and line plots of activation frequency per head for several models.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "results",
+     "headline": "Retrieval heads emerge during pre-training and are preserved through post-training.",
+     "summary": "Heatmap of Spearman correlations of retrieval scores between base and post-trained models.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "results",
+     "headline": "Masking retrieval heads sharply degrades NIAH and extractive QA, far more than masking random heads.",
+     "summary": "NIAH curves and extractive QA bars comparing retrieval-head masking with random masking.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "results",
+     "headline": "Without chain-of-thought, masking retrieval heads barely affects reasoning benchmarks.",
+     "summary": "Bar charts on GSM8K, MMLU and MuSiQue without CoT.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "results",
+     "headline": "With chain-of-thought, masking retrieval heads severely damages reasoning.",
+     "summary": "The same bar charts with CoT prompting show large drops.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "analysis",
+     "headline": "Without retrieval heads, CoT misreads key details of the prompt and produces factual errors.",
+     "summary": "Two GSM-style examples with the misunderstood information marked in red.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "analysis",
+     "headline": "Errors come from retrieval heads attending to only part of the needle or to the attention sink.",
+     "summary": "Case study of attention patterns for incomplete retrieval and hallucination.",
+     "devices": [
+      "side_by_side",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "results",
+     "headline": "Retrieval heads also exist in GQA, MoE and the hybrid Jamba model.",
+     "summary": "Masking curves for several architectures, including results reported by others for Jamba.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "outlook",
+     "headline": "Retrieval heads inform sparse-attention design, as in DuoAttention.",
+     "summary": "Discussion of how DuoAttention combines streaming and retrieval heads, with its diagram.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR logo frame.",
+     "devices": []
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "backup",
+     "headline": "Retrieval heads are concentrated in the middle layers.",
+     "summary": "Universality-and-sparsity slide revisited during Q&A to answer a question on layer distribution.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31891",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Opens by calling current ML models ballistic: every input gets the same depth regardless of difficulty.",
+   "takeaway": "An introspection network that decides per layer whether to iterate to a fixed point lets MIND spend compute only on hard inputs while matching larger models.",
+   "topics": [
+    "adaptive computation",
+    "fixed-point iteration",
+    "dynamic networks",
+    "image classification",
+    "language modeling"
+   ],
+   "n_slides": 22,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "MIND: adaptive thinking using dynamic computation.",
+     "summary": "Title slide with authors, affiliations and poster number.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "gap",
+     "headline": "ML models process easy and hard inputs with the same fixed depth.",
+     "summary": "Diagram of a network giving correct and wrong predictions on easy and difficult tasks.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "insight",
+     "headline": "Biological systems use feedback loops to vary effort per thought.",
+     "summary": "Neuron illustration titled with the claim, followed by a short video clip about biological feedback.",
+     "devices": [
+      "metaphor_figure",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Fixed computational graphs waste up to 40% of FLOPs on easy inputs and cannot decide when to stop or think again.",
+     "summary": "Lists the limits of traditional deep nets over a feed-forward layer diagram, followed by a video clip.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "context",
+     "headline": "Fixed-point iteration reuses the same layer until it converges to an equilibrium.",
+     "summary": "Background slide on fixed-point iteration with its formula and a cobweb plot.",
+     "devices": []
+    },
+    {
+     "page_start": 8,
+     "page_end": 11,
+     "role": "method",
+     "headline": "Fixed-point blocks let a layer iterate until convergence, so easy inputs converge in few steps and hard ones take more.",
+     "summary": "After a short clip, a layer diagram gains feedback loops click by click.",
+     "devices": [
+      "progressive_build",
+      "diagram_morph"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 15,
+     "role": "method",
+     "headline": "An introspection network reads layer activations and outputs a per-layer gate deciding fixed-point iteration or skip.",
+     "summary": "Builds the introspection net on top of the layer stack and its binary mask output.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "method",
+     "headline": "Gumbel-softmax makes the per-layer selection stochastic during training.",
+     "summary": "Shows the introspection model feeding a Gumbel softmax with the sampling formula.",
+     "devices": []
+    },
+    {
+     "page_start": 17,
+     "page_end": 20,
+     "role": "overview",
+     "headline": "MIND combines adaptive gating and fixed-point iterations in one architecture with three difficulty paths.",
+     "summary": "Full 3D architecture figure with a red box moving over its parts.",
+     "devices": [
+      "moving_highlight"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "method",
+     "headline": "MIND jointly optimises a prediction loss and a compute-penalising introspection loss, trained with implicit differentiation.",
+     "summary": "Loss formulas and a forward/backward pass flow chart.",
+     "devices": []
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "analysis",
+     "headline": "On random-dot motion, the number of iterated layers rises with stimulus difficulty.",
+     "summary": "Video clip of the random-dot task showing layer usage per difficulty level.",
+     "devices": []
+    },
+    {
+     "page_start": 23,
+     "page_end": 25,
+     "role": "analysis",
+     "headline": "MIND uses 1.4 layers on easy ImageNet images versus 2.9 on hard ones without losing accuracy.",
+     "summary": "Bar chart of layer utilisation by input difficulty, with arrows added per difficulty bucket.",
+     "devices": [
+      "chart_annotation",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "results",
+     "headline": "MIND matches or beats ResNet-50 and EfficientNet-B7 on CIFAR-100 and ImageNet with far fewer parameters.",
+     "summary": "Paper table with the MIND row boxed.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "analysis",
+     "headline": "MIND's activation maps show progressive feature extraction across layers.",
+     "summary": "Grid of activation maps with one column boxed in red.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "results",
+     "headline": "MIND beats pruned and 8-bit quantised ResNets in both accuracy and FLOPs.",
+     "summary": "Paper table comparing static compression methods with MIND variants.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "method",
+     "headline": "The MIND transformer applies the same introspective gating to attention layers.",
+     "summary": "Introduces the transformer variant with equations and an architecture figure.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "results",
+     "headline": "MIND-Transformer nearly halves WikiText-2 perplexity and beats larger models on SQuAD v2.",
+     "summary": "Paper table of language benchmark results.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 31,
+     "role": "recap",
+     "headline": "MIND loops only when needed and performs well across vision and language.",
+     "summary": "Conclusion slide with three prose statements.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 32,
+     "role": "closing",
+     "headline": "Thank you, with a link to the paper.",
+     "summary": "Thank-you slide with a QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 33,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31892",
+   "contribution": "method",
+   "archetype": "question_driven",
+   "archetype_secondary": "problem_gap_fix",
+   "hook": "Opens with the stakes of dataset usage: copyright, privacy and transparency.",
+   "takeaway": "Dataset usage should be inferred as a proportion, and debiasing membership-inference guesses gives an accurate, cheap estimator (DUCI).",
+   "topics": [
+    "privacy",
+    "membership inference",
+    "dataset usage inference",
+    "copyright",
+    "machine learning auditing"
+   ],
+   "n_slides": 15,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "How much of my dataset did you use?",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "hook",
+     "headline": "People care about dataset usage because of copyright, privacy and transparency.",
+     "summary": "Three icons with the reasons, illustrated with the NYT lawsuit in speech.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Existing dataset inference treats usage as a binary all-or-nothing question.",
+     "summary": "Builds the critique of the binary formulation and of threshold-based existing approaches.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Copyright law weighs the proportion used, so a binary answer is not enough.",
+     "summary": "Quotes US Copyright Act Section 107 with book examples marked infringing or fair use.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 8,
+     "role": "gap",
+     "headline": "Binary methods miss small usage proportions and flip their prediction under small changes.",
+     "summary": "A plot of prior methods' predictions versus proportion used, with failure regions boxed as bullets are added.",
+     "devices": [
+      "assertion_title",
+      "progressive_build",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 11,
+     "role": "context",
+     "headline": "DUCI asks what fraction of a target dataset was used to train a model, given query access.",
+     "summary": "Builds the formal problem: the trainer selects a proportion p, may add other data, and the inspector queries the model.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 16,
+     "role": "context",
+     "headline": "Accuracy is measured as the worst-case expected absolute error over all proportions, which the algorithm minimises.",
+     "summary": "The same problem diagram with arrows building the max-MAE objective term by term.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 24,
+     "role": "gap",
+     "headline": "Naively aggregating membership-inference guesses is biased because each guess mixes false and true positives.",
+     "summary": "Builds the aggregation estimator, the overlapping member/non-member signal distributions and the decomposition of a positive guess into FPR and TPR terms.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "method",
+     "headline": "Debiasing each guess with its TPR and FPR yields a new estimator of the usage proportion.",
+     "summary": "Shows the debiased estimator formula.",
+     "devices": []
+    },
+    {
+     "page_start": 26,
+     "page_end": 29,
+     "role": "method",
+     "headline": "TPR and FPR are estimated by shadow training, choosing the attack that maximises TPR minus FPR to minimise variance.",
+     "summary": "Builds the ROC curve, the selected operating point, the variance formula and the full debias-then-aggregate process.",
+     "devices": [
+      "progressive_build",
+      "chart_annotation",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 31,
+     "role": "method",
+     "headline": "If records are included independently, the estimator is unbiased, covering most common sampling schemes.",
+     "summary": "States the unbiasedness condition and lists the sampling schemes it covers.",
+     "devices": [
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 39,
+     "role": "results",
+     "headline": "DUCI keeps max MAE below 0.1 with one reference model and matches the MLE baseline at 80-300x less compute.",
+     "summary": "A results table built row by row with callouts and highlighted cells against naive MIA aggregation and MLE baselines.",
+     "devices": [
+      "progressive_build",
+      "table_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 40,
+     "page_end": 41,
+     "role": "results",
+     "headline": "On contiguous sampling from protected books, DUCI outperforms all baselines on language models.",
+     "summary": "Case study on book copyright with the data split diagram and a results table.",
+     "devices": [
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 42,
+     "page_end": 42,
+     "role": "recap",
+     "headline": "Dataset usage inference should move beyond binary, and DUCI gives fine-grained estimates; it ships in Privacy Meter.",
+     "summary": "Lists further results in the paper, the takeaway, poster session details and a QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 43,
+     "page_end": 43,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR logo frame during Q&A.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31893",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Opens with a definition of the finite symmetric group, illustrated with a jigsaw puzzle.",
+   "takeaway": "Discrete diffusion over permutations, with card-shuffling forward processes and a generalized Plackett-Luce reverse process, learns distributions on S_n for sorting, jigsaw and TSP.",
+   "topics": [
+    "discrete diffusion",
+    "permutations",
+    "symmetric group",
+    "generative models",
+    "combinatorial optimization"
+   ],
+   "n_slides": 23,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "SymmetricDiffusers learns discrete diffusion on finite symmetric groups.",
+     "summary": "Title slide with authors, affiliations and a code QR.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "The symmetric group contains the bijections of n elements, e.g. the ordering of jigsaw pieces.",
+     "summary": "Defines S_n with triangle permutation diagrams, then shows a jigsaw puzzle as a permutation.",
+     "devices": []
+    },
+    {
+     "page_start": 4,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Learning distributions over S_n is hard because of factorial size and discrete structure.",
+     "summary": "Challenges are added bullet by bullet while earlier ones are greyed.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "contributions",
+     "headline": "They propose discrete diffusion with shuffling-based forward processes and provably expressive reverse transitions.",
+     "summary": "States the decomposition idea, then dims it and lists the two proposals.",
+     "devices": [
+      "spotlight_dim",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 15,
+     "role": "overview",
+     "headline": "The forward process shuffles sequences of 4-digit numbers and the reverse process learns to unshuffle them.",
+     "summary": "Builds the forward and reverse diffusion chain on three 4-digit MNIST numbers step by step.",
+     "devices": [
+      "progressive_build",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 19,
+     "role": "method",
+     "headline": "The forward process uses random transpositions, random insertions or riffle shuffles.",
+     "summary": "Lists the shuffling methods and animates each on a row of playing cards.",
+     "devices": [
+      "metaphor_figure",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 22,
+     "role": "method",
+     "headline": "Unlike most shuffles, riffle shuffles allow sampling the forward state at any time step directly.",
+     "summary": "Bullets added one at a time with earlier ones greyed.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 25,
+     "role": "context",
+     "headline": "Shuffling chains show a cut-off: TV distance to uniform stays near 1 then drops abruptly, with known cut-off times.",
+     "summary": "Defines mixing time and TV distance, plots the cut-off curve and tabulates cut-off times with riffle shuffle circled.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "method",
+     "headline": "The reverse process can be parameterised by inverse shuffling, PL or generalized PL distributions.",
+     "summary": "Lists the three reverse-process parameterisations.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 30,
+     "role": "gap",
+     "headline": "The Plackett-Luce distribution is not expressive enough, e.g. it cannot represent a delta distribution.",
+     "summary": "Builds the PL probability factor by factor, ending with the stated problem.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 33,
+     "role": "theory",
+     "headline": "A reverse process using the generalized PL distribution can model any data distribution.",
+     "summary": "Introduces GPL with n^2 scores side by side with PL, then a boxed theorem.",
+     "devices": [
+      "side_by_side",
+      "boxed_formula",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 35,
+     "role": "method",
+     "headline": "Training maximises an ELBO that differs from the usual diffusion objective because the KL terms have no closed form.",
+     "summary": "Shows the ELBO and adds notes on why it is used.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 39,
+     "role": "method",
+     "headline": "Merging reverse steps according to the cut-off phenomenon gives faster, memory-efficient sampling.",
+     "summary": "Builds the denoising schedule, the merged-step loss and a chain diagram, then TV plots motivating the merge.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 40,
+     "page_end": 41,
+     "role": "results",
+     "headline": "SymmetricDiffusers sorts long sequences of 4-digit MNIST numbers better than prior differentiable sorters.",
+     "summary": "Task illustration followed by a results table with the long-sequence columns boxed.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 42,
+     "page_end": 42,
+     "role": "setup",
+     "headline": "The jigsaw task recovers an image from shuffled patches.",
+     "summary": "Shows shuffled MNIST/CIFAR patch grids for two shuffle types.",
+     "devices": []
+    },
+    {
+     "page_start": 43,
+     "page_end": 43,
+     "role": "results",
+     "headline": "SymmetricDiffusers outperforms Gumbel-Sinkhorn and DiffSort on jigsaw puzzles.",
+     "summary": "Results table with the model rows boxed.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 44,
+     "page_end": 45,
+     "role": "results",
+     "headline": "On TSP-20 and TSP-50 SymmetricDiffusers is competitive with learning-based and OR solvers.",
+     "summary": "Defines the TSP objective with example tours, then adds a results table.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 46,
+     "page_end": 46,
+     "role": "closing",
+     "headline": "Thank you.",
+     "summary": "Plain thank-you slide.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

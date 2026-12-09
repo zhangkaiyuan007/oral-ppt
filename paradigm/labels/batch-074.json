@@ -1,0 +1,1096 @@
+{
+ "decks": [
+  {
+   "talk_id": "iclr2023-oral-12546",
+   "contribution": "benchmark_dataset",
+   "archetype": "empirical_study",
+   "hook": "Opens with the risk that medical imaging models are biased against patient subgroups and argues a rigorous fairness benchmark is needed.",
+   "takeaway": "Across 10 medical imaging datasets no bias mitigation algorithm significantly beats ERM, while Pareto-optimal model selection improves max-min fairness.",
+   "topics": [
+    "fairness",
+    "medical imaging",
+    "benchmark",
+    "bias mitigation",
+    "model selection"
+   ],
+   "n_slides": 9,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "MEDFAIR benchmarks fairness for medical imaging.",
+     "summary": "Title slide with the three authors' photos and the project URL.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "gap",
+     "headline": "Models for medical image diagnosis are biased against subgroups, fairness notions are unclear and prior studies are inconsistent, so a benchmark is needed.",
+     "summary": "A causal diagram of input, sensitive attribute and target with three bullets (harmful, unclear, inconsistent) ending in the call for a fairness benchmark.",
+     "devices": [
+      "keyword_color",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Group fairness and max-min fairness are measured by AUC gap and worst-case AUC, and the right one depends on the clinical application.",
+     "summary": "Defines the two fairness definitions and their metrics, with a footnote that the choice depends on the application.",
+     "devices": [
+      "question_slide",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "contributions",
+     "headline": "MEDFAIR evaluates 11 algorithms on 10 datasets with up to three sensitive attributes, three model selection criteria and statistical tests.",
+     "summary": "A four-box diagram (algorithm, dataset, model selection, evaluation) around the MEDFAIR hub with a GitHub link.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "results",
+     "headline": "Bias exists widely in ERM models across modalities and sensitive attributes.",
+     "summary": "Scatter plots of advantaged vs disadvantaged subgroup AUC and underdiagnosis rate fall off the equality line.",
+     "devices": [
+      "assertion_title",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "results",
+     "headline": "Pareto-optimal model selection improves max-min fairness without a significant cost to overall AUC.",
+     "summary": "Lists three model selection strategies with a Pareto-front plot and critical-difference diagrams comparing them.",
+     "devices": [
+      "assertion_title",
+      "takeaway_line",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "results",
+     "headline": "No bias mitigation method performs significantly better than ERM, in or out of distribution.",
+     "summary": "Six critical-difference diagrams for in-distribution and out-of-distribution testing; the speaker notes SWAD ranks well but is not significantly better.",
+     "devices": [
+      "assertion_title",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "outlook",
+     "headline": "MEDFAIR will be maintained as a living codebase with more datasets, algorithms and tasks.",
+     "summary": "Icons for planned additions, a QR code, contact links and the poster session time.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "non_content",
+     "headline": "ICLR bumper.",
+     "summary": "Venue end card.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12547",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "A toy 2D classification task where ERM always picks the same simple decision boundary.",
+   "takeaway": "Training an ensemble whose members agree on the training data but disagree out of distribution (D-BAT) counters simplicity bias, improving OOD generalisation and uncertainty.",
+   "topics": [
+    "simplicity bias",
+    "spurious correlations",
+    "ensembles",
+    "out-of-distribution generalization",
+    "uncertainty estimation"
+   ],
+   "n_slides": 17,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Agree to Disagree: diversity through disagreement for better transferability.",
+     "summary": "Title with four author photos and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "example",
+     "headline": "On an ambiguous toy task ERM always learns the same simplest decision boundary.",
+     "summary": "A grid of red and blue bars is built up and then ERM's vertical boundary is shown as the solution it always finds.",
+     "devices": [
+      "toy_example",
+      "progressive_build",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Extreme simplicity bias makes models rely on spurious features that break under distribution shift and become overconfident OOD.",
+     "summary": "Bullets are added one per click over the toy grid: only x is used, a distribution shift breaks it, and contradicting features are ignored.",
+     "devices": [
+      "progressive_build",
+      "toy_example",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "insight",
+     "headline": "An ensemble should agree on what is known (training data) and disagree on what is unknown (OOD data).",
+     "summary": "Desiderata are shown, then dimmed as the proposal appears with the toy panels of model 1, model 2 and their ensemble.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim",
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "context",
+     "headline": "Domains are distribution and labelling-function pairs, and disagreement is the expected loss between two predictors.",
+     "summary": "Notation slide defining training and OOD domains and the expected loss.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 12,
+     "role": "context",
+     "headline": "The method assumes the sets of predictors solving the training and OOD tasks intersect, but the OOD solution is unknown.",
+     "summary": "Two hypothesis-set ellipses are drawn, their intersection containing h* is assumed, then the OOD set is removed because it is unknown.",
+     "devices": [
+      "diagram_morph",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 15,
+     "role": "method",
+     "headline": "Maximising disagreement on OOD data among training-consistent predictors minimises an upper bound on the distance to the ideal predictor.",
+     "summary": "The ellipse diagram is redrawn with h1, h* and a worst-case h2 to derive the bound, then split to show the ensemble improves it.",
+     "devices": [
+      "diagram_morph",
+      "recurring_motif",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "method",
+     "headline": "D-BAT trains h1 with ERM and then h2 to agree on train data and disagree on OOD data.",
+     "summary": "The two-step algorithm with the objective terms labelled 'agree on train' and 'disagree on ood'.",
+     "devices": [
+      "equation_annotation",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 19,
+     "role": "results",
+     "headline": "D-BAT reaches 73.3% (and 58.0% with a different OOD set) where ERM is at 50% on MNIST-CIFAR spurious correlations.",
+     "summary": "The MNIST/CIFAR concatenated dataset and the two OOD cases are built up, then the accuracies are revealed.",
+     "devices": [
+      "progressive_build",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "results",
+     "headline": "D-BAT outperforms domain adaptation baselines on Camelyon17.",
+     "summary": "Bar chart of accuracy for several methods with D-BAT highest.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "results",
+     "headline": "D-BAT ensembles are less overconfident on CIFAR-100 when trained on CIFAR-10.",
+     "summary": "Confidence histograms for deep ensembles, MC-dropout and D-BAT at similar accuracy.",
+     "devices": [
+      "assertion_title",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "recap",
+     "headline": "D-BAT builds diverse yet simple predictors that avoid spurious correlations, transfer better and estimate OOD uncertainty better.",
+     "summary": "Conclusion bullets with a QR code linking to the code.",
+     "devices": [
+      "qr_link",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "non_content",
+     "headline": "ICLR bumper.",
+     "summary": "Venue end card.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12550",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "States the purpose of combining Riemannian shape spaces with neural networks, shown as shapes flowing into a network.",
+   "takeaway": "Composite networks built on factorisation and combination assumptions parametrise high-dimensional shape submanifolds far more accurately than a naive MLP.",
+   "topics": [
+    "shape spaces",
+    "riemannian geometry",
+    "geometry processing",
+    "neural networks",
+    "computer graphics"
+   ],
+   "n_slides": 10,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Parametrizing product shape manifolds by composite networks.",
+     "summary": "Title with authors, affiliations and a posed human mesh rendered with the method.",
+     "devices": [
+      "teaser_on_title"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "question",
+     "headline": "The goal is to use neural networks to parametrise data manifolds in Riemannian shape spaces.",
+     "summary": "'Purpose' text is built up with a figure of shape collections and a network, then arrows connect the two.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 12,
+     "role": "context",
+     "headline": "Riemannian shape spaces give shapes a metric whose logarithm and exponential maps support interpolation and extrapolation, here on discrete shells.",
+     "summary": "A manifold figure and boxed definitions are built up click by click: idea, log and exp maps, discrete shells and its edge-length/angle representation.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 18,
+     "role": "gap",
+     "headline": "PGA-style data-approximating submanifolds are parametrised by the exponential map, which is computationally expensive.",
+     "summary": "Concept, PGA, its exp-map parametrisation and sparse PGA are added to the manifold figure, ending in the challenge of efficient parametrisation.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 22,
+     "role": "gap",
+     "headline": "A naive fully connected network approximating the exponential map gives large errors.",
+     "summary": "Approximations by an affine baseline and a naive MLP are shown against the ground-truth point cloud, then the method's result is added.",
+     "devices": [
+      "progressive_build",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 28,
+     "role": "method",
+     "headline": "The method assumes structured correlation between coordinates, a factorisation into low-dimensional manifolds and their smooth affine combination.",
+     "summary": "Three assumption boxes with formulas are added one by one, then example panels (a deforming torus and sparse PGA) are added.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 31,
+     "role": "method",
+     "headline": "A composite network uses small MLPs for each factor's exponential map and a graph CNN to combine them.",
+     "summary": "The architecture diagram is shown, then boxes for individual parametrisations and the combination network with their losses are added.",
+     "devices": [
+      "progressive_build",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 34,
+     "role": "results",
+     "headline": "On SMPL-X the composite network reaches R^2 of 0.93 vs 0.85 for a naive MLP and 0.78 for the affine baseline.",
+     "summary": "Test shapes from three methods with zoomed hands, then the setup, the R^2 metric and the result row are added.",
+     "devices": [
+      "progressive_build",
+      "qualitative_grid",
+      "zoom_inset",
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 36,
+     "role": "recap",
+     "headline": "Structural insights from shape spaces yield network architectures that parametrise data submanifolds well.",
+     "summary": "Summary of network-to-shapes figure, then a QR code, poster number and contacts are added.",
+     "devices": [
+      "progressive_build",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 37,
+     "role": "non_content",
+     "headline": "ICLR bumper.",
+     "summary": "Venue end card.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12551",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Defines high-dimensional time-series forecasting with a bouncing-ball image sequence.",
+   "takeaway": "Bayesian meta-learning of a set-conditioned latent dynamics function lets sequential latent variable models forecast diverse and unseen dynamics from few shots.",
+   "topics": [
+    "time-series forecasting",
+    "meta-learning",
+    "latent variable models",
+    "dynamical systems",
+    "few-shot learning"
+   ],
+   "n_slides": 21,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Sequential latent variable models for few-shot high-dimensional time-series forecasting.",
+     "summary": "Title with authors and logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Forecasting from high-dimensional observations requires reasoning about unobserved latent states, which SLVMs address.",
+     "summary": "Bullets are added under a bouncing-ball sequence, ending with the dynamic and emission equations.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 8,
+     "role": "context",
+     "headline": "SLVMs unify prior work into models of system states, time-varying system parameters and time-invariant parameters.",
+     "summary": "Three graphical models are shown, then grouped by red boxes into system states and system parameters (time-varying, time-invariant).",
+     "devices": [
+      "progressive_build",
+      "field_map"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 13,
+     "role": "gap",
+     "headline": "State-estimation SLVMs reconstruct well but cannot forecast without near-term observations.",
+     "summary": "Related work on time-varying system states is built up with examples, pros and cons beside its graphical model.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 17,
+     "role": "gap",
+     "headline": "Time-varying system-parameter models share the same forecasting limitation.",
+     "summary": "Same layout for system-identification works (DVBF, KVAE) with pros and cons added per click.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 22,
+     "role": "gap",
+     "headline": "Time-invariant latent dynamics forecast long-term but cannot describe diverse training dynamics.",
+     "summary": "Same layout for latent-ODE style models, ending with the con of handling diverse dynamics.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "insight",
+     "headline": "Instead of one global dynamics function, meta-learning can adapt a dynamics function to each new dynamics from few shots.",
+     "summary": "A text slide stating the meta-learning approach for diverse dynamics.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 28,
+     "role": "overview",
+     "headline": "The framework pairs a generative model conditioned on a context embedding with a meta-model that infers that embedding from a support set.",
+     "summary": "The graphical model with a few-shot support set is shown, then each component is highlighted in its colour as its bullet appears.",
+     "devices": [
+      "progressive_build",
+      "moving_highlight",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 31,
+     "role": "method",
+     "headline": "The latent dynamics function is conditioned on the set embedding and can be a GRU, neural ODE or RGN.",
+     "summary": "The generative model's conditioned latent dynamics equation is added, then the list of dynamics function choices.",
+     "devices": [
+      "progressive_build",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 34,
+     "role": "method",
+     "headline": "The meta-embedding is inferred by averaging encoded support sequences with an amortised variational posterior.",
+     "summary": "The meta-model inference equation and the KL term for the meta-embedding posterior are added beside the support-set diagram.",
+     "devices": [
+      "progressive_build",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 36,
+     "role": "setup",
+     "headline": "Baselines cover each SLVM formulation, and the meta framework is implemented on three dynamics functions.",
+     "summary": "Graphical models of baseline families with citations, then the equations of meta-GRU-res, meta-NODE and meta-RGN-res.",
+     "devices": []
+    },
+    {
+     "page_start": 37,
+     "page_end": 41,
+     "role": "results",
+     "headline": "Only the meta models forecast mixed-gravity bouncing balls well over the long term; baselines fail away from observed frames.",
+     "summary": "A results table with forecast frames stays fixed while red boxes move across baseline groups and the meta models.",
+     "devices": [
+      "moving_highlight",
+      "table_highlight",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 42,
+     "page_end": 42,
+     "role": "analysis",
+     "headline": "The stochastic meta-embedding separates the three dynamics into clusters and can generate within and across dynamics.",
+     "summary": "t-SNE of stochastic vs deterministic embeddings and sampled forecasts from one initial state.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 43,
+     "page_end": 47,
+     "role": "results",
+     "headline": "On cardiac electrical dynamics only the meta model forecasts injury locations correctly, beating even a personalised virtual heart.",
+     "summary": "Heart maps per method for known and unknown dynamics with a moving red box, plus a table and a turbulent-flow row.",
+     "devices": [
+      "moving_highlight",
+      "qualitative_grid"
+     ]
+    },
+    {
+     "page_start": 48,
+     "page_end": 48,
+     "role": "recap",
+     "headline": "SLVMs unify existing works and Bayesian meta-learning enables forecasting diverse dynamics; future work will strengthen dynamics functions.",
+     "summary": "Conclusion and future work bullets.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 49,
+     "page_end": 49,
+     "role": "closing",
+     "headline": "Thanks with acknowledgements and contacts.",
+     "summary": "Thank-you slide with funding acknowledgements and emails.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 50,
+     "page_end": 50,
+     "role": "non_content",
+     "headline": "ICLR bumper.",
+     "summary": "Venue end card.",
+     "devices": []
+    },
+    {
+     "page_start": 51,
+     "page_end": 52,
+     "role": "backup",
+     "headline": "Results slides are revisited during Q&A.",
+     "summary": "The complex-physics and full-dynamics result slides reappear after the closing.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 53,
+     "page_end": 53,
+     "role": "non_content",
+     "headline": "ICLR bumper.",
+     "summary": "Venue end card.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12553",
+   "contribution": "theory",
+   "archetype": "question_driven",
+   "hook": "Motivates operator learning with examples: solving parametric PDEs without retraining and kernel mean embeddings.",
+   "takeaway": "A bias and variance contour view gives the minimax optimal rate for learning linear operators without a trace-class noise assumption, and multilevel training attains it.",
+   "topics": [
+    "operator learning",
+    "kernel methods",
+    "minimax rates",
+    "learning theory",
+    "bias-variance tradeoff"
+   ],
+   "n_slides": 14,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Minimax optimal kernel operator learning via multilevel training.",
+     "summary": "Title with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Learning the map from a PDE's parameter to its solution avoids retraining a network for every new input.",
+     "summary": "A section-style panel 'Example: solving parametric PDEs' gains a question-mark figure with a speech bubble and references.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "context",
+     "headline": "Kernel mean embedding learns a conditional distribution as an operator between feature spaces.",
+     "summary": "Example panel on kernel mean embedding with bullets and boxes on mapping between feature spaces and mean-field games.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 9,
+     "role": "question",
+     "headline": "The aim is to learn linear mappings between infinite-dimensional function spaces.",
+     "summary": "An 'Aim' bubble is revealed, then related fields such as functional data analysis and econometrics.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 14,
+     "role": "gap",
+     "headline": "Learning an infinite-dimensional operator can have infinite variance, and prior work assumes a trace-class noise covariance to avoid it.",
+     "summary": "Bullets on the infinite-dimensional matrix view are built up with callouts, ending with the question whether removing the trace assumption changes things.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 19,
+     "role": "insight",
+     "headline": "As in multilevel Monte Carlo, an infinite-variance variable can be approximated by finite-variance pieces, trading bias against variance.",
+     "summary": "A question-mark figure asks how to simulate infinite variance, then a lightbulb idea and nested circles leading to a 'bias-variance tradeoff' banner.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 21,
+     "role": "context",
+     "headline": "Kernel regression analysis rests on finite capacity, smoothness and a bounded Sobolev norm.",
+     "summary": "Recap of kernel regression with its eigen-decomposition and main assumptions.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 24,
+     "role": "theory",
+     "headline": "Operator learning has a minimax lower bound with a standard input-space term and a new output-space term.",
+     "summary": "The goal and weaker norm are stated, then the lower-bound inequality in a box with labels for input-space and output-space parts.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 29,
+     "role": "insight",
+     "headline": "Viewing the operator as an infinite matrix, an optimal estimator keeps entries between a bias contour and a variance contour, and the rate is set where they meet.",
+     "summary": "A frequency-frequency plane shows the bias/variance tradeoff, then the two contours and their constraints, then two cases where the rate is set by the output or input space.",
+     "devices": [
+      "progressive_build",
+      "chart_annotation",
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 35,
+     "role": "method",
+     "headline": "Multilevel training covers the bias contour with rectangular regularised least-squares levels below the variance contour, needing only O(log log N) levels.",
+     "summary": "The question of the optimal algorithm is posed, then rectangles are drawn on the contour plot and labelled multilevel training, with a special case of coincident contours.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "chart_annotation",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 37,
+     "role": "recap",
+     "headline": "A contour view gives the minimax rate and multilevel training achieves the optimal bias-variance tradeoff.",
+     "summary": "Take-home message with the rate formula and the multilevel Monte Carlo connection, plus a QR code and poster number.",
+     "devices": [
+      "progressive_build",
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12554",
+   "contribution": "theory",
+   "archetype": "theory_first",
+   "hook": "Opens directly with a contribution list.",
+   "takeaway": "With the same number of graph convolutions, their placement across MLP layers matters little, and two convolutions beat one only on sparser graphs.",
+   "topics": [
+    "graph neural networks",
+    "graph convolution",
+    "learning theory",
+    "contextual stochastic block model",
+    "node classification"
+   ],
+   "n_slides": 17,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Effects of graph convolutions in multi-layer networks.",
+     "summary": "Title with authors and affiliation.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "contributions",
+     "headline": "The paper characterises up to two graph convolutions in networks of up to three layers on an XOR-style CSBM, with supporting experiments.",
+     "summary": "Contribution bullets with key terms coloured.",
+     "devices": [
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "A graph convolution averages each node's neighbours' features using the normalised adjacency matrix.",
+     "summary": "Definitions of node features, adjacency and degree matrices and the convolved feature formula.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "context",
+     "headline": "The analysed architecture is an MLP with a variable number of graph convolutions at each layer, generalising GCN.",
+     "summary": "Network equations with symbol legend and links to GCN, APPNP and SIGN.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "One-layer networks are too simple to capture graph convolution effects, so multi-layer networks and the right SNR are needed.",
+     "summary": "Bullets on why linear one-layer models are insufficient for placement questions.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "context",
+     "headline": "The data model is an XOR-based Gaussian mixture coupled with a stochastic block model, with feature and graph signals zeta and Gamma.",
+     "summary": "Formal definitions of the class-conditional features and SBM edges, then the two signal quantities.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "gap",
+     "headline": "A typical two-layer GCN with one convolution per layer performs poorly on this XOR data.",
+     "summary": "Scatter plots of node features before and after a first-layer convolution, with a red caption.",
+     "devices": [
+      "before_after",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "theory",
+     "headline": "Without a graph, perfect classification needs a feature signal of order omega(sqrt(log n)).",
+     "summary": "The fraction-of-errors formula, its limits and the threshold conclusion.",
+     "devices": [
+      "text_slide",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "theory",
+     "headline": "One and two graph convolutions lower the perfect-classification threshold by factors depending on Gamma and graph density.",
+     "summary": "A table of number of convolutions, threshold and theorem reference.",
+     "devices": [
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "results",
+     "headline": "Synthetic experiments match the predicted thresholds for one vs two convolutions.",
+     "summary": "Accuracy-vs-signal curves for two- and three-layer networks under two graph densities, with threshold lines.",
+     "devices": [
+      "paper_figure_paste",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 16,
+     "role": "results",
+     "headline": "On OGBN-ArXiv and OGBN-Products, models with the same number of convolutions perform similarly regardless of placement.",
+     "summary": "Bar charts of accuracy per convolution placement for two- and three-layer models on two datasets.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "recap",
+     "headline": "Placement of graph convolutions matters little at a fixed count, and two convolutions help only on sparser graphs.",
+     "summary": "Conclusion bullets.",
+     "devices": [
+      "text_slide"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12555",
+   "contribution": "method",
+   "archetype": "question_driven",
+   "hook": "Asks what an unsupervised representation is and answers that similar things should be placed closer without collapse.",
+   "takeaway": "Sparse coding to tile the data manifold plus spectral embedding to establish similarity gives a two-layer, one-epoch unsupervised representation close to deep SSL.",
+   "topics": [
+    "unsupervised representation learning",
+    "sparse coding",
+    "manifold learning",
+    "spectral embedding",
+    "self-supervised learning"
+   ],
+   "n_slides": 20,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Minimalistic unsupervised representation learning with the sparse manifold transform.",
+     "summary": "Title with author photos, a spiral embedding figure, logos and the poster number.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "question",
+     "headline": "An unsupervised representation should place similar things closer without collapsing the space.",
+     "summary": "The question is the title, answered by a general goal with key phrases in red.",
+     "devices": [
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Similarity comes from spatial co-occurrence, temporal co-occurrence and Euclidean neighbourhoods.",
+     "summary": "Three example panels (image, video, point cloud) and a sentence with co-occurrence arcs, with citations.",
+     "devices": [
+      "question_slide",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "question",
+     "headline": "A minimalistic unsupervised representation can be derived from neural and statistical principles.",
+     "summary": "The question is the title and the answer is one coloured sentence.",
+     "devices": [
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "context",
+     "headline": "Visual cortex is over-complete and sparse coding models images as sparse combinations of learned features.",
+     "summary": "V1 anatomy figure, then learned features with the sparse coding equation labelled term by term.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "gap",
+     "headline": "Sparse coding reconstructs video but does not place similar things closer.",
+     "summary": "Original video, sparse coefficients and reconstruction, then a line stating what is missing.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "context",
+     "headline": "The manifold hypothesis is the statistical principle.",
+     "summary": "Swiss-roll style manifold figures.",
+     "devices": []
+    },
+    {
+     "page_start": 10,
+     "page_end": 12,
+     "role": "context",
+     "headline": "Natural signals are highly nonlinear, so linear interpolation leaves the manifold.",
+     "summary": "A cartoon of two 'A' images interpolated along a manifold curve versus linearly, built up in steps.",
+     "devices": [
+      "progressive_build",
+      "toy_example",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 17,
+     "role": "insight",
+     "headline": "Dictionary elements learned by sparse coding form a locally linear approximation to the manifold, and a projection P maps sparse codes onto it.",
+     "summary": "A curve on a sphere gains dictionary vectors, then a sparse code and its projection are added.",
+     "devices": [
+      "progressive_build",
+      "assertion_title",
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "method",
+     "headline": "SMT learns a projection of sparse codes that makes embeddings temporally linear under unit-variance decorrelation constraints.",
+     "summary": "Formulation with sparse coefficient and manifold embedding sketches and the optimisation problem.",
+     "devices": []
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "example",
+     "headline": "On a natural video, SMT maps image sequences to sparse codes, embeddings and reconstructions.",
+     "summary": "Pipeline figure from image sequence to sparse code, embedding and reconstruction.",
+     "devices": []
+    },
+    {
+     "page_start": 20,
+     "page_end": 21,
+     "role": "method",
+     "headline": "The formulation generalises to temporal linearity, general linearity or first-order similarity, from manifold to graph embedding.",
+     "summary": "Three similarity sources with their constraint equations, then manifold and graph embedding figures.",
+     "devices": [
+      "progressive_build",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "insight",
+     "headline": "Similarity is better reflected in the representation space than in the sensory signal space.",
+     "summary": "A spiral with a sensory neighbourhood mapped to an unrolled representation neighbourhood, restating the goal.",
+     "devices": [
+      "assertion_title",
+      "before_after",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 26,
+     "role": "example",
+     "headline": "On a toy spiral, sparse coding tiles the manifold and spectral embedding establishes similarity as low-frequency functions on the support.",
+     "summary": "A 2D spiral is built up through its sparse support and coloured embedding dimensions.",
+     "devices": [
+      "progressive_build",
+      "toy_example",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 30,
+     "role": "overview",
+     "headline": "For natural images SMT is patch extraction, a nonlinear sparse feature, a linear spectral embedding and normalisation with aggregation.",
+     "summary": "The four-stage pipeline stays fixed while a red arrow moves from stage to stage.",
+     "devices": [
+      "moving_highlight"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 31,
+     "role": "analysis",
+     "headline": "SMT acts as a local distance manipulation.",
+     "summary": "Grids of patch neighbours on MNIST and CIFAR10.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 32,
+     "role": "results",
+     "headline": "A two-layer, one-epoch SMT reaches accuracy close to 18-layer deep SSL on MNIST, CIFAR10 and CIFAR100.",
+     "summary": "Results tables with highlighted boxes and a contrast of deep SSL vs SMT depth and training epochs.",
+     "devices": [
+      "table_highlight",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 33,
+     "role": "outlook",
+     "headline": "Deep SSL pipelines converge to the same structure as SMT.",
+     "summary": "SMT pipeline above a deep network pipeline with citations to related work.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 34,
+     "role": "recap",
+     "headline": "Sparse coding tiles the data space and spectral embedding establishes similarity and linearity on it.",
+     "summary": "Main points with the spiral three-step figure, poster number and logos.",
+     "devices": [
+      "recurring_motif",
+      "bookend"
+     ]
+    }
+   ]
+  }
+ ]
+}

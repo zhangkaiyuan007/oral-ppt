@@ -1,0 +1,1202 @@
+{
+ "decks": [
+  {
+   "talk_id": "iclr2023-oral-12622",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "A grid of restoration results (super-resolution, inpainting, colorization, noisy and composite degradations) right after the title.",
+   "takeaway": "Range-null space decomposition lets a pretrained diffusion model solve any linear image restoration problem zero-shot, with data consistency guaranteed analytically and only the null-space part generated.",
+   "topics": [
+    "image restoration",
+    "diffusion models",
+    "inverse problems",
+    "zero-shot learning"
+   ],
+   "n_slides": 14,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents DDNM, a zero-shot image restoration method built on a denoising diffusion null-space model.",
+     "summary": "Title slide with authors, affiliations and paper, GitHub and project links.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "hook",
+     "headline": "One pretrained diffusion model restores images across arbitrary scales, diverse tasks, noise and complex degradations.",
+     "summary": "A paper-figure grid of super-resolution, inpainting, colorization, noisy and composite-degradation results while the speaker names the range of linear tasks handled without task-specific training.",
+     "devices": [
+      "paper_figure_paste",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 9,
+     "role": "context",
+     "headline": "Any signal splits into a range-space part that solves Ax=y and a null-space part that solves Ax=0.",
+     "summary": "The linear-algebra preliminary is built up click by click: pseudo-inverse, ways to compute it, the decomposition x = A†Ax + (I − A†A)x, and the labelling of its two parts as range and null space (RND).",
+     "devices": [
+      "progressive_build",
+      "annotated_image",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 13,
+     "role": "method",
+     "headline": "With RND the range-space part of the image is known from y, so any null-space content yields a consistent solution.",
+     "summary": "Applied to the linear inverse problem y=Ax with consistency and realness goals, the decomposition shows the range-space part is fixed by the observation and the general solution A†y + (I − A†A)x̄ satisfies consistency for any unknown x̄.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 18,
+     "role": "example",
+     "headline": "For colorization, replacing the null-space of a poor network output with A†y gives a consistent, better result.",
+     "summary": "A worked colorization example: the channel-averaging operator, a grayscale observation, a weak colorizer output, a hand-built pseudo-inverse, and the corrected RND combination.",
+     "devices": [
+      "running_example",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 22,
+     "role": "method",
+     "headline": "Applying RND at every reverse diffusion step makes diffusion sampling consistent while still producing realistic content.",
+     "summary": "The original diffusion reverse process is shown next to a null-space reverse process in which the random x0|t estimate is replaced by its consistent RND-corrected version, named DDNM.",
+     "devices": [
+      "side_by_side",
+      "diagram_morph",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 24,
+     "role": "demo",
+     "headline": "DDNM restores images for different tasks within one sampling procedure.",
+     "summary": "Two video clips of DDNM running on restoration tasks such as colorization, super-resolution and inpainting.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 28,
+     "role": "method",
+     "headline": "DDNM+ handles noisy observations by scaling the range-space correction and the added noise so total noise stays invariant.",
+     "summary": "For y = Ax + n the slide shows noise flowing into x_{t-1}, then the DDNM+ variant with Σ_t and Φ_t scaling and the two principles for choosing them.",
+     "devices": [
+      "side_by_side",
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "demo",
+     "headline": "DDNM+ restores noisy low-resolution images.",
+     "summary": "Video clip of noisy super-resolution results.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "extension",
+     "headline": "Compound degradations are handled by composing operators and their pseudo-inverses.",
+     "summary": "A text slide stating that a compound operator A = A1…An with pseudo-inverse An†…A1† lets DDNM handle complex and real-world degradations.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 31,
+     "role": "demo",
+     "headline": "DDNM handles old-photo restoration, real-world and unlimited-size super-resolution.",
+     "summary": "Video clip of compound-degradation and real-world applications as the speaker names old photo restoration and arbitrary-size super-resolution.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 32,
+     "role": "closing",
+     "headline": "Thanks with paper, code and project links.",
+     "summary": "Thanks slide repeating title, authors and links.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 33,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12651",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Dense prediction tasks need costly pixel-wise labels, raising the question whether a model can learn a new dense task from about ten labels.",
+   "takeaway": "Visual Token Matching, a task-agnostic matching on patch-level embeddings with a few task-specific parameters, few-shot learns arbitrary unseen dense prediction tasks and approaches fully supervised baselines.",
+   "topics": [
+    "few-shot learning",
+    "dense prediction",
+    "vision transformers",
+    "meta-learning"
+   ],
+   "n_slides": 14,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Universal few-shot learning of dense prediction tasks with Visual Token Matching.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "Per-task supervised dense prediction needs costly pixel-wise labels, and transfer learning still needs about a thousand labels.",
+     "summary": "Built click by click: dense prediction as a mapping, example tasks (segmentation, depth, normals, keypoints), the labeling cost of per-task supervision and transfer learning, ending with the question whether a model can learn a new dense task from a few labels.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 10,
+     "role": "gap",
+     "headline": "Existing few-shot methods rely on task-specific inductive biases and cannot generalize to unseen kinds of dense tasks.",
+     "summary": "Few-shot segmentation and depth methods are shown with their train/test tasks and failing on other tasks, against our approach: one universal learner trained on many tasks and generalizing to arbitrary unseen ones.",
+     "devices": [
+      "side_by_side",
+      "spotlight_dim",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 17,
+     "role": "question",
+     "headline": "A universal few-shot learner needs a unified task-agnostic function form and flexible, data-efficient adaptation.",
+     "summary": "The two desiderata are introduced around a universal-learner icon and expanded one at a time with dimming: no task-specific designs, and learning novel semantics via task-specific adaptation without overfitting.",
+     "devices": [
+      "spotlight_dim",
+      "progressive_build",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 28,
+     "role": "method",
+     "headline": "VTM predicts each query label patch as a similarity-weighted sum of support label-patch embeddings with shared encoders and a small set of task-specific parameters.",
+     "summary": "The matching equation is decomposed on one diagram: patching of query and support, similarity scores, weighted sum, then image encoder with task-specific parameters, label encoder and decoder, with the two desiderata ticked back onto the parts.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "spotlight_dim",
+      "checklist_callback"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 30,
+     "role": "method",
+     "headline": "Channel-wise inference with a single-channel label encoder and decoder lets one model handle tasks with any number of channels.",
+     "summary": "A Q/A slide: can the label encoder/decoder be shared across tasks with different channel counts? Answer: infer each channel independently.",
+     "devices": [
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 34,
+     "role": "method",
+     "headline": "VTM is implemented as hierarchical matching on multi-level ViT features with bias tuning, multi-head cross-attention and a convolutional decoder.",
+     "summary": "The architecture diagram is walked through part by part with the rest dimmed: ViT encoders with task-specific bias tuning, multi-head cross-attention matching per level, and a DPT-style fusion decoder.",
+     "devices": [
+      "spotlight_dim",
+      "zoom_inset"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 37,
+     "role": "method",
+     "headline": "Episodic training on many labeled tasks is followed by few-shot fine-tuning of only the task-specific parameters.",
+     "summary": "Two-stage training objective shown with the training-task dataset and the few-shot support set of an unseen task, with annotations on which parameters are trained.",
+     "devices": [
+      "equation_annotation",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 39,
+     "role": "setup",
+     "headline": "Ten Taskonomy dense tasks are split into eight training and two test tasks over five partitions, compared with supervised and few-shot segmentation baselines.",
+     "summary": "Experiment setup with task thumbnails and the list of fully supervised upper bounds and few-shot segmentation baselines.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 40,
+     "page_end": 41,
+     "role": "results",
+     "headline": "With ten labels VTM outperforms few-shot baselines on all tasks and is comparable to fully supervised models using less than 0.004% of the supervision.",
+     "summary": "A five-fold results table with ours and the supervised rows highlighted, with bullet verdicts added.",
+     "devices": [
+      "table_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 42,
+     "page_end": 43,
+     "role": "qualitative",
+     "headline": "Few-shot segmentation baselines fail to learn novel dense tasks while VTM adapts to all of them.",
+     "summary": "An image grid per method across ten tasks with thumbs-down and thumbs-up labels on baselines and ours.",
+     "devices": [
+      "qualitative_grid",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 44,
+     "page_end": 45,
+     "role": "results",
+     "headline": "With 0.1% of full supervision VTM is superior or competitive to fully supervised baselines on 6 of 10 tasks.",
+     "summary": "Per-task plots of performance versus number of shots against supervised reference lines, with the winning tasks highlighted.",
+     "devices": [
+      "small_multiples",
+      "moving_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 46,
+     "page_end": 46,
+     "role": "recap",
+     "headline": "VTM addresses universal few-shot dense prediction through task-agnostic matching and flexible adaptation.",
+     "summary": "Conclusion bullets with the two components and the experimental claim, plus a poster QR code.",
+     "devices": [
+      "qr_link",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 47,
+     "page_end": 47,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12652",
+   "contribution": "method",
+   "contribution_secondary": "benchmark_dataset",
+   "archetype": "contribution_walkthrough",
+   "archetype_secondary": "problem_gap_fix",
+   "hook": "A chatbot transcript that fails a simple movie-review request illustrates that current language systems lack an interactive feedback loop.",
+   "takeaway": "RL on top of supervised warm-starting, with the NLPO algorithm that masks task-irrelevant tokens, aligns language models to preferences better than supervised learning or PPO, and the GRUE benchmark and RL4LMs library make this reproducible.",
+   "topics": [
+    "reinforcement learning",
+    "natural language processing",
+    "rlhf",
+    "language models",
+    "benchmark"
+   ],
+   "n_slides": 15,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Is RL (not) for NLP? Benchmarks, baselines and building blocks for natural language policy optimization.",
+     "summary": "Title slide with authors and institution logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Current language systems do not learn from interaction, and the usual fixes are expensive demonstrations or prompt engineering.",
+     "summary": "A chat transcript in which a system fails to write a negative movie review, with bullets on the missing feedback loop and today's fixes added by click.",
+     "devices": [
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Learning from human feedback collects preferences, trains a reward model and uses RL to maximize it.",
+     "summary": "The RLHF loop is shown with thumbs-up/down feedback on chat responses.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "context",
+     "headline": "Text generation can be framed as an MDP whose actions are tokens and whose reward reflects preferences.",
+     "summary": "The MDP tuple and objective are listed next to a cartoon of an agent appending tokens to a sentence.",
+     "devices": [
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 9,
+     "role": "contributions",
+     "headline": "RLHF faces large action spaces and poor reproducibility, which the work addresses with a new RL algorithm, a benchmark and an open-source library.",
+     "summary": "A two-challenge list is built up and each challenge receives its contribution (algorithm; benchmark and library) with icons.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "gap",
+     "headline": "Picking one word from a huge vocabulary at each step makes exploration in language intractable.",
+     "summary": "A step-by-step token lattice illustrates the combinatorial action space and off-topic sequences.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "method",
+     "headline": "NLPO samples from a masking policy that keeps only the top-p tokens of a lagged copy of the current policy.",
+     "summary": "The masked policy formula with annotated terms next to the token lattice with masked-out options.",
+     "devices": [
+      "equation_annotation",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "method",
+     "headline": "GRUE gathers seven generation tasks with task-specific rewards into one benchmark.",
+     "summary": "A table listing datasets, tasks, inputs and outputs of the benchmark.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "setup",
+     "headline": "Five methods (supervised, RL with PPO or NLPO, each with or without supervised warm start) are trained on one reward and evaluated on several metrics, automatically and by humans.",
+     "summary": "A bullet slide describing the compared methods and evaluation.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 16,
+     "role": "results",
+     "headline": "Supervised warm-starting followed by RL with NLPO gives the best task completion and naturalness across GRUE tasks.",
+     "summary": "Paired radar charts for task completion and naturalness accumulate supervised, RL-only and supervised+RL curves, each with a one-line verdict.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "results",
+     "headline": "NLPO outperforms PPO, especially with supervised warm start and noisy rewards.",
+     "summary": "Radar charts comparing NLPO and PPO variants with a verdict line.",
+     "devices": [
+      "takeaway_line",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "results",
+     "headline": "In human evaluation NLPO-based methods are best on four of five tasks.",
+     "summary": "Radar charts of human ratings for task completion and naturalness.",
+     "devices": [
+      "takeaway_line",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "extension",
+     "headline": "The RL4LMs library trains any generative LM with on-policy RL and has been widely adopted.",
+     "summary": "Bullets with the GitHub link, star count, supported algorithms and the 3000 experiments run with it.",
+     "devices": [
+      "qr_link",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "closing",
+     "headline": "Thanks with poster location, website and contact.",
+     "summary": "Thank-you slide with poster, link and contact details.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12655",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Scaling curves from vision and language followed by the question 'What about RL?'.",
+   "takeaway": "Periodically resetting network parameters while keeping the replay buffer lets value-based agents scale the replay ratio and reach model-free state-of-the-art sample efficiency.",
+   "topics": [
+    "deep reinforcement learning",
+    "sample efficiency",
+    "replay ratio",
+    "plasticity loss"
+   ],
+   "n_slides": 15,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Sample-efficient RL by breaking the replay ratio barrier.",
+     "summary": "Title slide with author photos and lab logo.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "hook",
+     "headline": "Scaling compute drives progress in vision and language, so what about RL?",
+     "summary": "Two scaling-law plots from CV and NLP with the question 'What about RL?' below.",
+     "devices": [
+      "paper_figure_paste",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "contributions",
+     "headline": "The work unlocks scaling computation in RL and reaches model-free state-of-the-art performance.",
+     "summary": "A single callout box stating the headline claim.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Deep RL agents tend to overfit early experiences, which damages the rest of learning (the primacy bias).",
+     "summary": "Preliminaries slide on the primacy bias with a learning-curve plot of SAC with heavy priming.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "motivating_evidence",
+     "headline": "A fresh agent trained from an overfitted agent's buffer learns successfully, so the data suffices and the failure is in learning.",
+     "summary": "Bullets and a learning-curve plot comparing a failing SAC agent with a new agent trained on its buffer.",
+     "devices": [
+      "assertion_title",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "insight",
+     "headline": "Periodically re-initialize the last layers of the agent's network while preserving the replay buffer.",
+     "summary": "A title question 'Have you tried resetting it?' over a callout box stating the reset idea.",
+     "devices": [
+      "question_slide",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "motivating_evidence",
+     "headline": "Resets consistently improve performance on DMC and Atari 100k.",
+     "summary": "A compact table of SAC with and without resets and an IQM interval plot of SPR with resets versus prior methods.",
+     "devices": [
+      "assertion_title",
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "insight",
+     "headline": "Agents with resets should be updated more per environment interaction, that is, run at a higher replay ratio.",
+     "summary": "Bullets defining replay ratio with a code snippet showing the update loop.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "results",
+     "headline": "With resets, SAC keeps improving as the replay ratio grows while plain SAC degrades.",
+     "summary": "Bullets and a plot of IQM versus replay ratio for SAC and SR-SAC.",
+     "devices": [
+      "assertion_title",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "SAC resets the whole network every 2M updates, while SPR resets the last layer and soft-resets the others with shrink-and-perturb.",
+     "summary": "Reset details for both agents with the shrink-and-perturb formula and a plot of SR-SPR versus SPR across replay ratios.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "results",
+     "headline": "Applying resets to standard agents gives model-free state of the art without model-based planning and with a few lines of code.",
+     "summary": "Learning curves against REDQ and other baselines plus IQM, median and mean intervals for SPR, IRIS and SR-SPR.",
+     "devices": []
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "ablation",
+     "headline": "Scaled-by-resets agents are robust to the choice of reset interval.",
+     "summary": "Plots of performance versus reset interval for SAC and SPR at several replay ratios.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "analysis",
+     "headline": "Scaled-by-resets algorithms allow trading off sample efficiency against compute efficiency.",
+     "summary": "A heat map of performance over data budget and computational budget.",
+     "devices": []
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "analysis",
+     "headline": "After a reset the data is effectively offline, so high replay ratio approaches offline RL, but online self-correction remains crucial.",
+     "summary": "Learning curves of SR-SAC versus offline streaming and iterated offline variants.",
+     "devices": []
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "closing",
+     "headline": "Come to the poster.",
+     "summary": "A poster-invitation box over a collage of the paper's plots.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12666",
+   "contribution": "method",
+   "archetype": "question_driven",
+   "hook": "Time-series anomaly detection has many methods, scarce labels and no single best method.",
+   "takeaway": "Several imperfect unsupervised surrogate metrics, combined by robust rank aggregation that discounts influential bad rankings, select anomaly detection models about as well as supervised selection on labeled data.",
+   "topics": [
+    "time series",
+    "anomaly detection",
+    "model selection",
+    "rank aggregation"
+   ],
+   "n_slides": 14,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Unsupervised model selection for time-series anomaly detection.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "Many anomaly detectors exist, labels are hard to obtain and no single method is universally best.",
+     "summary": "Bullets are added one by one: important problem, many methods, costly labels, no universally best method and dataset-dependent optimum.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "question",
+     "headline": "Given an unlabeled dataset and candidate models, how can we select the most accurate model without anomaly labels?",
+     "summary": "A full-slide question with the key phrase coloured.",
+     "devices": [
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 11,
+     "role": "insight",
+     "headline": "Unsupervised model selection reduces to finding surrogate metrics, computable without labels, that correlate with adjusted best F1.",
+     "summary": "A short build reframes the problem as finding unsupervised metrics and announces three classes of surrogate metrics.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 15,
+     "role": "method",
+     "headline": "Prediction error selects models by forecasting or reconstruction error, but not all models predict and the series may contain anomalies.",
+     "summary": "Definition, intuition in a box, and two caveat bullets built up.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 19,
+     "role": "method",
+     "headline": "Synthetic anomaly injection scores models on injected anomalies used as pseudo-labels, though real anomalies may differ.",
+     "summary": "Definition, intuition box, example injected anomaly types (spikes, contextual, flip, speedup) and caveat bullets.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 23,
+     "role": "method",
+     "headline": "Model centrality picks the model most similar to the others, but bad models can cluster.",
+     "summary": "Definition, intuition box and a caveat bullet.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 25,
+     "role": "gap",
+     "headline": "Each surrogate metric is imperfect and only partly predictive, raising the question of how to combine them.",
+     "summary": "A statement that every metric is imperfect to a varying extent, followed by the question of combining multiple imperfect metrics.",
+     "devices": [
+      "keyword_color",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 30,
+     "role": "method",
+     "headline": "Model selection is cast as rank aggregation, solved approximately by Borda ranking of the per-metric permutations.",
+     "summary": "Bullets build the rank-aggregation formulation (items, permutations, Kemeny-Young) and the Kendall tau objective.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 34,
+     "role": "method",
+     "headline": "Empirical influence identifies bad rankings without labels, so aggregation can drop them.",
+     "summary": "Asks how to know which metrics are good without labels and defines empirical influence with the claim that bad rankings have high positive influence.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 35,
+     "role": "setup",
+     "headline": "Evaluation uses the UCR anomaly archive split into nine datasets and the Server Machine Dataset with five detection models.",
+     "summary": "Dataset bullets and a table of models, areas, learning types and method families.",
+     "devices": [
+      "assertion_title",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 40,
+     "role": "setup",
+     "headline": "Robust Borda variants and minimum-influence selection are compared with supervised selection and an oracle.",
+     "summary": "Bullets list the compared selection strategies one at a time.",
+     "devices": [
+      "progressive_build",
+      "assertion_title",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 41,
+     "page_end": 44,
+     "role": "results",
+     "headline": "The proposed selection methods perform on par with supervised selection on labeled data, with synthetic injection the best surrogate class.",
+     "summary": "Finding bullets are added under an assertion title: no single best surrogate, injection outperforms others, minimum influence matches supervised selection, prior knowledge helps.",
+     "devices": [
+      "assertion_title",
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 45,
+     "page_end": 45,
+     "role": "recap",
+     "headline": "Most anomaly detectors need no labels to train, so labels should not be needed to select them either.",
+     "summary": "A closing statement with the full pipeline figure and 'Thank you'.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12669",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "archetype_secondary": "problem_gap_fix",
+   "hook": "A robot arm among obstacles introduces motion planning and its two requirements, safety and efficiency.",
+   "takeaway": "Learning the arrival-time field by physics-informed training on a factorized Eikonal equation gives fast neural motion planning without expert demonstration data.",
+   "topics": [
+    "robot motion planning",
+    "physics-informed neural networks",
+    "eikonal equation",
+    "neural fields"
+   ],
+   "n_slides": 20,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "NTFields: Neural Time Fields for physics-informed robot motion planning.",
+     "summary": "Title slide with authors and lab logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Motion planning must find safe and efficient paths from start to goal.",
+     "summary": "An image of a robot arm among obstacles labelled with safety and efficiency.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Prior planners range from sampling- and grid-based methods to neural planners learned from expert paths.",
+     "summary": "Related-work images of RRT, FMM, MPNet and IEF added in two clicks.",
+     "devices": []
+    },
+    {
+     "page_start": 5,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "Neural motion planners are faster but need expert data, which is a bottleneck.",
+     "summary": "A timeline from sampling and search to learning from experts with a bottleneck banner, then NTFields placed as the next point on the timeline.",
+     "devices": [
+      "field_map",
+      "takeaway_line",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 10,
+     "role": "insight",
+     "headline": "The fast marching method solves the Eikonal equation, and physics-informed networks can solve such PDEs without ground-truth solutions.",
+     "summary": "Two observations built up: the Eikonal equation whose solution gives shortest arrival time, and PINNs such as EikoNet that solve it.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "contributions",
+     "headline": "NTFields contributes a new Eikonal formulation, a fitting neural architecture, physics-informed training and bidirectional planning.",
+     "summary": "A bullet list previewing the four method parts.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 14,
+     "role": "method",
+     "headline": "The Eikonal equation for start and goal, with a speed model that is low near obstacles, defines arrival time for planning.",
+     "summary": "After a title-only page, the two-point Eikonal equation and a clipped-distance speed model are shown with a box-environment arrival-time plot.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 17,
+     "role": "method",
+     "headline": "A factorized time field bounded between zero and one respects symmetry and boundary properties and is easy for a network to predict.",
+     "summary": "After a title-only page, the time field's properties are listed and the factorized Eikonal equation is introduced with its field plot.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "method",
+     "headline": "A symmetric architecture combines configuration-space and workspace encoders to predict the time field.",
+     "summary": "Architecture diagram with C-space encoder, 3D workspace encoder, symmetric max operator and time field generator.",
+     "devices": []
+    },
+    {
+     "page_start": 19,
+     "page_end": 21,
+     "role": "method",
+     "headline": "Training samples start-goal pairs with speeds from obstacle distance and minimizes a loss between predicted and sampled speed.",
+     "summary": "Training data generation, the speed-based loss over the architecture diagram, and the training pipeline equations.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "method",
+     "headline": "Gradients of the time field from both ends give a bidirectional path.",
+     "summary": "The architecture diagram with a highlighted inset of the bidirectional planned path.",
+     "devices": [
+      "recurring_motif",
+      "zoom_inset"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "qualitative",
+     "headline": "NTFields reproduces FMM-like speed fields where EikoNet fails in box and bunny environments.",
+     "summary": "A grid of speed fields for FMM, NTFields and EikoNet in two environments.",
+     "devices": [
+      "qualitative_grid"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "results",
+     "headline": "In Gibson scenes NTFields plans in about 0.06 s with high success, faster than classical planners.",
+     "summary": "A Gibson scene image and a pasted table of time, length, safe margin and success rate.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 27,
+     "role": "demo",
+     "headline": "NTFields plans paths for a robot manipulator.",
+     "summary": "A manipulator scene with a video clip of the arm executing a planned path.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "recap",
+     "headline": "NTFields is a physics-informed neural planner without expert data, with low computation time, extendable to high-DOF settings.",
+     "summary": "Conclusion bullets with a future-work section on real robots and dynamic environments.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 30,
+     "role": "closing",
+     "headline": "Code repository and poster pointer.",
+     "summary": "QR code to the GitHub repository and a thank-you slide with the poster number.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 31,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12677",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "A schematic of an object detector split into backbone and detection heads.",
+   "takeaway": "Contrastive pretraining between the many object proposals of a transformer detector, with localization-aware positives and a pretrained backbone, improves detection when labeled data is limited.",
+   "topics": [
+    "object detection",
+    "self-supervised pretraining",
+    "contrastive learning",
+    "transformers"
+   ],
+   "n_slides": 18,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Proposal-Contrastive Pretraining for object detection from fewer data.",
+     "summary": "Title slide with authors and institution logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Object detectors consist of a backbone and detection heads that predict class and box for each object.",
+     "summary": "Detector schematic with input and output images and two bullets.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Existing overall pretraining is either costly or creates a feature discrepancy, whereas ours is consistent and less costly.",
+     "summary": "Three pretraining schemes are drawn side by side with check and cross marks, the middle one being our approach.",
+     "devices": [
+      "side_by_side",
+      "field_map"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "insight",
+     "headline": "Transformer detectors generate many more proposals than objects, so contrastive learning can be done between proposals.",
+     "summary": "A transformer-detector diagram emits N proposals, then arrows between proposals and a contribution box are added.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "method",
+     "headline": "Proposals from a teacher on a weak view are matched with predictions from a student on a strong view.",
+     "summary": "The teacher-student pipeline is built on one diagram with EMA and stop-gradient.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "method",
+     "headline": "Proposals and predictions are matched by an optimal permutation under a cost of feature similarity, L1 box distance and GIoU.",
+     "summary": "The matching equation with labelled terms and icons for the three cost components.",
+     "devices": [
+      "equation_annotation",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "Treating all other proposals as negatives wrongly pushes apart proposals of the same object.",
+     "summary": "Strong and weak views with proposal crops and arrows, a cross mark on close proposals considered negatives.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "method",
+     "headline": "Localization-aware contrastive loss treats overlapping proposals as positives.",
+     "summary": "The same layout with overlapping proposals grouped as positives and a check mark.",
+     "devices": [
+      "annotated_image",
+      "before_after"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 13,
+     "role": "method",
+     "headline": "The soft contrastive estimation loss combines relations between proposals with the contrastive aspect between predictions and proposals.",
+     "summary": "The SCE loss terms are shown with coloured annotations.",
+     "devices": [
+      "equation_annotation",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 15,
+     "role": "method",
+     "headline": "The localized SCE loss uses an IoU-thresholded similarity distribution as target.",
+     "summary": "Localization-aware similarity distribution and the LocSCE loss with annotated effective batch size.",
+     "devices": [
+      "equation_annotation",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "method",
+     "headline": "A localization task matching student predictions to selective-search boxes prevents collapse.",
+     "summary": "Pipeline diagram extended with selective search boxes and box matching.",
+     "devices": [
+      "diagram_morph"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "overview",
+     "headline": "ProSeCo pretrains with both the contrastive and the localization tasks.",
+     "summary": "The full pretraining diagram reassembled with both losses.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "results",
+     "headline": "Pretrained on ImageNet and fine-tuned on Mini-COCO, ProSeCo outperforms other pretraining methods at every data fraction.",
+     "summary": "A table of pretraining methods and detectors over 1%, 5% and 10% of Mini-COCO with our row in bold.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "results",
+     "headline": "ProSeCo improves over the state of the art on all other datasets considered with various amounts of labeled data.",
+     "summary": "A results table on FSOD, PASCAL VOC and Mini-VOC with a check-marked verdict.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "ablation",
+     "headline": "Dataset diversity, feature consistency and proposal location information each matter for pretraining.",
+     "summary": "Two ablation tables on pretraining data/backbone and on the loss and IoU threshold, with three check-marked findings.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "recap",
+     "headline": "ProSeCo leverages many object proposals for contrastive pretraining and improves detection with limited labeled data.",
+     "summary": "A take-home message slide with four check-marked points.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "closing",
+     "headline": "Thanks and invitation for questions.",
+     "summary": "Thank-you slide with citation and logos.",
+     "devices": []
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR logo frame.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

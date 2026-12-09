@@ -1,0 +1,1494 @@
+{
+ "decks": [
+  {
+   "talk_id": "iccv2025-oral-2920",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Opens with an Introduction slide on disparity estimation and depth computation from stereo geometry.",
+   "takeaway": "Fusing unbiased monocular priors from a depth foundation model via local binary ordering maps and a global scale-shift registration makes stereo matching generalise zero-shot to ill-posed regions.",
+   "topics": [
+    "stereo matching",
+    "monocular depth",
+    "zero-shot generalization",
+    "foundation models",
+    "3d vision"
+   ],
+   "n_slides": 30,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents a method for fusing monocular priors into generalized stereo matching.",
+     "summary": "Title slide with authors, affiliations and a faded collage of disparity maps.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Stereo matching estimates disparity between two views, from which depth is computed.",
+     "summary": "Introduction slide with two geometry diagrams for disparity estimation and depth computation.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "The matching formulation makes stereo matching naturally fail on ill-posed regions such as occlusions and non-Lambertian surfaces.",
+     "summary": "A grid of failure maps on challenging scenes, then six photos labelled lack of matching, ambiguous matching and fooled matching (occlusion, texture-less, glass).",
+     "devices": [
+      "failure_gallery",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Monocular priors used by prior stereo methods are biased because they are learned from limited data.",
+     "summary": "Five prior-work architecture figures (domain-invariant, edge, context features, receptive field, frequency) pasted with citations.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "context",
+     "headline": "Large depth foundation models such as DepthAnything and Marigold provide unbiased monocular priors.",
+     "summary": "Pasted figures and sample outputs of DepthAnything and Marigold.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "insight",
+     "headline": "Fusing unbiased monocular priors from a foundation model into stereo matching can make it generalise.",
+     "summary": "Schematic: foundation-model depth maps feed into a stereo matching network that outputs disparity.",
+     "devices": []
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "gap",
+     "headline": "Fusion is nontrivial because affine-invariant relative monocular depth does not match absolute depth from disparity.",
+     "summary": "Cartoon of runners illustrating scale ambiguity, then a relative-to-absolute depth alignment arrow is added.",
+     "devices": [
+      "progressive_build",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "gap",
+     "headline": "Aligning during iterative disparity updates is hard: over-confidence leads to local optima and early noisy disparities misguide fusion.",
+     "summary": "Error maps across iterations t=1..10 with red boxes, plus a second bullet added on noisy early iterations.",
+     "devices": [
+      "progressive_build",
+      "small_multiples",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 13,
+     "role": "contributions",
+     "headline": "The paper contributes a local binary ordering map and casts registration as a noisy linear regression of scale and shift.",
+     "summary": "Two contribution bullets built up, each with a small diagram (ordering map between monocular depth and disparity; scale/shift registration).",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "overview",
+     "headline": "The model combines a stereo feature encoder, a DepthAnything-based monocular encoder, iterative local fusion and a final global fusion.",
+     "summary": "Full pipeline diagram of the model.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 16,
+     "role": "method",
+     "headline": "Shared feature encoders build the cost volume while a monocular encoder extracts depth and context features.",
+     "summary": "The pipeline diagram stays fixed while everything except the feature encoder, then the monocular encoder, is greyed out.",
+     "devices": [
+      "spotlight_dim",
+      "moving_highlight"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 19,
+     "role": "method",
+     "headline": "Iterative local fusion encodes monocular and binocular local binary ordering maps to guide updates.",
+     "summary": "Pipeline with the local fusion blocks highlighted, then the fusion module with the ordering-map formula, then an added numerical example of the LBP-like encoding.",
+     "devices": [
+      "spotlight_dim",
+      "progressive_build",
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 21,
+     "role": "method",
+     "headline": "The guidance reweights the GRU disparity update so that the update scale grows over iterations.",
+     "summary": "Local fusion diagram extended with cost volume and multi-level GRU, then the reweighted update equation is added.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 25,
+     "role": "method",
+     "headline": "Global fusion regresses a scale and shift to register monocular depth and blends it with disparity by a learned confidence.",
+     "summary": "Pipeline with global fusion highlighted, the global fusion module with registration equations, example scale/shift maps with error maps, then the confidence-based blending equation.",
+     "devices": [
+      "spotlight_dim",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "results",
+     "headline": "The method achieves the lowest errors in zero-shot generalisation on non-Lambertian surfaces (Booster).",
+     "summary": "Comparison table with the 'Ours' row boxed in red.",
+     "devices": [
+      "table_highlight",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "qualitative",
+     "headline": "Disparity and error maps show fewer errors than RAFT-Stereo, IGEV and other baselines on non-Lambertian surfaces.",
+     "summary": "Grid of disparity and error maps per method with the 'Ours' row boxed.",
+     "devices": [
+      "qualitative_grid"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "results",
+     "headline": "The method also leads zero-shot generalisation on general scenes (KITTI, Middlebury, ETH3D).",
+     "summary": "Large comparison table with the 'Ours' row boxed.",
+     "devices": [
+      "table_highlight",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "qualitative",
+     "headline": "Predictions on in-the-wild images remain plausible.",
+     "summary": "A grid of many in-the-wild images and predicted disparity maps.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "ablation",
+     "headline": "Each module contributes under zero-shot testing, and the fusion works with different monocular depth models.",
+     "summary": "Two pasted tables: incremental module ablation and comparison of monocular depth estimators as priors.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 31,
+     "role": "results",
+     "headline": "Performance improves as more training data from the TranScene dataset is added.",
+     "summary": "Table comparing errors with and without TranScene data across classes.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 33,
+     "role": "limitations",
+     "headline": "In transparent scenes both the transparent surface and the scene behind it matter, which a single disparity cannot capture.",
+     "summary": "Transparent-scene inputs with GT and prediction, then a cartoon robot task of retrieving an apple behind a glass door with three cases.",
+     "devices": [
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 34,
+     "role": "limitations",
+     "headline": "Black screens and dark tunnels remain hard and may need video or segmentation information.",
+     "summary": "Dark-scene input pairs with GT and predictions.",
+     "devices": []
+    },
+    {
+     "page_start": 35,
+     "page_end": 35,
+     "role": "closing",
+     "headline": "Thanks for your attention.",
+     "summary": "Thank-you slide with three QR codes.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iccv2025-oral-2921",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Shows SDXL, FLUX and Nano Banana failing to place a branch in front of a cat and a dog as prompted.",
+   "takeaway": "Replacing cross-attention aggregation with a latent version of volume rendering gives training-free control of object occlusion and effect opacity in text-to-image models.",
+   "topics": [
+    "image generation",
+    "diffusion",
+    "controllable generation",
+    "occlusion",
+    "volume rendering"
+   ],
+   "n_slides": 18,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "LaRender offers training-free occlusion control in image generation via latent rendering.",
+     "summary": "Title slide with authors, photos, venue note (oral and award candidate) and speaker affiliation.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Text-to-image models fail to follow occlusion relations given in the prompt.",
+     "summary": "Outputs of SDXL, FLUX and Nano Banana for a prompt with a branch occluding a cat and a dog, with the intended occlusion graph, then Nano Banana outputs for two different orderings.",
+     "devices": [
+      "failure_gallery",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "contributions",
+     "headline": "LaRender controls precise, complex, unusual and formal occlusion and the opacity of effects.",
+     "summary": "Gallery of occlusion graphs paired with generated images across five capability categories.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "The popular route of data curation, control-signal design and fine-tuning would work but is costly.",
+     "summary": "Three-icon pipeline with a note that the cost is high.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "context",
+     "headline": "Visual occlusion is described by discretized volume rendering of colours along a ray.",
+     "summary": "3D diagram of objects along a camera ray with the volume rendering formula, ending with the question of high-dimensional representations.",
+     "devices": [
+      "question_slide",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 9,
+     "role": "method",
+     "headline": "Volume rendering can be applied to 2D latent representations with object occupancy masks and an orthographic camera.",
+     "summary": "The same 3D diagram is redrawn step by step: colours replaced by latent features, then 2D cross sections with masks, then an orthographic camera removing distances; the equation is modified on each slide.",
+     "devices": [
+      "diagram_morph",
+      "recurring_motif",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "overview",
+     "headline": "LaRender replaces each cross-attention layer's aggregation with latent rendering ordered by an occlusion graph with boxes.",
+     "summary": "Full framework diagram: prompt, topological sorting, per-object attention maps, bbox masks and accumulated transmittance inside a pretrained diffusion model.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "qualitative",
+     "headline": "LaRender follows specified occlusions where text-controlled and layout-controlled baselines do not.",
+     "summary": "Rows of outputs from SDXL, FLUX, MIGC, 3DIS and LaRender for prompts with occlusion graphs.",
+     "devices": [
+      "qualitative_grid"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "qualitative",
+     "headline": "With a similar layout, LaRender produces different occlusion orders on demand.",
+     "summary": "Image pairs with the same objects in swapped occlusion orders.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "limitations",
+     "headline": "Failure cases include inaccurate position, wrong occlusion, lost concepts and mixed concepts.",
+     "summary": "Labelled failure images for several prompts.",
+     "devices": [
+      "failure_gallery"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 17,
+     "role": "extension",
+     "headline": "The density parameter also gives semantic control over the opacity of effects such as fog, reflection or rain.",
+     "summary": "Images with sliders for reflection, fog, long-exposure and rain opacity.",
+     "devices": [
+      "before_after"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "recap",
+     "headline": "LaRender provides training-free control over object occlusions and effect opacity in image generation.",
+     "summary": "Q&A slide with a one-sentence summary, example images and a QR code to the project page.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iccv2025-oral-2928",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "archetype_secondary": "question_driven",
+   "hook": "Starts with background: robot data is slow and sparse to collect while video data is abundant.",
+   "takeaway": "Latent motion tokens learned from videos let a GPT-style model pre-train on video and transfer motion priors to robot control.",
+   "topics": [
+    "robot manipulation",
+    "video pretraining",
+    "latent actions",
+    "autoregressive models",
+    "imitation learning"
+   ],
+   "n_slides": 24,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Moto uses latent motion tokens as a bridging language for learning robot manipulation from videos.",
+     "summary": "Title slide with authors, affiliations and a QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "gap",
+     "headline": "Robot data collection is slow and sparse, with varying action spaces across embodiments.",
+     "summary": "Background bullet with a teleoperation photo and a pasted figure of heterogeneous action spaces.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Video data is more diverse and scalable and contains rich motion knowledge.",
+     "summary": "Background bullet with sample collages from Open-X-Embodiment, Something-Something-V2 and Galaxea.",
+     "devices": []
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "question",
+     "headline": "Can generative pre-training on abundant video, as with LLMs on text, enhance robot learning?",
+     "summary": "Three motivation bullets ending in a red italic research question.",
+     "devices": [
+      "question_slide",
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "The key challenge is finding a representation for autoregressive pre-training that benefits manipulation.",
+     "summary": "One bullet with a strip of video frames.",
+     "devices": []
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "insight",
+     "headline": "Robot learning should emphasise hardware-independent motion knowledge, captured as latent motion between frames.",
+     "summary": "Bullet with red keywords and a frame strip with arrows labelled latent motion.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "context",
+     "headline": "Genie learned latent actions from unlabelled Internet videos.",
+     "summary": "Prior-work slide with game frames and latent action sequences.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "overview",
+     "headline": "Moto tokenises motion from videos, pre-trains Moto-GPT on next-token prediction and then acts, improving success rates.",
+     "summary": "Overview figure of tokenizer, Moto-GPT and robot, with bar charts on SIMPLER and CALVIN.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "overview",
+     "headline": "Moto is trained in three stages: tokenizer, autoregressive pre-training and co-fine-tuning.",
+     "summary": "Three-stage training figure.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "The latent motion tokenizer turns two consecutive frames into discrete tokens by reconstructing the second frame.",
+     "summary": "Tokenizer architecture (ViT encoder, M-Former, VQ codebook, decoder) with explanatory bullets.",
+     "devices": []
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "method",
+     "headline": "Moto-GPT is pre-trained to autoregressively predict latent motion tokens conditioned on text and the initial frame.",
+     "summary": "Pre-training diagram.",
+     "devices": []
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "method",
+     "headline": "Co-fine-tuning adds action query tokens and an action head to map learned motion priors to robot actions.",
+     "summary": "Pre-training and co-fine-tuning diagrams side by side.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "question",
+     "headline": "Experiments ask whether tokens are interpretable, whether Moto-GPT learns motion priors, and whether priors transfer to robot policies.",
+     "summary": "Three numbered questions above three thumbnails of the corresponding stages.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 15,
+     "role": "analysis",
+     "headline": "Latent motion tokens form an interpretable motion language that can drive and imitate video motion.",
+     "summary": "Frames generated from the same initial frame with different token sequences (forward, backward, left...), then video imitation by transferring tokens to a new initial frame.",
+     "devices": [
+      "section_tag",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 17,
+     "role": "analysis",
+     "headline": "Pre-trained Moto-GPT predicts plausible trajectories and its likelihoods separate successful, failed and random trajectories.",
+     "summary": "Generated trajectories for two instructions, then a log-likelihood plot over sequence steps for three trajectory types.",
+     "devices": [
+      "section_tag",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "results",
+     "headline": "Moto-GPT with a 98M backbone is competitive with RT-2-X and OpenVLA on SIMPLER.",
+     "summary": "Bullet with example scenes and a results table.",
+     "devices": [
+      "section_tag",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "results",
+     "headline": "Moto-GPT generalises zero-shot to the unseen CALVIN environment.",
+     "summary": "CALVIN ABC to D setup illustration with a results table.",
+     "devices": [
+      "section_tag",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "results",
+     "headline": "Motion priors improve real-world task success rates.",
+     "summary": "Bar chart of real-robot success with and without motion tokens and three task photos.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "results",
+     "headline": "Adding human videos to pre-training further improves performance.",
+     "summary": "Generated frames per motion token sequence from human videos and a bar chart showing gains.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "recap",
+     "headline": "Moto bridges video pre-training and robot control by learning hardware-independent motion priors.",
+     "summary": "Two summary bullets with the overview figure.",
+     "devices": []
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "outlook",
+     "headline": "Future directions include in-the-wild human videos, more embodiments, a better tokenizer and in-context learning.",
+     "summary": "Bulleted future work list.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "closing",
+     "headline": "See the project page for more details.",
+     "summary": "QR code to the project page.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iccv2025-oral-2932",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Opens by defining feature-attribution explanations for image classifiers.",
+   "takeaway": "Promoting completeness softly and locally over many masked sub-regions yields more faithful black-box attribution maps.",
+   "topics": [
+    "explainable ai",
+    "feature attribution",
+    "image classification",
+    "interpretability"
+   ],
+   "n_slides": 24,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Soft Local Completeness rethinks completeness in XAI.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Feature attribution explains a classifier's prediction by highlighting the input features responsible for it.",
+     "summary": "Task definition bullets with example attribution maps for single and multiple classes.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Global completeness can be imposed superficially by normalisation, so it should be rethought as a local, flexible measure.",
+     "summary": "Bullets defining model response and completeness, ending in a bold reframing statement.",
+     "devices": [
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "method",
+     "headline": "SLOC minimises a completeness gap across many sub-maps defined by random masks.",
+     "summary": "Definitions of mask, masked image, sub-map and local completeness with image examples, then the completeness-gap definition and black-box property.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "example",
+     "headline": "On a toy owl image with four masks, enforcing local completeness forces the central stripe to carry the full response.",
+     "summary": "Owl image with four masked variants and the resulting attribution map, with a long explanatory text.",
+     "devices": [
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "The SLOC loss combines the completeness-gap loss with TV and L1 regularisation, optimised by gradient descent.",
+     "summary": "Loss equations.",
+     "devices": []
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "overview",
+     "headline": "SLOC generates masks and responses with one forward pass, then optimises the attribution against them.",
+     "summary": "Numbered method diagram with step-by-step text for the two phases.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "analysis",
+     "headline": "Faithful explanations emerge after a few hundred gradient updates.",
+     "summary": "Pasted figure of attribution maps across training steps with its caption.",
+     "devices": [
+      "paper_figure_paste",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "setup",
+     "headline": "Evaluation uses four classifiers, four datasets and faithfulness, FunnyBirds and segmentation protocols.",
+     "summary": "Bulleted list of models, datasets and metrics.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "results",
+     "headline": "SLOC variants reach the best deletion/insertion trade-off on DenseNet201 and ViT-S.",
+     "summary": "Two DEL/INS scatter plots with methods labelled and a grid of qualitative attribution maps.",
+     "devices": [
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "closing",
+     "headline": "Thank you; see the poster session.",
+     "summary": "Thank-you slide with GitHub QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 24,
+     "role": "backup",
+     "headline": "Additional slides give mask-generation details, full result tables, FunnyBirds, segmentation, ablations and aggregation studies.",
+     "summary": "Section divider followed by pasted tables and figures from the paper.",
+     "devices": [
+      "paper_table_paste",
+      "paper_figure_paste"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iccv2025-oral-2934",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "archetype_secondary": "diagnosis_then_fix",
+   "hook": "Opens by contrasting heavily explored structured degradations with rarely explored unstructured ones.",
+   "takeaway": "Optimising the input noise of a frozen pre-trained diffusion model, with self-supervised early stopping, restores images under unknown degradations without training.",
+   "topics": [
+    "image restoration",
+    "diffusion",
+    "image priors",
+    "blind restoration"
+   ],
+   "n_slides": 22,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents Diffusion Image Prior.",
+     "summary": "Title slide with authors and affiliation.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Structured degradations with known operators are heavily explored, unstructured ones with unknown operators rarely.",
+     "summary": "Two columns contrasting degradation types with example faces, labelled heavily vs rarely explored.",
+     "devices": [
+      "parallel_columns",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Supervised methods need hard-to-collect data or fail to generalise, and unsupervised ones need a known operator.",
+     "summary": "Two columns of method families with drawbacks in red and advantages in green.",
+     "devices": [
+      "parallel_columns",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "contributions",
+     "headline": "The proposed method assumes no degradation model, is unsupervised and training-free, and is more faithful to the input.",
+     "summary": "Numbered list of properties next to input, ours and ground-truth faces.",
+     "devices": []
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Deep Image Prior fits an untrained CNN from fixed noise to the degraded image.",
+     "summary": "Pasted illustration of DIP optimisation.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "An untrained CNN is too weak a prior, which raises the question of using a stronger one.",
+     "summary": "DIP objective followed by two bullets on its weakness.",
+     "devices": [
+      "question_slide",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "DIIP optimises the input noise of a pre-trained diffusion model to reproduce the degraded image.",
+     "summary": "Proposed objective, algorithm box and a chain diagram for fast computation.",
+     "devices": []
+    },
+    {
+     "page_start": 8,
+     "page_end": 10,
+     "role": "motivating_evidence",
+     "headline": "Unlike DIP, optimising the diffusion latent first passes through a clean reconstruction of noisy or blurry inputs.",
+     "summary": "Empirical study setup on synthetic noise and blur, then DIP vs DIIP side by side for noise and for blur.",
+     "devices": [
+      "side_by_side",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "motivating_evidence",
+     "headline": "The optimisation shows a sharp regime then a degraded regime and resists noise more than blur.",
+     "summary": "Two numbered findings with a sequence of reconstructions over iterations marking the two regimes.",
+     "devices": [
+      "small_multiples",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 13,
+     "role": "method",
+     "headline": "For noise-like degradations, optimisation stops when the normalised loss slope drops below a threshold.",
+     "summary": "Question of when to stop, then PSNR and loss-slope curves at different noise levels with the stopping rule.",
+     "devices": [
+      "question_slide",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "method",
+     "headline": "For detail-removing degradations, optimisation stops when the variance of the Laplacian starts to fall.",
+     "summary": "Laplacian variance curves with the stopping rule.",
+     "devices": [
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "overview",
+     "headline": "DIIP iteratively updates the initial noise through a frozen diffusion model under an MSE loss to produce the output.",
+     "summary": "Pipeline diagram unrolled over iterations.",
+     "devices": []
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "setup",
+     "headline": "Experiments cover unstructured and structured degradations.",
+     "summary": "Bulleted list of degradation tasks.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 18,
+     "role": "qualitative",
+     "headline": "DIIP outputs are closer to ground truth than DIP, DreamClean and other baselines.",
+     "summary": "Rows of inputs, baselines, ours and ground truth for unstructured then structured degradations.",
+     "devices": [
+      "qualitative_grid"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "results",
+     "headline": "DIIP gives the best scores on unstructured degradations and competitive scores on structured ones.",
+     "summary": "Two pasted tables.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "limitations",
+     "headline": "Stopping criteria are not optimal and outputs can be over-smoothed for blurry inputs.",
+     "summary": "Bullets with a failure case.",
+     "devices": [
+      "failure_gallery"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "recap",
+     "headline": "A frozen diffusion model acts as an implicit prior for training-free blind restoration.",
+     "summary": "Three summary bullets.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "closing",
+     "headline": "The title slide returns with a QR code.",
+     "summary": "Repeated title slide with a QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iccv2025-oral-2938",
+   "contribution": "method",
+   "archetype": "diagnosis_then_fix",
+   "hook": "Opens by defining open-vocabulary semantic segmentation.",
+   "takeaway": "Restricting CLIP patch correlations to within-class regions using SAM masks and DINO features removes inter-class correlations and improves training-free open-vocabulary segmentation.",
+   "topics": [
+    "open-vocabulary segmentation",
+    "clip",
+    "vision-language models",
+    "training-free"
+   ],
+   "n_slides": 19,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "CorrCLIP reconstructs patch correlations in CLIP for open-vocabulary semantic segmentation.",
+     "summary": "Title slide with authors and QR codes.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Open-vocabulary segmentation segments arbitrary categories using vision-language models.",
+     "summary": "Bullets with a text-and-image-to-segmentation-map diagram.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "CLIP is trained for global image-text semantics, so its patch-text maps are noisy.",
+     "summary": "Bullets on CLIP with an image and a noisy patch similarity map.",
+     "devices": []
+    },
+    {
+     "page_start": 4,
+     "page_end": 6,
+     "role": "context",
+     "headline": "Prior work modifies final-layer attention to query-query or foundation-model features, leaving open which patch correlations matter.",
+     "summary": "Bullets added one per click with improving similarity maps, ending in the question of what patch correlations are needed.",
+     "devices": [
+      "progressive_build",
+      "before_after"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "motivating_evidence",
+     "headline": "Segmentation degrades as inter-class correlations grow, while intra-class correlations help.",
+     "summary": "Ticks and crosses for intra- and inter-class correlations above a bar chart of mIoU under varying correlation proportions.",
+     "devices": [
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "overview",
+     "headline": "CorrCLIP reconstructs the attention matrix with SAM-derived masks and DINO similarity before CLIP classification.",
+     "summary": "Full pipeline diagram.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 10,
+     "role": "analysis",
+     "headline": "Correlation reconstruction reduces inter-class correlations and raises mIoU compared with CLIP variants.",
+     "summary": "Image with the reconstructed correlation map, then a bar chart of mIoU and inter-class proportion across methods.",
+     "devices": []
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "method",
+     "headline": "Feature refinement combines masked class tokens with lower-layer spatial features.",
+     "summary": "Two branch diagram.",
+     "devices": []
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "method",
+     "headline": "Map correction assigns each mask the most frequent category inside it.",
+     "summary": "Before and after segmentation maps with boxed corrections.",
+     "devices": [
+      "before_after",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "ablation",
+     "headline": "Each component adds mIoU over the baseline.",
+     "summary": "Horizontal bar chart of incremental components on three datasets.",
+     "devices": []
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "results",
+     "headline": "CorrCLIP beats the previous state of the art on eight standard benchmarks.",
+     "summary": "Benchmark list and radar chart.",
+     "devices": []
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "qualitative",
+     "headline": "CorrCLIP segmentations are closer to ground truth than Trident's.",
+     "summary": "Rows of image, Trident, CorrCLIP and ground truth.",
+     "devices": [
+      "qualitative_grid"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "setup",
+     "headline": "Out-of-distribution benchmarks contain niche, specific categories.",
+     "summary": "Sample images from FoodSeg103, CUB-200, ATLANTIS and SUIM.",
+     "devices": []
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "results",
+     "headline": "CorrCLIP leads on out-of-distribution benchmarks.",
+     "summary": "Line chart across four OOD datasets with thumbnails.",
+     "devices": []
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "qualitative",
+     "headline": "CorrCLIP segments diverse domains, vast and fine-grained categories.",
+     "summary": "Labelled segmentation examples in three groups.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "extension",
+     "headline": "CorrCLIP also works with prompts in other languages.",
+     "summary": "Segmentations with English, Chinese, Spanish and French labels.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "recap",
+     "headline": "CorrCLIP is an effective training-free OVS method built on removing inter-class correlations.",
+     "summary": "Summary bullets.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "closing",
+     "headline": "Thank you.",
+     "summary": "Thank-you slide with QR codes.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12525",
+   "contribution": "method",
+   "archetype": "diagnosis_then_fix",
+   "hook": "States that RL tasks have an inherent hierarchical, tree-like structure.",
+   "takeaway": "Modelling RL latent representations in hyperbolic space, stabilised by spectral regularisation, improves generalisation and sample efficiency.",
+   "topics": [
+    "reinforcement learning",
+    "hyperbolic geometry",
+    "representation learning",
+    "generalization"
+   ],
+   "n_slides": 12,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk introduces hyperbolic deep reinforcement learning.",
+     "summary": "Title slide with authors, photos and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "MDP state evolution is naturally tree-like and hierarchical features are the ones significant for control.",
+     "summary": "Bullets with a tree of Breakout states.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "insight",
+     "headline": "Hyperbolic space embeds hierarchies with low distortion, so effective RL representations should be hyperbolic-like.",
+     "summary": "Bullets on hyperbolic space with a Poincare disk illustration, ending in a stated hypothesis.",
+     "devices": []
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "motivating_evidence",
+     "headline": "In a standard PPO agent, delta-hyperbolicity drops while it generalises and rises again when it starts overfitting.",
+     "summary": "Bulleted findings with delta-hyperbolicity and performance curves on Procgen tasks.",
+     "devices": []
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "A naive hyperbolic agent suffers exploding gradients and underperforms standard PPO.",
+     "summary": "Naive implementation bullets with training curves and the modified architecture.",
+     "devices": []
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "method",
+     "headline": "S-RYM stabilises hyperbolic representations with spectral normalisation and dimensionality-based rescaling.",
+     "summary": "Bullets drawing the analogy to GAN training, with training curves and results bullets.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "results",
+     "headline": "Hyperbolic PPO and Rainbow improve on almost all Procgen tasks, more consistently than data augmentation.",
+     "summary": "Bullets with a large results table.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "results",
+     "headline": "The same approach improves almost universally on Atari 100K.",
+     "summary": "Bullets and a bar chart of relative improvements per game.",
+     "devices": []
+    },
+    {
+     "page_start": 9,
+     "page_end": 10,
+     "role": "analysis",
+     "headline": "2D hyperbolic embeddings grow in magnitude as enemies appear, toward the value gyroplane on-policy and orthogonally under random deviations.",
+     "summary": "Small table for a 2D agent, then Poincare disk embeddings of trajectories with frames and coloured annotations.",
+     "devices": [
+      "keyword_color",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "recap",
+     "headline": "Hyperbolic latent representations, stabilised by a new regulariser, improve deep RL across algorithms and benchmarks.",
+     "summary": "Recap bullets with a poster number, implication for offline RL and a QR code.",
+     "devices": [
+      "qr_link",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR logo frame.",
+     "devices": []
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "backup",
+     "headline": "The Procgen results slide is shown again during Q&A.",
+     "summary": "Small view of the Procgen results slide.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12527",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "States that working with unseen agents is crucial for deploying AI systems, with Overcooked and robot soccer images.",
+   "takeaway": "Training policies to be mutually incompatible, plus a mutual-information term, generates behaviourally diverse partners that make generalist agents more robust.",
+   "topics": [
+    "multi-agent reinforcement learning",
+    "cooperative ai",
+    "ad hoc teamwork",
+    "diversity"
+   ],
+   "n_slides": 22,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents LIPO, generating diverse cooperative agents by learning incompatible policies.",
+     "summary": "Title slide with authors and logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "hook",
+     "headline": "The ability to work with unseen agents is crucial for real-world deployment.",
+     "summary": "One sentence with game and robot soccer images.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 5,
+     "role": "context",
+     "headline": "A generalist agent's robustness depends on the training partners it is trained with.",
+     "summary": "Diagram of a generalist agent and partner agents acting in an environment, with the generalist and then the training partners highlighted while the rest is dimmed.",
+     "devices": [
+      "spotlight_dim",
+      "moving_highlight"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 9,
+     "role": "gap",
+     "headline": "Hand-crafted, self-play and state-action-diversified partners are not scalable or not diverse enough.",
+     "summary": "Three partner-generation methods listed, with a red drawback added under each per click.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 12,
+     "role": "example",
+     "headline": "Two joint policies can differ in state-action distribution yet share the same high-level objective.",
+     "summary": "Two cooperative-navigation trajectory sketches; each is highlighted in turn while the rest is dimmed.",
+     "devices": [
+      "toy_example",
+      "spotlight_dim",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "contributions",
+     "headline": "Unlike self-play and prior work, LIPO diversifies partners through low cross-play returns.",
+     "summary": "Three columns comparing self-play, prior works and LIPO with robot icons connected by return links.",
+     "devices": [
+      "parallel_columns",
+      "recurring_motif",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 17,
+     "role": "method",
+     "headline": "If a policy is incompatible with a partner, it is not similar to that partner's own teammate.",
+     "summary": "Policy-pair notation with compatibility and similarity arrows, built up into a mirrored compatible vs incompatible panel with the conclusion boxed.",
+     "devices": [
+      "progressive_build",
+      "side_by_side",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 19,
+     "role": "method",
+     "headline": "LIPO maximises self-play return while minimising cross-play return between joint policies.",
+     "summary": "Robot pair diagram with the objective; the self-play and cross-play terms are then boxed and labelled.",
+     "devices": [
+      "equation_annotation",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "method",
+     "headline": "The objective extends to a population with an aggregated cross-play term.",
+     "summary": "Population diagram with the population objective.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 23,
+     "role": "method",
+     "headline": "A mutual-information objective on latent-conditioned policies captures compatible behavioural variations.",
+     "summary": "Bullets on compatible variations, then the latent-conditioned policy and the MI loss equation.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "overview",
+     "headline": "The overall objective combines self-play return, aggregated cross-play return and the MI loss.",
+     "summary": "Population diagram with the full objective, each term boxed and labelled.",
+     "devices": [
+      "equation_annotation",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "setup",
+     "headline": "Experiments use a cooperative matrix game and a cooperative navigation task.",
+     "summary": "Payoff matrix and navigation map.",
+     "devices": []
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "results",
+     "headline": "LIPO discovers more solutions than the baselines as the population grows.",
+     "summary": "Four plots of discovered solutions vs population size.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "demo",
+     "headline": "Agents generated by LIPO each prefer a distinct solution.",
+     "summary": "Video clip of agents in the navigation task.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "ablation",
+     "headline": "The MI objective induces local variation within each solution.",
+     "summary": "Trajectory plots with and without the MI term.",
+     "devices": [
+      "assertion_title",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "setup",
+     "headline": "Multi-recipe Overcooked requires serving one of six recipes.",
+     "summary": "Kitchen layout and recipe diagrams.",
+     "devices": []
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "demo",
+     "headline": "Generated joint policies prefer to cook different recipes.",
+     "summary": "Video clip of Overcooked agents.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 31,
+     "role": "results",
+     "headline": "Generalists trained with LIPO populations are more robust to unseen partners.",
+     "summary": "Cross-play heatmap table with the LIPO row boxed.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 32,
+     "role": "limitations",
+     "headline": "LIPO is computationally expensive and can make agents adversarial to differently behaving partners.",
+     "summary": "Two bullets with keywords coloured.",
+     "devices": [
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 33,
+     "role": "recap",
+     "headline": "LIPO generates behaviourally diverse partners by learning incompatible policies, useful for training a robust generalist.",
+     "summary": "Summary bullets beside a composite of earlier diagrams.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 34,
+     "role": "closing",
+     "headline": "Thank you; see poster 118.",
+     "summary": "Thank-you slide with poster number and contact.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

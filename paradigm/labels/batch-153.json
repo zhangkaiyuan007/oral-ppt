@@ -1,0 +1,1152 @@
+{
+ "decks": [
+  {
+   "talk_id": "icml2023-oral-25431",
+   "contribution": "theory",
+   "archetype": "theory_first",
+   "hook": "Defines object-centric representations with a starfish image and motivates them through compositional generalization (pineapple and coconut example).",
+   "takeaway": "A generator that is compositional and irreducible, inverted by an invertible encoder whose decoder is compositional, provably recovers the ground-truth object slots.",
+   "topics": [
+    "object-centric learning",
+    "identifiability",
+    "representation learning",
+    "disentanglement"
+   ],
+   "n_slides": 12,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents a theory of when object-centric representations are provably learnable.",
+     "summary": "Title slide with authors, Max Planck branding and a QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Object-centric representations isolate each object in a distinct latent slot, unlike unstructured distributed codes.",
+     "summary": "An encoder diagram on a starfish image is rebuilt so that the latent vector splits into slot 1 and slot 2.",
+     "devices": [
+      "progressive_build",
+      "before_after"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 8,
+     "role": "context",
+     "headline": "Object-centric representations are thought to enable compositional generalization to unseen combinations of known objects.",
+     "summary": "Bullets and images build up a pineapple/coconut example of compositional generalization; the speaker notes that empirical progress lacks theoretical understanding.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 11,
+     "role": "context",
+     "headline": "The paper asks when an encoder recovers the ground-truth latent slots of a multi-object generative model up to permutation.",
+     "summary": "A latent variable model with slots rendered by an unknown generator is built up, then an inference encoder is added with the goal of slot identifiability.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 13,
+     "role": "insight",
+     "headline": "Object-centric structure on the generator supplies the extra assumptions that make identifiability possible.",
+     "summary": "States that identifiability is impossible without further assumptions, then reveals the key insight that object-centric data imposes structure on f.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 16,
+     "role": "method",
+     "headline": "A compositionality assumption ensures that different slots affect different pixels.",
+     "summary": "A desideratum (each slot generates exactly one object) is stated, problem 1 (two slots generate one object) is shown, and the compositionality assumption is introduced with compositional vs non-compositional Jacobian diagrams.",
+     "devices": [
+      "progressive_build",
+      "problem_solution_pair",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 24,
+     "role": "method",
+     "headline": "An irreducibility assumption, formalised with Jacobian ranks, prevents one slot from generating several objects.",
+     "summary": "Problem 2 is illustrated with one slot producing a soccer ball and a tennis ball; parts of a single soccer ball are argued to share information, formalised as a rank inequality called irreducibility.",
+     "devices": [
+      "progressive_build",
+      "problem_solution_pair",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 27,
+     "role": "theory",
+     "headline": "An invertible inference model with a compositional inverse provably slot-identifies the ground-truth latents.",
+     "summary": "Two assumptions on the inference model are listed and Theorem 1 is revealed.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 29,
+     "role": "method",
+     "headline": "Invertibility is measured by reconstruction loss and compositionality by a new differentiable compositional contrast.",
+     "summary": "The reconstruction loss and the compositional contrast formulas are shown side by side.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 34,
+     "role": "results",
+     "headline": "Models that minimise reconstruction loss and compositional contrast recover the ground-truth slots, on synthetic data and with existing object-centric models.",
+     "summary": "Experiment 1 (synthetic autoencoder) and Experiment 2 (Slot Attention, MONet on sprites) are built in two columns with scatter plots colour-coded by slot identifiability.",
+     "devices": [
+      "progressive_build",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 38,
+     "role": "recap",
+     "headline": "Decoder structure alone is theoretically sufficient for object-centric learning and for identifiability.",
+     "summary": "Two takeaways are revealed one per click, ending with poster time and a QR code to the paper website.",
+     "devices": [
+      "progressive_build",
+      "qr_link",
+      "text_slide"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2023-oral-25432",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "An introduction slide states that DNNs ignore correlation in clustered data and that existing random-effect DNNs rely on approximations.",
+   "takeaway": "Using the h-likelihood as the training objective gives exact MLEs and best unbiased predictors for DNNs with temporal-spatial random effects, with better accuracy and efficiency than classical-likelihood approaches.",
+   "topics": [
+    "random effects",
+    "h-likelihood",
+    "mixed models",
+    "deep neural networks",
+    "spatial statistics"
+   ],
+   "n_slides": 15,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents an h-likelihood approach for DNNs with temporal-spatial random effects.",
+     "summary": "Title slide with authors, affiliation and logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "gap",
+     "headline": "Existing random-effect DNNs rely on approximations because the classical likelihood is intractable and non-decomposable.",
+     "summary": "Introduction bullets: DNNs ignore correlation in clustered data, recent methods add random effects with approximations, and the paper proposes the h-likelihood.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "The classical likelihood targets population-mean prediction and contains all information about fixed parameters.",
+     "summary": "Defines the classical likelihood and Birnbaum's likelihood principle.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "context",
+     "headline": "The h-likelihood targets subject-specific prediction and contains all information about both fixed and random parameters.",
+     "summary": "Defines the hierarchical likelihood and the extended likelihood principle.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "context",
+     "headline": "The considered model extends both DNNs and linear mixed models with Gaussian random effects for categorical and temporal-spatial structure.",
+     "summary": "States model (1) with a neural-network mean and K random-effect terms.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "context",
+     "headline": "For the proposed model the classical likelihood has an explicit form involving the N x N marginal covariance.",
+     "summary": "Gives the integrated likelihood and its closed form for model (1).",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "A recent method approximates the N x N inverse with block-diagonal blocks, although the Woodbury formula reduces it to a Q x Q inverse.",
+     "summary": "Cites Simchoni and Rosset's block-diagonal approximation and shows the matrix identities that reduce the computation.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "The h-likelihood objective yields MLEs for fixed parameters and best unbiased predictors for random parameters.",
+     "summary": "Introduces the h-likelihood objective, equation (3).",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "Minus twice the h-likelihood decomposes into a squared-error loss, a kernel regulariser on categorical weights and a dispersion term.",
+     "summary": "Interprets each term of the new loss in DNN terms, noting online decomposability.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "Method-of-moments estimators stabilise variance-component learning early in training, using random-effect predictors that the classical approach lacks.",
+     "summary": "Bullets on using MMEs for dispersion parameters.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "theory",
+     "headline": "The proposed random-effect adjustment never decreases the h-likelihood.",
+     "summary": "Adjustment equation (4) with a boxed Theorem 1 stating h is non-decreasing under the adjustment.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "results",
+     "headline": "MSE curves of the h-likelihood approach decrease faster than those of the classical likelihood approach.",
+     "summary": "Train and validation MSE curves over time, blue for HL and red for the integrated likelihood.",
+     "devices": []
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "results",
+     "headline": "The h-likelihood approach estimates the variance components more accurately than LMMNN.",
+     "summary": "Table 1 compares dispersion-parameter estimates against true values for three length scales.",
+     "devices": []
+    },
+    {
+     "page_start": 14,
+     "page_end": 15,
+     "role": "results",
+     "headline": "The h-likelihood method gives the best or second-best test MSE across simulated and real spatial datasets.",
+     "summary": "A text slide introduces the comparison, then Table 2 lists test MSEs against embedding, CNN, SV-DKL and LMMNN baselines with best underlined and second-best in red.",
+     "devices": [
+      "text_slide",
+      "table_highlight"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2023-oral-25433",
+   "contribution": "empirical_study",
+   "contribution_secondary": "method",
+   "archetype": "empirical_study",
+   "hook": "Asks whether language models can simulate human behaviour, using a cartoon road filled with a diverse crowd of people.",
+   "takeaway": "Turing Experiments, which simulate a diverse sample of participants with an LLM, can replicate classic human-subject findings, show group differences and expose distortions such as hyper-accuracy.",
+   "topics": [
+    "large language models",
+    "human behavior simulation",
+    "behavioral economics",
+    "social psychology"
+   ],
+   "n_slides": 9,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents LLMs simulating multiple humans to replicate human-subject studies.",
+     "summary": "Title slide with authors and institutional logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "insight",
+     "headline": "A Turing Experiment simulates a diverse sample of participants and compares the results with human studies, unlike the single-individual imitation game.",
+     "summary": "Under the question 'Can language models simulate human behavior?', a road cartoon fills from one person to a diverse crowd, then the Turing Experiment definition is added.",
+     "devices": [
+      "question_slide",
+      "metaphor_figure",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "contributions",
+     "headline": "Turing Experiments replicate the Ultimatum Game, garden-path and Milgram studies but reveal a distortion in Wisdom of Crowds.",
+     "summary": "A checklist of four studies with green checks and a red cross under the question 'Can Turing Experiments replicate human studies?'.",
+     "devices": [
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 9,
+     "role": "example",
+     "headline": "A Turing Experiment prompts the model to complete an experimental record with substituted names and reads off the decision probabilities.",
+     "summary": "An Ultimatum Game prompt is built up with Mr. Wagner and Ms. Huang tokens, the completion is highlighted and the token probabilities (61.77% reject) appear.",
+     "devices": [
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "results",
+     "headline": "The largest model shows human-like acceptance of fair offers while smaller models do not.",
+     "summary": "Acceptance probability vs offer size for LM-1, LM-5 and human data.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "results",
+     "headline": "Swapping Mr. and Ms. in the prompt drops acceptance of an unfair $2 offer from 60% to 20% (a chivalry effect).",
+     "summary": "Acceptance curves for four proposer-responder gender pairs with callouts, plus histograms for the $2 offer.",
+     "devices": [
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "results",
+     "headline": "The Milgram Shock Turing Experiment resembles the actual experiment rather than people's survey estimates.",
+     "summary": "Three bars compare 75% for the simulation, 65% in the original experiment and 0-3% in surveyed estimates.",
+     "devices": [
+      "assertion_title",
+      "big_number"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "results",
+     "headline": "Larger models show a hyper-accuracy distortion, simulating most people giving perfectly correct estimates to obscure quantities.",
+     "summary": "Bar chart of normalised median estimates for LM-3 to LM-6 against humans, with a callout.",
+     "devices": [
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 16,
+     "role": "recap",
+     "headline": "Turing Experiments can replicate findings, test group sensitivity and expose distortions, and might evaluate new hypotheses where human studies are costly.",
+     "summary": "Summary bullets are built up with 'could' and 'Future?' sections.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2023-oral-25434",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Asks 'Is prompting all you need?' and shows ChatGPT failing to use three keywords in the requested order.",
+   "takeaway": "Distilling a tractable HMM from a language model lets GeLaTo compute constraint marginals exactly, guaranteeing logical constraints while reaching state-of-the-art quality on CommonGen.",
+   "topics": [
+    "constrained text generation",
+    "tractable probabilistic models",
+    "hidden markov models",
+    "language models"
+   ],
+   "n_slides": 14,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents tractable control for autoregressive language generation.",
+     "summary": "Title slide with authors and UCLA lab logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Prompting cannot reliably make ChatGPT follow even a simple keyword-order constraint.",
+     "summary": "A prompt asking for 'frisbee', 'caught' and 'dog' in order is shown, then ChatGPT's answer with the words out of order underlined.",
+     "devices": [
+      "question_slide",
+      "annotated_image",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Constrained generation needs the next-token distribution conditioned on the constraint, while autoregressive LMs only give the unconditioned one.",
+     "summary": "With the prefix 'The weather is' and the constraint 'contains winter', the table of what we have is set beside the table of what we need.",
+     "devices": [
+      "progressive_build",
+      "side_by_side",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "The conditional next-token probability is intractable because it marginalises over all suffixes containing the keyword.",
+     "summary": "Bayes-rule decomposition with the intractable term crossed out and expanded into a sum over suffixes.",
+     "devices": [
+      "equation_annotation",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 11,
+     "role": "context",
+     "headline": "Tractable probabilistic models such as HMMs allow efficient and exact marginalisation.",
+     "summary": "Defines TPMs, gives a marginal query example and lists TPM families with HMMs highlighted.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 16,
+     "role": "method",
+     "headline": "Step 1 distils an HMM from the pretrained LM by sampling data and training with latent variable distillation.",
+     "summary": "A pipeline diagram grows from the LM to sampled data to an HMM trained by MLE, then K-means on embeddings for the HMM posterior.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 22,
+     "role": "method",
+     "headline": "Step 2 replaces the intractable term with the HMM's constraint probability, also combinable with prompting.",
+     "summary": "The Bayes-rule factorisation is shown with the intractable term crossed out and replaced by the HMM term ticked as efficient, then a geometric-mean variant with prompts is added.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "problem_solution_pair"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 27,
+     "role": "method",
+     "headline": "GeLaTo guarantees constraint satisfaction and trains the HMM independently of the constraint, so it generalises without retraining.",
+     "summary": "Two advantages are revealed as numbered bullets with explanations.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 31,
+     "role": "method",
+     "headline": "For keyword constraints in CNF a dynamic program computes the marginal, with sampling cost O(n 2^m).",
+     "summary": "The CNF constraint class is defined with an example and the dynamic-programming complexity is boxed.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 33,
+     "role": "extension",
+     "headline": "Generalising the dynamic program enforces keywords in any order or inflection, in fixed positions, or banned words.",
+     "summary": "A list of further constraint types is started.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 35,
+     "role": "setup",
+     "headline": "CommonGen asks for a sentence using 3 to 5 concepts, encoded as a CNF over inflections.",
+     "summary": "An input and two references are shown, then the CNF constraint is highlighted in yellow.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 37,
+     "role": "results",
+     "headline": "GeLaTo achieves 100% constraint satisfaction and state-of-the-art generation quality, with competitive human evaluation.",
+     "summary": "Automatic-metric table with GeLaTo rows boxed in red, then a human evaluation table added below.",
+     "devices": [
+      "table_highlight",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 38,
+     "role": "closing",
+     "headline": "Thanks the audience.",
+     "summary": "Thank-you slide with the presenter's email and a paper thumbnail.",
+     "devices": []
+    },
+    {
+     "page_start": 39,
+     "page_end": 39,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML 40th anniversary frame; the attached speech is Q&A about HMM uniqueness.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2023-oral-25435",
+   "contribution": "theory",
+   "contribution_secondary": "method",
+   "archetype": "problem_gap_fix",
+   "archetype_secondary": "theory_first",
+   "hook": "Opens with a primer on Markov chains on graphs, used for MCMC sampling and distributed SGD.",
+   "takeaway": "Making a random walk's transition probabilities repel from its own visit history yields a nonlinear Markov chain that converges to the target and has asymptotic sampling variance shrinking as O(1/alpha).",
+   "topics": [
+    "random walks",
+    "markov chain monte carlo",
+    "graph sampling",
+    "stochastic approximation"
+   ],
+   "n_slides": 14,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents self-repellent random walks that achieve minimal sampling variance.",
+     "summary": "Title slide with authors, affiliations and venue.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Markov chains on graphs are specified by a target measure and transition kernel and are usually time-reversible.",
+     "summary": "Bullets on MCMC and SGD uses, input parameters and detailed balance are built next to an example graph with a walker.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "context",
+     "headline": "MCMC on graphs is scale invariant and distributed, needing only local information, which led to wide adoption.",
+     "summary": "Two bullet groups on scale invariance and robust implementation.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 10,
+     "role": "gap",
+     "headline": "Classical reversible Markov chains get trapped in poorly connected subgraphs and converge slowly; non-backtracking walks help only partly.",
+     "summary": "Bullets are added one by one beside a graph where a walker is shown trapped in a dense subgraph and a non-backtracking step is drawn.",
+     "devices": [
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 13,
+     "role": "question",
+     "headline": "Could a stronger self-repellence that uses the whole history speed up Markov chains while still provably converging to the target?",
+     "summary": "Notes that non-backtracking walks are weakly self-repellent, asks the question and lists requirements, with visit-count bars on the graph.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "contributions",
+     "headline": "The paper designs a self-repellent random walk that converges almost surely to the target with smaller asymptotic variance, the first such result on general graphs.",
+     "summary": "Contribution bullets plus positioning against self-repellent dynamics and vertex-reinforced random walks.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 16,
+     "role": "method",
+     "headline": "SRRW makes the transition probability decrease with the neighbour's visit count, starting from a simple random walk.",
+     "summary": "SRW and SRRW transition probabilities are shown on mirrored graph panels, then their formulas are added.",
+     "devices": [
+      "side_by_side",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 18,
+     "role": "method",
+     "headline": "SRRW extends to any time-reversible chain through a polynomial reweighting, the only form that keeps scale invariance.",
+     "summary": "The general SRRW kernel is given with alpha controlling repellence strength and a boxed explanation of why the polynomial form is used.",
+     "devices": [
+      "side_by_side",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "method",
+     "headline": "SRRW is a process whose transition kernel depends on its own empirical measure.",
+     "summary": "Set/draw/iterate definition of the process with the kernel highlighted and annotated.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "method",
+     "headline": "The empirical-measure iteration is stochastic approximation with a nonlinear Markov kernel, tied to an ODE.",
+     "summary": "Decomposition into mean field and noise terms, with the related ODE boxed.",
+     "devices": [
+      "equation_annotation",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 22,
+     "role": "theory",
+     "headline": "The mean-field ODE globally converges to the target distribution for every alpha.",
+     "summary": "Closed form of pi(x), Theorem 1 on global stability, then proof steps via a Lyapunov function and LaSalle's principle.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "theory",
+     "headline": "SRRW satisfies an SLLN and a CLT with an explicit asymptotic covariance V(alpha).",
+     "summary": "Theorem 2 with the covariance formula annotated by its dependence on alpha and P's eigenvalues.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 26,
+     "role": "theory",
+     "headline": "Asymptotic variance decreases monotonically in alpha and is bounded by O(1/alpha) times the base chain's, so SRRW can beat i.i.d. sampling.",
+     "summary": "Corollary 3 (Loewner ordering) and Corollary 4 (variance ratio bound) are revealed with coloured labels, ending with the limit to zero.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "recap",
+     "headline": "Nonlinearity from self-interaction is key, and simulations confirm the theory.",
+     "summary": "Ending remarks with two small plots of convergence for different alpha.",
+     "devices": [
+      "text_slide"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2023-oral-25436",
+   "contribution": "theory",
+   "archetype": "theory_first",
+   "hook": "Opens with applications of ranking experts (crowdsourcing, recommender systems, sports) and the formal setting.",
+   "takeaway": "Under a monotonicity assumption, comparing two experts costs about d / ||M_i - M_j||_2^2 samples, achieved by balancing width and depth exploration, and this comparison yields near-optimal ranking and best-expert identification.",
+   "topics": [
+    "active ranking",
+    "multi-armed bandits",
+    "sample complexity",
+    "pure exploration"
+   ],
+   "n_slides": 11,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents active ranking of experts from their performances on many tasks.",
+     "summary": "Title slide with authors, venue and institutional logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Experts are compared by a dominance relation over tasks, and the mean matrix is assumed to be totally ordered up to a permutation.",
+     "summary": "Setting and monotonicity assumption are stated, then an ordered means heatmap is shown with links to batch and dueling settings.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "context",
+     "headline": "The goal is to recover the ranking by actively sampling noisy entries of an unordered mean matrix.",
+     "summary": "An unordered mean heatmap is shown, then a noise heatmap is added to it.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "context",
+     "headline": "In the fixed-confidence sequential setting the learner queries one expert-task pair per round until it is confident.",
+     "summary": "Sample-matrix heatmaps with a highlighted cell that moves between rounds t and t+1.",
+     "devices": [
+      "moving_highlight"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "gap",
+     "headline": "Comparing two experts means deciding the sign of all gaps without knowing which tasks have large gaps, forcing a width-versus-depth trade-off.",
+     "summary": "Reduction of two-expert comparison to sign detection, then a bar chart of gaps of different magnitudes illustrates the trade-off.",
+     "devices": [
+      "toy_example",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "Median elimination focused on the top-s gaps compares two experts with d / ||x||_2^2 samples, optimal up to log factors.",
+     "summary": "Bullets on the L2 concentration observation, median elimination, the sampling complexity and the matching lower bound.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "method",
+     "headline": "Using the pairwise comparison as a building block gives minimax-optimal guarantees for full ranking and best-expert identification.",
+     "summary": "Sample-complexity formulas for ranking and best-expert identification.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "recap",
+     "headline": "Near-optimal two-expert comparison requires balancing width and depth and serves as the building block for ranking.",
+     "summary": "Take-home message bullets.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML 40th anniversary frame; the attached speech is a Q&A exchange about EXP4.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2023-oral-25437",
+   "contribution": "theory",
+   "archetype": "question_driven",
+   "hook": "States that contrastive learning is a leading representation method but sometimes fails to capture important features.",
+   "takeaway": "Class collapse in supervised CL and feature suppression in unsupervised CL come from the bias toward simple (minimum-norm) solutions, and a joint supervised plus unsupervised loss provably avoids both.",
+   "topics": [
+    "contrastive learning",
+    "representation learning",
+    "simplicity bias",
+    "learning theory"
+   ],
+   "n_slides": 18,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk asks which features contrastive learning learns.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "gap",
+     "headline": "Contrastive learning is state of the art, but its representations can fail to capture important features.",
+     "summary": "Two sentences, the second in red.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 7,
+     "role": "context",
+     "headline": "Supervised contrastive learning pulls same-label pairs together and pushes different-label pairs apart.",
+     "summary": "Images of dogs and a vehicle are built up with positive and negative pairs mapped into a representation box, with the matching loss terms boxed in green and red.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 11,
+     "role": "gap",
+     "headline": "Supervised CL can collapse all images of a class to one point, hurting fine-grained downstream tasks.",
+     "summary": "Six dog images map to a single representation point; a note says this hurts golden retriever vs bulldog.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 18,
+     "role": "context",
+     "headline": "Unsupervised contrastive learning treats augmented views as positives and other images as negatives.",
+     "summary": "Augmented dog views and negative images are built up with their loss terms boxed in green and red.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 22,
+     "role": "gap",
+     "headline": "Unsupervised CL can learn only easy features such as motion and suppress the class features needed downstream.",
+     "summary": "Four images get a features row, a 'want to learn' row and a 'learns' row showing only moving/still is learned.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "question",
+     "headline": "To learn better representations we must first understand how and why class collapse and feature suppression happen.",
+     "summary": "Lists the two failure modes and poses the question in red with a thinking icon.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 27,
+     "role": "theory",
+     "headline": "Not all minimisers of the supervised CL loss exhibit class collapse on the population.",
+     "summary": "The question 'Do all minimizers exhibit class collapse?' is answered 'No', followed by training vs test statements and an informal theorem.",
+     "devices": [
+      "question_slide",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 38,
+     "role": "example",
+     "headline": "In a toy linear model, a minimiser can collapse on training data while separating fluffy and non-fluffy dogs on test data.",
+     "summary": "A fixed diagram of train/test feature vectors, a linear model and representations is stepped through with a red box moving across entries.",
+     "devices": [
+      "toy_example",
+      "moving_highlight"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 40,
+     "role": "theory",
+     "headline": "The minimum-norm minimiser does not learn subclass features and exhibits class collapse.",
+     "summary": "A second question and answer are added with an informal theorem.",
+     "devices": [
+      "question_slide",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 41,
+     "page_end": 43,
+     "role": "example",
+     "headline": "With minimum-norm weights the toy model maps both subclasses to the same test representation.",
+     "summary": "The toy diagram returns with min-norm weights of 0.5 and red boxes moving over the subclass feature and outputs.",
+     "devices": [
+      "toy_example",
+      "moving_highlight",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 44,
+     "page_end": 47,
+     "role": "theory",
+     "headline": "Under gradient descent subclasses are provably learned and then unlearned.",
+     "summary": "A third question is added with a scatter cartoon of subclasses separating then collapsing, and an informal theorem.",
+     "devices": [
+      "question_slide",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 48,
+     "page_end": 49,
+     "role": "insight",
+     "headline": "Class collapse under (S)GD is conjectured to come from the optimiser's bias toward simple, minimum-norm solutions.",
+     "summary": "A fourth question 'What causes class collapse?' is answered by a conjecture in a red callout.",
+     "devices": [
+      "question_slide",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 50,
+     "page_end": 52,
+     "role": "theory",
+     "headline": "With easy irrelevant features and too small an embedding, the minimum-norm minimiser suppresses features.",
+     "summary": "An informal theorem on embedding size with an easy-to-hard feature axis showing which features small and large embeddings learn.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 53,
+     "page_end": 54,
+     "role": "results",
+     "headline": "Larger embedding sizes improve downstream accuracy on CIFAR10-RandBit.",
+     "summary": "The theorem is followed by a three-row table of embedding size vs accuracy.",
+     "devices": [
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 55,
+     "page_end": 57,
+     "role": "theory",
+     "headline": "With diverse irrelevant features and imperfect augmentation, feature suppression occurs even with arbitrarily large embeddings.",
+     "summary": "Informal theorem with a digit-on-background example showing backgrounds learned instead of digits.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 58,
+     "page_end": 61,
+     "role": "theory",
+     "headline": "A joint supervised plus unsupervised CL loss provably avoids both class collapse and feature suppression, and improves class and subclass accuracy.",
+     "summary": "Joint-loss formula annotated per term, an informal theorem, then a table on CIFAR100-RandBit with arrows marking the gains.",
+     "devices": [
+      "assertion_title",
+      "equation_annotation",
+      "minimal_table",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 62,
+     "page_end": 62,
+     "role": "closing",
+     "headline": "Invites the audience to the poster.",
+     "summary": "Thank-you slide with poster location and author photos.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2023-oral-25438",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Shows that deep learning is transforming sequential data across text, dynamics simulation, proteins, genomes, music and biosignals.",
+   "takeaway": "A stack of linear, diagonal, carefully parameterised and normalised RNNs (LRU) matches S4 on long-range reasoning and explains what S4 needs to perform well.",
+   "topics": [
+    "recurrent neural networks",
+    "long sequence modeling",
+    "state space models",
+    "long range arena"
+   ],
+   "n_slides": 9,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents resurrecting RNNs for long sequences.",
+     "summary": "Title slide with authors, presenter and an eigenvalue-ring figure.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Deep learning is revolutionising understanding and generation of sequential data.",
+     "summary": "A grid of six application images.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Attention scales and trains easily but costs O(L^2), while nonlinear RNNs are O(L) but hard to train and scale.",
+     "summary": "Attention and LSTM/GRU are set in mirrored panels with check and cross lists.",
+     "devices": [
+      "side_by_side",
+      "problem_solution_pair"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "On Long Range Arena, cheaper attention variants lose accuracy and Transformers perform poorly.",
+     "summary": "Speed vs LRA score bubble plot of Transformer variants.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "S4 improves LRA by 25% but is complex, leaving open which of its features matter; at inference it is a stack of RNNs.",
+     "summary": "LRA score plot with S4 far above Transformer variants, check/cross properties and an open question in orange.",
+     "devices": [
+      "chart_annotation",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "contributions",
+     "headline": "Step-by-step theory-inspired modifications of vanilla RNNs match S4 performance and efficiency with a simpler stack.",
+     "summary": "Question in italics, the LRU block, an accuracy plot over modification steps and three result bullets.",
+     "devices": [
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "overview",
+     "headline": "The starting point is a stack of linear RNNs interleaved with MLPs on a Transformer-style backbone.",
+     "summary": "Architecture diagram of the stacked RNN with unrolled recurrence.",
+     "devices": []
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "Linear recurrence, diagonalisation, careful initialisation and parameterisation, and forward-pass normalisation reach state of the art.",
+     "summary": "Four step bullets with arrows to their effects and small paper, parallel-scan and eigenvalue figures.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "closing",
+     "headline": "Points to the paper and a workshop paper on expressivity.",
+     "summary": "Thank-you slide with two QR codes and paper thumbnails.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  }
+ ]
+}

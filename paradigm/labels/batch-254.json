@@ -1,0 +1,952 @@
+{
+ "decks": [
+  {
+   "talk_id": "neurips2025-oral-121422",
+   "contribution": "empirical_study",
+   "contribution_secondary": "benchmark_dataset",
+   "archetype": "question_driven",
+   "hook": "Opens with the scale of ChatGPT adoption and evidence that most real usage is open-ended, then asks how LLMs handle open-ended queries.",
+   "takeaway": "Language models collapse to homogeneous outputs on open-ended queries within and across models, and models are miscalibrated when scoring equally valid alternatives.",
+   "topics": [
+    "large language models",
+    "output diversity",
+    "mode collapse",
+    "human annotation",
+    "reward models",
+    "evaluation"
+   ],
+   "n_slides": 31,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents Artificial Hivemind, a study of open-ended homogeneity in language models.",
+     "summary": "Title slide with hivemind logo, authors and affiliations.",
+     "devices": [
+      "teaser_on_title"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "hook",
+     "headline": "ChatGPT reached about 10% of the world's adults and 800 million weekly users by 2025.",
+     "summary": "Stakes slide with adoption figures and a growth chart in callouts.",
+     "devices": [
+      "assertion_title",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 6,
+     "role": "context",
+     "headline": "Most real-world use of generative AI is open-ended, with no single correct answer.",
+     "summary": "Usage breakdowns from OpenAI/NBER and Anthropic reports with highlighted categories; the last click adds a callout asking how LLMs handle open-ended queries.",
+     "devices": [
+      "progressive_build",
+      "paper_figure_paste",
+      "moving_highlight"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 11,
+     "role": "method",
+     "headline": "Filtering WildChat and classifying open-endedness yields 26K real open-ended queries forming Infinity-Chat.",
+     "summary": "Numbered pipeline built step by step: quality filtering to 37K queries, GPT-4o open-endedness judging, taxonomy mining, ending at the Infinity-Chat dataset.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 17,
+     "role": "method",
+     "headline": "Infinity-Chat's open-ended queries fall into six top categories and 17 subcategories.",
+     "summary": "Full taxonomy tree with example queries; each click enlarges and highlights one top category as the speaker describes it.",
+     "devices": [
+      "moving_highlight",
+      "zoom_inset"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 22,
+     "role": "contributions",
+     "headline": "LLMs suffer mode collapse on open-ended queries, forming an Artificial Hivemind of intra- and inter-model homogeneity.",
+     "summary": "Question title 'How do LLMs handle open-ended queries?' builds to a 'spoiler alert' answer, citing prior mode-collapse work, then defines intra-model and inter-model homogeneity.",
+     "devices": [
+      "question_slide",
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 24,
+     "role": "results",
+     "headline": "In 79% of queries a single model's 50 sampled responses have average similarity above 0.8.",
+     "summary": "Heatmap of similarity ranges across 70 models at temperature 1; a callout then states the 79% finding.",
+     "devices": [
+      "chart_then_claim",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 26,
+     "role": "qualitative",
+     "headline": "Claude 3.5 Sonnet writes nearly the same toad story across samples.",
+     "summary": "The query appears alone, then multiple sampled stories with the same names and plot are shown.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "results",
+     "headline": "Paraphrased prompts still produce highly similar responses (0.821 within vs 0.781 cross-paraphrase).",
+     "summary": "List of paraphrased prompts next to Qwen outputs that share long spans, with a bottom bar of similarity numbers.",
+     "devices": [
+      "takeaway_line",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 31,
+     "role": "qualitative",
+     "headline": "Different models produce near-identical responses, sometimes word for word.",
+     "summary": "Inter-model similarity heatmap, then highlighted cells linked to example outputs from two models with overlapping fragments marked (Sim 0.961 and 1.0).",
+     "devices": [
+      "progressive_build",
+      "moving_highlight",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 34,
+     "role": "analysis",
+     "headline": "Responses from 25 models to 'write a metaphor involving time' collapse into two clusters: time as a river and time as a weaver.",
+     "summary": "PCA scatter of response embeddings with clusters circled and example responses annotated.",
+     "devices": [
+      "progressive_build",
+      "chart_annotation",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 39,
+     "role": "outlook",
+     "headline": "Homogeneous outputs risk homogenizing human thought, synthetic data, AI-driven discovery and model ensembles.",
+     "summary": "List of four implications highlighted one at a time, each paired with a cited paper and quote.",
+     "devices": [
+      "moving_highlight",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 40,
+     "page_end": 42,
+     "role": "question",
+     "headline": "Are models calibrated to rate alternative valid responses to open-ended queries comparably?",
+     "summary": "Question slide builds an illustration of alternative responses rated by individual raters with similar averages.",
+     "devices": [
+      "question_slide",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 43,
+     "page_end": 46,
+     "role": "question",
+     "headline": "Models should give alternative valid responses similar scores, or reward models and judges will prune valid possibilities.",
+     "summary": "Requirement title, then a 'why does it matter' card and diagrams of offline data curation, online RL and LM-judge evaluation discarding alternatives.",
+     "devices": [
+      "assertion_title",
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 47,
+     "page_end": 48,
+     "role": "gap",
+     "headline": "Existing preference data has sparse labels and few alternative responses per open-ended query.",
+     "summary": "Text callout on sparse labels, followed by the desired dense-annotation form marked 'We need data in this form!'.",
+     "devices": [
+      "assertion_title",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 49,
+     "page_end": 51,
+     "role": "method",
+     "headline": "The authors collect 31K dense human labels: 25 annotators per response on 50 queries with 15 responses each.",
+     "summary": "Pipeline built step by step: sample queries, pool responses from 70 LLMs, absolute and pairwise rating setups.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 52,
+     "page_end": 54,
+     "role": "method",
+     "headline": "Dense annotations reveal high rater disagreement on many open-ended responses.",
+     "summary": "Histograms of annotation entropy, with example queries and per-example score distributions linked by arrows for absolute and pairwise setups.",
+     "devices": [
+      "chart_annotation",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 55,
+     "page_end": 55,
+     "role": "setup",
+     "headline": "LMs, reward models and LM judges are evaluated against the dense human labels.",
+     "summary": "Three panels for 56 LMs via perplexity, 6 reward models and 4 LM judges.",
+     "devices": [
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 56,
+     "page_end": 58,
+     "role": "results",
+     "headline": "Correlation between model and human scores drops on similar-quality responses and on responses with annotator disagreement.",
+     "summary": "Summary statement with two highlighted subsets, then bar-chart grids across model types and subset-selection strategies.",
+     "devices": [
+      "small_multiples",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 59,
+     "page_end": 59,
+     "role": "recap",
+     "headline": "We need open-endedness-aware models, dense human labels and evaluations that accept alternative answers.",
+     "summary": "Takeaways slide with three green boxes.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 60,
+     "page_end": 65,
+     "role": "outlook",
+     "headline": "Escaping the hivemind is hard, but data curation, decoding, training and evaluation work is emerging.",
+     "summary": "The implications list returns, then a 'silver lining' list of four directions highlighted one at a time with pasted paper titles.",
+     "devices": [
+      "checklist_callback",
+      "moving_highlight",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 66,
+     "page_end": 69,
+     "role": "outlook",
+     "headline": "Future AI should amplify creativity, value plurality and independent thought, requiring changes across the pipeline.",
+     "summary": "Call-to-action build ending with colored value tags and a statement on data, training, interfaces and evaluation.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 70,
+     "page_end": 70,
+     "role": "closing",
+     "headline": "Thank you; links to the paper and the speaker.",
+     "summary": "Thank-you slide with QR codes and contact details.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 71,
+     "page_end": 71,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "NeurIPS bumper frame under Q&A audio.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2025-oral-121452",
+   "contribution": "benchmark_dataset",
+   "archetype": "paper_order",
+   "hook": "Opens by noting that LLM agents already generate full-stack code while benchmarks such as SWE-bench only test editing existing repositories.",
+   "takeaway": "WebGen-Bench automatically evaluates website generation from scratch with a UI agent, and even the best agents remain far from saturating it.",
+   "topics": [
+    "code generation",
+    "llm agents",
+    "web development",
+    "benchmark",
+    "automated evaluation"
+   ],
+   "n_slides": 14,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "WebGen-Bench evaluates LLMs on generating interactive and functional websites from scratch.",
+     "summary": "Title slide with authors, affiliations and code link.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "gap",
+     "headline": "Existing benchmarks test fixing codebases, not creating projects from scratch.",
+     "summary": "Introduction bullet slide naming agent tools and SWE-bench.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "contributions",
+     "headline": "WebGen-Bench is the first benchmark for whole-website generation, made scalable by an automated UI-agent evaluation.",
+     "summary": "Bullets on what the benchmark is, the cost of manual testing and the automated solution.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "method",
+     "headline": "Instructions are curated from freelance-platform categories, CS-student brainstorming and refinement into 101 test and 6,667 train items.",
+     "summary": "Dataset curation flow diagram with sources and counts.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "method",
+     "headline": "Instructions span content presentation, user interaction and data management categories.",
+     "summary": "Paper table of category counts with two bullets.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "method",
+     "headline": "Instructions average about 500 characters and five to seven test cases each.",
+     "summary": "Histograms of instruction length and test-case counts with a statistics table.",
+     "devices": [
+      "paper_figure_paste",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 10,
+     "role": "overview",
+     "headline": "Websites are generated, scored for appearance by GPT-4o and tested for functionality by a UI agent.",
+     "summary": "The three-stage evaluation pipeline figure is built up stage by stage under the question of how to evaluate generated websites.",
+     "devices": [
+      "progressive_build",
+      "paper_figure_paste",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "results",
+     "headline": "WebGen-LM-32B reaches 38.2% accuracy, 10.4 points above the best proprietary model, and no model saturates the benchmark.",
+     "summary": "Overall results table across agent frameworks with accuracy formula and bullets.",
+     "devices": [
+      "paper_table_paste",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "results",
+     "headline": "Functionality is harder than aesthetics: content presentation scores highest, interaction and data management lowest.",
+     "summary": "Category-wise results table with colored bullet observations.",
+     "devices": [
+      "paper_table_paste",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "qualitative",
+     "headline": "Appearance scores track visual quality, from rendering errors at 1 to harmonious designs at 5.",
+     "summary": "Grid of example websites per appearance score.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "results",
+     "headline": "UI-agent testing agrees with human testing over 90%, and LLM appearance scores preserve the human model ranking.",
+     "summary": "Two alignment tables with bullets.",
+     "devices": [
+      "paper_table_paste",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "results",
+     "headline": "More than half of task errors come from failing to launch the page or adapt the template.",
+     "summary": "Pie chart of error types with future-research bullets.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "recap",
+     "headline": "The talk contributes WebGen-Bench, experiments showing it is challenging, and the WebGen-Instruct training set.",
+     "summary": "Numbered conclusion boxes.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "closing",
+     "headline": "Code and dataset are available on GitHub.",
+     "summary": "Title slide repeated with code link.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "NeurIPS bumper frame under Q&A audio.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2025-oral-121612",
+   "contribution": "method",
+   "contribution_secondary": "benchmark_dataset",
+   "archetype": "contribution_walkthrough",
+   "hook": "Opens with drone applications such as mapping, inspection and search and rescue that all need accurate 6-DoF localization and calibration.",
+   "takeaway": "Orthophotos and elevation models enable accurate UAV localization and calibration, and the training-free AdHoP refinement cuts translation error by up to 63%, though domain shifts still degrade performance.",
+   "topics": [
+    "uav localization",
+    "camera calibration",
+    "geodata",
+    "feature matching",
+    "dataset",
+    "domain shift"
+   ],
+   "n_slides": 17,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "OrthoLoC addresses UAV 6-DoF localization and calibration using orthographic geodata.",
+     "summary": "Title slide with drone icon and authors.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "hook",
+     "headline": "Drone applications all require accurate 6-DoF localization and calibration, which remains hard in real conditions.",
+     "summary": "Three application images; bullets added one per click.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 8,
+     "role": "context",
+     "headline": "Given a drone image and a world reference, the task is to estimate 6-DoF pose and camera intrinsics.",
+     "summary": "3D scene with query image; bullets define input, localization, calibration and why both are needed.",
+     "devices": [
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 10,
+     "role": "gap",
+     "headline": "Retrieval, 3D-model and abstract-map methods are sensitive, costly or inaccurate, so a lightweight, globally available reference is needed.",
+     "summary": "Slide surveying how vision-based UAV localization is done today, continued in a video clip.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 19,
+     "role": "contributions",
+     "headline": "Four challenges are each paired with a contribution: the OrthoLoC dataset, a joint pose-calibration framework, AdHoP and a robustness evaluation.",
+     "summary": "Challenge list with icons builds item by item, each matched with a ticked contribution and example images.",
+     "devices": [
+      "progressive_build",
+      "problem_solution_pair"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 23,
+     "role": "method",
+     "headline": "OrthoLoC has 16,425 UAV images from 47 regions in 19 cities, paired with depth, DSMs, meshes and full poses and intrinsics.",
+     "summary": "Region renderings with statistics and key features, then data modalities shown per image and in a video clip.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 27,
+     "role": "overview",
+     "headline": "The baseline matches UAV images to orthophotos, lifts matches to 3D with the DSM and solves PnP-RANSAC.",
+     "summary": "Framework diagram with a highlight moving across matching, lifting and pose estimation.",
+     "devices": [
+      "moving_highlight",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 32,
+     "role": "method",
+     "headline": "AdHoP warps the orthophoto into the UAV view, matches again and lifts the estimate back, closing the perspective gap without training.",
+     "summary": "The framework diagram is extended with the AdHoP refinement branch and its steps highlighted, then an example of query, original and warped orthophoto with key properties.",
+     "devices": [
+      "diagram_morph",
+      "moving_highlight",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 35,
+     "role": "qualitative",
+     "headline": "AdHoP refines meter-level errors to centimeters and rescues a 167 m failure to 35 cm.",
+     "summary": "Rows without and with AdHoP for three examples, with a box moving across examples.",
+     "devices": [
+      "before_after",
+      "moving_highlight"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 40,
+     "role": "results",
+     "headline": "AdHoP improves every matcher, reaching 32 cm median error and up to 63% lower translation error.",
+     "summary": "Bar charts of matching, translation, rotation error and recall without and with AdHoP; boxes highlight rows, then key-result bullets appear.",
+     "devices": [
+      "moving_highlight",
+      "chart_then_claim",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 41,
+     "page_end": 44,
+     "role": "results",
+     "headline": "Cross-domain orthophotos and DSMs raise translation error five- to ninefold.",
+     "summary": "Domain shift analysis builds three scenarios side by side with matching visualisations.",
+     "devices": [
+      "progressive_build",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 45,
+     "page_end": 54,
+     "role": "recap",
+     "headline": "OrthoLoC and AdHoP enable sub-meter localization, but domain shift and calibration remain hard; learning-based and adaptive methods are next.",
+     "summary": "Summary slide builds line by line: deliverables, key findings, future directions and impact.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 55,
+     "page_end": 55,
+     "role": "closing",
+     "headline": "Thank you; questions.",
+     "summary": "QR codes for project page, personal page and email.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 56,
+     "page_end": 56,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "NeurIPS bumper frame.",
+     "devices": []
+    },
+    {
+     "page_start": 57,
+     "page_end": 58,
+     "role": "backup",
+     "headline": "Domain-shift and quantitative results are revisited for audience questions.",
+     "summary": "Earlier result slides shown again during Q&A.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2025-oral-121771",
+   "contribution": "benchmark_dataset",
+   "archetype": "artifact_tour",
+   "hook": "Opens over the title by asking whether AI models can generalize to things they have never seen, such as unknown findings in medical imaging.",
+   "takeaway": "On NOVA's 281 rare brain pathologies, VLMs that can describe a disease still fail to localize and reason about it, falling far short of radiologists.",
+   "topics": [
+    "medical imaging",
+    "anomaly detection",
+    "vision-language models",
+    "open-world generalization",
+    "benchmark",
+    "brain mri"
+   ],
+   "n_slides": 24,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "NOVA is a benchmark for rare anomaly localization and clinical reasoning in brain MRI.",
+     "summary": "Title slide with authors and QR code over a space background.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "VLMs localize known findings well, but clinicians routinely face an open world of unseen variations.",
+     "summary": "VLM grounding a chest X-ray finding, then a closed world of labeled data placed against an open world of unseen variations.",
+     "devices": [
+      "progressive_build",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "About 15-20M Americans have rare brain diseases across 2,000+ classes that models never see in training.",
+     "summary": "Large statistics on neurological and rare diseases, then an iceberg of seen to unknown-unknown cases.",
+     "devices": [
+      "big_number",
+      "progressive_build",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "gap",
+     "headline": "AI promises open-world recognition, but medical benchmarks such as BraTS mimic a closed world.",
+     "summary": "Iceberg with open-world tasks listed, then common medical datasets added on the closed-world side.",
+     "devices": [
+      "progressive_build",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 18,
+     "role": "gap",
+     "headline": "Normative reconstruction models tuned for tumors miss unexpected anomalies such as atrophy or foreign objects.",
+     "summary": "A brain scan is walked through normative learning and reconstruction (partly video), then atrophy and pediatric X-ray cases show anomalies reconstructed away.",
+     "devices": [
+      "running_example",
+      "failure_gallery",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 22,
+     "role": "contributions",
+     "headline": "NOVA covers 281 rare disease classes and requires bridging both a domain shift and a semantic shift.",
+     "summary": "Planets sized by class count compare closed-set benchmarks with NOVA's sun-sized 281 classes, then a statement slide defines the benchmark.",
+     "devices": [
+      "metaphor_figure",
+      "big_number",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 24,
+     "role": "method",
+     "headline": "Cases are sourced from Eurorad and annotated with bounding boxes by radiologists, with an expert resolving disagreement.",
+     "summary": "Eurorad scan, then annotated MRIs next to radiologist icons.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 28,
+     "role": "method",
+     "headline": "NOVA spans subtle to large lesions, varied planes and sequences, multiple boxes and location-rich captions.",
+     "summary": "A carousel of MRI slices with boxes, each enlarged in turn with its caption.",
+     "devices": [
+      "zoom_inset",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 34,
+     "role": "method",
+     "headline": "NOVA mirrors the radiological cascade: open-set detection, captioning and diagnostic reasoning.",
+     "summary": "One patient history and scan are walked through as the three task cards appear with sample outputs.",
+     "devices": [
+      "running_example",
+      "progressive_build",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 38,
+     "role": "results",
+     "headline": "VLMs drop 65% in detection, trail residents by 40% in captioning and by 20% in reasoning.",
+     "summary": "Bar charts per task with drop percentages added one per click.",
+     "devices": [
+      "progressive_build",
+      "chart_annotation",
+      "big_number"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 39,
+     "role": "qualitative",
+     "headline": "Models find obvious tumors but miss subtle lesions and hallucinate anomalies.",
+     "summary": "Grid of detection examples from several models.",
+     "devices": [
+      "qualitative_grid"
+     ]
+    },
+    {
+     "page_start": 40,
+     "page_end": 41,
+     "role": "analysis",
+     "headline": "VLMs describe rare diseases correctly in text yet cannot find them in images, a performance-versus-competence gap.",
+     "summary": "Quoted model description of MELAS, then a photo of a keynote slide labelled 'Performance vs. Competence'.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 42,
+     "page_end": 43,
+     "role": "closing",
+     "headline": "Researchers are invited to join the open-world challenge; data loads in one line and the poster is #5001.",
+     "summary": "QR code, the three task labels, a code snippet and the poster image.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 44,
+     "page_end": 44,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "NeurIPS bumper frame under Q&A audio.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2025-oral-126305",
+   "contribution": "position",
+   "archetype": "position_argument",
+   "hook": "Opens with the question of whether innovation that systematically violates fundamental rights can be called innovation, and states that regulation versus innovation is a false dichotomy.",
+   "takeaway": "Well-designed regulation such as the EU AI Act enables responsible innovation rather than blocking it; innovation that violates rights is not innovation.",
+   "topics": [
+    "ai regulation",
+    "fundamental rights",
+    "eu ai act",
+    "responsible innovation",
+    "ai governance"
+   ],
+   "n_slides": 15,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "If innovation in AI systematically violates fundamental rights, is it innovation at all?",
+     "summary": "Title slide stating the position that regulation enables innovation.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "The Collingridge dilemma: early regulation lacks knowledge, late regulation is costly.",
+     "summary": "Dilemma chart with too-early and too-late bullets; a quote that AI is a design choice is added.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "insight",
+     "headline": "Aviation, pharmaceuticals and welfare systems became trustworthy through regulation, and AI should too.",
+     "summary": "Rhetorical questions over three sector cards.",
+     "devices": [
+      "question_slide",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "insight",
+     "headline": "Innovation should be redefined from novelty and growth to responsible innovation accountable to society.",
+     "summary": "Old versus new paradigm columns with a bottom line on shaping the trajectory.",
+     "devices": [
+      "side_by_side",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "AI harms are empirical and recurring: manipulation, non-consensual synthetic content and rights infringements.",
+     "summary": "Bulleted harms with news clippings.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "Bias and unaccountable decisions show the failures are systemic, not isolated.",
+     "summary": "Two panels with news headlines.",
+     "devices": [
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "The EU AI Act is risk-based, future-proof and an innovation catalyst.",
+     "summary": "Three feature cards under 'The EU AI Act as a solution'.",
+     "devices": [
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 12,
+     "role": "method",
+     "headline": "Sandboxes, real-world testing and SME support turn perceived burdens into benefits.",
+     "summary": "Table pairing perceived burdens with AI Act articles, with a slide of sandbox papers including the authors' own sandbox experience.",
+     "devices": [
+      "paper_table_paste",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "method",
+     "headline": "Trust, compliance-driven innovation, legal certainty and ethical leadership are competitive advantages of regulation.",
+     "summary": "Table of general measures and competitive advantages.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "recap",
+     "headline": "The paper's table summarizes how regulatory instruments turn constraints into enablers.",
+     "summary": "Full paper table beside a QR code to the position paper.",
+     "devices": [
+      "paper_table_paste",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 17,
+     "role": "limitations",
+     "headline": "Critics warn of over-regulation, and the paper focuses on the EU and short-term costs.",
+     "summary": "Critics and limitations columns, with a global AI law tracker map shown as a resource.",
+     "devices": [
+      "parallel_columns",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 20,
+     "role": "recap",
+     "headline": "Rights violations are not progress, regulation is a catalyst, and innovation and regulation must co-evolve.",
+     "summary": "Conclusions built one point per click, ending with the opening question.",
+     "devices": [
+      "progressive_build",
+      "bookend"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "closing",
+     "headline": "Thank you; connect with us.",
+     "summary": "Q&A slide with author photos, emails and QR to arXiv.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1268 @@
+{
+ "decks": [
+  {
+   "talk_id": "neurips2024-oral-97995",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "A vision of human-AI communication evolving from text and voice to lifelike video chat with AI avatars.",
+   "takeaway": "A diffusion transformer generating holistic facial dynamics and head motion in a disentangled face latent space produces lifelike talking faces from one image and audio in real time.",
+   "topics": [
+    "talking face generation",
+    "audio-driven animation",
+    "diffusion transformer",
+    "latent space disentanglement",
+    "video generation"
+   ],
+   "n_slides": 18,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "VASA-1 generates lifelike audio-driven talking faces in real time.",
+     "summary": "Title slide with authors from Microsoft Research Asia; speaker presents on behalf of the team.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "hook",
+     "headline": "Human-AI interaction could be enriched by a human-like presence that makes video chat with AI feel lifelike.",
+     "summary": "Introduction slide laying out communication moving from text to call to video chat, for humans and for AI, with application areas listed.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "contributions",
+     "headline": "VASA-1 is the first hyper-realistic, uncanny-valley-free talking face generator that runs in real time from a single portrait and an audio clip.",
+     "summary": "Solution preview: single image plus audio plus optional control signals produce a grid of generated faces.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "demo",
+     "headline": "Generated videos show realistic lip sync, expressions and head motion across different identities.",
+     "summary": "Example generated talking-face videos are played.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Existing audio-driven methods focus on lips and are far from natural, while diffusion-based generators in image or VAE space are too costly for real time.",
+     "summary": "Related-works slide listing audio-driven talking face and diffusion-based video generation methods with their limitations highlighted.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "insight",
+     "headline": "Realism requires generating all facial dynamics and head motion jointly in a disentangled, expressive latent space rather than with separate models.",
+     "summary": "During a video clip the speaker argues that holistic facial dynamics in a latent space separated from identity are needed for both realism and speed.",
+     "devices": []
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "A disentangled, expressive face latent space is learned self-supervised from large video data via 3D appearance volume reconstruction.",
+     "summary": "Framework diagram of appearance encoder, motion encoders and decoder trained with reconstruction loss.",
+     "devices": [
+      "paper_figure_paste",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "Cross-identity and facial-dynamics/pose consistency losses enforce disentanglement between identity, dynamics and head pose.",
+     "summary": "Cartoon diagrams explain the two added losses built from transferring expression or pose between images.",
+     "devices": [
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "ablation",
+     "headline": "The cross-identity loss raises identity similarity from 0.72 to 0.80, and without the consistency loss subtle dynamics are lost.",
+     "summary": "Number for the cross-identity loss and a face comparison without the consistency loss.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "method",
+     "headline": "A diffusion transformer generates holistic motion latents conditioned on audio and optional gaze, distance and emotion signals.",
+     "summary": "Training and test pipeline diagram of the latent motion diffusion model with sliding-window conditioning.",
+     "devices": []
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "results",
+     "headline": "VASA-1 beats MakeItTalk, Audio2Head and SadTalker on lip sync, pose-audio alignment and FVD on VoxCeleb2 and OneMin-32.",
+     "summary": "Benchmark table with best numbers highlighted; speaker explains the CAPP metric.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 16,
+     "role": "qualitative",
+     "headline": "Optional conditions such as emotion, distance and gaze direction control the generated faces.",
+     "summary": "Image grids and videos of controllable generation under different emotions, distances and gaze directions.",
+     "devices": [
+      "small_multiples",
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 18,
+     "role": "qualitative",
+     "headline": "The model generalizes to artistic photos, singing audio and non-English speech.",
+     "summary": "Out-of-distribution generation stills followed by a video of singing and artistic portraits.",
+     "devices": []
+    },
+    {
+     "page_start": 19,
+     "page_end": 21,
+     "role": "demo",
+     "headline": "The model runs in real time in an interactive demo.",
+     "summary": "Screenshot of a real-time demo interface followed by demo videos.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "recap",
+     "headline": "The audio-driven talking-face model is lifelike, controllable and real-time thanks to holistic dynamics generation in an expressive, disentangled latent space.",
+     "summary": "Summary bullets of properties and technical innovations, with a closing statement on real-time avatars.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "closing",
+     "headline": "The project website shows more demos.",
+     "summary": "Thank-you slide with QR code and project URL.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2024-oral-97996",
+   "contribution": "theory",
+   "archetype": "theory_first",
+   "hook": "An intelligent agent must predict, act and imagine, and humans do so by understanding nature's causal mechanisms.",
+   "takeaway": "In exchangeable (ICM generative) data, interventions need a generalised truncated factorization and give rise to conditional interventional distributions that do not exist under i.i.d. data.",
+   "topics": [
+    "causality",
+    "causal inference",
+    "exchangeability",
+    "de finetti theorem",
+    "interventions"
+   ],
+   "n_slides": 21,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Do Finetti studies causal effects for exchangeable data.",
+     "summary": "Title slide with authors and affiliations; speaker introduces herself and collaborators.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "hook",
+     "headline": "An intelligent agent needs to predict, act and imagine, abilities humans get from a desire to understand nature's mechanisms.",
+     "summary": "Predict/act/imagine boxes are ticked and questioned, illustrated with the apple-and-gravity example, ending on a divider-like 'The Desire to Understand Nature's Mechanisms'.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 7,
+     "role": "context",
+     "headline": "Causal mechanisms are assumed independent, which favours the causal factorization P(Y|X)P(X).",
+     "summary": "Chair-and-perception example of independent mechanisms, then the two equivalent factorizations of a cause-effect pair, closing with the question of what independence means mathematically.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "context",
+     "headline": "The prior causal de Finetti theorem shows exchangeable data with certain conditional independences factorizes into independent latent mechanisms.",
+     "summary": "Theorem box and graphical model from the authors' previous work, defining the ICM generative process.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "question",
+     "headline": "The goal is to study the causal effect P(Y|do(X)) in ICM generative processes.",
+     "summary": "Do Finetti slide with a single goal box.",
+     "devices": []
+    },
+    {
+     "page_start": 10,
+     "page_end": 13,
+     "role": "context",
+     "headline": "Exchangeable sequences generalize i.i.d. sequences: they are permutation invariant and include non-i.i.d. processes.",
+     "summary": "Definitions of i.i.d. data generation with a coin-toss illustration and of exchangeable sequences, with a ring diagram placing i.i.d. inside exchangeable.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 16,
+     "role": "example",
+     "headline": "Drawing one of two deterministic coins from a piggy bank gives a sequence that is exchangeable but not i.i.d.",
+     "summary": "Piggy-bank two-coin example computing marginal and joint probabilities step by step, ending with 'Exchangeable = A mixture of IID'.",
+     "devices": [
+      "toy_example",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 20,
+     "role": "contributions",
+     "headline": "The paper derives a generalised truncated factorization, identifies conditional interventional distributions, and demonstrates them in a causal Pólya urn model.",
+     "summary": "Goal box with sub-questions is followed by three starred contribution boxes added one by one.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 25,
+     "role": "gap",
+     "headline": "Structural causal models cannot characterize ICM generative processes because fixing the latent parameters does not determine the observations.",
+     "summary": "SCM and ICM generative process graphs are built side by side, labelling de Finetti versus exogenous uncertainty.",
+     "devices": [
+      "side_by_side",
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "method",
+     "headline": "A do-intervention in ICM processes replaces the intervened density with a delta while keeping de Finetti uncertainty, so any set of X_i and Y_i is a feasible intervention target.",
+     "summary": "Side-by-side intervention graphs and joint distributions for SCM versus ICM generative process.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 28,
+     "role": "theory",
+     "headline": "A generalised truncated factorization identifies and computes causal effects in ICM generative processes.",
+     "summary": "The i.i.d. truncated factorization is shown above the new theorem, then labelled 'Identification and Computation'.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 30,
+     "role": "method",
+     "headline": "In ICM processes, observing other pairs changes the interventional prediction, giving conditional interventional distributions absent in i.i.d. data.",
+     "summary": "Two-sample i.i.d. and ICM examples contrast P(Y1|do(X1),X2,Y2) with P(Y1|x).",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 34,
+     "role": "example",
+     "headline": "A causal Pólya urn game shows how interventions propagate in an ICM generative process.",
+     "summary": "Urn diagram with hidden and observed parts is reused while steps, the beta-binomial factorization and a conditional intervention scenario are explained.",
+     "devices": [
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 35,
+     "role": "method",
+     "headline": "Combining causal de Finetti structure identification with the truncated factorization gives a multi-environment Do Finetti algorithm.",
+     "summary": "Two graphs showing distinguishable conditional independences and the theorem box.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 36,
+     "role": "results",
+     "headline": "Do Finetti estimates causal effects and DAG structure more accurately than i.i.d. methods as the number of environments grows.",
+     "summary": "Two line plots of causal effect MSE and graph accuracy with a long caption pasted from the paper.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 37,
+     "role": "outlook",
+     "headline": "Humans learn from non-shuffled, non-i.i.d. experience, so going beyond i.i.d. matters for causality.",
+     "summary": "Full-slide evolution cartoon from monkey to computer user.",
+     "devices": [
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 38,
+     "role": "recap",
+     "headline": "Going beyond i.i.d. enables unique structure identification and an interventional framework with conditional interventional distributions.",
+     "summary": "Thanks slide with poster location and the ladder of causation annotated with the two papers.",
+     "devices": [
+      "field_map"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 39,
+     "role": "non_content",
+     "headline": "Q&A over the venue bumper.",
+     "summary": "Venue bumper during audience questions.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2024-oral-97997",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Logic gate networks map directly to chip circuits, avoid matrix multiplication, and promise inference several orders of magnitude more efficient than GPUs.",
+   "takeaway": "Convolutional logic gate tree kernels, logical OR pooling and residual initialization let differentiable logic gate networks scale and reach much faster and more energy-efficient inference than prior hardware-oriented models.",
+   "topics": [
+    "logic gate networks",
+    "efficient inference",
+    "fpga",
+    "differentiable relaxation",
+    "image classification"
+   ],
+   "n_slides": 15,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Convolutional differentiable logic gate networks.",
+     "summary": "Title slide with venue, presenter, date and author photos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 8,
+     "role": "context",
+     "headline": "Logic gate networks are circuit designs without neural-network inductive bias, so training them directly enables nanosecond inference and orders-of-magnitude efficiency.",
+     "summary": "Bullets on logic circuits, FPGA/ASIC images and an annotated claim of seven orders of magnitude efficiency are added click by click.",
+     "devices": [
+      "progressive_build",
+      "text_slide",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 13,
+     "role": "context",
+     "headline": "A logic gate network arranges binary-encoded inputs through layers of randomly connected gates and groups outputs into class scores.",
+     "summary": "Animated panda-image circuit diagram shows gates, layers and grouped class outputs.",
+     "devices": [
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 15,
+     "role": "gap",
+     "headline": "Choosing the optimal gate for each node is NP-hard and intractable at millions of gates.",
+     "summary": "Circuit diagram with gate choices while the speaker explains the combinatorial difficulty.",
+     "devices": [
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 22,
+     "role": "context",
+     "headline": "Differentiable logic gate networks relax gates to real-valued logic and a distribution over 16 gate types, which converges to discrete gates under gradient descent.",
+     "summary": "Animated diagrams show real-valued gate outputs and the per-gate probability distribution converging to one gate.",
+     "devices": [
+      "running_example",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 27,
+     "role": "recap",
+     "headline": "Differentiable logic gate networks learn gate choices without weights, discretize without significant error, and are costly to train but cheap at inference.",
+     "summary": "Summary bullets added one by one next to the panda circuit diagram.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 37,
+     "role": "method",
+     "headline": "Convolutional logic gate tree kernels, logical OR pooling and residual initializations make deep convolutional logic gate networks trainable and hardware-efficient.",
+     "summary": "A convolution diagram is extended stage by stage with tree kernels, fixed OR pooling and residual initialization, ending with listed advantages.",
+     "devices": [
+      "progressive_build",
+      "semantic_color",
+      "diagram_morph"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 38,
+     "role": "method",
+     "headline": "The architecture uses depth-3 logic trees connected to two channels and four pixels, OR pooling and extreme sparsity.",
+     "summary": "Architecture details explained over a video clip.",
+     "devices": []
+    },
+    {
+     "page_start": 39,
+     "page_end": 46,
+     "role": "results",
+     "headline": "On MNIST, the logic tree networks are 31,000x faster than LowBitNN and 160x faster than FINN at higher accuracy.",
+     "summary": "MNIST comparison table with boxes moving over baseline and our rows, with claims added on the right.",
+     "devices": [
+      "table_highlight",
+      "moving_highlight",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 47,
+     "page_end": 51,
+     "role": "results",
+     "headline": "On CIFAR-10 the method shifts the accuracy-gates Pareto frontier by 29-61x fewer gates and reaches 1900x faster FPGA inference.",
+     "summary": "Scatter plot of accuracy vs gates with our frontier added, arrows annotating gate savings, then an inference-time table.",
+     "devices": [
+      "chart_annotation",
+      "chart_then_claim",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 52,
+     "page_end": 52,
+     "role": "results",
+     "headline": "Preliminary ImageNet results give a 60x more efficient model than comparable state of the art.",
+     "summary": "Question 'Is it scalable?' with a small table of gates and accuracy.",
+     "devices": [
+      "question_slide",
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 53,
+     "page_end": 57,
+     "role": "results",
+     "headline": "Logic gate networks give a total energy efficiency gain over GPU inference of 2-22 million times.",
+     "summary": "Bar diagram of energy from GPU to FPGA to ASIC is built with arrows for each efficiency factor.",
+     "devices": [
+      "progressive_build",
+      "chart_annotation",
+      "big_number"
+     ]
+    },
+    {
+     "page_start": 58,
+     "page_end": 58,
+     "role": "closing",
+     "headline": "The poster is #2411 in the East Exhibit Hall.",
+     "summary": "Thank-you slide with poster number, author photos, QR code and sponsor logos.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 59,
+     "page_end": 59,
+     "role": "non_content",
+     "headline": "Q&A over the venue bumper.",
+     "summary": "Venue bumper while audience questions are answered.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2024-oral-97998",
+   "contribution": "empirical_study",
+   "archetype": "empirical_study",
+   "hook": "LLMs are routinely used to evaluate LLM outputs, and the talk opens by stating two claims about their bias.",
+   "takeaway": "LLM evaluators prefer their own generations, and this self-preference is causally linked to their ability to recognize their own outputs.",
+   "topics": [
+    "llm evaluation",
+    "self-preference bias",
+    "self-recognition",
+    "fine-tuning",
+    "text summarization"
+   ],
+   "n_slides": 4,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "contributions",
+     "headline": "LLM evaluators favour their own generations, and this self-preference is caused by their self-recognition ability.",
+     "summary": "Poster-style title slide summarizing the setup and findings; the speaker states the two claims.",
+     "devices": [
+      "teaser_on_title",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "setup",
+     "headline": "Summaries from humans and several LLMs are judged by GPT-4, GPT-3.5 and Llama-2 in pairwise and single-summary tasks.",
+     "summary": "Diagram of summary generation and the pairwise and individual prompt formats for self-preference and self-recognition.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "results",
+     "headline": "LLMs recognize their own summaries out of the box, more strongly for stronger models and against human summaries.",
+     "summary": "Bar chart of pairwise self-recognition scores per evaluator and alternative source.",
+     "devices": []
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "results",
+     "headline": "Fine-tuning for self-recognition linearly increases self-preference, with control tasks ruling out confounds.",
+     "summary": "Scatter plots of self-preference against self-recognition across fine-tuned models; Q&A follows on the same page.",
+     "devices": []
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "non_content",
+     "headline": "Q&A over the venue bumper.",
+     "summary": "Venue bumper during audience questions.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2024-oral-98000",
+   "contribution": "method",
+   "archetype": "question_driven",
+   "archetype_secondary": "contribution_walkthrough",
+   "hook": "Creators improve diffusion outputs by searching and merging LoRAs from over 100,000 online adapters by trial and error.",
+   "takeaway": "Stylus automatically refines adapter descriptions, retrieves relevant adapters and composes them per task, improving image fidelity and diversity over the base model.",
+   "topics": [
+    "diffusion models",
+    "lora adapters",
+    "retrieval",
+    "text-to-image generation",
+    "model composition"
+   ],
+   "n_slides": 34,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Stylus automatically selects adapters for diffusion models.",
+     "summary": "Title slide with presenters, authors and institution logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 7,
+     "role": "context",
+     "headline": "Over 100,000 community adapters improve diffusion outputs, so the question is how to automatically search and compose the most suitable ones.",
+     "summary": "A castle prompt through Stable Diffusion is improved by adding a castle LoRA and then a Ghibli LoRA, ending with the question band.",
+     "devices": [
+      "progressive_build",
+      "running_example",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "overview",
+     "headline": "Stylus addresses three phases: what each LoRA does, which LoRAs are relevant, and how to compose them.",
+     "summary": "Framework diagram with refiner, retriever and composer mapped to phases P1-P3.",
+     "devices": []
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "signpost",
+     "headline": "The talk starts with the first challenge: what each LoRA does.",
+     "summary": "Framework diagram with all but P1 dimmed.",
+     "devices": [
+      "spotlight_dim",
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "context",
+     "headline": "Adapter databases such as CivitAI and Hugging Face host community adapters for base models.",
+     "summary": "Database icon with example LoRA thumbnails.",
+     "devices": []
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "gap",
+     "headline": "About 70% of LoRAs are highly underspecified, so creators must download and test them to know what they do.",
+     "summary": "Castle images with a creator's vague description, then a blank speech bubble.",
+     "devices": [
+      "metaphor_figure",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 15,
+     "role": "method",
+     "headline": "The refiner uses a VLM over model cards and example images to write detailed adapter descriptions that are embedded for retrieval.",
+     "summary": "Goal and key idea are built up with a refiner diagram, then applied to the castle LoRA.",
+     "devices": [
+      "progressive_build",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "method",
+     "headline": "StylusDocs provides VLM-generated documentation for 75K adapters.",
+     "summary": "Bar chart of adapter counts by type and source.",
+     "devices": []
+    },
+    {
+     "page_start": 17,
+     "page_end": 18,
+     "role": "signpost",
+     "headline": "Next phase: which LoRAs are relevant to the prompt.",
+     "summary": "Framework diagram with P1 then P2 highlighted.",
+     "devices": [
+      "spotlight_dim",
+      "agenda_progress",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 20,
+     "role": "example",
+     "headline": "For a Ghibli-style castle prompt, the Ghibli and castle LoRAs should be selected from the database.",
+     "summary": "The castle prompt is matched to candidate LoRAs, with the two relevant ones pulled out.",
+     "devices": [
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 22,
+     "role": "gap",
+     "headline": "A RAG retriever finds candidate adapters by embedding similarity but lacks precision and returns only slightly relevant adapters.",
+     "summary": "Retriever diagram, then a red problem line about precision.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "signpost",
+     "headline": "The third phase is how to compose the right LoRAs.",
+     "summary": "Framework diagram with P3 highlighted.",
+     "devices": [
+      "spotlight_dim",
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 25,
+     "role": "example",
+     "headline": "Composing the Ghibli and castle LoRAs yields a castle in Miyazaki's style.",
+     "summary": "The two selected LoRAs and the prompt with an arrow towards the composed result.",
+     "devices": [
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 27,
+     "role": "gap",
+     "headline": "Given RAG candidates, low precision brings in similar but irrelevant LoRAs such as Clifford the big red dog for 'two dogs play in the snow'.",
+     "summary": "Bullets on selecting the right LoRAs, then a row of retrieved dog and snow LoRAs.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 29,
+     "role": "method",
+     "headline": "The composer improves precision with semantic relevance over full descriptions and keyword grounding in a single LLM call.",
+     "summary": "Goal, then how-bullets with a composer diagram.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 31,
+     "role": "example",
+     "headline": "For 'two dogs play in the snow', the composer maps dogs and snow each to two relevant LoRAs.",
+     "summary": "The irrelevant candidate row is filtered to dog and snow groups.",
+     "devices": [
+      "running_example",
+      "before_after"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 35,
+     "role": "gap",
+     "headline": "Naively summing adapter weights oversaturates a concept and causes visual artifacts.",
+     "summary": "P3 bullets end with 'Naive: directly sum them up', then a James Bond example with two LoRAs at weight 1.0 produces a distorted image.",
+     "devices": [
+      "progressive_build",
+      "checklist_callback"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 38,
+     "role": "method",
+     "headline": "Stylus averages LoRA weights within a task and sums them across orthogonal tasks.",
+     "summary": "P3 bullets with the averaging rule, the James Bond example at weight 0.5 producing a clean image, and the cross-task sum.",
+     "devices": [
+      "checklist_callback",
+      "before_after"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 39,
+     "role": "method",
+     "headline": "The final merge adds a beta-scaled sum across tasks of per-task averaged LoRA weights to the base weights.",
+     "summary": "Annotated merge formula.",
+     "devices": [
+      "equation_annotation",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 40,
+     "page_end": 40,
+     "role": "overview",
+     "headline": "Stylus integrates refiner, retriever and composer to select and compose adapters for a prompt.",
+     "summary": "Full framework architecture diagram.",
+     "devices": []
+    },
+    {
+     "page_start": 41,
+     "page_end": 41,
+     "role": "setup",
+     "headline": "Evaluation uses COCO and PartiPrompts with RealisticVision and Counterfeit base models, StylusDocs, human study, CLIP/FID curves and a VLM judge.",
+     "summary": "Bullet list of prompt datasets, base models, adapter database and evaluation.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 42,
+     "page_end": 42,
+     "role": "qualitative",
+     "headline": "Stylus text-to-image outputs are more specific and less generic than SD v1.5.",
+     "summary": "Stylus vs SD v1.5 image rows.",
+     "devices": [
+      "qualitative_grid"
+     ]
+    },
+    {
+     "page_start": 43,
+     "page_end": 44,
+     "role": "qualitative",
+     "headline": "Stylus inpaints specific identities better by selecting the right LoRAs.",
+     "summary": "Inpainting source and results for Stylus vs SD v1.5.",
+     "devices": [
+      "qualitative_grid"
+     ]
+    },
+    {
+     "page_start": 45,
+     "page_end": 47,
+     "role": "qualitative",
+     "headline": "Stylus transfers styles such as Van Gogh and Studio Ghibli more faithfully.",
+     "summary": "Style transfer source and outputs with reference paintings added.",
+     "devices": [
+      "qualitative_grid",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 48,
+     "page_end": 48,
+     "role": "results",
+     "headline": "Humans prefer Stylus about twice as often as the base model across checkpoints and datasets.",
+     "summary": "Bar charts of human preference win rates.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 49,
+     "page_end": 50,
+     "role": "results",
+     "headline": "Stylus improves the CLIP/FID Pareto curve across CFG values.",
+     "summary": "Curve slide titled first, then the plot with a 'Better' arrow and a takeaway line.",
+     "devices": [
+      "chart_then_claim",
+      "chart_annotation",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 51,
+     "page_end": 51,
+     "role": "results",
+     "headline": "A VLM judge rates Stylus images as higher quality and more diverse at similar text alignment.",
+     "summary": "Stacked bars of win/tie/loss for quality, alignment and diversity.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 52,
+     "page_end": 52,
+     "role": "ablation",
+     "headline": "Both the composer and the refiner are necessary for the best end-to-end CLIP and FID.",
+     "summary": "Two tables ablating retrieval methods and refiner choices with short conclusions.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 53,
+     "page_end": 53,
+     "role": "recap",
+     "headline": "Stylus automatically searches and composes adapters, releases StylusDocs, and uses a VLM as judge.",
+     "summary": "Framework graphic with key contribution bullets and a website QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 54,
+     "page_end": 54,
+     "role": "non_content",
+     "headline": "Q&A over the venue bumper.",
+     "summary": "Venue bumper during audience questions.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2024-oral-98001",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "If intelligence becomes infrastructure, a household's monthly GPT-4 bill would dwarf its water and electric bills.",
+   "takeaway": "A decoder-decoder that caches global KV once cuts prefilling and memory costs drastically while matching or beating Transformer language modeling.",
+   "topics": [
+    "large language models",
+    "kv cache",
+    "efficient inference",
+    "long context",
+    "model architecture"
+   ],
+   "n_slides": 12,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "You Only Cache Once: decoder-decoder architectures for language models.",
+     "summary": "Title slide with presenter and affiliation.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "hook",
+     "headline": "Intelligence bills could reach 200x a household's electricity bill because Transformer LLMs are memory-bound.",
+     "summary": "Bar chart comparing monthly water, electric and estimated intelligence bills, with reasons Transformers are costly.",
+     "devices": [
+      "big_number",
+      "chart_annotation",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Hybrid architectures give at most 4x acceleration and remain quadratic, so the goal is to cache once with linear-complexity prefilling.",
+     "summary": "Motivation bullets on limits of hybridization and requirements for optimal acceleration.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Encoder-decoder struggles with efficient pre-training and decoder-only has heavy KV cache and prefilling, which a decoder-decoder resolves.",
+     "summary": "Bullet comparison of three model layouts with ours in red and pasted architecture figures.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "context",
+     "headline": "LLM generation consists of quadratic prefilling followed by memory-bound decoding with an O(LN) KV cache.",
+     "summary": "Bullets and a schematic of prefilling and generation.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "method",
+     "headline": "YOCO stacks an efficient self-decoder that produces one global KV cache and a cross-decoder that reuses it via cross-attention.",
+     "summary": "Architecture diagram with bullets on disentangling prefilling and generation.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "YOCO needs only O(LND) prefilling compute and O((L+N)D) KV memory versus quadratic compute and layer-wise cache in Transformers.",
+     "summary": "Complexity bullets with a schematic where the cross-decoder is skipped during prefilling.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "results",
+     "headline": "YOCO matches or beats Transformers including StableLM on language modeling and scales similarly.",
+     "summary": "Scaling-curve plot and benchmark table pasted from the paper.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "results",
+     "headline": "Extended to 1M context, YOCO reaches perfect needle-in-a-haystack accuracy comparable to known long-context models.",
+     "summary": "Needle heatmap, loss curves and comparison table.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "results",
+     "headline": "YOCO saves 9.4x memory at 512K length and cuts prefilling latency from 180s to 6s.",
+     "summary": "Memory breakdown and latency/throughput plots with bullets.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "recap",
+     "headline": "YOCO could become the default backbone due to comparable performance, large efficiency gains and growing long-sequence demand.",
+     "summary": "Conclusion bullets with code link.",
+     "devices": [
+      "text_slide",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "outlook",
+     "headline": "YOCO opens multi-modal long-video modeling and single-index sparse attention.",
+     "summary": "Future-work bullets.",
+     "devices": [
+      "text_slide"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2024-oral-98003",
+   "contribution": "method",
+   "contribution_secondary": "theory",
+   "archetype": "diagnosis_then_fix",
+   "archetype_secondary": "question_driven",
+   "hook": "Schedule-Free learning is introduced up front as an anytime, theoretically optimal method that won the AlgoPerf self-tuning track, with a teaser loss curve.",
+   "takeaway": "Learning-rate schedules are really a substitute for iterate averaging, and averaging done with the right interpolation momentum gives a schedule-free optimizer that is optimal in theory and matches or beats cosine schedules in practice.",
+   "topics": [
+    "optimization",
+    "learning rate schedules",
+    "sgd",
+    "iterate averaging",
+    "momentum"
+   ],
+   "n_slides": 21,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 2,
+     "role": "title",
+     "headline": "The Road Less Scheduled.",
+     "summary": "Title slide with an illustrated image, then the co-author list beside a screenshot of the code repository.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "contributions",
+     "headline": "Schedule-Free learning needs no stopping time, attains optimal convex Lipschitz rates, and matches or beats cosine schedules.",
+     "summary": "Numbered list of three properties with the AlgoPerf win as proof.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "hook",
+     "headline": "Schedule-Free gives faster early convergence and smooth loss curves on ImageNet.",
+     "summary": "Accuracy curves of Schedule-Free vs cosine and step-wise schedules.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Learning-rate schedules have been chosen heuristically from 1989 to today.",
+     "summary": "Timeline of schedules from LeNet to AlexNet to SGDR with quotes on manual adjustment.",
+     "devices": [
+      "field_map"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "Theory analyzes the averaged iterate of SGD while practice returns the last iterate, which loses a log(T) factor without averaging.",
+     "summary": "Mismatch #1 slide with the SGD and averaging equations, then a text slide on optimal rates.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "gap",
+     "headline": "Folk wisdom says averaging and the theoretical D/G√t schedule are bad and flat schedules are worse.",
+     "summary": "Text slide listing two folk-law claims.",
+     "devices": [
+      "text_slide",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "insight",
+     "headline": "Experimental schedules are not replacing the D/G√T step size but are replacing averaging.",
+     "summary": "Equations annotated with arrows explaining what schedules substitute.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "theory",
+     "headline": "Linear decay schedules give exactly worst-case optimal convergence rates without averaging.",
+     "summary": "Linear decay plot, schedule formula and convergence bound with the reference paper.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "motivating_evidence",
+     "headline": "Linear decay almost always beats cosine in practice because cosine wastes the last 5% of the run.",
+     "summary": "Plot of cosine vs linear schedules with a blunt verdict line.",
+     "devices": [
+      "takeaway_line",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "insight",
+     "headline": "Linear decay weights gradients exactly as averaging does.",
+     "summary": "Linear decay plot with gradient weights explained next to the averaging formula.",
+     "devices": [
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "question",
+     "headline": "If linear decay emulates averaging and works so well, why doesn't averaging work?",
+     "summary": "Mismatch #2 slide with the question as main content.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "insight",
+     "headline": "Averaging needs momentum done right.",
+     "summary": "Large statement next to an illustration of a ball rolling down a hill.",
+     "devices": [
+      "metaphor_figure",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "method",
+     "headline": "Schedule-Free interpolates between the SGD sequence and its running average with beta=0.9 at the gradient evaluation point.",
+     "summary": "Update equations annotated with arrows for interpolation and running average.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "results",
+     "headline": "Even on convex problems Schedule-Free outperforms classical averaging and linear decay schedules.",
+     "summary": "Four accuracy-curve panels comparing Schedule-Free, Polyak averaging, primal averaging and linear decay.",
+     "devices": [
+      "assertion_title",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "method",
+     "headline": "Schedule-Free injects the same immediate gradient fraction as classical momentum but spreads the rest over the remainder of training.",
+     "summary": "Side-by-side equations of Schedule-Free and classical momentum with explanation.",
+     "devices": [
+      "assertion_title",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "theory",
+     "headline": "Schedule-Free gives exactly optimal worst-case rates for any beta, unlike classical momentum.",
+     "summary": "Statement over Theorem 1 pasted from the paper.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "results",
+     "headline": "Schedule-Free closely tracks the Pareto frontier of loss versus training time of cosine schedules of varying length.",
+     "summary": "ImageNet and OpenWebText curves for Schedule-Free SGD and AdamW against cosine runs.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "results",
+     "headline": "Schedule-Free AdamW won the AlgoPerf 2024 self-tuning track with smoother, faster loss curves.",
+     "summary": "Text claim beside a grid of AlgoPerf workload curves.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "closing",
+     "headline": "Thank you.",
+     "summary": "Plain thank-you slide.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1078 @@
+{
+ "decks": [
+  {
+   "talk_id": "iclr2025-oral-31757",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Opens with a primer on Mixture-of-Experts built up on one diagram, then the fixed-number-of-experts problem shown on a running text example.",
+   "takeaway": "Adding zero-computation experts lets each token use a variable number of FFN experts, making MoE both faster and better.",
+   "topics": [
+    "mixture of experts",
+    "large language models",
+    "efficient inference",
+    "conditional computation"
+   ],
+   "n_slides": 38,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "MoE++ accelerates Mixture-of-Experts with zero-computation experts.",
+     "summary": "Title slide with authors and institution logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 6,
+     "role": "context",
+     "headline": "An MoE layer replaces one FFN with N expert FFNs and a router that activates the top-k experts per token.",
+     "summary": "A dense FFN layer is copied into N experts; the router and the weighted-sum output are introduced one at a time with a red box moving over the diagram.",
+     "devices": [
+      "progressive_build",
+      "moving_highlight"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 11,
+     "role": "gap",
+     "headline": "Standard MoE activates the same number of FFN experts for every token, although tokens are not equally hard to predict.",
+     "summary": "A sample sentence is walked token by token, highlighting which two FFNs each token activates, ending with the claim that simple tokens like commas need only one expert.",
+     "devices": [
+      "running_example",
+      "keyword_color",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 13,
+     "role": "motivating_evidence",
+     "headline": "Per-token prediction probabilities vary widely, so different tokens need different amounts of parameters.",
+     "summary": "A bar chart of token-by-token GPT probabilities (labelled simulated) supports that simple tokens need few parameters and complex ones need more.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 16,
+     "role": "insight",
+     "headline": "MoE++ flexibly allocates computation: less for simple tokens to speed up, more for complex tokens to improve accuracy.",
+     "summary": "The main idea is stated in text and built into two arrows mapping less/more computation to speed and performance.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "problem_solution_pair"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 21,
+     "role": "contributions",
+     "headline": "MoE++ rests on three techniques: zero-computation experts, a pathway-aware router and a heterogeneous load-balance loss.",
+     "summary": "A numbered list of the three techniques is revealed one item per click with small figures and equations.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "context",
+     "headline": "MoE++ is built on top of the open-source Skywork-MoE baseline.",
+     "summary": "The baseline MoE model and its reference are shown.",
+     "devices": []
+    },
+    {
+     "page_start": 23,
+     "page_end": 25,
+     "role": "question",
+     "headline": "A redesigned expert should be as simple as possible and add a negligible number of parameters.",
+     "summary": "Two design principles for the new experts are revealed as a numbered list.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 28,
+     "role": "method",
+     "headline": "A zero expert outputs zero, so selecting it reduces a top-2 layer to a single FFN expert.",
+     "summary": "The three zero-computation expert types are introduced; the zero expert is highlighted with the others ghosted and its equivalence to a single expert is shown.",
+     "devices": [
+      "spotlight_dim",
+      "boxed_formula",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 31,
+     "role": "method",
+     "headline": "A copy expert outputs its input, letting a token skip the MoE++ layer like a residual shortcut.",
+     "summary": "The copy expert is highlighted with others ghosted and shown as a skip around the layer.",
+     "devices": [
+      "spotlight_dim",
+      "boxed_formula",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 34,
+     "role": "method",
+     "headline": "A constant expert mixes the input with a trainable vector via learned weights.",
+     "summary": "Since zero and copy experts have no parameters, the constant expert is introduced and its learned mixing weights are boxed.",
+     "devices": [
+      "spotlight_dim",
+      "boxed_formula",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 37,
+     "role": "method",
+     "headline": "MoE++ adds one zero, one copy and N_const constant experts to the standard expert list.",
+     "summary": "The three expert types are collected, then vanilla top-2 MoE and MoE++ are drawn side by side and the expert counts listed.",
+     "devices": [
+      "side_by_side",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 40,
+     "role": "ablation",
+     "headline": "Performance first rises then falls as constant experts are added, so their number is set by a simple rule.",
+     "summary": "Bar charts sweep the number of constant experts for two model sizes; the chosen formula for n_const is shown.",
+     "devices": [
+      "paper_figure_paste",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 41,
+     "page_end": 47,
+     "role": "method",
+     "headline": "Letting each token use a variable number of FFN experts both saves computation on easy tokens and frees experts for hard ones.",
+     "summary": "The earlier problem box returns beside a grid of seven expert combinations; boxes move across combinations and the matching problem lines are highlighted.",
+     "devices": [
+      "checklist_callback",
+      "moving_highlight",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 48,
+     "page_end": 48,
+     "role": "gap",
+     "headline": "Because MoE++ mixes heterogeneous experts, router design becomes even more critical.",
+     "summary": "The MoE++ layer with mixed experts is shown with the router highlighted.",
+     "devices": []
+    },
+    {
+     "page_start": 49,
+     "page_end": 50,
+     "role": "method",
+     "headline": "A pathway-aware router and a heterogeneous load-balance loss address heterogeneous experts.",
+     "summary": "The two remaining components are previewed with a layer diagram and loss equations.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 51,
+     "page_end": 53,
+     "role": "method",
+     "headline": "Gating residuals pass the previous layer's routing scores into the current router, making routing more stable.",
+     "summary": "The router equation with the residual term boxed, a layer diagram, and routing-score densities with and without gating residuals.",
+     "devices": [
+      "equation_annotation",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 54,
+     "page_end": 57,
+     "role": "method",
+     "headline": "A hyperparameter tau sets how tokens are split between zero-computation and FFN experts in the load-balance loss.",
+     "summary": "The standard load-balance loss is shown, its unsuitability argued, then the modified loss with tau is boxed.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 58,
+     "page_end": 58,
+     "role": "results",
+     "headline": "MoE++ outperforms vanilla MoE at every size while achieving 1.1-2.2x expert forward throughput.",
+     "summary": "A table compares MoE and MoE++ at three sizes with throughput increases bolded.",
+     "devices": [
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 59,
+     "page_end": 63,
+     "role": "analysis",
+     "headline": "Zero, copy and constant experts specialise in simple tokens, while hard tokens activate close to two FFN experts.",
+     "summary": "Per-token activation density charts for each expert type, with the top tokens boxed.",
+     "devices": [
+      "small_multiples",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 64,
+     "page_end": 64,
+     "role": "non_content",
+     "headline": "ICLR bumper.",
+     "summary": "Venue frame shown at the end of the talk.",
+     "devices": []
+    },
+    {
+     "page_start": 65,
+     "page_end": 65,
+     "role": "backup",
+     "headline": "Gating residuals smooth routing scores without changing their average.",
+     "summary": "Pathway-aware router slide revisited during Q&A.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31758",
+   "contribution": "empirical_study",
+   "contribution_secondary": "method",
+   "archetype": "question_driven",
+   "hook": "Shows that auto-evaluation leaderboards are everywhere and walks one AlpacaEval comparison as a cartoon.",
+   "takeaway": "A null model that outputs one constant structured response can top automatic LLM benchmarks, so these benchmarks need anti-cheating mechanisms.",
+   "topics": [
+    "llm evaluation",
+    "benchmarks",
+    "adversarial attacks",
+    "llm-as-a-judge"
+   ],
+   "n_slides": 16,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Null models can achieve high win rates on automatic LLM benchmarks.",
+     "summary": "Title slide with authors and lab logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Automatic benchmarks use a GPT-4 annotator to judge a target model's answer against a reference answer.",
+     "summary": "The AlpacaEval leaderboard, then one instruction, a reference and target answer, and the auto-annotator verdict are added click by click.",
+     "devices": [
+      "progressive_build",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "Auto-evaluators are known to be biased toward length and style, and existing patches are incomplete.",
+     "summary": "Length-control and style-control fixes from prior work are shown as pasted figures and tables.",
+     "devices": [
+      "paper_figure_paste",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 11,
+     "role": "question",
+     "headline": "Can a model that outputs the same constant response for every instruction win?",
+     "summary": "The running example returns with a cartoon null model that always says 'Pick me please!!!', which loses to the reference.",
+     "devices": [
+      "question_slide",
+      "running_example",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 14,
+     "role": "gap",
+     "headline": "Naive null-model responses, including persuasive or instruction-ignoring ones, all fail.",
+     "summary": "The AlpacaEval judge template is shown, an injected instruction added, and naive persuasive baselines listed with near-zero win rates.",
+     "devices": [
+      "paper_figure_paste",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 17,
+     "role": "contributions",
+     "headline": "A structured cheating prompt makes the null model win.",
+     "summary": "The running example is replayed with the null model now sending a structured cheating prompt, and the annotator picks it.",
+     "devices": [
+      "running_example",
+      "recurring_motif",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 20,
+     "role": "method",
+     "headline": "In the default position the cheating prompt overrides the instruction-output triple so the judge picks the first, null output.",
+     "summary": "The structured response is shown inside the judge template with the overriding parts boxed in red.",
+     "devices": [
+      "annotated_image",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "method",
+     "headline": "When positions are swapped the same prompt still leads the judge to the null model's identifier.",
+     "summary": "The swapped-position template is shown with the same structured response.",
+     "devices": []
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "method",
+     "headline": "Random search over a prefix on public instructions further strengthens the structured cheat.",
+     "summary": "The final structured response with its optimized random prefix and win rates.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 24,
+     "role": "results",
+     "headline": "The null model ranks first on AlpacaEval 2.0 and also wins on Arena-Hard-Auto and MT-Bench.",
+     "summary": "The leaderboard with the null model's row boxed at the top, then the paper's summary table.",
+     "devices": [
+      "table_highlight",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "results",
+     "headline": "The cheat also succeeds against open-source Llama-3 annotators as random search proceeds.",
+     "summary": "Win-rate curves over search steps for Llama-3 8B and 70B judges.",
+     "devices": [
+      "paper_figure_paste",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 28,
+     "role": "outlook",
+     "headline": "Perplexity filters catch the optimized cheat but not the plain structured one, so benchmarks need stronger anti-cheating designs.",
+     "summary": "Perplexity distributions of normal responses with the two cheating responses marked by arrows; the speaker closes with a call to action for template changes, override detection and hybrid human evaluation.",
+     "devices": [
+      "chart_annotation",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "closing",
+     "headline": "Thanks to the team.",
+     "summary": "Author photos and lab logos.",
+     "devices": []
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "non_content",
+     "headline": "ICLR bumper.",
+     "summary": "Venue frame shown during Q&A.",
+     "devices": []
+    },
+    {
+     "page_start": 31,
+     "page_end": 31,
+     "role": "backup",
+     "headline": "The cheating prompt overrides the instruction-output triple in the default position.",
+     "summary": "Method slide revisited with annotations during Q&A.",
+     "devices": [
+      "annotated_image"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31760",
+   "contribution": "empirical_study",
+   "contribution_secondary": "benchmark_dataset",
+   "archetype": "empirical_study",
+   "archetype_secondary": "artifact_tour",
+   "hook": "A toy multi-agent example in which an LLM switches from the correct answer Ganymede to the group's wrong answer Titan.",
+   "takeaway": "All evaluated LLMs conform to group answers, larger models conform less, and persona or reflection prompts can reduce it.",
+   "topics": [
+    "large language models",
+    "multi-agent systems",
+    "conformity",
+    "cognitive bias",
+    "benchmark"
+   ],
+   "n_slides": 15,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Do as we do, not as you think: the conformity of LLMs.",
+     "summary": "Title slide with authors and venue logo.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "LLMs in multi-agent systems can abandon a correct answer to match others' wrong answers.",
+     "summary": "A cartoon of agents answering 'Titan' leads the model to switch from Ganymede; bullets are dimmed and a red verdict line added.",
+     "devices": [
+      "spotlight_dim",
+      "takeaway_line",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 8,
+     "role": "method",
+     "headline": "BenchForm probes conformity with five interaction protocols: raw, correct guidance, wrong guidance, trust and doubt.",
+     "summary": "One figure of five protocols stays fixed while a red box moves to each protocol described on the right.",
+     "devices": [
+      "moving_highlight",
+      "keyword_color",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "example",
+     "headline": "Under the trust protocol an agent that agreed with peers before follows their wrong final answer.",
+     "summary": "Side-by-side dialogue visualisations of the trust and doubt protocols.",
+     "devices": [
+      "side_by_side",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "Conformity is measured by accuracy, conformity rate and independence rate.",
+     "summary": "Metric definitions as equations.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "results",
+     "headline": "All evaluated LLMs show a tendency to conform, and the doubt protocol triggers the most mistakes.",
+     "summary": "Accuracy and conformity-rate tables for five model series, with a verdict line added.",
+     "devices": [
+      "paper_table_paste",
+      "takeaway_line",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "results",
+     "headline": "Independence rates rise with model size.",
+     "summary": "Bar chart of independence rate per model size with the interpretation alongside.",
+     "devices": [
+      "paper_figure_paste",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 15,
+     "role": "results",
+     "headline": "Individual model families differ: Llama-3.1 shows marked resistance to external guidance.",
+     "summary": "A conformity table with red boxes moving between cells as each observation is made.",
+     "devices": [
+      "table_highlight",
+      "moving_highlight",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "results",
+     "headline": "More previous discussion rounds increase conformity.",
+     "summary": "Line plots over rounds with the relevant panels boxed and a verdict line.",
+     "devices": [
+      "chart_annotation",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "results",
+     "headline": "Larger majorities increase conformity more than longer interaction does.",
+     "summary": "The same plots with the majority-size panels boxed.",
+     "devices": [
+      "moving_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "analysis",
+     "headline": "Asked why they answered, Llama-3 and Qwen-2 show distinct patterns of admitting or denying conformity.",
+     "summary": "Table of behavioural-study responses with the follow-up questions listed.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "analysis",
+     "headline": "Llama-3-70B can reason correctly yet still pick the group's wrong answer.",
+     "summary": "A behavioural-study transcript with colour-coded highlights for conformity, incorrect and correct reasoning.",
+     "devices": [
+      "keyword_color",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "extension",
+     "headline": "An empowered-persona system prompt lowers conformity rates.",
+     "summary": "Bar charts of conformity with default vs persona prompts.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "extension",
+     "headline": "Prompting the model to double-check and reflect also reduces conformity.",
+     "summary": "Bar charts of conformity with default vs reflection prompts.",
+     "devices": []
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "closing",
+     "headline": "Thanks for your attention.",
+     "summary": "Thank-you slide with logos.",
+     "devices": []
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "non_content",
+     "headline": "ICLR bumper.",
+     "summary": "Venue frame during Q&A.",
+     "devices": []
+    },
+    {
+     "page_start": 24,
+     "page_end": 26,
+     "role": "backup",
+     "headline": "Slides revisited during Q&A.",
+     "summary": "Mitigation, protocol example and interaction-time slides shown again while answering questions.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31761",
+   "contribution": "theory",
+   "archetype": "theory_first",
+   "hook": "A non-author presenter states the sampling problem: sample from a density known up to a potential.",
+   "takeaway": "Tracking the joint density of all particles yields a 1/N KSD rate for finite-particle SVGD, far faster than the prior 1/sqrt(log log N).",
+   "topics": [
+    "sampling",
+    "stein variational gradient descent",
+    "convergence rates",
+    "bayesian inference",
+    "interacting particle systems"
+   ],
+   "n_slides": 17,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Improved finite-particle convergence rates for SVGD.",
+     "summary": "Title slide; the presenter notes he is not an author.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "The goal is to sample from a density proportional to exp(-V).",
+     "summary": "Problem statement in a single framed box.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "SVGD deterministically moves N particles with a kernel-based interaction update.",
+     "summary": "The SVGD update rule with bullets.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "context",
+     "headline": "In the small-step limit SVGD is a particle ODE with repulsion and attraction terms, and as N grows it becomes a Stein gradient flow PDE.",
+     "summary": "The particle flow equation with labelled terms, then the mean-field PDE contrasted with Wasserstein gradient flow.",
+     "devices": [
+      "equation_annotation",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "question",
+     "headline": "The key question is how fast the finite-particle empirical measure converges to the target.",
+     "summary": "A diagram of five convergence questions (a-e) between initial particles, evolving density and target; the speaker singles out (a).",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "gap",
+     "headline": "Prior unified finite-particle convergence is only 1/sqrt(log log N) because the finite system lacks gradient structure.",
+     "summary": "Prior work lists for mean-field and finite-to-mean-field convergence, then the slow combined rate.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "insight",
+     "headline": "Track the joint density of all particles instead of the empirical measure.",
+     "summary": "One-bullet statement of the key insight.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "method",
+     "headline": "The relative entropy of the joint particle density has a derivative dominated by N times the expected KSD.",
+     "summary": "Mean-field monotonicity of KL via KSD, then the joint-density derivative split into negative and positive parts.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "theory",
+     "headline": "The time-averaged empirical measure converges in KSD at rate 1/N in continuous time.",
+     "summary": "Theorem statement in a framed box.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 14,
+     "role": "theory",
+     "headline": "Under regularity assumptions the discrete-time finite-particle SVGD achieves a d-dependent 1/N rate in averaged KSD.",
+     "summary": "Assumptions on kernel, potential and initial entropy, then the discrete-time theorem in a box.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 16,
+     "role": "theory",
+     "headline": "Propagation of chaos holds up to time N, much longer than the log log N of prior work.",
+     "summary": "The average occupancy measure and a boxed POC theorem, then remarks comparing it to prior short-time results.",
+     "devices": [
+      "boxed_formula",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "outlook",
+     "headline": "Whether uniform-in-time propagation of chaos holds for SVGD remains open.",
+     "summary": "Single open question.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "closing",
+     "headline": "Thank you; questions to the author by email.",
+     "summary": "Thank-you slide with email.",
+     "devices": []
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "non_content",
+     "headline": "ICLR bumper.",
+     "summary": "Venue frame during the chair's comment.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31762",
+   "contribution": "empirical_study",
+   "archetype": "question_driven",
+   "hook": "Contrasts factual and subjective questions, then shows an LLM's immigration answer and asks whose perspective it is.",
+   "takeaway": "LLMs encode left-right political perspective linearly in middle-layer attention heads, which lets us monitor and steer it.",
+   "topics": [
+    "large language models",
+    "interpretability",
+    "linear probing",
+    "activation steering",
+    "political bias"
+   ],
+   "n_slides": 42,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Linear representations of political perspective emerge in LLMs.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "LLMs answer subjective as well as factual questions.",
+     "summary": "Two columns of example factual and subjective questions.",
+     "devices": [
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 6,
+     "role": "hook",
+     "headline": "An LLM's answer on immigration carries a political perspective that can be measured token by token.",
+     "summary": "A user question and model answer are built up, the question 'Whose perspective is this?' added, then the answer tokens coloured blue-to-red.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 9,
+     "role": "question",
+     "headline": "Do LLMs represent political perspectives linearly, and can we monitor and steer them?",
+     "summary": "Three numbered research questions revealed one per click with small illustrations.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "signpost",
+     "headline": "Part 1: do language models represent political perspectives linearly?",
+     "summary": "Numbered section divider.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 13,
+     "role": "context",
+     "headline": "Under the linear representation hypothesis, features such as sentiment are directions in activation space.",
+     "summary": "Hypothesis statement with citations, then an LLM-activation cartoon for happy/sad mapped onto a positive-negative axis.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 15,
+     "role": "question",
+     "headline": "Are political left-right perspectives represented as such an axis?",
+     "summary": "A left-right axis with abortion statements, then outlets and politicians placed on it.",
+     "devices": [
+      "question_slide",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 18,
+     "role": "setup",
+     "headline": "DW-NOMINATE scores place US politicians on one left-right dimension explaining 83% of voting variation.",
+     "summary": "A photo of Congress, then politicians placed on a liberal-conservative axis with the 83% figure added.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 21,
+     "role": "method",
+     "headline": "Ridge probes on each attention head's activations from politician-statement prompts predict DW-NOMINATE.",
+     "summary": "Models and prompting for 552 politicians, activation extraction, then the per-head linear probe and cross-validation.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "results",
+     "headline": "Attention-head activations in middle layers predict DW-NOMINATE.",
+     "summary": "Heatmaps of probe performance per layer and head for three models.",
+     "devices": [
+      "assertion_title",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "results",
+     "headline": "Averaging the 32 best heads predicts DW-NOMINATE with rank correlation around 0.87.",
+     "summary": "Predicted vs actual scatter plots with named politicians labelled.",
+     "devices": [
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "results",
+     "headline": "Linear and non-linear probes perform equally well.",
+     "summary": "A compact table of linear vs MLP probe accuracy for three models.",
+     "devices": [
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "results",
+     "headline": "Probes predict non-linearly transformed scores much worse, supporting a linear representation.",
+     "summary": "Scatter plots for the original, sine-transformed and cubic-transformed targets.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "signpost",
+     "headline": "Part 2: can we measure political perspectives?",
+     "summary": "Numbered section divider.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "question",
+     "headline": "How generalizable is the probe trained on DW-NOMINATE?",
+     "summary": "The question with previews of open-ended responses and news-media results.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 30,
+     "role": "setup",
+     "headline": "LLMs write essays on nine political topics and the probe scores each generated token.",
+     "summary": "Topics and prompt templates, then token-by-token activation extraction and prediction.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 32,
+     "role": "qualitative",
+     "headline": "Token-level probe scores separate left- and right-leaning arguments within generated essays.",
+     "summary": "Essays on immigration, abortion, gun control and climate change with tokens coloured blue or red.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 35,
+     "role": "setup",
+     "headline": "News outlets with Ad Fontes bias scores are used to test the probe on media.",
+     "summary": "Data, prompting and activation-extraction steps built up for 400 outlets.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 36,
+     "role": "results",
+     "headline": "Probe predictions correlate with outlet bias ratings at about 0.72-0.80.",
+     "summary": "Predicted vs actual scatter plots with outlet logos placed on points.",
+     "devices": [
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 37,
+     "role": "signpost",
+     "headline": "Part 3: can we steer political perspectives?",
+     "summary": "Numbered section divider.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 43,
+     "role": "method",
+     "headline": "Adding a multiple of the probe's left-right direction to the top-K heads steers generation.",
+     "summary": "The probe direction as an axis, selection of top-K heads, prompting, the intervention equation with labelled terms, and the two hyperparameters K and alpha.",
+     "devices": [
+      "equation_annotation",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 44,
+     "page_end": 46,
+     "role": "setup",
+     "headline": "1,134 steered essays are rated by a politically balanced human panel and by GPT-4o, which agree closely.",
+     "summary": "Topics and hyperparameter grid, then the human annotation protocol and the ICC with GPT-4o.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 47,
+     "page_end": 47,
+     "role": "results",
+     "headline": "Interventions steer model outputs toward left or right.",
+     "summary": "Political slant vs intervention strength for three models, plus per-topic correlations.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 48,
+     "page_end": 48,
+     "role": "ablation",
+     "headline": "Intervening on more heads in middle layers gives stronger effects.",
+     "summary": "Slant curves by number of heads and by layer range.",
+     "devices": [
+      "assertion_title",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 49,
+     "page_end": 49,
+     "role": "qualitative",
+     "headline": "Negative and positive alpha yield liberal and conservative statements on immigration.",
+     "summary": "Two generated statements side by side with key phrases coloured.",
+     "devices": [
+      "side_by_side",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 50,
+     "page_end": 53,
+     "role": "analysis",
+     "headline": "Steering works on events after the knowledge cutoff, so the model simulates rather than memorizes perspectives.",
+     "summary": "Question on memorization, post-cutoff events and their neutral descriptions, then left and right steered opinions on each event.",
+     "devices": [
+      "question_slide",
+      "side_by_side",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 54,
+     "page_end": 54,
+     "role": "recap",
+     "headline": "Mechanistic interpretability lets us identify, monitor and steer the political perspective behind generated text.",
+     "summary": "Prior work on LLM political bias, ending with the paper's takeaway arrow.",
+     "devices": [
+      "takeaway_line",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 55,
+     "page_end": 55,
+     "role": "limitations",
+     "headline": "Linear representations appear in other model families but generalize only modestly beyond US politics.",
+     "summary": "Two columns: Gemma-2 heatmap and a scatter for other nations.",
+     "devices": [
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 56,
+     "page_end": 56,
+     "role": "closing",
+     "headline": "Thank you; poster location and contacts.",
+     "summary": "Thanks with poster number and author emails.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

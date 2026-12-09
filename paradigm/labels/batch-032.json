@@ -1,0 +1,1097 @@
+{
+ "decks": [
+  {
+   "talk_id": "icml2024-oral-35573",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Deep RL success stories across games, chip design and robotics, all built on the train-in-simulation recipe.",
+   "takeaway": "On-policy RL saturates with massive parallel simulation; splitting environments among follower policies and aggregating their data into a leader via importance sampling keeps scaling.",
+   "topics": [
+    "reinforcement learning",
+    "policy gradients",
+    "massively parallel simulation",
+    "exploration",
+    "dexterous manipulation"
+   ],
+   "n_slides": 23,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "SAPG splits environments among leader and follower policies.",
+     "summary": "Title slide with the leader/follower schematic and authors.",
+     "devices": [
+      "teaser_on_title"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "hook",
+     "headline": "Deep RL has produced impressive emergent behaviour across many domains.",
+     "summary": "Slide 'Deep RL through the years' followed by a video montage of games, chip layout and robotics results.",
+     "devices": []
+    },
+    {
+     "page_start": 4,
+     "page_end": 7,
+     "role": "context",
+     "headline": "Agents are trained in fast, safe simulators and then deployed in the real world.",
+     "summary": "The 'key recipe' diagram is built up click by click: simulator, train, deploy, with safe and fast as the two benefits.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 12,
+     "role": "context",
+     "headline": "Data for RL is now scaled by running ever more simulators in parallel.",
+     "summary": "Single vs many parallel simulators, a video of GPU simulators, and plots showing the number of environments used in RL papers growing exponentially.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 14,
+     "role": "motivating_evidence",
+     "headline": "PPO performance saturates once the number of parallel environments passes a certain point.",
+     "summary": "Asks whether algorithms can keep up, then shows the authors' PPO runs with increasing batch size plateauing on two tasks.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 19,
+     "role": "context",
+     "headline": "Policy gradients collect rollouts, form a Monte Carlo gradient estimate and step; bigger batches lower variance.",
+     "summary": "A cycle diagram of the policy-gradient loop is built step by step, ending with batch size up and variance down.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 24,
+     "role": "gap",
+     "headline": "Beyond a point, extra environments only produce repeated samples in the same region of state space.",
+     "summary": "State-coverage scatter panels added one by one along an 'increasing number of environments' arrow, closing with the line that additional samples are repeated.",
+     "devices": [
+      "progressive_build",
+      "small_multiples",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 26,
+     "role": "insight",
+     "headline": "Instead of one policy on all environments, split environments into blocks run by different policies and aggregate into a leader.",
+     "summary": "Regular on-policy RL (one learner over all parallel envs) is set next to the SAPG picture of follower groups feeding a leader.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 33,
+     "role": "overview",
+     "headline": "SAPG runs a shared network with per-policy context vectors and updates the leader from its own and followers' data.",
+     "summary": "Starting from a blank transition, the full leader/follower pipeline is built on one diagram: blocks, context vectors, shared backbone, data buffers, losses and the importance-sampling link to the leader.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 38,
+     "role": "method",
+     "headline": "Follower data enters the leader's PPO loss through a one-step importance-sampling correction.",
+     "summary": "The PPO clipped objective is shown, the probability ratio boxed, the importance weight multiplied in and cancelled, giving the off-policy loss added to the on-policy loss.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 41,
+     "role": "method",
+     "headline": "Followers get different entropy-regularisation coefficients so they explore at multiple scales.",
+     "summary": "A policy-to-loss graph gains entropy terms with distinct coefficients for each follower.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 42,
+     "page_end": 42,
+     "role": "signpost",
+     "headline": "The talk moves to experiments.",
+     "summary": "Section divider 'Experiments'.",
+     "devices": []
+    },
+    {
+     "page_start": 43,
+     "page_end": 44,
+     "role": "setup",
+     "headline": "The first benchmark is a 7-DoF arm with a 16-DoF hand that must reorient a block to consecutive target poses.",
+     "summary": "Rendered scene with the arm and hand annotated by braces.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 45,
+     "page_end": 45,
+     "role": "demo",
+     "headline": "PPO drops the block while SAPG robustly performs consecutive reorientations.",
+     "summary": "Video of PPO and SAPG policies on the single-arm reorientation task.",
+     "devices": []
+    },
+    {
+     "page_start": 46,
+     "page_end": 46,
+     "role": "setup",
+     "headline": "A second 23-DoF arm is added so the block may need to be passed between arms.",
+     "summary": "Rendered two-arm scene with the added arm marked by a brace.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 47,
+     "page_end": 47,
+     "role": "demo",
+     "headline": "SAPG passes the block between arms where PPO repeatedly drops it.",
+     "summary": "Video of PPO and SAPG on the two-arm task.",
+     "devices": []
+    },
+    {
+     "page_start": 48,
+     "page_end": 50,
+     "role": "results",
+     "headline": "SAPG beats PPO, PBT and PQL in final performance and learning speed on all five tasks.",
+     "summary": "Learning-curve grid revealed first with PPO only, then SAPG, then the other large-scale baselines.",
+     "devices": [
+      "progressive_build",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 51,
+     "page_end": 51,
+     "role": "ablation",
+     "headline": "Removing data aggregation or the on/off-policy balance drops SAPG back toward PPO.",
+     "summary": "Learning curves for SAPG variants without aggregation, with high off-policy ratio, and symmetric off-policy updates.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 52,
+     "page_end": 55,
+     "role": "analysis",
+     "headline": "SAPG adds exploration along the environment axis, orthogonal to time-axis methods like RND, entropy and ICM.",
+     "summary": "A 'But why does it work?' slide leads to a grid of robot states labelled with a time axis for prior exploration methods, then an environments axis for SAPG.",
+     "devices": [
+      "question_slide",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 56,
+     "page_end": 59,
+     "role": "analysis",
+     "headline": "SAPG's visited states have higher PCA reconstruction error, i.e. are more diverse than PPO's.",
+     "summary": "The PCA-based diversity measure is built as a diagram, then reconstruction-error curves vs number of components are shown for PPO, SAPG and random on three tasks.",
+     "devices": [
+      "progressive_build",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 60,
+     "page_end": 60,
+     "role": "recap",
+     "headline": "On-policy RL saturates with more environments; splitting and aggregating data fixes this by exploring along a new axis.",
+     "summary": "Closing video clip while the speaker restates the two key points and thanks the audience.",
+     "devices": []
+    },
+    {
+     "page_start": 61,
+     "page_end": 61,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICML bumper frame shown during Q&A.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2024-oral-35576",
+   "contribution": "method",
+   "archetype": "diagnosis_then_fix",
+   "hook": "PEFT background: LoRA is the most used method because it adds no inference latency, yet a capacity gap to full fine-tuning remains.",
+   "takeaway": "Decomposing weights into magnitude and direction and applying LoRA only to direction lets DoRA learn like full fine-tuning and consistently beat LoRA at no inference cost.",
+   "topics": [
+    "parameter-efficient fine-tuning",
+    "low-rank adaptation",
+    "large language models",
+    "weight decomposition"
+   ],
+   "n_slides": 17,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "DoRA decomposes weights for low-rank adaptation.",
+     "summary": "Title slide with authors and NVIDIA/HKUST logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "gap",
+     "headline": "LoRA avoids inference latency but still leaves an accuracy gap to full fine-tuning.",
+     "summary": "Overview of adapter, prompt-tuning and LoRA methods with LoRA's pros and its capacity-gap con, framing the question of what causes the gap.",
+     "devices": [
+      "keyword_color",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "motivating_evidence",
+     "headline": "LoRA updates magnitude and direction proportionally, while full fine-tuning shows a negative correlation between them.",
+     "summary": "Introduces a weight-decomposition analysis of magnitude and direction changes, then scatter plots of delta M vs delta D for FT and LoRA across layers and steps.",
+     "devices": [
+      "side_by_side",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "method",
+     "headline": "DoRA trains a magnitude vector and applies LoRA only to the directional component, mergeable after training.",
+     "summary": "Intuition bullets and the decompose-then-adapt diagram from the paper.",
+     "devices": [
+      "paper_figure_paste",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "analysis",
+     "headline": "DoRA shows the same negative magnitude-direction slope as full fine-tuning, unlike LoRA.",
+     "summary": "Three delta M vs delta D scatter panels for FT, LoRA and DoRA.",
+     "devices": [
+      "small_multiples",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "results",
+     "headline": "DoRA outperforms LoRA on commonsense reasoning across LLaMA backbones, even at half rank.",
+     "summary": "Commonsense reasoning table with LoRA/DoRA rows outlined for each backbone.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "analysis",
+     "headline": "DoRA's fine-tuned weights deviate less from the pretrained weights than LoRA's in both magnitude and direction.",
+     "summary": "Per-layer plots of magnitude and direction difference to the pretrained LLaMA2-7B weights.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "analysis",
+     "headline": "Different modules have distinct magnitude patterns that DoRA preserves better than LoRA.",
+     "summary": "Magnitude distributions of q_proj and other modules with circled flat regions.",
+     "devices": [
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "results",
+     "headline": "DoRA beats LoRA and full fine-tuning on LLaVA, and DoRA on top of VeRA beats VeRA.",
+     "summary": "Two tables: visual instruction tuning on LLaVA and DVoRA vs VeRA on MT-Bench, with a diagram showing LoRA substituted by any variant.",
+     "devices": []
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "ablation",
+     "headline": "DoRA's advantage over LoRA widens at lower rank and holds across training-set sizes.",
+     "summary": "Accuracy vs rank and vs number of training samples for DoRA and LoRA.",
+     "devices": []
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "results",
+     "headline": "QDoRA outperforms QLoRA by a large margin on Orca-Math.",
+     "summary": "Bar chart of exact-match scores for QDoRA, QLoRA, full fine-tuning, few-shot and zero-shot on LLaMA2/3.",
+     "devices": []
+    },
+    {
+     "page_start": 13,
+     "page_end": 14,
+     "role": "qualitative",
+     "headline": "DoRA answers a LLaVA-Bench question correctly and follows personalisation targets better than LoRA.",
+     "summary": "A VQA example where DoRA identifies an upside-down skateboard, then rows of Lego-style text-to-image generations for LoRA and DoRA.",
+     "devices": [
+      "annotated_image",
+      "qualitative_grid"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "results",
+     "headline": "DoRA has been integrated into HuggingFace PEFT, Diffusers and Apple MLX.",
+     "summary": "List of open-source libraries that adopted DoRA with a code snippet.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "closing",
+     "headline": "Thanks and links to paper, code and project page.",
+     "summary": "QR codes, email and team photos.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICML bumper during Q&A.",
+     "devices": []
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "backup",
+     "headline": "The commonsense results table is revisited to answer a question on baseline accuracy.",
+     "summary": "Results table shown again during Q&A.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICML bumper during Q&A.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2024-oral-35581",
+   "contribution": "method",
+   "archetype": "question_driven",
+   "hook": "RL is everywhere, but sample efficiency haunts it; the cause is ineffective exploration and the remedy is causal inference.",
+   "takeaway": "Weighting policy entropy by the causal effect of each action dimension on reward, plus a dormancy-guided reset, gives a plug-in that improves exploration and sample efficiency across many RL settings.",
+   "topics": [
+    "reinforcement learning",
+    "exploration",
+    "causal inference",
+    "entropy regularization",
+    "continuous control"
+   ],
+   "n_slides": 14,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "ACE: off-policy actor-critic with causality-aware entropy regularization.",
+     "summary": "Title slide with authors, logos and project QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "hook",
+     "headline": "Sample efficiency is the ghost that haunts reinforcement learning.",
+     "summary": "Video montage of RL applications while the speaker names sample efficiency and ineffective exploration as the problem.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Prior methods treat uncertainty uniformly across action dimensions and ignore their varying significance.",
+     "summary": "One-line slide on ineffective exploration.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 7,
+     "role": "insight",
+     "headline": "Learning a motor task means focusing on the most significant primitive behaviour at each stage of training.",
+     "summary": "A robot-arm cartoon is built up into stage-wise primitive behaviours (lower arm, grasp, move along axes) by analogy with an infant learning pick-and-place.",
+     "devices": [
+      "progressive_build",
+      "metaphor_figure",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 15,
+     "role": "motivating_evidence",
+     "headline": "Causal weights between action dimensions and reward shift over training and can guide exploration.",
+     "summary": "The question of how to identify crucial primitive behaviours is posed, a causal reward model is introduced, and the authors' hammer-task analysis shows the causal weights of each dimension changing across stages, ending in a callout that causal weights can guide exploration.",
+     "devices": [
+      "question_slide",
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 20,
+     "role": "method",
+     "headline": "A causality-aware entropy yields a Bellman operator that plugs into any max-entropy RL algorithm, e.g. CausalSAC.",
+     "summary": "Bullets and equations for the causal policy-reward model, causality-aware entropy and Bellman operator are revealed one by one with check-marked properties, ending in a box for the CausalSAC instantiation.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 26,
+     "role": "motivating_evidence",
+     "headline": "On hard tasks CausalSAC shows high gradient dormancy, signalling a local optimum.",
+     "summary": "The bottleneck question is posed, the dormancy metric defined, and the authors' dormancy curves show it vanishing on simple tasks but staying high on challenging ones, with a callout.",
+     "devices": [
+      "question_slide",
+      "progressive_build",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 29,
+     "role": "method",
+     "headline": "A gradient-dormancy-guided soft reset perturbs the networks to restore expressivity, giving ACE.",
+     "summary": "Reset-factor formula built next to the dormancy definitions, the ACE box, then dormancy curves showing ACE lowers dormancy on hard tasks.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "demo",
+     "headline": "ACE learns locomotion and manipulation across MuJoCo, Meta-World, DMC, Adroit and Shadow Hand with one hyperparameter set.",
+     "summary": "Video montage of ACE agents.",
+     "devices": []
+    },
+    {
+     "page_start": 31,
+     "page_end": 35,
+     "role": "results",
+     "headline": "ACE handles sparse-reward and dummy-action tasks where SAC gets stuck.",
+     "summary": "Sparse-reward learning curves are added, then the dummy-action case is introduced and shown in a video with SAC's local optimum and dormancy.",
+     "devices": [
+      "progressive_build",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 40,
+     "role": "results",
+     "headline": "ACE's components boost other max-entropy, high-UTD, offline and visual RL algorithms.",
+     "summary": "A generalisability slide fills with learning curves and an offline table for BAC, high-UTD, CQL and DrM combinations.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 41,
+     "page_end": 41,
+     "role": "results",
+     "headline": "ACE adds only about 0.69 GPU hours over SAC on average.",
+     "summary": "Bar chart of training time per task for SAC vs ACE.",
+     "devices": []
+    },
+    {
+     "page_start": 42,
+     "page_end": 42,
+     "role": "recap",
+     "headline": "ACE brings causality-aware entropy and dormancy-guided reset as general plug-ins; future work targets visual RL, model-based RL and RLHF.",
+     "summary": "Summary and future-work bullets with thanks.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 43,
+     "page_end": 43,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICML bumper during Q&A.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2025-oral-47164",
+   "contribution": "empirical_study",
+   "contribution_secondary": "method",
+   "archetype": "contribution_walkthrough",
+   "hook": "Voting-based leaderboards like Chatbot Arena fix static-benchmark problems and rely on model anonymity.",
+   "takeaway": "Models on voting leaderboards can be de-anonymized with over 95% accuracy and a few hundred adversarial votes can move a model's rank, but cost-raising mitigations can largely defend against it.",
+   "topics": [
+    "llm evaluation",
+    "leaderboards",
+    "adversarial manipulation",
+    "security",
+    "chatbot arena"
+   ],
+   "n_slides": 13,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Exploring and mitigating adversarial manipulation of voting-based leaderboards.",
+     "summary": "Title slide with author photos, affiliations and a QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Static benchmarks suffer from limited diversity and risk of data contamination.",
+     "summary": "Screenshot of static-benchmark bar charts with the two limitations in red.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 8,
+     "role": "context",
+     "headline": "Chatbot Arena collects anonymous pairwise votes from users and aggregates them into an Elo leaderboard that relies on model anonymity.",
+     "summary": "A walkthrough of the LMArena interface: prompt, two anonymous responses, vote, and the aggregated leaderboard with notes on vote volume and anonymity.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "contributions",
+     "headline": "The work designs de-anonymization attacks, quantifies votes needed to move ranks, and proposes mitigations.",
+     "summary": "Three boxes: attacks, quantify risk, mitigations.",
+     "devices": [
+      "parallel_columns",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 12,
+     "role": "motivating_evidence",
+     "headline": "Responses from different models to the same prompt form distinct clusters.",
+     "summary": "An observation line, then the paper's PCA plot of bag-of-words features for three prompts showing per-model clusters.",
+     "devices": [
+      "progressive_build",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "method",
+     "headline": "Models can be detected by asking for their identity or with a trained logistic-regression classifier.",
+     "summary": "Text slide describing identity-probing and training-based detectors and prompt selection.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "results",
+     "headline": "De-anonymization accuracy averages about 95% across models and prompt domains.",
+     "summary": "Heatmap of detection accuracy by target model and prompt type.",
+     "devices": [
+      "assertion_title",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "signpost",
+     "headline": "The talk moves from de-anonymization to re-ranking.",
+     "summary": "The three-part plan slide is shown again.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "results",
+     "headline": "About 500 adversarial votes can move a top model by one place, far fewer for low-ranked ones.",
+     "summary": "Simulation tables of votes needed to move models between ranks, numbers coloured.",
+     "devices": [
+      "assertion_title",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "results",
+     "headline": "Because pairs are random, around two orders of magnitude more interactions than votes are needed.",
+     "summary": "Tables of votes and interactions per target rank.",
+     "devices": [
+      "assertion_title",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 19,
+     "role": "method",
+     "headline": "A cost model shows the base attack costs about $440, and raising account or action costs mitigates it.",
+     "summary": "Cost formula and estimate, then mitigations (authentication, rate limiting, anomaly detection, CAPTCHAs, unique prompts) are added.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "recap",
+     "headline": "Voting-based evaluation brings new vulnerabilities; mitigation is feasible and robust evaluation is an open question.",
+     "summary": "Takeaway bullets.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICML bumper during Q&A.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2025-oral-47167",
+   "contribution": "theory",
+   "archetype": "theory_first",
+   "hook": "Introduces the Gaussian process bandit problem and its applications.",
+   "takeaway": "A new upper bound on the maximum posterior standard deviation under MVR improves the noise-variance dependence and settles open questions on noiseless near-optimality and RKHS-norm dependence.",
+   "topics": [
+    "gaussian process bandits",
+    "bayesian optimization",
+    "regret analysis",
+    "learning theory"
+   ],
+   "n_slides": 16,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Improved regret analysis in Gaussian process bandits.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "GP bandits minimise regret on a black-box function modelled by a GP, with uses in tuning, design and robotics.",
+     "summary": "Diagram of the GP-prediction / black-box loop, then a list of applications.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 7,
+     "role": "context",
+     "headline": "Maximum variance reduction underlies near-optimal GP bandit algorithms, and its key quantity is the maximum posterior standard deviation.",
+     "summary": "Bullets on MVR and phased elimination, the MPSD formula and an illustration linking it to regret, ending in a research-goal box (improve the MPSD bound, show its advantages).",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 10,
+     "role": "contributions",
+     "headline": "The paper derives an improved MPSD bound and resolves open questions in noiseless, RKHS-norm and non-stationary settings.",
+     "summary": "Summary-of-results list built item by item, with a note that the non-stationary case is omitted.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "context",
+     "headline": "The learner queries a black-box function with noisy rewards and minimises cumulative or simple regret.",
+     "summary": "Formal setup bullets and regret definitions.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 16,
+     "role": "context",
+     "headline": "f lies in an RKHS with bounded norm and noise is independent sub-Gaussian; zero variance gives the noiseless setting.",
+     "summary": "Assumptions on f with SE and Matern kernels, then on the noise sequence, revealed one by one.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 18,
+     "role": "context",
+     "headline": "MVR greedily queries the point of maximum posterior variance, with an existing MPSD bound from Srinivas et al.",
+     "summary": "MVR definition then the existing upper bound with its noise-variance and information-gain terms.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 20,
+     "role": "theory",
+     "headline": "Under MVR the MPSD bound improves its noise-variance dependence to linear scaling.",
+     "summary": "Boxed informal theorem, then the recap of the old bound and a plot showing the gap when the noise variance decreases.",
+     "devices": [
+      "boxed_formula",
+      "takeaway_line",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 23,
+     "role": "gap",
+     "headline": "Existing noiseless near-optimality needs an extra assumption on f and a non-standard technique; this analysis needs neither.",
+     "summary": "The noiseless setting is stated, the drawbacks of prior random-sampling analysis listed, then the authors' analysis is added below as the remedy.",
+     "devices": [
+      "progressive_build",
+      "problem_solution_pair",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "theory",
+     "headline": "Phased elimination with the new bound achieves near-optimal cumulative regret in the noiseless setting.",
+     "summary": "Table comparing regret bounds of GP-UCB, Kernel-AMM-UCB, REDS, PE and the lower bound.",
+     "devices": [
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 26,
+     "role": "gap",
+     "headline": "Existing MVR and PE depend suboptimally on the RKHS norm bound B; scaling the noise parameter fixes this.",
+     "summary": "Standard noisy setting, a table of existing vs lower-bound rates, and the closing line on choosing lambda as a function of B.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "theory",
+     "headline": "MVR and PE achieve optimal dependence on B up to logarithmic factors.",
+     "summary": "Table of existing, lower-bound and new rates for simple and cumulative regret.",
+     "devices": [
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "recap",
+     "headline": "The improved MPSD bound is the main takeaway and resolves several open questions in GP bandits.",
+     "summary": "Conclusion slide with the bound in a takeaway box and the list of resolved settings.",
+     "devices": [
+      "boxed_formula",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "non_content",
+     "headline": "References.",
+     "summary": "Bibliography page.",
+     "devices": []
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICML bumper during Q&A.",
+     "devices": []
+    },
+    {
+     "page_start": 31,
+     "page_end": 31,
+     "role": "backup",
+     "headline": "The improved MPSD bound slide is revisited during Q&A.",
+     "summary": "Repeat of the bound comparison slide.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 32,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "Trailing ICML bumper.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2025-oral-47168",
+   "contribution": "method",
+   "archetype": "diagnosis_then_fix",
+   "hook": "Video generation progressed from jittery 2022 clips to stunning ones, yet state-of-the-art models still fail at motion and physics.",
+   "takeaway": "The pixel-reconstruction objective is nearly blind to temporal coherence; training the model to also predict optical flow from a joint latent and using it as inner guidance markedly improves motion.",
+   "topics": [
+    "video generation",
+    "diffusion models",
+    "motion",
+    "optical flow"
+   ],
+   "n_slides": 20,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "VideoJAM: joint appearance-motion representations for video generation.",
+     "summary": "Title slide with authors and Tel Aviv University / Meta logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "gap",
+     "headline": "Even state-of-the-art video models like MovieGen and Veo still struggle with motion and physics.",
+     "summary": "Long video montage: 2022 generations, current high-quality samples, then motion and physics failures of state-of-the-art models.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "question",
+     "headline": "Hypothesis: the pixel-reconstruction objective favours appearance over dynamics.",
+     "summary": "'Why is this happening?' with the hypothesis line and a cartoon of a cat reconstructed pixel by pixel under MSE.",
+     "devices": [
+      "question_slide",
+      "metaphor_figure",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "example",
+     "headline": "A walker whose legs swap places barely changes the pixel loss though it is temporally wrong.",
+     "summary": "Video of a walking person with swapped legs used to explain the hypothesis.",
+     "devices": []
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "motivating_evidence",
+     "headline": "The diffusion loss is nearly invariant to randomly shuffling video frames.",
+     "summary": "The authors' frame-shuffling experiment is introduced on video, then loss-vs-denoising-step curves for original and permuted videos with an arrow label.",
+     "devices": [
+      "question_slide",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "insight",
+     "headline": "Encode a temporal representation in the model's own language: pixels.",
+     "summary": "One-line idea slide.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "Optical flow from RAFT is turned into an RGB image whose colour encodes direction and intensity encodes magnitude.",
+     "summary": "Flow-vector field, zoom circle and colour wheel.",
+     "devices": [
+      "zoom_inset"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 10,
+     "role": "overview",
+     "headline": "The model is trained to predict the joint distribution of appearance and motion with only two added linear layers.",
+     "summary": "After an accidental jump, the full training pipeline diagram with video and flow inputs, the backbone and two output predictions.",
+     "devices": [
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "method",
+     "headline": "An extended input projection mixes appearance and motion into a single latent.",
+     "summary": "Input-side detail of the diagram with the extended W_in highlighted.",
+     "devices": [
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "method",
+     "headline": "An extra output projection predicts motion from the same latent.",
+     "summary": "Output-side detail with the added W_out projection.",
+     "devices": [
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "overview",
+     "headline": "All weights are fine-tuned on 3M samples, under 3% of the data.",
+     "summary": "Training summary reassembling the full diagram.",
+     "devices": [
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 22,
+     "role": "method",
+     "headline": "Inner-Guidance uses the model's own noisy motion prediction as an extra classifier-free-guidance-style signal.",
+     "summary": "After asking whether the motion signal is needed at inference, the guided sampling distribution is built and each factor is labelled in colour: original distribution, prompt term, motion term.",
+     "devices": [
+      "question_slide",
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 24,
+     "role": "qualitative",
+     "headline": "VideoJAM produces far more coherent motion than its base model and rivals Sora and Kling.",
+     "summary": "Side-by-side generation videos of the base model and VideoJAM, ending on a title card.",
+     "devices": []
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "results",
+     "headline": "VideoJAM beats all baselines on VBench motion and is preferred by humans for motion over Sora and Kling.",
+     "summary": "Paper table of human-eval and automatic metrics with highlighted cells.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "closing",
+     "headline": "Thanks and pointer to the project page.",
+     "summary": "Closing clip while the speaker thanks the audience; Q&A begins.",
+     "devices": []
+    },
+    {
+     "page_start": 27,
+     "page_end": 28,
+     "role": "backup",
+     "headline": "The frame-shuffling loss plot is revisited to answer a question.",
+     "summary": "Motivation chart shown again during Q&A.",
+     "devices": [
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "non_content",
+     "headline": "Q&A frame.",
+     "summary": "Video placeholder during Q&A discussion.",
+     "devices": []
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "backup",
+     "headline": "The joint-latent training slide is revisited to answer a question.",
+     "summary": "Training input slide shown again during Q&A.",
+     "devices": [
+      "semantic_color"
+     ]
+    }
+   ]
+  }
+ ]
+}

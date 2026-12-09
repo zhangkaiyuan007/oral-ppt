@@ -1,0 +1,216 @@
+{"decks": [
+{
+  "talk_id": "iclr2024-oral-19777",
+  "contribution": "method", "archetype": "problem_gap_fix",
+  "hook": "Opens on the title, then defines dataset condensation as replacing a full dataset with a few synthetic images.",
+  "takeaway": "Condensing once into a multisize set with an adaptive subset loss removes the subset degradation problem, so any IPC subset works without re-condensing.",
+  "topics": ["dataset condensation", "dataset distillation", "on-device learning", "image classification"],
+  "n_slides": 16,
+  "segments": [
+    {"page_start": 1, "page_end": 1, "role": "title", "headline": "Multisize Dataset Condensation is presented as an ICLR 2024 oral.", "summary": "Title page with authors and affiliations; the speaker introduces himself.", "devices": []},
+    {"page_start": 2, "page_end": 3, "role": "context", "headline": "Dataset condensation replaces an entire dataset with a few synthetic images that train a model to similar performance.", "summary": "After a short clip, a slide with a pasted paper figure defines dataset condensation/distillation and its objective.", "devices": ["paper_figure_paste", "agenda_progress"]},
+    {"page_start": 4, "page_end": 4, "role": "gap", "headline": "Existing condensation fixes the number of images per class, which does not fit on-device scenarios with varying budgets.", "summary": "Traditional condensation produces one IPC; serving different devices needs additional condensation runs, which are time-consuming.", "devices": ["agenda_progress", "keyword_color"]},
+    {"page_start": 5, "page_end": 5, "role": "contributions", "headline": "MDC condenses once into a multisize set, cutting computation from N to 1 and storage from 1+2+...+N to N.", "summary": "Traditional condensation and the proposed MDC are drawn side by side with a computation/storage table; the stated aim is to reduce condensation cost and image storage.", "devices": ["side_by_side", "minimal_table", "agenda_progress"]},
+    {"page_start": 6, "page_end": 12, "role": "motivating_evidence", "headline": "Taking the IPC-1 subset out of an IPC-10 condensed set gives a huge performance drop because IPC-1 images carry more information and distortion.", "summary": "A CIFAR-10 condensed image grid is built up click by click: the question whether the IPC-1 subset can be selected, the answer 'no', and a horse-image comparison explaining why.", "devices": ["progressive_build", "question_slide", "keyword_color"]},
+    {"page_start": 13, "page_end": 18, "role": "motivating_evidence", "headline": "The cheapest baseline that condenses once loses about 9% average accuracy against the baseline that condenses every size separately.", "summary": "Three baselines A/B/C are defined by condensation runs and storage, animated with coloured squares, and compared in a table and accuracy-vs-IPC plot.", "devices": ["progressive_build", "keyword_color", "chart_annotation"]},
+    {"page_start": 19, "page_end": 20, "role": "method", "headline": "A subset loss added to the base loss gives extra supervision to the subsets during condensation.", "summary": "The basic condensation loop is drawn next to the MDC loop where a subset gradient and subset loss are added; the IPC grid returns with 'extra supervision to subsets'.", "devices": ["side_by_side", "semantic_color", "recurring_motif"]},
+    {"page_start": 21, "page_end": 24, "role": "method", "headline": "The adaptive subset loss picks the most learnable subset via feature distance, its change across outer loops, and a freezing judgement.", "summary": "After a clip raising which subset to update, the three components of the most-learnable-subset selection are highlighted one at a time on a dimmed diagram.", "devices": ["spotlight_dim", "step_synced_diagram", "progressive_build"]},
+    {"page_start": 25, "page_end": 25, "role": "qualitative", "headline": "Smaller-IPC synthetic images show more visual distortion than larger-IPC ones.", "summary": "A grid of condensed CIFAR-10 images per class is shown with a more-to-less distortion arrow.", "devices": ["small_multiples"]},
+    {"page_start": 26, "page_end": 27, "role": "results", "headline": "MDC improves average accuracy over IPC 1 to 10 against state-of-the-art condensation methods.", "summary": "Two clips (not visible as images) present average accuracies across IPCs and comparisons with state-of-the-art methods.", "devices": []},
+    {"page_start": 28, "page_end": 28, "role": "closing", "headline": "The talk ends with thanks.", "summary": "Institutional thank-you page with a URL.", "devices": []}
+  ]
+},
+{
+  "talk_id": "iclr2024-oral-19779",
+  "contribution": "method", "archetype": "paper_order",
+  "hook": "Asks whether every sample is equally important during training, likening it to a human learning vocabulary.",
+  "takeaway": "Soft pruning well-learned samples, rescaling their gradients and annealing keeps the expected gradient unbiased, giving 20-40% training savings without accuracy loss.",
+  "topics": ["data pruning", "training efficiency", "dynamic data selection", "deep learning"],
+  "n_slides": 10,
+  "segments": [
+    {"page_start": 1, "page_end": 1, "role": "title", "headline": "InfoBatch speeds up training losslessly by unbiased dynamic data pruning.", "summary": "Title page with author photos and affiliations.", "devices": []},
+    {"page_start": 2, "page_end": 2, "role": "insight", "headline": "Well-learned samples can be visited less often, like words a person already knows, but naive removal risks bias.", "summary": "The motivation slide asks if every sample is equally important, gives the intuition of lowering learning frequency for well-learned samples with a vocabulary-learning cartoon, and flags gradient bias as a potential problem.", "devices": ["metaphor_figure", "text_slide"]},
+    {"page_start": 3, "page_end": 3, "role": "context", "headline": "Data pruning methods are either static, before training, or dynamic, during training from training statistics.", "summary": "Related work is divided into static and dynamic pruning with a pasted paper figure of hard pruning.", "devices": ["paper_figure_paste"]},
+    {"page_start": 4, "page_end": 4, "role": "gap", "headline": "Hard pruning of low-score samples biases the expected gradient and lowers accuracy.", "summary": "Sorting by score and removing samples is argued to bias the gradient except in contradictory or trivial cases; the figure shows 78.2% vs 71.0% accuracy.", "devices": ["paper_figure_paste", "text_slide"]},
+    {"page_start": 5, "page_end": 5, "role": "overview", "headline": "InfoBatch keeps the expected gradient direction unchanged through soft pruning, rescaling and annealing.", "summary": "The goal and the three parts of the method are stated over a pipeline figure comparing to the hard-pruning figure.", "devices": ["paper_figure_paste", "recurring_motif"]},
+    {"page_start": 6, "page_end": 7, "role": "method", "headline": "Randomly dropping below-average-loss samples with probability r and scaling their gradients by 1/(1-r) keeps the expected gradient unbiased.", "summary": "Soft pruning and rescaling are explained on the pipeline diagram; the second click adds that rescaling also compensates for fewer updates.", "devices": ["progressive_build", "paper_figure_paste"]},
+    {"page_start": 8, "page_end": 8, "role": "method", "headline": "Training on the full data in the last epochs removes the remaining bias of epoch-level expectation.", "summary": "Annealing is motivated by the expectation no longer holding when few epochs remain, with a small expectation-vs-one-time diagram.", "devices": ["text_slide"]},
+    {"page_start": 9, "page_end": 9, "role": "results", "headline": "InfoBatch accelerates training by 20-40% across classification, segmentation, detection, generation and instruction fine-tuning with negligible overhead.", "summary": "A text summary of experimental results, compatibility and overhead, referring to the paper for details.", "devices": ["text_slide"]},
+    {"page_start": 10, "page_end": 10, "role": "limitations", "headline": "Very large transformers trained for few epochs need further adaptation, and rescaling granularity remains to be explored.", "summary": "Discussion slide listing a limitation and future work.", "devices": ["text_slide"]},
+    {"page_start": 11, "page_end": 11, "role": "closing", "headline": "The talk ends with thanks and a contact email.", "summary": "Thank-you slide with contact address.", "devices": []}
+  ]
+},
+{
+  "talk_id": "iclr2024-oral-19780",
+  "contribution": "theory", "contribution_secondary": "method", "archetype": "theory_first",
+  "hook": "Introduces distributed optimization and its applications.",
+  "takeaway": "Driving the token algorithm with a self-repellent random walk shrinks the optimization variance at rate O(1/alpha^2), an amplified effect compared with sampling.",
+  "topics": ["distributed optimization", "stochastic approximation", "random walks", "markov chain"],
+  "n_slides": 14,
+  "segments": [
+    {"page_start": 1, "page_end": 1, "role": "title", "headline": "Self-repellent random walks accelerate distributed stochastic optimization.", "summary": "Title page with authors and affiliations; the speaker introduces collaborators.", "devices": []},
+    {"page_start": 2, "page_end": 2, "role": "context", "headline": "Distributed optimization lets many agents solve one problem with their local data.", "summary": "Definition with a list of applications and an illustration of networked devices.", "devices": []},
+    {"page_start": 3, "page_end": 3, "role": "context", "headline": "Token algorithms pass a single iterate between neighbouring nodes, raising the question of how to pick the next node efficiently.", "summary": "The token algorithm objective and update steps are given with a graph; a callout asks how to select a neighbouring node to speed convergence.", "devices": ["question_slide", "keyword_color"]},
+    {"page_start": 4, "page_end": 4, "role": "context", "headline": "Simple and Metropolis-Hastings random walks are the standard time-reversible choices for token algorithms.", "summary": "SRW and MHRW are defined with transition-probability diagrams on a small graph.", "devices": ["annotated_image"]},
+    {"page_start": 5, "page_end": 7, "role": "context", "headline": "The authors' prior self-repellent random walk drives sampling variance to zero at rate O(1/alpha), beating i.i.d. sampling.", "summary": "The SRRW transition kernel and its CLT result from prior work are reviewed, with graphs contrasting SRRW and i.i.d. trajectories.", "devices": ["progressive_build", "keyword_color"]},
+    {"page_start": 8, "page_end": 9, "role": "question", "headline": "Can SRRW be leveraged in the token algorithm for distributed optimization? Yes, via the SA-SRRW algorithm.", "summary": "After a short clip, a slide connects sampling variance to optimization variance and poses the question in a band, answered yes.", "devices": ["question_slide"]},
+    {"page_start": 10, "page_end": 10, "role": "method", "headline": "SA-SRRW couples the SRRW next-state draw with SA iterate and SRRW empirical-measure updates.", "summary": "The algorithm's three update equations are listed, with notes on why non-Markovian noise makes finite-time analysis inapplicable.", "devices": ["text_slide", "keyword_color"]},
+    {"page_start": 11, "page_end": 14, "role": "theory", "headline": "SA-SRRW converges almost surely with optimization variance O(1/alpha^2), so self-repellence is amplified in optimization.", "summary": "The theorem with its CLT is shown, a click relates smaller CLT variance to smaller MSE, and a schematic contrasts O(1/alpha) sampling variance with the amplified O(1/alpha^2) optimization variance.", "devices": ["progressive_build", "boxed_formula", "keyword_color"]},
+    {"page_start": 15, "page_end": 15, "role": "setup", "headline": "Experiments run SGD and SHB driven by SRRW on L2-regularized binary classification over the wikiVote graph.", "summary": "Problem, dataset and the SGD/SHB-SRRW update rules are listed.", "devices": ["text_slide"]},
+    {"page_start": 16, "page_end": 17, "role": "results", "headline": "Larger alpha consistently gives smaller MSE, and for alpha >= 5 SRRW even beats i.i.d. sampling.", "summary": "MSE-vs-steps plots for several alpha values, with circled regions moving to highlight each observation.", "devices": ["chart_annotation", "moving_highlight", "progressive_build"]},
+    {"page_start": 18, "page_end": 18, "role": "recap", "headline": "SA-SRRW comes with almost sure convergence and CLT, and stronger self-repellence yields amplified variance reduction.", "summary": "Conclusion bullets with a QR code to the paper.", "devices": ["qr_link", "text_slide"]}
+  ]
+},
+{
+  "talk_id": "iclr2024-oral-19788",
+  "contribution": "theory", "archetype": "theory_first", "archetype_secondary": "contribution_walkthrough",
+  "hook": "States the aim of understanding theoretically when object-centric representations enable compositional generalization.",
+  "takeaway": "Slot identifiability holds on a restricted training set, and an additive decoder plus a compositional consistency regularizer provably extends it to unseen combinations.",
+  "topics": ["object-centric learning", "compositional generalization", "identifiability", "representation learning"],
+  "n_slides": 5,
+  "segments": [
+    {"page_start": 1, "page_end": 1, "role": "title", "headline": "Provable compositional generalization for object-centric learning.", "summary": "Title page; the speaker states the theoretical objective.", "devices": []},
+    {"page_start": 2, "page_end": 3, "role": "context", "headline": "Object-centric representations encode each object in its own slot instead of a distributed vector.", "summary": "An image of a violin and flute is encoded first into a distributed representation, then into two slots.", "devices": ["progressive_build", "before_after"]},
+    {"page_start": 4, "page_end": 4, "role": "gap", "headline": "Object-centric models should compose seen objects into novel combinations, but this rarely emerges and is poorly understood theoretically.", "summary": "Observed concepts and a novel combination illustrate compositional generalization; the speaker states it does not emerge easily in practice.", "devices": []},
+    {"page_start": 5, "page_end": 7, "role": "theory", "headline": "Slots remain identifiable on a training set covering each object's configurations but not all combinations, yet this breaks down on the test set.", "summary": "A two-object grid with an autoencoder is built up: prior identifiability, the restricted training set labelled Contribution 1: Theorem, and an MSE heatmap showing failure off the training diagonal.", "devices": ["progressive_build", "recurring_motif", "annotated_image"]},
+    {"page_start": 8, "page_end": 10, "role": "theory", "headline": "An additive decoder with a compositional consistency regularizer provably generalizes slot identifiability to unseen combinations.", "summary": "Compositional generalization is defined on the same figure, then Contribution 2 (regularizer) clears the heatmap and Contribution 3 (theorem) is added.", "devices": ["progressive_build", "recurring_motif", "before_after"]}
+  ]
+},
+{
+  "talk_id": "iclr2024-oral-19789",
+  "contribution": "benchmark_dataset", "contribution_secondary": "empirical_study", "archetype": "artifact_tour",
+  "hook": "Asks why book-length summarization matters as users feed whole books to LLMs with growing context windows.",
+  "takeaway": "BooookScore, a GPT-4 based fine-grained coherence metric, matches human annotation and enables cheap comparison of LLM book summarizers.",
+  "topics": ["summarization", "llm evaluation", "long-context", "nlp"],
+  "n_slides": 15,
+  "segments": [
+    {"page_start": 1, "page_end": 1, "role": "title", "headline": "BooookScore explores book-length summarization in the era of LLMs.", "summary": "Title with author photos and affiliations.", "devices": []},
+    {"page_start": 2, "page_end": 3, "role": "context", "headline": "Users increasingly want LLMs to summarize entire books as context windows grow.", "summary": "A book-to-LLM-to-summary icon chain builds in under the question 'Why book-length summarization?'.", "devices": ["progressive_build", "question_slide"]},
+    {"page_start": 4, "page_end": 5, "role": "setup", "headline": "A corpus of 100 books published in 2022-2023 avoids data contamination.", "summary": "Criteria (recent, not public domain, no online summaries) appear with book covers.", "devices": ["progressive_build"]},
+    {"page_start": 6, "page_end": 7, "role": "setup", "headline": "Books average 190K tokens, beyond model context lengths, so summaries are produced by chunking and recursive merging.", "summary": "Book and context lengths are compared, then a book is shown split into chunks.", "devices": []},
+    {"page_start": 8, "page_end": 9, "role": "context", "headline": "Summaries are judged on coherence and faithfulness, and this work focuses on coherence.", "summary": "Two cartoon evaluators illustrate coherence and faithfulness; the coherence one is highlighted.", "devices": ["progressive_build", "spotlight_dim"]},
+    {"page_start": 10, "page_end": 11, "role": "setup", "headline": "Annotators highlight confusing spans and ask clarification questions, which map to error types such as omission or inconsistency.", "summary": "The fine-grained annotation protocol is explained with two examples from one summary, each with a question bubble and error type.", "devices": ["progressive_build", "annotated_image", "running_example"]},
+    {"page_start": 12, "page_end": 13, "role": "results", "headline": "Omission errors are the most common, and human annotation of 100 summaries costs $1.5K and 50 hours.", "summary": "A bar chart of error types with a takeaway, then the annotation cost is added.", "devices": ["takeaway_line", "progressive_build"]},
+    {"page_start": 14, "page_end": 17, "role": "method", "headline": "BooookScore has GPT-4 check each summary sentence for coherence errors and reports the share of error-free sentences.", "summary": "A title-only page leads into a walk-through on one summary: GPT-4 asks questions with error types sentence by sentence, ending at a score of 92%.", "devices": ["progressive_build", "running_example", "annotated_image"]},
+    {"page_start": 18, "page_end": 18, "role": "results", "headline": "BooookScore computed with GPT-4 (90.8) closely matches the human-annotation score (89.4).", "summary": "A two-cell table answers the slide-title question whether LLMs can reliably judge coherence.", "devices": ["question_slide", "minimal_table"]},
+    {"page_start": 19, "page_end": 19, "role": "results", "headline": "Closed-source models score highest, with Claude 2 best and Mixtral close to GPT-3.5 Turbo.", "summary": "Bar chart of BooookScore across four LLMs.", "devices": []},
+    {"page_start": 20, "page_end": 20, "role": "limitations", "headline": "The work covers coherence only, not faithfulness.", "summary": "A one-line limitation slide posing the faithfulness question.", "devices": ["question_slide"]},
+    {"page_start": 21, "page_end": 22, "role": "extension", "headline": "Follow-up work FABLES evaluates faithfulness and finds it does not correlate with coherence.", "summary": "The follow-up paper and team are introduced, then paired bar charts compare BooookScore and faithfulness across models.", "devices": ["question_slide", "side_by_side"]},
+    {"page_start": 23, "page_end": 23, "role": "closing", "headline": "BooookScore is available as a package with code and paper links.", "summary": "Thank-you slide with GitHub and arXiv links.", "devices": ["qr_link"]}
+  ]
+},
+{
+  "talk_id": "iclr2024-oral-19790",
+  "contribution": "method", "archetype": "paper_order",
+  "hook": "One slide previews a long-book question that standard models fail and the training cost problem, then LongLoRA's method, performance and dataset.",
+  "takeaway": "Shifted sparse attention plus LoRA with trainable embeddings and norms extends LLM context cheaply while keeping full attention at inference.",
+  "topics": ["large language models", "long context", "efficient fine-tuning", "lora", "sparse attention"],
+  "n_slides": 20,
+  "segments": [
+    {"page_start": 1, "page_end": 1, "role": "title", "headline": "LongLoRA and LongAlpaca extend LLMs to long contexts.", "summary": "Title page with authors and institution logos.", "devices": []},
+    {"page_start": 2, "page_end": 2, "role": "contributions", "headline": "LongLoRA fine-tunes Llama2 70B to 32k context on 8 A100s, avoiding wrong long-context outputs and unaffordable full fine-tuning.", "summary": "A dense overview slide: a long-book query that fails, full fine-tuning cost, and boxes for performance, method and a 12k self-collected dataset.", "devices": ["paper_figure_paste", "side_by_side"]},
+    {"page_start": 3, "page_end": 3, "role": "overview", "headline": "LongLoRA combines shifted sparse attention in structure with enhanced LoRA in training.", "summary": "The two components are listed over the attention-pattern and LoRA module figure.", "devices": ["paper_figure_paste", "section_tag"]},
+    {"page_start": 4, "page_end": 4, "role": "method", "headline": "Shifted sparse attention splits heads, shifts tokens by half a group and regroups, while full attention is used at inference.", "summary": "Three steps with pseudocode and a step diagram of the shifted groups.", "devices": ["paper_figure_paste", "step_synced_diagram", "section_tag"]},
+    {"page_start": 5, "page_end": 6, "role": "results", "headline": "Shifted sparse attention saves training hours on top of FlashAttention-2 and beats other efficient attention patterns.", "summary": "Perplexity and training-hour plots, a comparison table to other attention types and their pattern figure.", "devices": ["paper_figure_paste", "paper_table_paste", "section_tag"]},
+    {"page_start": 7, "page_end": 7, "role": "ablation", "headline": "Making input embeddings and normalization layers trainable closes the gap to full fine-tuning at under 2% extra parameters.", "summary": "Enhanced LoRA is shown with perplexity/time plots and an ablation table of trainable parts.", "devices": ["paper_figure_paste", "paper_table_paste", "section_tag"]},
+    {"page_start": 8, "page_end": 8, "role": "results", "headline": "Llama2 7B/13B/70B extended to 100k/64k/32k keep low perplexity on Proof-pile and PG19.", "summary": "Long-sequence language modeling setup bullets with perplexity tables.", "devices": ["paper_table_paste", "section_tag"]},
+    {"page_start": 9, "page_end": 9, "role": "results", "headline": "With shifted sparse attention, Llama3 8B passes needle-in-a-haystack at 128k to 512k context.", "summary": "Retrieval heatmaps at three context lengths.", "devices": ["small_multiples", "section_tag"]},
+    {"page_start": 10, "page_end": 10, "role": "results", "headline": "LongLoRA models are competitive on LongBench and L-Eval, beating GPT-3.5 on some long-context tasks.", "summary": "Two pasted benchmark tables with highlighted rows and a keys note.", "devices": ["table_highlight", "takeaway_line", "section_tag"]},
+    {"page_start": 11, "page_end": 12, "role": "method", "headline": "LongAlpaca-12k mixes 9k long QA and 3k short QA collected from books and papers via OCR.", "summary": "Data distribution pie chart and table, then data-collection notes with sample pages.", "devices": ["section_tag"]},
+    {"page_start": 13, "page_end": 16, "role": "qualitative", "headline": "LongAlpaca-13B gives informed answers to questions over papers and books of 15k-32k tokens.", "summary": "Text demos of paper review suggestions, comparing two papers' style, economic forecasting and a novel question.", "devices": ["text_slide"]},
+    {"page_start": 17, "page_end": 17, "role": "qualitative", "headline": "Limited to short inputs, Llama2 answers the same novel question less informatively than LongAlpaca.", "summary": "Llama2's answer is shown with a red takeaway line comparing to LongAlpaca.", "devices": ["takeaway_line", "keyword_color"]},
+    {"page_start": 18, "page_end": 20, "role": "closing", "headline": "Code, models and data are open-sourced.", "summary": "Links and QR code to code, models and data, an authors page, and a thanks slide.", "devices": ["qr_link"]}
+  ]
+},
+{
+  "talk_id": "iclr2024-oral-19792",
+  "contribution": "method", "archetype": "paper_order",
+  "hook": "Introduces diffusion models' success on images and notes they remain hard to apply to tabular data.",
+  "takeaway": "TabSyn maps mixed-type tables into a VAE latent space and runs score-based diffusion there to synthesize high-quality tabular data.",
+  "topics": ["tabular data", "data synthesis", "diffusion", "generative models"],
+  "n_slides": 8,
+  "segments": [
+    {"page_start": 1, "page_end": 1, "role": "title", "headline": "TabSyn synthesizes mixed-type tabular data with score-based diffusion in latent space.", "summary": "Title page with authors and logos.", "devices": []},
+    {"page_start": 2, "page_end": 2, "role": "context", "headline": "Diffusion models generate images by learning to reverse a fixed noising process.", "summary": "Forward and reverse diffusion on an image strip, ending with the statement that tabular data remains challenging.", "devices": []},
+    {"page_start": 3, "page_end": 3, "role": "gap", "headline": "Mixed numerical/categorical types and complex column dependencies make diffusion hard to apply to tables.", "summary": "Two challenges are listed beside an example table from UCI Bank.", "devices": ["text_slide"]},
+    {"page_start": 4, "page_end": 4, "role": "overview", "headline": "TabSyn consists of a VAE in data space and a score-based diffusion model in its latent space.", "summary": "Pipeline figure of the model framework with a two-part description.", "devices": ["paper_figure_paste"]},
+    {"page_start": 5, "page_end": 5, "role": "method", "headline": "A transformer VAE with a small beta embeds mixed-type rows, prioritising reconstruction over a Gaussian latent.", "summary": "Five VAE components and the beta-VAE loss with a justification for beta << 1.", "devices": ["paper_figure_paste"]},
+    {"page_start": 6, "page_end": 6, "role": "method", "headline": "The latent diffusion is trained by score matching on the VAE embeddings.", "summary": "Forward and reverse SDEs and the denoising score-matching loss.", "devices": []},
+    {"page_start": 7, "page_end": 7, "role": "results", "headline": "TabSyn is evaluated on fidelity, downstream utility and privacy, covering the largest area against baselines.", "summary": "The three groups of metrics are listed next to a radar chart comparing methods.", "devices": ["text_slide"]},
+    {"page_start": 8, "page_end": 8, "role": "closing", "headline": "The talk ends with thanks.", "summary": "Thank-you slide with logos.", "devices": []}
+  ]
+},
+{
+  "talk_id": "iclr2024-oral-19793",
+  "contribution": "method", "archetype": "paper_order",
+  "hook": "Describes automated theorem proving with LLMs and formal verifiers.",
+  "takeaway": "LEGO-Prover proves theorems block by block with a growing skill library of lemmas, raising the miniF2F pass rate.",
+  "topics": ["theorem proving", "large language models", "formal mathematics", "skill library"],
+  "n_slides": 10,
+  "segments": [
+    {"page_start": 1, "page_end": 1, "role": "title", "headline": "LEGO-Prover does neural theorem proving with growing libraries.", "summary": "Title page with authors.", "devices": []},
+    {"page_start": 2, "page_end": 2, "role": "context", "headline": "LLM-based provers either combine the model with search or generate the full proof for formal verification.", "summary": "Problem-prover-formal-system loop next to examples of the two prover families.", "devices": ["paper_figure_paste"]},
+    {"page_start": 3, "page_end": 3, "role": "gap", "headline": "Existing provers prove each theorem in isolation, never share conjectures, and struggle with long proofs.", "summary": "Problems with existing provers followed by a list of properties of an ideal prover.", "devices": ["text_slide", "keyword_color"]},
+    {"page_start": 4, "page_end": 4, "role": "overview", "headline": "LEGO-Prover combines a prover and an evolver around a growing skill library.", "summary": "Full system figure with block-by-block proving.", "devices": ["paper_figure_paste"]},
+    {"page_start": 5, "page_end": 8, "role": "method", "headline": "The prover runs an informal solver, a decomposer into sub-goal lemmas, and a formalizer that reuses retrieved lemmas.", "summary": "The prover figure is shown and each of its three steps is boxed in turn.", "devices": ["moving_highlight", "step_synced_diagram", "paper_figure_paste"]},
+    {"page_start": 9, "page_end": 9, "role": "method", "headline": "The evolver transforms existing lemmas in four directions and solves requested lemmas to grow the library.", "summary": "Evolver figure with a table of directional transformation types.", "devices": ["paper_figure_paste"]},
+    {"page_start": 10, "page_end": 10, "role": "results", "headline": "LEGO-Prover raises miniF2F pass rates to 57.0% valid and 50.0% test, and removing the skill library costs 4.9%.", "summary": "Baselines are described and a results table includes an ablation row.", "devices": ["paper_table_paste", "text_slide"]},
+    {"page_start": 11, "page_end": 12, "role": "analysis", "headline": "Retrieved skills are used directly in proofs or imitated to propose new lemmas.", "summary": "Two case studies show a retrieved lemma copied into a proof and a new lemma built by imitation.", "devices": ["paper_figure_paste"]},
+    {"page_start": 13, "page_end": 13, "role": "recap", "headline": "LEGO-Prover's growing skill library enables modular proofs and advances the state of the art on miniF2F.", "summary": "Three conclusion points with QR codes to paper and code.", "devices": ["qr_link", "text_slide"]}
+  ]
+},
+{
+  "talk_id": "iclr2025-oral-31728",
+  "contribution": "method", "archetype": "paper_order",
+  "hook": "Contrasts humans' reliability with models' efficiency and positions learning to defer as combining both.",
+  "takeaway": "Probabilistic L2D treats missing expert annotations as latent variables learned with variational EM and adds a constrained E-step to control workload across experts.",
+  "topics": ["learning to defer", "human-ai collaboration", "probabilistic modeling", "missing annotations"],
+  "n_slides": 17,
+  "segments": [
+    {"page_start": 1, "page_end": 1, "role": "title", "headline": "Probabilistic learning to defer handles missing expert annotations and controls workload.", "summary": "Title page with authors and affiliations.", "devices": []},
+    {"page_start": 2, "page_end": 2, "role": "signpost", "headline": "The talk covers introduction, background, probabilistic L2D, and limitations and future work.", "summary": "Table of contents.", "devices": ["agenda_progress"]},
+    {"page_start": 3, "page_end": 8, "role": "context", "headline": "Learning to defer combines the high reliability of humans with the high efficiency of models.", "summary": "Reliability/efficiency bars are built for human, model and an ideal system, then L2D's aim is added bullet by bullet.", "devices": ["progressive_build", "parallel_columns"]},
+    {"page_start": 9, "page_end": 11, "role": "context", "headline": "L2D is modelled either as a mixture of experts with a gating model or as a unified model outputting prediction and deferral.", "summary": "Two L2D formulations are introduced and each drawn as a diagram with experts and a budget.", "devices": ["text_slide"]},
+    {"page_start": 12, "page_end": 15, "role": "gap", "headline": "Current L2D needs every expert to annotate every training sample, which is impractical and costly.", "summary": "A complete annotation matrix is contrasted with an incomplete one, with drawbacks added click by click.", "devices": ["progressive_build", "before_after"]},
+    {"page_start": 16, "page_end": 17, "role": "gap", "headline": "Current L2D tends to defer everything to the best expert, creating unfair workloads and burnout.", "summary": "A deferral-rate chart with all load on one expert is shown, then a balanced workload chart with slightly lower accuracy.", "devices": ["progressive_build", "before_after"]},
+    {"page_start": 18, "page_end": 23, "role": "method", "headline": "With complete annotations, probabilistic L2D is a mixture-of-experts graphical model with a four-step generative process.", "summary": "A plate diagram appears and the sampling steps for input, annotations, expert and label are added one per click.", "devices": ["progressive_build", "step_synced_diagram"]},
+    {"page_start": 24, "page_end": 30, "role": "method", "headline": "Missing annotations are treated as latent variables alongside the expert selection in the likelihood objective.", "summary": "The complete/incomplete annotation matrices return, then the objective is shown with the latent variables listed click by click.", "devices": ["progressive_build", "recurring_motif"]},
+    {"page_start": 31, "page_end": 31, "role": "method", "headline": "Parameters are inferred with variational EM, approximating the posterior over expert choice and missing annotations.", "summary": "E-step and M-step equations.", "devices": ["text_slide"]},
+    {"page_start": 32, "page_end": 33, "role": "method", "headline": "An additional constrained E-step bounds each expert's share of the posterior to control workload.", "summary": "The imbalanced-vs-balanced chart returns and the constrained KL objective is added with its bounds in red.", "devices": ["recurring_motif", "keyword_color", "progressive_build"]},
+    {"page_start": 34, "page_end": 34, "role": "results", "headline": "Probabilistic L2D gives higher coverage-accuracy curves than other L2D methods at missing rates of 0.3-0.7 on Chaoyang.", "summary": "Three coverage-accuracy plots with baselines, pasted with caption.", "devices": ["paper_figure_paste", "small_multiples"]},
+    {"page_start": 35, "page_end": 35, "role": "results", "headline": "Workload constraints balance deferral across experts at a small accuracy cost.", "summary": "Deferral bars for imbalanced and balanced settings on Chaoyang and a coverage-accuracy curve on MiceBone.", "devices": ["paper_figure_paste"]},
+    {"page_start": 36, "page_end": 40, "role": "limitations", "headline": "The method can de-skill humans, scales linearly with experts, assumes static expert performance and has weak cooperation.", "summary": "Four limitations appear one per click.", "devices": ["progressive_build", "text_slide"]},
+    {"page_start": 41, "page_end": 47, "role": "outlook", "headline": "Future work includes reverse L2D for training radiologists, scalable expert modelling and dynamic human performance.", "summary": "Future-work bullets and sub-bullets are added one per click.", "devices": ["progressive_build", "text_slide"]}
+  ]
+},
+{
+  "talk_id": "iclr2025-oral-31729",
+  "contribution": "benchmark_dataset", "contribution_secondary": "empirical_study", "archetype": "artifact_tour",
+  "hook": "Notes that more data reliably helps supervised learning and asks why online RL has not seen the same scaling.",
+  "takeaway": "Kinetix, built on a fast GPU 2D physics engine that parallelizes across different environments, makes it cheap to study large-scale training of generalist RL agents.",
+  "topics": ["reinforcement learning", "open-ended learning", "physics simulation", "generalist agents", "jax"],
+  "n_slides": 23,
+  "segments": [
+    {"page_start": 1, "page_end": 1, "role": "title", "headline": "Kinetix investigates training general agents on open-ended physics-based control tasks.", "summary": "Title page with author photos; the speaker opens with 'an uncontroversial point'.", "devices": []},
+    {"page_start": 2, "page_end": 2, "role": "hook", "headline": "In supervised learning, more data consistently leads to better performance.", "summary": "A scaling-law plot of test loss against dataset size.", "devices": []},
+    {"page_start": 3, "page_end": 10, "role": "gap", "headline": "Existing RL environments are too simple, too slow or exploration-bound, so more data does not help.", "summary": "Atari, Minecraft and NetHack are added one by one with a cross label and an illustrative training curve each.", "devices": ["progressive_build", "parallel_columns", "failure_gallery"]},
+    {"page_start": 11, "page_end": 11, "role": "context", "headline": "World models hint at RL trained entirely in imagination, but existing ones are too slow and expensive to study this.", "summary": "A video clip (not visible) accompanies the argument for why scaling RL with data matters.", "devices": []},
+    {"page_start": 12, "page_end": 12, "role": "question", "headline": "The goal is an environment that is very general, very fast and not bounded by exploration.", "summary": "A requirement list beside an image of the Earth.", "devices": ["question_slide"]},
+    {"page_start": 13, "page_end": 16, "role": "gap", "headline": "CPU physics engines are general but slow, while GPU ones are fast but too specific.", "summary": "Under a question title, CPU and GPU engines are added with check and cross marks.", "devices": ["progressive_build", "question_slide", "parallel_columns"]},
+    {"page_start": 17, "page_end": 17, "role": "gap", "headline": "GPU environments parallelize only over copies of a single environment.", "summary": "A grid of identical humanoid images illustrates that all workers run the same task.", "devices": ["question_slide", "small_multiples"]},
+    {"page_start": 18, "page_end": 18, "role": "method", "headline": "Jax2D is a GPU 2D rigid-body engine reaching 18M steps per second and parallelizing across different environments.", "summary": "A video clip (not visible) previews many different environments running together.", "devices": []},
+    {"page_start": 19, "page_end": 20, "role": "method", "headline": "Kinetix uses motors and thrusters as actions and a single green-touches-blue, avoid-red rule for every task.", "summary": "A title-only page leads into a clip explaining the action space and reward rules.", "devices": []},
+    {"page_start": 21, "page_end": 21, "role": "method", "headline": "The same rules express locomotion, grasping, puzzles, games and multi-agent scenes, all kept as held-out tasks.", "summary": "A clip of diverse hand-designed environments with shared observation and action spaces.", "devices": []},
+    {"page_start": 22, "page_end": 23, "role": "method", "headline": "The agent trains on billions of procedurally generated random tasks whose support contains the evaluation tasks.", "summary": "A question title leads into a clip of randomly generated levels.", "devices": ["question_slide"]},
+    {"page_start": 24, "page_end": 24, "role": "results", "headline": "Performance on unseen random levels still improves after a trillion environment steps.", "summary": "Performance-error curve over 1T steps under the question 'What happens at scale?'.", "devices": ["question_slide"]},
+    {"page_start": 25, "page_end": 25, "role": "demo", "headline": "The general agent zero-shot solves a held-out car-flip task.", "summary": "A clip (not visible) of the agent flipping a car and driving to the goal.", "devices": []},
+    {"page_start": 26, "page_end": 27, "role": "demo", "headline": "The general agent serves as a foundation model that, briefly fine-tuned, solves a deceptive task where from-scratch RL fails.", "summary": "An assertion title leads into a clip contrasting a from-scratch agent stuck in a local minimum with the fine-tuned agent.", "devices": ["assertion_title"]},
+    {"page_start": 28, "page_end": 28, "role": "recap", "headline": "Kinetix can be used to cheaply and quickly study large-scale RL training of generalist agents.", "summary": "A single bolded sentence states the takeaway.", "devices": ["keyword_color"]},
+    {"page_start": 29, "page_end": 31, "role": "extension", "headline": "Kinetix also supports level design, open-ended learning, environment design, meta-RL, multi-task and transfer research.", "summary": "Use cases appear as boxes under 'What can you use Kinetix for?'.", "devices": ["progressive_build", "question_slide"]},
+    {"page_start": 32, "page_end": 32, "role": "closing", "headline": "The talk ends with thanks, a QR code and a poster pointer.", "summary": "A clip (not visible) during which the speaker thanks the audience and points to the QR code and poster.", "devices": []},
+    {"page_start": 33, "page_end": 33, "role": "non_content", "headline": "Venue bumper.", "summary": "ICLR logo frame.", "devices": []},
+    {"page_start": 34, "page_end": 34, "role": "backup", "headline": "An agent trained on all held-out tasks at once solves them simultaneously.", "summary": "During Q&A a clip of the held-out tasks is shown while the speaker answers a multi-task question.", "devices": []},
+    {"page_start": 35, "page_end": 35, "role": "non_content", "headline": "Venue bumper during Q&A.", "summary": "ICLR logo frame while further questions are answered.", "devices": []}
+  ]
+}
+]}

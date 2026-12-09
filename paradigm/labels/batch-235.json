@@ -1,0 +1,686 @@
+{
+ "decks": [
+  {
+   "talk_id": "neurips2024-oral-97962",
+   "contribution": "theory",
+   "archetype": "theory_first",
+   "hook": "Opens with the one-sentence claim that distributional TD is statistically as easy as classic TD, then recalls distributional RL basics.",
+   "takeaway": "Distributional TD attains a minimax-optimal sample complexity in W1 distance, so estimating the return distribution is no harder than estimating the value function.",
+   "topics": [
+    "reinforcement learning",
+    "distributional rl",
+    "temporal difference learning",
+    "sample complexity",
+    "learning theory"
+   ],
+   "n_slides": 20,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Distributional TD learning is as statistically efficient as classic TD learning.",
+     "summary": "Title page with authors, affiliation and a QR code; the speaker states the result in one sentence.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Distributional RL targets the full return distribution, which exposes risk quantities beyond the expectation.",
+     "summary": "Bullet build defining the tabular MDP, the return distribution and why it carries more information (quantiles, CVaR).",
+     "devices": [
+      "progressive_build",
+      "agenda_progress",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 8,
+     "role": "gap",
+     "headline": "Prior work only gives asymptotic convergence of distributional TD, leaving its sample complexity open.",
+     "summary": "Build defining distributional policy evaluation, the W1 and Cramér distances and distributional TD, ending with the question of its sample complexity.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 10,
+     "role": "contributions",
+     "headline": "The paper derives a minimax-optimal W1 sample complexity bound for distributional TD via a new Freedman inequality in Hilbert space.",
+     "summary": "Two-bullet contribution slide revealed one bullet at a time.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 14,
+     "role": "context",
+     "headline": "Because the value function is the mean of the return distribution, the classic minimax lower bound also lower-bounds distributional estimation.",
+     "summary": "Build linking value estimation to distribution estimation through the dual form of W1, then importing the known minimax lower bound.",
+     "devices": [
+      "progressive_build",
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 20,
+     "role": "context",
+     "headline": "The distributional Bellman operator is a contraction, so iterating it converges to the return distribution.",
+     "summary": "Build introducing the distributional Bellman equation and operator, its contraction property and distributional dynamic programming.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 25,
+     "role": "context",
+     "headline": "Distributional TD is a stochastic-approximation version of distributional DP using sampled empirical operators.",
+     "summary": "Build stating the synchronous generative-model setting, the non-parametric oracle, the empirical operator and the last-iterate update rule.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 28,
+     "role": "theory",
+     "headline": "With about 1/(eps^2 (1-gamma)^3) updates, distributional TD reaches W1 error eps, matching the minimax lower bound.",
+     "summary": "Boxed theorem on sample complexity, followed by bullets noting minimax optimality and that estimating the distribution is no harder than the value.",
+     "devices": [
+      "boxed_formula",
+      "progressive_build",
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 30,
+     "role": "extension",
+     "headline": "The same sample complexity bound holds for the practical categorical TD variant.",
+     "summary": "Brief slide on categorical parametrisation and the projection operator; details are skipped for time.",
+     "devices": [
+      "progressive_build",
+      "agenda_progress",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 35,
+     "role": "overview",
+     "headline": "The proof embeds errors in a Hilbert space, builds a recursion, applies Freedman's inequality, tightens the variance term and solves the recursion.",
+     "summary": "Five-step proof sketch revealed one bullet per click.",
+     "devices": [
+      "progressive_build",
+      "agenda_progress",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 42,
+     "role": "method",
+     "headline": "Distributions are embedded in the Cramér Hilbert space where the Bellman operator is a bounded linear operator.",
+     "summary": "Build defining the zero-mass signed measure space, its subspace for categorical TD, the inner product, operator norm bound, projection and supremum norms.",
+     "devices": [
+      "progressive_build",
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 43,
+     "page_end": 47,
+     "role": "method",
+     "headline": "The error splits into a negligible deterministic term and a martingale term bounded by Freedman's inequality.",
+     "summary": "Build unrolling the error recursion with underbraced, labelled deterministic and martingale terms.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 48,
+     "page_end": 50,
+     "role": "theory",
+     "headline": "A Freedman inequality in Hilbert space bounds martingale sums and is strictly tighter than Azuma-Hoeffding when the variance is small.",
+     "summary": "Boxed key-lemma theorem with the quadratic-variation term highlighted, then the comparison to Azuma-Hoeffding.",
+     "devices": [
+      "boxed_formula",
+      "keyword_color",
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 51,
+     "page_end": 54,
+     "role": "method",
+     "headline": "The quadratic variation W_t is bounded in terms of the variance of the one-step update.",
+     "summary": "Derivation build recalling the martingale difference sequence and bounding its conditional variance.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 55,
+     "page_end": 57,
+     "role": "method",
+     "headline": "The stochastic CDF Bellman equation bounds the key variance term by 1/(1-gamma) instead of 1/(1-gamma)^2.",
+     "summary": "Build of the error bound with the critical term underbraced as the goal, then decomposed and tightened using a cited equation.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 58,
+     "page_end": 60,
+     "role": "method",
+     "headline": "Solving the recursion in W1 error yields a bound below eps at the stated number of updates.",
+     "summary": "Build summarising the high-probability recursion, converting norms and solving it to finish the proof.",
+     "devices": [
+      "progressive_build",
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 61,
+     "page_end": 62,
+     "role": "recap",
+     "headline": "The paper gives a minimax-optimal bound for distributional TD and a new Hilbert-space Freedman inequality, with several open directions.",
+     "summary": "Conclusion bullets followed by future directions (Markovian data, function approximation, quantile TD, other distances).",
+     "devices": [
+      "progressive_build",
+      "agenda_progress",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 63,
+     "page_end": 63,
+     "role": "gap",
+     "headline": "Prior work offers either asymptotic results or model-based bounds, while this work gives the matching rate for categorical TD.",
+     "summary": "Related-work table comparing sample complexities across classic, categorical, quantile and model-based methods.",
+     "devices": [
+      "field_map",
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 64,
+     "page_end": 64,
+     "role": "non_content",
+     "headline": "The venue bumper frames the question-and-answer session.",
+     "summary": "Conference bumper over which an audience question about convergence of quantiles and CVaR is asked.",
+     "devices": []
+    },
+    {
+     "page_start": 65,
+     "page_end": 65,
+     "role": "backup",
+     "headline": "Convergence in W1 does not by itself ensure convergence of quantiles or CVaR without extra assumptions.",
+     "summary": "The basics slide is revisited during Q&A while the speaker answers the question.",
+     "devices": [
+      "agenda_progress"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2024-oral-97963",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Shows that conditional generation (class labels, text, line maps) prevails, then reveals how poorly the same models do without conditions.",
+   "takeaway": "Conditioning image generation on generated self-supervised representations closes the gap between unconditional and class-conditional generation without human labels.",
+   "topics": [
+    "image generation",
+    "unconditional generation",
+    "self-supervised learning",
+    "diffusion",
+    "representation learning"
+   ],
+   "n_slides": 19,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents a self-supervised representation generation method for unconditional image generation.",
+     "summary": "Title slide with speaker, co-author photos and affiliation logo.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Current visual generative models mostly rely on conditions such as class labels, text prompts or dense maps.",
+     "summary": "Build adding a class-conditioned parrot, a text-prompted rabbit and a ControlNet line-map example.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 8,
+     "role": "gap",
+     "headline": "Without class labels, state-of-the-art models produce far worse, often unrealistic ImageNet samples.",
+     "summary": "Build showing class-conditioned samples next to samples generated with null conditions.",
+     "devices": [
+      "progressive_build",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 10,
+     "role": "gap",
+     "headline": "Even Stable Diffusion 3 fails to produce meaningful images from an empty prompt.",
+     "summary": "Prompted SD3 samples followed by empty-prompt samples in the same grid.",
+     "devices": [
+      "before_after",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 13,
+     "role": "insight",
+     "headline": "Conditions make generation easier because they split a complex distribution into simpler per-class ones.",
+     "summary": "Cartoon multimodal density labelled hard, decomposed into per-class densities labelled easy.",
+     "devices": [
+      "progressive_build",
+      "toy_example",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 18,
+     "role": "question",
+     "headline": "A useful intermediate f(X) must be easy to model, semantically rich and free of human annotation.",
+     "summary": "Build generalising the decomposition to any function f and listing three required properties one by one.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 21,
+     "role": "contributions",
+     "headline": "Representation-conditioned generation keeps unconditional generation unsupervised while matching the ease and performance of conditional generation.",
+     "summary": "Three cartoon columns (unconditional, conditional, representation-conditioned) with green and red pro/con lists, revealed one by one.",
+     "devices": [
+      "progressive_build",
+      "parallel_columns",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "method",
+     "headline": "A pre-trained self-supervised encoder maps images to compact semantic representations.",
+     "summary": "The cartoon is extended with a zoomed inset showing the pre-trained encoder producing representations.",
+     "devices": [
+      "zoom_inset",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 25,
+     "role": "method",
+     "headline": "A small MLP diffusion model generates representations accurately from noise.",
+     "summary": "Zoom insets reveal the representation generator and its MLP block structure, then a table of representation FD versus depth and width.",
+     "devices": [
+      "zoom_inset",
+      "recurring_motif",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "method",
+     "headline": "An image generator conditioned on the representation produces the image, and can be any generator.",
+     "summary": "Inset diagram of the image generator taking the representation as condition.",
+     "devices": [
+      "zoom_inset",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "results",
+     "headline": "RCG consistently and substantially lowers unconditional FID across four different image generators.",
+     "summary": "Bar chart of FID with and without RCG for LDM, ADM, DiT and MAGE.",
+     "devices": [
+      "takeaway_line",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 29,
+     "role": "qualitative",
+     "headline": "Unconditional samples become recognisable, diverse images once conditioned on generated representations.",
+     "summary": "Null-condition samples shown first, then RCG samples alongside.",
+     "devices": [
+      "before_after",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 34,
+     "role": "results",
+     "headline": "RCG sets a new unconditional state of the art and, with guidance, rivals class-conditional generation.",
+     "summary": "Table built row group by row group (prior generative models, retrieval-based methods, RCG, RCG with guidance) with a one-line verdict at each step.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 39,
+     "role": "analysis",
+     "headline": "Interpolating representations yields semantically smooth image trajectories.",
+     "summary": "Image rows interpolating between pairs (teddy bear to cat, valley to beer glass, mastiff to wool, tench to goldfish) added one row per click.",
+     "devices": [
+      "progressive_build",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 40,
+     "page_end": 41,
+     "role": "extension",
+     "headline": "Generating from one image's representation produces varied images with the same semantics, suggesting applications such as drug design.",
+     "summary": "Real images shown first, then rows of images generated from their representations.",
+     "devices": [
+      "progressive_build",
+      "qualitative_grid"
+     ]
+    },
+    {
+     "page_start": 42,
+     "page_end": 45,
+     "role": "outlook",
+     "headline": "Unconditional generation matters because it can produce surprising, novel possibilities beyond human-specified expectations.",
+     "summary": "Build of a generator mapping a distribution, annotated with within-expectation and surprise / what-if regions.",
+     "devices": [
+      "progressive_build",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 46,
+     "page_end": 46,
+     "role": "recap",
+     "headline": "Unconditional generation lags but matters, and RCG closes the gap by generating representations.",
+     "summary": "Takeaway bullets with code link, QR code and poster pointers.",
+     "devices": [
+      "qr_link",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 47,
+     "page_end": 47,
+     "role": "non_content",
+     "headline": "The venue bumper frames the Q&A session.",
+     "summary": "Conference bumper over which audience questions on text conditioning and end-to-end training are answered.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2024-oral-97964",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Contrasts molecular property prediction with inverse molecular design, grounded in designing polymer membranes for gas separation.",
+   "takeaway": "A graph diffusion transformer with graph tokens, graph-dependent noise and condition-encoder AdaLN generates molecules that satisfy multiple property conditions better than prior methods.",
+   "topics": [
+    "molecular generation",
+    "inverse design",
+    "graph diffusion",
+    "diffusion transformers",
+    "polymers"
+   ],
+   "n_slides": 20,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents graph diffusion transformers for multi-conditional molecular generation.",
+     "summary": "Title slide over a campus photo with authors, affiliation and venue logo.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Inverse molecular design reverses property prediction by generating structures from desired properties.",
+     "summary": "Build placing the prediction pipeline above the reversed generation pipeline.",
+     "devices": [
+      "progressive_build",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 7,
+     "role": "context",
+     "headline": "Gas-separation membranes need polymers with high permeability for one gas and high selectivity, beyond known upper bounds.",
+     "summary": "Build adding a permeability-selectivity plot from prior work with the target polymers highlighted.",
+     "devices": [
+      "progressive_build",
+      "paper_figure_paste",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 14,
+     "role": "motivating_evidence",
+     "headline": "Single-condition generators rarely share a top-ranked polymer, whereas a multi-conditional model's outputs rank high in every single-condition set.",
+     "summary": "Step-by-step diagram of the ranking experiment with histograms of the top-K value: median 30 for single-condition sets versus 4, 9 and 11 for the multi-conditional model.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 18,
+     "role": "gap",
+     "headline": "Graph diffusion moved to discrete noise and image diffusion gained transformers, but neither yet provides multi-conditional diffusion for molecules.",
+     "summary": "Related-work build with cited lines of graph and image diffusion converging on a box for multi-conditional molecular diffusion.",
+     "devices": [
+      "progressive_build",
+      "field_map"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "gap",
+     "headline": "Molecular optimisation manually sums properties into one objective instead of learning to represent conditions.",
+     "summary": "Related-work slide on molecular optimisation with an arrow from manual property integration to learned condition representations.",
+     "devices": [
+      "problem_solution_pair"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 21,
+     "role": "overview",
+     "headline": "Graph DiT takes multiple property conditions and denoises random noise into a molecular graph under their guidance.",
+     "summary": "Pipeline from conditions through Graph DiT to a molecule, then the denoising chain with guidance added.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 24,
+     "role": "method",
+     "headline": "Each graph token packs an atom type and its bond types to all other nodes into one vector, including a no-bond type.",
+     "summary": "Build zooming from a molecule atom to the token vector with atom and bond slots, then highlighting null bond entries.",
+     "devices": [
+      "progressive_build",
+      "zoom_inset",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "method",
+     "headline": "Graph tokens allow a graph-dependent noise model whose transition matrix couples atoms and bonds.",
+     "summary": "Diagram of the four-block transition matrix (node-node, node-edge, edge-node, edge-edge) estimated from training co-occurrence frequencies.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 28,
+     "role": "method",
+     "headline": "A denoiser predicts the clean graph from the noisy graph and conditions, combining a condition encoder and a graph denoiser through AdaLN.",
+     "summary": "Build of the denoising step formula followed by the two-module architecture diagram.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "method",
+     "headline": "The condition encoder uses clustering-based encoding for numerical properties and one-hot encoding for categorical ones.",
+     "summary": "Architecture diagram with the rest dimmed and the condition encoder enlarged in an inset.",
+     "devices": [
+      "spotlight_dim",
+      "zoom_inset"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "method",
+     "headline": "The graph denoiser stacks transformer layers whose AdaLN injects condition statistics.",
+     "summary": "Same diagram with the graph denoiser layer enlarged and other parts dimmed.",
+     "devices": [
+      "spotlight_dim",
+      "zoom_inset",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 34,
+     "role": "results",
+     "headline": "Graph DiT gives the best similarity and property-control errors on 10K generated polymers judged by simulated oracles.",
+     "summary": "Comparison table with best values in red, a box around diffusion models and brackets added for oracle and reference-set metrics.",
+     "devices": [
+      "progressive_build",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 39,
+     "role": "results",
+     "headline": "Polymer scientists rank Graph DiT's candidates highest with high agreement in O2/N2 separation design.",
+     "summary": "Build describing the expert ranking protocol and utility/agreement scores, then top-three candidates per method with Graph DiT boxed.",
+     "devices": [
+      "progressive_build",
+      "parallel_columns",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 40,
+     "page_end": 40,
+     "role": "ablation",
+     "headline": "Clustering-based encoding of numerical conditions outperforms direct and interval encodings.",
+     "summary": "Polar bar chart of performance ratios for three numerical-condition encoders across metrics.",
+     "devices": []
+    },
+    {
+     "page_start": 41,
+     "page_end": 41,
+     "role": "ablation",
+     "headline": "Adaptive layer normalisation uses condition representations better than in-context addition or cross-attention.",
+     "summary": "Polar bar chart comparing AdaLN, in-context and cross-attention variants.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 42,
+     "page_end": 42,
+     "role": "ablation",
+     "headline": "The graph-dependent noise model matters, and the new denoiser adds further gains.",
+     "summary": "Polar bar chart comparing dependent noise, separate noise and a DiGress denoiser.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 43,
+     "page_end": 46,
+     "role": "recap",
+     "headline": "Graph DiT contributes a node-level graph tokenizer, a graph-dependent noise model and a two-module conditional denoiser.",
+     "summary": "Conclusions slide built one contribution heading at a time.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 47,
+     "page_end": 47,
+     "role": "closing",
+     "headline": "The speaker thanks the audience and notes he is seeking postdoctoral positions.",
+     "summary": "Thank-you slide over a campus photo with contact information.",
+     "devices": []
+    },
+    {
+     "page_start": 48,
+     "page_end": 48,
+     "role": "non_content",
+     "headline": "The venue bumper frames the Q&A session.",
+     "summary": "Conference bumper over which questions on real-world deployment and efficiency are answered.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

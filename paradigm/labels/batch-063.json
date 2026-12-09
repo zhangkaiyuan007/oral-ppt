@@ -1,0 +1,1071 @@
+{
+ "decks": [
+  {
+   "talk_id": "rss2021-oral-s64",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "A one-sentence statement that the algorithm transfers robot control policies zero-shot to a new dynamical environment.",
+   "takeaway": "Learning an error function jointly with an error-aware policy lets assistive-device controllers transfer zero-shot to humans with unobserved dynamics differences.",
+   "topics": [
+    "sim-to-real transfer",
+    "reinforcement learning",
+    "assistive devices",
+    "zero-shot generalization",
+    "partial observability"
+   ],
+   "n_slides": 16,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Error-Aware Policy Learning targets zero-shot generalization in partially observable environments.",
+     "summary": "Title slide with paper title, authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "contributions",
+     "headline": "The paper presents an algorithm that transfers control policies from a training to a target dynamical environment zero-shot.",
+     "summary": "A single sentence slide with key words underlined in red states the contribution.",
+     "devices": [
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Fall-prevention assistive devices must work across humans whose dynamics differ in observable (mu) and unobservable (nu) parameters.",
+     "summary": "Simulated human with assistive device; parameters split into measurable mu and hard-to-measure nu, then a policy trained on a tall heavy person is transferred to a small light person.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Domain randomization, system identification and target-domain adaptation are conservative, data-hungry or unsafe for human subjects.",
+     "summary": "Three image panels for the three categories of prior transfer methods, with the speaker listing each one's shortcoming.",
+     "devices": []
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "method",
+     "headline": "Training data is a set of human agents split into one reference environment and several validation environments.",
+     "summary": "Dataset of agents with mu and nu parameters, then a diagram splitting it into reference and validation environments.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "State error is the difference between next states produced by two transition models for the same state and action.",
+     "summary": "Diagram of one state-action pair branching into two next states under different transition models, with the error e between them.",
+     "devices": []
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "An error function that predicts state error is learned by supervised learning from rollouts of a reference policy in validation environments.",
+     "summary": "Mostly empty slide titled Training - Error Function while the speaker states the hypothesis that error awareness helps and describes how the error function is trained.",
+     "devices": []
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "method",
+     "headline": "The error-aware policy queries an action, predicts its state error and computes a corrected action, trained by RL and deployed using only observable parameters.",
+     "summary": "Block diagrams of policy-error function-policy chain for training and for the test environment.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "setup",
+     "headline": "The method is compared with domain randomization and a universal policy.",
+     "summary": "Two block diagrams naming the baselines DR and UP with citations.",
+     "devices": []
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "results",
+     "headline": "The error-aware policy beats universal policy and domain randomization on most of the five test human subjects.",
+     "summary": "Three synchronized videos labelled EAP, UP and DR of the assistive-device task.",
+     "devices": [
+      "video_grid"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "results",
+     "headline": "The error-aware policy has a larger stability region than UP and DR.",
+     "summary": "Polar-like plot of maximum recoverable force per direction for the three policies.",
+     "devices": []
+    },
+    {
+     "page_start": 15,
+     "page_end": 16,
+     "role": "results",
+     "headline": "On quadrupedal walking, Hopper and Walker2D the error-aware policy beats the baselines in all tasks.",
+     "summary": "Images of three additional locomotion tasks, then a bar chart of task performance.",
+     "devices": []
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "non_content",
+     "headline": "Sponsor frame.",
+     "summary": "Conference sponsor logos.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2021-oral-s65",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Robots must plan safe trajectories among static and moving obstacles under perception uncertainty, illustrated with an autonomous vehicle and delivery robot.",
+   "takeaway": "Risk contours plus sum-of-squares convex optimization yield continuous-time trajectories with guaranteed bounded collision risk in uncertain nonconvex environments.",
+   "topics": [
+    "motion planning",
+    "risk-bounded planning",
+    "sum-of-squares optimization",
+    "uncertainty",
+    "autonomous navigation"
+   ],
+   "n_slides": 5,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Convex risk-bounded continuous-time trajectory planning in uncertain nonconvex environments.",
+     "summary": "Title slide with authors' photos and MIT affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Time-varying, probabilistic and nonconvex safe regions make planning in uncertain environments challenging.",
+     "summary": "Problem and application are stated with vehicle and delivery-robot photos, then a Challenges block is added with the three difficulties coloured.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "contributions",
+     "headline": "The method plans continuous-time trajectories with guaranteed bounded risk, where risk is the probability of collision.",
+     "summary": "Approach statement and risk definition beside a cartoon of a robot near an uncertain obstacle.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "context",
+     "headline": "The planning problem is a probabilistic optimization bounding collision probability with obstacles given as uncertain polynomial level sets.",
+     "summary": "Formal probabilistic optimization with each term annotated in coloured text, while the speaker explains why it is hard and outlines the risk-contour and SOS approach.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "method",
+     "headline": "An analytical inner approximation of risk contours from moments of the uncertainty turns probabilistic constraints into deterministic ones.",
+     "summary": "Bullets on the analytical method, then framed formulas for static and dynamic delta-risk contours.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2021-oral-s66",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Multi-agent robot teams need probabilistic guarantees on their stochastic trajectories, stated over the title slide.",
+   "takeaway": "Consensus ADMM lets each agent solve a local covariance steering problem in parallel, giving scalable distributed control with probabilistic safety.",
+   "topics": [
+    "covariance steering",
+    "multi-agent systems",
+    "distributed optimization",
+    "admm",
+    "stochastic control"
+   ],
+   "n_slides": 6,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Distributed covariance steering with consensus ADMM for stochastic multi-agent systems.",
+     "summary": "Title slide with speaker inset; the speaker also covers motivation, problem setup and consensus reformulation over this single keyframe.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "method",
+     "headline": "Each agent solves a modified local covariance steering problem, then global and dual variables are updated, all in parallel.",
+     "summary": "Slide of primal, global and dual ADMM update equations.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "results",
+     "headline": "After 15 ADMM iterations two agents reach consensus and avoid collision, and ten agents reach a circle formation.",
+     "summary": "Trajectory realizations after iteration 1 and 15 with confidence ellipses and a consensus residual plot.",
+     "devices": [
+      "before_after"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "results",
+     "headline": "The distributed approach scales to many agents with far lower computation time than a centralized one.",
+     "summary": "Log-scale plot of computation time versus number of agents, centralized vs distributed.",
+     "devices": []
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "recap",
+     "headline": "Multi-agent covariance steering with ADMM provides probabilistic guarantees and scales, as verified in simulation.",
+     "summary": "Three bullet summary and conclusions.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "closing",
+     "headline": "Acknowledgements to institutions and funders.",
+     "summary": "Logos of Georgia Tech, UT Austin, NSF and a funding agency.",
+     "devices": []
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "non_content",
+     "headline": "Sponsor frame.",
+     "summary": "Conference sponsor logos.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2021-oral-s67",
+   "contribution": "method",
+   "archetype": "contribution_walkthrough",
+   "archetype_secondary": "paper_order",
+   "hook": "The title slide returns with a thought bubble highlighting 'dynamics learning', opening the first part of the talk.",
+   "takeaway": "Building Hamiltonian structure on SE(3) into a neural ODE learns dynamics that conserve energy and respect SE(3) constraints, and enables an energy-based tracking controller.",
+   "topics": [
+    "dynamics learning",
+    "hamiltonian neural networks",
+    "neural ode",
+    "se(3)",
+    "energy-based control",
+    "quadrotor"
+   ],
+   "n_slides": 19,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Hamiltonian-based neural ODE networks on SE(3) for dynamics learning and control.",
+     "summary": "Title slide with authors and UCSD logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "signpost",
+     "headline": "The first topic is learning robot dynamics from data.",
+     "summary": "Title text repeated with 'dynamics learning' highlighted and a thought bubble.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Dynamics learning fits an approximate function f-hat to trajectory data by minimizing a prediction loss.",
+     "summary": "Definition of robot dynamics with a highlighted question box, then trajectory data and the loss linking true and approximated dynamics built up.",
+     "devices": [
+      "question_slide",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 8,
+     "role": "gap",
+     "headline": "White-box models need expertise and black-box networks need much data; gray-box models impose physics priors.",
+     "summary": "Three columns added one by one: white-box equations, black-box network, gray-box Lagrangian structure.",
+     "devices": [
+      "progressive_build",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "signpost",
+     "headline": "The approach imposes energy conservation through Hamiltonian dynamics.",
+     "summary": "Title repeated with 'Hamiltonian-based' highlighted and a bubble 'law of conservation of energy'.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "gap",
+     "headline": "Prior Hamiltonian networks assume states in R^n, whereas this work handles the SE(3) manifold.",
+     "summary": "Hamiltonian dynamics box with energy plots and a list of prior works on R^n contrasted with 'Ours, RSS21' on SE(3).",
+     "devices": [
+      "field_map"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "signpost",
+     "headline": "The next part addresses SE(3) constraints.",
+     "summary": "Title repeated with 'SE(3) manifold' highlighted and a bubble 'SE(3) constraints'.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 13,
+     "role": "context",
+     "headline": "A mobile-robot state on SE(3) consists of position, orientation and linear and angular velocity subject to SE(3) constraints.",
+     "summary": "State components labelled with tags, then the manifold sketch and twist/pose definitions are added.",
+     "devices": [
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 15,
+     "role": "context",
+     "headline": "Rewriting the state as coordinates and twist gives Hamilton's equations on SE(3) with three unknowns: mass, potential energy and input coefficient.",
+     "summary": "State tags regrouped into coordinates and twist, then Hamilton's equations shown with the unknown terms coloured.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 17,
+     "role": "method",
+     "headline": "Three networks for M, V and g inside a neural ODE guarantee energy conservation and SE(3) constraints by construction.",
+     "summary": "Training data and f-hat block, then the neural ODE forward pass with ODE solver and adjoint gradient.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "signpost",
+     "headline": "The final part is control: energy-based trajectory tracking.",
+     "summary": "Title repeated with 'control' highlighted and a bubble 'energy-based trajectory tracking'.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "context",
+     "headline": "The tracking problem is to find a policy that drives the learned dynamics to follow a desired trajectory.",
+     "summary": "Formal problem box beside a sketch of desired and approximated trajectories.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 21,
+     "role": "method",
+     "headline": "Adding energy through the control so the desired state becomes an equilibrium yields the controller by matching Hamilton's equations.",
+     "summary": "Learned dynamics shown not to have the desired equilibrium, then the shaped Hamiltonian system that does.",
+     "devices": [
+      "progressive_build",
+      "before_after",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 23,
+     "role": "setup",
+     "headline": "A simulated Crazyflie quadrotor with thrust and torque inputs supplies data from 18 PID-controlled flights.",
+     "summary": "Bullets on state, inputs, simulator and data collection with image frames of the drone.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "results",
+     "headline": "The model learns the correct mass, input coefficients and gravitational potential for the quadrotor.",
+     "summary": "Three plots of learned potential energy and control coefficients.",
+     "devices": []
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "analysis",
+     "headline": "Total energy stays constant without control and SE(3) constraints remain satisfied.",
+     "summary": "Energy-over-time plot and SE(3) constraint error plot with captions.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "recap",
+     "headline": "The model respects energy conservation and SE(3) constraints and supports a unified energy-based tracking controller; multi-body and online learning are future work.",
+     "summary": "Conclusions and future-work bullets.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "closing",
+     "headline": "Project website and code are available.",
+     "summary": "Thank-you slide with links, QR code, lab photo and logos.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2021-oral-s68",
+   "contribution": "empirical_study",
+   "contribution_secondary": "system",
+   "archetype": "demo_first",
+   "hook": "In-hand manipulation is called one of the hardest problems in robotics, then shown to be made surprisingly robust by very simple means.",
+   "takeaway": "Compliant soft hardware absorbs much of the complexity of in-hand manipulation, so open-loop handcrafted actuation sequences achieve robust dexterous skills.",
+   "topics": [
+    "in-hand manipulation",
+    "soft robotic hands",
+    "open-loop control",
+    "dexterous manipulation",
+    "compliance"
+   ],
+   "n_slides": 10,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Surprisingly robust in-hand manipulation: an empirical study.",
+     "summary": "Title slide with a photo of the soft hand holding a letter cube.",
+     "devices": [
+      "teaser_on_title"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "hook",
+     "headline": "A completely open-loop handcrafted sequence produces cube manipulation comparable to OpenAI's vision-based RL policy.",
+     "summary": "Section-style title on computational complexity, then OpenAI's video with its feedback requirements while the speaker reveals their own open-loop skill.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "motivating_evidence",
+     "headline": "The OpenAI policy is a set of networks closing a feedback loop on vision while the authors' policy is linear interpolation between keyframes.",
+     "summary": "OpenAI policy diagram, then the authors' actuation plot added below for direct comparison.",
+     "devices": [
+      "progressive_build",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "method",
+     "headline": "The RBO Hand 3 is a soft silicone hand driven by 16 pneumatic actuators.",
+     "summary": "Image of the hand, then the actuators outlined on it.",
+     "devices": [
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "demo",
+     "headline": "A half-second actuation lets the compliant hand keep spinning a donut on its own without sensors.",
+     "summary": "Video of the hand spinning a tape roll, with arrows on the middle bellow and thumb tip and an actuation timeline.",
+     "devices": [
+      "fullscreen_video",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "results",
+     "headline": "The open-loop skills tolerate 80x speed changes, 140 loops and varied initial object placement.",
+     "summary": "Videos added one by one for execution speed, looping and initial configuration.",
+     "devices": [
+      "progressive_build",
+      "video_grid",
+      "big_number"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "insight",
+     "headline": "Skills that funnel uncertainty can be chained into long open-loop plans.",
+     "summary": "Cartoon of cubes passing through a funnel and a stack of funnels, citing Mason.",
+     "devices": [
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "demo",
+     "headline": "Sequencing 56 open-loop funnels spells words with cubes without any cameras or sensors.",
+     "summary": "Video of the hand on an arm rearranging letter cubes.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 15,
+     "role": "recap",
+     "headline": "Matching hardware to the problem and tailoring control to the hardware reduces in-hand manipulation complexity.",
+     "summary": "Hardware image, then plus Control with the actuation plot and funnel icons.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2021-oral-s69",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Title slide with a QR code, followed by the question 'What is visual place recognition?'.",
+   "takeaway": "ICM-based factor-graph optimization of the place-recognition similarity matrix is fast, memory-efficient and outperforms sequence-based methods.",
+   "topics": [
+    "visual place recognition",
+    "graph optimization",
+    "factor graphs",
+    "localization"
+   ],
+   "n_slides": 6,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Fast and memory-efficient graph optimization via ICM for visual place recognition.",
+     "summary": "Title slide with author photos and QR code to code and paper.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Visual place recognition matches query images against a database of images of the same places.",
+     "summary": "Question title with an arrow, then database and query images added with a question mark.",
+     "devices": [
+      "question_slide",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 8,
+     "role": "context",
+     "headline": "Place recognition compares every query to every database image, yielding a similarity matrix whose structure reflects true matches.",
+     "summary": "Database and query image sequences build up a grid of pairwise similarities, then a full similarity matrix with a ground-truth inset.",
+     "devices": [
+      "progressive_build",
+      "zoom_inset"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 10,
+     "role": "method",
+     "headline": "A factor graph whose nodes are pairwise similarities and whose factors encode intra-database, intra-query and sequence dependencies improves place recognition.",
+     "summary": "Similarity grid turned into a factor graph with factors listed.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "results",
+     "headline": "The method beats sequence-based methods in AUC at low runtime and memory across 5 datasets and 4 descriptors.",
+     "summary": "Evaluation bullets, then bar charts of performance, runtime and memory.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "recap",
+     "headline": "The ICM-based approach is fast, memory-efficient and outperforms the state of the art; code is available.",
+     "summary": "Conclusion and future-work bullets.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "non_content",
+     "headline": "Sponsor frame.",
+     "summary": "Conference sponsor logos.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2021-oral-s7",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Video of a ground vehicle exploring an indoor space while the speaker says the planner has run on many vehicles and environments.",
+   "takeaway": "A hierarchical framework that plans densely near the vehicle and sparsely globally explores complex 3D environments more efficiently and in less than half the runtime.",
+   "topics": [
+    "autonomous exploration",
+    "path planning",
+    "hierarchical planning",
+    "aerial robots",
+    "lidar mapping"
+   ],
+   "n_slides": 9,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "TARE: a hierarchical framework for efficiently exploring complex 3D environments.",
+     "summary": "Title slide with authors and open-source link.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "hook",
+     "headline": "The exploration planner has been run on many vehicle types and environments.",
+     "summary": "Full-frame video of a ground vehicle exploring a lab.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Complete exploration requires planning a full path through viewpoints that cover the environment.",
+     "summary": "Cartoon of obstacles, viewpoints with sensor coverage and a full exploration path.",
+     "devices": []
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Greedy planners only look a few steps ahead, producing redundant back-and-forth routes, and slow representation updates make vehicles stop.",
+     "summary": "Same cartoon with a short greedy path, then a real map with tangled redundant trajectories.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 8,
+     "role": "insight",
+     "headline": "Plan densely in a local area and sparsely at the global level, optimizing paths at both levels and joining them.",
+     "summary": "Cartoon built up with a local high-resolution area and path, then global subspaces and a joined route.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 13,
+     "role": "demo",
+     "headline": "An aerial vehicle explores a campus section and builds a complete map with no post-processing.",
+     "summary": "Keyframes of the onboard camera video and the exploration visualization with local area and global subspaces, ending with the final map.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "extension",
+     "headline": "The authors release a development environment with simulation worlds and navigation modules for benchmarking.",
+     "summary": "Three simulation environments shown as images.",
+     "devices": []
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "closing",
+     "headline": "Live demos are shown in the discussion session and the code is open source.",
+     "summary": "Text slide with the open-source link.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "non_content",
+     "headline": "Sponsor frame.",
+     "summary": "Conference sponsor logos.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2021-oral-s71",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Public overhead imagery is proposed as a freely available map proxy for lidar localization.",
+   "takeaway": "Converting overhead imagery into lidar-like 2D points enables learned place recognition and metric localization of lidar against satellite images.",
+   "topics": [
+    "lidar localization",
+    "place recognition",
+    "overhead imagery",
+    "point cloud registration",
+    "cross-modal learning"
+   ],
+   "n_slides": 16,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Get to the Point: learning lidar place recognition and metric localization using overhead imagery.",
+     "summary": "Title slide with authors and Oxford logo.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Overhead imagery is freely available almost everywhere and can serve as a map proxy for range-sensor localization.",
+     "summary": "Full-frame overhead image.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Patches of overhead imagery correspond to different lidar data due to limited field of view, so image-to-image transfer like CycleGAN is unsuitable.",
+     "summary": "Two overhead images with matching boxed patches.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "insight",
+     "headline": "Overhead imagery can be transformed into a set of 2D points directly comparable to lidar data.",
+     "summary": "Overhead image and lidar image each with an arrow to a point set.",
+     "devices": []
+    },
+    {
+     "page_start": 5,
+     "page_end": 8,
+     "role": "overview",
+     "headline": "The pipeline predicts an occupancy image, extracts points, learns registration and learns a global descriptor for place recognition.",
+     "summary": "Animated sequence from occupancy image to point clouds, registration, and descriptor vectors.",
+     "devices": []
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "signpost",
+     "headline": "The networks are trained in three stages.",
+     "summary": "Numbered list of the three training stages.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 13,
+     "role": "method",
+     "headline": "Occupancy images are learned with a UNet on satellite and roadmap input using a certainty mask from ray tracing lidar.",
+     "summary": "Certainty-mask rules, mask image, roadmap input, then network diagram with weighted cross-entropy loss.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "method",
+     "headline": "Registration uses deep closest point with a DGCNN plus transformer and SVD on soft correspondences.",
+     "summary": "Architecture diagram from point sets to rotation and translation with the loss.",
+     "devices": []
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "method",
+     "headline": "Place recognition reuses the DGCNN features and trains a NetVLAD layer with triplet loss.",
+     "summary": "Triplet architecture with anchor lidar, positive and negative overhead images.",
+     "devices": []
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "results",
+     "headline": "On the Oxford dataset over half of top-1 retrievals are within 50 m of the true position.",
+     "summary": "True position and retrieved position trajectories with example images.",
+     "devices": []
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "results",
+     "headline": "Metric localization converges with reasonable heading error from initial offsets across the full heading range.",
+     "summary": "Trajectory plot with estimated poses and aligned imagery panels.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2021-oral-s72",
+   "contribution": "theory",
+   "archetype": "paper_order",
+   "hook": "The speaker states the goal of building a formal definition of a loop for loop closure in SLAM that generalizes to other robotics problems.",
+   "takeaway": "Defining inexact loops via a distance threshold on trajectory endpoints gives measurable loop components that guide loop-closure sampling.",
+   "topics": [
+    "slam",
+    "loop closure",
+    "trajectories",
+    "path planning",
+    "topology"
+   ],
+   "n_slides": 8,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Loops on trajectories matter in SLAM loop closing, homotopy-aware path planning and exploration coverage.",
+     "summary": "Title-only slide built up with three application images.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 8,
+     "role": "gap",
+     "headline": "Real trajectories rarely form exact loops, and a 4-million-node factor graph admits 16 trillion candidate loop closures, so it is unclear which to keep.",
+     "summary": "Aerial map cut-out, its driving trajectories, then a zoomed-out city-scale trajectory map.",
+     "devices": [
+      "zoom_inset"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "example",
+     "headline": "Trajectories with no exact loops still show structured sets of inexact loops.",
+     "summary": "Spiral and comb trajectories with their pairwise distance matrices.",
+     "devices": [
+      "toy_example",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "example",
+     "headline": "The definition extends to curved manifolds such as the torus and SO(3).",
+     "summary": "Circles on a torus and on SO(3) with their distance matrices.",
+     "devices": [
+      "toy_example",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "method",
+     "headline": "Loop duration, loop area and loop density can be measured on a trajectory using loop components.",
+     "summary": "Real trajectory beside its pairwise distance matrix while the speaker defines loop properties and complexity classes of samplers.",
+     "devices": []
+    },
+    {
+     "page_start": 12,
+     "page_end": 13,
+     "role": "results",
+     "headline": "Existing loop-closing approaches oversample large inexact loop components and miss small ones compared with area-aware samplers.",
+     "summary": "Three trajectories with sampled loops for constant, linear and quadratic samplers, then zoomed insets.",
+     "devices": [
+      "small_multiples",
+      "zoom_inset"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2021-oral-s73",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "A robot is asked whether a household object is empty, red or soft.",
+   "takeaway": "Information-theoretic reward shaping lets a robot plan multimodal exploratory actions that learn and identify object attributes online at the same time.",
+   "topics": [
+    "robot perception",
+    "multimodal exploration",
+    "pomdp",
+    "attribute learning",
+    "reward shaping"
+   ],
+   "n_slides": 7,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Planning multimodal exploratory actions for online robot attribute learning.",
+     "summary": "Title slide with authors and university logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Robot attribute identification sequentially selects exploratory actions to identify attributes while minimizing action cost.",
+     "summary": "A robot arm photo with query bubbles, an attribute list and exploratory actions added, ending with the RAI objective box.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Offline attribute learning needs large pre-collected exploration data, motivating online learning that learns and identifies attributes simultaneously.",
+     "summary": "Diagram from identification to attribute learning, then offline and online RAL boxes with a 'motivates' arrow.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 9,
+     "role": "overview",
+     "headline": "ITRS builds a POMDP from the query and perception models, executes its policy, augments the dataset and shapes reward to trade exploration against exploitation.",
+     "summary": "Pipeline diagram built from greyed to full, ending with a red line 'Challenge: Exploration vs. Exploitation'.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "The reward adds perception-quality entropy and interaction-experience terms to the real-world reward.",
+     "summary": "Reward equation with each term defined beside it.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 15,
+     "role": "demo",
+     "headline": "A UR5e first misidentifies an opaque bottle as empty after pushing, then after more trials shakes it and answers correctly.",
+     "summary": "Video with title cards for early and late learning phases, robot footage with the target circled and belief bars.",
+     "devices": [
+      "fullscreen_video",
+      "before_after",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "recap",
+     "headline": "The work defines three robot multimodal perception problems and an information-theoretic reward-shaping algorithm.",
+     "summary": "Thank-you slide with summary bullets, link and contact.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "non_content",
+     "headline": "Sponsor frame.",
+     "summary": "Conference sponsor logos.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

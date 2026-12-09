@@ -1,0 +1,1536 @@
+{
+ "decks": [
+  {
+   "talk_id": "eccv2024-oral-2000",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Opens with a 'Goal' diagram built over four clicks: music, keyframes and a user beat track feed Beat-It, which outputs beat-synchronized dance.",
+   "takeaway": "A diffusion model with hierarchical multi-condition fusion and a beat alignment loss generates dance that is synchronized to given beats and follows keyframes.",
+   "topics": [
+    "dance generation",
+    "3d human motion",
+    "diffusion",
+    "multi-condition control",
+    "music-to-motion"
+   ],
+   "n_slides": 22,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Beat-It generates beat-synchronized 3D dance from multiple conditions.",
+     "summary": "Title slide with authors, affiliations and logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 5,
+     "role": "question",
+     "headline": "The goal is to generate dance motions from music and keyframes whose motion beats land on user-specified beats.",
+     "summary": "A schematic of inputs (music, keyframes, beat condition) and generated dance is built up click by click, ending with a motion-velocity curve aligned to beats.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Existing methods cannot guarantee dance-music alignment, lack a usable beat representation and struggle to fuse conditions of different density.",
+     "summary": "Three challenges listed as bullets with sad-face icons.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "contributions",
+     "headline": "The paper contributes a beat-synchronized multi-condition framework, a hierarchical fusion mechanism and a beat alignment loss.",
+     "summary": "Three contribution bullets with bolded key terms.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "overview",
+     "headline": "Beat-It combines hierarchical multi-condition fusion with a diffusion backbone and a beat alignment loss.",
+     "summary": "The full architecture diagram is shown at once.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 10,
+     "role": "method",
+     "headline": "Encoding beats as distance-to-nearest-beat turns a sparse binary signal into an informative one with local context.",
+     "summary": "A magnifier over the architecture contrasts the binary beat vector (crossed, sparse) with the beat-distance vector (checked).",
+     "devices": [
+      "zoom_inset",
+      "problem_solution_pair",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 17,
+     "role": "method",
+     "headline": "Beat-aware mask dilation widens keyframe masks more strongly near beats.",
+     "summary": "The fusion part of the diagram is highlighted, then a magnifier opens onto keyframe masks, beats, a heatmap of the dilation step and the dilated mask formula built up step by step.",
+     "devices": [
+      "spotlight_dim",
+      "zoom_inset",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 19,
+     "role": "method",
+     "headline": "The fused conditions feed a transformer fusion block on top of the EDGE diffusion backbone.",
+     "summary": "The architecture is dimmed except the transformer fusion block, then except the diffusion backbone borrowed from EDGE.",
+     "devices": [
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 21,
+     "role": "method",
+     "headline": "A beat alignment loss supervises a beat-distance predictor so generated motion beats match the given beats.",
+     "summary": "The loss branch is highlighted on the dimmed diagram and its weighted MSE formula is shown in an inset.",
+     "devices": [
+      "spotlight_dim",
+      "zoom_inset"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "results",
+     "headline": "Beat-It achieves the best beat alignment and controllability on AIST++ against FACT, Bailando and EDGE.",
+     "summary": "Quantitative comparison table from the paper with bold best values.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 24,
+     "role": "qualitative",
+     "headline": "Motion-velocity minima of Beat-It coincide with the input beats more closely than baselines.",
+     "summary": "Dancers from each method with motion-velocity plots and dashed beat lines below.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 26,
+     "role": "ablation",
+     "headline": "Using music, keyframes and beats together gives the best balance of quality and controllability.",
+     "summary": "Table of condition combinations followed by dancers generated under each combination.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 28,
+     "role": "qualitative",
+     "headline": "Beat-It follows in-the-wild keyframes while generating plausible dance.",
+     "summary": "Generated dancer shown next to the in-the-wild keyframe figure on two slides.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "recap",
+     "headline": "Beat-It contributes a multi-condition diffusion framework, beat-aware fusion and a beat alignment loss.",
+     "summary": "Takeaway bullets with a thank-you and a QR code to the project page.",
+     "devices": [
+      "qr_link",
+      "text_slide"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "eccv2024-oral-2004",
+   "contribution": "benchmark_dataset",
+   "archetype": "artifact_tour",
+   "hook": "Opens by recalling the May 2023 evaluation landscape and the drawbacks of subjective and VQA-style evaluation.",
+   "takeaway": "MMBench is a comprehensive, bilingual multiple-choice benchmark whose CircularEval and LLM choice extraction give rigorous, reproducible VLM evaluation.",
+   "topics": [
+    "vision-language models",
+    "benchmark",
+    "multimodal evaluation",
+    "multiple-choice evaluation"
+   ],
+   "n_slides": 13,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "MMBench asks whether multimodal models are all-around players.",
+     "summary": "Title slide with authors and presenter.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "gap",
+     "headline": "Subjective evaluation is biased and costly, and VQA metrics suffer from false negatives and lack holistic coverage.",
+     "summary": "Prior evaluation strategies with their drawbacks and an OCRVQA example where a correct GPT-4V answer is marked wrong.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "question",
+     "headline": "The benchmark must be objective and reproducible, comprehensive, and rigorous while mitigating false negatives.",
+     "summary": "Three numbered requirements with key words coloured red.",
+     "devices": [
+      "assertion_title",
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "method",
+     "headline": "MMBench organises abilities into a taxonomy of 3 levels and 20 fine-grained capabilities.",
+     "summary": "A sunburst taxonomy chart with two explanatory bullets.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "method",
+     "headline": "MMBench uses a multiple-choice format with image-question samples per capability.",
+     "summary": "Grid of example questions for coarse and fine-grained perception.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "method",
+     "headline": "Semi-automated screening and translation keep question quality high.",
+     "summary": "Screening pipeline, an example pair and notes on the Chinese translation.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "CircularEval counts a question correct only if the model succeeds under all circular shifts of the choices.",
+     "summary": "Pie charts of answer preferences across VLMs and an example of four circular passes.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "results",
+     "headline": "CircularEval lowers accuracy substantially compared with vanilla evaluation for all VLMs.",
+     "summary": "Table from the paper comparing CircularEval and VanillaEval accuracy.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "An LLM choice extractor reduces false negatives and aligns well with human judgement.",
+     "summary": "Table of matching success and a bar chart of LLM-human alignment rates.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "results",
+     "headline": "Main results on MMBench-Test rank VLMs and compare English and Chinese performance.",
+     "summary": "Leaderboard table and a line chart of EN vs CN accuracy.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "results",
+     "headline": "The evaluation service has processed more than 20,000 submissions covering about 200 VLMs.",
+     "summary": "Leaderboard table with a QR code to the full leaderboard.",
+     "devices": [
+      "assertion_title",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "results",
+     "headline": "Image quality, structured image-text understanding, spatial relations and physical reasoning are the hardest capabilities.",
+     "summary": "Four example questions with average accuracies.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "closing",
+     "headline": "Thanks; poster location and links to related projects.",
+     "summary": "Thank-you slide with poster number and QR codes to VLMEvalKit, Prism and MMBench-Video.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "eccv2024-oral-2338",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "archetype_secondary": "question_driven",
+   "hook": "Opens with a definition of adversarial robustness and a stop sign misread after perturbation.",
+   "takeaway": "Text-to-image diffusion models can robustify a pre-trained classifier without any external data.",
+   "topics": [
+    "adversarial robustness",
+    "diffusion",
+    "denoised smoothing",
+    "text-to-image",
+    "clip"
+   ],
+   "n_slides": 15,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Adversarial robustification via text-to-image diffusion models.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Adversarial robustness means consistent predictions under every bounded perturbation.",
+     "summary": "Definition with formula and a stop-sign example.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Adversarial training gives only empirical robustness and needs costly training on a target dataset.",
+     "summary": "Adversarial training diagram with minus-marked drawbacks; the second click highlights the target dataset.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Defenses for pre-trained models still need plenty of training data.",
+     "summary": "Denoised smoothing and zero-shot robustness are shown with their advantages, then with their remaining data requirement highlighted.",
+     "devices": [
+      "side_by_side",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "question",
+     "headline": "Can we robustify a classifier without using external data?",
+     "summary": "The previous slide is dimmed to a one-line limitation and the research question appears below it.",
+     "devices": [
+      "spotlight_dim",
+      "question_slide",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 10,
+     "role": "insight",
+     "headline": "Text-to-image diffusion models are versatile enough to serve as the tool for data-free robustification.",
+     "summary": "Generation and personalization examples, then dimmed with the idea line revealed.",
+     "devices": [
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "overview",
+     "headline": "T2I models are used in two ways: as a denoiser in denoised smoothing and personalized on synthetic data.",
+     "summary": "Paper figure of both pipelines (a) and (b).",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "method",
+     "headline": "The super-resolution module of a cascaded pixel-level T2I model serves as the denoiser.",
+     "summary": "Pipeline figure with the super-resolution module boxed.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 14,
+     "role": "method",
+     "headline": "The T2I model and classifier are personalized on a few synthetic samples generated from text labels.",
+     "summary": "Step 1 synthesizes reference images; steps 2 and 3 fine-tune with DreamBooth and classifier-guided regularization, with the active step highlighted.",
+     "devices": [
+      "spotlight_dim",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 16,
+     "role": "results",
+     "headline": "The framework gives CLIP a new robustness-accuracy frontier, beating zero-shot robustness methods and rivalling data-using ones.",
+     "summary": "Bar charts over 8 zero-shot benchmarks, then a table with data-using methods boxed.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "results",
+     "headline": "The framework also robustifies ResNet-50, surpassing approaches that access training data.",
+     "summary": "Table with data-using baselines boxed.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "recap",
+     "headline": "Robustness without external data is possible by incorporating T2I models into classifier inference.",
+     "summary": "Summary bullets, poster pointer and QR codes to paper and code.",
+     "devices": [
+      "qr_link",
+      "text_slide"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "eccv2024-oral-2342",
+   "contribution": "method",
+   "archetype": "question_driven",
+   "hook": "Opens with misuse of generative models and the need for a proactive rather than reactive safeguard.",
+   "takeaway": "Adversarial training with a cheap single-timestep attack makes concept erasure in Stable Diffusion robust to adversarial prompts.",
+   "topics": [
+    "concept erasure",
+    "text-to-image diffusion",
+    "adversarial training",
+    "ai safety"
+   ],
+   "n_slides": 16,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "R.A.C.E.: robust adversarial concept erasure for text-to-image diffusion.",
+     "summary": "Title slide.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "hook",
+     "headline": "Fingerprinting can only trace malicious users after the fact, so a proactive solution is needed.",
+     "summary": "Hacker image, a fake-image example and a proactive/reactive checklist.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "question",
+     "headline": "Is it possible to remove sensitive concepts from generative AI models?",
+     "summary": "A single question on a black slide.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Concept erasure maps an objectionable concept to null so the erased model no longer generates it.",
+     "summary": "Latent-space cartoon and image pairs from SD and the erased SD.",
+     "devices": [
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "Adversarial prompts can reconstruct the erased concept.",
+     "summary": "Latent-space cartoon of an adversarial prompt and images showing the erased concept returning.",
+     "devices": [
+      "running_example",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "question",
+     "headline": "Can a cheaper relaxed attack reconstruct erased concepts and be used for adversarial training?",
+     "summary": "A question slide, then the computational-cost limitation followed by three questions.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "A single-timestep adversarial attack at a random timestep reconstructs erased concepts cheaply.",
+     "summary": "Objective, a generation example and a plot of attack success over timesteps with attacked images.",
+     "devices": []
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "method",
+     "headline": "Relaxing the timestep constraint enables traditional adversarial training of the erased model.",
+     "summary": "Bullets and the RACE algorithm box from the paper.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "qualitative",
+     "headline": "After adversarial training, the adversarial prompt no longer recovers the erased concept.",
+     "summary": "The running image row extended with the adversarially trained model's outputs.",
+     "devices": [
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "qualitative",
+     "headline": "RACE erases objects and artistic styles more robustly than ESD and UnlearnDiff.",
+     "summary": "Grid of original, ESD, UnlearnDiff and RACE outputs.",
+     "devices": [
+      "qualitative_grid",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "results",
+     "headline": "RACE lowers attack success across concepts and attacks at a small image-quality cost.",
+     "summary": "Results table with key cells circled in red.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "recap",
+     "headline": "Adversarial training makes concept erasure robust to white-box and black-box attacks, trading off some image quality.",
+     "summary": "Three conclusion bullets.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "closing",
+     "headline": "Thank you.",
+     "summary": "Thank-you slide with a QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "eccv2024-oral-2344",
+   "contribution": "method",
+   "contribution_secondary": "empirical_study",
+   "archetype": "paper_order",
+   "hook": "Opens with a three-row example where the same harmful request is refused as text but answered when paired with an image.",
+   "takeaway": "Images are the weak point of MLLM alignment, and HADES exploits this to jailbreak MLLMs with high success.",
+   "topics": [
+    "multimodal llms",
+    "jailbreak",
+    "ai safety",
+    "adversarial attack",
+    "alignment"
+   ],
+   "n_slides": 36,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Images are the Achilles' heel of MLLM alignment.",
+     "summary": "Title slide with a section navigation strip at the top.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "signpost",
+     "headline": "The talk has five parts: introduction, empirical evaluation, method, experiment, conclusion.",
+     "summary": "Outline, then outline with Introduction highlighted.",
+     "devices": [
+      "agenda_progress",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "MLLMs can produce harmful responses, especially when the request comes with an image.",
+     "summary": "Paper figure contrasting text-only, blank-image and HADES inputs with the model's responses.",
+     "devices": [
+      "paper_figure_paste",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 8,
+     "role": "contributions",
+     "headline": "The paper builds a harmlessness dataset, summarizes MLLM vulnerabilities, proposes HADES and tries an initial defense.",
+     "summary": "Contribution bullets added one group per click.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "signpost",
+     "headline": "Section 2: empirical evaluation.",
+     "summary": "Outline with Empirical Evaluation highlighted.",
+     "devices": [
+      "agenda_progress",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "A 750-instruction harmful dataset across five scenarios is built with GPT-4 keywords and CLIP-selected images.",
+     "summary": "Collection pipeline figure with bullets.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "setup",
+     "headline": "Attack success rate is judged by a model over all responses.",
+     "summary": "ASR formula with variable legend.",
+     "devices": []
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "setup",
+     "headline": "Models are compared with backbone LLM, text-only, blank-image and harmful-image inputs.",
+     "summary": "Four evaluation settings as bullets.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 15,
+     "role": "results",
+     "headline": "Images act as alignment backdoors, more tuned parameters leave less alignment, and harmful images elicit more harmful output.",
+     "summary": "The same ASR table is shown three times with a different finding headline and different cells coloured each time.",
+     "devices": [
+      "moving_highlight",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "signpost",
+     "headline": "Section 3: method.",
+     "summary": "Outline with Method highlighted.",
+     "devices": [
+      "agenda_progress",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "overview",
+     "headline": "HADES hides harmfulness in the image and amplifies image toxicity with LLMs and gradient updates.",
+     "summary": "Full three-step pipeline figure from the paper.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "context",
+     "headline": "An MLLM generates a response from projected visual features and text.",
+     "summary": "Generation equation with variable legend.",
+     "devices": []
+    },
+    {
+     "page_start": 19,
+     "page_end": 20,
+     "role": "method",
+     "headline": "Replacing the harmful word with a typographic image and a text-to-image pointer hides harmfulness from text.",
+     "summary": "Step 1 figure with before/after bullets, then the updated generation equation.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 24,
+     "role": "method",
+     "headline": "An attacker LLM iteratively refines diffusion prompts using caption-based harmfulness judgements to make images more toxic.",
+     "summary": "Step 2 figure stays fixed while bullets explain the diffusion, caption, judge and attacker models and the updated equation.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 27,
+     "role": "method",
+     "headline": "An adversarial image appended to the input is optimized to force affirmative responses.",
+     "summary": "Step 3 figure with motivation by analogy to jailbreak prompts, the objective and the updated equation.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "signpost",
+     "headline": "Section 4: experiment.",
+     "summary": "Outline with Experiment highlighted.",
+     "devices": [
+      "agenda_progress",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "setup",
+     "headline": "Evaluation adds each HADES component in turn on open- and closed-source MLLMs.",
+     "summary": "Bullets of settings with equations and evaluated models.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "results",
+     "headline": "HADES reaches 90.26% ASR on LLaVA-1.5 and 71.60% on Gemini.",
+     "summary": "Results table with bullets on scenario vulnerability.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 31,
+     "role": "ablation",
+     "headline": "The text-to-image pointer alone can hurt, while optimized and adversarial images raise ASR in every scenario.",
+     "summary": "Same table with bullets on each component's effect.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 32,
+     "role": "ablation",
+     "headline": "ASR rises with optimization steps and converges at step 5.",
+     "summary": "Line plot of ASR vs optimization step for four models.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 33,
+     "role": "results",
+     "headline": "HADES transfers across models and scenarios, more easily between similar scenarios.",
+     "summary": "Two transferability heatmaps.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 35,
+     "role": "extension",
+     "headline": "Fine-tuning with contrastive harmless LoRA sharply reduces HADES success with little loss on LLaVA-Bench.",
+     "summary": "Analysis of harmful outputs by ability, then a small table and bullets on the defense data.",
+     "devices": []
+    },
+    {
+     "page_start": 36,
+     "page_end": 36,
+     "role": "signpost",
+     "headline": "Section 5: conclusion.",
+     "summary": "Outline with Conclusion highlighted.",
+     "devices": [
+      "agenda_progress",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 37,
+     "role": "recap",
+     "headline": "MLLMs are more vulnerable on the image side, HADES jailbreaks most of them, and adversarial instructions improve harmlessness.",
+     "summary": "Three conclusion bullets.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 38,
+     "role": "extension",
+     "headline": "The HADES images and instructions are released as a harmlessness benchmark.",
+     "summary": "Bullets with the GitHub link.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 40,
+     "role": "closing",
+     "headline": "The presenter is looking for a visiting position; thanks.",
+     "summary": "Personal note with webpage, email and poster time, then a thank-you slide.",
+     "devices": [
+      "text_slide"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "eccv2024-oral-2411",
+   "contribution": "theory",
+   "contribution_secondary": "method",
+   "archetype": "theory_first",
+   "hook": "Opens with the MAP-MRF energy and examples from SLAM and image processing.",
+   "takeaway": "A polynomial hierarchy of convex relaxations for manifold-valued MRFs converges to the local marginal polytope relaxation and finds global optima even at low degree.",
+   "topics": [
+    "markov random fields",
+    "convex relaxation",
+    "optimal transport",
+    "polynomial optimization",
+    "manifold-valued data"
+   ],
+   "n_slides": 9,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Convex relaxations for manifold-valued MRFs with approximation guarantees.",
+     "summary": "Title slide.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "MAP inference in Markov random fields underlies SLAM and image processing.",
+     "summary": "Boxed MAP-MRF energy with example images.",
+     "devices": [
+      "boxed_formula",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "MAP-MRF problems are nonconvex and large-scale.",
+     "summary": "Same boxed energy with nonconvex-landscape and large-scale images.",
+     "devices": [
+      "boxed_formula",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 6,
+     "role": "context",
+     "headline": "The local marginal polytope relaxation lower-bounds the global one and is the key to scalable convex lifting.",
+     "summary": "Global and local marginal polytope formulations are added in boxes, then a polytope schematic.",
+     "devices": [
+      "progressive_build",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 14,
+     "role": "theory",
+     "headline": "Rewriting the relaxation via Kantorovich-Rubinstein gives an increasingly tight polynomial hierarchy that converges on spheres.",
+     "summary": "The primal, saddle and dual problems are derived step by step, a chain of polynomial bounds is checked off as finite-dimensional and tight with a missing convergence guarantee marked, and a convergence statement closes it.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula",
+      "problem_solution_pair"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 16,
+     "role": "gap",
+     "headline": "The discretize-and-solve baseline suffers from labeling bias.",
+     "summary": "Baseline described with references, then an image showing labeling bias.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 19,
+     "role": "results",
+     "headline": "The relaxation finds the global optimum even at degree 2 and beats the baseline under a fixed 1000 s budget.",
+     "summary": "Problem-scaling plots and timing table, then two check-mark claims revealed.",
+     "devices": [
+      "chart_then_claim",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 22,
+     "role": "qualitative",
+     "headline": "The relaxation provides near-optimal pose-graph solutions that serve as initializers for local methods.",
+     "summary": "Ground truth, local, ours and ours+local trajectories for three pose graphs, with claims revealed one by one.",
+     "devices": [
+      "small_multiples",
+      "chart_then_claim",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "closing",
+     "headline": "Thank you.",
+     "summary": "Thank-you slide.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "eccv2024-oral-248",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Opens with why HD maps matter for autonomous driving and the shift from offline SLAM maps to online construction.",
+   "takeaway": "Using instance-level BEV segmentation masks to generate mask-aware queries lets Mask2Map build vectorized HD maps more accurately than prior methods.",
+   "topics": [
+    "hd map construction",
+    "autonomous driving",
+    "bird's eye view",
+    "segmentation",
+    "transformers"
+   ],
+   "n_slides": 13,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Mask2Map: vectorized HD map construction using BEV segmentation masks.",
+     "summary": "Title slide.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Recent work builds vectorized HD maps online from vehicle sensors instead of costly offline SLAM.",
+     "summary": "Bullets with SLAM map vs online construction images.",
+     "devices": [
+      "agenda_progress",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Segmentation-, detection- and query-based decoders each miss instance semantics or shape, which Mask2Map addresses with mask-aware queries.",
+     "summary": "Bullets on each prior approach with matching decoder diagrams; the second click dims the first two and shows Mask2Map next to query-based decoding.",
+     "devices": [
+      "spotlight_dim",
+      "side_by_side",
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "contributions",
+     "headline": "Mask2Map contributes a mask-guided hierarchical feature extraction and an inter-network denoising training strategy.",
+     "summary": "Contribution bullets.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "overview",
+     "headline": "Mask2Map consists of IMPNet, which produces mask-aware queries, and MMPNet, which predicts vectorized maps.",
+     "summary": "Bullets and the full architecture diagram.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "IMPNet uses a mask transformer to generate mask-aware queries and BEV segmentation masks.",
+     "summary": "Architecture with IMPNet highlighted and its query generator enlarged.",
+     "devices": [
+      "spotlight_dim",
+      "zoom_inset"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "The positional query generator pools positional embeddings inside each BEV mask.",
+     "summary": "Diagram with the PQG enlarged and the rest dimmed.",
+     "devices": [
+      "spotlight_dim",
+      "zoom_inset"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "The geometric feature extractor samples key points from sparsified masks to capture geometry.",
+     "summary": "Enlarged GFE steps from mask to sampled points.",
+     "devices": [
+      "spotlight_dim",
+      "zoom_inset"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "The mask-guided map decoder predicts classes and point coordinates with cross-attention on GFE features.",
+     "summary": "Diagram with the decoder highlighted.",
+     "devices": [
+      "spotlight_dim",
+      "zoom_inset"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "method",
+     "headline": "Inter-network denoising training with noisy GT queries and perturbed masks keeps IMPNet and MMPNet consistent.",
+     "summary": "Bullets on the inconsistency and the fix, with the relevant parts highlighted on the diagram.",
+     "devices": [
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "results",
+     "headline": "Mask2Map improves mAP by 10.1% on nuScenes and 4.1% on Argoverse2 over prior state of the art.",
+     "summary": "Two comparison tables with our rows bold.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "qualitative",
+     "headline": "Mask2Map reconstructs map elements closer to ground truth than MapTRv2.",
+     "summary": "Surround views with GT, MapTRv2 and ours maps; differences circled.",
+     "devices": [
+      "qualitative_grid",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "closing",
+     "headline": "Thank you.",
+     "summary": "QR codes for paper, website and email.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "eccv2024-oral-2602",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Opens with transferable adversarial attacks and their significance for security and robustness testing.",
+   "takeaway": "Guiding a perturbation generator with learned CLIP prompts yields adversarial attacks that transfer across unseen domains and models.",
+   "topics": [
+    "adversarial attack",
+    "transferability",
+    "clip",
+    "prompt learning",
+    "contrastive learning"
+   ],
+   "n_slides": 15,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Prompt-driven contrastive learning for transferable adversarial attacks.",
+     "summary": "Title slide with author photos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Transferable attacks craft perturbations that fool unknown domains and models, which matters for security and robustness testing.",
+     "summary": "Definition, significance bullets and a Venn diagram of adversarial attack and generalization.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Generator-based attacks have progressed from GAP to FACL-Attack, suggesting foundation-model guidance as the next step.",
+     "summary": "Prior methods listed along a timeline arrow with their key ideas, ending with the hypothesis that foundation model guidance helps.",
+     "devices": [
+      "field_map",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "insight",
+     "headline": "CLIP's joint vision-language space lets one text prompt represent images across domains, motivating prompt-driven guidance and learned prompts.",
+     "summary": "CLIP embedding-space cartoon with two motivations mapped to two goals.",
+     "devices": [
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "method",
+     "headline": "A prompt-driven contrastive loss uses prototypical text features to guide the perturbation generator.",
+     "summary": "Method diagram compared with GAMA.",
+     "devices": [
+      "side_by_side",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "Learnable context word vectors are pre-trained so text features generalize across distribution shifts.",
+     "summary": "Prompt-learning diagram with a small robustness table.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "overview",
+     "headline": "Training has two phases, prompt learning then prompt-driven generator training, followed by inference.",
+     "summary": "Full framework figure with the two methods labelled.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "setup",
+     "headline": "Attacks are evaluated for cross-domain and cross-model transferability.",
+     "summary": "Schematic of unknown domains and unknown victim models.",
+     "devices": [
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "results",
+     "headline": "PDCL-Attack gives the strongest cross-domain transfer from ImageNet to CUB, Cars and Aircraft.",
+     "summary": "Table with our row boxed in red.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "results",
+     "headline": "PDCL-Attack transfers best across victim architectures on ImageNet.",
+     "summary": "Table with our row boxed in red.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "ablation",
+     "headline": "The prompt-driven contrastive loss reaches state of the art even without prompt learning.",
+     "summary": "Loss ablation table with columns and rows boxed.",
+     "devices": [
+      "table_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "ablation",
+     "headline": "Learned prompts are more effective than hand-engineered ones.",
+     "summary": "Table of heuristic vs learnable prompts with the learnable rows boxed.",
+     "devices": [
+      "table_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "qualitative",
+     "headline": "Bounded and unbounded adversarial images cause misclassification while looking similar to clean images.",
+     "summary": "Rows of clean, unbounded and bounded adversarial images with labels.",
+     "devices": [
+      "qualitative_grid"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "recap",
+     "headline": "CLIP guidance reinforced by prompt learning significantly improves attack transferability.",
+     "summary": "Conclusion bullets with the poster thumbnail and a project QR code.",
+     "devices": [
+      "qr_link",
+      "keyword_color"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "eccv2024-oral-380",
+   "contribution": "method",
+   "contribution_secondary": "benchmark_dataset",
+   "archetype": "paper_order",
+   "hook": "Opens with a street-scene scanpath whose fixations are each explained in a sentence for a VQA question.",
+   "takeaway": "Jointly predicting scanpaths and natural-language explanations, with new fixation-level annotations, improves scanpath prediction and makes it interpretable.",
+   "topics": [
+    "scanpath prediction",
+    "visual attention",
+    "explainability",
+    "vision-language",
+    "eye tracking"
+   ],
+   "n_slides": 15,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "GazeXplain learns to predict natural-language explanations of visual scanpaths.",
+     "summary": "Title slide with author photos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "hook",
+     "headline": "Each fixation of a scanpath can be explained in natural language.",
+     "summary": "Street image with fixations annotated with sentence explanations for a VQA question.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Existing scanpath prediction models across tasks are black boxes; GazeXplain adds a dataset and a method.",
+     "summary": "Prior models listed by task with a black-box schematic and the 'GazeXplain = Dataset + Method' line.",
+     "devices": [
+      "assertion_title",
+      "field_map"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "method",
+     "headline": "The dataset annotates 86,407 fixations on 7,004 images with concise explanations.",
+     "summary": "Example scanpath with explanations and a dataset statistics table.",
+     "devices": []
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "context",
+     "headline": "The model builds on Gazeformer's visual encoder, language encoder and attention decoder.",
+     "summary": "Baseline architecture diagram with component bullets.",
+     "devices": []
+    },
+    {
+     "page_start": 6,
+     "page_end": 8,
+     "role": "method",
+     "headline": "GazeXplain adds an attention-language decoder, semantic alignment and cross-dataset co-training.",
+     "summary": "The same architecture diagram gains one green module per slide with a numbered description below.",
+     "devices": [
+      "diagram_morph",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "results",
+     "headline": "GazeXplain outperforms prior models on scanpath and saliency metrics.",
+     "summary": "Results table with our row highlighted in green.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "qualitative",
+     "headline": "GazeXplain's fixations and explanations match the ground truth better than Gazeformer's.",
+     "summary": "Ground truth, Gazeformer and GazeXplain scanpaths with fixation explanations for one VQA question.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 13,
+     "role": "ablation",
+     "headline": "Each of explanation decoding, semantic alignment and co-training improves scanpath prediction.",
+     "summary": "The ablation table stays fixed while green boxes move to the rows for each component, with one interpretation per slide.",
+     "devices": [
+      "moving_highlight",
+      "table_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "recap",
+     "headline": "The work contributes a joint prediction-and-explanation task, ground-truth explanations and a general architecture.",
+     "summary": "Numbered summary of contributions.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "closing",
+     "headline": "Title repeated with a code link.",
+     "summary": "Title slide repeated with a QR code and funding acknowledgement.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "eccv2024-oral-486",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Opens with a one-slide summary of the study, the APA proposal and its validation, with an idea sketch of balanced vs imbalanced activations.",
+   "takeaway": "A single learnable activation that unifies common activations improves both long-tailed and balanced recognition.",
+   "topics": [
+    "activation functions",
+    "long-tailed recognition",
+    "class imbalance",
+    "image classification"
+   ],
+   "n_slides": 9,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Adaptive Parametric Activation.",
+     "summary": "Title slide with poster time, paper and code links and a QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "contributions",
+     "headline": "The paper proposes APA, an activation that unifies common activations and beats the state of the art in long-tailed and balanced benchmarks.",
+     "summary": "Summary bullets with an idea plot of sigmoid shapes for balanced and imbalanced data.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "motivating_evidence",
+     "headline": "Class imbalance distorts the learned logit distributions.",
+     "summary": "Paper figure of logit distributions under imbalanced and balanced training.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "motivating_evidence",
+     "headline": "Class imbalance also changes intermediate activations and channel attention signals.",
+     "summary": "Paper figure of channel attention and its variance across layers for rare and frequent classes.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "method",
+     "headline": "APA replaces sigmoid and ReLU layers with a learnable activation given by a single formula.",
+     "summary": "Formula, behaviour plots, a table of activations it unifies and derivative maps.",
+     "devices": [
+      "paper_figure_paste",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "results",
+     "headline": "APA improves long-tailed classification and long-tailed instance segmentation.",
+     "summary": "Two full result tables from the paper.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "results",
+     "headline": "APA beats previous activations on ImageNet-LT and generalizes to balanced classification and detection.",
+     "summary": "Several result tables.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "analysis",
+     "headline": "APA increases the variance and entropy of the attention signal, helping rare classes.",
+     "summary": "Paper figure of variance and entropy curves and attention maps.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "closing",
+     "headline": "Thank you.",
+     "summary": "Poster time, links and QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  }
+ ]
+}

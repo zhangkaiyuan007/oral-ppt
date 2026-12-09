@@ -1,0 +1,1008 @@
+{
+ "decks": [
+  {
+   "talk_id": "iclr2025-oral-31911",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Opens with the deployment cost of billion-parameter LLMs and the goal of backprop-free post-training compression.",
+   "takeaway": "Jointly decomposing adjacent matrix pairs per transformer module removes the parameter overhead of SVD-style compression and matches gradient-based methods without backpropagation.",
+   "topics": [
+    "llm compression",
+    "matrix decomposition",
+    "structured pruning",
+    "efficient inference"
+   ],
+   "n_slides": 16,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "MoDeGPT compresses LLMs by modular decomposition.",
+     "summary": "Title slide with authors and affiliations (Samsung Research, FSU).",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Post-training compression is needed to deploy billion-parameter LLMs, ideally with a resource-efficient algorithm.",
+     "summary": "A neural-net icon with bullets on storage, speed and on-device use; the second click adds a goal line for a resource-efficient compression algorithm.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Existing compression methods split into gradient-based and non-gradient-based families, and matrix decomposition offers closed-form, structured speedups.",
+     "summary": "Two columns of cited prior methods; a click boxes the matrix-decomposition line and adds check marks for simplicity and structured speedup.",
+     "devices": [
+      "progressive_build",
+      "parallel_columns",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Decomposing one matrix yields two matrices, so a 50% rank approximation saves no parameters.",
+     "summary": "Diagram W ≈ U·S·Vᵀ with numbered markers showing two output matrices whose sizes sum back to 100%; speaker asks whether decomposition can avoid this overhead.",
+     "devices": [
+      "annotated_image",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 9,
+     "role": "insight",
+     "headline": "Decomposing two adjacent matrices jointly produces two outputs for two inputs, so there is no matrix overhead.",
+     "summary": "SVD and MoDeGPT transformer diagrams side by side; a table builds up comparing input/output matrix counts, with a cross for SVD overhead and a check for MoDeGPT.",
+     "devices": [
+      "side_by_side",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "method",
+     "headline": "The transformer is partitioned into three module types distinguished by their degree of nonlinearity.",
+     "summary": "Colour-coded transformer diagram with the MLP, query-key and value-output module equations; a table then lists each type's matrices and nonlinearity count.",
+     "devices": [
+      "progressive_build",
+      "semantic_color",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 13,
+     "role": "method",
+     "headline": "Each module type is compressed by a matching closed-form decomposition: Nyström, CR, or SVD.",
+     "summary": "The modular decomposition objective preserves module output; the table gains a decomposition-method column assigning Nyström, CR and SVD to the three types.",
+     "devices": [
+      "semantic_color",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "method",
+     "headline": "A global sparsity allocation turns layer importance scores into layer-wise sparsity through a closed-form entropy-regularised solution.",
+     "summary": "Optimisation objective and its softmax closed-form solution next to a schematic mapping a score distribution to sparsity levels.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "overview",
+     "headline": "MoDeGPT is modularize plus decompose plus global sparsity allocation.",
+     "summary": "One-line formula of the three steps with a bullet per step.",
+     "devices": [
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "results",
+     "headline": "Without gradients MoDeGPT matches gradient-based methods on WikiText-2 perplexity using a single GPU.",
+     "summary": "Perplexity table across compression rates for LLaMA-2 7B/13B with gradient-based methods on top and ours highlighted.",
+     "devices": [
+      "paper_table_paste",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "results",
+     "headline": "MoDeGPT outperforms baselines on zero-shot tasks across compression rates.",
+     "summary": "Zero-shot accuracy table on LLaMA-2 and LLaMA-3 with our rows highlighted.",
+     "devices": [
+      "paper_table_paste",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "results",
+     "headline": "MoDeGPT achieves the best throughput-accuracy trade-off among decomposition and layer-pruning methods.",
+     "summary": "Perplexity versus throughput scatter with labelled compression ratios and a 50%-remaining-parameters annotation.",
+     "devices": [
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 20,
+     "role": "ablation",
+     "headline": "MLP modules are most sensitive to compression, and global sparsity allocation beats uniform and OWL allocation.",
+     "summary": "Perplexity-versus-compression curves per module type, then a click adds a table comparing allocation strategies.",
+     "devices": [
+      "progressive_build",
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "recap",
+     "headline": "MoDeGPT is a decomposition-based compressor that eliminates matrix overhead and links matrix decomposition to transformer compression.",
+     "summary": "Three underlined contribution headings with one-sentence explanations.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "closing",
+     "headline": "Thanks and contact email.",
+     "summary": "Thank-you slide with presenter email.",
+     "devices": []
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICLR bumper frame with a question about LoRA in the audio.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31912",
+   "contribution": "empirical_study",
+   "contribution_secondary": "benchmark_dataset",
+   "archetype": "question_driven",
+   "archetype_secondary": "empirical_study",
+   "hook": "Opens with a teabag that is to the right of the sink from the human view but to the left from the camera view.",
+   "takeaway": "VLMs default to an egocentric relative frame of reference, cannot take other perspectives, and ignore cross-lingual frame-of-reference conventions.",
+   "topics": [
+    "vision-language models",
+    "spatial reasoning",
+    "frame of reference",
+    "evaluation",
+    "multilingual"
+   ],
+   "n_slides": 17,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Do vision-language models represent space, and how?",
+     "summary": "Title slide with author photos and affiliations; speaker notes the student authors could not attend.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Spatial relations depend on the viewpoint used to describe them.",
+     "summary": "Egocentric human-view and camera-view frames with the teabag boxed, captioned right of versus left of the sink.",
+     "devices": [
+      "side_by_side",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 8,
+     "role": "example",
+     "headline": "The instruction 'go to the cone to the right of the chair' picks a different cone under each frame of reference.",
+     "summary": "One instruction is annotated with referent and relatum, then cones 1–3 are boxed in turn as the egocentric relative, addressee-centred relative and object-centred intrinsic readings.",
+     "devices": [
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 10,
+     "role": "motivating_evidence",
+     "headline": "In the authors' earlier human-robot study about 30% of spatial expressions were ambiguous about the frame of reference.",
+     "summary": "Photos of the LEGO robot study arrangements and task description; a click adds the 30% ambiguity finding and individual frame preferences.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "question",
+     "headline": "Can large VLMs take perspective in understanding spatial language?",
+     "summary": "Cartoon of a robot reasoning about 'the ball is to the left of the box' next to a list of evaluated VLMs; the question is spoken.",
+     "devices": [
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "method",
+     "headline": "The benchmark rotates the referent around the relatum in 10° steps, giving 36 images per data point.",
+     "summary": "Video clip of the rendered rotating scene.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 15,
+     "role": "method",
+     "headline": "Each image is queried with no perspective and with camera, addressee and object perspectives.",
+     "summary": "Image row of the rotating scene; question variants are added one per click with the perspective tag coloured.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 17,
+     "role": "method",
+     "headline": "Region parsing error measures how far a model's probability curve departs from a cosine region of acceptability.",
+     "summary": "Scene with deviation angle and the reference cosine versus predicted curve; the RMSE definition is added.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "results",
+     "headline": "Most VLMs prefer the egocentric relative frame of reference when no perspective is given.",
+     "summary": "Bar chart of region parsing error per model and frame with stars marking significant preferences.",
+     "devices": [
+      "assertion_title",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "results",
+     "headline": "With explicit addressee or object perspectives, VLMs perform near random.",
+     "summary": "Bar chart of errors under explicit perspectives with a dashed random-guess baseline.",
+     "devices": [
+      "assertion_title",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 24,
+     "role": "analysis",
+     "headline": "A dip at the canonical 'behind' direction reflects ambiguity within the camera's own frame, a feature rather than a bug.",
+     "summary": "Video clip of probability-versus-angle curves, then XComposer's 'behind' curve with a callout on the dip, a question, and a two-caption audience poll on a red/blue ball image.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 29,
+     "role": "context",
+     "headline": "Languages realise the camera-relative frame by reflection, translation or rotation.",
+     "summary": "Ball image labelled A–D with a camera; three compass diagrams are added one per click for reflected (English), translated (Chinese) and rotated (Tamil) conventions.",
+     "devices": [
+      "progressive_build",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 33,
+     "role": "context",
+     "headline": "Different languages favour different relative frame-of-reference conventions across the world.",
+     "summary": "World map on which language bubbles are added by convention colour, ending with flexible Yucatec; speaker asks whether VLMs adapt.",
+     "devices": [
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 35,
+     "role": "results",
+     "headline": "GPT-4o applies the English reflection convention regardless of language.",
+     "summary": "Grouped bar chart of GPT-4o errors per language and convention; a click adds icons marking each language's native-preferred frame.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 40,
+     "role": "recap",
+     "headline": "The COMFORT framework shows VLMs favour egocentric relative frames and miss cross-lingual conventions; future work extends relations and builds FoR-aware VLMs.",
+     "summary": "Conclusion bullets of contributions and findings, followed by future-work items added one per click.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 41,
+     "page_end": 41,
+     "role": "closing",
+     "headline": "Thank you with a QR code.",
+     "summary": "Logos, thank-you and QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31914",
+   "contribution": "benchmark_dataset",
+   "archetype": "artifact_tour",
+   "archetype_secondary": "question_driven",
+   "hook": "Opens with rapid LLM progress on Codeforces, SWE-bench and METR task length, then asks how good agents are at ML engineering.",
+   "takeaway": "MLE-bench's 75 Kaggle competitions show agents medal in 17% of runs with the best scaffold and model, and more time or attempts raise that substantially.",
+   "topics": [
+    "llm agents",
+    "benchmark",
+    "machine learning engineering",
+    "kaggle",
+    "ai evaluation"
+   ],
+   "n_slides": 20,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "MLE-bench evaluates ML agents on ML engineering.",
+     "summary": "Title slide with OpenAI and ICLR logos and authors.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "hook",
+     "headline": "LLM coding ability is rising fast, and the length of tasks AI can do doubles about every seven months.",
+     "summary": "Codeforces percentile bars and SWE-bench Verified curve, then the METR task-length plot under the same assertion title.",
+     "devices": [
+      "assertion_title",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "question",
+     "headline": "How good are ML agents at ML engineering?",
+     "summary": "A single centred question; speaker adds that current coding benchmarks do not measure long-horizon ML engineering.",
+     "devices": [
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 7,
+     "role": "overview",
+     "headline": "Agents receive a Kaggle competition's description and data, produce a submission, and an offline grader compares it to the human leaderboard.",
+     "summary": "Pipeline diagram built in three clicks: competition card, agent with numbered steps, grader with score.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "75 competitions were filtered from 5,673 Kaggle competitions for quality and practicality and vetted by engineers.",
+     "summary": "Bulleted selection criteria for quality and practicality.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "The competitions span many ML subfields and three complexity levels.",
+     "summary": "Horizontal stacked bar chart of competitions per category coloured by complexity.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "example",
+     "headline": "The Vesuvius challenge illustrates a high-complexity competition.",
+     "summary": "Video clip of the burnt-scroll reconstruction challenge.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "method",
+     "headline": "The headline metric is the percentage of attempts that earn any Kaggle medal.",
+     "summary": "Table of Kaggle medal thresholds by team count and a headline-metric bullet.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "method",
+     "headline": "MLE-bench Lite is a 22-competition low-complexity subset with 20x less data.",
+     "summary": "Bullets on the Lite split beside a bar chart of results on it.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "setup",
+     "headline": "Three open-source agent scaffolds, MLAB, OpenHands and AIDE, are tested with a 24-hour runtime.",
+     "summary": "Scaffold names with three coloured trajectory excerpts in parallel columns.",
+     "devices": [
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 16,
+     "role": "results",
+     "headline": "Scaffold choice matters a lot, and the purpose-built AIDE scaffold does best.",
+     "summary": "Medal bar chart and table by scaffold; the speaker briefly returns to the scaffold slide to explain AIDE's search loop.",
+     "devices": [
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "results",
+     "headline": "o1-preview with AIDE earns a medal in 16.9% of competitions, far ahead of other models.",
+     "summary": "Previous bars dimmed and new model bars added with a small results table and bullets.",
+     "devices": [
+      "question_slide",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "results",
+     "headline": "Score keeps rising with runtime up to about 80 hours before plateauing.",
+     "summary": "Medal rate versus hours plot with bullets and the paper caption.",
+     "devices": [
+      "paper_figure_paste",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "results",
+     "headline": "Taking the best of more attempts lifts o1-preview pass@8 above 30%.",
+     "summary": "pass@k curves for GPT-4o and o1-preview with bullets and the paper caption.",
+     "devices": [
+      "paper_figure_paste",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "analysis",
+     "headline": "Agents fail on mundane issues, and some scaffold-model pairs end their runs far too early.",
+     "summary": "Bullet list of failure modes beside a valid-submission table and runtime tags per scaffold.",
+     "devices": [
+      "text_slide",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "analysis",
+     "headline": "Model familiarity with a competition does not correlate with performance, and obfuscated descriptions give the same score.",
+     "summary": "Familiarity-performance scatter with Pearson statistics and a two-row original-versus-obfuscated table.",
+     "devices": [
+      "question_slide",
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "limitations",
+     "headline": "Contamination, representativeness of AI R&D, offline Kaggle differences and cost remain limitations.",
+     "summary": "Bulleted limitations as questions with sub-answers.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "recap",
+     "headline": "MLE-bench is a challenging, diverse, long-horizon benchmark, and agents are improving quickly.",
+     "summary": "Conclusion bullets beside a pass@k plot extrapolated with question marks.",
+     "devices": [
+      "text_slide",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICLR bumper frame with audience question.",
+     "devices": []
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "backup",
+     "headline": "The scaffold slide is shown again to answer why AIDE does best.",
+     "summary": "Revisited agents slide during Q&A.",
+     "devices": []
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICLR bumper frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31915",
+   "contribution": "empirical_study",
+   "contribution_secondary": "method",
+   "archetype": "diagnosis_then_fix",
+   "hook": "The title already asserts that safety alignment is only a few tokens deep, and the speaker asks why that is.",
+   "takeaway": "Safety alignment today mainly changes the first few output tokens, and training the model to recover into a refusal after harmful prefixes makes it deeper and more robust.",
+   "topics": [
+    "llm safety",
+    "alignment",
+    "jailbreaks",
+    "data augmentation"
+   ],
+   "n_slides": 15,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Safety alignment should be made more than just a few tokens deep.",
+     "summary": "Title slide marked ICLR 2025 Outstanding Paper with a QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "gap",
+     "headline": "Many jailbreaks succeed because they only need the model to start with an affirmative prefix.",
+     "summary": "Pasted jailbreak paper headers with arrows to chat examples where the attack forces an acceptance prefix.",
+     "devices": [
+      "assertion_title",
+      "paper_figure_paste",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 6,
+     "role": "motivating_evidence",
+     "headline": "Per-token KL between aligned and base models is large only for the first few tokens of a harmful response.",
+     "summary": "The measurement setup is built up item by item with earlier items dimmed, ending in the per-token KL plot for Llama-2 and Gemma with a red verdict.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "gap",
+     "headline": "Alignment can meet its objective by zeroing only the first harmful token, a shortcut that leaves later harmful behaviour intact.",
+     "summary": "Beside the KL plot, an 'extreme example' derivation is added with the shortcut term boxed and a red note that alignment is one token deep.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "motivating_evidence",
+     "headline": "Prefilling a refusal prefix makes even unaligned base models look safe.",
+     "summary": "Table of harmfulness rates for aligned and base models under different refusal prefixes with base rows boxed.",
+     "devices": [
+      "assertion_title",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "gap",
+     "headline": "Prefilling an acceptance prefix makes an aligned model like Claude unsafe.",
+     "summary": "Prefill attack success table next to a Claude API code screenshot whose output gives harmful instructions.",
+     "devices": [
+      "assertion_title",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 13,
+     "role": "method",
+     "headline": "The fix trains the model to refuse even when conditioned on the first k tokens of a harmful answer.",
+     "summary": "A 'HOW?' prompt, then a recall of the shortcut derivation with a red FIX arrow to the deeper objective of maximising refusal probability given harmful prefixes.",
+     "devices": [
+      "question_slide",
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 17,
+     "role": "method",
+     "headline": "Data augmentation inserts a harmful-response prefix before the refusal and takes gradients only on the refusal.",
+     "summary": "One bomb-instruction training example is annotated part by part: harmful instruction, refusal, and the inserted harmful prefix with no gradient.",
+     "devices": [
+      "progressive_build",
+      "annotated_image",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 19,
+     "role": "results",
+     "headline": "Augmented training keeps KL high beyond the first tokens and cuts attack success for prefilling, GCG and decoding attacks.",
+     "summary": "KL plot with the augmented model's curve highlighted, then an ASR table added with a green verdict arrow.",
+     "devices": [
+      "progressive_build",
+      "chart_annotation",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 21,
+     "role": "analysis",
+     "headline": "GCG still forces an affirmative start, but the deeply aligned model recovers and refuses, so safety improves without solving adversarial examples.",
+     "summary": "GCG ASR table and response examples with highlighted prefixes, a question title and coloured explanation lines.",
+     "devices": [
+      "question_slide",
+      "table_highlight",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 24,
+     "role": "results",
+     "headline": "Robustness to long prefills costs little benign utility.",
+     "summary": "KL plot with a utility table across benchmarks, an inserted paper table sweeping the augmentation length C, and a return to the utility slide.",
+     "devices": [
+      "chart_annotation",
+      "paper_table_paste",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 26,
+     "role": "recap",
+     "headline": "Deeper safety alignment teaches the model to recover from its own mistakes, a guardrail that works across the whole response.",
+     "summary": "The augmented example annotated as mistake then recovery, ending with an assertion title and a blue summary line.",
+     "devices": [
+      "assertion_title",
+      "annotated_image",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "closing",
+     "headline": "Poster time, code link and OpenReview QR code.",
+     "summary": "Thank-you slide with poster session, GitHub link and QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICLR bumper frame with audience question about magic prefixes.",
+     "devices": []
+    },
+    {
+     "page_start": 29,
+     "page_end": 40,
+     "role": "backup",
+     "headline": "Earlier slides are revisited to answer audience questions on data mixing, adversarial examples and failure modes.",
+     "summary": "Revisited prefill, data-augmentation, GCG and robustness-utility slides during Q&A.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31916",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Opens with the Bayesian inverse problem and a low-resolution panda with several plausible reconstructions.",
+   "takeaway": "Splitting each guided diffusion step at a midpoint and fitting a Gaussian variational approximation gives a training-free posterior sampler that is state of the art on images and ECGs.",
+   "topics": [
+    "diffusion models",
+    "inverse problems",
+    "posterior sampling",
+    "variational inference",
+    "ecg"
+   ],
+   "n_slides": 20,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Variational diffusion posterior sampling with midpoint guidance.",
+     "summary": "Title slide with presenter, logos and authors.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 5,
+     "role": "context",
+     "headline": "A Bayesian inverse problem asks for plausible reconstructions of X from a noisy observation Y = A(X) + noise.",
+     "summary": "Equation built term by term with colour highlights, then a pixelated panda observation and several sampled reconstructions.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 13,
+     "role": "context",
+     "headline": "Inverse problems are ubiquitous, for example sparse MRI reconstruction from subsampled k-space.",
+     "summary": "Bullets on ubiquity, then an MRI diagram built step by step from proton relaxation through Fourier k-space to a subsampled observation with a question arrow back to the image.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 21,
+     "role": "context",
+     "headline": "Reconstructing a 12-lead ECG from a smartwatch's single lead is also an inverse problem.",
+     "summary": "Electrode and lead diagram with boxes moving over leads, bullets on clinical ECGs, then a smartwatch panel and the operator A selecting the first lead.",
+     "devices": [
+      "progressive_build",
+      "moving_highlight",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 26,
+     "role": "gap",
+     "headline": "Paired data or even training data may be unavailable, so the goal is efficient posterior sampling with a pre-trained diffusion model and no further training.",
+     "summary": "Reasons why training from scratch fails are added one per click, ending in a shaded goal box.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 31,
+     "role": "context",
+     "headline": "A denoising diffusion model reverses noising by denoising x_{k+1} and combining the estimate with it to sample x_k.",
+     "summary": "Row of progressively noisier dog images with the backward step and denoiser arrows built up click by click.",
+     "devices": [
+      "progressive_build",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 38,
+     "role": "context",
+     "headline": "Guided sampling corrects the denoiser with the gradient of an unknown likelihood of y given x_{k+1}.",
+     "summary": "The same image row with a masked observation y; guidance and posterior-denoiser arrows are added, ending with question marks on the unknown guidance term.",
+     "devices": [
+      "progressive_build",
+      "running_example",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 40,
+     "role": "gap",
+     "headline": "DPS approximates the guidance with the step-zero likelihood, which is crude for large k.",
+     "summary": "Diagram of the DPS approximation, then a 'But' line stating it is crude at large k.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 41,
+     "page_end": 44,
+     "role": "method",
+     "headline": "Sampling x_k given x_{k+1} and y splits into first sampling a midpoint x_l and then x_k, with the midpoint target factorised into guidance and backward terms.",
+     "summary": "Equivalence between one step and two midpoint steps, then step 1's density written as product with the backward term highlighted.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 45,
+     "page_end": 50,
+     "role": "method",
+     "headline": "The midpoint distribution is fitted by a Gaussian variational approximation whose KL loss uses the diffusion model and an approximated guidance that is good for l much less than k.",
+     "summary": "Variational objective built line by line with underbraced terms labelled guidance and diffusion model.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 51,
+     "page_end": 53,
+     "role": "overview",
+     "headline": "Each MGPS step samples the midpoint from the variational fit and then interpolates to x_k.",
+     "summary": "Small three-image diagram of x_{k+1}, midpoint and x_k assembled with arrows and the loss below.",
+     "devices": [
+      "progressive_build",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 54,
+     "page_end": 56,
+     "role": "results",
+     "headline": "MGPS is best or second-best on nearly all image inverse problems on FFHQ and ImageNet.",
+     "summary": "Bullets on LPIPS and the benchmark, then a sample grid and an LPIPS table with our column highlighted.",
+     "devices": [
+      "progressive_build",
+      "table_highlight",
+      "qualitative_grid"
+     ]
+    },
+    {
+     "page_start": 57,
+     "page_end": 60,
+     "role": "results",
+     "headline": "For ECG forecasting MGPS beats other samplers and even a supervised diffusion model trained on the task.",
+     "summary": "Observed ECG segments with masked future, the stated goal, then reconstructions with predictive spread and a table highlighting MGPS and the supervised model.",
+     "devices": [
+      "progressive_build",
+      "table_highlight",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 61,
+     "page_end": 65,
+     "role": "setup",
+     "headline": "The second ECG task reconstructs all leads from the first lead, equivalent to a smartwatch signal.",
+     "summary": "First-lead trace, electrode drawing and smartwatch added click by click, ending with the goal of recovering clinically meaningful information.",
+     "devices": [
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 66,
+     "page_end": 68,
+     "role": "results",
+     "headline": "ECGs reconstructed from lead I are classified accurately, and MGPS leads even with 50 diffusion steps.",
+     "summary": "Reconstruction for an atrial-fibrillation patient, then a balanced-accuracy table with a red verdict line.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 69,
+     "page_end": 69,
+     "role": "recap",
+     "headline": "Pre-trained diffusion priors solve many inverse problems without retraining, and MGPS is state of the art across modalities including cardiology.",
+     "summary": "Bulleted key points and MGPS properties.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 70,
+     "page_end": 70,
+     "role": "closing",
+     "headline": "Team photo with poster number.",
+     "summary": "Annotated photo of the three authors and poster invitation.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 71,
+     "page_end": 72,
+     "role": "non_content",
+     "headline": "Venue bumper and recording frame at the start of Q&A.",
+     "summary": "ICLR bumper and a video-clip placeholder frame during questions.",
+     "devices": []
+    },
+    {
+     "page_start": 73,
+     "page_end": 79,
+     "role": "backup",
+     "headline": "Variational-approximation and ECG forecasting slides are revisited to answer questions.",
+     "summary": "Revisited method and ECG slides during Q&A.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

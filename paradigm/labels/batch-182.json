@@ -1,0 +1,838 @@
+{
+ "decks": [
+  {
+   "talk_id": "icml2024-oral-35547",
+   "contribution": "method",
+   "archetype": "question_driven",
+   "hook": "Opens with growing health data streams and the provocative claim that good blackbox prediction does not guarantee good counterfactual inference.",
+   "takeaway": "Adding a causal ranking loss to the prediction loss, together with hybrid mechanistic-neural models, gives models that both forecast well and rank interventions correctly.",
+   "topics": [
+    "causal inference",
+    "neural ode",
+    "hybrid modeling",
+    "healthcare",
+    "time series forecasting"
+   ],
+   "n_slides": 20,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Hybrid^2 neural ODE causal modeling applied to glycemic response.",
+     "summary": "Title slide with paper title and author photos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "hook",
+     "headline": "Good blackbox prediction does not guarantee good counterfactual inference.",
+     "summary": "Health data streams feed a blackbox sequence model that predicts well on average, building to a large-text claim that prediction accuracy does not imply counterfactual validity.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 7,
+     "role": "context",
+     "headline": "The clinical task is to forecast post-exercise glucose in Type 1 diabetes and simulate interventions such as reducing pre-meal insulin.",
+     "summary": "Introduces the post-exercise glycemic response application with glucose, insulin, carbs and heart rate traces, and asks whether dynamic models can both forecast accurately and support counterfactual simulation.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "motivating_evidence",
+     "headline": "Blackbox sequence models achieve lower 30-minute forecast RMSE than the UVA/Padova mechanistic model.",
+     "summary": "Bar chart of forecast RMSE built up from the mechanistic model to BNODE, TCN, LSTM, Transformer and S4.",
+     "devices": [
+      "assertion_title",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 12,
+     "role": "gap",
+     "headline": "Trained blackbox models predict that more carbohydrates lower glucose, contradicting known causal effects.",
+     "summary": "Answers 'can we use blackbox models for counterfactuals?' with NO, showing a blackbox model ranking carb interventions in the wrong order, and asks how often the ranking is wrong.",
+     "devices": [
+      "question_slide",
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 16,
+     "role": "method",
+     "headline": "The causal error rate measures how often a fitted model picks the wrong intervention as having the largest effect.",
+     "summary": "Builds the definition: an intervention set, model predictions per intervention, the arg-max intervention, and a 0/1 error against domain-knowledge rankings, with labelled equation terms.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "motivating_evidence",
+     "headline": "Blackbox models have better prediction accuracy but worse causal performance than the mechanistic model.",
+     "summary": "Dual-axis bar chart of prediction RMSE and causal error rate across models, with the random-guessing line at 2/3.",
+     "devices": [
+      "assertion_title",
+      "chart_annotation",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 19,
+     "role": "gap",
+     "headline": "Blackbox models fail causally because they are trained on partial observations and biased observational data.",
+     "summary": "An iceberg graphic and glucose/insulin/carb traces illustrate partial observation of a complex system and biased data collection.",
+     "devices": [
+      "question_slide",
+      "metaphor_figure",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 22,
+     "role": "results",
+     "headline": "Also optimizing a causal loss brings the causal error rate of blackbox models down without losing much accuracy.",
+     "summary": "The causal/prediction bar chart returns with the question 'can we rescue causally invalid blackbox models?', a callout 'yes, by also optimizing for causal loss', and then the reduced causal error bars.",
+     "devices": [
+      "question_slide",
+      "takeaway_line",
+      "before_after"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 25,
+     "role": "method",
+     "headline": "The hybrid loss mixes prediction loss and a differentiable cross-entropy surrogate of causal error with a tuning weight.",
+     "summary": "Builds the hybrid loss equation, annotating the tuning parameter, the prediction term and the softmax cross-entropy replacement needed to pass gradients.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "question",
+     "headline": "Can hybrid architectures blending mechanistic and data-driven components give adequate causal performance?",
+     "summary": "A text-only slide posing the question of hybrid architectures.",
+     "devices": [
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "context",
+     "headline": "Expert mechanistic models such as the UVA model describe physiologic state dynamics driven by external inputs.",
+     "summary": "Shows the UVA model block diagram and its ODE with annotated state and input terms.",
+     "devices": [
+      "paper_figure_paste",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 30,
+     "role": "method",
+     "headline": "Hybrid architectures add neural components to the mechanistic ODE, e.g. a neural closure term.",
+     "summary": "Adds a neural network to the UVA model as a closure term, then shows a zoo of hybrid architectures spanning expert mechanistic to black-box models.",
+     "devices": [
+      "diagram_morph",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 33,
+     "role": "results",
+     "headline": "Hybrid models can also lose causal validity but are rescued by the hybrid loss.",
+     "summary": "Extended bar chart with hybrid models shows high causal error for some, then the callout that the hybrid loss (alpha = 0.01) reduces it.",
+     "devices": [
+      "assertion_title",
+      "takeaway_line",
+      "before_after"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 35,
+     "role": "results",
+     "headline": "Hybrid^2 models get SOTA predictive performance from inductive biases and better-than-mechanistic causal performance from the hybrid loss.",
+     "summary": "The same chart with circled groups and callouts stating the two conclusions.",
+     "devices": [
+      "assertion_title",
+      "chart_annotation",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 38,
+     "role": "recap",
+     "headline": "A hybrid loss injects known treatment-effect rankings and, with hybrid models, works on real post-exercise glycemic data.",
+     "summary": "Conclusion slides on combining some data with some knowledge, then bullets on the general hybrid loss and its demonstrated utility.",
+     "devices": [
+      "text_slide",
+      "keyword_color",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 39,
+     "role": "closing",
+     "headline": "Acknowledgements and paper link.",
+     "summary": "Funders, paper link, QR code and author photos.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2024-oral-35549",
+   "contribution": "theory",
+   "archetype": "theory_first",
+   "archetype_secondary": "contribution_walkthrough",
+   "hook": "Opens with the expressiveness-versus-tractability trade-off in probabilistic models.",
+   "takeaway": "The power of probabilistic generating circuits comes from negative weights, and their efficient marginalization holds only for binary variables.",
+   "topics": [
+    "probabilistic circuits",
+    "tractable inference",
+    "determinantal point processes",
+    "complexity theory"
+   ],
+   "n_slides": 13,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Probabilistic generating circuits demystified.",
+     "summary": "Beamer title slide with authors and affiliation.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Probabilistic models face a trade-off between expressiveness and tractable inference.",
+     "summary": "Bullets on what probabilistic models should do, then the exponential number of assignments and the trade-off highlighted in red.",
+     "devices": [
+      "progressive_build",
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 11,
+     "role": "context",
+     "headline": "PGCs tractably subsume both DPPs and PCs, raising where their power comes from and how powerful they are.",
+     "summary": "Builds a bullet list of DPPs, PCs and PGCs with red notes on their relationships, ending with a motivation box asking the two research questions.",
+     "devices": [
+      "progressive_build",
+      "text_slide",
+      "keyword_color",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 14,
+     "role": "contributions",
+     "headline": "Nonmonotone PCs subsume PGCs, PGC marginalization beyond binary variables is NP-hard, and set-multilinear nonmonotone PCs marginalize tractably.",
+     "summary": "Three boxed result statements appear one by one: source of power, extent of power, power of nonmonotone PCs.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 17,
+     "role": "example",
+     "headline": "A DPP stores probabilities as principal minors of a PSD matrix, so marginalization is tractable via determinants.",
+     "summary": "Worked 3x3 kernel example computing one probability as a submatrix determinant and the normalizer det(L+I)=199.",
+     "devices": [
+      "toy_example",
+      "moving_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 21,
+     "role": "example",
+     "headline": "A PC stores a probability mass function while a PGC with negative weights stores its generating polynomial, both giving tractable binary marginals.",
+     "summary": "A small probability table is represented as a PC circuit and then as a PGC circuit with a negative weight, with yellow callouts on tractability conditions.",
+     "devices": [
+      "toy_example",
+      "side_by_side",
+      "takeaway_line",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 25,
+     "role": "theory",
+     "headline": "PGCs over binary variables can be simulated by nonmonotone PCs with polynomial overhead.",
+     "summary": "Theorem box followed by a proof idea built bullet by bullet: homogenize via a substitution and remove divisions with Strassen's result.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 30,
+     "role": "theory",
+     "headline": "Efficient marginalization over PGCs with quaternary variables would imply P = NP.",
+     "summary": "Theorem box and a proof idea reducing counting perfect matchings in 3-regular bipartite graphs, plus a remark on ternary variables.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 33,
+     "role": "theory",
+     "headline": "Nonmonotone PCs computing set-multilinear polynomials allow linear-time marginalization over categorical variables.",
+     "summary": "Theorem box followed by the definition of set-multilinearity and the encoding of categorical variables.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 35,
+     "role": "theory",
+     "headline": "Any arithmetic formula is an affine projection of a DPP, so separating PGCs from projected DPPs would separate formulas and circuits.",
+     "summary": "Poses in red what happens to DPP power under pre- and post-processing, then a theorem and an interpretation box.",
+     "devices": [
+      "question_slide",
+      "keyword_color",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 40,
+     "role": "recap",
+     "headline": "PGC power comes from negative weights, efficient marginalization holds only for binary variables, and the DPP connection is hard to settle.",
+     "summary": "Summary bullets built one by one followed by two future-direction questions.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 41,
+     "page_end": 41,
+     "role": "non_content",
+     "headline": "References.",
+     "summary": "Bibliography page.",
+     "devices": []
+    },
+    {
+     "page_start": 42,
+     "page_end": 42,
+     "role": "closing",
+     "headline": "Thank you.",
+     "summary": "Thank-you and questions slide.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2024-oral-35550",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Opens with scientific simulators across length scales and why inference on them is hard.",
+   "takeaway": "Simformer, a transformer-based diffusion model over all variables, removes the main inflexibilities of simulation-based inference in one method.",
+   "topics": [
+    "simulation-based inference",
+    "diffusion models",
+    "transformers",
+    "bayesian inference"
+   ],
+   "n_slides": 13,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "All-in-one simulation-based inference.",
+     "summary": "Title slide with authors and institution logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Inference on scientific simulators is hard because they are slow, have intractable likelihoods and are non-differentiable, ruling out MCMC.",
+     "summary": "A strip of simulator domains across length scales, then parameters-to-data forward modeling, the inverse inference arrow and the bullet obstacles.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 11,
+     "role": "context",
+     "headline": "Amortized neural posterior estimation trains a density estimator on simulated data to return posteriors for any observation.",
+     "summary": "Builds the NPE pipeline panel by panel: prior, simulated data, density estimator, posterior.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 14,
+     "role": "gap",
+     "headline": "Current SBI requires a fixed prior with finite parameters and structured, complete data.",
+     "summary": "Four boxes (parameters, data, simulator, inference) receive limitation notes and icons one by one.",
+     "devices": [
+      "progressive_build",
+      "parallel_columns",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 16,
+     "role": "example",
+     "headline": "In Lotka-Volterra predator-prey data, observations can arrive at any time and be missing.",
+     "summary": "A predator-prey example with irregular, sparse observations illustrating unstructured data.",
+     "devices": [
+      "running_example",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 20,
+     "role": "gap",
+     "headline": "SBI also needs many simulations and a fixed inference task, and these inflexibilities block many real-world problems.",
+     "summary": "The four-box limitation slide returns and adds the simulator and inference limitations, ending with a boxed verdict.",
+     "devices": [
+      "progressive_build",
+      "parallel_columns",
+      "recurring_motif",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 27,
+     "role": "contributions",
+     "headline": "Simformer tackles all these limitations at once: any conditional, missing data, functional parameters, structure exploitation and post-hoc constraints.",
+     "summary": "A statement slide announces Simformer, then the four-box layout returns with a green inference box and each limitation replaced by a capability.",
+     "devices": [
+      "checklist_callback",
+      "recurring_motif",
+      "progressive_build",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 33,
+     "role": "overview",
+     "headline": "Simformer combines a tokenizing transformer with a score-based diffusion model, and each capability maps onto a part of it.",
+     "summary": "The architecture diagram is built step by step: tokenization, attention mask, conditional state, diffusion, with capability icons attached to the parts that enable them.",
+     "devices": [
+      "progressive_build",
+      "checklist_callback",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 36,
+     "role": "qualitative",
+     "headline": "On Lotka-Volterra Simformer jointly infers parameters and predicts trajectories, and updates when observations are added.",
+     "summary": "The predator-prey example returns with posterior predictive bands and parameter marginals, then with additional observations.",
+     "devices": [
+      "running_example",
+      "progressive_build",
+      "before_after"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 38,
+     "role": "demo",
+     "headline": "Simformer allows real-time interactive inference.",
+     "summary": "A notebook widget showing posterior predictions updating interactively.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 40,
+     "role": "results",
+     "headline": "Simformer is at least as accurate as NPE on posterior estimation and exploiting structure improves simulation efficiency.",
+     "summary": "Bullets beside C2ST-versus-simulation-budget curves on benchmark tasks comparing NPE and Simformer.",
+     "devices": [
+      "assertion_title",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 41,
+     "page_end": 41,
+     "role": "closing",
+     "headline": "Paper and code links.",
+     "summary": "Author photos, paper and code QR codes and logos.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2024-oral-35551",
+   "contribution": "theory",
+   "archetype": "problem_gap_fix",
+   "hook": "Opens with a classification example that leads to the finite-sum training problem and SGD.",
+   "takeaway": "For composite and distributed problems with heavy-tailed noise, clip differences between stochastic gradients and learned shifts instead of the gradients themselves to get high-probability convergence.",
+   "topics": [
+    "stochastic optimization",
+    "heavy-tailed noise",
+    "gradient clipping",
+    "high-probability convergence",
+    "composite optimization"
+   ],
+   "n_slides": 29,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "High-probability convergence for composite and distributed stochastic minimization with heavy-tailed noise.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "signpost",
+     "headline": "Heavy-tailed noise.",
+     "summary": "Section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 6,
+     "role": "context",
+     "headline": "Training a model is a finite-sum minimization with large dimension and sample count, so stochastic gradients are used.",
+     "summary": "An image-classification example leads to the empirical risk formula with coloured, labelled terms and the conclusion that full gradients are too expensive.",
+     "devices": [
+      "equation_annotation",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "context",
+     "headline": "SGD has cheap iterations but converges only to a neighbourhood, raising whether SGD is all you need.",
+     "summary": "GD and SGD update rules and trajectories side by side with check/cross properties, then an overlay question.",
+     "devices": [
+      "side_by_side",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "gap",
+     "headline": "With heavy-tailed noise, as in LLM and GAN training, SGD is not a good choice and may not converge.",
+     "summary": "Pasted gradient-noise histograms from prior work with a red warning line.",
+     "devices": [
+      "paper_figure_paste",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "context",
+     "headline": "The talk studies expected risk minimization, which contains empirical risk minimization as a special case.",
+     "summary": "ERM and RM formulas stacked with bullets on their relation.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 15,
+     "role": "gap",
+     "headline": "Under heavy-tailed noise with alpha < 2 the variance is unbounded and even one SGD step can diverge.",
+     "summary": "Boxed noise assumption, then a one-step SGD expansion with unbounded terms marked in red, then an overlay saying gradient clipping fixes SGD.",
+     "devices": [
+      "boxed_formula",
+      "equation_annotation",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "context",
+     "headline": "Clipped-SGD projects the stochastic gradient onto a ball of radius lambda.",
+     "summary": "SGD and Clipped-SGD updates with the clipping operator highlighted.",
+     "devices": [
+      "boxed_formula",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "signpost",
+     "headline": "High-probability convergence.",
+     "summary": "Section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 18,
+     "page_end": 19,
+     "role": "context",
+     "headline": "High-probability guarantees are more sensitive to the noise distribution than in-expectation guarantees and harder to obtain.",
+     "summary": "Definitions of in-expectation and high-probability guarantees with emoji-marked bullets.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 22,
+     "role": "example",
+     "headline": "On a toy quadratic, SGD behaves differently under noises with equal variance, which in-expectation bounds do not reflect.",
+     "summary": "Toy problem and SGD bound, then trajectories under Gaussian, Weibull and Burr noises with a red verdict.",
+     "devices": [
+      "toy_example",
+      "small_multiples",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "example",
+     "headline": "Clipped-SGD oscillates less around the same value on the same toy problem.",
+     "summary": "Same three noise panels with Clipped-SGD added against SGD.",
+     "devices": [
+      "toy_example",
+      "small_multiples",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 25,
+     "role": "gap",
+     "headline": "Existing high-probability analyses for composite and distributed problems are limited.",
+     "summary": "A list of recent high-probability convergence papers overlaid with the verdict that composite and distributed analysis is limited.",
+     "devices": [
+      "text_slide",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "signpost",
+     "headline": "Composite optimization.",
+     "summary": "Section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 27,
+     "page_end": 29,
+     "role": "context",
+     "headline": "Stochastic composite optimization minimizes a smooth convex function plus a simple regularizer with a computable prox.",
+     "summary": "The composite objective with each term highlighted and annotated, then the prox operator.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 32,
+     "role": "context",
+     "headline": "Regularized risk minimization and distributed optimization are instances of the composite problem.",
+     "summary": "Formulas with underbraces for regularized risk and for distributed consensus, noting the work treats the distributed form explicitly.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 34,
+     "role": "context",
+     "headline": "The standard method is Prox-SGD, an SGD step followed by a proximal step.",
+     "summary": "Prox-SGD update built up with the prox operator highlighted.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 35,
+     "role": "signpost",
+     "headline": "Failure of the naive approach.",
+     "summary": "Section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 36,
+     "page_end": 36,
+     "role": "gap",
+     "headline": "Proximal Clipped-SGD has an issue related to the choice of clipping level.",
+     "summary": "Update rule of proximal Clipped-SGD with the clipping operator boxed and a red line stating the issue.",
+     "devices": [
+      "boxed_formula",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 40,
+     "role": "gap",
+     "headline": "With clipping, the solution is no longer a fixed point, and stochastic problems need decreasing clipping levels.",
+     "summary": "Prox-GD and Prox-clipped-GD side by side in the deterministic case with check and cross bullets, ending with a red verdict.",
+     "devices": [
+      "side_by_side",
+      "progressive_build",
+      "keyword_color",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 41,
+     "page_end": 43,
+     "role": "method",
+     "headline": "Clipping the difference to the gradient at the solution restores the fixed point but is not implementable.",
+     "summary": "Prox-Clipped-SGD-star update with the clipped difference highlighted and check/cross bullets, the unknown gradient at the optimum marked red.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 44,
+     "page_end": 44,
+     "role": "signpost",
+     "headline": "Learnable shifts.",
+     "summary": "Section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 45,
+     "page_end": 47,
+     "role": "method",
+     "headline": "A learnable shift updated by clipped steps approximates the gradient at the solution and makes the method implementable.",
+     "summary": "Proximal Clipped-SGD with shift built up with the shift labelled, its update rule and the intuition as one Clipped-SGD step on a simple problem.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 48,
+     "page_end": 49,
+     "role": "theory",
+     "headline": "In the convex case the method converges with high probability with logarithmic dependence on the confidence level, matching unconstrained Clipped-SGD.",
+     "summary": "Assumptions and the convergence-rate bound, then check-marked properties.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 50,
+     "page_end": 50,
+     "role": "theory",
+     "headline": "In the strongly convex case the rate is linear-plus-sublinear with logarithmic confidence dependence.",
+     "summary": "Strongly convex assumptions and bound with the same check-marked properties.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 51,
+     "page_end": 51,
+     "role": "extension",
+     "headline": "The paper also gives accelerated rates, linear speedup for distributed composite problems and variational inequality results.",
+     "summary": "Bullet list of further results not covered in the talk.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 52,
+     "page_end": 52,
+     "role": "recap",
+     "headline": "Clip gradient differences for better high-probability convergence in composite and distributed problems.",
+     "summary": "Boxed main takeaway with poster pointer and paper and website QR codes.",
+     "devices": [
+      "takeaway_line",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 53,
+     "page_end": 53,
+     "role": "non_content",
+     "headline": "ICML bumper.",
+     "summary": "Venue bumper frame during Q&A.",
+     "devices": []
+    },
+    {
+     "page_start": 54,
+     "page_end": 54,
+     "role": "backup",
+     "headline": "The toy example is revisited to answer a question on distribution sensitivity.",
+     "summary": "The SGD toy-example slide shown again during Q&A.",
+     "devices": []
+    },
+    {
+     "page_start": 55,
+     "page_end": 55,
+     "role": "non_content",
+     "headline": "ICML bumper.",
+     "summary": "Venue bumper frame during Q&A.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

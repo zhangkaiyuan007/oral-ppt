@@ -1,0 +1,1297 @@
+{
+ "decks": [
+  {
+   "talk_id": "icml2023-oral-25439",
+   "contribution": "theory",
+   "archetype": "question_driven",
+   "hook": "Warm-start RL successes such as AlphaZero and ChatGPT, followed by a curve where online fine-tuning collapses after offline pre-training.",
+   "takeaway": "Online actor-critic can wash out an imperfect warm-start policy only if the per-iteration approximation bias is kept near zero; otherwise errors accumulate and the gap does not close.",
+   "topics": [
+    "reinforcement learning",
+    "actor-critic",
+    "offline-to-online rl",
+    "approximation error",
+    "convergence analysis"
+   ],
+   "n_slides": 14,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk analyses how approximation error shapes warm-start actor-critic performance.",
+     "summary": "Title slide with authors, affiliations and a poster QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Warm-start from offline training does not always help: performance can drop sharply once online learning starts.",
+     "summary": "Shows AlphaZero and ChatGPT as warm-start successes, then adds a plot where online fine-tuning collapses after offline pre-training.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "question",
+     "headline": "The work asks whether and when online learning is accelerated by a warm-start policy from offline RL.",
+     "summary": "States Q1 (whether) and Q2 (when) as the focus, with Q3 (how) left as ongoing work.",
+     "devices": [
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 8,
+     "role": "gap",
+     "headline": "Actor and critic approximation errors are tightly coupled, which makes analysing actor-critic hard.",
+     "summary": "Introduces the actor-critic loop and its two approximation errors, then illustrates one iteration where critic error feeds the actor update.",
+     "devices": [
+      "progressive_build",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 10,
+     "role": "gap",
+     "headline": "Approximation errors propagate and accumulate across iterations and can degrade learning dramatically.",
+     "summary": "A diagram of iterates shows red critic and blue actor errors compounding from iteration to iteration.",
+     "devices": [
+      "progressive_build",
+      "semantic_color",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "method",
+     "headline": "Critic error arises from linear function approximation of an m-step lookahead fitted with non-i.i.d. samples.",
+     "summary": "Equations of the critic update with a callout marking the sample-based approximation.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 14,
+     "role": "method",
+     "headline": "Actor error comes from approximating the greedy policy with a finite number of policy-gradient steps.",
+     "summary": "Adds the actor update under the dimmed critic equations, with a callout on the gradient steps.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 17,
+     "role": "method",
+     "headline": "Actor-critic can be rewritten as Newton's method with a perturbation term that captures both approximation errors.",
+     "summary": "Policy iteration is written in Newton form, then actor-critic with function approximation is cast as Newton's method plus an upper-bounded perturbation.",
+     "devices": [
+      "equation_annotation",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "theory",
+     "headline": "With unbiased errors, online learning improves a near-optimal warm-start policy in only a few adaptation steps.",
+     "summary": "Upper bound on the expected sub-optimality gap in the unbiased case.",
+     "devices": [
+      "question_slide",
+      "boxed_formula",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 21,
+     "role": "theory",
+     "headline": "With bounded bias, the warm-start imperfection is washed out by online learning when the bias is kept close to zero.",
+     "summary": "Upper bound with a warm-start term and a bias term, annotated to reveal the wash-out phenomenon.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "theory",
+     "headline": "A lower bound shows that non-zero bias leads to error accumulation that prevents the gap from converging.",
+     "summary": "Lower bound on the sub-optimality gap conditioned on the filtration, answering the 'whether' question.",
+     "devices": [
+      "question_slide",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 27,
+     "role": "recap",
+     "headline": "Reducing bias during online learning is the key; error accumulation is harmful, and how warm-start speeds learning remains open.",
+     "summary": "Summary built up per question (when/how, whether) with the error-propagation diagram returning, ending with open questions on rate and sample complexity.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif",
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2023-oral-25440",
+   "contribution": "theory",
+   "archetype": "example_driven",
+   "hook": "Contrasts the standard batch model of differential privacy with the continual release model on a streaming example.",
+   "takeaway": "Some fundamental problems such as SumSelect and MaxSum need polynomially more error under continual release than in the batch model, and simple algorithms match these lower bounds.",
+   "topics": [
+    "differential privacy",
+    "continual observation",
+    "lower bounds",
+    "streaming algorithms",
+    "learning theory"
+   ],
+   "n_slides": 9,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk studies the accuracy price of differential privacy under continual observation.",
+     "summary": "Title slide with author photos and university logo.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "In the continual release model the algorithm must output an accurate private estimate at every time step, unlike the one-shot batch model.",
+     "summary": "Batch model diagram, then the continual release model diagram beside it.",
+     "devices": [
+      "side_by_side",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 8,
+     "role": "contributions",
+     "headline": "The paper gives the first strong, tight lower bounds for continual release, via a new sequential embedding technique, plus a model with adaptive inputs.",
+     "summary": "A contribution list revealed bullet by bullet, with a callout on the T^{1/3} versus polylog gap.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 12,
+     "role": "context",
+     "headline": "Privacy is defined over neighbouring datasets on all outputs, and accuracy as the maximum error over all time steps.",
+     "summary": "The continual release diagram is annotated step by step with the changed input, the privacy definition and the accuracy definition.",
+     "devices": [
+      "progressive_build",
+      "annotated_image",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 20,
+     "role": "example",
+     "headline": "Summation costs constant error in the batch model but needs a binary-tree mechanism to reach polylog error under continual release.",
+     "summary": "A bit stream is summed once in the batch model and at every step in continual release, with known error bounds collected in a side panel, then extended to d-dimensional vectors.",
+     "devices": [
+      "running_example",
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 28,
+     "role": "theory",
+     "headline": "SumSelect requires error polynomial in min(T^{1/3}, sqrt d) under continual release, so the natural approaches cannot be improved by polylog factors.",
+     "summary": "The running example becomes SumSelect; two natural approaches with their errors are added, then 'Can we do better? No!' and the lower-bound theorem.",
+     "devices": [
+      "running_example",
+      "progressive_build",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 35,
+     "role": "recap",
+     "headline": "Tight lower and upper bounds separate continual release from batch for MaxSum and SumSelect, and the upper bounds hold even with adaptive inputs.",
+     "summary": "A results table of batch and continual release bounds is highlighted cell by cell, then notes on adaptive inputs and pure DP are added; the thank-you slide sits over the dimmed table.",
+     "devices": [
+      "progressive_build",
+      "table_highlight",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 36,
+     "role": "non_content",
+     "headline": "ICML bumper.",
+     "summary": "Venue logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2023-oral-25441",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Climate change and extreme weather events, followed by the computational cost of climate simulation.",
+   "takeaway": "Making Fourier neural operators respect the sphere's rotational symmetry through spherical harmonic transforms removes rollout artifacts and gives stable, year-long, cheap weather rollouts.",
+   "topics": [
+    "neural operators",
+    "weather prediction",
+    "spherical harmonics",
+    "equivariance",
+    "scientific machine learning"
+   ],
+   "n_slides": 18,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Spherical Fourier Neural Operators learn stable dynamics on the sphere.",
+     "summary": "NVIDIA-branded title slide.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "hook",
+     "headline": "Extreme weather from climate change makes better weather and climate prediction vital.",
+     "summary": "Photos of extreme weather and a temperature record chart.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Realistic climate simulation is too costly for current supercomputers at the needed resolution.",
+     "summary": "Chart of grid spacing against year and required compute.",
+     "devices": [
+      "assertion_title",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 7,
+     "role": "context",
+     "headline": "ML weather models promise large speedups, and Fourier neural operators learn discretization-invariant maps via global convolutions.",
+     "summary": "Lists the benefits of ML-based weather prediction, sets up the autoregressive dynamical system and introduces FNOs with a video and the convolution theorem.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "gap",
+     "headline": "Autoregressive FNO rollouts accumulate errors and blow up because the map does not respect the sphere's symmetries.",
+     "summary": "Video clip of a rollout developing artifacts.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "insight",
+     "headline": "The learned map should be equivariant to rotations on the sphere; symmetries are the key inductive bias.",
+     "summary": "Explains equivariance of the autoregressive map under rotations, ending with 'symmetries are the key'.",
+     "devices": [
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "Convolution on the sphere is defined through rotations from SO(3), generalizing the usual convolution theorem.",
+     "summary": "Group-action definition of spherical convolution.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "method",
+     "headline": "SFNO implements spherical convolution with the spherical harmonic transform inside an FNO-style encoder-processor-decoder.",
+     "summary": "Spherical harmonic transform formula and the SFNO block and architecture diagram.",
+     "devices": []
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "extension",
+     "headline": "The authors released torch-harmonics, an open-source library for differentiable spherical harmonic transforms.",
+     "summary": "Video clip while the speaker introduces the library and notes the artifacts disappear.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "qualitative",
+     "headline": "SFNO rollouts stay clean at the poles where AFNO develops artifacts.",
+     "summary": "AFNO and SFNO rollouts shown side by side over the polar region.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "results",
+     "headline": "SFNO matches the accuracy of the IFS gold standard on ERA5.",
+     "summary": "Sample fields and ACC curves of SFNO against IFS across channels.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 16,
+     "role": "demo",
+     "headline": "A year-long SFNO rollout stays stable and runs in minutes on a single GPU.",
+     "summary": "Video and still of a long rollout with the caption that predictions stay stable past the weather predictability horizon.",
+     "devices": [
+      "fullscreen_video",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "closing",
+     "headline": "Thanks to collaborators in the NVIDIA Earth-2 initiative.",
+     "summary": "Grid of collaborator photos.",
+     "devices": []
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "non_content",
+     "headline": "NVIDIA end bumper.",
+     "summary": "Logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2023-oral-25442",
+   "contribution": "theory",
+   "archetype": "paper_order",
+   "hook": "Background on federated learning applications and the standard server-client setup.",
+   "takeaway": "Error feedback with biased compression in federated learning matches full-precision convergence rates, and partial participation adds a slow-down factor from delayed error compensation.",
+   "topics": [
+    "federated learning",
+    "communication compression",
+    "error feedback",
+    "non-convex optimization",
+    "convergence analysis"
+   ],
+   "n_slides": 12,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk analyses error feedback in federated non-convex optimization with biased compression.",
+     "summary": "Text-only title slide.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Federated learning trains models locally on clients and aggregates updates at a central server.",
+     "summary": "Background bullets and a server-client diagram.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Communication cost, data heterogeneity and partial participation are the key challenges in FL.",
+     "summary": "Numbered list of three challenges.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Communication is reduced by local steps or compression, and biased compressors require error feedback.",
+     "summary": "Bullets on local steps, unbiased and biased compressors.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "contributions",
+     "headline": "The paper analyses Fed-EF with local steps, heterogeneity and compression, proposes Fed-EF-AMS, and covers partial participation.",
+     "summary": "Contribution bullets prefaced by the gap that EF was not studied in practical FL.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "method",
+     "headline": "Fed-EF runs SGD or AMSGrad updates at the server on error-compensated compressed client updates.",
+     "summary": "Text beside the pasted algorithm box with highlighted lines.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "theory",
+     "headline": "Fed-EF matches full-precision rates under full participation, while partial participation adds a slow-down factor from delayed error compensation.",
+     "summary": "Convergence rates for biased compression without EF, with EF, and under partial participation, with red annotations.",
+     "devices": [
+      "equation_annotation",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "results",
+     "headline": "Fed-EF's communication complexity compares favourably while covering local steps, heterogeneity, partial participation and adaptive optimizers.",
+     "summary": "Pasted table comparing theoretical communication complexity with prior methods.",
+     "devices": [
+      "paper_table_paste",
+      "field_map"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "results",
+     "headline": "Fed-EF matches full-precision training with 30-100x less communication.",
+     "summary": "Grid of test accuracy curves against communicated bits for several participation rates.",
+     "devices": [
+      "small_multiples",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "results",
+     "headline": "Fed-EF shows linear speedup in clients and a faster speedup in active clients, validating the extra factor.",
+     "summary": "Loss curves for varying numbers of clients under full and partial participation.",
+     "devices": [
+      "paper_figure_paste",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "non_content",
+     "headline": "List of the authors' prior works on distributed and federated optimization.",
+     "summary": "Bibliography page.",
+     "devices": []
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "closing",
+     "headline": "Thank you.",
+     "summary": "Thank-you slide.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2023-oral-25443",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "A cartoon population coloured by treatment effect, sampled as a randomized controlled trial would.",
+   "takeaway": "When the downstream task is known, designing the experiment as a k-armed bandit solved with Thompson sampling reaches RCT-level task performance with about ten times fewer samples.",
+   "topics": [
+    "experimental design",
+    "treatment effect estimation",
+    "causal inference",
+    "bandits",
+    "thompson sampling"
+   ],
+   "n_slides": 7,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents task-specific experimental design for treatment effect estimation.",
+     "summary": "Title slide with authors and company branding.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 5,
+     "role": "insight",
+     "headline": "If the downstream task is known, the optimal sample is concentrated where it matters, such as the boundary between positive and negative uplift, not spread like an RCT.",
+     "summary": "A cartoon population over feature space gets the RCT sampling density, then the question about the decision boundary, then a bimodal task-specific sampling curve.",
+     "devices": [
+      "progressive_build",
+      "toy_example",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 8,
+     "role": "overview",
+     "headline": "Population is encoded by a VAE, gridded in latent space, sampled adaptively, and judged by downstream task performance.",
+     "summary": "A pipeline schematic annotated step by step, ending with the pointer to the k-armed bandit analogy.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 12,
+     "role": "method",
+     "headline": "Selecting each sample is a bandit arm pull whose expected task reward can be computed analytically and optimized with Thompson sampling.",
+     "summary": "Rows for problem setup, bandit analogue, analytic control and Thompson sampling are revealed in turn under a small copy of the pipeline.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 17,
+     "role": "results",
+     "headline": "The method reaches the metric of RCT and active-learning baselines with about an order of magnitude fewer samples.",
+     "summary": "Three dataset plots of metric against sample size are annotated click by click with axis readings and then the conclusion.",
+     "devices": [
+      "progressive_build",
+      "chart_annotation",
+      "chart_then_claim"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "ablation",
+     "headline": "Results are robust to latent dimension, grid resolution and prior choice, with an informed prior giving a small gain.",
+     "summary": "Three panels sweeping the method's hyperparameters against RCT, with a side annotation.",
+     "devices": [
+      "small_multiples",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "closing",
+     "headline": "Come and speak to the authors at the poster.",
+     "summary": "Coloured closing slide with a poster invitation.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2023-oral-25444",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Asks whether there is headroom for scaling vision transformers, using PaLI's finding that scaling the vision part pays off.",
+   "takeaway": "With QK normalization and efficiency changes ViT can be scaled stably to 22B parameters, improving many evaluations including shape bias, frozen features, distillation and fairness.",
+   "topics": [
+    "vision transformers",
+    "scaling",
+    "training stability",
+    "representation learning",
+    "large-scale training"
+   ],
+   "n_slides": 16,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "ViT-22B scales vision transformers to 22 billion parameters.",
+     "summary": "Title slide.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "motivating_evidence",
+     "headline": "In PaLI, adding 2B vision parameters gave about as much as adding 12B text parameters, so vision scaling has headroom.",
+     "summary": "Pie charts of vision and text parameter shares with the gains of each scaling step.",
+     "devices": [
+      "big_number"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "motivating_evidence",
+     "headline": "Training diverges past about 8B parameters because attention logits grow without control.",
+     "summary": "Loss, gradient norm, logit max and attention max curves from the unstable run.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "method",
+     "headline": "Applying LayerNorm to queries and keys prevents the divergence.",
+     "summary": "QK-norm formula with the same curves now comparing norm and no norm.",
+     "devices": [
+      "before_after",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "ablation",
+     "headline": "QK normalization also helps smaller models slightly, partly by enabling higher learning rates.",
+     "summary": "Accuracy against model size with and without the normalization.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "method",
+     "headline": "Parallel attention and MLP layers and removing biases make training faster without hurting quality.",
+     "summary": "Bullets beside a PaLM-style parallel layer diagram.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "A custom asynchronous parallelism implementation reaches 54.9% model FLOPs utilization.",
+     "summary": "Bullets with MFU numbers against PaLM and ViT-e beside a sharding diagram.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "results",
+     "headline": "ViT-22B was evaluated across a broad range of tasks.",
+     "summary": "Grid of evaluation areas with one-line outcomes.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "analysis",
+     "headline": "ViT-22B is 87% shape-biased, far closer to humans than other vision models.",
+     "summary": "Shape-bias chart across models and humans with texture-shape cue examples.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "results",
+     "headline": "Frozen ViT-22B features approach full fine-tuning at a lower training cost.",
+     "summary": "Bullets beside a pasted linear-probe table.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "results",
+     "headline": "Distilling ViT-22B gives state-of-the-art ViT-B and ViT-L for their size.",
+     "summary": "Table of ImageNet accuracy with distilled models in bold.",
+     "devices": [
+      "assertion_title",
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "results",
+     "headline": "All subgroups benefit from scale and subgroup disparity shrinks.",
+     "summary": "Fairness bullets beside accuracy plots by subgroup and model size.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "results",
+     "headline": "ViT-22B is already used by others in PaLM-E and PaLI-X.",
+     "summary": "First pages of the PaLM-E and PaLI-X papers.",
+     "devices": []
+    },
+    {
+     "page_start": 15,
+     "page_end": 16,
+     "role": "closing",
+     "headline": "A blog post summarizes the work, and thanks to the many co-authors.",
+     "summary": "Screenshot of the blog post, then a thank-you slide with the author list.",
+     "devices": []
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "non_content",
+     "headline": "ICML bumper.",
+     "summary": "Venue logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2023-oral-25445",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Abundant data with costly labels motivates semi-supervised learning.",
+   "takeaway": "When labels are missing not at random, SSL must estimate the missing-data mechanism and reweight with inverse probabilities to stay unbiased.",
+   "topics": [
+    "semi-supervised learning",
+    "missing data",
+    "missing not at random",
+    "inverse probability weighting",
+    "identifiability"
+   ],
+   "n_slides": 7,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk asks whether labels are informative in semi-supervised learning.",
+     "summary": "Title slide with authors and institution logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "SSL uses a few labeled and many unlabeled i.i.d. samples.",
+     "summary": "Context and mathematical framework of semi-supervised learning.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "SSL usually assumes labels are missing completely at random, but in practice missingness often depends on the class.",
+     "summary": "Recasts SSL as a missing-data problem and states that the classical independence assumption fails when some classes are labeled more often.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "context",
+     "headline": "The work assumes identical label sets and self-masked MNAR labels, so the missing-data mechanism must be modelled.",
+     "summary": "Assumptions A1 and A2 with a causal graph and a dermaMNIST label-count chart, ending with the main issue in red.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "contributions",
+     "headline": "The paper estimates the mechanism, proves identifiability, debiases SSL estimators and tests for MNAR labels.",
+     "summary": "Proposal bullets with a framed identifiability proposition.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "method",
+     "headline": "Inverse-probability weighting of labeled data, combined with an unlabeled-data term, gives an unbiased SSL risk under MNAR labels.",
+     "summary": "Complete-case IPW estimator, then the SSL estimator incorporating unlabeled data.",
+     "devices": [
+      "keyword_color",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "The missing-data mechanism is estimated by method of moments or maximum likelihood.",
+     "summary": "Formulas for the two estimators, with the speaker closing the talk on this slide.",
+     "devices": [
+      "equation_annotation"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2023-oral-25446",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "A meme contrasting the old graphical-model recipe with the new fit-a-diffusion-model recipe, asking whether every density can now be fitted.",
+   "takeaway": "Encoding a problem's graphical-model structure as attention masks in a diffusion transformer lets it solve structured inference problems like Sudoku and matrix factorization and scale to large ones.",
+   "topics": [
+    "diffusion models",
+    "graphical models",
+    "probabilistic inference",
+    "transformers",
+    "structured prediction"
+   ],
+   "n_slides": 15,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents graphically structured diffusion models.",
+     "summary": "Title slide.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Fitting a generic diffusion or autoregressive model to data cannot fit every density.",
+     "summary": "Old and new ML recipes side by side, with a final click answering 'no' to whether it can fit any density.",
+     "devices": [
+      "side_by_side",
+      "metaphor_figure",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "Inpainting works for video, but structured problems like Sudoku are hard for generic models.",
+     "summary": "Video inpainting clips next to a partly filled Sudoku.",
+     "devices": [
+      "side_by_side",
+      "video_grid"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "overview",
+     "headline": "The graphical model's adjacency matrix becomes the attention mask of a diffusion transformer, optionally with permutation invariances.",
+     "summary": "A single pipeline diagram from graphical model to extracted mask to diffusion architecture.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 10,
+     "role": "example",
+     "headline": "For Sudoku, factors for row, column and block constraints give an attention mask, and denoising resolves the constraints.",
+     "summary": "Sudoku factor graph and mask, then a video of the denoising process filling digits.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 13,
+     "role": "qualitative",
+     "headline": "For binary-continuous matrix factorization the inferred factors reconstruct the observed matrix.",
+     "summary": "Graphical model, attention mask and sample reconstructions, with a video of the diffusion process.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "results",
+     "headline": "GSDM keeps the best error as matrix size and rank grow, ahead of many baselines.",
+     "summary": "RMSE curves against n, m and k for GSDM and baselines.",
+     "devices": [
+      "assertion_title",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "extension",
+     "headline": "The approach scales to weight inference in a convolutional neural network.",
+     "summary": "CNN graphical model next to its very sparse attention mask.",
+     "devices": [
+      "zoom_inset"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "extension",
+     "headline": "The paper also covers sorting, expressivity proofs, complexity analysis and compilation from probabilistic programs.",
+     "summary": "Bullet list of additional paper content with a code link.",
+     "devices": [
+      "text_slide",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "closing",
+     "headline": "The poster session and contact email.",
+     "summary": "Contact slide.",
+     "devices": []
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "non_content",
+     "headline": "ICML bumper.",
+     "summary": "Venue logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2023-oral-25448",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Learning is imperative for robot control in complex, dynamic environments.",
+   "takeaway": "Learning a factorized dynamics model that enables SDRE feedback is far more data-efficient for control than learning the dynamics alone or with controllers and certificates.",
+   "topics": [
+    "learning for control",
+    "system identification",
+    "robotics",
+    "lqr",
+    "dynamical systems"
+   ],
+   "n_slides": 12,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents learning control-oriented dynamical structure from data.",
+     "summary": "Title slide with author photos and institution logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Learning is imperative for robot control in complex, dynamic environments.",
+     "summary": "Photos of a car, a robot arm and a drone in wind.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "context",
+     "headline": "The structure of the dynamics often informs stabilizing controller design, as in feedback linearization and LQR.",
+     "summary": "Double-integrator dynamics with feedback, then linear dynamics with the Riccati equation.",
+     "devices": [
+      "assertion_title",
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "context",
+     "headline": "Nonlinear systems admit a linear-like factorization that supports state-dependent Riccati feedback.",
+     "summary": "Derivation of the factorization via the fundamental theorem of calculus, then the SDRE controller.",
+     "devices": [
+      "assertion_title",
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "context",
+     "headline": "A similar factorization exists for the error dynamics of any control-affine system.",
+     "summary": "Factorization of tracking error dynamics with a trajectory sketch.",
+     "devices": [
+      "assertion_title",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "context",
+     "headline": "Closed-loop stability can be guaranteed with a control-theoretic certificate such as a contraction metric.",
+     "summary": "Variational dynamics, feedback and contraction metric, then the stability certificate inequality.",
+     "devices": [
+      "assertion_title",
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "context",
+     "headline": "SDRE feedback is a locally optimal heuristic that depends on factorized structure.",
+     "summary": "SDRE cost and feedback law with a trajectory sketch.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 13,
+     "role": "gap",
+     "headline": "Prior work learns dynamics, controller and certificate jointly, hoping an auxiliary loss promotes stability.",
+     "summary": "Regression loss, then the certificate auxiliary loss, then the list of learned functions.",
+     "devices": [
+      "assertion_title",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 16,
+     "role": "method",
+     "headline": "The method instead learns only the dynamics and its factorization so that SDRE feedback can be used.",
+     "summary": "Regression loss with a factorization term, an auxiliary consistency loss, then the learned functions.",
+     "devices": [
+      "assertion_title",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 21,
+     "role": "results",
+     "headline": "SDRE model structure learned offline gives near-oracle tracking with little data, unlike naive LQR and certificate methods.",
+     "summary": "Planar quadrotor tracking plots across data sizes are filled in method by method: oracle, LQR, certificate-based, then ours.",
+     "devices": [
+      "assertion_title",
+      "progressive_build",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "results",
+     "headline": "Over 100 test trajectories on two systems the method stays close to or beats the oracle as data grows.",
+     "summary": "RMS tracking error curves against data size for a spacecraft and a planar quadrotor.",
+     "devices": [
+      "assertion_title",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "recap",
+     "headline": "Enforcing factorized structure enables SDRE control and is more sample-efficient than naive and certificate-based models.",
+     "summary": "Summary bullets beside the results plots with a GitHub link.",
+     "devices": [
+      "qr_link",
+      "keyword_color"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2023-oral-25449",
+   "contribution": "theory",
+   "archetype": "theory_first",
+   "hook": "Defines the single-neuron learning problem and adversarial label noise.",
+   "takeaway": "Gradient descent on a convex surrogate loss robustly learns a single neuron to O(opt)+eps error under much weaker distributional assumptions, because the surrogate is sharp outside a small optimal ball.",
+   "topics": [
+    "learning theory",
+    "single neuron",
+    "agnostic learning",
+    "non-convex optimization",
+    "sharpness"
+   ],
+   "n_slides": 12,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk shows how to robustly learn a single neuron via sharpness.",
+     "summary": "Title slide with authors and university logo.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 5,
+     "role": "context",
+     "headline": "The task is to find w minimizing the square loss of sigma(w·x) when labels carry arbitrary noise.",
+     "summary": "Single neuron, realizable setting, goal and adversarial noise are revealed bullet by bullet.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 9,
+     "role": "gap",
+     "headline": "Learning a single neuron with noise to opt+eps is hard even with Gaussian covariates, so the work targets approximate learning under structured distributions.",
+     "summary": "Hardness results for distribution-free and Gaussian settings are added under the title, ending with the aim of this work.",
+     "devices": [
+      "progressive_build",
+      "assertion_title",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "context",
+     "headline": "The goal becomes finding w with error C·opt + eps for an absolute constant C.",
+     "summary": "The problem-definition slide returns with the relaxed goal.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 13,
+     "role": "gap",
+     "headline": "Prior efficient algorithms rely on anti-concentration assumptions that rule out discrete and lower-dimensional data.",
+     "summary": "Previous work list, then distributional assumptions in prior work with red notes on what they exclude.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 16,
+     "role": "method",
+     "headline": "A margin-like assumption plus concentration subsumes all previous distributional assumptions.",
+     "summary": "The authors' assumptions are added one by one, ending with the red claim that they subsume prior ones.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 21,
+     "role": "method",
+     "headline": "The square loss is non-convex, so a convex surrogate is optimized instead, whose minimizer may not minimize the square loss.",
+     "summary": "Square loss and convex surrogate are built up as two columns with their properties.",
+     "devices": [
+      "progressive_build",
+      "parallel_columns",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 23,
+     "role": "theory",
+     "headline": "Gradient descent on the empirical surrogate with about d·f(1/eps) samples reaches O(opt)+eps square loss in O(log 1/eps) iterations.",
+     "summary": "Framed main theorem, then sample complexity for exponential and heavy-tailed concentration.",
+     "devices": [
+      "boxed_formula",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 28,
+     "role": "theory",
+     "headline": "The surrogate is sharp whenever w is far from w*, so gradient descent shrinks the distance fast until it reaches an optimal ball.",
+     "summary": "Sharpness definition and fast rate, then a proposition that sharpness holds outside a ball, with callouts on both regimes.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 33,
+     "role": "method",
+     "headline": "In the surrogate landscape gradients point into the region where sharpness holds, and iterates return there even if they leave it.",
+     "summary": "A gradient-field plot is annotated with the optimal-error and sharpness regions and an example trajectory.",
+     "devices": [
+      "progressive_build",
+      "toy_example",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 35,
+     "role": "recap",
+     "headline": "Guarantees hold for broad activations and distributions with fast rates, and open questions remain on other uses of sharpness.",
+     "summary": "Conclusion bullets with open questions, then the same slide with thank you.",
+     "devices": [
+      "text_slide"
+     ]
+    }
+   ]
+  }
+ ]
+}

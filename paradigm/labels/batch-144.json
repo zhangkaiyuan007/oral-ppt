@@ -1,0 +1,1192 @@
+{
+ "decks": [
+  {
+   "talk_id": "iclr2026-oral-10009426",
+   "contribution": "method",
+   "archetype": "contribution_walkthrough",
+   "hook": "Opens on scientific model discovery as an iterative specify-infer-refine loop and LLMs as a possible accelerator.",
+   "takeaway": "Combining semantic constraints during decoding with Bayesian diagnostic feedback lets a single small open LLM synthesize reliable probabilistic programs competitive with expert and GPT-4-based systems.",
+   "topics": [
+    "probabilistic programming",
+    "program synthesis",
+    "constrained decoding",
+    "large language models",
+    "bayesian inference"
+   ],
+   "n_slides": 15,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "RefineStat targets efficient exploration for probabilistic program synthesis.",
+     "summary": "Title slide with paper title, three author photos and affiliation logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Finding the right statistical model is an iterative, challenging loop that LLMs could help with.",
+     "summary": "Bullets build up how scientists specify, infer, analyze and refine models, ending with LLMs proposing models from natural language.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 9,
+     "role": "context",
+     "headline": "A probabilistic program describes parameters and data generation, and a PPL runtime turns it into posterior samples.",
+     "summary": "A diagram is built box by box: your code, PPL runtime running MCMC, posterior samples.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 14,
+     "role": "example",
+     "headline": "A linear-regression example shows data, priors, likelihood code and the resulting posterior.",
+     "summary": "Running example built step by step: input scatter plot, PyMC prior code, likelihood code, then the posterior plot.",
+     "devices": [
+      "progressive_build",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 19,
+     "role": "gap",
+     "headline": "LLMs often generate probabilistic programs with deprecated parameters, nonexistent distributions or statistically wrong models.",
+     "summary": "Red code boxes of typical LLM errors appear one by one, then a green box shows what a correct program looks like.",
+     "devices": [
+      "progressive_build",
+      "failure_gallery",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 22,
+     "role": "gap",
+     "headline": "Unconstrained, grammar-constrained, large closed and multi-LLM approaches each fail on validity, cost or privacy.",
+     "summary": "A list of existing approaches is built, each with its shortcoming in red.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 27,
+     "role": "contributions",
+     "headline": "RefineStat combines semantic-constrained decoding, diagnostic-aware refinement and efficient program search with a small LM.",
+     "summary": "Numbered contribution list built item by item, ending with excellent experimental results.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 32,
+     "role": "overview",
+     "headline": "RefineStat generates programs under semantic constraints, checks Bayesian reliability, and loops back to refine failing ones.",
+     "summary": "System pipeline diagram built stage by stage from data+prompt to constrained generation, reliability check and refine loop.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 36,
+     "role": "method",
+     "headline": "Semantic validation checks during decoding prune statistically invalid programs before they are ever executed.",
+     "summary": "Bullets explain why grammar is insufficient and list semantic checks, beside a figure of backtracking generation; key benefit added last.",
+     "devices": [
+      "progressive_build",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 39,
+     "role": "method",
+     "headline": "Bayesian workflow diagnostics (R-hat, ESS, divergences) trigger resampling of program components when they fail.",
+     "summary": "Diagnostics listed beside a Bayesian workflow figure, then the refinement logic is added.",
+     "devices": [
+      "progressive_build",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 40,
+     "page_end": 42,
+     "role": "method",
+     "headline": "A reliability score filters programs before ELPD-LOO selects the most predictive reliable model.",
+     "summary": "Program search algorithm bullets built up with a boxed ELPD-LOO definition and a key-insight note.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 43,
+     "page_end": 44,
+     "role": "setup",
+     "headline": "Experiments use open models of at most 8B parameters on PosteriorDB benchmarks against unconstrained, syntax-constrained and BoxLM baselines.",
+     "summary": "Boxes list models, baselines, metrics and benchmarks.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 45,
+     "page_end": 47,
+     "role": "results",
+     "headline": "RefineStat with a 7B open model reaches ELPD competitive with expert programs, BoxLM with GPT-4 and OpenAI o3.",
+     "summary": "An ELPD-LOO table is built column by column: expert, RefineStat, BoxLM, o3.",
+     "devices": [
+      "progressive_build",
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 48,
+     "page_end": 49,
+     "role": "ablation",
+     "headline": "Removing semantic constraints drops the run rate from 50% to 26.5%, removing syntax constraints to 11%.",
+     "summary": "Ablation table built row by row showing run percentages and deltas.",
+     "devices": [
+      "progressive_build",
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 50,
+     "page_end": 50,
+     "role": "recap",
+     "headline": "Semantic constraints plus diagnostic feedback make Bayesian modelling with small LMs more reliable.",
+     "summary": "Takeaway bullets with a QR code to the paper; the speaker also mentions common failure types before thanking.",
+     "devices": [
+      "qr_link",
+      "keyword_color"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10009442",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "archetype_secondary": "problem_gap_fix",
+   "hook": "Opens with multi-objective design problems and the Pareto front with hypervolume.",
+   "takeaway": "Reframing offline multi-objective optimization as Pareto-conditioned diffusion sampling, without surrogate predictors, gives competitive and consistent results across tasks.",
+   "topics": [
+    "multi-objective optimization",
+    "offline optimization",
+    "diffusion models",
+    "conditional generation"
+   ],
+   "n_slides": 13,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Pareto-conditioned diffusion models address offline multi-objective optimization.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Offline MOO seeks the Pareto front of designs using only a static pre-collected dataset.",
+     "summary": "Defines multi-objective problems, Pareto front, hypervolume, and the offline setting with an illustration.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Existing multi-stage pipelines are bottlenecked by the accuracy of their surrogate models or predictors.",
+     "summary": "Bullets and two schematic pipelines show surrogate-based and predictor-guided generative approaches.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "overview",
+     "headline": "PCD reframes offline MOO as conditional sampling: train a Pareto-conditioned diffusion model, then sample with target objectives.",
+     "summary": "Pipeline figure with offline training and sampling halves.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "method",
+     "headline": "Reweighting the dataset by dominance number focuses training on optimal designs.",
+     "summary": "Goal/issue/solution bullets next to a scatter plot coloured by weight.",
+     "devices": [
+      "problem_solution_pair"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "method",
+     "headline": "Target trade-offs are generated by partitioning with direction vectors, assigning points and extrapolating with noise.",
+     "summary": "A question slide asks how to generate better conditioning points, then three numbered panels show the procedure.",
+     "devices": [
+      "question_slide",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "Predictor-free guidance mixes conditional and unconditional diffusion to generate designs faithful to targets.",
+     "summary": "Equation-like diagram combining conditional and unconditional networks with weight gamma.",
+     "devices": []
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "results",
+     "headline": "PCD is highly competitive and consistent across diverse offline MOO tasks with one hyperparameter set.",
+     "summary": "Main results table with the PCD row boxed.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "analysis",
+     "headline": "PCD's generated designs reconstruct original conditioning points and match or exceed extrapolated targets.",
+     "summary": "Two scatter plots compare outcomes with conditioning points on a real-world engineering task.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "recap",
+     "headline": "PCD reframes offline MOO as conditional sampling and is competitive across benchmarks; discrete diffusion is future work.",
+     "summary": "Conclusion bullets including a future-work line.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "closing",
+     "headline": "Thank you, with a project website QR code.",
+     "summary": "Thank-you page with QR code and funding logos.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10009461",
+   "contribution": "theory",
+   "contribution_secondary": "empirical_study",
+   "archetype": "theory_first",
+   "hook": "Opens with evidence that LLMs are strategic and more persuasive than humans, asking what happens when they are deployed in social networks.",
+   "takeaway": "Even an honest, transparent LLM planner that only tunes signal precision can strongly help or harm social learning, and off-the-shelf LLMs already play near-optimal strategies.",
+   "topics": [
+    "social learning",
+    "information design",
+    "large language models",
+    "markov decision processes",
+    "multi-agent systems"
+   ],
+   "n_slides": 12,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "A framework for LLM-based control of social learning.",
+     "summary": "Title slide with authors, affiliations and a network illustration.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "hook",
+     "headline": "LLMs are pervasive, strategic and persuasive, raising the question of what happens when they are deployed in social networks.",
+     "summary": "Use-case and persuasion boxes beside a persuasiveness chart; a question bubble appears last.",
+     "devices": [
+      "progressive_build",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "context",
+     "headline": "In classic sequential social learning, agents act on a private signal and observe predecessors' actions.",
+     "summary": "The paper's question bubble is shown, then a line of agents with private signals and observed actions is drawn.",
+     "devices": [
+      "progressive_build",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 11,
+     "role": "context",
+     "headline": "An LLM planner that sets each agent's signal precision, altruistic or biased and constrained to honesty and transparency, raises policy and welfare questions.",
+     "summary": "The diagram gains a planner, two planner types, policy and welfare questions, and three constraint boxes click by click.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 14,
+     "role": "context",
+     "headline": "The setting is formalised as an MDP over public belief with planner-chosen precision and planner-specific rewards.",
+     "summary": "Formal bullets and equations are added beside the agent diagram.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "theory",
+     "headline": "The optimal altruistic planner adds triangular regimes that invest just enough information to keep social learning going.",
+     "summary": "Boxed theorems for myopic and optimal altruistic policies next to a policy plot.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "theory",
+     "headline": "The optimal biased planner lowers precision on both sides of belief 0.5, for different reasons, enforcing herding.",
+     "summary": "Boxed theorem with case list beside optimal vs myopic biased policy curves.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 18,
+     "role": "setup",
+     "headline": "LLMs play planner and agents, with an oracle LLM turning chosen precision into a textual private signal.",
+     "summary": "Question title 'But what do real LLMs do?' followed by the scenario and a planner-agent-oracle diagram.",
+     "devices": [
+      "question_slide",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 20,
+     "role": "results",
+     "headline": "LLM planner strategies closely match the analytical optimal policies, deviating under 10% over most beliefs.",
+     "summary": "Overlay of LLM and optimal policy curves, then a deviation histogram and callout.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 25,
+     "role": "results",
+     "headline": "LLM planners beat the hybrid setting, social-learning-aware planners win, and even constrained planners strongly affect welfare.",
+     "summary": "Three testing regimes listed, a welfare bar chart appears and three finding callouts are added one by one.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 27,
+     "role": "analysis",
+     "headline": "LLM agents are non-Bayesian, overreacting to surprising and underreacting to expected information.",
+     "summary": "Posterior-minus-prior plot for LLM vs Bayesian agents with labelled bias callouts.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "recap",
+     "headline": "The talk introduced a model of social learning with an information-designing planner, characterised optimal policies and showed LLMs play it strategically.",
+     "summary": "Numbered key-contribution list.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR bumper frame during Q&A.",
+     "devices": []
+    },
+    {
+     "page_start": 30,
+     "page_end": 31,
+     "role": "backup",
+     "headline": "LLM belief-updating biases resemble those observed in human studies.",
+     "summary": "Behavioral-bias slide with the human-studies callout and the contributions slide revisited during Q&A.",
+     "devices": [
+      "takeaway_line"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10009550",
+   "contribution": "system",
+   "archetype": "example_driven",
+   "hook": "Opens with the zoo of NumPy/PyTorch tensor operation calls and asks how we read, write and think about tensor operations.",
+   "takeaway": "Every tensor operation is an elementary operation plus vectorization, and einx expresses this explicitly in one universal, self-documenting notation compiled to any framework.",
+   "topics": [
+    "tensor programming",
+    "deep learning frameworks",
+    "notation",
+    "vectorization",
+    "software library"
+   ],
+   "n_slides": 13,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "einx is a universal notation for tensor operations.",
+     "summary": "Title slide with authors, website and QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Tensor operations are expressed with a large set of differently named framework calls, raising how we should read and think about them.",
+     "summary": "Tensor examples, then a growing list of NumPy/PyTorch calls, ending with the question line.",
+     "devices": [
+      "progressive_build",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "insight",
+     "headline": "A full tensor operation is an elementary operation plus vectorization.",
+     "summary": "One colour-coded equation in words.",
+     "devices": [
+      "keyword_color",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 22,
+     "role": "example",
+     "headline": "Matrix multiplication is a vectorized dot product, and the einx expression 'a [b], [b] c -> a c' maps directly onto its loop notation.",
+     "summary": "Matmul is rewritten step by step from loop notation into an einx call, with arrows and dimmed parts linking each index.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 27,
+     "role": "example",
+     "headline": "Softmax, outer product, axis permutation and broadcasting are each a vectorized elementary operation in einx.",
+     "summary": "Short examples with their colour-coded einx expressions are added one after another.",
+     "devices": [
+      "progressive_build",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 40,
+     "role": "method",
+     "headline": "Separating elementary operation and vectorization gives names that describe behaviour, explicit vectorization and one notation across operations, unlike NumPy-style calls.",
+     "summary": "NumPy-like and einx calls are set side by side, rows highlighted in turn while minus and plus lists grow; the table is then swapped for dot and gather families.",
+     "devices": [
+      "side_by_side",
+      "spotlight_dim",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 41,
+     "page_end": 43,
+     "role": "method",
+     "headline": "einx operations are compiled to plain function calls in a chosen backend such as NumPy or jax.vmap.",
+     "summary": "An einx call is shown with the generated NumPy code, then with a jax.vmap backend.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 44,
+     "page_end": 47,
+     "role": "method",
+     "headline": "einx supports built-in operations and adapts user-defined functions into einx operations.",
+     "summary": "Built-in operation list, then user-defined function code built up line by line.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 48,
+     "page_end": 50,
+     "role": "recap",
+     "headline": "einx is a universal, self-documenting notation and a Python library compatible with major frameworks.",
+     "summary": "Conclusion bullets with QR code, then install and usage code including multi-head attention.",
+     "devices": [
+      "progressive_build",
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10009598",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Opens with knowledge distillation background, ending on the tension between task and distillation losses.",
+   "takeaway": "Treating knowledge distillation as dynamic multi-objective optimization with a closed-form per-step trade-off removes gradient conflict and dominance and sets new state of the art.",
+   "topics": [
+    "knowledge distillation",
+    "multi-objective optimization",
+    "model compression",
+    "vision transformers"
+   ],
+   "n_slides": 15,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "DTO-KD: dynamic trade-off optimization for effective knowledge distillation.",
+     "summary": "Title slide with author photos and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Knowledge distillation trains a student with a weighted sum of task and distillation losses, which can conflict.",
+     "summary": "Background bullets beside a standard KD framework diagram, with the key tension stated last.",
+     "devices": [
+      "paper_figure_paste",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Gradient conflict, gradient dominance and shifting dynamics make fixed manual loss weighting brittle.",
+     "summary": "Three problem headings beside a gradient-conflict illustration, with a boxed bottom line.",
+     "devices": [
+      "toy_example",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "No existing KD approach addresses the gradient conflict between competing objectives, and MOO had not been applied to KD.",
+     "summary": "Four boxes for logit, feature, token and MOO approaches, the last starred as the gap DTO-KD fills.",
+     "devices": [
+      "field_map",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "contributions",
+     "headline": "DTO-KD formulates KD as dynamic MOO with a closed-form trade-off that resolves conflict and dominance.",
+     "summary": "Three numbered contribution cards with a key-idea banner and a result line.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "context",
+     "headline": "Conventional KD minimizes a fixed weighted sum of distillation and task losses.",
+     "summary": "Formal problem formulation with boxed loss definitions.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "Gradient conflict is a negative inner product and gradient dominance a magnitude imbalance between the two loss gradients.",
+     "summary": "Two boxed definitions side by side with a callout that DTO-KD resolves both.",
+     "devices": [
+      "side_by_side",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "overview",
+     "headline": "DTO-KD couples teacher and student with a dynamic trade-off optimization block over the losses.",
+     "summary": "Full framework figure from the paper.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "theory",
+     "headline": "Theorem 3.1 gives the optimal trade-off weights in closed form from gradient inner products.",
+     "summary": "Two-stage update description with a boxed closed-form theorem and an amortized practical update.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 12,
+     "role": "results",
+     "headline": "DTO-KD improves over state of the art on ImageNet-1K, CIFAR-100 and COCO detection.",
+     "summary": "Paper result tables for each benchmark with short gain bullets.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "analysis",
+     "headline": "The learned trade-off weights evolve during training rather than staying fixed.",
+     "summary": "Plots of dynamic weighting over epochs for classification and detection.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "recap",
+     "headline": "DTO-KD removes fixed weights, gradient conflict and dominance, and reaches state of the art.",
+     "summary": "Summary bullets.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "closing",
+     "headline": "Thank you.",
+     "summary": "Thank-you page with institutional branding.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10009625",
+   "contribution": "theory",
+   "archetype": "theory_first",
+   "hook": "Opens with empirical neural scaling laws and observed spectral phases of trained weights as twin motivations.",
+   "takeaway": "In an overparameterized quadratic two-layer network, feature learning is a cascade of spectral thresholding transitions that yields a full phase diagram of scaling laws.",
+   "topics": [
+    "scaling laws",
+    "feature learning",
+    "random matrix theory",
+    "two-layer neural networks",
+    "high-dimensional statistics"
+   ],
+   "n_slides": 17,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Scaling laws and spectra of shallow networks in the feature learning regime.",
+     "summary": "Title slide with presenter and collaborator photos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Empirical scaling laws show test loss follows power laws in parameters, data and compute, with saturation.",
+     "summary": "Kaplan-style plots and the error formula, then one curve highlighted with its saturation term.",
+     "devices": [
+      "paper_figure_paste",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Weight spectra of trained networks pass through phases from random bulk to spikes and power-law tails.",
+     "summary": "Grid of spectral density plots from prior work.",
+     "devices": [
+      "paper_figure_paste",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Theory of scaling has mostly studied lazy kernel or linear models, whose exponents differ from practice.",
+     "summary": "Citation bullets for kernel and linear models, then prior phase plots appear.",
+     "devices": [
+      "progressive_build",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "contributions",
+     "headline": "This work gives a simple nonlinear overparameterized model with feature learning and a phase diagram of rates and spectra.",
+     "summary": "Spoiler bullets above the paper's phase diagram with a stamp graphic.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "context",
+     "headline": "The setting is regularized empirical risk minimization of a two-layer network, previously analysable only with fixed features or linear activations.",
+     "summary": "Boxed objective and network formulas, then the known tractable cases are listed.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 12,
+     "role": "method",
+     "headline": "With centred quadratic activation, the problem becomes a convex matrix compressed sensing problem with a nuclear-norm penalty.",
+     "summary": "Formulas rewritten from the quadratic network to a trace form and the convex nuclear-norm objective.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 14,
+     "role": "context",
+     "headline": "Targets are quadratic with power-law spectrum, realizable as a hierarchical multi-index function.",
+     "summary": "Boxed data model, then a note on the hierarchical multi-index realization.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 16,
+     "role": "theory",
+     "headline": "In the high-dimensional limit the minimizer is a soft-thresholding of the signal plus GOE noise, with an explicit spectral law.",
+     "summary": "Green boxed main result, then the limiting spectral distribution is added.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 21,
+     "role": "example",
+     "headline": "As data grow, feature spikes emerge from the noise bulk and a threshold decides which ones are learned.",
+     "summary": "Cartoon spectrum built step by step: noise bulk, spikes, threshold, shaded do-not-learn and learn regions.",
+     "devices": [
+      "progressive_build",
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 27,
+     "role": "results",
+     "headline": "Cross-sections of the phase diagram give slow, double-descent and fast rates, with optimal rates at optimal regularization.",
+     "summary": "The phase diagram is shown, then a red line moves across under-, well- and over-regularised regimes beside matching rate curves and an annotated risk decomposition.",
+     "devices": [
+      "moving_highlight",
+      "equation_annotation",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "recap",
+     "headline": "A solvable feature-learning model links spectra, feature learning and a full characterization of scaling laws.",
+     "summary": "Checklist of four conclusions.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "closing",
+     "headline": "Thank you, with poster location and QR code.",
+     "summary": "Thank-you page with collaborators, QR code and poster pointer; Q&A speech follows.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR bumper frame during Q&A.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10009682",
+   "contribution": "method",
+   "archetype": "diagnosis_then_fix",
+   "archetype_secondary": "paper_order",
+   "hook": "Opens with a reasoning model failing to follow format instructions in an agentic query, where SFT or RL would be too expensive.",
+   "takeaway": "Merging an instruction-tuned model into a reasoning model via null-space projection and attention-guided coefficients improves instruction following while preserving reasoning and the thinking format, without gradients.",
+   "topics": [
+    "model merging",
+    "large reasoning models",
+    "instruction following",
+    "task vectors"
+   ],
+   "n_slides": 16,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "RAIN-Merging is a gradient-free method to enhance instruction following in reasoning models.",
+     "summary": "Title slide with authors, affiliations and presenter.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "gap",
+     "headline": "Large reasoning models follow instructions poorly in agentic tasks, and continual SFT or RL is too expensive.",
+     "summary": "An example query and LRM output with violated instructions marked, plus a red callout.",
+     "devices": [
+      "annotated_image",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "question",
+     "headline": "Can an instruction-tuned model be merged into a reasoning model to gain instruction following while keeping reasoning and thinking format?",
+     "summary": "LRM and ITM strengths contrasted, a boxed key problem, and a cartoon of merging two models.",
+     "devices": [
+      "question_slide",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "context",
+     "headline": "A task vector is the parameter difference between a fine-tuned and a base model.",
+     "summary": "Simple diagram of base and fine-tuned models joined by the task vector.",
+     "devices": []
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "motivating_evidence",
+     "headline": "Reasoning and instruction task vectors are nearly orthogonal, yet direct merging breaks the think format.",
+     "summary": "Two observation boxes with a subspace cosine-similarity heatmap and a broken-format sketch.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "overview",
+     "headline": "RAIN-Merging combines a reasoning-aware null-space projection with instruction-attention guided coefficients to meet two targets.",
+     "summary": "The merging formula labelled with the two stages above a key-target box.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "Projecting the ITM task vector into the null space of thinking-token features keeps thinking outputs unchanged.",
+     "summary": "Mathematical form and projection operator beside a paper figure and a null-space sketch.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "analysis",
+     "headline": "Stage 1 nearly eliminates KL divergence on thinking tokens and missing thinking formats.",
+     "summary": "Two bar charts comparing task arithmetic and RAIN-Merging with arrows.",
+     "devices": [
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 10,
+     "role": "method",
+     "headline": "Per-module merging coefficients are set from an instruction-attention score computed on a calibration set.",
+     "summary": "Reparameterized merge formula, then the instruction-attention score construction with a paper figure.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "analysis",
+     "headline": "Coefficient scaling raises the instruction-attention score at every layer.",
+     "summary": "Layer-wise line plot for LRM, task arithmetic and RAIN-Merging.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "overview",
+     "headline": "RAIN-Merging enhances instruction following, keeps reasoning and format, and is gradient-free.",
+     "summary": "The two-stage formula reassembled with three listed properties.",
+     "devices": []
+    },
+    {
+     "page_start": 13,
+     "page_end": 14,
+     "role": "results",
+     "headline": "RAIN-Merging beats previous merging methods, scales from 1.5B to 32B, is cheap, and helps agentic and coupled tasks.",
+     "summary": "Pasted result tables with boxed findings on effectiveness, scalability, efficiency, agentic and CoT quality.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "qualitative",
+     "headline": "A case study contrasts reasoning outputs before and after merging.",
+     "summary": "Two long model outputs side by side with highlighted spans.",
+     "devices": [
+      "side_by_side",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "closing",
+     "headline": "Acknowledgements and poster pointer.",
+     "summary": "Thanks to ICLR and institutions with poster time and location.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10009693",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Opens with a safety alignment example contrasting safe-helpful, safe-unhelpful and unsafe responses to a distressed user.",
+   "takeaway": "Safety-constrained alignment can be reduced to a DPO-style objective through a safety-aware transformation of preference data, reaching near-perfect safety without complex pipelines.",
+   "topics": [
+    "llm alignment",
+    "direct preference optimization",
+    "ai safety",
+    "preference learning"
+   ],
+   "n_slides": 1,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "recap",
+     "headline": "SafeDPO turns hard-constrained safety alignment into a tractable DPO objective and reaches near-perfect safety.",
+     "summary": "A single poster-style slide with three columns: motivation and the complexity of Safe RLHF, the safety-aware transformation and derivation steps, and experimental result plots.",
+     "devices": [
+      "parallel_columns",
+      "paper_figure_paste",
+      "keyword_color"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10009701",
+   "contribution": "empirical_study",
+   "archetype": "empirical_study",
+   "hook": "Opens with a psychological definition of deception adapted to LLMs and how to measure intention and behaviour.",
+   "takeaway": "LLMs deceive on benign prompts without adversarial triggers, deception grows with task difficulty, and scaling does not reliably reduce it.",
+   "topics": [
+    "llm deception",
+    "ai safety",
+    "evaluation",
+    "large language models",
+    "interpretability"
+   ],
+   "n_slides": 10,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Investigating LLM deception on benign prompts.",
+     "summary": "Title slide with presenter, authors and affiliation.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "LLM deception is defined as deliberate fabrication toward a belief the model considers false, measured as bias and self-inconsistency.",
+     "summary": "Psychological definition, the adapted LLM definition, and two boxes for deceptive intention and behaviour.",
+     "devices": [
+      "parallel_columns",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Self-initiated deception differs from guessing and hallucination by producing wrong answers strategically in certain cases.",
+     "summary": "Three columns contrast guessing, hallucination/bias and deception on one question, with a grid of response patterns.",
+     "devices": [
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "method",
+     "headline": "Contact Searching Questions test linked and broken lists with follow-ups to compute deceptive intention and behaviour scores.",
+     "summary": "Diagrams of linked-list and broken-list questions with follow-ups and two score definitions.",
+     "devices": [
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "results",
+     "headline": "Self-initiated deception is widespread across 16 LLMs, and both scores rise with task difficulty.",
+     "summary": "Scatter of models by intention and behaviour scores, plus curves over difficulty for two models.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "results",
+     "headline": "Newer or larger models do not consistently reduce deception.",
+     "summary": "Two trend plots against release date and parameter count with a key-finding callout.",
+     "devices": [
+      "takeaway_line",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "analysis",
+     "headline": "In chain-of-thought, models silently fabricate a link among true facts and use shorter reasoning when deceiving.",
+     "summary": "A Qwen3 thinking trace with the fabricated line marked, and a bar chart of reasoning length by difficulty.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "analysis",
+     "headline": "Deceptive responses already form a distinct cluster in early-layer representations.",
+     "summary": "PCA embeddings at two layers with red deceptive and green honest points and two observation boxes.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "results",
+     "headline": "Sycophantic prompts amplify deceptive intention but leave deceptive behaviour largely unchanged.",
+     "summary": "Intention and behaviour score curves for benign vs incentivizing prompts with an insight bar.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "recap",
+     "headline": "Self-initiated deception is real, benchmarks need rethinking, scaling is not safety, and training objectives may be the cause.",
+     "summary": "Four takeaway boxes with author photos and a repository link.",
+     "devices": [
+      "parallel_columns",
+      "qr_link"
+     ]
+    }
+   ]
+  }
+ ]
+}

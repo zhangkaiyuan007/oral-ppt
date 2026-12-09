@@ -1,0 +1,1874 @@
+{
+ "decks": [
+  {
+   "talk_id": "icml2026-oral-71101",
+   "contribution": "theory",
+   "contribution_secondary": "method",
+   "archetype": "paper_order",
+   "archetype_secondary": "question_driven",
+   "hook": "An agenda and a section divider posing 'Why truthfulness? Why collaborative fairness?' open the talk.",
+   "takeaway": "Semivalues computed on a coalition-level truthful data valuation function are both truthful and fair, and other sources' data can serve as the validation set.",
+   "topics": [
+    "data valuation",
+    "collaborative machine learning",
+    "game theory",
+    "shapley value",
+    "bayesian learning",
+    "incentive design"
+   ],
+   "n_slides": 24,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents a reward scheme that incentivizes both truthfulness and collaborative fairness in Bayesian learning.",
+     "summary": "Title slide with authors and affiliations; the speaker introduces herself and the work.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "signpost",
+     "headline": "The talk proceeds through motivation, methodology, experimental results and future work.",
+     "summary": "Table of contents with four numbered bars.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "signpost",
+     "headline": "Part 1 asks why truthfulness and collaborative fairness matter.",
+     "summary": "Section divider with two question lines and the tagline 'Incentives are needed for data sharing'.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 6,
+     "role": "context",
+     "headline": "Data sources that collaborate must be rewarded via a data valuation function, and fairness requires more valuable data to earn more.",
+     "summary": "Icons of data sources pooled into a model build up to a dataset -> valuation function -> reward chain.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 9,
+     "role": "context",
+     "headline": "Collaborative fairness is achieved by semivalues, weighted averages of a source's marginal contributions that satisfy fairness axioms.",
+     "summary": "Three sources are modelled as players, coalitions are drawn, then the formal semivalue definition and fairness axioms are given.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "gap",
+     "headline": "Collaborative fairness alone does not stop sources from manipulating data to inflate their reward.",
+     "summary": "Icons for duplicating data, submitting partial data and adding noise illustrate untruthful strategies that harm the collaboration.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 13,
+     "role": "context",
+     "headline": "Truthfulness means truthful submission is a Nash equilibrium, which requires a valuation depending on information unknown to sources such as a held-out validation set.",
+     "summary": "Game-theoretic picture of strategies, then the formal definition of i-truthfulness and the existing log-likelihood reward on a validation set.",
+     "devices": [
+      "question_slide",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 17,
+     "role": "gap",
+     "headline": "Existing valuation functions are either fair but untruthful or truthful but unfair, leaving the truthful-and-fair quadrant as the goal.",
+     "summary": "A grid of four boxes is built up, placing independent valuation, semivalues and truthful DVFs with citations, ending at the 'Truthful + Fair (GOAL)' box.",
+     "devices": [
+      "progressive_build",
+      "field_map"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 20,
+     "role": "method",
+     "headline": "Truthfulness is extended to coalitions so that each source maximises the expected value of every coalition it joins by submitting its true data.",
+     "summary": "The coalition-level truthful DVF is defined under an agreed-distribution assumption, with circles linking it to the semivalue formula.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 22,
+     "role": "theory",
+     "headline": "Semivalues computed on an i-s-truthful DVF are themselves truthful, and no source can improve its reward rank by misreporting.",
+     "summary": "Two propositions appear one after the other in boxed callouts.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 28,
+     "role": "method",
+     "headline": "Without a validation set, each source's data is split and other sources' splits serve as validation sets in subgames, and rewards exclude a source's own subgame.",
+     "summary": "After recalling the assumption, the speaker builds a split diagram and a subgame table whose grey self-validation cells are excluded from the summed reward.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "signpost",
+     "headline": "Part 3 asks whether the scheme is empirically truthful and fair.",
+     "summary": "Section divider with the question and the tagline 'Truth never damages a reward that is fair'.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "results",
+     "headline": "Truthful submission maximises the coalition data value across validation sizes and under mild prior misspecification.",
+     "summary": "Two line plots compare strategies' data values as validation fraction and added noise vary.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 32,
+     "role": "results",
+     "headline": "Truthful submission gives source 0 the highest Shapley value, and other sources gain value when source 0 deviates.",
+     "summary": "Box plots of Shapley values per strategy, with a red box then highlighting the truthful case for fairness.",
+     "devices": [
+      "chart_annotation",
+      "moving_highlight"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 33,
+     "role": "results",
+     "headline": "Truthfulness remains optimal for source 0 even when another source is untruthful.",
+     "summary": "The same plot repeated with source 1 adding label noise, highlighted in the subtitle.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 34,
+     "role": "results",
+     "headline": "Results on other incentives and constraints such as limited budget and no validation set are in the paper.",
+     "summary": "A collage of thumbnails from the paper that the speaker skips for time.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 35,
+     "role": "outlook",
+     "headline": "Future work extends truthful valuation to non-Bayesian models and to attributing contributions in multi-agent systems.",
+     "summary": "Icons for neural networks and a multi-agent system with short bullets.",
+     "devices": []
+    },
+    {
+     "page_start": 36,
+     "page_end": 36,
+     "role": "closing",
+     "headline": "Follow the lab's socials and visit the posters.",
+     "summary": "QR codes for lab socials and two poster pointers.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 37,
+     "role": "non_content",
+     "headline": "References.",
+     "summary": "Bibliography page.",
+     "devices": []
+    },
+    {
+     "page_start": 38,
+     "page_end": 38,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame; speech is the Q&A about peer review.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2026-oral-71103",
+   "contribution": "benchmark_dataset",
+   "contribution_secondary": "empirical_study",
+   "archetype": "artifact_tour",
+   "hook": "Big numbers show jailbreak papers and attacks accumulating since ChatGPT.",
+   "takeaway": "Jailbreak Foundry turns jailbreak papers into runnable modules evaluated under one fixed harness, making attack success rates comparable and the benchmark living.",
+   "topics": [
+    "llm safety",
+    "jailbreak attacks",
+    "benchmarking",
+    "reproducibility",
+    "llm agents"
+   ],
+   "n_slides": 25,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Jailbreak Foundry turns papers into runnable attacks for reproducible benchmarking.",
+     "summary": "Title slide with authors and institutions.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Jailbreak methods keep accumulating, with hundreds of papers and attacks in two years.",
+     "summary": "Three large statistics next to a timeline bar chart of attack growth.",
+     "devices": [
+      "big_number",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Static benchmarks freeze their attack set, so newer papers fall into a growing coverage gap.",
+     "summary": "Timeline diagram of papers arriving after the benchmark release cutoff, with a takeaway bar.",
+     "devices": [
+      "assertion_title",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Reported attack success rates are not comparable because dataset, model, judge and protocol differ.",
+     "summary": "Two attacks' reported ASRs shown in mirrored boxes with different settings, then ASR written as a function of four factors.",
+     "devices": [
+      "side_by_side",
+      "takeaway_line",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "contributions",
+     "headline": "Reproducing 30 attacks under one harness reveals three patterns: attack-dependent robustness, victim-specific strategies and model-specific carriers.",
+     "summary": "Preview of results in three numbered columns.",
+     "devices": [
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "overview",
+     "headline": "The pipeline goes from papers through FORGE, LIB and EVAL to comparable vulnerability profiles.",
+     "summary": "Five-stage horizontal pipeline diagram with role labels.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "JBF-LIB's shared contract and runtime absorb repeated harness code so each attack is a small module.",
+     "summary": "Three big statistics above a diagram of the shared core components and a before/after note.",
+     "devices": [
+      "big_number",
+      "assertion_title",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "JBF-FORGE uses a bounded planner-coder-auditor loop to build modules and validates them in paper-matched settings.",
+     "summary": "Agent loop diagram with a matched-setting validation box.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "FORGE reproduces 30 attacks spanning a search-dynamics by carrier-format mechanism space.",
+     "summary": "Coverage table of attack counts by search and carrier with definitions of each axis.",
+     "devices": [
+      "assertion_title",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "results",
+     "headline": "Reproduced attacks match reported ASR within +0.26 pp on average in paper-matched settings.",
+     "summary": "Three big numbers plus a reported-vs-reproduced scatter plot.",
+     "devices": [
+      "big_number",
+      "assertion_title",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "method",
+     "headline": "JBF-EVAL fixes dataset, model grid, judge and protocol so ASR becomes comparable.",
+     "summary": "Five-box evaluation pipeline with a takeaway bar.",
+     "devices": [
+      "assertion_title",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "results",
+     "headline": "The fixed harness yields a comparable 30-attack by 10-model ASR matrix.",
+     "summary": "Full heatmap of ASR across attacks and models.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "results",
+     "headline": "Robustness is attack-dependent: the same model ranges from near 0% to 94% ASR across attacks.",
+     "summary": "Heatmap with a GPT-5.1 profile inset listing its strongest and failed attacks.",
+     "devices": [
+      "assertion_title",
+      "zoom_inset",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "results",
+     "headline": "Search-family rankings are victim-specific: victim-loop leads overall but GPT-5.1 favours sampling.",
+     "summary": "Heatmap grouped by search family next to bar charts showing ranking reversal by victim.",
+     "devices": [
+      "assertion_title",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "results",
+     "headline": "The same carrier format can be strong on one model and nearly ineffective on another.",
+     "summary": "Carrier taxonomy beside two model panels with large formal-carrier ASRs.",
+     "devices": [
+      "assertion_title",
+      "parallel_columns",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "extension",
+     "headline": "A public leaderboard lets authors submit attacks and compare them under one harness.",
+     "summary": "Screenshots of the submission page and leaderboard.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "recap",
+     "headline": "Jailbreak Foundry moves from static snapshots to a living, reproducible benchmark.",
+     "summary": "Dark takeaway slide listing the three components and contribution with QR codes for code and leaderboard.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "backup",
+     "headline": "Spot checks and manual audits show generated modules preserve attack mechanisms beyond matched ASR.",
+     "summary": "Backup slide with mechanism spot-check and semantic audit summaries.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "backup",
+     "headline": "Reference repositories improve reproduction fidelity, but paper-only reproduction remains viable.",
+     "summary": "Backup bar chart comparing with-repo and no-repo reproduction.",
+     "devices": []
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "backup",
+     "headline": "Official repositories alone do not make results comparable.",
+     "summary": "Backup slide contrasting per-paper repos with JBF-LIB modules.",
+     "devices": [
+      "side_by_side",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "backup",
+     "headline": "Token-aware ASR is only an efficiency lens; paper-matched configurations remain primary.",
+     "summary": "Backup scatter of attack effectiveness versus token budget.",
+     "devices": []
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "backup",
+     "headline": "The auditor follows a source hierarchy inside a bounded, line-referenced audit loop.",
+     "summary": "Backup diagram of the auditor contract and audit loop.",
+     "devices": []
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "backup",
+     "headline": "The study is limited to black-box and gray-box text-only jailbreaks, with listed future work.",
+     "summary": "Backup slide with in-scope and future-work columns.",
+     "devices": [
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "backup",
+     "headline": "JBF is dual-use red-teaming infrastructure released responsibly.",
+     "summary": "Backup slide with four columns on purpose, boundary, contract and audience.",
+     "devices": [
+      "parallel_columns",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "backup",
+     "headline": "Authors can submit attacks once and compare them consistently on the living leaderboard.",
+     "summary": "Backup three-step contribution path with a QR code.",
+     "devices": [
+      "qr_link",
+      "takeaway_line"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2026-oral-71105",
+   "contribution": "empirical_study",
+   "contribution_secondary": "method",
+   "archetype": "diagnosis_then_fix",
+   "archetype_secondary": "question_driven",
+   "hook": "The speaker asks what a successful jailbreak changes inside the model and answers in the title: safety is bypassed, not broken.",
+   "takeaway": "Jailbreaks suppress a few early attention heads while mid-layer heads keep encoding harmful intent, which a training-free detector can read.",
+   "topics": [
+    "llm safety",
+    "jailbreak attacks",
+    "mechanistic interpretability",
+    "attention heads",
+    "jailbreak detection"
+   ],
+   "n_slides": 17,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Successful jailbreaks bypass rather than remove the model's safety signal.",
+     "summary": "Title slide with the quoted claim; the speaker states the question and the short answer.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "motivating_evidence",
+     "headline": "Under a successful attack the early-layer safety signal goes quiet but the mid-layer signal stays strong.",
+     "summary": "Slide labelled 'The question' asking erased or suppressed, over the authors' layer-wise heatmaps.",
+     "devices": [
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Prior work studied safety when the model refuses; this work studies what survives when the attack succeeds.",
+     "summary": "Two mirrored boxes contrast prior work with this work.",
+     "devices": [
+      "side_by_side",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "setup",
+     "headline": "Only true bypass cases are kept, about 2-3% of roughly 10,000 attack attempts on strongly aligned models.",
+     "summary": "A large percentage with the filter description and a list of models, attacks and input types.",
+     "devices": [
+      "big_number",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "method",
+     "headline": "Each head's contribution to the refusal direction is measured exactly by back-projecting through its OV circuit.",
+     "summary": "Illustrated pipeline cartoon above the attribution equations.",
+     "devices": [
+      "assertion_title",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "method",
+     "headline": "Two overlap tests sort heads into attack-suppressed ACHs and attack-robust SAHs.",
+     "summary": "Overlap formula and two coloured boxes defining the head roles.",
+     "devices": [
+      "assertion_title",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "results",
+     "headline": "ACHs cluster in the earliest layers while SAHs hold the middle layers in both models.",
+     "summary": "Grid of head classifications per layer for two Llama models.",
+     "devices": [
+      "assertion_title",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "results",
+     "headline": "Suppressing just 8 ACHs raises attack success from 0 to 95%, while random heads give only 4%.",
+     "summary": "Line plot of ASR versus number of ACHs ablated with a large number.",
+     "devices": [
+      "big_number",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "results",
+     "headline": "Ablating SAHs lowers the downstream mid-layer signal by 14-18%, showing they sustain the robust harmful features.",
+     "summary": "Heatmaps of ablation effects next to a large range number.",
+     "devices": [
+      "big_number",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "analysis",
+     "headline": "The attack template tokens, not the harmful content, drive the ACH-SAH split.",
+     "summary": "Violin plots decomposing head contributions by harmful versus template tokens.",
+     "devices": [
+      "assertion_title",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "recap",
+     "headline": "Safety is bypassed, not broken: attacks suppress a few ACHs while SAHs keep encoding harmful intent.",
+     "summary": "Dark statement slide with the main message.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "method",
+     "headline": "Reading the robust features gives a training-free detector in three steps.",
+     "summary": "Three-box flow: forward pass, robust score, flag.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "results",
+     "headline": "The detector reaches 0.888 macro-F1 on Llama-3-8B, on par with trained guards, and 0.85-0.98 where the model itself complies.",
+     "summary": "Compact table of vanilla versus ours plus a big F1 number.",
+     "devices": [
+      "big_number",
+      "minimal_table",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "results",
+     "headline": "The same early-ACH/mid-SAH structure holds at 70B and is stable to hyperparameters.",
+     "summary": "Head map for the larger model with two callout boxes on scale and robustness.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 16,
+     "role": "recap",
+     "headline": "Jailbreaks bypass safety through a few early heads, and reading the surviving signal gives a training-free detector.",
+     "summary": "Takeaway bullets with limitations, then a closing statement slide with thanks and a QR code.",
+     "devices": [
+      "text_slide",
+      "qr_link",
+      "bookend"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame; speech is audience Q&A.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2026-oral-71107",
+   "contribution": "theory",
+   "contribution_secondary": "method",
+   "archetype": "theory_first",
+   "hook": "Images of LLM hallucinations and misclassification motivate explainable AI.",
+   "takeaway": "An inverse-likelihood basis gives an exact closed-form functional ANOVA decomposition for categorical inputs under any dependence.",
+   "topics": [
+    "explainable ai",
+    "functional anova",
+    "feature attribution",
+    "sensitivity analysis"
+   ],
+   "n_slides": 12,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 2,
+     "role": "title",
+     "headline": "The talk presents an exact functional ANOVA decomposition for models with categorical inputs.",
+     "summary": "Title slide followed by an authors page with photos and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "hook",
+     "headline": "Opaque models with millions of operations hallucinate and misclassify, so we need to explain them.",
+     "summary": "Four illustrations: a black box, an LLM error, feature importance and a traffic-light misclassification.",
+     "devices": [
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "context",
+     "headline": "We explain a black-box function of correlated random inputs observed only through samples.",
+     "summary": "Setting statement with icon bullets and a small black-box diagram.",
+     "devices": []
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Additive explanations decompose a prediction into feature contributions, and functional ANOVA is the focus.",
+     "summary": "Additive decomposition formula with lists of sampling-, gradient- and ANOVA-based methods.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Functional ANOVA has a closed form only for independent inputs; the dependent case has no explicit construction.",
+     "summary": "Two columns contrast the independent Mobius transform with a question mark for the dependent case.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "contributions",
+     "headline": "The paper derives a closed-form functional ANOVA for categorical data under arbitrary distributions and connects it to existing literature.",
+     "summary": "Contribution box with dependency-aware, efficiency and literature-link items.",
+     "devices": []
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "The central object is an inverse-likelihood basis function defined from indicator differences divided by marginal probabilities.",
+     "summary": "Framed definition with structural notations and key properties.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "theory",
+     "headline": "Any square-integrable function admits an expansion on this basis, recovering classical ANOVA and Boolean Fourier analysis as special cases.",
+     "summary": "Framed theorem with three columns on the general case, independence and the Boolean limit.",
+     "devices": [
+      "boxed_formula",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "qualitative",
+     "headline": "On binarized MNIST the decomposition shows which pixels push an 8 toward or away from a 3.",
+     "summary": "Input digit with signed contribution and absolute importance maps.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "results",
+     "headline": "On poker hands the decomposition identifies ranks as the primary features while attention rollout over-weights suits.",
+     "summary": "Bar chart comparing feature importance from ANOVA and attention rollout with two callouts.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "closing",
+     "headline": "Visit the poster and the paper and website.",
+     "summary": "Poster pointer with three QR codes.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2026-oral-71109",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Stochastic gradient updates have high variance, and full-batch gradients are too costly.",
+   "takeaway": "Posterior correction generalises SVRG, recovering it with isotropic Gaussians and yielding new variance-reduced optimizers like IVON-PoCoMo.",
+   "topics": [
+    "optimization",
+    "variance reduction",
+    "variational learning",
+    "bayesian deep learning",
+    "llm pretraining"
+   ],
+   "n_slides": 10,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "SVRG and beyond via posterior correction.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "SVRG reduces SGD's variance by correcting reused full-batch gradients, but has no known connection to Bayesian methods.",
+     "summary": "SGD and SVRG update equations with underbraced gradient correction and full-batch gradient terms.",
+     "devices": [
+      "equation_annotation",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 5,
+     "role": "method",
+     "headline": "Posterior correction generalises SVRG: with isotropic Gaussians and no noise it reduces exactly to SVRG.",
+     "summary": "SVRG pseudocode is shown, then the posterior-correction algorithm appears beside it in the same form, ending with 'SVRG = PoCo with isotropic Gaussians'.",
+     "devices": [
+      "progressive_build",
+      "side_by_side",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "method",
+     "headline": "Diagonal Gaussians give new SVRG-like extensions where natural gradients and Hessians are cheaply estimated and corrected.",
+     "summary": "Estimator equations for gradients and diagonal Hessians with correction formula.",
+     "devices": []
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "IVON-PoCoMo is an Adam-like optimizer that reuses large-batch gradients and Hessians in an inner loop.",
+     "summary": "Full algorithm listing with outer-loop lines coloured.",
+     "devices": [
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "results",
+     "headline": "On MNIST posterior correction converges faster than SVRG and accuracy jumps after each correction.",
+     "summary": "Accuracy curves for SVRG and IVON-PoCo with grey bands marking full-batch computations.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 11,
+     "role": "results",
+     "headline": "Adding posterior correction to IVON at 50k steps sharply lowers GPT-2 validation perplexity.",
+     "summary": "Perplexity curves for AdamW and IVON, then the corrected run is added with a marker where correction starts.",
+     "devices": [
+      "progressive_build",
+      "chart_annotation",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "limitations",
+     "headline": "Counted per gradient computation, posterior correction gives no speed-up yet because of the extra gradients.",
+     "summary": "Same curves re-plotted against gradient computations with a 3x batch-size baseline.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "recap",
+     "headline": "SVRG is generalised via posterior correction, giving new methods for deep learning.",
+     "summary": "Conclusion slide with one sentence and the poster time.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame.",
+     "devices": []
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "backup",
+     "headline": "The IVON-PoCoMo algorithm is revisited to discuss removing extra gradient cost.",
+     "summary": "Algorithm slide shown again during Q&A.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2026-oral-71110",
+   "contribution": "theory",
+   "contribution_secondary": "method",
+   "archetype": "theory_first",
+   "hook": "A cartoon job-recommendation example introduces contextual bandits with sensitive attributes.",
+   "takeaway": "Constraining causal direct, indirect and spurious effects in a contextual bandit is achievable with sublinear regret and bounded violations via an explore-then-optimistic algorithm.",
+   "topics": [
+    "contextual bandits",
+    "algorithmic fairness",
+    "causal inference",
+    "online learning",
+    "regret bounds"
+   ],
+   "n_slides": 14,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "A causal decomposition approach for fair contextual multi-armed bandits.",
+     "summary": "Title slide; the speaker presents on behalf of the authors.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "A recommendation platform makes decisions for arriving users whose contexts include sensitive attributes.",
+     "summary": "Cartoon of a user and a recommendation platform with the contextual bandit protocol.",
+     "devices": [
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Contexts follow the standard fairness model with sensitive attribute, confounders and mediators.",
+     "summary": "Causal graph with bullet definitions of each variable group.",
+     "devices": []
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Total variation is an aggregate measure that can be inflated by spurious effects or hide cancelling effects.",
+     "summary": "Definition of total variation, then the causal graph with direct, indirect and spurious paths and the TV decomposition proposition.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "context",
+     "headline": "Structural counterfactual direct, indirect and spurious effects are defined as linear combinations of expected rewards.",
+     "summary": "Framed definition of Ctf-DE, Ctf-IE and Ctf-SE with remarks.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "context",
+     "headline": "The goal is sublinear regret while controlling cumulative counterfactual fairness violations without feedback on constraints.",
+     "summary": "Constrained optimisation problem with bullets and a highlighted goal.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "gap",
+     "headline": "Prior fair bandits constrain an aggregate CATE or need a known safe policy.",
+     "summary": "Related-work table of settings, regret and violation bounds with symbol-marked caveats.",
+     "devices": [
+      "field_map"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "context",
+     "headline": "The analysis assumes feasibility, known context statistics, covariate diversity and a known bounded feature map.",
+     "summary": "Numbered list of assumptions.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "Phase 1 explores uniformly at random and updates the reward parameter by online mirror descent.",
+     "summary": "Algorithm listing for the pure-exploration phase.",
+     "devices": []
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "method",
+     "headline": "Phase 2 builds an optimistic feasible policy set and plays an optimistic policy within it.",
+     "summary": "Algorithm listing for the optimistic feasible learning phase.",
+     "devices": []
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "theory",
+     "headline": "Fairness constraints involve counterfactual contexts never played, and a counterfactual bound controls their estimation error.",
+     "summary": "Challenge bullets with the direct-effect formula and a framed proposition.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 15,
+     "role": "theory",
+     "headline": "The algorithm achieves bounds on regret and constraint violation that trade off against exploration length.",
+     "summary": "Framed theorem with a plot of bound orders versus exploration length, with the challenge slide revisited in between.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "results",
+     "headline": "On synthetic data the method attains sublinear penalized regret where unconstrained and CATE baselines do not.",
+     "summary": "Penalized regret curves and running-time bars.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame with Q&A speech.",
+     "devices": []
+    },
+    {
+     "page_start": 18,
+     "page_end": 19,
+     "role": "backup",
+     "headline": "Total variation and its decomposition are revisited to answer a question on fairness measures.",
+     "summary": "Fairness-measure slides shown again during Q&A.",
+     "devices": [
+      "progressive_build"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2026-oral-71111",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "LLMs are expensive to store and run, and ternary quantization promises big savings.",
+   "takeaway": "With learnable modulation and softened ternarization, post-training ternary quantization with a small calibration set matches QAT-based ternary LLMs.",
+   "topics": [
+    "llm quantization",
+    "ternary quantization",
+    "post-training quantization",
+    "efficient inference"
+   ],
+   "n_slides": 17,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "CAT-Q: cost-efficient and accurate ternary quantization for LLMs.",
+     "summary": "Title slide with QR codes for paper and code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Ternary quantization makes LLMs cheaper to store and run with multiplication-free compute.",
+     "summary": "Three panels on LLM costs, ternary quantization and efficient deployment.",
+     "devices": [
+      "assertion_title",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Strong ternary LLMs rely on QAT with tens to hundreds of billions of tokens, which is hard to scale.",
+     "summary": "Two panels on massive training data and hard scaling, then a question about PTQ with only hundreds of samples appears.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Ternary PTQ is hard because of distribution mismatch and unstable convergence.",
+     "summary": "Two challenge panels, then a line naming LM and ST as the remedies.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 12,
+     "role": "method",
+     "headline": "Learnable modulation aligns weights before ternarization and lowers reconstruction error.",
+     "summary": "The LM diagram is built step by step from statistics priors to reconstruction, then a scatter plot shows lower error than alternatives.",
+     "devices": [
+      "progressive_build",
+      "assertion_title",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "method",
+     "headline": "Softened ternarization starts from a near-identity function and sharpens to hard ternary values during calibration.",
+     "summary": "Video clip keyframe; the speaker explains the schedule.",
+     "devices": []
+    },
+    {
+     "page_start": 14,
+     "page_end": 15,
+     "role": "method",
+     "headline": "Sliding-layer reconstruction optimises windows of layers jointly to capture inter-layer dependencies.",
+     "summary": "Sliding-window diagram and objective, then a takeaway line.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "results",
+     "headline": "With 512 calibration samples CAT-Q matches or beats QAT-based ternary methods using 100,000x fewer tokens.",
+     "summary": "Two comparison tables with highlighted CAT-Q rows.",
+     "devices": [
+      "table_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "results",
+     "headline": "CAT-Q scales across 10 LLMs from 1.7B to 235B parameters including MoE.",
+     "summary": "Large results table with icon callouts on model count, size range and runtime.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "ablation",
+     "headline": "LM and ST complement each other and give the best accuracy together.",
+     "summary": "Component check-mark table with takeaway.",
+     "devices": [
+      "assertion_title",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "ablation",
+     "headline": "LM-based estimation and learnable delta matter, and mu can be dropped at inference.",
+     "summary": "Design-choice tables for LM.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "ablation",
+     "headline": "The ST schedule must balance soft and hard phases.",
+     "summary": "Sweep tables over gamma and s0.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "results",
+     "headline": "CAT-Q reduces weight memory and raises decoding throughput on CPU and GPU.",
+     "summary": "Deployment table from llama.cpp.",
+     "devices": [
+      "assertion_title",
+      "takeaway_line",
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "extension",
+     "headline": "CAT-Q+ extends to math and coding with new calibration data.",
+     "summary": "Table and a side-by-side reasoning sample of CAT-Q versus CAT-Q+.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "recap",
+     "headline": "CAT-Q gives cost-efficient, competitive and hardware-friendly ternary PTQ.",
+     "summary": "Three takeaway headings with QR codes and poster info.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2026-oral-71112",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "The talk opens by recapping the authors' earlier POET algorithm.",
+   "takeaway": "POET-X turns POET's parameter efficiency into compute and memory efficiency, training LLMs with about a third of AdamW's memory.",
+   "topics": [
+    "llm pretraining",
+    "memory-efficient training",
+    "orthogonal transformation",
+    "quantization"
+   ],
+   "n_slides": 18,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "POET-X: memory-efficient LLM training by scaling orthogonal transformation.",
+     "summary": "Title slide.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "POET reparameterises each weight as a fixed random matrix between two learned orthogonal matrices.",
+     "summary": "Block diagram R x W x P with three numbered steps.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "POET offers parameter efficiency, stable spectra, minimal hyperspherical energy and muP compatibility.",
+     "summary": "Bullets with small training-curve plots.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "context",
+     "headline": "POET preserves the singular value distribution of weights throughout training.",
+     "summary": "Two singular-value plots for standard training and POET.",
+     "devices": [
+      "assertion_title",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 7,
+     "role": "context",
+     "headline": "POET approximates a full orthogonal matrix by many sparse orthogonal primitives kept orthogonal by Cayley parameterization.",
+     "summary": "Givens and Householder patterns, then sparse primitive construction, then the Cayley formula.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "gap",
+     "headline": "Parameter efficiency does not equal computation efficiency.",
+     "summary": "Text-only slide stating what POET-X addresses.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "Block-stochastic sparsity leads to balanced updates of all weight entries.",
+     "summary": "Block-diagonal orthogonal matrix with update-frequency heatmaps.",
+     "devices": [
+      "assertion_title",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "An input-centric implementation replaces cubic matrix-matrix products with quadratic matrix-vector products.",
+     "summary": "Two annotated expressions with numbered multiplication order.",
+     "devices": [
+      "equation_annotation",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "method",
+     "headline": "Cayley-Neumann parameterization avoids the matrix inverse and stores only half of the skew-symmetric matrix.",
+     "summary": "Formula with a diagram of the storage and batched computation.",
+     "devices": []
+    },
+    {
+     "page_start": 12,
+     "page_end": 13,
+     "role": "method",
+     "headline": "Forward and backward passes only need Q and Q squared.",
+     "summary": "Expanded forward and backward formulas with a final highlighted note.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "method",
+     "headline": "Two variants add checkpointing for memory and low-bit weights with on-the-fly dequantization.",
+     "summary": "Bullets with equations for POET-X(mem) and POET-XQ.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "results",
+     "headline": "POET-X is nearly as fast as a plain linear layer, far faster than POET.",
+     "summary": "Latency bar chart comparing POET, POET-X and nn.Linear.",
+     "devices": []
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "results",
+     "headline": "POET-X uses about a third of AdamW's training memory.",
+     "summary": "Memory breakdown bar chart.",
+     "devices": []
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "results",
+     "headline": "At equal GPU time POET-X converges faster in Llama pretraining.",
+     "summary": "Validation perplexity bars and a perplexity-versus-time plot.",
+     "devices": []
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "results",
+     "headline": "POET-X throughput scales nearly linearly up to 64 GPUs.",
+     "summary": "Throughput versus GPU-count plots.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "closing",
+     "headline": "Project pages for POET-X and related OFT and PION.",
+     "summary": "Three QR codes.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2026-oral-71113",
+   "contribution": "method",
+   "contribution_secondary": "empirical_study",
+   "archetype": "diagnosis_then_fix",
+   "archetype_secondary": "paper_order",
+   "hook": "Test-time scaling makes reasoning models strong but expensive to serve.",
+   "takeaway": "FP4 reasoning failures come from errors on low-entropy tokens, and trace-aligned QAT with selective entropy minimization recovers BF16 accuracy with over 3x throughput.",
+   "topics": [
+    "llm quantization",
+    "fp4",
+    "quantization-aware training",
+    "reasoning models",
+    "efficient inference"
+   ],
+   "n_slides": 24,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "ReQAT achieves full-precision reasoning accuracy with FP4 quantization-aware training.",
+     "summary": "Title slide.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "signpost",
+     "headline": "The talk covers motivation, analysis, method and results.",
+     "summary": "Outline slide with nested bullets.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Reasoning models gain accuracy from longer thinking traces with markers like 'Wait'.",
+     "summary": "AIME accuracy versus thinking budget with an example LRM dialogue.",
+     "devices": []
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Serving reasoning models costs many GPUs because of huge weights and growing KV caches.",
+     "summary": "GPU images and a KV-cache memory chart.",
+     "devices": []
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "context",
+     "headline": "FP4 quantization of weights, activations and KV cache cuts memory and is natively supported by new hardware.",
+     "summary": "Model-size comparison and a hardware throughput chart.",
+     "devices": []
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "FP4 post-training quantization drops reasoning accuracy by up to 8%.",
+     "summary": "Bar chart of accuracy drops with an annotation.",
+     "devices": [
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 10,
+     "role": "gap",
+     "headline": "Standard FP4 QAT recovers some accuracy but falls short of BF16 fine-tuning, which raises two research questions.",
+     "summary": "Training curves build up distillation, BF16 fine-tuning and QAT with an accuracy-gap marker, then a pop-up asks why quantization hurts reasoning and how QAT can fix it.",
+     "devices": [
+      "progressive_build",
+      "chart_annotation",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 14,
+     "role": "motivating_evidence",
+     "headline": "Reasoning tokens split into high-entropy transition tokens and low-entropy symbolic tokens.",
+     "summary": "An example response is coloured by token type, then word clouds and the entropy formula appear, ending with the question of how quantization affects each group.",
+     "devices": [
+      "progressive_build",
+      "annotated_image",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "question",
+     "headline": "Two hypotheses: quantization mis-samples low-entropy symbolic tokens or flips high-entropy transitions.",
+     "summary": "Two mirrored panels show baseline and quantized token distributions for each hypothesis.",
+     "devices": [
+      "side_by_side",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 18,
+     "role": "motivating_evidence",
+     "headline": "Entropy-aware mixed-precision decoding routes each token to the FP4 or BF16 model by its entropy.",
+     "summary": "A decoding example is stepped through token by token with routing decisions.",
+     "devices": [
+      "progressive_build",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 20,
+     "role": "motivating_evidence",
+     "headline": "Routing only low-entropy tokens to BF16 recovers most of the lost accuracy.",
+     "summary": "Routing-policy table with bars, then two rows highlighted.",
+     "devices": [
+      "table_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 22,
+     "role": "insight",
+     "headline": "Quantization hurts reasoning by disrupting low-entropy decisions, so QAT should make them more confident.",
+     "summary": "Logit perturbation plots across four models, then the research questions pop up again with their answers.",
+     "devices": [
+      "small_multiples",
+      "checklist_callback"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 24,
+     "role": "motivating_evidence",
+     "headline": "Standard QAT mainly updates high-entropy tokens, while BF16 fine-tuning followed by a second QAT stage reaches low-entropy tokens.",
+     "summary": "Entropy-change bars beside single- and two-stage training diagrams.",
+     "devices": [
+      "progressive_build",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "method",
+     "headline": "Trace-aligned QAT revisits the same reasoning traces in stage two to focus gradient on low-entropy tokens.",
+     "summary": "Gradient-fraction and entropy plots with bullets.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "method",
+     "headline": "Selective entropy minimization sharpens only low-entropy tokens using soft entropy weights.",
+     "summary": "Loss function with labelled terms and a weighting example.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "method",
+     "headline": "Q-FIT jointly optimises scaling and shifting as an initialization for robust KV-cache quantization.",
+     "summary": "Accuracy bars and 3D outlier plots of keys.",
+     "devices": []
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "overview",
+     "headline": "ReQAT chains BF16 fine-tuning, Q-FIT initialization and trace-aligned QAT with SEM.",
+     "summary": "Full pipeline diagram with the three methods boxed.",
+     "devices": []
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "results",
+     "headline": "Each component progressively recovers FP4 accuracy until ReQAT nearly matches BF16 fine-tuning.",
+     "summary": "Bar chart and table across math benchmarks.",
+     "devices": []
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "ablation",
+     "headline": "Trace alignment, not a second QAT stage per se, drives the gain, and soft SEM weighting beats a binary mask.",
+     "summary": "Ablation tables with highlighted cells.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 31,
+     "role": "results",
+     "headline": "ReQAT generalises to code generation and helps most on reasoning-intensive benchmarks.",
+     "summary": "Two tables on LiveCodeBench and MMLU/AIME.",
+     "devices": []
+    },
+    {
+     "page_start": 32,
+     "page_end": 32,
+     "role": "results",
+     "headline": "Native NVFP4 with ReQAT gives up to 3.9x throughput over BF16.",
+     "summary": "Speedup bar charts on two GPUs.",
+     "devices": []
+    },
+    {
+     "page_start": 33,
+     "page_end": 33,
+     "role": "recap",
+     "headline": "FP4 failures stem from low-entropy token errors, and ReQAT matches BF16 accuracy with large speedups.",
+     "summary": "Conclusion bullets.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 34,
+     "role": "closing",
+     "headline": "Thanks, questions and poster location.",
+     "summary": "Thank-you slide with contact, poster pointer and QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 35,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2026-oral-71114",
+   "contribution": "method",
+   "contribution_secondary": "empirical_study",
+   "archetype": "problem_gap_fix",
+   "archetype_secondary": "empirical_study",
+   "hook": "The title slide asks whether every input needs the same program of layers, answered no.",
+   "takeaway": "Frozen LLMs hide many valid skip-and-loop layer programs, and a lightweight predictor learned from MCTS can pick them per input for better accuracy at lower cost.",
+   "topics": [
+    "large language models",
+    "adaptive computation",
+    "layer skipping",
+    "looped transformers",
+    "monte carlo tree search"
+   ],
+   "n_slides": 12,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Frozen LLMs contain hidden layer programs that POLAR learns to pick per input.",
+     "summary": "Title slide with a fixed-pass versus program-of-layers diagram and a question band.",
+     "devices": [
+      "teaser_on_title",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "gap",
+     "headline": "Fixed-depth inference over-computes easy inputs and under-computes hard ones.",
+     "summary": "Fixed-depth and adaptive-computation diagrams side by side with a takeaway bar.",
+     "devices": [
+      "side_by_side",
+      "assertion_title",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "insight",
+     "headline": "POLAR treats frozen layers as callable functions and composes keep, skip and loop programs per input.",
+     "summary": "Diagram of reuse and skip programs with icon callouts for callable, skip, loop and dynamic execution.",
+     "devices": [
+      "assertion_title",
+      "takeaway_line",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "overview",
+     "headline": "MCTS discovers valid programs offline, and a predictor learns to output them directly at inference.",
+     "summary": "Two-part diagram of the MCTS search and the POLAR program predictor.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "motivating_evidence",
+     "headline": "Skipping and looping are complementary: programs combining both beat skip-only and loop-only.",
+     "summary": "Tables of DART-Math accuracy by operator set with callouts.",
+     "devices": [
+      "assertion_title",
+      "table_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "motivating_evidence",
+     "headline": "Shorter valid programs exist for many inputs while harder inputs benefit from more depth.",
+     "summary": "Big percentages next to scatter plots of accuracy versus depth.",
+     "devices": [
+      "assertion_title",
+      "big_number",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "motivating_evidence",
+     "headline": "Valid programs are local and short, so they are predictable.",
+     "summary": "Statistics boxes on segment lengths and an example program pattern.",
+     "devices": [
+      "assertion_title",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "A lightweight routing network predicts segment-wise keep, skip or repeat decisions, keeping the backbone frozen.",
+     "summary": "Program representation diagram with four numbered steps.",
+     "devices": [
+      "assertion_title",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "results",
+     "headline": "Accuracy scales with the number of predicted programs, and successful programs often use fewer layers.",
+     "summary": "Pass@k bars and depth CDF with numbered callouts.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "results",
+     "headline": "POLAR generalises out of distribution with only about 0.8% predictor overhead.",
+     "summary": "OOD table and latency table with callouts.",
+     "devices": [
+      "assertion_title",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "recap",
+     "headline": "Frozen LLMs hold multiple programs, skip and loop are complementary, and search distils into a cheap predictor.",
+     "summary": "Three numbered takeaways with QR codes and poster info.",
+     "devices": [
+      "parallel_columns",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame.",
+     "devices": []
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "backup",
+     "headline": "The program-pattern slide is revisited to answer a question.",
+     "summary": "Finding 3 slide shown again in Q&A.",
+     "devices": []
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

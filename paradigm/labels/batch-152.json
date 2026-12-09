@@ -1,0 +1,1233 @@
+{
+ "decks": [
+  {
+   "talk_id": "iclr2026-oral-10011845",
+   "contribution": "method",
+   "contribution_secondary": "theory",
+   "archetype": "problem_gap_fix",
+   "archetype_secondary": "theory_first",
+   "hook": "Opens directly with a step-by-step primer on how RoPE divides query/key vectors into 2D parts and rotates them.",
+   "takeaway": "RoPE can be read as an approximate radix system, so RoPE extensions are radix conversions, and a progressive conversion (MrRoPE-Pro) extends context training-free better than YaRN.",
+   "topics": [
+    "positional encoding",
+    "rope",
+    "long context",
+    "large language models",
+    "length extrapolation"
+   ],
+   "n_slides": 17,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "MrRoPE presents a mixed-radix view of rotary position embedding.",
+     "summary": "Title slide with authors, ICLR 2026 oral tag and university logo.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 6,
+     "role": "context",
+     "headline": "RoPE encodes position by dividing a vector into 2D parts and rotating each by position times its own frequency.",
+     "summary": "A boxed RoPE formula is built up over clicks: the vector split into |D|/2 parts, each drawn as a rotating 2D arrow with angle m*theta_j; a red line states the takeaway 'divide and rotate'.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 10,
+     "role": "gap",
+     "headline": "High RoPE dimensions only see a short arc of rotation during training, so unseen longer positions break them.",
+     "summary": "Two circles (low dims, high dims) fill with orange position dots over the training length via an animation; at test length the low dims stay in-distribution while a red out-of-range dot appears on the high-dim circle.",
+     "devices": [
+      "progressive_build",
+      "toy_example",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "gap",
+     "headline": "Existing RoPE extensions rescale angles from different intuitions, and nobody knows why they work or how they differ.",
+     "summary": "A table writes PI, NTK-RoPE, YaRN and LongRoPE as choices of g(m) and h(theta); the next click adds 'However, we still don't know... Why / How' and 'We need a theory!'.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 14,
+     "role": "insight",
+     "headline": "RoPE's rotation-angle formula is almost the digit formula of a beta-radix number system.",
+     "summary": "The RoPE angle formula and the beta-radix digit formula are set one under the other with a meme image, an arrow labelled 'RoPE maybe a b-radix system'; the speaker notes the only differences are the floor and the modulus.",
+     "devices": [
+      "progressive_build",
+      "side_by_side",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "motivating_evidence",
+     "headline": "As the RoPE base grows, the floor and modulus effects fade and RoPE behaves as a biased estimator of a radix system.",
+     "summary": "The authors' plot of reconstructed versus real distance for several bases, linked by an annotated arrow to the 'biased estimation' formula.",
+     "devices": [
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 18,
+     "role": "insight",
+     "headline": "RoPE fails at long context because its radix capacity is too small, and scaling each digit's base turns it into a higher-capacity mixed-radix system.",
+     "summary": "A three-digit box with capacity beta^3 is animated into a mixed-radix box with per-digit scales lambda_j, mapping beta-radix encoding to mixed-radix RoPE.",
+     "devices": [
+      "diagram_morph",
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "theory",
+     "headline": "Any RoPE extension of the stated conversion form is a mixed-radix conversion, and NTK and YaRN are special cases.",
+     "summary": "A boxed 'MrRoPE Theory' statement with its equation above a paper figure that maps frequency transformations of RoPE, NTK and YaRN into regressive, uniform and progressive radix conversion.",
+     "devices": [
+      "boxed_formula",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 21,
+     "role": "method",
+     "headline": "MrRoPE-Uni and MrRoPE-Pro keep YaRN's piecewise form but scale middle dimensions uniformly or progressively.",
+     "summary": "YaRN is described as partly regressive conversion, a red question asks about uniform or progressive alternatives, and the piecewise lambda_d definitions for -Uni and -Pro are shown with their scale curves.",
+     "devices": [
+      "keyword_color",
+      "question_slide",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "results",
+     "headline": "MrRoPE-Pro gives consistently lower training-free perplexity than NTK and YaRN across extended windows on Proofpile.",
+     "summary": "Metric and dataset are stated above a paper table for LLaMA3-8B and Qwen2.5-3B at 8K to 128K.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 24,
+     "role": "results",
+     "headline": "On NIAH, RULER and InfiniteBench MrRoPE-Pro beats YaRN, sometimes exceeding closed-source long-context models.",
+     "summary": "Needle-in-a-haystack heatmaps for YaRN versus MrRoPE-Pro, then RULER and InfiniteBench tables comparing against GPT-4, Yi-200K and Kimi-Chat.",
+     "devices": [
+      "side_by_side",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 26,
+     "role": "analysis",
+     "headline": "MrRoPE-Pro raises the RoPE-bound context limit about five-fold over YaRN and keeps attention scores closer to original RoPE.",
+     "summary": "Sum-of-cosines plots under the RoPE bound theory, then attention-score traces for middle dimensions with the claim in the subtitle.",
+     "devices": [
+      "assertion_title",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "recap",
+     "headline": "The paper unifies RoPE extensions as radix conversions and proposes the training-free MrRoPE-Pro.",
+     "summary": "Bulleted key contributions and the list of evidence (perplexity, long-context benchmarks, theoretical analysis).",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "closing",
+     "headline": "The talk closes and opens questions.",
+     "summary": "A Q&A slide.",
+     "devices": []
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR logo frame.",
+     "devices": []
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "backup",
+     "headline": "MrRoPE-Pro lets a Llama-3 8K model scale 8-16x training-free.",
+     "summary": "The long-context benchmark slide is shown again while answering questions about practical use and comparison with fine-tuning.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10011869",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "archetype_secondary": "problem_gap_fix",
+   "hook": "Asks 'why modality transfer?': biosignal sensors measure different body parts, so are the modalities correlated and can we exploit that?",
+   "takeaway": "Training only a lightweight bridge between two frozen biosignal foundation models transfers a task to a new sensor modality without labels, with 88-99% fewer trainable parameters.",
+   "topics": [
+    "biosignals",
+    "cross-modal knowledge transfer",
+    "foundation models",
+    "parameter-efficient learning",
+    "healthcare"
+   ],
+   "n_slides": 15,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "BioX-Bridge bridges models for unsupervised cross-modal transfer across biosignals.",
+     "summary": "Title with authors, a bridge illustration between two sets of biosignal icons, and GitHub and paper QR codes.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "hook",
+     "headline": "Many tasks such as sleep staging and emotion recognition are visible in several biosignal modalities, so knowledge could move between sensors.",
+     "summary": "A body illustration with EEG, ECG, EOG, PPG and EMG traces and the red question 'Are there correlations between modalities?', then example signals per sleep stage and emotion; the speaker stresses cheaper, wearable monitoring.",
+     "devices": [
+      "question_slide",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "example",
+     "headline": "Given an ECG emotion model and synced unlabeled ECG-PPG data, the goal is a PPG emotion model usable on a smartwatch.",
+     "summary": "A Given/Goal diagram for the ECG-to-PPG case is built in two clicks with the advantages listed below.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "context",
+     "headline": "Unsupervised cross-modal transfer takes an old-modality model plus synced unlabeled data and must perform the same tasks on the new modality.",
+     "summary": "The same Given/Goal diagram generalised to any old and new modality, with the line 'Perform the same task with new modalities, without data labels'.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 11,
+     "role": "gap",
+     "headline": "Data translation and knowledge distillation both require training a whole model, which is too expensive for resource-constrained settings.",
+     "summary": "A related-works slide builds the data-translation and distillation diagrams, then lists their limitations, and the last click adds BioX-Bridge as a third panel with 'comparable performance with 88-99% reduction in trainable parameters' in red.",
+     "devices": [
+      "progressive_build",
+      "parallel_columns",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "overview",
+     "headline": "BioX-Bridge trains a bridge between intermediate layers of the frozen new and old models and uses the stitched path at inference.",
+     "summary": "The full method figure: training stage, inference stage, bridge architecture and legend.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 14,
+     "role": "method",
+     "headline": "The bridge maps layer m of the new model into layer l of the old model, trained with an alignment loss, and at inference the stitched path is used.",
+     "summary": "The training-stage diagram alone with the two colour-coded paths, then the inference-stage diagram alone.",
+     "devices": [
+      "semantic_color",
+      "zoom_inset"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "method",
+     "headline": "A low-rank prototypical bridge produces aggregation weights over learnable prototypes so the projection stays lightweight.",
+     "summary": "The bridge architecture panel is added under the training and inference diagrams, with an 'Advantage' line about fewer trainable parameters.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 18,
+     "role": "method",
+     "headline": "The bridge input layer is chosen by linear probing on pseudo-labels and the output layer by linear CKA similarity.",
+     "summary": "Two diagrams for input and output position selection appear one after another with bar charts over layers.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "setup",
+     "headline": "Experiments cover three datasets and four modalities, in both transfer directions, with foundation models of varied size.",
+     "summary": "Three columns (FOG, ISRUC, WESAD) each with modality pair and foundation model table.",
+     "devices": [
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 28,
+     "role": "results",
+     "headline": "BioX-Bridge matches distillation baselines on sleep staging while cutting trainable parameters by 88-99%, bounded by the weaker teacher modality.",
+     "summary": "One ISRUC EEG-ECG table stays fixed while a red box moves over the two directions, the baselines, the oracle row, the parameter column and the oracle comparisons as the speaker reads each observation.",
+     "devices": [
+      "moving_highlight",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "recap",
+     "headline": "Model bridging is an efficient unsupervised way to perform the same task with a new sensor modality.",
+     "summary": "A 'Takeaway' slide with the bridge illustration from the title while the speaker states the conclusion.",
+     "devices": [
+      "bookend"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "closing",
+     "headline": "Thanks with funder logos, poster time and links.",
+     "summary": "Thank-you slide with funding logos, poster location and QR codes for GitHub, paper, lab and a postdoc opening.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 31,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR logo frame; Q&A speech is attached here.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10011886",
+   "contribution": "benchmark_dataset",
+   "archetype": "artifact_tour",
+   "hook": "Opens with the motivation that web crawls, the shortcut for scaling LLMs, are mostly copyrighted, lack provenance and miss institutional text.",
+   "takeaway": "Common Corpus is a 2T-token, majority non-English, fully releasable and provenance-tracked pre-training corpus whose models match closed-data peers and which others already use.",
+   "topics": [
+    "pre-training data",
+    "open data",
+    "large language models",
+    "multilingual",
+    "data provenance"
+   ],
+   "n_slides": 20,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Common Corpus is the largest collection of ethical data for LLM pre-training.",
+     "summary": "Title slide with authors and lab logos on a black background.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "gap",
+     "headline": "Web crawls that LLMs are trained on are mostly copyrighted, lack provenance and miss institutional text.",
+     "summary": "A bullet slide on why web crawls are not releasable, carry no author or date and capture little PDF and non-English content.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "contributions",
+     "headline": "Common Corpus offers 2T tokens, over 51% non-English data and centuries of text, and is the only dataset that is multidomain, beyond web crawl, multilingual and open.",
+     "summary": "Three large numbers over a comparison table of pre-training datasets with checkmarks, the Common Corpus column highlighted.",
+     "devices": [
+      "big_number",
+      "field_map",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "method",
+     "headline": "Systematic provenance-first harvesting builds a pretraining environment of long, documented texts disconnected from web crawls.",
+     "summary": "Bullets on systematic collection of institutional archives, median length 10,000 tokens, links to multimodal sources and seeds for synthetic data, beside a document-length figure from another paper.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "signpost",
+     "headline": "Next: the composition of the corpus.",
+     "summary": "Section divider 'Composition'.",
+     "devices": []
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "overview",
+     "headline": "Common Corpus consists of six collections grouped by domain, with relative sizes shown as a treemap.",
+     "summary": "A colour-coded list of the six collections beside a treemap of their sizes broken down by language.",
+     "devices": [
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "OpenCulture, the largest part, holds 886B tokens of public-domain books and newspapers spanning centuries, with custom OCR, toxicity and rights processing.",
+     "summary": "The OpenCulture entry is lit in the left list while a card shows token count, icons, a per-language bar chart and bullets.",
+     "devices": [
+      "recurring_motif",
+      "spotlight_dim",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "OpenGovernment adds 407B tokens of public-domain financial and legal data.",
+     "summary": "Same card layout for OpenGovernment with language bars and bullets.",
+     "devices": [
+      "recurring_motif",
+      "spotlight_dim",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "OpenSource adds 283B tokens of permissively licensed Stack v1/v2 code in over 150 languages.",
+     "summary": "Same card layout for the code collection with per-language bars.",
+     "devices": [
+      "recurring_motif",
+      "spotlight_dim",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "OpenWeb adds 73B tokens from Wikimedia, YouTube transcripts and Stack Exchange.",
+     "summary": "Same card layout for the web collection.",
+     "devices": [
+      "recurring_motif",
+      "spotlight_dim",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "method",
+     "headline": "OpenScience adds 281B tokens of full scientific articles, theses and clinical trials.",
+     "summary": "Same card layout for the science collection.",
+     "devices": [
+      "recurring_motif",
+      "spotlight_dim",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "method",
+     "headline": "OpenSemantic turns Wikidata RDF triplets into 68B tokens of natural-language sentences in over 300 languages.",
+     "summary": "Same card layout with a small triplet-to-sentence example diagram.",
+     "devices": [
+      "recurring_motif",
+      "spotlight_dim",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "method",
+     "headline": "The corpus spans text from before 1500 to today, with visible drops at World War I and at the 75-year rights cutoff.",
+     "summary": "A stacked area chart of document counts per year by collection.",
+     "devices": []
+    },
+    {
+     "page_start": 14,
+     "page_end": 15,
+     "role": "analysis",
+     "headline": "Common Corpus collections cluster apart from FineWeb and C4, overlap under 2% with their top domains, and share similar text statistics.",
+     "summary": "A t-SNE of samples from each collection and from FineWeb and C4, then density plots of repetition, type-token ratio and other statistics per collection.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "results",
+     "headline": "Common Corpus scores well on content quality, educational value, reasoning and information density relative to other pre-training datasets.",
+     "summary": "Two scatter plots placing Common Corpus and other datasets on quality axes rated by a quality model.",
+     "devices": []
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "results",
+     "headline": "350M and 1.2B models trained on Common Corpus match or beat models of similar size trained on closed data.",
+     "summary": "Two model tags above bar charts of benchmark scores against comparison models.",
+     "devices": []
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "results",
+     "headline": "Common Corpus is already used by several external projects, including speech models via its YouTube transcripts.",
+     "summary": "A wall of logos of projects and organisations that used the corpus.",
+     "devices": []
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "closing",
+     "headline": "Links to the paper and data.",
+     "summary": "Two QR codes and an email address.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR logo frame; Q&A speech is attached here.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10011897",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Opens with the benefits and opportunities of on-device learning: privacy, latency, energy and real-time use.",
+   "takeaway": "Because weight singular values are stable during fine-tuning, WASI can track weight and activation subspaces by cheap subspace iteration and cut training memory up to 62x and FLOPs 2x.",
+   "topics": [
+    "on-device learning",
+    "efficient training",
+    "low-rank decomposition",
+    "transformers",
+    "memory efficiency"
+   ],
+   "n_slides": 12,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Efficient resource-constrained training of transformers via subspace optimization.",
+     "summary": "Title with authors, institution and ICLR logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "hook",
+     "headline": "On-device learning brings privacy, low latency and energy efficiency and opens real-time applications.",
+     "summary": "An 'Introduction - Motivation' diagram from on-device learning to benefits bubbles and opportunities.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Model parameter counts grow exponentially while devices offer limited memory.",
+     "summary": "An 'Introduction - Challenges' slide with a chart of parameter counts of notable AI models over time.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Storing activations and weights for the backward pass is the main memory bottleneck of training.",
+     "summary": "Problem statement with the gradient equations of a linear layer and a line naming A_i and W_i as the memory cause.",
+     "devices": []
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "ASI reduces activation memory but not model size, and SVD-LLM shrinks the final model but not training memory; WASI reduces training memory.",
+     "summary": "Two prior low-rank methods with check and cross lines, and a red bottom line 'Our method WASI reduces the training memory'.",
+     "devices": [
+      "takeaway_line",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "method",
+     "headline": "WASI decomposes both activations and weights into low-rank subspaces and reuses the weight subspace across iterations via subspace iteration.",
+     "summary": "A colour-coded forward/backward pipeline figure beside the WSI algorithm box and bullets about explained-variance thresholds.",
+     "devices": [
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "ablation",
+     "headline": "Weight singular values stay stable during fine-tuning, and WSI gives a better accuracy-FLOPs trade-off than per-iteration SVD.",
+     "summary": "A heatmap of singular values over epochs and an accuracy-vs-FLOPs plot of WSI against SVD with annotated gains, both under red claim subtitles.",
+     "devices": [
+      "assertion_title",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "results",
+     "headline": "WASI cuts training and inference memory and FLOPs by large factors versus vanilla training, ASI and SVD-LLM with little accuracy loss.",
+     "summary": "Four accuracy plots against training memory, inference memory, training FLOPs and inference FLOPs on ViT-B-32 / CIFAR-10.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "results",
+     "headline": "On a Raspberry Pi 5, WASI trains and infers faster than vanilla training.",
+     "summary": "Bar chart of per-iteration training and inference time across epsilon values versus vanilla, with 'BETTER processing time' in large red text.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "recap",
+     "headline": "Subspace optimization exploiting stable singular values yields up to 62x memory and 2x FLOPs reduction.",
+     "summary": "Three conclusion bullets.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "closing",
+     "headline": "Thanks, questions, links and poster location.",
+     "summary": "Paper and code QR codes, email and poster booth.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR logo frame; Q&A speech is attached here.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10011904",
+   "contribution": "empirical_study",
+   "contribution_secondary": "method",
+   "archetype": "diagnosis_then_fix",
+   "hook": "States up front that BF16 training with flash attention suddenly becomes unstable, and promises to explain why and give a simple fix.",
+   "takeaway": "BF16 flash attention fails because biased rounding in the P-bar times V accumulation produces a structured, low-rank gradient error that accumulates; a dynamic maximum that balances rounding fixes it.",
+   "topics": [
+    "low-precision training",
+    "flash attention",
+    "training stability",
+    "numerical analysis",
+    "transformers"
+   ],
+   "n_slides": 13,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Why low-precision transformer training fails: an analysis on flash attention.",
+     "summary": "Title with authors, logos and paper and code QR codes; the speaker previews the problem and a simple fix.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "gap",
+     "headline": "Low precision saves memory and time but makes training prone to costly instability.",
+     "summary": "Two boxes, why low precision and why it is a problem, ending in the bottom question 'What fundamentally causes these failures?'.",
+     "devices": [
+      "parallel_columns",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "BF16 with flash attention fails on NanoGPT while FP32 or classical attention is stable, and existing mitigations do not explain the root cause.",
+     "summary": "A NanoGPT loss curve blowing up beside a list of mitigations (QK norm, soft-capping, gated attention, QK clip), with a bottom line announcing the analysis of BF16 flash attention.",
+     "devices": [
+      "assertion_title",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "motivating_evidence",
+     "headline": "Training still fails without tiling, so the analysis can use a simplified non-tiled flash attention.",
+     "summary": "Forward and backward pseudo-code of flash attention beside a heatmap, with bullets stating tiling is not the root cause.",
+     "devices": []
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "motivating_evidence",
+     "headline": "The failure comes from the low-precision attention output inside delta in the backward pass, in only a few heads.",
+     "summary": "Backward-pass code with the delta term marked, per-head plots, and a spectral alignment detector shown on stable and unstable runs.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "question",
+     "headline": "The hypothesis is that low-precision gradient error is structured rather than random and accumulates into failure.",
+     "summary": "Empirical clues (abnormal spectral norm growth along a dominant subspace) beside the gradient-error decomposition to be tested.",
+     "devices": [
+      "assertion_title",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "motivating_evidence",
+     "headline": "The gradient error has a recurring low-rank structure across tokens and steps and delta is biased toward positive values.",
+     "summary": "Low-rank structure heatmaps and a cumulative bias curve, with the bottom question 'Why does delta have biased rounding error?'.",
+     "devices": [
+      "assertion_title",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "motivating_evidence",
+     "headline": "One feature dominates the error and setting each step to high precision locates it in O-bar = P-bar V.",
+     "summary": "Plots of error per feature and a three-step breakdown of computing O, ending with the boxed line 'O-bar = P-bar V introduces the error, and why?'.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "motivating_evidence",
+     "headline": "Large errors in O-bar appear exactly when P-bar equals 1, with a sharp jump at the second occurrence.",
+     "summary": "The low- versus high-precision calculation of O-bar and three error plots, the last zoomed on the jump.",
+     "devices": [
+      "zoom_inset",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "motivating_evidence",
+     "headline": "Two P-bar=1 entries with near-equal V values make BF16 rounding biased upward, which is the root cause.",
+     "summary": "Bit-level FP32 sums and BF16 rounding with colour-marked bits, conditions for the bias, and a bottom line 'The rounding-up error is larger than rounding-down error'.",
+     "devices": [
+      "question_slide",
+      "keyword_color",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "method",
+     "headline": "A dynamic maximum adjusted to the input balances the high bits and removes the rounding bias.",
+     "summary": "Text on why a fixed maximum fails and the dynamic-maximum definition, beside the stabilized flash attention algorithm.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "results",
+     "headline": "Stabilized flash attention trains smoothly where the original blows up across model sizes and optimizers.",
+     "summary": "Three validation-loss plots (GPT-2 small with AdamW and Muon, GPT-2 medium with AdamW) with the claim as bottom line.",
+     "devices": [
+      "small_multiples",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "recap",
+     "headline": "Numerical error can act as systematic bias, architecture decides whether it grows, and stabilization can come from breaking error accumulation.",
+     "summary": "Conclusion bullets with poster time and paper and code QR codes.",
+     "devices": [
+      "text_slide",
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10020874",
+   "contribution": "theory",
+   "archetype": "theory_first",
+   "hook": "Points to the LLMs built on transformers and sets up a paradox: fixed-precision transformers are provably weaker than RNNs in expressiveness, yet they perform better.",
+   "takeaway": "Succinctness rather than expressiveness separates transformers: unique hard attention transformers can be exponentially more succinct than RNNs and LTL and doubly exponentially more than automata, at the price of EXPSPACE-complete verification.",
+   "topics": [
+    "formal languages",
+    "transformer expressivity",
+    "succinctness",
+    "computational complexity",
+    "verification"
+   ],
+   "n_slides": 12,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Transformers are inherently succinct.",
+     "summary": "Beamer title slide with authors, affiliations and venue.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "hook",
+     "headline": "Transformers underlie today's LLMs, and their success calls for a theoretical explanation.",
+     "summary": "Logos of ChatGPT, Gemini, LLaMA, Apple Intelligence and Claude.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "By expressiveness, fixed-precision transformers recognise only star-free languages while RNNs recognise all regular languages, which contradicts transformers' practical success.",
+     "summary": "Bullets build up the known expressiveness results with red keywords, ending with 'Yet: transformers perform great' and the bold question whether a theory explains this contradiction.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 10,
+     "role": "theory",
+     "headline": "Measured by succinctness, transformers can express certain languages far more compactly than RNNs, LTL and automata.",
+     "summary": "The proposal to use succinctness is built up with an example box contrasting Arabic 3888 and its Roman numeral, then an informal theorem box.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "context",
+     "headline": "A unique hard attention transformer maps a string through embeddings, attention and ReLU layers to an acceptance test on the last vector.",
+     "summary": "A layered diagram from input string to acceptance criterion; the next click opens a callout defining the ReLU layer.",
+     "devices": [
+      "progressive_build",
+      "zoom_inset"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 15,
+     "role": "context",
+     "headline": "UHAT attention picks the single past position with maximal score, breaking ties to the rightmost, then applies an affine map.",
+     "summary": "An attention-score grid with callouts walks through score computation, strict future masking with rightmost tie-breaking on example numbers, and the forward update.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram",
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 18,
+     "role": "context",
+     "headline": "The exponential tiling problem asks whether coloured tiles can fill 2^n columns so that edges and neighbours match and the final tile sits top right.",
+     "summary": "A tiling grid stays on the left while the instance, configuration and problem conditions are added on the right.",
+     "devices": [
+      "progressive_build",
+      "running_example",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 20,
+     "role": "method",
+     "headline": "Tiling configurations can be encoded as strings with a polynomial-bit column counter and checked by a polynomial-size UHAT, even when solutions need doubly exponential rows.",
+     "summary": "The reduction to UHAT is written next to the tiling grid with an example encoding, then a red line notes some instances need 2^(2^n) rows.",
+     "devices": [
+      "progressive_build",
+      "running_example",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 22,
+     "role": "theory",
+     "headline": "UHAT can be exponentially more succinct than LTL and RNNs and doubly exponentially more succinct than automata.",
+     "summary": "A boxed main-result theorem, then a proof sketch based on lengths of shortest accepted strings.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 25,
+     "role": "theory",
+     "headline": "Emptiness and equivalence for UHAT are EXPSPACE-complete, so succinctness makes verification provably hard.",
+     "summary": "A theorem box, then the upper bound via translation to LTL and the lower bound via the tiling problem appear one at a time.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 27,
+     "role": "recap",
+     "headline": "Transformers can be very succinct compared to RNNs, LTL and automata, and as a by-product their verification is intractable.",
+     "summary": "Takeaway bullets, then future-work questions on learnability, practical hardness, tractable subclasses and softmax transformers are added.",
+     "devices": [
+      "progressive_build",
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR logo frame; Q&A speech is attached here.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2023-oral-25427",
+   "contribution": "method",
+   "contribution_secondary": "theory",
+   "archetype": "problem_gap_fix",
+   "archetype_secondary": "example_driven",
+   "hook": "Claims everyone in the audience already uses graph kernels: an animation shows the Gaussian kernel emerging as the limit of heat diffusion on a fine grid graph.",
+   "takeaway": "Graph random features built from short terminating random walks give an unbiased low-rank decomposition of graph kernel matrices in linear time instead of cubic.",
+   "topics": [
+    "graph kernels",
+    "random features",
+    "random walks",
+    "efficient transformers",
+    "low-rank approximation"
+   ],
+   "n_slides": 10,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Taming graph kernels with random features.",
+     "summary": "Title slide with the author, Google DeepMind, Columbia and ICML logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 8,
+     "role": "hook",
+     "headline": "Familiar kernels are limits of graph kernels: heat diffusion on a fine grid recovers the Gaussian kernel, and random walk times mirror its distance decay.",
+     "summary": "Text-free animations show a Gaussian heatmap, a magnifying glass revealing the underlying grid graph, diffusion spreading from a red node, and two points connected by a random walk.",
+     "devices": [
+      "metaphor_figure",
+      "zoom_inset",
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 11,
+     "role": "context",
+     "headline": "Graph kernels serve as attention masks that inject topological inductive bias into transformers, for example over video patches.",
+     "summary": "Video frames and a stacked attention matrix are built up with highlighted cells, then a grid graph, L1-distance masks and a cited paper figure with a side note on topological masking.",
+     "devices": [
+      "progressive_build",
+      "annotated_image",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 16,
+     "role": "insight",
+     "headline": "Instead of cubic-time kernel matrices, graph kernel features factor the kernel matrix into a low-rank product B B'.",
+     "summary": "Bullets state the cubic cost (in red) and the GRF proposal, then an 8-node graph and its kernel matrix appear, one entry is highlighted, and the matrix is shown as the product of node-feature matrices with compressed variants.",
+     "devices": [
+      "progressive_build",
+      "toy_example",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 21,
+     "role": "method",
+     "headline": "Each node's feature vector is filled by random walkers that deposit decaying loads on visited nodes and terminate with probability p.",
+     "summary": "Two surfer cartoons walk the 8-node graph from nodes 7 and 3 while green and cyan feature vectors fill with deposits click by click.",
+     "devices": [
+      "progressive_build",
+      "running_example",
+      "metaphor_figure",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 23,
+     "role": "theory",
+     "headline": "GRFs give an unbiased estimate of (I - U)^-2 and hence of regularized Laplacian kernels.",
+     "summary": "The core identity as a centred formula, then the extension to d-regularized Laplacian kernels with their definition.",
+     "devices": [
+      "boxed_formula",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "results",
+     "headline": "Kernel estimation error drops quickly with the number of random walks even for large termination probabilities.",
+     "summary": "A grid of relative Frobenius error curves on eight graphs, one curve per termination probability, with the paper caption.",
+     "devices": [
+      "small_multiples",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "results",
+     "headline": "k-means clustering with GRF-approximated kernels loses negligible quality relative to the exact kernel.",
+     "summary": "A table of clustering errors for regular and compressed GRF variants on four graphs, with its paper caption.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "closing",
+     "headline": "Thanks.",
+     "summary": "'Mahalo!' with the surfer cartoons and feature vectors from the method slides.",
+     "devices": [
+      "recurring_motif"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2023-oral-25428",
+   "contribution": "theory",
+   "contribution_secondary": "method",
+   "archetype": "problem_gap_fix",
+   "archetype_secondary": "question_driven",
+   "hook": "Opens by defining sequential learning with partial feedback and its exploration-exploitation trade-off.",
+   "takeaway": "Creating 'algorithmic beliefs' on the fly via the Algorithmic Information Ratio lets Bayesian-type algorithms run prior-free and in adversarial settings, e.g. APS achieves best-of-all-worlds bandit performance.",
+   "topics": [
+    "sequential decision making",
+    "multi-armed bandits",
+    "bayesian methods",
+    "regret bounds",
+    "reinforcement learning"
+   ],
+   "n_slides": 9,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Bayesian design principles for frequentist sequential learning.",
+     "summary": "Plain Beamer title with authors and university.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 5,
+     "role": "context",
+     "headline": "In sequential learning with partial feedback an agent sees only its chosen decision's feedback and must trade off exploration and exploitation.",
+     "summary": "Bullets are added one per click with coloured keywords, ending with the statement that the work develops a general theory spanning bandits and RL.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 14,
+     "role": "gap",
+     "headline": "Frequentist methods need less information but rely on case-by-case design, while Bayesian methods are principled but need a known prior and costly posteriors.",
+     "summary": "Two columns, Frequentist in red and Bayesian in blue, fill with example, pros and cons click by click, then a grey box sums up the bottom-up versus top-down contrast.",
+     "devices": [
+      "progressive_build",
+      "parallel_columns",
+      "semantic_color",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "question",
+     "headline": "Can principled Bayesian-type algorithms be prior-free, efficient and work in both stochastic and adversarial environments?",
+     "summary": "The main research question alone in a grey box with coloured keywords.",
+     "devices": [
+      "question_slide",
+      "keyword_color",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 19,
+     "role": "contributions",
+     "headline": "A general theory creates algorithmic beliefs that simulate the worst-case environment and decides with posteriors, guided by the Algorithmic Information Ratio.",
+     "summary": "A boxed one-line approach statement, then bullets on algorithmic beliefs, posterior-based decisions, AIR as objective and complexity measure, and the principle of maximal AIR.",
+     "devices": [
+      "progressive_build",
+      "semantic_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 21,
+     "role": "contributions",
+     "headline": "The resulting APS algorithm is best-of-all-worlds for multi-armed bandits, with guarantees also for linear bandits, convex bandits and RL.",
+     "summary": "Two application bullets added one at a time.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "results",
+     "headline": "In a non-stationary 4-armed bandit APS achieves the lowest regret while Thompson sampling fails.",
+     "summary": "Mean-reward curves of the environment beside cumulative regret curves for APS and baselines, with the verdict as a bullet.",
+     "devices": [
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 24,
+     "role": "results",
+     "headline": "In a sine-curve environment APS tracks changes of the best arm while Thompson sampling is sluggish.",
+     "summary": "Arm-selection traces for APS (red) and TS (blue) side by side; a last bullet adds that algorithmic beliefs could be a game changer.",
+     "devices": [
+      "side_by_side",
+      "semantic_color",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "closing",
+     "headline": "Thanks.",
+     "summary": "'Thanks!' with a single QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  }
+ ]
+}

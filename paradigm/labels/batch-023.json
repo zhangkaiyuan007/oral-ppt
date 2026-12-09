@@ -1,0 +1,1501 @@
+{
+ "decks": [
+  {
+   "talk_id": "iclr2026-oral-10007691",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Opens with 3D Gaussian splatting as the standard for reconstruction and the need to go beyond image synthesis to inverse rendering.",
+   "takeaway": "Enforcing radiometric consistency between learned surfel radiance and physically rendered radiance supervises unseen directions and yields accurate indirect illumination for inverse rendering and fast relighting.",
+   "topics": [
+    "inverse rendering",
+    "gaussian splatting",
+    "indirect illumination",
+    "relighting",
+    "3d reconstruction"
+   ],
+   "n_slides": 22,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents Radiometrically Consistent Gaussian Surfels for inverse rendering.",
+     "summary": "Title page with author photos and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Inverse rendering decomposes a Gaussian-splatting scene into light, material and geometry to enable relighting and material editing.",
+     "summary": "A video on 3D Gaussian splatting, then a slide built up to show the decomposition into light source, material and geometry and its downstream editing uses.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "context",
+     "headline": "Physically based decomposition requires solving the rendering equation, and this work focuses on the incoming-light term.",
+     "summary": "The rendering equation is shown with labelled terms; the next click highlights the incoming light term in red.",
+     "devices": [
+      "equation_annotation",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "gap",
+     "headline": "Indirect illumination from inter-reflections makes exact rendering-equation evaluation prohibitively expensive.",
+     "summary": "The incoming light is split into direct and indirect components; a bounce diagram shows the huge overhead of evaluating all indirect light paths.",
+     "devices": [
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "gap",
+     "headline": "Existing Gaussian methods approximate indirect light with learned residuals or point-based ray tracing and get it wrong.",
+     "summary": "Indirect light estimated by prior Gaussian methods is shown against ground truth on a dark slide.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "contributions",
+     "headline": "The method recovers accurate indirect illumination and thereby better albedo, novel views and relighting than prior Gaussian methods.",
+     "summary": "Goal slides show the proposed method's indirect light and decomposition next to IRGS, SVG-IR and ground truth, with PSNR numbers.",
+     "devices": [
+      "qualitative_grid",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 14,
+     "role": "gap",
+     "headline": "Novel-view training gives no supervision along directions the cameras never observe, which indirect illumination depends on.",
+     "summary": "A schematic of surfaces and cameras is built up to show that inter-surface light paths are unsupervised.",
+     "devices": [
+      "progressive_build",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "method",
+     "headline": "A radiometric consistency loss makes learned surfel radiance match the physically rendered radiance.",
+     "summary": "The loss is shown as an equation with colour-coded learned and physically based radiance terms and a schematic.",
+     "devices": [
+      "boxed_formula",
+      "semantic_color",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "method",
+     "headline": "Differentiable 2D Gaussian ray tracing propagates the consistency signal to the surfels along reflected paths.",
+     "summary": "Explains integrating 2D Gaussian ray tracing so gradients reach ray-traced surfels.",
+     "devices": [
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "method",
+     "headline": "The two directions of supervision form a self-correcting loop across all surfels.",
+     "summary": "Diagram of mutual supervision between learned and physically based radiance.",
+     "devices": [
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "overview",
+     "headline": "RadioGS adds the radiometric consistency loss to an existing Gaussian-surfel inverse rendering pipeline.",
+     "summary": "Full framework diagram of RadioGS.",
+     "devices": []
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "method",
+     "headline": "Monte Carlo sampling of surfels and hemisphere directions keeps training to about one hour.",
+     "summary": "Two sampling estimators with equations and a training-time table.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "qualitative",
+     "headline": "RadioGS produces cleaner albedo and more detailed normals than prior Gaussian inverse rendering methods.",
+     "summary": "Image grid comparing NVS, albedo and normals across methods with zoom boxes.",
+     "devices": [
+      "qualitative_grid"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "ablation",
+     "headline": "Without the consistency loss, quality drops sharply as training views become sparse.",
+     "summary": "Line plots of NVS and indirect-illumination PSNR versus number of training views with and without the loss.",
+     "devices": [
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 24,
+     "role": "extension",
+     "headline": "Fine-tuning with the consistency loss alone adapts surfel radiance to new lighting within minutes.",
+     "summary": "An animated sequence shows surfel radiance converging to the physically rendered and ground-truth relit appearance during fine-tuning.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "results",
+     "headline": "Fine-tuned relighting renders 6.5 times faster than ray tracing with less memory.",
+     "summary": "Bubble chart of PSNR vs rendering time and memory, with relighting images.",
+     "devices": [
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "recap",
+     "headline": "Radiometric consistency provides physical supervision for unseen directions, accurate indirect light and efficient relighting.",
+     "summary": "Three-bullet summary.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "closing",
+     "headline": "Thanks with project and author page links.",
+     "summary": "Thank-you slide with two QR codes.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "non_content",
+     "headline": "Venue bumper shown during Q&A.",
+     "summary": "ICLR bumper; speech is a Q&A question about scaling to scenes.",
+     "devices": []
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "backup",
+     "headline": "Limitations include unsupported material types and the cost of scaling to large scenes.",
+     "summary": "Limitations and future-work slide shown while answering a question.",
+     "devices": [
+      "text_slide"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10007747",
+   "contribution": "method",
+   "contribution_secondary": "theory",
+   "archetype": "diagnosis_then_fix",
+   "hook": "The world is running out of high-quality human training data.",
+   "takeaway": "Self-training degradation is informative: extrapolating away from a self-trained model (Neon) improves generative models with under 1% extra compute.",
+   "topics": [
+    "image generation",
+    "self-training",
+    "model collapse",
+    "diffusion",
+    "synthetic data"
+   ],
+   "n_slides": 16,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Neon shows that negative extrapolation from self-training improves image generation.",
+     "summary": "Title slide with neon logo; speech starts framing the problem.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "hook",
+     "headline": "High-quality training data is scarce and will soon be exhausted.",
+     "summary": "A data-stock projection chart with annotations shows AI appetite overtaking the stock of real data.",
+     "devices": [
+      "assertion_title",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Training on synthetic data from generative models looks like a natural path to continued improvement.",
+     "summary": "Bullets on why self-training is attractive next to a generated image.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "Naive self-training in a self-consuming loop degrades FID and causes model collapse.",
+     "summary": "A loop diagram of training on own samples is built up with an FID curve and increasingly artifacted faces.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "insight",
+     "headline": "The direction of self-training degradation points roughly opposite to the real-data gradient, so flipping it can help.",
+     "summary": "Two parameter states and then a ball diagram with real-data and synthetic-data gradients and their alignment.",
+     "devices": [
+      "assertion_title",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "theory",
+     "headline": "For mode-seeking samplers the real and synthetic gradients are provably anti-aligned.",
+     "summary": "A theorem statement with the inequality s < 0 framed, illustrated by a mode-sharpened distribution.",
+     "devices": [
+      "assertion_title",
+      "boxed_formula",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "method",
+     "headline": "Neon fine-tunes on a few self-generated samples and merges the weights back with a negative coefficient.",
+     "summary": "Pipeline and parameter-space diagram with the extrapolation formula.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "method",
+     "headline": "Neon is a simple post-hoc parameter merge that needs no extra models and under 1% extra compute.",
+     "summary": "Bullet list of practical properties.",
+     "devices": [
+      "text_slide",
+      "keyword_color",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "results",
+     "headline": "Neon lowers xAR-L FID from 1.28 to 1.02 with 0.36% additional training compute.",
+     "summary": "Image rows of base and Neon samples with FID values and a bottom claim.",
+     "devices": [
+      "qualitative_grid",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 15,
+     "role": "results",
+     "headline": "Neon reduces FID across diffusion, flow-matching, autoregressive and moment-matching models.",
+     "summary": "FID versus self-training budget curves for several model families and datasets.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "analysis",
+     "headline": "Neon trades a small loss of precision for higher recall, net improving FID.",
+     "summary": "FID, precision and recall versus extrapolation strength with an explanation of restoring diversity.",
+     "devices": [
+      "small_multiples",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "results",
+     "headline": "Neon and classifier-free guidance are complementary and jointly reach optima neither reaches alone.",
+     "summary": "Precision/recall versus CFG strength for several Neon strengths.",
+     "devices": [
+      "assertion_title",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "recap",
+     "headline": "Model collapse is a structured, harnessable signal; future work asks for optimally bad data.",
+     "summary": "Takeaway bullets with poster pointer and QR codes.",
+     "devices": [
+      "text_slide",
+      "qr_link",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICLR bumper with Q&A speech.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10007796",
+   "contribution": "method",
+   "contribution_secondary": "theory",
+   "archetype": "problem_gap_fix",
+   "archetype_secondary": "theory_first",
+   "hook": "Introduces auto-bidding in online advertising; the title slide already states the deployed revenue gain.",
+   "takeaway": "Constraining a generative auto-bidding planner with Lipschitz and KL constraints bounds the sim-to-real gap so it can safely maximize a learned evaluator's score.",
+   "topics": [
+    "auto-bidding",
+    "online advertising",
+    "offline reinforcement learning",
+    "generative planning",
+    "reward hacking"
+   ],
+   "n_slides": 15,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "AIGB-Pearl enhances generative auto-bidding with offline reward evaluation and policy search.",
+     "summary": "Title slide with authors, affiliations and a banner on deployment gains.",
+     "devices": [
+      "teaser_on_title"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Auto-bidding is a long-horizon sequential decision problem learned from offline data under a budget constraint.",
+     "summary": "Problem setup with an advertiser-agent-impression diagram and a formulation.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Vanilla generative auto-bidding extrapolates without reward feedback and is limited by the offline data.",
+     "summary": "AIGB architecture figure and a listed set of limitations.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Adding a learned evaluator and maximizing its score invites reward hacking, which a KL constraint alone does not prevent.",
+     "summary": "Diagram of combining AIGB with a trajectory evaluator, with an objective and bolded caveats.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "theory",
+     "headline": "Trajectory quality is Lipschitz continuous in the trajectory in auto-bidding.",
+     "summary": "Theorem 1 box with an illustrative plot.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "theory",
+     "headline": "The sim-to-real gap is bounded by generation sensitivity and imitation error, each controllable by a constraint.",
+     "summary": "Theorem 2 box with labelled terms leading to a Lipschitz constraint and a KL constraint.",
+     "devices": [
+      "boxed_formula",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "AIGB-Pearl maximizes evaluator score under KL and Lipschitz constraints, defining a safe exploration range.",
+     "summary": "The constrained objective with a trajectory-space diagram of neighbourhoods around offline data.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "theory",
+     "headline": "AIGB-Pearl's sub-optimality is bounded by the Lipschitz constant, extrapolation degree and KL budget.",
+     "summary": "Theorem 3 box with hyper-parameter meanings.",
+     "devices": [
+      "boxed_formula",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "ablation",
+     "headline": "Performance stays stable over a wide range of the KL budget.",
+     "summary": "Bound diagram and a table sweeping the KL hyper-parameter with highlighted cells.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "The evaluator is trained with LLM embeddings and a pairwise loss to improve its accuracy.",
+     "summary": "Training pipeline step 1 highlighted, with paper tables and figure.",
+     "devices": [
+      "moving_highlight",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "method",
+     "headline": "The planner enforces the Lipschitz constraint via synchronous-coupling Wasserstein estimation.",
+     "summary": "Training pipeline step 2 highlighted, with a histogram and architecture figure.",
+     "devices": [
+      "moving_highlight",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "results",
+     "headline": "AIGB-Pearl beats state of the art in simulation and on Taobao, and is deployed with +5% revenue.",
+     "summary": "Simulated and real-world result tables with bolded verdict lines and a deployment callout.",
+     "devices": [
+      "paper_table_paste",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "results",
+     "headline": "Both constraints help, and AIGB-Pearl generalizes better to unseen advertisers.",
+     "summary": "Ablation and generalization tables plus trajectory visualizations.",
+     "devices": [
+      "paper_table_paste",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "recap",
+     "headline": "AIGB-Pearl is the first generative auto-bidding method with reliable policy search beyond offline data and is deployed.",
+     "summary": "Numbered summary with a workshop advertisement.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR bumper with no speech.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10008096",
+   "contribution": "method",
+   "archetype": "contribution_walkthrough",
+   "archetype_secondary": "question_driven",
+   "hook": "GPT-4o image generation showed that autoregressive models can beat diffusion for images.",
+   "takeaway": "Flexible parallelized autoregressive modeling plus a locality-aware generation order makes autoregressive image generation over an order of magnitude faster without losing quality.",
+   "topics": [
+    "image generation",
+    "autoregressive models",
+    "parallel decoding",
+    "efficient inference",
+    "multimodal models"
+   ],
+   "n_slides": 20,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents Locality-aware Parallel Decoding for efficient autoregressive image generation.",
+     "summary": "Title slide with author photos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "hook",
+     "headline": "Autoregressive models have proved they can beat diffusion for image generation.",
+     "summary": "GPT-4o Ghibli-style example with a quote.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Unified multimodal systems use autoregressive visual generation as their backbone.",
+     "summary": "Chameleon architecture figure and a list of adopting models.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Flat next-token AR is slow and memory bound, while next-scale AR is incompatible with CLIP/DINO encoders.",
+     "summary": "Two paradigms side by side with check and cross marks.",
+     "devices": [
+      "side_by_side",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "question",
+     "headline": "Can autoregressive image generation be both fast and multimodal-compatible?",
+     "summary": "Title-only question slide.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "contributions",
+     "headline": "LPD combines flexible parallelized autoregressive modeling with locality-aware generation ordering.",
+     "summary": "Preview of the two components with diagrams.",
+     "devices": []
+    },
+    {
+     "page_start": 7,
+     "page_end": 16,
+     "role": "method",
+     "headline": "Position query tokens decouple generation from context so any set of tokens can be predicted in parallel in any order.",
+     "summary": "Raster-order AR is built step by step, its two token roles named, then position query tokens added until the flexible input-output structure is complete.",
+     "devices": [
+      "progressive_build",
+      "semantic_color",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "signpost",
+     "headline": "Next: training and inference with flexible parallelized AR.",
+     "summary": "Section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 18,
+     "page_end": 21,
+     "role": "method",
+     "headline": "A specialized attention mask gives position queries context attention to past tokens and mutual query attention within a step.",
+     "summary": "Attention arcs are added one type at a time, then the full mask matrix appears.",
+     "devices": [
+      "progressive_build",
+      "semantic_color",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 23,
+     "role": "method",
+     "headline": "Encoding and decoding are fused into a single forward pass at inference.",
+     "summary": "Inference steps with colour-coded encoding and decoding, then the fused attention mask.",
+     "devices": [
+      "progressive_build",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "question",
+     "headline": "How should the order and degree of parallelization be chosen?",
+     "summary": "Title-only question slide.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "motivating_evidence",
+     "headline": "Attention maps of AR image models are strongly spatially local.",
+     "summary": "Attention maps from LlamaGen-XL with arrows marking locality and a takeaway sentence.",
+     "devices": [
+      "annotated_image",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "gap",
+     "headline": "Raster order samples dependent neighbours together and random order loses conditioning.",
+     "summary": "Step-by-step generation maps for raster and random order with red consequences.",
+     "devices": [
+      "side_by_side",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "method",
+     "headline": "Locality-aware ordering keeps new tokens close to generated ones but far from each other.",
+     "summary": "Generation-order maps with two stated principles.",
+     "devices": [
+      "small_multiples",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "results",
+     "headline": "LPD is 13x faster than raster-order next-token prediction at 256 and 21x at 512 resolution.",
+     "summary": "FID vs latency plots with arrows labelling speedups.",
+     "devices": [
+      "chart_annotation",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "results",
+     "headline": "LPD is 3.4x faster than previous parallel AR models with better quality.",
+     "summary": "FID vs latency plot with labelled speedups.",
+     "devices": [
+      "chart_annotation",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "results",
+     "headline": "LPD is 61x faster for text-to-image at 1024 resolution.",
+     "summary": "GenEval vs latency plot with an arrow.",
+     "devices": [
+      "chart_annotation",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 31,
+     "role": "qualitative",
+     "headline": "LPD generates and edits high-quality images in class- and text-conditional settings.",
+     "summary": "Sample grid with editing examples and efficiency bars.",
+     "devices": []
+    },
+    {
+     "page_start": 32,
+     "page_end": 32,
+     "role": "demo",
+     "headline": "LPD generates over 60 images in the time a standard AR model generates two.",
+     "summary": "Video demo of side-by-side generation speed while the speaker summarizes.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 33,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICLR bumper with Q&A speech.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10008444",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Collecting paired image-text data is expensive, so matching must work in unpaired settings.",
+   "takeaway": "Aligning visual prototype space with word-embedding space lets the model synthesize prototypes for out-of-distribution words and improves unpaired image-text matching.",
+   "topics": [
+    "image-text matching",
+    "unpaired learning",
+    "cross-modal alignment",
+    "prototype learning",
+    "vision-language"
+   ],
+   "n_slides": 11,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents MASK, multimodal aligned semantic knowledge for unpaired image-text matching.",
+     "summary": "Title slide; speaker states the challenge of aligning images and text without ground-truth pairs.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Existing unpaired matching methods ignore out-of-distribution words, distributional variance, and weak region representations.",
+     "summary": "A motivation slide built up limitation by limitation with a prototype diagram, ending with a schematic of aligning visual prototypes to word embeddings.",
+     "devices": [
+      "progressive_build",
+      "section_tag",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "contributions",
+     "headline": "MASK constructs prototypes for out-of-distribution words from relationships among word embeddings.",
+     "summary": "One-paragraph contribution statement.",
+     "devices": [
+      "text_slide",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "overview",
+     "headline": "MASK encodes regions into prototypes, maps them into word-embedding space and uses aligned knowledge at inference.",
+     "summary": "Full framework figure with image and text branches and inference.",
+     "devices": [
+      "paper_figure_paste",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 12,
+     "role": "method",
+     "headline": "A cross-modal alignment loss and a prototype-consistency contrastive loss shape the region feature space.",
+     "summary": "The two losses are added one after another with explanations.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 16,
+     "role": "method",
+     "headline": "Prototypes for unseen words are synthesized as similarity-weighted sums of known-word prototypes.",
+     "summary": "Steps of selecting related words, computing similarities and aggregating are revealed with a diagram.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "results",
+     "headline": "MASK outperforms prior unpaired matching methods on Flickr30k and MSCOCO, and removing its parts lowers performance.",
+     "summary": "Comparison table with ablation rows.",
+     "devices": [
+      "paper_table_paste",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 19,
+     "role": "results",
+     "headline": "Re-ranking CLIP and ALBEF with MASK improves zero-shot image-text matching.",
+     "summary": "Section title then zero-shot results table.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "analysis",
+     "headline": "MASK makes prototypical region representations more semantically compact.",
+     "summary": "t-SNE of prototypes from MACK and MASK side by side.",
+     "devices": [
+      "side_by_side",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "qualitative",
+     "headline": "MASK re-ranks the correct image to the top by using out-of-distribution words.",
+     "summary": "Retrieval examples comparing CLIP and CLIP+MASK.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "closing",
+     "headline": "Thank you.",
+     "summary": "Thank-you slide with logos.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10008584",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Unification and scaling produced emergent abilities in language models, but video has seen few such explorations.",
+   "takeaway": "A single in-context full-attention model over interleaved text, image and video tokens unifies image and video editing and generation and transfers editing knowledge from images to video.",
+   "topics": [
+    "video editing",
+    "image editing",
+    "video generation",
+    "in-context learning",
+    "unified models"
+   ],
+   "n_slides": 13,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents EditVerse for unified image and video editing and generation.",
+     "summary": "Title slide.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Unification and scaling lead to emergent abilities, as in large language models.",
+     "summary": "Background slide on unified sequence modelling.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Unified video models are rare because of architectural limits and scarce video editing data.",
+     "summary": "Two reasons built up in turn, with architecture figures and a dataset comparison table.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "demo",
+     "headline": "One model performs many image and video editing and generation tasks.",
+     "summary": "Video montage of editing results.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 11,
+     "role": "method",
+     "headline": "EditVerse uses in-context learning on interleaved tokens with a four-dimensional RoPE to distinguish modalities.",
+     "summary": "The architecture slide is built up with in-context learning, interleaving (with an example), and the 4D RoPE, earlier items dimmed and the RoPE enlarged.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim",
+      "zoom_inset"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 13,
+     "role": "method",
+     "headline": "Training mixes large image editing and generation data with under 300K filtered video editing samples.",
+     "summary": "Dataset table and a video of the curated data subtasks.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "setup",
+     "headline": "EditVerseBench covers 20 video editing tasks with 100 videos.",
+     "summary": "Benchmark task grid with a QR code to full results.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "qualitative",
+     "headline": "Edits preserve the original motion across many tasks.",
+     "summary": "Video of input-output pairs.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 17,
+     "role": "results",
+     "headline": "EditVerse leads on EditVerseBench by VLM score and user study and on TGVE+.",
+     "summary": "Results table and user-study bars, then an added TGVE+ table.",
+     "devices": [
+      "progressive_build",
+      "paper_table_paste",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "analysis",
+     "headline": "Video editing abilities emerge from image editing and video generation data, even beyond training tasks.",
+     "summary": "Video of comparisons and emergent abilities while the speaker discusses data-category ablations.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "closing",
+     "headline": "Poster pointer.",
+     "summary": "Poster number and QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICLR bumper with Q&A speech.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10008641",
+   "contribution": "theory",
+   "archetype": "problem_gap_fix",
+   "hook": "The speaker frames the work as setting boundaries on what causal discovery can recover and promises to focus on one tool rather than the results.",
+   "takeaway": "Edge ranks, dual to path ranks, give a tractable route to characterizing distributional equivalence in linear non-Gaussian causal models with arbitrary latents and cycles.",
+   "topics": [
+    "causal discovery",
+    "latent variables",
+    "equivalence classes",
+    "linear non-gaussian models",
+    "graph theory"
+   ],
+   "n_slides": 13,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk characterizes distributional equivalence in linear non-Gaussian latent-variable cyclic causal models.",
+     "summary": "Title slide; speaker says the talk focuses on a new tool.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Latent-variable causal discovery recovers causal graphs, including hidden variables, from partially observed data.",
+     "summary": "Hand-drawn graph-data diagram, then latent variables added.",
+     "devices": [
+      "progressive_build",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "question",
+     "headline": "Can causal discovery be done without structural assumptions?",
+     "summary": "Common structural assumptions are listed, then dimmed as the question appears.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 9,
+     "role": "gap",
+     "headline": "No equivalence characterization is known once latents and cycles are allowed.",
+     "summary": "Equivalence is explained as several graphs generating the same distributions, the classical case is shown, then the gap with latents and cycles is stated.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 12,
+     "role": "gap",
+     "headline": "Path-rank constraints bridge data and graph but are hard to work with.",
+     "summary": "Classical CI-d-separation bridge, then path ranks in the linear non-Gaussian setting, ending with a 'hard to work with' annotation.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 16,
+     "role": "insight",
+     "headline": "Edge ranks are dual to path ranks and offer a more local route from data to graph.",
+     "summary": "Duality table, then a hand-drawn map with a river between data and graph crossed by a path-rank bridge and a new edge-rank bridge.",
+     "devices": [
+      "metaphor_figure",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "contributions",
+     "headline": "The work answers four questions: equivalence test, traversal, representation and recovery algorithm.",
+     "summary": "Four-question list with short answers.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "example",
+     "headline": "An equivalence class of six graphs is connected by edge and cycle operations.",
+     "summary": "Diagram of six equivalent graphs linked by operations.",
+     "devices": []
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "extension",
+     "headline": "An online tool searches the equivalence class of any user-specified graph.",
+     "summary": "Screenshot of equiv.cc.",
+     "devices": []
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "recap",
+     "headline": "An equivalence characterization with latents and cycles and an assumption-free method rest on edge ranks.",
+     "summary": "Three-bullet conclusion.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "closing",
+     "headline": "Thank you.",
+     "summary": "Hand-written thank-you.",
+     "devices": []
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICLR bumper with Q&A speech.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10008760",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "States the goal of letting vision-language models self-improve their reasoning.",
+   "takeaway": "Contrasting visually similar image pairs lets VLMs rectify their own hallucinated rationales and self-improve visual reasoning.",
+   "topics": [
+    "vision-language models",
+    "visual reasoning",
+    "self-improvement",
+    "hallucination",
+    "contrastive data"
+   ],
+   "n_slides": 12,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents self-improving visual reasoning in VLMs through contrast.",
+     "summary": "Title slide.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "gap",
+     "headline": "VLM reasoning relies on language priors and hallucinates, and text-centric self-improvement does not fix it.",
+     "summary": "Spider-leg counting example with the model's wrong rationale in red.",
+     "devices": [
+      "assertion_title",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "insight",
+     "headline": "VLMs see better when contrasting two similar images.",
+     "summary": "A naive answer on one image next to a correct answer when given a contrastive pair.",
+     "devices": [
+      "assertion_title",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "method",
+     "headline": "Contrastive VQA pairs are mined from 21 datasets by dual-embedding matching and difficulty-based sampling.",
+     "summary": "Pipeline figure for data collection, pair hunting and difficulty sampling.",
+     "devices": []
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "method",
+     "headline": "A think-contrast-rethink pipeline rectifies coarse rationales using contrastive analysis.",
+     "summary": "Example dialogue through the three steps.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "method",
+     "headline": "The pipeline yields VisCoR-55K, a dataset of self-rectified rationales used for fine-tuning.",
+     "summary": "Dataset examples with a bottom line.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "results",
+     "headline": "VC-STaR improves Qwen2.5VL consistently over self-improving baselines and existing reasoning datasets.",
+     "summary": "Benchmark table with colour highlights and a verdict line.",
+     "devices": [
+      "table_highlight",
+      "takeaway_line",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "qualitative",
+     "headline": "The self-improved model stays robust under misleading priors.",
+     "summary": "Side-by-side answers of base and VC-STaR models.",
+     "devices": [
+      "qualitative_grid",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "ablation",
+     "headline": "The proposed pair-construction strategy beats editing-based and caption-based alternatives.",
+     "summary": "Bar charts comparing construction strategies across benchmarks.",
+     "devices": [
+      "small_multiples",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "ablation",
+     "headline": "VC-STaR is architecture-agnostic, easy samples hurt, and negative contrastive pairs help most.",
+     "summary": "Three small tables with captions.",
+     "devices": [
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "recap",
+     "headline": "Contrast mitigates visual hallucination, and VC-STaR with VisCoR-55K gives consistent gains.",
+     "summary": "Take-away bullets with a QR code.",
+     "devices": [
+      "text_slide",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICLR bumper with Q&A speech.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10008999",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "A one-slide summary: RL post-training of LLMs relies on crude PPO clipping, and trust-region projections give large gains.",
+   "takeaway": "Replacing PPO-style clipping with token-level trust-region projections (TROLL) gives better and more stable RL fine-tuning of LLMs across models and advantage estimators.",
+   "topics": [
+    "reinforcement learning",
+    "large language models",
+    "trust region",
+    "policy optimization",
+    "rlvr"
+   ],
+   "n_slides": 16,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents TROLL, trust region optimization for LLMs.",
+     "summary": "Title slide with a troll illustration.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "contributions",
+     "headline": "TROLL replaces heuristic PPO clipping with principled trust-region projections and gains on math and code.",
+     "summary": "Motivation bullets summarizing the problem and the result.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "PPO clipping only approximates a trust region, truncating gradients and becoming unstable, and recent variants keep it.",
+     "summary": "PPO objective with pros and cons marked.",
+     "devices": [
+      "assertion_title",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "overview",
+     "headline": "TROLL projects the LLM policy onto a trust region around the old policy and optimizes the unclipped ratio objective.",
+     "summary": "Game-plan steps with a simplex diagram and a cartoon fence labelled trust region.",
+     "devices": [
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "method",
+     "headline": "The KL trust-region projection has a closed-form interpolation of logits with a line-searched step size.",
+     "summary": "Video segment on formalizing and solving the projection.",
+     "devices": []
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "method",
+     "headline": "Sparsifying token distributions keeps memory bounded with about 10% overhead.",
+     "summary": "Bullets and a VRAM/runtime table.",
+     "devices": [
+      "text_slide",
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "overview",
+     "headline": "The TROLL update rolls out, sparsifies, projects violating tokens and takes a gradient step.",
+     "summary": "Pipeline diagram with numbered steps.",
+     "devices": [
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "TROLL keeps gradients, uses the full sparse distribution and enforces per-token constraints.",
+     "summary": "Benefits of TROLL versus PPO clipping and other trust-region methods.",
+     "devices": [
+      "side_by_side",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "example",
+     "headline": "On a toy token simplex, TROLL keeps gradients inside the trust region and removes only diverging directions.",
+     "summary": "Gradient fields for policy ratio, clip and TROLL on a three-token simplex.",
+     "devices": [
+      "toy_example",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "results",
+     "headline": "TROLL beats clipping by over 15% on math and code at equal wall-clock time.",
+     "summary": "Success rate versus wall-clock time with an annotated gain.",
+     "devices": [
+      "chart_annotation",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "results",
+     "headline": "The gain holds across model sizes.",
+     "summary": "Grid of training curves for several Qwen3 sizes.",
+     "devices": [
+      "small_multiples",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "results",
+     "headline": "TROLL improves every advantage estimator tested.",
+     "summary": "Table with highlighted TROLL rows and a training curve.",
+     "devices": [
+      "table_highlight",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "results",
+     "headline": "TROLL helps across other model families and datasets.",
+     "summary": "Table and training curves for several models.",
+     "devices": [
+      "table_highlight",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "recap",
+     "headline": "Clipping is bad and TROLL is good; a drop-in implementation is available.",
+     "summary": "Summary with project-page QR code and poster pointer.",
+     "devices": [
+      "qr_link",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR bumper.",
+     "devices": []
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "backup",
+     "headline": "Sparsification slide repeated after the end.",
+     "summary": "Duplicate of the sparsification slide.",
+     "devices": [
+      "text_slide"
+     ]
+    }
+   ]
+  }
+ ]
+}

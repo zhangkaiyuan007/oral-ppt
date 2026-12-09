@@ -1,0 +1,1224 @@
+{
+ "decks": [
+  {
+   "talk_id": "icml2026-oral-71170",
+   "contribution": "method",
+   "contribution_secondary": "empirical_study",
+   "archetype": "paper_order",
+   "hook": "States that LLMs are pretrained directly on web-scale data, then lists the costs of that recipe before a 'How do humans learn?' analogy.",
+   "takeaway": "A tiny procedural warm-up on algorithmically generated data (0.1-0.3% of tokens) improves large-scale pretraining and reduces the real data needed.",
+   "topics": [
+    "language model pretraining",
+    "synthetic data",
+    "procedural data",
+    "data efficiency",
+    "algorithmic reasoning"
+   ],
+   "n_slides": 15,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Procedural pretraining warms up language models with abstract data.",
+     "summary": "Title slide with authors and affiliations; speaker introduces the joint work.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "LLMs are pretrained directly on web-scale text, code and math, entangling knowledge and abstract skills.",
+     "summary": "Build adds text/code/math example snippets and a red caption about entangled learning of knowledge and abstract skills.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "Direct pretraining fails to robustly learn algorithmic composition and consumes orders of magnitude more data than humans.",
+     "summary": "'The good, the bad' slide stacks title cards of prior papers one per click: LMs as knowledge bases and multitask learners, then limits on composing algorithms and running out of data.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "insight",
+     "headline": "LLM training lacks the first, non-semantic stage of human learning where simple logic scaffolds later knowledge.",
+     "summary": "A 'How do humans learn?' title page leads into an animation of human learning stages (blocks, then semantic knowledge, then reasoning) mapped onto LLM pretraining and post-training, with the missing first stage highlighted.",
+     "devices": [
+      "question_slide",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 15,
+     "role": "method",
+     "headline": "Procedural data from simple algorithms, formal languages and cellular automata is non-semantic, free and difficulty-controllable.",
+     "summary": "Builds up the data types (sort/reverse/union, Dyck languages, elementary cellular automata), then lists three properties and shows the next-token-prediction loss.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 22,
+     "role": "overview",
+     "headline": "Procedural pretraining is a light warm-up stage on 0.1-0.3% of tokens before standard pretraining, measured by data saved.",
+     "summary": "Pipeline diagram built step by step: random init, procedural pretraining, standard pretraining on text/code/math, final model, then a loss-curve inset defining the data-efficiency gain.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 27,
+     "role": "results",
+     "headline": "Procedural warm-up improves language modeling on C4, code and math by 7%, 6% and 2.5 points.",
+     "summary": "Section title with a question bullet, then three learning-curve plots with/without warm-up, improvement figures added under each, and a bold takeaway line.",
+     "devices": [
+      "assertion_title",
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 31,
+     "role": "results",
+     "headline": "Procedural warm-up lifts MBPP code generation from zero to non-zero pass@k after fine-tuning.",
+     "summary": "Question bullet on downstream tasks, then a pass@k plot where the model without warm-up stays at zero, then a takeaway line.",
+     "devices": [
+      "assertion_title",
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 36,
+     "role": "results",
+     "headline": "Procedural warm-up reaches the same loss with up to 45% less natural-language, 33% less code and 14% less math data.",
+     "summary": "Bar charts of semantic tokens needed are revealed per domain with percentage labels, ending in a takeaway line.",
+     "devices": [
+      "assertion_title",
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 41,
+     "role": "analysis",
+     "headline": "Procedural skills localize in different transformer components depending on the target domain.",
+     "summary": "Selective weight transfer (full, MLP-only, attention-only) is compared per domain, bars added one domain at a time; MLP best for language, attention for code, full for math.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 42,
+     "page_end": 47,
+     "role": "analysis",
+     "headline": "Different procedural generators teach different algorithmic skills, so the generator choice matters.",
+     "summary": "Bar charts for context recall, addition and multiplication diagnostic tasks are added one by one, with the best generator boxed in green, then a takeaway line.",
+     "devices": [
+      "progressive_build",
+      "chart_annotation",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 48,
+     "page_end": 52,
+     "role": "extension",
+     "headline": "Procedural warm-up also improves vision transformers' training speed and accuracy on image datasets.",
+     "summary": "'The bigger picture' asks whether priors transfer across modalities, then builds a schematic of the authors' companion CVPR 2026 work warming up a ViT and a training curve.",
+     "devices": [
+      "question_slide",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 53,
+     "page_end": 57,
+     "role": "recap",
+     "headline": "A tiny procedural warm-up injects general algorithmic priors that give a better starting point across domains and modalities.",
+     "summary": "Summary bullets are added one per click next to a project-page QR code, with the poster location on the last page.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 58,
+     "page_end": 58,
+     "role": "non_content",
+     "headline": "The talk is followed by Q&A over the venue bumper.",
+     "summary": "ICML bumper frame while audience questions on generator choice and the role of warm-up are answered.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2026-oral-71171",
+   "contribution": "benchmark_dataset",
+   "archetype": "artifact_tour",
+   "archetype_secondary": "example_driven",
+   "hook": "Frames agents that serve an organization rather than the user, then plays out one 'No Service abroad' support call turn by turn.",
+   "takeaway": "Giving the simulated user its own world to act in (dual control) yields a more realistic and reliable agent benchmark, and benchmarks stay useful by gaining new dimensions.",
+   "topics": [
+    "llm agents",
+    "benchmark",
+    "conversational agents",
+    "user simulation",
+    "tool use"
+   ],
+   "n_slides": 14,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "tau2-bench evaluates conversational agents in a dual-control environment.",
+     "summary": "Title slide with authors, logos and QR codes to leaderboard and code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Customer-service agents must reason, act, follow the organization's policy and communicate with a user they are not aligned with.",
+     "summary": "Org-agent-customer diagram, an example customer request, and four demand cards; places the work as the second generation of tau-bench.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 12,
+     "role": "example",
+     "headline": "Fixing 'No Service' abroad required both the agent and the user to act in their coupled worlds.",
+     "summary": "A chat transcript is built turn by turn beside the user's phone state and the agent's CRM state, from airplane mode to roaming, ending in a deterministic success check and 'The fix took both hands'.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 15,
+     "role": "method",
+     "headline": "tau2-bench gives the simulated user a world with tools and state, coupled to the agent's world.",
+     "summary": "The original tau-bench diagram with a talk-only user is shown, a callout states it could not simulate the call, then the user side is redrawn with its own phone world.",
+     "devices": [
+      "diagram_morph",
+      "progressive_build",
+      "problem_solution_pair"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 20,
+     "role": "method",
+     "headline": "Tasks are provable by construction: inject root causes into a working world and check the final state.",
+     "summary": "Root causes (airplane mode, roaming off) are composed one per click alongside their solution actions, ending with counts 15 subtask groups, 2,285 tasks, 114 released.",
+     "devices": [
+      "progressive_build",
+      "assertion_title",
+      "big_number"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 22,
+     "role": "results",
+     "headline": "Telecom is the hardest domain for every model, and the bottleneck is coordination rather than reasoning.",
+     "summary": "Pass^1 bars by domain for four models, then an added comparison where the agent solves the same tickets alone versus guiding the user.",
+     "devices": [
+      "assertion_title",
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "results",
+     "headline": "Success collapses to zero beyond about seven required user actions.",
+     "summary": "Bar chart of pass rate by number of user actions with a difficulty hierarchy of issues and a callout.",
+     "devices": [
+      "assertion_title",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "ablation",
+     "headline": "Grounding the user simulator in a world cuts critical and total simulation errors versus a prompt-only user.",
+     "summary": "Horizontal bars of user-simulator error rates per domain, prompt-only versus grounded, with a bottom banner 'Don't prompt for a reliable simulator. Provide a world.'",
+     "devices": [
+      "assertion_title",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 28,
+     "role": "results",
+     "headline": "Within a year, scores on tau2-bench rose sharply as models improved at long-horizon coordination.",
+     "summary": "A timeline plot of scores per domain is shown empty, a short video plays, then the plot with annotations and a callout on what the rise means.",
+     "devices": [
+      "assertion_title",
+      "chart_annotation",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 33,
+     "role": "extension",
+     "headline": "Benchmarks should gain new dimensions: tau-voice and tau-knowledge reuse the same machinery and are far from saturated.",
+     "summary": "The score timeline is extended with tau-voice and tau-knowledge cards and QR codes, short clips, and a note that voice and knowledge have not been combined.",
+     "devices": [
+      "assertion_title",
+      "qr_link",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 34,
+     "role": "recap",
+     "headline": "What kept tau-bench useful was maintenance: a benchmark stays true only if it is used and maintained.",
+     "summary": "Timeline of tau-bench versions and a thank-you band to the community with QR codes.",
+     "devices": [
+      "assertion_title",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 35,
+     "role": "closing",
+     "headline": "Thank you.",
+     "summary": "Thank-you page in Korean and English with the project link.",
+     "devices": []
+    },
+    {
+     "page_start": 36,
+     "page_end": 36,
+     "role": "non_content",
+     "headline": "Q&A begins over the venue bumper.",
+     "summary": "ICML bumper frame while the first audience questions are asked.",
+     "devices": []
+    },
+    {
+     "page_start": 37,
+     "page_end": 37,
+     "role": "backup",
+     "headline": "The dimensions slide is revisited while answering why telecom saturated faster.",
+     "summary": "Score timeline slide shown again during Q&A about additive task composition and tau-knowledge harnesses.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2026-oral-71172",
+   "contribution": "empirical_study",
+   "archetype": "empirical_study",
+   "archetype_secondary": "question_driven",
+   "hook": "Asks what the future of agent research is, then contrasts 'AGI is here' headlines with reports that most enterprise agent pilots fail.",
+   "takeaway": "Production agents mostly use closed frontier models without post-training, rely on humans for evaluation and constrained deployment for reliability, which points to concrete research opportunities.",
+   "topics": [
+    "llm agents",
+    "production deployment",
+    "survey study",
+    "agent evaluation",
+    "reliability"
+   ],
+   "n_slides": 27,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Measuring Agents in Production asks about the future of agent research.",
+     "summary": "Title slide with the MAP logo, presenters, author list and institution logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "hook",
+     "headline": "Agents are being deployed everywhere, so where is agent research heading?",
+     "summary": "Full-slide illustration of many robot faces around a large 'Agents' robot.",
+     "devices": [
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Researchers have little visibility into proprietary production agents, and public signals contradict each other.",
+     "summary": "A cartoon of researchers peering at distant 'Real-World Production Agents', then CEO 'AGI is here' headlines set against an MIT report that most pilots fail.",
+     "devices": [
+      "metaphor_figure",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "contributions",
+     "headline": "MAP is the first study to provide a snapshot of the current landscape of production agents.",
+     "summary": "The researcher cartoon returns with the MAP logo and a framed one-sentence claim.",
+     "devices": [
+      "recurring_motif",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "setup",
+     "headline": "A 7-month study combined a 306-response survey (86 in deployment) with 20 in-depth interview case studies across 5 domains.",
+     "summary": "Two panels with large counts for the public survey and in-depth interviews along a timeline.",
+     "devices": [
+      "big_number",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "setup",
+     "headline": "Interviewees span organizations from seed to mature and 26 application domains.",
+     "summary": "Bar charts of organization maturity and application domain are added one after the other.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 10,
+     "role": "overview",
+     "headline": "MAP covers 19 aspects of how engineers build production agents.",
+     "summary": "A numbered list of 19 studied aspects, then the first item highlighted as the speaker gives examples.",
+     "devices": [
+      "moving_highlight",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 13,
+     "role": "contributions",
+     "headline": "MAP data reveals research opportunities such as sample-efficient post-training and cost-quality optimization.",
+     "summary": "Boxes linking an observation to a research opportunity are added one per click.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "signpost",
+     "headline": "The talk zooms in on five aspects: models, post-training, number of models, evaluation and challenges.",
+     "summary": "The 19-item list returns with five items highlighted in orange.",
+     "devices": [
+      "agenda_progress",
+      "checklist_callback"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 17,
+     "role": "results",
+     "headline": "Most teams (85%) use proprietary frontier models; open models only for inference cost or compliance.",
+     "summary": "Callout box and bar chart of open vs closed models, with the two exceptions revealed one at a time.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 19,
+     "role": "example",
+     "headline": "An insurance agent costs a few dollars per case with a frontier model, versus days of clinician review.",
+     "summary": "The architecture of an interviewed insurance agent set against a human clinician, then a cost/time comparison of agent and human workflow.",
+     "devices": [
+      "side_by_side",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 21,
+     "role": "results",
+     "headline": "Always using strong models signals opportunities in cost-quality optimization and context management.",
+     "summary": "The open/closed slide returns with a green box of research opportunities and a QR code to the authors' follow-up work.",
+     "devices": [
+      "takeaway_line",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 25,
+     "role": "results",
+     "headline": "70% of teams do no post-training, because models suffice, data is lacking or cost outweighs benefit.",
+     "summary": "An ICML logo with 'Learning' circled asks where the learning is, then a bar chart of post-training use with reasons, exceptions and a green research-opportunity box.",
+     "devices": [
+      "question_slide",
+      "takeaway_line",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "results",
+     "headline": "Most agents coordinate multiple models for functional and operational reasons.",
+     "summary": "Bar chart of number of models used with reasons and a research-opportunity box.",
+     "devices": [
+      "takeaway_line",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 32,
+     "role": "results",
+     "headline": "Most teams do not compare against non-agentic baselines because none exist, and humans remain central to evaluation.",
+     "summary": "Stacked bars of baseline comparison are annotated, then a chart of evaluation methods is added, ending with a callout.",
+     "devices": [
+      "progressive_build",
+      "chart_annotation",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 36,
+     "role": "example",
+     "headline": "In the insurance agent, low-confidence and sampled cases go to human review at runtime.",
+     "summary": "A runtime evaluation pipeline is drawn step by step: request, agent, confidence threshold, approval, human review, sampling, then research directions.",
+     "devices": [
+      "progressive_build",
+      "running_example",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 37,
+     "role": "results",
+     "headline": "Reliability is the top unsolved challenge at all development stages.",
+     "summary": "Callout and bar chart of top challenges with an IEEE definition of reliability.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 38,
+     "role": "results",
+     "headline": "Practitioners achieve reliability through constrained deployment: read-only agents, sandboxes and abstraction layers.",
+     "summary": "Icon list of three constraint strategies with a research-opportunity box.",
+     "devices": [
+      "takeaway_line",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 39,
+     "role": "signpost",
+     "headline": "Many more dimensions are covered in the paper.",
+     "summary": "The 19-aspect list returns with the five discussed items highlighted.",
+     "devices": [
+      "checklist_callback"
+     ]
+    },
+    {
+     "page_start": 40,
+     "page_end": 40,
+     "role": "signpost",
+     "headline": "What does this mean for us as researchers?",
+     "summary": "Section divider with the stargazing cartoon and a question band.",
+     "devices": [
+      "question_slide",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 41,
+     "page_end": 44,
+     "role": "recap",
+     "headline": "Trends observed in 2025 hold in 2026, and MAP maps findings to research opportunities.",
+     "summary": "Cartoon of observed 2026 trends, then a grid of finding-to-opportunity boxes with groups highlighted in turn.",
+     "devices": [
+      "moving_highlight",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 45,
+     "page_end": 46,
+     "role": "closing",
+     "headline": "Thanks to participants; a second MAP survey is open.",
+     "summary": "Thank-you envelope, then a slide inviting participation in the 2026 survey with QR codes for the survey and paper.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 47,
+     "page_end": 47,
+     "role": "non_content",
+     "headline": "Q&A takes place over the venue bumper.",
+     "summary": "ICML bumper frame while questions on survey versus interviews are answered.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2026-oral-71173",
+   "contribution": "system",
+   "contribution_secondary": "benchmark_dataset",
+   "archetype": "paper_order",
+   "hook": "States that code agents are moving into high-privilege software work, making security a fundamental capability.",
+   "takeaway": "A decoupled multi-agent pipeline can turn sparse CVE records into executable, expert-level security tasks at scale for benchmarking and training.",
+   "topics": [
+    "code agents",
+    "software security",
+    "benchmark",
+    "multi-agent systems",
+    "synthetic tasks"
+   ],
+   "n_slides": 19,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "CVE-Factory scales expert-level agentic tasks for code security vulnerabilities.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Code agents are moving toward high-privilege tasks, so security becomes a fundamental capability.",
+     "summary": "Background bullets with a diagram from code agent to high-privilege tasks to security risk.",
+     "devices": [
+      "section_tag",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "CVE databases hold static metadata, while agent training needs executable environments, tests and fixes that take experts 10+ hours to reproduce.",
+     "summary": "Bullets and a comparison of current CVE resources with the components of an agentic task.",
+     "devices": [
+      "section_tag",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "SWE-style task pipelines start from fixed anchors, but CVE reproduction must recover repo, environment, patch and tests from sparse records.",
+     "summary": "Diagram contrasting the SWE pipeline with CVE reproduction requirements such as network topology and multi-language codebases.",
+     "devices": [
+      "section_tag",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "A single agent reproducing a CVE suffers artifact explosion, long verification chains, context overflow and verification drift.",
+     "summary": "Single-agent bottlenecks listed beside core design principles: task decomposition, context isolation, agent autonomy.",
+     "devices": [
+      "section_tag",
+      "problem_solution_pair"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "overview",
+     "headline": "CVE-Factory runs six stages with isolated agents, from analysis to holistic validation.",
+     "summary": "Full workflow diagram of analyzer, generator, environment builder, validators and checker.",
+     "devices": [
+      "section_tag",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "Running the factory required solving Docker caching, networking and file-handle infrastructure problems.",
+     "summary": "Five panels describing infrastructure challenges.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "results",
+     "headline": "CVE-Factory matches or exceeds expert reproductions on PatchEval in solutions, environments and tests.",
+     "summary": "Cross-validation of solutions (95%), environments (96%) and test quality (74% equal or better) with a conclusion bar.",
+     "devices": [
+      "section_tag",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "results",
+     "headline": "CVE-Factory reproduces a CVE in about 48 minutes, a 6-30x speedup over manual work.",
+     "summary": "Case study panel with a large speedup figure.",
+     "devices": [
+      "section_tag",
+      "big_number"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "results",
+     "headline": "On 554 real-world CVEs, 66% of reproductions pass strict manual validation.",
+     "summary": "Validation funnel with counts and languages.",
+     "devices": [
+      "section_tag",
+      "big_number"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "limitations",
+     "headline": "Half of failed reproductions replace the real vulnerable program with a mock implementation.",
+     "summary": "Six failure categories with percentages and small icons.",
+     "devices": [
+      "section_tag",
+      "failure_gallery"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "method",
+     "headline": "LiveCVEBench is a continuously updated benchmark of 190 tasks with multi-container and AI-related CVEs.",
+     "summary": "Statistics cards and a comparison table with Terminal-Bench and PatchEval.",
+     "devices": [
+      "section_tag",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "results",
+     "headline": "Even the best model-framework pair solves under 50% of LiveCVEBench tasks.",
+     "summary": "Full results table of 10 models and 4 frameworks with a key-findings box.",
+     "devices": [
+      "section_tag",
+      "paper_table_paste",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "results",
+     "headline": "Most models drop in performance on CVEs released after their cutoff.",
+     "summary": "Bar-and-line chart of pre- versus post-release pass rates per model.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "analysis",
+     "headline": "Post-release CVEs are harder because localization is slower, coupling security ability to general SWE ability.",
+     "summary": "Evidence of steps to first useful edit, trajectory examples and a diagnosis panel.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "results",
+     "headline": "Fine-tuning Qwen3-32B on CVE-Factory trajectories improves LiveCVEBench, PatchEval and Terminal-Bench.",
+     "summary": "Table of models with and without CVE data plus a performance-improvement box.",
+     "devices": [
+      "section_tag",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "analysis",
+     "headline": "The decoupled design spreads runtime and cost evenly across stages rather than one bottleneck.",
+     "summary": "Histograms of runtime per agent stage under a 'Discussion' header.",
+     "devices": [
+      "section_tag",
+      "small_multiples",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "recap",
+     "headline": "CVE-Factory, LiveCVEBench and scaled training data close the gap between sparse CVE metadata and executable tasks.",
+     "summary": "Three conclusion bullets with five QR codes for code, paper, model, train set and leaderboard.",
+     "devices": [
+      "section_tag",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "closing",
+     "headline": "The presenter is seeking job opportunities.",
+     "summary": "Job-seeking slide with homepage and CV QR codes.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "non_content",
+     "headline": "Q&A takes place over the venue bumper.",
+     "summary": "ICML bumper frame during a question about AI-related CVEs.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2026-oral-71174",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Introduces multi-agent collaboration with background bullets and a Minecraft house-building example.",
+   "takeaway": "Optimizing both the agents and their communication structure with contrastive LLM-based optimization improves multi-agent collaboration across code, math and reasoning tasks.",
+   "topics": [
+    "llm agents",
+    "multi-agent systems",
+    "prompt optimization",
+    "code generation",
+    "reasoning"
+   ],
+   "n_slides": 56,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "OMAC is a holistic optimization framework for LLM-based multi-agent collaboration.",
+     "summary": "Title slide with authors, affiliation and date.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "signpost",
+     "headline": "Introduction & Background.",
+     "summary": "Section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Multi-agent collaboration divides tasks among agents that communicate across multiple stages.",
+     "summary": "Bullets on agent roles, communication and multi-stage processes.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "example",
+     "headline": "Building a Minecraft house shows multiple agents, communication and a multi-round process.",
+     "summary": "A pasted figure of architect/designer/engineer agents over three rounds with bullets.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "question",
+     "headline": "Which agents to create and optimize, and how they should communicate, are the key questions.",
+     "summary": "Two key questions on agent creation and communication structure.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Prior work hand-crafts agents and structures, and most work does not optimize at all.",
+     "summary": "Related-work bullets on agent creation, communication structure and optimization.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "gap",
+     "headline": "DyLAN uses fixed agents, fully connected communication and manual rules for agent selection.",
+     "summary": "DyLAN figure with limitations, then a text slide on its selection procedure.",
+     "devices": [
+      "paper_figure_paste",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "gap",
+     "headline": "AvaTaR optimizes one agent per step while the communication structure stays fixed.",
+     "summary": "AvaTaR figure with bullets on its scope.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "signpost",
+     "headline": "Target & Method.",
+     "summary": "Section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "contributions",
+     "headline": "OMAC is a general framework that optimizes both agents and their communication structure.",
+     "summary": "Two target bullets.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "method",
+     "headline": "Functional optimization improves existing agents or generates new ones.",
+     "summary": "Fun-1 and Fun-2 dimension definitions.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "method",
+     "headline": "Structural optimization trains three LLM controllers that select agents and decide communication.",
+     "summary": "Str-1 to Str-3 dimension definitions.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "method",
+     "headline": "Each dimension is optimized by a Semantic Initializer and a Contrastive Comparator over positive-negative pairs.",
+     "summary": "Algorithm diagram with descriptions of the two modules.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "example",
+     "headline": "Agent optimization (Fun-1) is shown on a programmer agent's prompts.",
+     "summary": "Diagram filled with concrete prompt texts flowing through initializer and comparator.",
+     "devices": []
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "method",
+     "headline": "Multiple dimensions are optimized iteratively, one at a time, to keep contrastive reasoning effective.",
+     "summary": "Iterative optimization diagram with explanatory bullets.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "method",
+     "headline": "Only the individually most beneficial dimensions enter iterative optimization to limit compute.",
+     "summary": "Text slide on train/test protocol and computational efficiency.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "signpost",
+     "headline": "Applications & Experiments.",
+     "summary": "Section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "setup",
+     "headline": "Code generation is evaluated on HumanEval with Pass@1 using gpt-3.5-turbo.",
+     "summary": "Task figure with dataset, metric and base LLM.",
+     "devices": []
+    },
+    {
+     "page_start": 20,
+     "page_end": 21,
+     "role": "example",
+     "headline": "The Fun-1 example and the initializer and comparator prompts illustrate optimization on code generation.",
+     "summary": "The earlier example diagram is repeated, then the prompts for the two modules are shown.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "results",
+     "headline": "Optimizing each functional dimension beats the baselines on HumanEval.",
+     "summary": "Table of baselines and OMAC per functional dimension.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "results",
+     "headline": "Optimizing each structural dimension also beats the baselines on HumanEval.",
+     "summary": "Table of baselines and OMAC per structural dimension.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "results",
+     "headline": "Iteratively optimizing two dimensions improves further over three iterations.",
+     "summary": "Two line plots for best and sub-optimal dimension pairs.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "setup",
+     "headline": "Arithmetic reasoning is evaluated on MATH with accuracy.",
+     "summary": "Task figure with dataset, metric and base LLM.",
+     "devices": []
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "results",
+     "headline": "OMAC outperforms baselines on MATH in every single dimension.",
+     "summary": "Table of baselines and OMAC structural and functional dimensions.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "qualitative",
+     "headline": "The optimized system prompt is more detailed and step-by-step than the original.",
+     "summary": "System prompt before and after optimization.",
+     "devices": [
+      "before_after"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "results",
+     "headline": "Iterative multi-dimension optimization improves MATH accuracy.",
+     "summary": "Two line plots of iterative optimization.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "setup",
+     "headline": "General reasoning is evaluated on MMLU with accuracy.",
+     "summary": "Task figure with dataset, metric and base LLM.",
+     "devices": []
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "results",
+     "headline": "OMAC outperforms baselines on MMLU in every single dimension.",
+     "summary": "Table of baselines and OMAC per dimension.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 31,
+     "role": "results",
+     "headline": "Iterative multi-dimension optimization improves MMLU accuracy.",
+     "summary": "Two line plots of iterative optimization.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 32,
+     "role": "qualitative",
+     "headline": "The optimized Str-2 controller prompt adds explicit selection criteria.",
+     "summary": "Controller prompt before and after optimization with highlighted text.",
+     "devices": [
+      "before_after"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 33,
+     "role": "ablation",
+     "headline": "Removing the Contrastive Comparator lowers accuracy in every dimension, so both modules matter.",
+     "summary": "Ablation table of OMAC-C versus OMAC.",
+     "devices": [
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 34,
+     "role": "signpost",
+     "headline": "Future Work & Conclusion.",
+     "summary": "Section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 35,
+     "page_end": 35,
+     "role": "recap",
+     "headline": "OMAC optimizes multi-agent collaboration along five structural and functional dimensions.",
+     "summary": "Conclusion bullets.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 36,
+     "role": "limitations",
+     "headline": "OMAC is costly and variable because it relies on LLM reasoning over the whole training set.",
+     "summary": "Limitation and future-work bullets.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 38,
+     "role": "closing",
+     "headline": "Thank you.",
+     "summary": "Thank-you slide and a university logo slide.",
+     "devices": []
+    },
+    {
+     "page_start": 39,
+     "page_end": 39,
+     "role": "backup",
+     "headline": "Iterative optimization outperforms joint optimization.",
+     "summary": "Appendix plots comparing iterative and joint optimization.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 40,
+     "page_end": 41,
+     "role": "backup",
+     "headline": "OMAC is stable across initial collection size and number of contrasting iterations.",
+     "summary": "Hyperparameter sensitivity tables.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 42,
+     "page_end": 51,
+     "role": "backup",
+     "headline": "Prompt templates for the Semantic Initializer and Contrastive Comparator are listed for each dimension.",
+     "summary": "Full prompt templates for general reasoning.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 52,
+     "page_end": 56,
+     "role": "backup",
+     "headline": "Prompts before and after optimization are shown for each dimension.",
+     "summary": "Tables of default and optimized prompts.",
+     "devices": [
+      "before_after"
+     ]
+    }
+   ]
+  }
+ ]
+}

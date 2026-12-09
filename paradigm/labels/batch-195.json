@@ -1,0 +1,993 @@
+{
+ "decks": [
+  {
+   "talk_id": "icml2025-oral-47217",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Opens by asking how a user who buys a trained model could know it is suitable for their own unlabeled data.",
+   "takeaway": "A suitability filter lets the model provider certify, with bounded false-positive rate, that accuracy on a user's unlabeled data has not dropped beyond a margin.",
+   "topics": [
+    "distribution shift",
+    "model evaluation",
+    "hypothesis testing",
+    "calibration",
+    "ml deployment"
+   ],
+   "n_slides": 9,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents Suitability Filter, a statistical framework for evaluating classifiers in deployment.",
+     "summary": "Title slide with four author photos and affiliations; the speaker opens with the question of how a user can know a model suits their data.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Validation-stage accuracy guarantees do not transfer to a user whose data come from a shifted distribution.",
+     "summary": "A classification pipeline (data preparation, training, evaluation, deployment) is built up step by step, then a deployment shift example (FMoW aerial imagery) shows train and deployment distributions diverging.",
+     "devices": [
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 10,
+     "role": "context",
+     "headline": "The setting is a provider with labeled source data and a user with only unlabeled target data asking whether the model meets a minimum accuracy.",
+     "summary": "A provider/user exchange diagram is built message by message, ending with 'just try it out' marked as a warning and 'I can give you a suitability guarantee' marked green.",
+     "devices": [
+      "progressive_build",
+      "assertion_title",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "context",
+     "headline": "A model is suitable if its accuracy on user data is at least test accuracy minus a margin, which must be proxied without labels.",
+     "summary": "The informal and formal definitions of suitability are given with the unknown term highlighted, ending in a boxed question about proxying accuracy without labels.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 19,
+     "role": "overview",
+     "headline": "A correctness-probability estimator feeds a non-inferiority test that decides suitable or inconclusive.",
+     "summary": "The overview diagram is built stage by stage: classifier, correctness estimator trained on a held-out suitability set with uncertainty signals, estimated correctness on test and user data, and a non-inferiority test outputting SUITABLE or INCONCLUSIVE.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 21,
+     "role": "theory",
+     "headline": "If the correctness estimator is delta-calibrated, an adjusted margin bounds the end-to-end false positive rate.",
+     "summary": "A theorem on bounded false positive rate under delta-calibration and a lemma bounding the estimator's bias are stated on a text slide.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 24,
+     "role": "method",
+     "headline": "Routinely collecting a small labeled set lets the provider estimate miscalibration and adjust the margin.",
+     "summary": "Bullets explain that the deltas require labels, borrow an idea from quality assurance, give the empirical margin adjustment equations and a calibration plot, ending in a boxed takeaway.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "results",
+     "headline": "Across 29k experiments, false suitability decisions stay bounded and drops above about 4% are detected.",
+     "summary": "A bar chart of the percentage of suitable decisions versus accuracy difference, with false positives in red and true positives in green.",
+     "devices": [
+      "assertion_title",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 29,
+     "role": "recap",
+     "headline": "Suitability filters act as computational model cards with guarantees and are practical and effective.",
+     "summary": "Conclusion bullets are revealed one by one, followed by author photos, a QR code and a poster pointer.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "non_content",
+     "headline": "The recording ends with the venue bumper.",
+     "summary": "ICML bumper frame; trailing speech is Q&A.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2025-oral-47218",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Opens by stating that deployed agents face new, partially observable problems that require test-time exploration, illustrated with a coding assistant and scientific discovery.",
+   "takeaway": "Training LLMs on diverse self-generated interaction trajectories with a learning-potential curriculum (Paprika) teaches in-context exploration that transfers to unseen tasks.",
+   "topics": [
+    "llm agents",
+    "exploration",
+    "curriculum learning",
+    "preference optimization",
+    "sequential decision making"
+   ],
+   "n_slides": 16,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents training a generally curious agent.",
+     "summary": "Title slide with seven author photos and university logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Agents deployed in new, partially observable environments must explore to gather information.",
+     "summary": "Three bullets with icons are revealed one per click: new problems need new information, partial observability, and the need to explore.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 9,
+     "role": "context",
+     "headline": "Coding assistants and scientific discovery both require information gathering where exploration is costly.",
+     "summary": "A coding assistant exchange is built up to a highlighted problem (Dijkstra fails on negative weights), followed by the Large Hadron Collider as an example of expensive exploration.",
+     "devices": [
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "gap",
+     "headline": "Without specific fine-tuning, LLMs struggle even on simple bandit exploration problems.",
+     "summary": "A cited bandit plot shows GPT-4 trailing UCB and Thompson sampling; a closing line states that models need in-context, task-agnostic information seeking.",
+     "devices": [
+      "takeaway_line",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "signpost",
+     "headline": "Paprika learns amortized exploration.",
+     "summary": "Section divider naming the method.",
+     "devices": []
+    },
+    {
+     "page_start": 13,
+     "page_end": 17,
+     "role": "overview",
+     "headline": "Paprika constructs diverse exploration tasks, selects them by curriculum, samples diverse trajectories and trains on successful ones.",
+     "summary": "Four numbered idea columns are added one per click with an idea caption each, closing on the full loop labelled Paprika and 'Learning amortized exploration'.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 19,
+     "role": "method",
+     "headline": "Ten diverse task groups such as Twenty Questions and Wordle each generate many instances requiring strategic exploration.",
+     "summary": "A two-column list of task groups is shown, then annotated with task counts and turn limits.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 21,
+     "role": "method",
+     "headline": "Each task is rolled out K=20 times with high-temperature min-p sampling to obtain diverse trajectories for DPO.",
+     "summary": "Example 20 Questions and Customer Service trajectories are shown, then min-p sampling equations are added, under the line 'You cannot learn that which you cannot sample'.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 23,
+     "role": "gap",
+     "headline": "Data generation is the bottleneck, but whether a task is suitable cannot be known without expensive rollouts.",
+     "summary": "An arithmetic-to-calculus ladder illustrates choosing tasks of the right difficulty, and a highlighted 'Problem' line is added.",
+     "devices": [
+      "metaphor_figure",
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 26,
+     "role": "method",
+     "headline": "Learning potential, the reward standard deviation over the mean, measures how much a policy can learn from a task.",
+     "summary": "Bullets define reward variance and mean over K trajectories, then the learning-potential formula is shown large.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 31,
+     "role": "method",
+     "headline": "Under task-group assumptions, choosing which group to train on becomes a multi-armed bandit over learning potential.",
+     "summary": "Two assumptions are added one at a time beside the formula, followed by the bandit formulation with arms and rewards.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 32,
+     "role": "signpost",
+     "headline": "Experimental results follow.",
+     "summary": "Section divider 'Experimental Results'.",
+     "devices": []
+    },
+    {
+     "page_start": 33,
+     "page_end": 34,
+     "role": "results",
+     "headline": "Paprika improves median normalized performance by about 35% on Llama and 10% on Gemma and helps 8 of 10 task groups.",
+     "summary": "A bar chart of base versus Paprika models gains arrows with +35% and +10% as bullets are revealed.",
+     "devices": [
+      "assertion_title",
+      "chart_annotation",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 42,
+     "role": "results",
+     "headline": "Training on other task groups transfers: leave-one-out training is about 11% above the base model on unseen task groups.",
+     "summary": "Single-task-group and leave-one-out settings are introduced one at a time, with bars and annotations for the -15% drop and +11% gain.",
+     "devices": [
+      "assertion_title",
+      "progressive_build",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 43,
+     "page_end": 45,
+     "role": "ablation",
+     "headline": "Curriculum sampling beats uniform sampling in average and pass@4 success across all difficulty levels.",
+     "summary": "Three plots compare curriculum, uniform and base model on Twenty Questions over three rounds, with bullets revealed below.",
+     "devices": [
+      "assertion_title",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 46,
+     "page_end": 47,
+     "role": "recap",
+     "headline": "General agents need exploration, which is learnable from diverse tasks, and curriculum learning helps.",
+     "summary": "Takeaways and contributions bullets with a poster pointer, then future directions added.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 48,
+     "page_end": 48,
+     "role": "non_content",
+     "headline": "The recording ends with the venue bumper.",
+     "summary": "ICML bumper frame; trailing speech is Q&A.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2025-oral-47219",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Opens with a definition of domain generalization and its spurious-correlation challenge.",
+   "takeaway": "GENIE, an optimizer that preconditions each parameter's update by its one-step generalization ratio, balances parameter contributions and improves domain generalization.",
+   "topics": [
+    "domain generalization",
+    "optimization",
+    "optimizers",
+    "generalization theory"
+   ],
+   "n_slides": 22,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents one-step generalization ratio guided optimization for domain generalization.",
+     "summary": "Title slide with three author photos and lab logo.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Domain generalization trains on source domains to perform on unseen targets, where spurious correlations are the main challenge.",
+     "summary": "Training and test images of animals in different styles with bullets on the task and its key challenge.",
+     "devices": [
+      "keyword_color",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Gradient-alignment and gradient-signal-to-noise dropout methods either reinforce spurious features or only switch updates on and off.",
+     "summary": "Two slides of previous research with cited figures, closing on an arrow line calling for an optimizer that adapts update strength per parameter.",
+     "devices": [
+      "takeaway_line",
+      "keyword_color",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "insight",
+     "headline": "Generalization improves when each parameter's contribution is balanced, using OSGR to scale updates.",
+     "summary": "A claim title branches into How (an optimizer) and What (OSGR) and resolves to GENIE.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "overview",
+     "headline": "GENIE combines preconditioning with noise injection and random masking.",
+     "summary": "The algorithm box on the left is linked to three dashed component boxes.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "OSGR decomposes into a gradient-update ratio and a generalization ability, and standard optimizers over-update high-gradient parameters.",
+     "summary": "The OSGR definition with a loss-curve sketch and labelled terms.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "GENIE's preconditioning factor removes the update-ratio term so every parameter contributes equally to generalization.",
+     "summary": "The previous OSGR formula and GENIE's modified formulation are set side by side in boxes.",
+     "devices": [
+      "side_by_side",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "signpost",
+     "headline": "Theoretical analysis follows.",
+     "summary": "Section divider 'Theoretical Analysis'.",
+     "devices": []
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "theory",
+     "headline": "GENIE's preconditioning yields a higher OSGR than a uniform balancing scheme.",
+     "summary": "Two corollaries give OSGR under preconditioning and for GENIE, with a Jensen inequality bound and a 'Higher OSGR' callout.",
+     "devices": [
+      "takeaway_line",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "theory",
+     "headline": "GENIE tightens a PAC-Bayes generalization bound by reducing both the sensitivity and KL terms.",
+     "summary": "The PAC-Bayes bound with labelled terms, SAM's objective boxed against GENIE's.",
+     "devices": [
+      "equation_annotation",
+      "side_by_side",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "theory",
+     "headline": "Under standard assumptions GENIE converges at a rate comparable to SGD in non-convex settings.",
+     "summary": "Three boxed assumptions and the convergence-rate result in a highlighted box.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "signpost",
+     "headline": "Experiments follow.",
+     "summary": "Section divider 'Experiments'.",
+     "devices": []
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "results",
+     "headline": "GENIE outperforms existing optimizers on average across domain generalization benchmarks.",
+     "summary": "A table of optimizers on five DG datasets with GENIE's row and gains highlighted.",
+     "devices": [
+      "table_highlight",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "results",
+     "headline": "GENIE converges faster and trains faster than SAM.",
+     "summary": "A table of accuracy by iteration and training time with GENIE highlighted, plus the convergence-rate callout.",
+     "devices": [
+      "table_highlight",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "results",
+     "headline": "Used as an optimizer, GENIE also improves existing DG algorithms.",
+     "summary": "A table of DG algorithms with GENIE-combined rows highlighted and annotations.",
+     "devices": [
+      "table_highlight",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "results",
+     "headline": "GENIE improves single-domain generalization alone and combined with existing methods.",
+     "summary": "An SDG table with standalone and combined rows highlighted and annotated.",
+     "devices": [
+      "table_highlight",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "analysis",
+     "headline": "GENIE spreads update magnitudes evenly across parameters while other optimizers concentrate them.",
+     "summary": "Heatmaps of normalized update magnitude per optimizer and dataset, with GENIE's row boxed.",
+     "devices": [
+      "small_multiples",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "analysis",
+     "headline": "GENIE converges toward flatter regions of the loss landscape.",
+     "summary": "Loss-landscape surfaces and trajectories for several optimizers with a callout on the tighter generalization objective.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "analysis",
+     "headline": "GENIE keeps OSGR consistently higher than other optimizers during training.",
+     "summary": "OSGR curves over iterations with the higher-OSGR result boxed.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "analysis",
+     "headline": "GENIE yields clear class separation across domains in feature space.",
+     "summary": "UMAP plots before training and for SGD, Adam and GENIE.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "recap",
+     "headline": "GENIE is a plug-and-play optimizer that balances parameter contributions via OSGR.",
+     "summary": "Summary and contribution bullets.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2025-oral-47221",
+   "contribution": "method",
+   "archetype": "demo_first",
+   "hook": "Shows that text-to-image diffusion models are popular but hard to interpret, then previews ConceptAttention saliency maps.",
+   "takeaway": "Projecting concept-token outputs of multimodal attention in diffusion transformers gives high-quality saliency maps for any concept without training.",
+   "topics": [
+    "interpretability",
+    "diffusion transformers",
+    "saliency maps",
+    "text-to-image generation"
+   ],
+   "n_slides": 20,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "ConceptAttention visualizes any concept in generated images.",
+     "summary": "Title slide with the method name, subtitle and five author photos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Text-to-image diffusion models have become widely used.",
+     "summary": "A collage of generated images and product announcements.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Diffusion models are hard to interpret because of their scale.",
+     "summary": "A numbered list with a schematic of a model whose inside cannot be seen.",
+     "devices": [
+      "metaphor_figure",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Saliency maps such as GradCAM explain which image regions drive a prediction.",
+     "summary": "A classifier diagram with a GradCAM heatmap.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "contributions",
+     "headline": "ConceptAttention creates high-quality saliency maps from diffusion activations for any concept without training.",
+     "summary": "A diffusion transformer schematic with a row of concept saliency maps.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 10,
+     "role": "contributions",
+     "headline": "ConceptAttention gives better maps than cross attention, needs no training, handles concepts outside the prompt and adds minimal overhead.",
+     "summary": "Four advantages are listed one per click beside rows of ConceptAttention and cross-attention maps.",
+     "devices": [
+      "progressive_build",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "extension",
+     "headline": "The method transfers to video generation models without modification.",
+     "summary": "A video clip of saliency maps on generated video.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 15,
+     "role": "demo",
+     "headline": "An interactive demo produces saliency maps for any chosen concept and outperforms cross attention.",
+     "summary": "A demo divider is followed by screen recordings of the web interface comparing ConceptAttention and cross-attention maps.",
+     "devices": [
+      "fullscreen_video",
+      "annotated_image",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 17,
+     "role": "extension",
+     "headline": "ConceptAttention also works on real images by encoding them into the diffusion transformer.",
+     "summary": "A video clip and screenshot of the demo applied to an uploaded photo.",
+     "devices": [
+      "fullscreen_video",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "extension",
+     "headline": "Saliency maps can ground synthetic data and localize image edits.",
+     "summary": "Two application diagrams: segmentation-grounded generation and localized editing.",
+     "devices": []
+    },
+    {
+     "page_start": 19,
+     "page_end": 20,
+     "role": "context",
+     "headline": "Multimodal diffusion transformers jointly process text and image tokens with self attention.",
+     "summary": "A diffusion transformer schematic and then the joint attention operation with text and image tokens.",
+     "devices": [
+      "assertion_title",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "gap",
+     "headline": "Cross-attention maps between text and image tokens are imprecise.",
+     "summary": "The attention matrix with the cross-attention block zoomed and blurry dragon and rock maps.",
+     "devices": [
+      "assertion_title",
+      "zoom_inset"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "question",
+     "headline": "Can the special properties of DiTs do better than cross attention?",
+     "summary": "A text slide with two questions.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "method",
+     "headline": "Projecting concept outputs onto image outputs of the attention layer yields sharper saliency maps.",
+     "summary": "Cross-attention and ConceptAttention maps above the attention operation with the output dot product highlighted.",
+     "devices": [
+      "assertion_title",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "method",
+     "headline": "Added concept tokens with one-way attention from image to concept yield maps for any concept without changing the image.",
+     "summary": "The attention flow diagram with prompt tokens faded and concept tokens highlighted.",
+     "devices": [
+      "spotlight_dim",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 27,
+     "role": "gap",
+     "headline": "UNet-era models lacked contextualized text embeddings, so this approach only became possible with diffusion transformers.",
+     "summary": "UNet architecture, a crossed-out UNet panel next to diffusion transformers, and a cross-attention diagram showing UNets do not update text embeddings.",
+     "devices": [
+      "assertion_title",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "non_content",
+     "headline": "The recording ends with the venue bumper.",
+     "summary": "ICML bumper frame over the speaker's closing thanks.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2025-oral-47222",
+   "contribution": "method",
+   "archetype": "diagnosis_then_fix",
+   "hook": "Opens with materials around us and the huge design space that motivates fast computational screening.",
+   "takeaway": "A smooth energy landscape is necessary for accurate physical property prediction, and eSEN is an interatomic potential that is both smooth and accurate.",
+   "topics": [
+    "machine learning force fields",
+    "graph neural networks",
+    "molecular dynamics",
+    "materials discovery",
+    "ai for science"
+   ],
+   "n_slides": 40,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents learning smooth and expressive interatomic potentials for physical property prediction.",
+     "summary": "Title slide with the first author's photo and the two presenters' names.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "hook",
+     "headline": "AI is used to design materials for energy storage, carbon capture and AR displays.",
+     "summary": "Images of materials, solar panels and AR glasses.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "context",
+     "headline": "The materials design space is far too large to test experimentally, so a computational filter is needed.",
+     "summary": "A grid of crystal structures, then a funnel down-selecting candidates.",
+     "devices": []
+    },
+    {
+     "page_start": 5,
+     "page_end": 8,
+     "role": "context",
+     "headline": "Graph neural networks replace slow DFT with the same inputs and outputs at 10,000x speed.",
+     "summary": "A video on DFT, then an inputs-model-outputs diagram where the DFT box becomes a GNN with a speed annotation.",
+     "devices": [
+      "diagram_morph"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "context",
+     "headline": "Atoms map naturally onto graph nodes with edges to neighbors.",
+     "summary": "A dot-graph illustration of atoms as nodes.",
+     "devices": []
+    },
+    {
+     "page_start": 10,
+     "page_end": 13,
+     "role": "context",
+     "headline": "Physical property prediction needs energy derivatives, and forces are the conservative gradient of energy.",
+     "summary": "A video on molecular dynamics, then F = -grad E with an energy landscape where two paths between points do equal work.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 15,
+     "role": "gap",
+     "headline": "Traditional energy and force test errors do not always correlate with physical properties.",
+     "summary": "A dark 'Problem' slide that is completed with the problem statement.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 17,
+     "role": "motivating_evidence",
+     "headline": "Models with the best energy error can still predict physical properties poorly.",
+     "summary": "Scatter plots of property error against energy error with the authors' outlier model circled in red.",
+     "devices": [
+      "assertion_title",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "gap",
+     "headline": "Models accurate on energy and forces can still produce unstable molecular dynamics.",
+     "summary": "A video of a simulated molecule blowing up.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 23,
+     "role": "insight",
+     "headline": "Modelling choices can make the learned energy landscape sharp, discontinuous or overfit instead of smooth.",
+     "summary": "After an 'Insights from the energy landscape' slide, a 1D cartoon landscape is shown smooth, then broken, with sharpness and overfitting circled in turn.",
+     "devices": [
+      "toy_example",
+      "moving_highlight",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "question",
+     "headline": "The hypothesis is that a smooth energy landscape is necessary for accurate property prediction.",
+     "summary": "A dark statement slide with the hypothesis.",
+     "devices": []
+    },
+    {
+     "page_start": 25,
+     "page_end": 27,
+     "role": "method",
+     "headline": "Energy drift in simulation bounds smoothness, so it can serve as a measurable criterion for design choices.",
+     "summary": "Smoothness is defined and a question raised, a cited result bounds energy drift by smoothness, and a drift plot separates bad and good designs.",
+     "devices": [
+      "question_slide",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 34,
+     "role": "method",
+     "headline": "Predicting forces as the gradient of energy cuts energy drift by seven orders of magnitude, but is not sufficient alone.",
+     "summary": "Under a 'Design choice: Force prediction' slide, a direct-force GNN diagram is crossed out and redrawn with autograd, a drift plot compares the two, and a dark slide states the necessary-but-not-sufficient conclusion.",
+     "devices": [
+      "diagram_morph",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 36,
+     "role": "method",
+     "headline": "Replacing the radial step cutoff with a smooth envelope removes a discontinuity in the energy landscape.",
+     "summary": "A neighbor graph with a step-function cutoff, then the same graph with an envelope function.",
+     "devices": [
+      "before_after"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 37,
+     "role": "ablation",
+     "headline": "Ablating design choices shows which ones minimize energy drift.",
+     "summary": "Energy-drift curves for eSEN variants (neighbor limit, no envelope, basis size, radial basis).",
+     "devices": []
+    },
+    {
+     "page_start": 38,
+     "page_end": 38,
+     "role": "overview",
+     "headline": "Combining the smooth design choices gives the eSEN architecture.",
+     "summary": "An architecture figure taken from the paper.",
+     "devices": [
+      "paper_figure_paste",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 41,
+     "role": "analysis",
+     "headline": "Energy-conserving models including eSEN show much better correlation between energy error and physical properties.",
+     "summary": "The hypothesis slide returns, then the earlier scatter plots return with eSEN added.",
+     "devices": [
+      "recurring_motif",
+      "bookend"
+     ]
+    },
+    {
+     "page_start": 42,
+     "page_end": 43,
+     "role": "setup",
+     "headline": "Phonon band structures, which need second and higher derivatives of energy, serve as a test of smoothness.",
+     "summary": "A video on phonons, then DFT reference phonon bands.",
+     "devices": []
+    },
+    {
+     "page_start": 44,
+     "page_end": 45,
+     "role": "qualitative",
+     "headline": "The previous best model gets phonon bands wrong while eSEN matches DFT.",
+     "summary": "Phonon bands from EquiformerV2 and from eSEN overlaid on the DFT reference.",
+     "devices": [
+      "before_after"
+     ]
+    },
+    {
+     "page_start": 46,
+     "page_end": 46,
+     "role": "results",
+     "headline": "eSEN achieves state-of-the-art results on Matbench Discovery.",
+     "summary": "A colour-coded leaderboard table.",
+     "devices": [
+      "assertion_title",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 47,
+     "page_end": 47,
+     "role": "recap",
+     "headline": "A smoothly varying energy is important and eSEN is both smooth and accurate.",
+     "summary": "A dark takeaways slide with two lines.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 48,
+     "page_end": 48,
+     "role": "extension",
+     "headline": "The eSEN architecture also powers the larger Universal Model for Atoms.",
+     "summary": "A video teaser of the follow-up model demo.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 49,
+     "page_end": 50,
+     "role": "closing",
+     "headline": "The team is credited and the audience is invited to the poster.",
+     "summary": "Team photo grid, then a poster pointer with presenters' photos.",
+     "devices": []
+    },
+    {
+     "page_start": 51,
+     "page_end": 51,
+     "role": "non_content",
+     "headline": "The recording ends with the venue bumper.",
+     "summary": "ICML bumper frame; speech is Q&A.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

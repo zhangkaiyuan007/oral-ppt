@@ -1,0 +1,1151 @@
+{
+ "decks": [
+  {
+   "talk_id": "iclr2025-oral-31808",
+   "contribution": "empirical_study",
+   "contribution_secondary": "method",
+   "archetype": "empirical_study",
+   "hook": "Opens with a brief primer on recommender systems and why item modeling matters, using a movie-preference example.",
+   "takeaway": "Item representations linearly mapped from advanced LM embeddings already encode user preferences, so LMs trained only on text understand preferences.",
+   "topics": [
+    "recommender systems",
+    "language model representations",
+    "linear probing",
+    "collaborative filtering"
+   ],
+   "n_slides": 19,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk asks whether language representations are what recommenders need.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Recommenders suggest varied item types and therefore need precise item modeling.",
+     "summary": "Platform logos and app screenshots introduce recommender systems; bullets build to 'recommenders need precise item modeling'.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 9,
+     "role": "context",
+     "headline": "Items a user likes together reflect a shared user preference, which recommenders must learn.",
+     "summary": "A movie example (Interstellar, Matrix, Avatar, Inception) is built up and boxed, ending with an overlay asking how recommenders learn such preferences.",
+     "devices": [
+      "progressive_build",
+      "running_example",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 12,
+     "role": "context",
+     "headline": "Traditional ID-based recommenders represent each item as a one-hot ID embedding and predict the next item.",
+     "summary": "SASRec diagram with one-hot item vectors is built up to the next-item-prediction label; the speaker notes ID embeddings lack rich semantics.",
+     "devices": [
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 16,
+     "role": "context",
+     "headline": "Language models bring two new paradigms for item modeling: LM-as-recommender and LM-enhanced recommenders.",
+     "summary": "The two paradigms are added one at a time with schematic figures of items as tokens and items as language representations.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 18,
+     "role": "question",
+     "headline": "Whether language models actually understand items in recommendation is an unexplored question.",
+     "summary": "Result tables from both paradigms show their potential, then an overlay poses the question 'Do language models understand items in recommendation?'.",
+     "devices": [
+      "question_slide",
+      "paper_table_paste",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 23,
+     "role": "insight",
+     "headline": "Linear probing, used to show LMs encode world knowledge, can be used to probe whether LMs understand items.",
+     "summary": "Preliminary on linear probing (space/time, syntax, game states) is built up, ending with a 'Key Idea: using linear method to probe item understanding inside LMs' callout.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 26,
+     "role": "method",
+     "headline": "A single trainable linear matrix maps frozen LM item representations into recommendation space, with no nonlinearity.",
+     "summary": "Pipeline diagram built step by step: item title to LM representation to linear map, user as averaged items, cosine similarity for recommendation.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 29,
+     "role": "results",
+     "headline": "Advanced LM representations under linear mapping are effective, robust to title noise and scale with model size.",
+     "summary": "Finding 1 builds three panels: bar chart against recommenders, a noise-robustness table, and a scaling line plot.",
+     "devices": [
+      "progressive_build",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 31,
+     "role": "results",
+     "headline": "Only recent LMs give language representations good enough for recommendation; older ones like BERT drop sharply.",
+     "summary": "Finding 2: a pasted comparison table, then an arrow annotation reading 'Huge improvement!'.",
+     "devices": [
+      "table_highlight",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 34,
+     "role": "analysis",
+     "headline": "Language representations encode user-preference similarity beyond semantic textual similarity.",
+     "summary": "Finding 3: a figure mapping language space to behavior space; circles mark items that cluster in both and items dissimilar in text that still cluster for users.",
+     "devices": [
+      "annotated_image",
+      "progressive_build",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 36,
+     "role": "method",
+     "headline": "AlphaRec builds a simple recommender from LM representations with nonlinear projection, graph convolution and a contrastive loss.",
+     "summary": "Components of AlphaRec are listed with the projection equation.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 38,
+     "role": "results",
+     "headline": "AlphaRec outperforms ID-based collaborative filtering baselines by a large margin.",
+     "summary": "A pasted performance table, then the AlphaRec row is boxed with 'Leading performance'.",
+     "devices": [
+      "table_highlight",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 41,
+     "role": "results",
+     "headline": "Language representations are a good initialization, so AlphaRec converges fast.",
+     "summary": "Potential 1: the homomorphism figure plus a training-efficiency bar chart labelled 'Fast convergence speed!'.",
+     "devices": [
+      "progressive_build",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 42,
+     "page_end": 43,
+     "role": "results",
+     "headline": "Language-based AlphaRec transfers zero-shot to new domains, comparable to fully trained models.",
+     "summary": "Potential 2: zero-shot table on new datasets with highlighted rows and a callout.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 44,
+     "page_end": 47,
+     "role": "extension",
+     "headline": "Adding a query embedding to the user embedding makes the recommender intention-aware.",
+     "summary": "Potential 3: the intention-injection equation, a case study and a small table where it beats search models.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 48,
+     "page_end": 51,
+     "role": "recap",
+     "headline": "LMs trained purely on text understand user preferences, with homomorphic language and recommendation spaces.",
+     "summary": "Takeaway bullets built up, ending with a callout 'LMs purely trained on text data understand preferences!'.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 52,
+     "page_end": 52,
+     "role": "closing",
+     "headline": "Questions are welcome at the poster session, with GitHub and paper links.",
+     "summary": "Q&A slide with QR codes for code and paper and poster location; audience Q&A follows.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 53,
+     "page_end": 53,
+     "role": "non_content",
+     "headline": "ICLR bumper frame.",
+     "summary": "Venue bumper shown during Q&A.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31809",
+   "contribution": "empirical_study",
+   "archetype": "question_driven",
+   "archetype_secondary": "diagnosis_then_fix",
+   "hook": "LLMs store world knowledge yet struggle to learn new knowledge after pretraining, which suggests an irreversible internal change.",
+   "takeaway": "Knowledge entropy decays during pretraining, and this decay causes worse knowledge acquisition and retention.",
+   "topics": [
+    "language model pretraining",
+    "continual learning",
+    "knowledge acquisition",
+    "interpretability"
+   ],
+   "n_slides": 17,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Knowledge entropy decay during pretraining hinders new knowledge acquisition.",
+     "summary": "Title slide with authors and institution logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "LLMs acquire knowledge during pretraining but struggle to acquire new knowledge afterwards, hinting at an irreversible change.",
+     "summary": "Cartoon robot with a knowledge thought bubble, then a second robot with question marks and an 'Irreversible Internal Change?' arrow.",
+     "devices": [
+      "progressive_build",
+      "metaphor_figure",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "question",
+     "headline": "The study asks how LLM behavior changes during pretraining and how this affects learning ability.",
+     "summary": "Two research questions; the first is then highlighted and answered by the concept name 'Knowledge Entropy' while the second is dimmed.",
+     "devices": [
+      "question_slide",
+      "spotlight_dim",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 10,
+     "role": "context",
+     "headline": "Feed-forward layers act as key-value memories whose output is a coefficient-weighted sum of memory vectors.",
+     "summary": "FFN diagram from prior work with boxes moving over V, f(x·K^T) and the memory coefficients as equations are added.",
+     "devices": [
+      "moving_highlight",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "method",
+     "headline": "Knowledge entropy is the entropy of the memory-coefficient distribution: spiky means narrow memory use, flat means broad.",
+     "summary": "Diagram contrasting a spiky and a uniform coefficient histogram mapped to low/high entropy and narrow/broad memory usage.",
+     "devices": [
+      "side_by_side",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "setup",
+     "headline": "Knowledge entropy is measured on intermediate OLMo 1B and 7B checkpoints using a Dolma subset.",
+     "summary": "Bullet slide of model and data.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "results",
+     "headline": "Knowledge entropy decays consistently across pretraining in both model sizes.",
+     "summary": "Line plot of entropy vs pretraining progress, with histogram icons from flat to spiky.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "signpost",
+     "headline": "The talk turns to the second question: impact on knowledge acquisition and forgetting.",
+     "summary": "The research-question slide returns with the first question dimmed and the second highlighted.",
+     "devices": [
+      "checklist_callback",
+      "spotlight_dim",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "setup",
+     "headline": "Checkpoints are continually trained on PubMed/C4 with injected fictional knowledge; acquisition and forgetting are measured.",
+     "summary": "Bullet list of training setup, datasets and evaluation.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "results",
+     "headline": "Both knowledge acquisition and retention degrade the later the checkpoint in pretraining.",
+     "summary": "Dual-axis plot of acquisition and forgetting over pretraining stage for 1B and 7B models.",
+     "devices": [
+      "assertion_title",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "results",
+     "headline": "Knowledge entropy and acquisition rate are strongly correlated.",
+     "summary": "The entropy and acquisition plots side by side.",
+     "devices": [
+      "assertion_title",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 19,
+     "role": "question",
+     "headline": "Hypothesis: low entropy means frequent overwriting of few active memories, so raising entropy should improve acquisition.",
+     "summary": "Reasoning chain in bullets, then a 'Resuscitation Experiment' block stating the hypothesis to test.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 23,
+     "role": "method",
+     "headline": "Resuscitation multiplies the K-matrix rows of the lowest-p% coefficients by a constant to reactivate dormant memories.",
+     "summary": "The FFN diagram is reused; lowest coefficients and corresponding K rows are highlighted, then scaled by q, flattening the histogram.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "results",
+     "headline": "Knowledge acquisition increases and forgetting decreases as dormant memory vectors are reactivated.",
+     "summary": "Line plot of acquisition and forgetting vs activation magnitude q.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 28,
+     "role": "recap",
+     "headline": "Defining knowledge entropy shows its decay during pretraining correlates with, and causally hinders, knowledge acquisition.",
+     "summary": "Numbered wrap-up points added one per click with matching mini-figures.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "closing",
+     "headline": "Paper, code and poster pointers.",
+     "summary": "Thanks slide with links, poster session and QR code; Q&A follows.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "non_content",
+     "headline": "ICLR bumper frame.",
+     "summary": "Venue bumper during Q&A.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31810",
+   "contribution": "method",
+   "contribution_secondary": "empirical_study",
+   "archetype": "diagnosis_then_fix",
+   "archetype_secondary": "question_driven",
+   "hook": "States that pretrained MoE LLMs are ready-to-use embedding models needing zero training, over a teaser chart on the title slide.",
+   "takeaway": "MoE routing weights are a free embedding that complements hidden states, and combining them beats trained embedding models without any training.",
+   "topics": [
+    "text embeddings",
+    "mixture of experts",
+    "large language models",
+    "representation learning"
+   ],
+   "n_slides": 13,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Your MoE LLM is secretly an embedding model for free.",
+     "summary": "Title with authors, a per-task bar chart and an MoE routing pathway diagram.",
+     "devices": [
+      "teaser_on_title"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "insight",
+     "headline": "MoE routing weights record input-specific expert choices and so carry semantic information that next-token-biased hidden states miss.",
+     "summary": "Two columns: decoder-only hidden states' weakness, then MoE routing as richer semantics with a routing diagram.",
+     "devices": [
+      "problem_solution_pair",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "question",
+     "headline": "Can high-quality embeddings be extracted directly from MoE LLMs without additional training?",
+     "summary": "Single question in a large callout.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 7,
+     "role": "motivating_evidence",
+     "headline": "Hidden-state and routing-weight embeddings fail on distinct samples, so combining them recovers over 50% of errors.",
+     "summary": "Stacked bars of failure cases across STS datasets, then a breakdown and a '>50%' bracket.",
+     "devices": [
+      "progressive_build",
+      "chart_annotation",
+      "assertion_title",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "motivating_evidence",
+     "headline": "RW and HS embeddings cluster differently and encode different topics.",
+     "summary": "Clustering-agreement table and word clouds per cluster.",
+     "devices": [
+      "assertion_title",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 10,
+     "role": "motivating_evidence",
+     "headline": "RW embeddings are more prompt-robust than HS, and their low mutual correlation indicates complementarity.",
+     "summary": "Spearman correlation heatmap across nine prompts with bullets, the first then dimmed as the second is added.",
+     "devices": [
+      "spotlight_dim",
+      "progressive_build",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "method",
+     "headline": "MoEE concatenates routing weights from all layers and combines them with hidden states via a weighted similarity sum with label-free alpha.",
+     "summary": "Bullet slide with the RW extraction and the two combination equations.",
+     "devices": [
+      "text_slide",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 13,
+     "role": "results",
+     "headline": "MoEE improves over hidden-state embeddings on all MTEB task categories, e.g. 35.36 to 43.30 (+22.5%) on DeepSeekMoE.",
+     "summary": "Pasted MTEB table, then an annotation of the gain and a red takeaway line.",
+     "devices": [
+      "paper_table_paste",
+      "takeaway_line",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 15,
+     "role": "results",
+     "headline": "With a simple prompt MoEE even beats models trained specifically for embeddings.",
+     "summary": "A larger table with prompts, then a red callout 'MoEE beats models specifically trained for embedding task'.",
+     "devices": [
+      "paper_table_paste",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "ablation",
+     "headline": "Taking the last token is crucial; pooling over tokens or layers adds noise.",
+     "summary": "Ablation table of token/layer choices for HS and RW with a bold takeaway.",
+     "devices": [
+      "takeaway_line",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "results",
+     "headline": "HS embeddings are prompt-sensitive while RW stays stable and performs better.",
+     "summary": "Box plots per model and dataset with a red takeaway line.",
+     "devices": [
+      "takeaway_line",
+      "assertion_title",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 19,
+     "role": "analysis",
+     "headline": "HS handles surface-form variation while RW captures paraphrase and stylistic equivalence.",
+     "summary": "Case-analysis tables of sentence pairs each embedding gets right, with highlighted words.",
+     "devices": [
+      "keyword_color",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "recap",
+     "headline": "RW is a free embedding source, and combined with HS it boosts performance at zero cost.",
+     "summary": "Conclusion bullets with project link and thanks.",
+     "devices": [
+      "text_slide",
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31811",
+   "contribution": "theory",
+   "archetype": "theory_first",
+   "hook": "Introduces the observed clustering of tokens through transformer depth and proposes to study it as mean-field interacting particles.",
+   "takeaway": "In the mean-field limit, tokens leave the uniform state along the leading eigenmode, so the number of meta-stable clusters can be predicted from the inverse temperature beta.",
+   "topics": [
+    "transformers",
+    "mean-field dynamics",
+    "interacting particle systems",
+    "self-attention theory"
+   ],
+   "n_slides": 11,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Emergence of clustering in mean-field transformer models.",
+     "summary": "Title slide with author, affiliation and coauthors.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "A transformer layer is self-attention plus normalization, and the feed-forward block is ignored in this talk.",
+     "summary": "Equations for embedding, attention and add&norm next to a transformer diagram whose feed-forward block is then crossed out.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 6,
+     "role": "context",
+     "headline": "With Q=K=V=I and infinite depth, tokens follow an interacting particle ODE on the sphere that is a gradient flow of an energy.",
+     "summary": "Continuous-time ODE with the assumption in red, the normalization replaced by 1/N, then the energy and rotational symmetry note.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "question",
+     "headline": "Known results give eventual full synchronization, so the question is to explain the onset of the intermediate clustered phase as N grows.",
+     "summary": "Known-result statement, a row of particle snapshots from uniform to clustered, and a boxed question.",
+     "devices": [
+      "question_slide",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "theory",
+     "headline": "At any finite time, the empirical measure stays close to uniform as N goes to infinity, so clustering needs long times.",
+     "summary": "Empirical-measure definition and a boxed propagation-of-chaos theorem, with a sphere simulation that changes between the two frames.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "overview",
+     "headline": "The proof splits into an emergence phase near uniform and a collapsing phase towards clusters.",
+     "summary": "Schematic of two balls (emergence and collapsing phases) linked by a trajectory.",
+     "devices": [
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "theory",
+     "headline": "The dynamics exit the emergence phase near a k_max-periodic perturbation set by the leading eigenmode of the linearization.",
+     "summary": "Boxed proposition with the cosine perturbation and k_max given by modified Bessel functions.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 13,
+     "role": "theory",
+     "headline": "Under an assumption on the collapsing dynamics, finite-N trajectories approach k_max equispaced clusters.",
+     "summary": "Assumption statement, then a boxed theorem combining it with propagation of chaos.",
+     "devices": [
+      "boxed_formula",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "results",
+     "headline": "Simulations confirm the predicted 3 and 4 clusters for two values of beta.",
+     "summary": "Grid of eigenvalue plots, particle paths and final histograms for two betas.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "non_content",
+     "headline": "ICLR bumper frame.",
+     "summary": "Venue bumper as the Q&A starts.",
+     "devices": []
+    },
+    {
+     "page_start": 16,
+     "page_end": 17,
+     "role": "backup",
+     "headline": "Earlier proposition and particle-system slides are revisited to answer questions on practical implications and the QKV assumption.",
+     "summary": "Earlier slides shown again during Q&A.",
+     "devices": []
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "non_content",
+     "headline": "ICLR bumper frame.",
+     "summary": "Venue bumper during remaining Q&A.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31812",
+   "contribution": "method",
+   "contribution_secondary": "theory",
+   "archetype": "theory_first",
+   "archetype_secondary": "problem_gap_fix",
+   "hook": "Pretraining data is inefficient to use and high-quality data is running out, with scaling and data-stock plots.",
+   "takeaway": "Framing data selection as optimal control yields PMP conditions and an efficient offline algorithm (PDS) that speeds pretraining about 2x and saves data.",
+   "topics": [
+    "data selection",
+    "language model pretraining",
+    "optimal control",
+    "pontryagin maximum principle"
+   ],
+   "n_slides": 26,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Data selection via optimal control for language models.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Pretraining needs massive data, which is inefficient, and high-quality data is running out.",
+     "summary": "Loss and scaling-law plots, then a data-stock projection with an annotation that models consume faster than humans produce.",
+     "devices": [
+      "chart_annotation",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Data selection picks a pretraining subset for better target performance.",
+     "summary": "Schematic of selecting a subset for target tasks and a loss curve comparing original and optimal selection.",
+     "devices": [
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Current data selection is heuristic-based, raising the question of a theoretical foundation.",
+     "summary": "Sankey of heuristic filtering pipelines and a red question.",
+     "devices": [
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "contributions",
+     "headline": "PDS offers a theoretical foundation, 2x acceleration and gains with limited data.",
+     "summary": "Overview slide recapping the challenges and previewing PDS with its theorem, speedup and data-limited plots.",
+     "devices": [
+      "keyword_color",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "insight",
+     "headline": "Data selection is a control signal, analogous to optimizing rocket fuel use.",
+     "summary": "Selection vector gamma with a loss-curve cartoon, then the rocket fuel analogy figure.",
+     "devices": [
+      "metaphor_figure",
+      "toy_example",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "context",
+     "headline": "Training on selected data uses gamma as per-instance loss weights under gradient descent.",
+     "summary": "Weighted loss and update equations with selected/ignored labels.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "context",
+     "headline": "The goal is to minimize the area under the downstream loss curve subject to the gradient-descent dynamics.",
+     "summary": "Objective with constraint next to the loss-curve plot, ending with 'Hard to solve? Optimal Control!'.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "context",
+     "headline": "Pontryagin's Maximum Principle gives necessary optimality conditions for this problem.",
+     "summary": "The optimization problem restated with a portrait of Pontryagin.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "theory",
+     "headline": "Theorem 2.1 gives PMP conditions from which the optimal data scores follow.",
+     "summary": "Three-line theorem with red boxes on gamma.",
+     "devices": [
+      "boxed_formula",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "method",
+     "headline": "The learning condition keeps parameters reachable by gradient descent under the optimal selection.",
+     "summary": "Boxed equation with labelled terms and the loss-curve plot.",
+     "devices": [
+      "equation_annotation",
+      "boxed_formula",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "method",
+     "headline": "The target condition defines lambda, the ideal gradient combining target loss and learning dynamics.",
+     "summary": "Boxed equation with coloured underlabels and the 'compass' explanation.",
+     "devices": [
+      "equation_annotation",
+      "boxed_formula",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "method",
+     "headline": "The maximum condition selects samples whose gradients align most with lambda.",
+     "summary": "Boxed equation with a geometric gradient diagram.",
+     "devices": [
+      "equation_annotation",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "theory",
+     "headline": "The three PMP conditions together characterize optimal data selection.",
+     "summary": "Summary of Theorem 2.1 with the three named conditions.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 22,
+     "role": "method",
+     "headline": "Iterating forward, reverse and maximization passes solves for gamma, but the loops are computationally intensive.",
+     "summary": "The algorithm is built step by step (forward thetas, reverse lambdas, maximize gamma, loop), ending with a red note on the second-order cost.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 26,
+     "role": "overview",
+     "headline": "PDS solves gamma on a small proxy, fits a data scorer, and infers scores on the full corpus before pretraining.",
+     "summary": "Three-step pipeline built on one diagram with earlier steps greyed as each new step is added.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "method",
+     "headline": "PDS is efficient: offline selection takes about 15h versus about 144h of pretraining.",
+     "summary": "The full pipeline with time labels for offline selection and pretraining.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "setup",
+     "headline": "Models are pretrained from scratch on CommonCrawl with LIMA as target and evaluated zero-shot on 9 benchmarks.",
+     "summary": "Bullet list of training and data setup.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "results",
+     "headline": "PDS-selected data improves performance across model sizes over other selection methods.",
+     "summary": "Pasted results table and accuracy-vs-size plot.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "results",
+     "headline": "The PDS benefit persists when extrapolated to 400B models on 15T tokens.",
+     "summary": "Scaling-law fits per size and a table of extrapolated losses.",
+     "devices": [
+      "small_multiples",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 31,
+     "role": "results",
+     "headline": "PDS gives 2x training acceleration with negligible offline cost.",
+     "summary": "Accuracy-vs-compute plot with a 2.0x arrow and a FLOPs table.",
+     "devices": [
+      "chart_annotation",
+      "big_number"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 32,
+     "role": "results",
+     "headline": "With limited data, selecting and repeating data reduces data use by about 1.8x.",
+     "summary": "Epoch schedule bars and loss curves with extrapolation, annotated '~1.8x reduction of data use'.",
+     "devices": [
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 33,
+     "role": "recap",
+     "headline": "Optimal control gives a rigorous, theory-driven alternative to ad-hoc data selection.",
+     "summary": "Conclusion with mini-figures and ticked claims for theory, efficiency and empirical results.",
+     "devices": [
+      "checklist_callback",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 34,
+     "role": "non_content",
+     "headline": "ICLR bumper frame.",
+     "summary": "Venue bumper as Q&A begins.",
+     "devices": []
+    },
+    {
+     "page_start": 35,
+     "page_end": 35,
+     "role": "backup",
+     "headline": "The performance slide is revisited to answer a question on baselines.",
+     "summary": "Earlier performance-improvement slide shown again during Q&A.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31813",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Generalization limits neural-network methods in the real world, and the usual remedy is more data, bigger models and longer training.",
+   "takeaway": "Adding a linear or neural feedback loop to neural ODEs corrects latent dynamics online and improves generalization without losing nominal accuracy.",
+   "topics": [
+    "neural odes",
+    "generalization",
+    "feedback control",
+    "robotics",
+    "model predictive control"
+   ],
+   "n_slides": 12,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Feedback favors the generalization of neural ODEs.",
+     "summary": "Title slide with authors, affiliations and a venue photo.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 5,
+     "role": "contributions",
+     "headline": "Unlike resource-heavy domain randomization and adaptation, a lightweight feedback neural network adds generalization to neural ODEs.",
+     "summary": "The motivation builds from the generalization problem, through domain randomization/adaptation needing large resources, to an 'Our contribution' panel comparing a neural ODE with the feedback network.",
+     "devices": [
+      "progressive_build",
+      "section_tag",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 8,
+     "role": "context",
+     "headline": "Neural ODEs learn latent dynamics with external input, and out-of-distribution tests add a bounded learning residual.",
+     "summary": "General ODE, neural ODE training and prediction equations, then the learning residual and its bound marked out-of-distribution.",
+     "devices": [
+      "progressive_build",
+      "section_tag",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 11,
+     "role": "method",
+     "headline": "Linear feedback of accumulated prediction errors corrects the latent dynamics, with errors converging to bounded sets.",
+     "summary": "A plot of corrected dynamics, then the feedback equation and a convergence analysis are added.",
+     "devices": [
+      "progressive_build",
+      "section_tag",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "example",
+     "headline": "On a spiral toy problem, feedback corrects the learnt latent dynamics where the neural ODE fails.",
+     "summary": "Spiral training/test sets and three phase portraits, with a red bottom line.",
+     "devices": [
+      "toy_example",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "ablation",
+     "headline": "Multi-step prediction with decaying gains works, and error first falls then rises with larger gains.",
+     "summary": "Two panels: multi-step prediction strategy plots and heatmaps of error over gain and uncertainty levels.",
+     "devices": [
+      "parallel_columns",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 17,
+     "role": "method",
+     "headline": "A neural feedback network trained with domain randomization adds generalization while the feedforward part keeps accuracy.",
+     "summary": "Diagram of the two-degree-of-freedom network built up, then the training objective and toy training results.",
+     "devices": [
+      "progressive_build",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "results",
+     "headline": "Feedback NN predicts trajectories of an irregular object better than model-based and neural ODE baselines.",
+     "summary": "Task/challenge header, a bottle image and an error-vs-time plot with setup bullets.",
+     "devices": [
+      "section_tag",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "results",
+     "headline": "Feedback NN gives the best quadrotor MPC tracking under multiple disturbances.",
+     "summary": "Tracking plots for several MPC variants with an RMSE table.",
+     "devices": [
+      "section_tag",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "extension",
+     "headline": "The feedback mechanism also improves a meta-learning quadrotor controller under wind disturbances.",
+     "summary": "Video clip of quadrotor flight while the speaker describes combining feedback with meta-learning.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "closing",
+     "headline": "Thanks, with author QR codes and team photos.",
+     "summary": "Thanks slide with QR codes, project site and team photos.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "non_content",
+     "headline": "ICLR bumper frame.",
+     "summary": "Venue bumper during Q&A.",
+     "devices": []
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "backup",
+     "headline": "The neural feedback slide is revisited to answer a question on the feedback loop.",
+     "summary": "Earlier neural-feedback slide shown again during Q&A.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

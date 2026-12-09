@@ -1,0 +1,787 @@
+{
+ "decks": [
+  {
+   "talk_id": "rss2020-oral-88",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Model uncertainty affects ground, aerial and legged robots, and model-based controllers fail when the model is wrong.",
+   "takeaway": "Learning the model-uncertainty terms of CLF and CBF constraints with RL restores stability and safety of a QP controller on a biped.",
+   "topics": [
+    "safety-critical control",
+    "control barrier functions",
+    "reinforcement learning",
+    "model uncertainty",
+    "bipedal robots"
+   ],
+   "n_slides": 3,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents RL for safety-critical control under model uncertainty using CLFs and CBFs.",
+     "summary": "Title slide with authors over a walking-robot photo; the speaker introduces the paper.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "method",
+     "headline": "Because CLF and CBF constraints depend on uncertain dynamics, their uncertain derivative terms are learned with least-squares losses.",
+     "summary": "A motivation slide on model uncertainty across ground, aerial and legged robots is built up with a nominal-model-versus-plant figure; over this keyframe the speakers explain the CLF-CBF-QP framework, higher relative degree CBFs and the learned estimators of V-dot and B derivatives.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "method",
+     "headline": "The learned losses form an RL reward, and the learned terms enter a modified CLF-CBF QP that keeps a biped safe on stepping stones.",
+     "summary": "The reward as a weighted sum of CLF/CBF mismatch losses is shown with callouts, then the QP with updated safety constraints is added; the speaker closes with the stepping-stones result where the nominal controller fails.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "boxed_formula"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2020-oral-89",
+   "contribution": "method",
+   "archetype": "contribution_walkthrough",
+   "hook": "Uncertainty in human behaviour on the road is a major challenge, and learned predictors output non-Gaussian distributions over agent futures.",
+   "takeaway": "Risk of a trajectory under learned non-Gaussian agent predictions can be bounded quickly via moments, Chebyshev or SOS programs, and exact moment propagation.",
+   "topics": [
+    "autonomous driving",
+    "risk assessment",
+    "trajectory prediction",
+    "sum-of-squares",
+    "moment propagation"
+   ],
+   "n_slides": 13,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents fast risk assessment for autonomous vehicles using learned models of agent futures.",
+     "summary": "Title slide with author photos and institution logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Many recent works learn models that generate distributions over agent future positions in many representations.",
+     "summary": "Introduction slides with driving images and prediction visualisations.",
+     "devices": []
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Risk is defined per time step as the probability that an agent enters an ellipsoid around the ego vehicle.",
+     "summary": "A title-only page leads into the risk definition with an ellipse drawn around a car; the speaker motivates fast general risk assessment for planners limited to Gaussians.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "overview",
+     "headline": "The approach covers three cases: Gaussian mixtures, non-Gaussian mixtures with computable moments, and control-space mixtures.",
+     "summary": "Summary-of-approach list with case 1 greyed out as omitted for time; the speaker also mentions the trained prediction networks.",
+     "devices": [
+      "spotlight_dim",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "method",
+     "headline": "Applying Chebyshev's inequality to the quadratic form bounds risk in terms of the first four position moments.",
+     "summary": "Case 2 slides show the Chebyshev risk bound and the expansion of quadratic-form moments into agent position moments, with underbraced terms.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 10,
+     "role": "method",
+     "headline": "Higher moments give tighter, still fast risk bounds through a univariate sum-of-squares program.",
+     "summary": "Bullets list the SOS program's properties, then the moment-weighted objective with convex semidefinite constraints; solves take under 50 ms.",
+     "devices": [
+      "text_slide",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "method",
+     "headline": "For control-space predictions, TreeRing derives exact closed-form moment dynamics for polynomial systems.",
+     "summary": "Case 3 bullets then the three-step moment derivation on a Dubins car, with unknown terms underbraced.",
+     "devices": [
+      "text_slide",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "closing",
+     "headline": "Thanks, with a link to the code.",
+     "summary": "Thanks page with a GitHub URL.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "non_content",
+     "headline": "The venue sponsor bumper is shown.",
+     "summary": "RSS 2020 sponsor logo frame appended by the venue.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2020-oral-9",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "SLAM relies on incremental pose estimation and loop closing; the talk asks how to find loop closures for LiDAR.",
+   "takeaway": "Predicting overlap and relative yaw between LiDAR scans with a Siamese network finds loop closures that generalise and improve SLAM.",
+   "topics": [
+    "lidar slam",
+    "loop closing",
+    "place recognition",
+    "siamese network",
+    "autonomous driving"
+   ],
+   "n_slides": 3,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "method",
+     "headline": "OverlapNet predicts overlap and relative yaw between pairs of LiDAR range images to propose loop-closure candidates.",
+     "summary": "A single keyframe ('How to Find Loop Closures?' beside the speaker) spans the whole talk: SLAM context, the overlap definition with an example, the Siamese pipeline with delta and correlation heads, precision-recall and SLAM results, and a summary.",
+     "devices": [
+      "question_slide",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "closing",
+     "headline": "The OverlapNet code is released on GitHub.",
+     "summary": "Slide with the code link.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "non_content",
+     "headline": "The venue sponsor bumper is shown.",
+     "summary": "RSS 2020 sponsor logo frame appended by the venue.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2020-oral-90",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Quantifying occupancy uncertainty in large unstructured environments by adapting pre-learned parameters to new domains.",
+   "takeaway": "Optimal transport moves previously learned Bayesian Hilbert map parameters to new domains, enabling online large-scale probabilistic mapping without relearning.",
+   "topics": [
+    "occupancy mapping",
+    "domain adaptation",
+    "optimal transport",
+    "bayesian hilbert maps",
+    "lidar"
+   ],
+   "n_slides": 13,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents online domain adaptation for occupancy mapping.",
+     "summary": "Title slide with authors and university logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "context",
+     "headline": "The task is to estimate occupancy probability and its uncertainty at any point given a LiDAR point cloud.",
+     "summary": "Point-cloud renderings and a video of an environment, then the predictive distribution formula for occupancy.",
+     "devices": []
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "context",
+     "headline": "Bayesian Hilbert maps model occupancy as a continuous function with distributions over parameters.",
+     "summary": "BHM slides show the point cloud and the resulting mean occupancy map.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "context",
+     "headline": "Non-stationary kernels capture sharp boundaries and smooth regions equally well, but are costly at scale.",
+     "summary": "Stationary mapping is shown first, then a non-stationary mapping panel is added beside it.",
+     "devices": [
+      "progressive_build",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 10,
+     "role": "contributions",
+     "headline": "The paper contributes a framework for online parameter transfer, efficient large-scale mapping and intra/inter-domain transfer in real time.",
+     "summary": "Coloured contribution bullets over a driving video and occupancy map; the speaker first states that parameter estimation is too expensive to redo for every new environment.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "method",
+     "headline": "Optimal transport finds the most efficient coupling between source and target samples, which transfers parameters robustly.",
+     "summary": "The Monge-Kantorovich formulation with a source square and target circle toy, then the cost matrix is added and boxed in the equation.",
+     "devices": [
+      "toy_example",
+      "equation_annotation",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "method",
+     "headline": "Parameter optimal transport moves the closest previously learned candidate models from a source dictionary to the target domain.",
+     "summary": "Diagram of a source dictionary of domains mapped to a target domain.",
+     "devices": []
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "qualitative",
+     "headline": "Transported parameters give usable occupancy maps across simulated, sim-to-real and KITTI domains.",
+     "summary": "Carla simulation video with predicted occupancy maps; the speaker narrates several transfer experiments and the refinement step.",
+     "devices": [
+      "video_grid"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "recap",
+     "headline": "The work delivers online parameter transfer for efficient large-scale probabilistic mapping.",
+     "summary": "Summary bullets repeating the contributions with a GitHub link.",
+     "devices": [
+      "keyword_color",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "non_content",
+     "headline": "The venue sponsor bumper is shown.",
+     "summary": "RSS 2020 sponsor logo frame appended by the venue.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2020-oral-91",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Predict-then-plan architectures ignore the robot's effect on others and cause the frozen-robot problem.",
+   "takeaway": "ALGAMES solves constrained dynamic games for Nash equilibria fast enough for MPC, avoiding the frozen-robot problem in merging.",
+   "topics": [
+    "dynamic games",
+    "multi-agent planning",
+    "autonomous driving",
+    "trajectory optimization",
+    "model predictive control"
+   ],
+   "n_slides": 15,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk introduces ALGAMES, an augmented Lagrangian game-theoretic solver.",
+     "summary": "Title slide with lab logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "gap",
+     "headline": "Predict-then-plan treats other agents as immutable obstacles, ignoring the robot's influence and causing frozen robots.",
+     "summary": "Block diagram of prediction feeding a planner with the feedback loop crossed out.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "insight",
+     "headline": "The robot should jointly predict others' trajectories and plan its own, treating all agents as players in a dynamic game.",
+     "summary": "Diagram of a single joint prediction and planning module.",
+     "devices": []
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "method",
+     "headline": "ALGAMES runs in a receding-horizon loop and seeks Nash equilibria under general nonlinear state and input constraints.",
+     "summary": "Animated lane scene of the robot's open-loop plan and predictions; the speaker contrasts Nash with Stackelberg equilibria.",
+     "devices": [
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "context",
+     "headline": "Each agent minimises its own cost subject to dynamics and collision constraints.",
+     "summary": "The per-agent constrained optimal control problem with labelled cost and constraint terms.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "Stacking each agent's augmented-Lagrangian stationarity conditions gives a root-finding problem solved by Gauss-Newton.",
+     "summary": "Two agents' problems side by side mapped to their augmented Lagrangians and optimality conditions.",
+     "devices": [
+      "equation_annotation",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 11,
+     "role": "setup",
+     "headline": "Lane changing, ramp merging and intersection crossing are tested with unicycle dynamics and collision-avoidance constraints.",
+     "summary": "Animated scenarios for each application with the speaker describing dynamics and costs.",
+     "devices": []
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "results",
+     "headline": "ALGAMES solves games three times faster than iLQGames with 99.5% successful solves.",
+     "summary": "Two bullets over a merging animation.",
+     "devices": []
+    },
+    {
+     "page_start": 13,
+     "page_end": 14,
+     "role": "results",
+     "headline": "In MPC, ALGAMES avoids the frozen-robot problem in crowded ramp merging that non-game-theoretic MPC hits in 85% of cases.",
+     "summary": "MPC animation at over 60 Hz, then the non-game-theoretic baseline braking hard with its trajectory drawn in red.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 16,
+     "role": "demo",
+     "headline": "Agents negotiate complex traffic with natural-looking shared collision avoidance.",
+     "summary": "3D rendered driving animations with no text.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "closing",
+     "headline": "The implementation is available on GitHub; thanks to co-authors.",
+     "summary": "Author photos and GitHub link.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "non_content",
+     "headline": "The venue sponsor bumper is shown.",
+     "summary": "RSS 2020 sponsor logo frame appended by the venue.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2020-oral-93",
+   "contribution": "system",
+   "archetype": "paper_order",
+   "hook": "The speaker states that the RUTH gripper achieves systematic object-invariant prehensile in-hand manipulation.",
+   "takeaway": "A five-bar reconfigurable palm decouples grasping from manipulation so an underactuated gripper can move varied objects precisely with simple control.",
+   "topics": [
+    "robot hands",
+    "in-hand manipulation",
+    "underactuation",
+    "gripper design"
+   ],
+   "n_slides": 4,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "method",
+     "headline": "A five-bar reconfigurable palm repositions underactuated fingers so object pose maps to motor space via precomputed tables.",
+     "summary": "A single keyframe of the title slide spans most of the talk: motivation from prior hands, the five-bar linkage and tendon routing, grasp modes, workspace, lookup-table planning and trajectory experiments on nine objects.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "recap",
+     "headline": "The gripper achieves precise systematic in-hand manipulation regardless of object particularities with a simple control scheme.",
+     "summary": "Conclusion bullets with hand-drawn underlines, including future work.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "closing",
+     "headline": "Thanks.",
+     "summary": "Thanks slide with authors and lab logo.",
+     "devices": []
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "non_content",
+     "headline": "The venue sponsor bumper is shown.",
+     "summary": "RSS 2020 sponsor logo frame appended by the venue.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2020-oral-94",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Multi-robot systems are increasingly adopted, and scheduling them under temporal and spatial constraints is hard.",
+   "takeaway": "A heterogeneous graph attention network trained by imitation builds schedules greedily and scales to large multi-robot problems.",
+   "topics": [
+    "multi-robot scheduling",
+    "task allocation",
+    "graph neural networks",
+    "imitation learning"
+   ],
+   "n_slides": 4,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "method",
+     "headline": "ScheduleNet scores task-robot appends with a heterogeneous graph attention network over an extended temporal network, trained from expert schedules.",
+     "summary": "A single keyframe of the title slide spans the first four minutes: the scheduling problem, limits of exact solvers and heuristics, the MDP formulation, the heterogeneous graph and the imitation loss.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "results",
+     "headline": "ScheduleNet outperforms baselines and scales to 200 tasks and 10 robots at affordable computation time.",
+     "summary": "An Experimental Results slide is built up with dataset, metrics and benchmarks; over the final state the speaker reports the outcomes.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "closing",
+     "headline": "Thanks for your attention.",
+     "summary": "Thanks slide.",
+     "devices": []
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "non_content",
+     "headline": "The venue sponsor bumper is shown.",
+     "summary": "RSS 2020 sponsor logo frame appended by the venue.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2020-oral-95",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "contribution_secondary": "theory",
+   "hook": "Robots plan paths to collect rewards under budgets, but some may fail or be attacked.",
+   "takeaway": "Letting some robots act as baits and assigning the rest greedily gives a bounded-approximation algorithm for robust multi-path orienteering.",
+   "topics": [
+    "multi-robot planning",
+    "orienteering",
+    "submodular optimization",
+    "adversarial robustness"
+   ],
+   "n_slides": 8,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents the robust multiple-path orienteering problem against adversarial attacks.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Team orienteering under budgets becomes harder when robots can be attacked or fail.",
+     "summary": "Motivation map with informative paths and an attacked robot marked, with bullets ending in the question of maximising team reward.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Submodular team orienteering cannot model adversarial cases, and robust submodular maximisation only handles set elements, not paths.",
+     "summary": "Related-work bullets in two lines of work.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Robust multi-path orienteering is a max-min submodular problem over paths with attack, cardinality and budget constraints.",
+     "summary": "Assumptions on the graph and the number of attacks, then the formal problem statement.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "method",
+     "headline": "Some robots solve orienteering independently as baits and the rest use sequential greedy assignment, with a constant approximation bound.",
+     "summary": "Algorithm bullets with a sketch of greedy assignment and a bottom line on NP-hardness; the speaker also states the bound and walks through an illustrative map.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "closing",
+     "headline": "Thank you for your attention.",
+     "summary": "Thanks slide with contact email and funding note.",
+     "devices": []
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "non_content",
+     "headline": "The venue sponsor bumper is shown.",
+     "summary": "RSS 2020 sponsor logo frame appended by the venue.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2020-oral-96",
+   "contribution": "method",
+   "archetype": "example_driven",
+   "hook": "Autonomous systems are subject to hardware and software sensor failures.",
+   "takeaway": "Solving HJ PDEs for an open-loop game yields an eyes-closed safety kernel and emergency policy that keep a system safe if observability is lost.",
+   "topics": [
+    "safe control",
+    "hamilton-jacobi reachability",
+    "sensor failure",
+    "dynamic games",
+    "autonomous vehicles"
+   ],
+   "n_slides": 11,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents eyes-closed safety kernels for safety under loss of observability.",
+     "summary": "Title slide with authors and lab logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "contributions",
+     "headline": "The paper computes a safe operating regime and an emergency control policy for losses of observability without extra conservatism.",
+     "summary": "Slide on sensor failure types with a video; the speaker states the two outputs of the framework.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "The setting is an open-loop dynamic game between an internal and an unobserved external system, where the standard HJI PDE does not apply.",
+     "summary": "Bullets defining the game with a truck and car icon below.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "example",
+     "headline": "A configuration that is winning when the obstacle is observed becomes losing once observability is lost; the kernel is the set of winning configurations.",
+     "summary": "Truck-and-car depiction with a red cross, then a map of winning (green) and losing (red) configurations around the truck.",
+     "devices": [
+      "running_example",
+      "annotated_image",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "context",
+     "headline": "The game value is a sup-inf over control signals of the worst-case safety violation, hard to evaluate directly.",
+     "summary": "Formula of the loss-of-observability game value.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "The kernel is computed by a forward reachable set, projection and extrusion, and a backward avoid tube.",
+     "summary": "Three numbered computation steps as text.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "example",
+     "headline": "On the truck-and-car example, the three stages yield a 3D eyes-closed safety kernel used to switch to an emergency policy.",
+     "summary": "Dynamics of both systems, then 3D renderings of the forward reachable set, the projected set and the backward avoid tube; the speaker explains how the kernel is used online.",
+     "devices": [
+      "running_example",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "closing",
+     "headline": "Refer to the paper for more information.",
+     "summary": "Paper citation and contact email.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "non_content",
+     "headline": "The venue sponsor bumper is shown.",
+     "summary": "RSS 2020 sponsor logo frame appended by the venue.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2020-oral-98",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "The talk sets Lyapunov-based control with stability guarantees against high-performance nonlinear MPC.",
+   "takeaway": "Adding CLF-derived level-set constraints along the MPC horizon gives stabilising controllers without cost tuning and better performance than CLF-QP.",
+   "topics": [
+    "model predictive control",
+    "control lyapunov functions",
+    "legged robots",
+    "nonlinear control"
+   ],
+   "n_slides": 4,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "context",
+     "headline": "A CLF-QP enforces Lyapunov decrease pointwise but takes aggressive dives because it ignores future costs.",
+     "summary": "A single keyframe of the title slide (Segway robot photo) spans the CLF and CLF-QP background and a tracking video where the CLF-QP behaves aggressively.",
+     "devices": [
+      "teaser_on_title"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Standard NMPC needs careful terminal-cost tuning, and naively adding the CLF constraint to MPC only stabilises the first segment.",
+     "summary": "The NMPC slide is built up with discretisation and SQP solving; the speaker shows the tuning sensitivity and the failure of the naive combination.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "method",
+     "headline": "Integrating the CLF decrease bound gives a Lyapunov level set the state must reach, usable as a constraint on the horizon tail.",
+     "summary": "A Lyapunov bowl with the decay bound annotated on the trajectory.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "results",
+     "headline": "Combined CLF-NMPC formulations stabilise at any horizon length without tuning and outperform CLF-QP.",
+     "summary": "Formulation with terminal and contracting-funnel level-set constraints boxed; the speaker reports simulation and hardware comparisons and thanks.",
+     "devices": [
+      "boxed_formula"
+     ]
+    }
+   ]
+  }
+ ]
+}

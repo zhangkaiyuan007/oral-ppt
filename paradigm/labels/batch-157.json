@@ -1,0 +1,1231 @@
+{
+ "decks": [
+  {
+   "talk_id": "icml2023-oral-25470",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "archetype_secondary": "problem_gap_fix",
+   "hook": "Opens on background that time-series data drive high-stakes decisions in healthcare and policy, illustrated with COVID and ECG charts.",
+   "takeaway": "CounTS is a self-interpretable time-series predictor that produces actionable and feasible counterfactual explanations with theoretical guarantees.",
+   "topics": [
+    "interpretability",
+    "counterfactual explanations",
+    "time series",
+    "causal inference",
+    "variational autoencoder"
+   ],
+   "n_slides": 13,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "CounTS is a self-interpretable time-series prediction model with counterfactual explanations.",
+     "summary": "Title slide with authors and affiliation.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Time-series data are widely used in high-stakes areas such as healthcare and policy making.",
+     "summary": "Background bullet with a COVID death-rate chart and an ECG figure added on the second click.",
+     "devices": [
+      "progressive_build",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "Importance-score explanations do not tell users what to change to reach a desirable outcome.",
+     "summary": "A sleep-stage example builds up: a breathing signal predicted as Awake, then an importance-score explanation that does not guide action.",
+     "devices": [
+      "progressive_build",
+      "running_example",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 11,
+     "role": "question",
+     "headline": "Explanations should be actionable: they should say what change to the input leads to a desired outcome.",
+     "summary": "The same sleep-stage example is reused to state the requirement: what input would be predicted as Deep Sleep instead of Awake.",
+     "devices": [
+      "progressive_build",
+      "running_example",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 17,
+     "role": "gap",
+     "headline": "Actionable explanations can still be infeasible because they alter immutable confounders like gender.",
+     "summary": "A breast-cancer example builds up to an explanation that flips gender from female to male to obtain a cancer-free prediction, which is certain but meaningless; the second requirement, feasibility, is introduced.",
+     "devices": [
+      "progressive_build",
+      "annotated_image",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 20,
+     "role": "context",
+     "headline": "The task is to predict y from a multivariate time series and find a counterfactual input predicted as a desired y_cf.",
+     "summary": "Formulation slide builds prediction and counterfactual explanation side by side with input/output boxes.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 22,
+     "role": "method",
+     "headline": "CounTS is built on a variational autoencoder with a structural causal model over signal, representation, confounders and outcome.",
+     "summary": "A causal graph with raw signal x, representation z, confounders u and outcome y is introduced next to an inference model.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 27,
+     "role": "context",
+     "headline": "Counterfactual inference proceeds in three steps: abduction, action and prediction.",
+     "summary": "Standard counterfactual-inference steps are listed one per click, ending with the question of how to do them with deep learning.",
+     "devices": [
+      "progressive_build",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 30,
+     "role": "method",
+     "headline": "The causal and inference models are trained jointly by optimising an ELBO with four terms.",
+     "summary": "Causal and inference graphs appear, then the ELBO with each term labelled reconstruction, entropy or regularisation.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 39,
+     "role": "method",
+     "headline": "Prediction and counterfactual inference both run through four modules, with counterfactual inference decomposing into abduction, action and prediction terms.",
+     "summary": "A module diagram has highlighted paths for prediction (yellow) and counterfactual inference (blue); the counterfactual probability is written and its terms labelled with underbraces; a theoretical identifiability claim is stated in text.",
+     "devices": [
+      "progressive_build",
+      "moving_highlight",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 40,
+     "page_end": 43,
+     "role": "setup",
+     "headline": "Evaluation uses real sleep datasets where three-channel breathing signals are classified into four sleep stages.",
+     "summary": "Datasets, inputs, labels and task are listed, then sample deep-sleep and awake signals are shown.",
+     "devices": [
+      "progressive_build",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 44,
+     "page_end": 49,
+     "role": "qualitative",
+     "headline": "CounTS counterfactuals keep the original periodic structure while baselines add noise and break periodicity.",
+     "summary": "Case study stacks the original signal and counterfactuals from RGD, CounteRGAN and CounTS, with red and green shaded regions labelling each one's flaws or fidelity.",
+     "devices": [
+      "progressive_build",
+      "qualitative_grid",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 50,
+     "page_end": 52,
+     "role": "recap",
+     "headline": "CounTS meets actionability and feasibility and achieves state-of-the-art explanations with comparable accuracy.",
+     "summary": "Take-home messages build up over three bullets, then paper and code links are added.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2023-oral-25471",
+   "contribution": "method",
+   "contribution_secondary": "theory",
+   "archetype": "question_driven",
+   "hook": "Opens on the common problem of estimating distinct counts over unions of data streams with mergeable sketches.",
+   "takeaway": "Randomised merge operations derived from transition matrices make distinct-counting sketches both differentially private and mergeable with practical error.",
+   "topics": [
+    "differential privacy",
+    "data sketches",
+    "distinct counting",
+    "streaming algorithms"
+   ],
+   "n_slides": 14,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Sketch-Flip-Merge gives mergeable sketches for private distinct counting.",
+     "summary": "Title slide with author photos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "No existing distinct-counting sketch is private, mergeable and practical at the same time.",
+     "summary": "Distinct counting and data sketches are introduced, then a callout explains why mergeability matters and the problem line is added.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "context",
+     "headline": "The base PCSA/Flajolet-Martin sketch is a 2D bitmap whose rows act as Bloom filters merged by bitwise OR.",
+     "summary": "Bullets describe the sketch beside a blue bitmap figure.",
+     "devices": []
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "insight",
+     "headline": "Private distinct counting reduces to building a private Boolean algebra over bitmaps.",
+     "summary": "Problem reduction slide: privatise bitmaps and keep an OR-equivalent; privacy alone is easy with randomised response.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Adding randomised-response noise breaks mergeability.",
+     "summary": "An equation shows noise-then-merge does not equal merge-then-noise, with arrows labelling each side.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "question",
+     "headline": "Can some epsilon-DP bitwise noise mechanism have a deterministic merge?",
+     "summary": "Question-titled slide formalising the first question with labelled equation sides.",
+     "devices": [
+      "question_slide",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 10,
+     "role": "theory",
+     "headline": "The only nontrivial deterministic option maps one-bits to Bernoulli(1/2) and merges with XOR, which doubles the error.",
+     "summary": "Theorem 4.1 is stated, then callouts note it matches a prior sketch with tighter analysis and that it adds noise even with infinite privacy budget.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "method",
+     "headline": "Allowing randomised merges only requires preserving sketch distributions, expressible as transition matrices.",
+     "summary": "Second question slide on non-deterministic merges, answered Yes with key ideas listed.",
+     "devices": [
+      "question_slide",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "theory",
+     "headline": "An optimal randomised merge is found by solving four linear equations in transition matrices.",
+     "summary": "Theorem 4.8 is drawn as a matrix equation with arrows labelling fixed and unknown parts and a green box for the optimisation.",
+     "devices": [
+      "equation_annotation",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "theory",
+     "headline": "The composite marginal likelihood estimator is asymptotically optimal when cardinality grows faster than the number of bins.",
+     "summary": "Bullets state the estimation main result and note it also applies to non-private sketches.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "results",
+     "headline": "The new sketch cuts error by over an order of magnitude versus the prior private sketch.",
+     "summary": "An RRMSE versus n plot compares variants with bullets explaining the error drop from impractical to practical.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "extension",
+     "headline": "A full private Boolean algebra is impossible with deterministic merges but possible with randomised ones.",
+     "summary": "Extension slide with red and green coloured result lines.",
+     "devices": [
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "recap",
+     "headline": "The talk contributes a deterministic-merge characterisation, randomised merges, optimal estimation theory and a Boolean-algebra extension.",
+     "summary": "Summary bullets with acknowledgement.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame; speech is audience Q&A.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2023-oral-25472",
+   "contribution": "method",
+   "contribution_secondary": "theory",
+   "archetype": "problem_gap_fix",
+   "archetype_secondary": "theory_first",
+   "hook": "Opens directly on the non-convex minimisation problem and the slow rate of gradient descent.",
+   "takeaway": "Recomputing the Hessian only once every d steps keeps the cubic Newton rate while improving total arithmetic complexity by a factor of sqrt(d).",
+   "topics": [
+    "optimization",
+    "second-order methods",
+    "cubic newton",
+    "complexity theory"
+   ],
+   "n_slides": 13,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Second-order optimisation with lazy Hessians.",
+     "summary": "Title slide.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Gradient descent has cheap iterations but needs O(1/eps^2) iterations to reach an eps-stationary point.",
+     "summary": "Problem and gradient method with plus/minus property list, then its classic complexity.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 6,
+     "role": "context",
+     "headline": "With a Lipschitz Hessian, a cubic-regularised Taylor model is a global upper bound and cubic Newton minimises it.",
+     "summary": "Second-order assumption, global upper model and the cubic Newton iteration build up.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 9,
+     "role": "context",
+     "headline": "Adding the cubic term turns the local quadratic model into a global upper model, which guarantees global progress.",
+     "summary": "1D plots of a function with the regularised model for H=0 and H=0.1.",
+     "devices": [
+      "toy_example",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 12,
+     "role": "context",
+     "headline": "Cubic Newton needs O(1/eps^{3/2}) iterations and reaches second-order stationary points.",
+     "summary": "Known theorem for cubic Newton with comparison to gradient descent and a note on adaptive search.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 15,
+     "role": "gap",
+     "headline": "Each cubic Newton step requires a Hessian and matrix factorisation, so its arithmetic cost is high.",
+     "summary": "The Newton step and gradient regularisation are shown, then fast global rates are contrasted with high arithmetic cost and the remedy of lazy Hessian updates is named.",
+     "devices": [
+      "progressive_build",
+      "problem_solution_pair",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "insight",
+     "headline": "Reuse the same Hessian for m iterations while updating gradients every step.",
+     "summary": "Idea bullet with a schematic of Hessian and gradient computation slots.",
+     "devices": []
+    },
+    {
+     "page_start": 17,
+     "page_end": 18,
+     "role": "method",
+     "headline": "The lazy cubic Newton step uses the Hessian from the last snapshot point at multiples of m.",
+     "summary": "Formal step definition and the two-line algorithm.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 20,
+     "role": "theory",
+     "headline": "Lazy cubic Newton needs sqrt(m) times more steps but only K/m Hessian updates.",
+     "summary": "Theorem with the convergence rate, then note on the number of Hessian updates.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 23,
+     "role": "method",
+     "headline": "Balancing gradient and Hessian costs gives the optimal choice m = d.",
+     "summary": "Total arithmetic complexity formula, the assumption HessCost = d x GradCost, and the boxed choice m := d.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "results",
+     "headline": "Lazy cubic Newton keeps the eps^{-3/2} rate while reducing the per-step factor from d to sqrt(d).",
+     "summary": "Side-by-side complexity formulas for gradient method, full cubic Newton and lazy cubic Newton.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "results",
+     "headline": "On a log-sum-exp problem, rarely recomputed Hessians converge fastest in time.",
+     "summary": "Gradient-norm curves for different m against gradient computations and wall time.",
+     "devices": []
+    },
+    {
+     "page_start": 26,
+     "page_end": 28,
+     "role": "recap",
+     "headline": "Cubic or gradient regularisation gives global convergence, and lazy Hessians improve total arithmetic complexity.",
+     "summary": "Conclusion bullets, then research directions and thanks are added.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2023-oral-25473",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Opens with a football example: a poor player on a winning team should not take credit for a stranger's skill.",
+   "takeaway": "Using the return quantile as a luck estimate gives a policy-gradient baseline that separates skill from luck and speeds up learning.",
+   "topics": [
+    "reinforcement learning",
+    "credit assignment",
+    "policy gradient",
+    "distributional rl"
+   ],
+   "n_slides": 10,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Quantile Credit Assignment.",
+     "summary": "Title slide with author list.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "hook",
+     "headline": "Naive credit assignment lets a weak player take credit for a teammate's skill.",
+     "summary": "Football example with an illustration and bullets, plus real-world domains such as medicine and finance.",
+     "devices": [
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Returns mix skill and luck, which causes high-variance returns and weak data efficiency.",
+     "summary": "Motivation bullets build up from credit assignment as a bottleneck to endogenous vs exogenous factors, then a boxed line says QCA disentangles them.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 11,
+     "role": "method",
+     "headline": "QCA estimates the luck level as a return quantile and builds a baseline from all actions at that level.",
+     "summary": "Starting from naive policy gradient, the luck estimate, QCA baseline and QCA policy gradient are added, ending with a boxed unbiasedness and variance theorem.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "method",
+     "headline": "QCA trains a quantile network, finds the matching quantile and uses it to compute the policy-gradient baseline.",
+     "summary": "Algorithmic diagram of the quantile network with three training steps.",
+     "devices": []
+    },
+    {
+     "page_start": 13,
+     "page_end": 15,
+     "role": "method",
+     "headline": "Hindsight QCA trains an extra network to infer the luck level from future trajectory information.",
+     "summary": "Bullets on QCA's limitation and the HQCA idea, then the tau-network diagram and the combined algorithm.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 17,
+     "role": "results",
+     "headline": "QCA and HQCA solve high-variance Key-To-Door while vanilla policy gradient fails.",
+     "summary": "Task frames for key, apple and door phases, then learning curves against baselines.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 19,
+     "role": "results",
+     "headline": "With random Gaussian rewards, QCA and HQCA perform best while CCA fails.",
+     "summary": "Random-variance variant frames then curves with bullet observations.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 21,
+     "role": "results",
+     "headline": "On combinatorial RL with post-decision noise, HQCA uses hindsight cues to match CCA.",
+     "summary": "Query and answer rooms with colour and noise mappings, then learning curves.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 24,
+     "role": "closing",
+     "headline": "Readers are pointed to the paper for details, with contact information.",
+     "summary": "List of topics covered in the paper with a QR code, contact line and thank-you gauge graphic.",
+     "devices": [
+      "progressive_build",
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2023-oral-25474",
+   "contribution": "theory",
+   "archetype": "theory_first",
+   "hook": "Opens with a short video clip while stating that diffusion models are prominent but their theory is incomplete.",
+   "takeaway": "Diffusion models trained by empirical score matching achieve minimax-optimal distribution estimation rates and avoid the curse of dimensionality on low-dimensional data.",
+   "topics": [
+    "diffusion models",
+    "learning theory",
+    "distribution estimation",
+    "sample complexity"
+   ],
+   "n_slides": 13,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Diffusion models are minimax optimal distribution estimators.",
+     "summary": "Title slide with author photos and logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "hook",
+     "headline": "Diffusion models are widely successful, yet their ability to recover a distribution from finite samples is not understood.",
+     "summary": "Video clip page while the speaker states the purpose of the work.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 5,
+     "role": "context",
+     "headline": "The reverse SDE recovers the data distribution, but the score must be learned from finite samples by a score network.",
+     "summary": "SDE formulation with noising image strip; highlighted score term is replaced by the score network.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 9,
+     "role": "gap",
+     "headline": "Prior analyses assume a score error eps but do not know how small eps can be with n samples.",
+     "summary": "Existing-work bullets build up with red lines naming the open question and that this work exploits structural assumptions.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 12,
+     "role": "context",
+     "headline": "The true density is assumed to lie in a Besov space and be smooth near the support boundary.",
+     "summary": "Assumption boxes A1 and A2 with an intuition formula and a small density sketch.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 14,
+     "role": "context",
+     "headline": "The estimator minimises an empirical score-matching loss over sparse deep ReLU networks.",
+     "summary": "Empirical loss with note that it needs only samples, then the network hypothesis class.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "context",
+     "headline": "The setting is a distribution estimation problem: sample, fit the score, generate, and compare.",
+     "summary": "Cycle diagram from Besov density through sampling, score matching and generation to the estimated distribution.",
+     "devices": []
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "theory",
+     "headline": "The generated distribution reaches the minimax-optimal TV rate n^{-s/(2s+d)} up to log factors.",
+     "summary": "Theorem 1 boxed with the matching lower bound stated.",
+     "devices": [
+      "boxed_formula",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 20,
+     "role": "method",
+     "headline": "A diffused B-spline basis decomposition lets networks approximate the score efficiently.",
+     "summary": "B-spline decomposition of p0 is pushed through the diffusion kernel, giving diffused B-spline bases approximated by networks.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 22,
+     "role": "context",
+     "headline": "The rate depends on ambient dimension d, so data are assumed to lie on a d'-dimensional subspace.",
+     "summary": "Curse of dimensionality noted, then the low-dimensional assumption with a plane figure.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 25,
+     "role": "theory",
+     "headline": "Under the low-dimensional assumption the W1 rate depends on d' instead of d.",
+     "summary": "Theorem 2 boxed, then the key score decomposition and a note that W1 is faster than TV.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 27,
+     "role": "recap",
+     "headline": "Diffusion models achieve minimax-optimal rates in TV and W1 and avoid the curse of dimensionality.",
+     "summary": "Summary bullets build up.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2023-oral-25475",
+   "contribution": "empirical_study",
+   "contribution_secondary": "method",
+   "archetype": "empirical_study",
+   "archetype_secondary": "question_driven",
+   "hook": "Opens by asking how to fix LM pretraining, since internet text contains offensive content, PII and low-quality code.",
+   "takeaway": "Using human-preference feedback throughout pretraining, especially conditional training, aligns LMs far better than aligning only during finetuning.",
+   "topics": [
+    "language models",
+    "alignment",
+    "pretraining",
+    "human feedback"
+   ],
+   "n_slides": 12,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Pretraining language models with human preferences.",
+     "summary": "Title slide with author photos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "LMs imitate undesirable internet text, and RLHF or data filtering only partly fix this.",
+     "summary": "Question-titled slide builds up the problem, then RLHF and filtering with their drawbacks.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "question",
+     "headline": "Can the pretraining objective itself be aligned while using the entire dataset?",
+     "summary": "Right column replaced by the guiding questions.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 11,
+     "role": "method",
+     "headline": "Pretraining with human feedback uses a reward model to score documents, tested with five objectives.",
+     "summary": "PHF ingredients are listed, then filtering, unlikelihood, conditional training, reward-weighted regression and advantage-weighted regression are added one by one.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 13,
+     "role": "setup",
+     "headline": "Objectives are evaluated on toxicity, PII and PEP8 with small GPT-2 models on compute-optimal data.",
+     "summary": "Task list, then architecture and data details.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 16,
+     "role": "results",
+     "headline": "All PHF objectives cut undesirable content by up to an order of magnitude, and conditional training gives the best trade-off.",
+     "summary": "Grid of misalignment and capability plots per task with an enlarged inset and handwritten annotations.",
+     "devices": [
+      "zoom_inset",
+      "chart_annotation",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 18,
+     "role": "results",
+     "headline": "Conditional training is more robust to red-teaming prompts than MLE pretraining.",
+     "summary": "Misalignment versus red-teaming rounds per task, with arrows added on the second click.",
+     "devices": [
+      "chart_annotation",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "results",
+     "headline": "Adding feedback only during finetuning leaves a gap compared with feedback throughout pretraining.",
+     "summary": "Toxicity versus tokens curve with an annotated gap.",
+     "devices": [
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 22,
+     "role": "recap",
+     "headline": "Alignment tracks the amount of feedback in training, so preferences should be used from the start of pretraining.",
+     "summary": "Summary statements build up, ending with a question and a layered-cake image of alignment stages.",
+     "devices": [
+      "progressive_build",
+      "metaphor_figure",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "closing",
+     "headline": "Thank you.",
+     "summary": "Thanks slide with author photos.",
+     "devices": []
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper; speech is Q&A.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2023-oral-25476",
+   "contribution": "method",
+   "contribution_secondary": "benchmark_dataset",
+   "archetype": "problem_gap_fix",
+   "hook": "Opens with title and co-author credits, then a section divider on self-supervised learning of image representations.",
+   "takeaway": "The effective rank of embeddings on the pretraining data predicts downstream performance and enables label-free hyperparameter selection for SSL.",
+   "topics": [
+    "self-supervised learning",
+    "representation learning",
+    "model selection",
+    "evaluation"
+   ],
+   "n_slides": 14,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 2,
+     "role": "title",
+     "headline": "RankMe assesses pretrained self-supervised representations by their rank.",
+     "summary": "Title slide with generated artwork, then a co-author and funding slide.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "signpost",
+     "headline": "Section 01: self-supervised learning of image representations.",
+     "summary": "Section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Joint-embedding methods use a backbone for representations and a projector for embeddings on which the loss is applied.",
+     "summary": "Two-view pipeline diagram with representations and embeddings coloured.",
+     "devices": [
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Standard evaluation trains a supervised head per dataset, which is costly and makes model selection supervised.",
+     "summary": "Evaluation-protocol diagram with a list of current limitations.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "question",
+     "headline": "If you use labels to develop a self-supervised method, is it really self-supervised?",
+     "summary": "Single centred question.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "motivating_evidence",
+     "headline": "Embeddings often use only a fraction of their dimensions, while some methods show no collapse.",
+     "summary": "Singular-value spectra for collapsed and non-collapsed embeddings with rank values labelled.",
+     "devices": [
+      "side_by_side",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "insight",
+     "headline": "Measuring embedding rank on the source dataset gives a proxy for downstream performance.",
+     "summary": "The pipeline diagram returns with callouts on where rank is measured and where performance is predicted.",
+     "devices": [
+      "recurring_motif",
+      "annotated_image",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "insight",
+     "headline": "Cover's theorem plus two verified hypotheses imply collapsed embeddings yield worse downstream performance.",
+     "summary": "One fact and two hypotheses listed with an arrow to the conclusion.",
+     "devices": [
+      "question_slide",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "RankMe is the exponential of the Shannon entropy of the normalised singular values of the embeddings.",
+     "summary": "Formula with labelled parts and a list of advantages.",
+     "devices": [
+      "equation_annotation",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "results",
+     "headline": "Within each method, higher embedding rank correlates with higher downstream accuracy.",
+     "summary": "Scatter plots of accuracy versus rank on ImageNet, iNaturalist and SUN397 for five methods.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "results",
+     "headline": "Picking the first hyperparameters that reach maximal rank nearly matches an ImageNet oracle without labels.",
+     "summary": "Rule of thumb stated above a table comparing ImageNet oracle, alpha-ReQ and RankMe in and out of distribution.",
+     "devices": [
+      "paper_table_paste",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "results",
+     "headline": "When pretraining on iNaturalist, RankMe beats the ImageNet-accuracy oracle.",
+     "summary": "Small table with a side statement.",
+     "devices": [
+      "minimal_table",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "recap",
+     "headline": "Embedding rank is a good label-free predictor that enables efficient hyperparameter selection.",
+     "summary": "Takeaways and future directions with a poster pointer.",
+     "devices": [
+      "text_slide"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2023-oral-25477",
+   "contribution": "theory",
+   "archetype": "theory_first",
+   "hook": "Opens with the online-advertising scenario of auctions run each time a user visits a page.",
+   "takeaway": "With a single historical sample per distribution, dual FTRL achieves optimal regret for budget pacing under non-stationary distributions.",
+   "topics": [
+    "online learning",
+    "budget pacing",
+    "auctions",
+    "regret bounds"
+   ],
+   "n_slides": 11,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Robust budget pacing with a single sample.",
+     "summary": "Title slide.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Advertisers bid in online auctions under budget constraints that platforms manage for them.",
+     "summary": "Auction-flow diagram, then budget-constraint bullets with a screenshot.",
+     "devices": []
+    },
+    {
+     "page_start": 4,
+     "page_end": 6,
+     "role": "context",
+     "headline": "An advertiser faces T second-price auctions with values and competing bids drawn from time-varying distributions.",
+     "summary": "Auction timeline with per-auction rules, then per-time distributions and a traffic histogram.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "Regret is measured against the best budget-feasible hindsight benchmark, and without distributional knowledge no algorithm gets sublinear regret.",
+     "summary": "Definition bullets end with a prior impossibility result.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "context",
+     "headline": "The algorithm gets one historical, possibly noisy, sample from each time's distribution.",
+     "summary": "Two timelines contrast unknown true distributions with sampling distributions.",
+     "devices": [
+      "side_by_side",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 10,
+     "role": "theory",
+     "headline": "Dual FTRL with one sample per distribution attains regret O(max(sqrt T, sum of Wasserstein errors)), which is optimal.",
+     "summary": "Theorem with annotated Wasserstein term, then the matching lower bound from prior work.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "method",
+     "headline": "The algorithm computes target spends from the samples and tracks them with dual FTRL on bid multipliers.",
+     "summary": "Flowchart of the empirical target plan, then the dual FTRL loop added beside it.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "results",
+     "headline": "Learning target spends directly needs one sample per distribution instead of T.",
+     "summary": "Two pipelines compare the prior approach and this work with the learning step crossed out and sample needs boxed; the technical contribution is noted.",
+     "devices": [
+      "side_by_side",
+      "problem_solution_pair"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "closing",
+     "headline": "Thanks with a website link.",
+     "summary": "Thanks, link and the algorithm flowchart.",
+     "devices": [
+      "qr_link",
+      "recurring_motif"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2023-oral-25478",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Opens with the motivation that huge language models are capable but very expensive to run.",
+   "takeaway": "SparseGPT prunes 175B-parameter models to 50-60% sparsity in one shot with little accuracy loss, in hours on one GPU.",
+   "topics": [
+    "model compression",
+    "pruning",
+    "large language models",
+    "efficiency"
+   ],
+   "n_slides": 10,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "SparseGPT: massive language models can be accurately pruned in one shot.",
+     "summary": "Title slide with code link.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "gap",
+     "headline": "Scaling pruning methods designed for 100M-parameter models to 175B models is challenging.",
+     "summary": "Motivation bullets on model size and cost, the goal of compression and the focus on OPT-175B and BLOOM-176B on one GPU.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Exact layer-wise reconstruction needs a separate Hessian inverse per row, which is far too slow.",
+     "summary": "Preliminaries on layer-wise pruning and the efficiency challenge with a mask and Hessian diagram.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "method",
+     "headline": "Pruning one weight at a time and updating only the weights to its right cuts compute.",
+     "summary": "OBS update formula and a full-versus-partial update strip.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "method",
+     "headline": "Sweeping columns left to right lets all rows share the same inverse Hessian.",
+     "summary": "Diagram of column-wise pruning with Hessian elimination.",
+     "devices": []
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "results",
+     "headline": "175B models can be pruned to 50-60% sparsity with minor perplexity increase, unlike magnitude pruning.",
+     "summary": "Perplexity versus sparsity for OPT-175B and BLOOM-176B.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "results",
+     "headline": "Larger models are easier to prune, with 2:4 sparsity costing only 0.4 PPL on the largest model.",
+     "summary": "Perplexity versus model size for sparsity patterns.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "extension",
+     "headline": "SparseGPT combines with GPTQ quantization to beat quantization alone.",
+     "summary": "Joint pruning and quantization curves.",
+     "devices": []
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "recap",
+     "headline": "Greedy column-wise closed-form compression enables accurate one-shot pruning at 100B+ scale.",
+     "summary": "Summary bullets with boxed code link.",
+     "devices": [
+      "qr_link",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper; speech is Q&A.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

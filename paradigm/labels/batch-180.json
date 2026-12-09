@@ -1,0 +1,1298 @@
+{
+ "decks": [
+  {
+   "talk_id": "icml2024-oral-35527",
+   "contribution": "method",
+   "contribution_secondary": "benchmark_dataset",
+   "archetype": "contribution_walkthrough",
+   "hook": "RNNs are universal computers, so their weight matrices are programs worth learning representations of.",
+   "takeaway": "Functionalist encoders that probe the RNN's input-output behaviour, especially interactive probing, learn more useful weight representations than encoders that read the weights directly.",
+   "topics": [
+    "weight space learning",
+    "representation learning",
+    "recurrent neural networks",
+    "self-supervised learning",
+    "model zoos"
+   ],
+   "n_slides": 22,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents learning useful representations of RNN weight matrices.",
+     "summary": "Title slide with authors and institutional logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Because RNNs are universal computers, their weights are programs whose representations have many applications.",
+     "summary": "A build equates an RNN to a computer and its weights to a program, then lists applications such as RL policy evaluation, implicit neural representations and interpretability.",
+     "devices": [
+      "progressive_build",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "signpost",
+     "headline": "Learning RNN weight representations needs three ingredients: datasets, a pre-training method and an encoder architecture.",
+     "summary": "A bullet slide names the three components the talk then walks through in turn.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "method",
+     "headline": "The paper releases two RNN model zoos of 1000 LSTM training runs with nine snapshots each.",
+     "summary": "Describes the dataset structure: each datapoint holds LSTM weights, 100 rollouts and metadata such as training step and accuracy.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "The first model zoo contains LSTMs trained to generate 216 different formal languages.",
+     "summary": "Defines the formal-language family and shows coloured token-sequence examples for several languages.",
+     "devices": []
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "The second model zoo contains LSTMs classifying tiled sequential MNIST, each under a different rotation.",
+     "summary": "Shows rotated MNIST digit examples for several rotation angles.",
+     "devices": []
+    },
+    {
+     "page_start": 9,
+     "page_end": 12,
+     "role": "gap",
+     "headline": "Hidden-neuron permutations and sign flips create exponentially many functionally equivalent weight settings.",
+     "summary": "A build adds neuron-permutation and sign-flip diagrams of equivalent networks, framing weight symmetries as both a challenge and an opportunity.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 14,
+     "role": "method",
+     "headline": "Instead of reconstructing weights, the encoder is trained so that an emulator conditioned on its embedding imitates the RNN's function.",
+     "summary": "Reconstruction is ruled out because of weight symmetries; the emulation-based self-supervised loss is shown as a colour-coded encoder/emulator diagram.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 16,
+     "role": "overview",
+     "headline": "Six weight encoders are compared, split into mechanistic ones that read the weights and functionalist ones that probe the input-output mapping.",
+     "summary": "Defines mechanistic vs functionalist encoders and shows a grid of six encoder schematics grouped into the two families.",
+     "devices": [
+      "progressive_build",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "method",
+     "headline": "Layer-wise statistics with an MLP are permutation-invariant but not universal.",
+     "summary": "Schematic of per-layer statistics fed into an MLP with thumbs-up/down property bullets.",
+     "devices": [
+      "recurring_motif",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "method",
+     "headline": "Flattening all weights into an MLP is universal but not permutation-invariant.",
+     "summary": "Schematic of flattened weights into an MLP with property bullets.",
+     "devices": [
+      "recurring_motif",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "method",
+     "headline": "A parameter transformer over neuron weight vectors is universal but not permutation-invariant.",
+     "summary": "Schematic of neuron weights fed as a sequence to a transformer.",
+     "devices": [
+      "recurring_motif",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "method",
+     "headline": "Deep weight space nets adapted to LSTMs are permutation-invariant by design and universal.",
+     "summary": "Schematic of equivariant layers followed by invariant pooling.",
+     "devices": [
+      "recurring_motif",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 22,
+     "role": "method",
+     "headline": "Non-interactive probing feeds a fixed learnable probe sequence to the RNN and embeds its outputs, giving invariance to all function-preserving transforms.",
+     "summary": "A build adds an unrolled diagram of the fixed probing sequence.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 24,
+     "role": "method",
+     "headline": "Interactive probing adapts each probe to the RNN's previous outputs, like an oral exam versus a written one.",
+     "summary": "A build adds the unrolled interactive-probing diagram; the speaker uses the oral-versus-written exam analogy.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "theory",
+     "headline": "Interactive probing has the same general upper bound but can be exponentially more efficient in certain settings.",
+     "summary": "States the theoretical result on interactive vs non-interactive probing, deferring details to the paper.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 28,
+     "role": "results",
+     "headline": "Only the functionalist encoders emulate the original RNNs well, as their lower validation loss shows on both model zoos.",
+     "summary": "A build adds original-vs-emulated performance plots and validation-loss bars for formal languages, then sequential MNIST, with the functionalist bars bracketed.",
+     "devices": [
+      "progressive_build",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 31,
+     "role": "analysis",
+     "headline": "Interactive-probing embeddings cluster by task and order by accuracy, while t-SNE of raw weights scatters them.",
+     "summary": "A build of PCA embedding plots coloured by language and accuracy, with zoom on a cluster, then a t-SNE of raw weights for comparison.",
+     "devices": [
+      "progressive_build",
+      "zoom_inset",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 34,
+     "role": "results",
+     "headline": "Pre-trained functionalist representations predict task and accuracy better than other encoders and than supervised end-to-end training.",
+     "summary": "A build of downstream task-prediction and accuracy-prediction loss bars, pre-trained vs supervised end-to-end.",
+     "devices": [
+      "progressive_build",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 35,
+     "role": "recap",
+     "headline": "Functionalist encoders are superior at complex tasks.",
+     "summary": "Conclusion bullets list datasets, emulation pre-training, the mechanistic/functionalist distinction, two new encoders and the comparison.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 36,
+     "role": "closing",
+     "headline": "Paper and code with datasets are linked by QR codes.",
+     "summary": "Thank-you slide with two QR codes.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 37,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame with audience questions in the speech.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2024-oral-35528",
+   "contribution": "theory",
+   "contribution_secondary": "method",
+   "archetype": "theory_first",
+   "archetype_secondary": "problem_gap_fix",
+   "hook": "Formal statement of constrained stochastic optimisation with nonconvex nonsmooth Lipschitz objectives.",
+   "takeaway": "Goldstein-type stationarity notions make non-asymptotic convergence possible for constrained nonsmooth problems, and zeroth-order projected-gradient and Frank-Wolfe methods attain them.",
+   "topics": [
+    "nonsmooth optimization",
+    "zeroth-order optimization",
+    "stochastic optimization",
+    "convergence analysis",
+    "constrained optimization"
+   ],
+   "n_slides": 12,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents zeroth-order methods for constrained nonconvex nonsmooth stochastic optimisation.",
+     "summary": "Plain title slide with authors.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "The problem is constrained stochastic minimisation of a Lipschitz but possibly nonsmooth nonconvex function over a convex compact set.",
+     "summary": "States the problem, replaces the standard Lipschitz-gradient assumption with a Lipschitz-function assumption, and notes that most existing work gives only asymptotic analysis.",
+     "devices": [
+      "keyword_color",
+      "before_after"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Classical convergence criteria for constrained optimisation rely on gradients that are not defined everywhere for nonsmooth objectives.",
+     "summary": "Poses the research question of non-asymptotic analysis, recalls gradient mapping and Frank-Wolfe gap, then notes the gradient is not well defined.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "context",
+     "headline": "Clarke subdifferentials extend gradient mapping and Frank-Wolfe gap to Clarke stationary points.",
+     "summary": "Recalls Rademacher's theorem and the Clarke subdifferential, then defines GCSP and CFWSP.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "theory",
+     "headline": "No algorithm can reach Clarke-type stationary points in finite time for constrained nonsmooth problems.",
+     "summary": "Informal impossibility theorem for GCSP and CFWSP.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "The paper proposes Goldstein delta-subdifferential versions of both criteria as refined approximate stationarity.",
+     "summary": "Defines the Goldstein subdifferential and the proposed GGSP and GFWSP criteria.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "context",
+     "headline": "Randomized smoothing gives a differentiable surrogate whose gradient lies in the Goldstein subdifferential.",
+     "summary": "Lists the properties of the smoothed function from prior work as the key ingredient.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 14,
+     "role": "method",
+     "headline": "A two-point zeroth-order estimator, in minibatch or variance-reduced form, gives unbiased estimates of the smoothed gradient.",
+     "summary": "A build adds the estimator's Goldstein-subdifferential membership, then minibatch and variance-reduced estimators.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "method",
+     "headline": "The estimators plug into projected gradient descent or Frank-Wolfe, which need projection or a linear maximisation oracle respectively.",
+     "summary": "Two-column update rules for the two zeroth-order algorithms.",
+     "devices": [
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "theory",
+     "headline": "Variance reduction improves oracle complexity from O(d^1.5 delta^-1 eps^-4) to O(d^1.5 delta^-1 eps^-3) for both algorithms.",
+     "summary": "Table of convergence criteria and zeroth-order oracle complexity for the four methods.",
+     "devices": [
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "results",
+     "headline": "On robust low-rank matrix recovery the variance-reduced methods reduce loss faster.",
+     "summary": "Three loss-vs-time plots for different dimensions.",
+     "devices": [
+      "paper_figure_paste",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 19,
+     "role": "recap",
+     "headline": "The paper contributes new convergence criteria and zeroth-order algorithms with non-asymptotic guarantees, with lower bounds left for future work.",
+     "summary": "Conclusion bullets followed by a build adding future directions.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2024-oral-35529",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "LLMs are the hottest topic, shown by publication-growth curves and a family tree of models.",
+   "takeaway": "Connecting an LLM to pretrained multimodal encoders and diffusion decoders through lightweight projections and instruction tuning yields an any-to-any multimodal LLM.",
+   "topics": [
+    "multimodal llm",
+    "any-to-any generation",
+    "instruction tuning",
+    "diffusion models",
+    "vision-language"
+   ],
+   "n_slides": 30,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents NExT-GPT, an any-to-any multimodal LLM.",
+     "summary": "Title slide with authors, project, paper and code links with a QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "context",
+     "headline": "LLMs have grown into general task solvers with emergent abilities.",
+     "summary": "Publication-growth charts, an evolution timeline and a capability tree of LLMs.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Current text-centric LLMs are blind to images, video and audio.",
+     "summary": "An LLM family tree is overlaid with a large 'blind' callout.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 9,
+     "role": "context",
+     "headline": "Since the world is multimodal, a multimodal LLM should perceive and produce many modalities like humans.",
+     "summary": "A modality wheel around the world becomes an MM-LLM hub with lists of image, video and audio tasks.",
+     "devices": [
+      "diagram_morph",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "gap",
+     "headline": "Existing multimodal LLMs mostly understand multimodal input but rarely generate beyond text and a single modality.",
+     "summary": "A video of existing systems, then a table of MM-LLMs by input-side perception and output-side generation per modality.",
+     "devices": [
+      "field_map"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 14,
+     "role": "insight",
+     "headline": "Use the LLM as the core decision maker and attach pretrained encoders and decoders for perception and generation.",
+     "summary": "A build adds encoder and decoder blocks around a central LLM.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 17,
+     "role": "overview",
+     "headline": "NExT-GPT runs multimodal encoding, LLM reasoning and multimodal generation stages over four modalities.",
+     "summary": "The full architecture diagram is shown three times with a box moving across the encoding, LLM and generation stages.",
+     "devices": [
+      "moving_highlight",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 19,
+     "role": "demo",
+     "headline": "NExT-GPT converses and responds with images and video.",
+     "summary": "A video clip followed by a chat example producing an image and a video.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 22,
+     "role": "method",
+     "headline": "Encoding-side alignment uses ImageBind and learnable concept tokens grouped from patch features, trained on X-to-text captioning.",
+     "summary": "A build highlights ImageBind and the grouping block on the input projection diagram.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 25,
+     "role": "method",
+     "headline": "Decoding-side alignment has the LLM emit modality signal tokens whose projections are matched to diffusion text conditions.",
+     "summary": "A build adds the decision-maker callout and the signal-token alignment loss to the decoder diagram.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 27,
+     "role": "method",
+     "headline": "Existing instruction data lack modality switching, so the authors build the MosIT dataset.",
+     "summary": "Chat examples of changing modalities, then a dataset comparison table with the MosIT row highlighted.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "method",
+     "headline": "Modality-switching instruction tuning trains the LLM to follow complex multimodal intents.",
+     "summary": "Architecture diagram of instruction tuning with gold annotations.",
+     "devices": []
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "method",
+     "headline": "Training proceeds in three stages: encoding alignment, decoding alignment and instruction tuning.",
+     "summary": "Text slide listing each stage's data and updated modules.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "method",
+     "headline": "Only about 1% of parameters are updated during training.",
+     "summary": "Parameter table per module and a ratio computation ending in 0.01.",
+     "devices": [
+      "big_number"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 32,
+     "role": "example",
+     "headline": "At inference the model reads mixed inputs and decides to output an image, a video or both.",
+     "summary": "An example conversation is traced through the architecture with unused modules greyed out.",
+     "devices": [
+      "spotlight_dim",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 33,
+     "role": "results",
+     "headline": "NExT-GPT gives competitive multimodal comprehension across image, video and audio benchmarks.",
+     "summary": "Comparison tables for captioning and QA tasks with the NExT-GPT rows highlighted.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 34,
+     "role": "results",
+     "headline": "NExT-GPT generates images, audio and video from text better than LLM-centric multimodal baselines.",
+     "summary": "A generation-quality table with the NExT-GPT rows highlighted.",
+     "devices": [
+      "table_highlight",
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 38,
+     "role": "demo",
+     "headline": "NExT-GPT handles multi-turn conversations producing audio and video.",
+     "summary": "Video clips and chat screenshots of audio and dance-video responses.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 39,
+     "role": "recap",
+     "headline": "NExT-GPT is the first end-to-end general-purpose any-to-any multimodal LLM.",
+     "summary": "Thanks & QA slide with the architecture diagram while the speaker summarises the work.",
+     "devices": []
+    },
+    {
+     "page_start": 40,
+     "page_end": 40,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame with an audience question.",
+     "devices": []
+    },
+    {
+     "page_start": 41,
+     "page_end": 42,
+     "role": "backup",
+     "headline": "Image and video inputs are encoded together, with audio from video handled separately.",
+     "summary": "Inference example slides revisited while answering a question.",
+     "devices": [
+      "spotlight_dim"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2024-oral-35531",
+   "contribution": "theory",
+   "archetype": "theory_first",
+   "archetype_secondary": "question_driven",
+   "hook": "The title asks how optimal FlashAttention is.",
+   "takeaway": "FlashAttention's I/O complexity is optimal for caches of size at least d squared, while smaller caches admit better algorithms and quadratic I/O becomes necessary.",
+   "topics": [
+    "attention",
+    "io complexity",
+    "lower bounds",
+    "flashattention",
+    "communication complexity"
+   ],
+   "n_slides": 11,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk asks how optimal FlashAttention is in terms of I/O complexity.",
+     "summary": "Handwritten title slide with author photos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Attention is central to the Transformer and its many applications.",
+     "summary": "Handwritten list of applications.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Computing attention takes quadratic time in the context length even with optimal matrix multiplication.",
+     "summary": "A build defines Q, K, V and the attention matrix, then draws the computation pipeline with time costs per step.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 9,
+     "role": "context",
+     "headline": "On GPUs the bottleneck is moving data between fast small cache and slow large memory, which FlashAttention reduces.",
+     "summary": "A build of the memory hierarchy pyramid, the two-level cache model, the I/O complexity definition and FlashAttention's claim.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "context",
+     "headline": "FlashAttention's I/O is optimal when M equals Nd, which leaves open whether better algorithms exist for smaller caches.",
+     "summary": "A build states the standard and FlashAttention I/O complexities and ends with the question for M below Nd.",
+     "devices": [
+      "progressive_build",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "theory",
+     "headline": "With standard matrix multiplication FlashAttention is optimal for large caches, while for small caches a better algorithm exists but quadratic I/O is necessary.",
+     "summary": "Theorems 1 and 2 with the two cache regimes.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "theory",
+     "headline": "The same tight bounds hold for any matrix multiplication algorithm, and attention matches matrix multiplication's I/O complexity for small caches.",
+     "summary": "Theorems 3 and 4 with a reminder box.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 17,
+     "role": "context",
+     "headline": "The red-blue pebble game on attention's computation graph models I/O, framing how to lower-bound it.",
+     "summary": "A build adds the computation graph, pebble-game rules and I/O complexity definition, ending with the lower-bound question.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 20,
+     "role": "theory",
+     "headline": "Bounding the size of each M-partition set by O(M^2/d) gives the I/O lower bound via Hong-Kung.",
+     "summary": "A build defines M-partitions, adds intuition, then applies the Hong-Kung theorem.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 23,
+     "role": "theory",
+     "headline": "A one-way communication bound for matrix compression lower-bounds I/O under fast matrix multiplication.",
+     "summary": "A build defines matrix compression, states the communication theorem with annotated terms and derives the I/O bound.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "outlook",
+     "headline": "Open questions include fast matrix multiplication, multi-head and approximate attention, and beyond-worst-case structure.",
+     "summary": "Numbered list of future directions.",
+     "devices": [
+      "text_slide"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2024-oral-35532",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "archetype_secondary": "theory_first",
+   "hook": "Document retrieval as indexing and retrieval stages, with the long-standing idea that queries should shape the index.",
+   "takeaway": "Under a limited model size, the optimal index for generative retrieval clusters documents by their expected queries rather than by document content.",
+   "topics": [
+    "generative document retrieval",
+    "information bottleneck",
+    "indexing",
+    "information retrieval"
+   ],
+   "n_slides": 18,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents bottleneck-minimal indexing for generative document retrieval.",
+     "summary": "Title slide with authors and QR codes to paper, GitHub and lab.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Document retrieval indexes documents and then matches queries against the index.",
+     "summary": "Diagram of the two stages with Wikipedia examples and a list of index representations.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Queries should be incorporated into indexing, but there is no theoretical guide for how.",
+     "summary": "The indexing diagram gains an arrow from queries to the index, with a red 'But how?'.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "insight",
+     "headline": "Treating retrieval as data transmission with the index as a bottleneck implies optimal indexing should be bottleneck-minimal.",
+     "summary": "A pipe-shaped diagram narrows at the index between document and query.",
+     "devices": [
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 7,
+     "role": "context",
+     "headline": "Generative retrieval builds a prefix-tree index by hierarchical clustering of document vectors and trains a language model to generate index digits.",
+     "summary": "A build adds stage 1 and stage 2, with notes that the clustering lacks theory and model size limits performance.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "The information bottleneck Lagrangian trades I(X;T) against I(T;Q) for generative retrieval.",
+     "summary": "Shows the X-T-Q chain and the Lagrangian, ending with why this tradeoff matters.",
+     "devices": [
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 10,
+     "role": "method",
+     "headline": "I(T;Q) measures retrieval performance and I(X;T) the bits the decoder must memorise per document.",
+     "summary": "A build answers the question by labelling the two mutual-information terms as performance and memory cost.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 14,
+     "role": "method",
+     "headline": "Optimal indexing gives the highest accuracy for a model size or the smallest model for an accuracy, and this matters only when model size is limited.",
+     "summary": "A build dims each term of the Lagrangian in turn and defines bottleneck-minimal indexing under limited model size.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "method",
+     "headline": "BMI is the indexing function that maximises likelihood, which reduces to minimising a KL between query distributions.",
+     "summary": "Boxed definition followed by a derivation with annotated terms.",
+     "devices": [
+      "boxed_formula",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 17,
+     "role": "method",
+     "headline": "BMI amounts to k-means on doc2query query-centre vectors instead of document vectors.",
+     "summary": "Derivation under a Gaussian assumption, then previous vs our clustering diagrams.",
+     "devices": [
+      "side_by_side",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "results",
+     "headline": "BMI improves Recall@1 over NCI by up to 91% on MS Marco Lite, most for small models.",
+     "summary": "Bar charts across T5 sizes on two datasets with improvement annotations and a takeaway sentence.",
+     "devices": [
+      "chart_annotation",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "recap",
+     "headline": "Bottleneck-minimal indexing is the optimal principle under a model-size budget: watch queries rather than documents.",
+     "summary": "Takeaway slide with the Lagrangian, the query-clustering figure and conclusions.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "closing",
+     "headline": "Paper, code and lab are linked by QR codes.",
+     "summary": "Thank-you slide with QR codes.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "backup",
+     "headline": "I(X;T) is not constant because two different index variables are distinguished.",
+     "summary": "Backup slide answering an anticipated objection with a scheme diagram.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "backup",
+     "headline": "BMI lies closer to the theoretical IB curve than other indexing methods.",
+     "summary": "Theoretical and empirical IB curves side by side.",
+     "devices": [
+      "side_by_side",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "backup",
+     "headline": "Experiments use NQ320K and MS Marco Lite with NCI training, changing only the indexing.",
+     "summary": "Dataset statistics table and settings bullets.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "non_content",
+     "headline": "Blank trailing page.",
+     "summary": "Empty slide with only the running header.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2024-oral-35533",
+   "contribution": "theory",
+   "archetype": "theory_first",
+   "hook": "Multi-task learning is increasingly common, illustrated by a self-driving car learning road features across environments.",
+   "takeaway": "In two-layer ReLU networks, task-specific head updates make multi-task gradient descent act like a contrastive loss that recovers the ground-truth feature subspace.",
+   "topics": [
+    "multi-task learning",
+    "representation learning",
+    "feature learning theory",
+    "neural networks",
+    "contrastive learning"
+   ],
+   "n_slides": 18,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 2,
+     "role": "title",
+     "headline": "The talk presents provable multi-task representation learning with two-layer ReLU networks.",
+     "summary": "Title slide followed by a co-author photo slide.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 7,
+     "role": "context",
+     "headline": "Multi-task learning should extract shared features, such as road structure across driving environments, that ease new tasks.",
+     "summary": "A build defines tasks and multi-task learning, adds the motivation, then a self-driving illustration with a shared representation and a new task.",
+     "devices": [
+      "progressive_build",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 10,
+     "role": "context",
+     "headline": "Tasks depend on r orthogonal linear features of the input, so recovering their row space would reduce complexity.",
+     "summary": "A build of the generic multi-task setup ending in a key-question box about gradient-based recovery.",
+     "devices": [
+      "progressive_build",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 13,
+     "role": "gap",
+     "headline": "Prior feature-learning theory covers only single tasks or linear multi-task models.",
+     "summary": "A build lists the two lines of prior work and ends with a takeaway box that the nonlinear multi-task case is unknown.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 15,
+     "role": "context",
+     "headline": "The studied instance is multi-task binary classification on sign features of Gaussian inputs.",
+     "summary": "A build defines the data-generation model.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 17,
+     "role": "context",
+     "headline": "The learner is a two-layer ReLU network with a shared representation and task-specific heads.",
+     "summary": "Model equation, then a diagram of a shared representation feeding per-task heads.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 19,
+     "role": "context",
+     "headline": "Training minimises the average per-task hinge loss plus L2 regularisation.",
+     "summary": "A build of the task loss and the global objective.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 22,
+     "role": "context",
+     "headline": "The algorithm alternates one gradient step on each task head and one on the shared weights.",
+     "summary": "A build of the three algorithm steps.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 27,
+     "role": "context",
+     "headline": "Task diversity requires labels of points with different ground-truth features to be uncorrelated across tasks.",
+     "summary": "A build motivates the assumption, states it in a box, then explains it via label correlations and diversity.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 29,
+     "role": "context",
+     "headline": "Uniform distributions over all tasks or over sparse parities satisfy the assumption.",
+     "summary": "A build lists two example task distributions.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 31,
+     "role": "theory",
+     "headline": "Multi-task gradient descent learns weights that are approximately a scaled projection of the initialisation onto the ground-truth subspace.",
+     "summary": "Theorem 1 in a box, then bullets on recovering all features and removing spurious ones.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 34,
+     "role": "theory",
+     "headline": "The loss after head updates is approximately a pseudo-contrastive loss in the shared weights.",
+     "summary": "A build of the proof-sketch derivation ending in a key-observation box.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 35,
+     "role": "context",
+     "headline": "Contrastive losses align positive pairs and dis-align negative pairs.",
+     "summary": "Generic contrastive loss with annotated terms and image-pair examples.",
+     "devices": [
+      "equation_annotation",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 39,
+     "role": "theory",
+     "headline": "Positive pairs get beta equal to one and are aligned, while negative pairs get small beta and regularisation pushes them apart.",
+     "summary": "A build maps the loss onto alignment and uniformity terms, then walks the two cases and closes the proof sketch.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 40,
+     "page_end": 42,
+     "role": "recap",
+     "headline": "Task-specific head updates induce a pseudo-contrastive loss that recovers ground-truth features, and multi-tasking is necessary and sufficient for downstream generalisation.",
+     "summary": "A build of discussion bullets ending with generalisations and future work.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 43,
+     "page_end": 43,
+     "role": "closing",
+     "headline": "Thank you, with a link to the paper.",
+     "summary": "Thank-you slide with a QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 44,
+     "page_end": 44,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame with audience questions in the speech.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2024-oral-35535",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Complex systems such as brain regions or sensors raise the question of how their components interact.",
+   "takeaway": "O-information can be estimated for arbitrary data and many variables by comparing denoiser outputs of a single score network.",
+   "topics": [
+    "information theory",
+    "o-information",
+    "score-based models",
+    "diffusion",
+    "neuroscience"
+   ],
+   "n_slides": 14,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents SΩI, score-based O-information estimation.",
+     "summary": "Title slide with author photos and logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Understanding interactions among many random variables is key to analysing complex systems.",
+     "summary": "Brain-region and car-sensor illustrations with the question of how components interact.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Partial information decomposition does not scale and O-information estimators are limited to discrete or Gaussian data.",
+     "summary": "Two columns compare PID and O-information, then state that SΩI removes restrictions on data type and number of variables.",
+     "devices": [
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Redundancy is information recoverable from subsets, while synergy arises only jointly.",
+     "summary": "Definitions with a Venn diagram of three variables.",
+     "devices": []
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Total correlation suggests redundancy and dual total correlation suggests synergy.",
+     "summary": "Definitions of the two high-order measures with annotated variable splits.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "context",
+     "headline": "O-information is total correlation minus dual total correlation, and its sign indicates redundancy or synergy, but it is hard to estimate.",
+     "summary": "Boxed definitions of O-information and its gradient with a brain illustration.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "context",
+     "headline": "KL divergence can be written as an integral of score differences learned by denoising.",
+     "summary": "Score-based KL identity from prior work with annotated terms.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "Total correlation is estimated by comparing joint and per-variable marginal denoiser outputs.",
+     "summary": "Score-based expression for total correlation.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "Dual total correlation compares joint denoising with conditional denoising of each variable given the others.",
+     "summary": "Score-based expression for dual total correlation and the O-information difference.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "One amortised denoising network supplies joint, conditional and marginal scores.",
+     "summary": "Network diagram and Algorithm 1 with underbraced terms.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "results",
+     "headline": "SΩI estimates O-information accurately across synthetic settings varying interaction type, size and strength.",
+     "summary": "Bullet slide on the synthetic benchmark, baselines and implementation.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "results",
+     "headline": "On mouse visual-cortex recordings, redundancy rises after a flash showing a new scene.",
+     "summary": "Stimulus illustration and box plots of O-information across six brain regions.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "recap",
+     "headline": "SΩI captures multivariate interactions for any data distribution using only score functions.",
+     "summary": "Conclusion bullets with a QR code to the repository.",
+     "devices": [
+      "text_slide",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "closing",
+     "headline": "Thank you, with the poster number.",
+     "summary": "Thank-you slide with poster session number.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

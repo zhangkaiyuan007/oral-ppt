@@ -1,0 +1,583 @@
+{
+ "decks": [
+  {
+   "talk_id": "iclr2026-oral-10010586",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Opens with a primer on flow models mapping noise to data and carrying a density.",
+   "takeaway": "Adding a forward-backward consistency loss makes few-step flow maps invertible enough to give fast exact likelihoods, speeding up Boltzmann generation by orders of magnitude.",
+   "topics": [
+    "generative models",
+    "flow matching",
+    "normalizing flows",
+    "boltzmann generators",
+    "molecular sampling"
+   ],
+   "n_slides": 14,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "FALCON delivers few-step accurate likelihoods for continuous flows.",
+     "summary": "Title slide with an illustrated cartoon banner of scientists, author names and Mila logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Flow models learn a map from easy-to-sample noise to data and transform a density along the way.",
+     "summary": "A two-moons example with forward noising and a learned generator; the density panel and a 'How do we model psi?' callout are added.",
+     "devices": [
+      "progressive_build",
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 17,
+     "role": "gap",
+     "headline": "Normalizing flows are fast but hard to train, CNFs sample slowly with expensive likelihoods, and few-step flows sample fast but have no likelihoods.",
+     "summary": "A three-column taxonomy of model types is built up column by column with pros and cons bullets; the speaker ends on few-step flows lacking likelihoods as what the paper fixes.",
+     "devices": [
+      "progressive_build",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 21,
+     "role": "context",
+     "headline": "Likelihoods are needed to reweight biased data, fine-tune with RL and drive active learning loops.",
+     "summary": "The question title 'Why do you need likelihoods anyway?' is answered with three numbered uses, each with a figure of the loop.",
+     "devices": [
+      "question_slide",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 30,
+     "role": "gap",
+     "headline": "Generative models cannot correct biased data and MD sampling from an energy is slow, so the two need to be combined.",
+     "summary": "A diagram of data, model and energy is built step by step with red notes 'uncorrectable', 'slow' and 'scaling is hard', ending with 'How can we combine them?'.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 35,
+     "role": "gap",
+     "headline": "Boltzmann generators reweight flow samples to the target, but this requires a network with exact, fast likelihoods.",
+     "summary": "Boltzmann generators are introduced with a flow and reweighting figure and protein ensembles; the last build dims the figure behind a box stating the network must give exact likelihoods, restricting architectures.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 38,
+     "role": "context",
+     "headline": "Few-step flow models learn integrators that jump from s to t along a flow-matching velocity field.",
+     "summary": "Flow matching training is shown, then trajectories from source to target with the family of few-step methods (MeanFlows, consistency models, flow maps, shortcut models) listed underneath.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 40,
+     "role": "gap",
+     "headline": "Few-step likelihoods for Boltzmann generation are possible only if the model defines an invertible map, which few-step models guarantee only at convergence.",
+     "summary": "The pipeline from few-step model to self-normalised importance sampling is shown with a callout that it needs invertibility, then the change-of-variables formula.",
+     "devices": [
+      "question_slide",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 41,
+     "page_end": 44,
+     "role": "method",
+     "headline": "FALCON adds a forward-backward consistency loss so few-step maps are invertible before convergence.",
+     "summary": "Trajectory sketches illustrate integrating forward and backward; bullets add the consistency loss and the training algorithm box with the added line highlighted.",
+     "devices": [
+      "question_slide",
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 45,
+     "page_end": 48,
+     "role": "results",
+     "headline": "FALCON needs 1.5-2 orders of magnitude fewer inference steps than SOTA CNFs for equal performance.",
+     "summary": "A Wasserstein-vs-GPU-hours plot of FALCON against SBG and DiT CNF variants, with a bullet list of speed, parameter and accuracy gains revealed one by one.",
+     "devices": [
+      "assertion_title",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 49,
+     "page_end": 50,
+     "role": "results",
+     "headline": "Reweighted FALCON samples match ground-truth peptide conformation distributions across NF and CNF baselines.",
+     "summary": "Energy histograms for four peptides comparing true data, proposal and reweighted proposal, then Ramachandran plots added below.",
+     "devices": [
+      "small_multiples",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 51,
+     "page_end": 53,
+     "role": "recap",
+     "headline": "Few-step models lack likelihoods; FALCON adds a consistency loss for invertibility and speeds up Boltzmann generation by 2-3 orders of magnitude.",
+     "summary": "A numbered takeaways list revealed one item per click.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 54,
+     "page_end": 54,
+     "role": "closing",
+     "headline": "Thank you.",
+     "summary": "A thank-you slide; the attached speech is Q&A about using more test-time samples.",
+     "devices": []
+    },
+    {
+     "page_start": 55,
+     "page_end": 55,
+     "role": "non_content",
+     "headline": "ICLR venue bumper.",
+     "summary": "Venue logo frame after the talk.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10010680",
+   "contribution": "method",
+   "contribution_secondary": "benchmark_dataset",
+   "archetype": "contribution_walkthrough",
+   "hook": "An illustration of scientists, doctors and engineers with robot assistants, framing AI agents for discovery across domains.",
+   "takeaway": "Pairing language-model agents with a code-based world model for Bayesian experimental design turns them into rational explorers that reach superhuman Battleship performance at a fraction of frontier-model cost.",
+   "topics": [
+    "language model agents",
+    "bayesian experimental design",
+    "information seeking",
+    "world models",
+    "cognitive science"
+   ],
+   "n_slides": 23,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Shoot first, ask questions later? Building rational agents that explore and act like people.",
+     "summary": "Title with the question-form title, author headshots and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "hook",
+     "headline": "Many of the most exciting AI applications need agents that form hypotheses and seek information strategically.",
+     "summary": "A full-bleed illustration of a scientist, doctor and engineer each working with a robot asking 'Hypothesis?', 'Possible diagnosis?', 'Next step?'.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 6,
+     "role": "context",
+     "headline": "Discovery in science, medicine and engineering shares the same structure of goal, state space, experiments and actions.",
+     "summary": "A table with Science, Medicine and Engineering columns is filled row by row.",
+     "devices": [
+      "progressive_build",
+      "parallel_columns",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 10,
+     "role": "contributions",
+     "headline": "This work contributes a sandbox task, a world-model inference framework, and experiments where agents go from chance to superhuman.",
+     "summary": "A 'This work' slide adds Part I task design, Part II modeling framework and Part III results one per click with a changing illustration.",
+     "devices": [
+      "progressive_build",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 16,
+     "role": "question",
+     "headline": "A discovery sandbox should be fast and scalable, measurable, and human-interactive.",
+     "summary": "A requirement list for the sandbox is revealed item by item, ending with images of Newell & Simon and ARC-AGI as inspiration.",
+     "devices": [
+      "progressive_build",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 18,
+     "role": "context",
+     "headline": "In Battleship, hidden ships are uncovered under partial observation in as few moves as possible.",
+     "summary": "The Battleship board with hidden ships is shown, then the partially observed board with rules bullets.",
+     "devices": [
+      "running_example",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 21,
+     "role": "context",
+     "headline": "Battleship becomes a QA task where natural-language yes/no questions act as experiments, building on cognitive science work.",
+     "summary": "Example questions next to the board, then bullets framing questions as experiments and citing prior human question-asking studies.",
+     "devices": [
+      "running_example",
+      "progressive_build",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 25,
+     "role": "method",
+     "headline": "Collaborative Battleship pairs a captain with a partial board and a spotter who sees the full board and answers yes or no.",
+     "summary": "The two-player game is built up: captain board, spotter board, then the question / yes-no exchange between them.",
+     "devices": [
+      "running_example",
+      "progressive_build",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 31,
+     "role": "context",
+     "headline": "A rational agent updates beliefs by Bayes' rule and chooses the question that maximises expected information gain.",
+     "summary": "The Battleship belief-updating diagram with an underbraced Bayes formula, then the BED goal, information gain, EIG and argmax added line by line.",
+     "devices": [
+      "equation_annotation",
+      "progressive_build",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 34,
+     "role": "gap",
+     "headline": "Computing EIG exactly is intractable because of marginalisation, simulation and the vast space of experiments.",
+     "summary": "A red Challenges box lists three difficulties next to the BED equations, each linked to the term it affects.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 38,
+     "role": "method",
+     "headline": "Equipping the agent with a code-based world model addresses each challenge by sampling hypotheses, simulating experiments and sampling candidates.",
+     "summary": "Challenges on the left and the world-model approach on the right are matched item by item.",
+     "devices": [
+      "problem_solution_pair",
+      "progressive_build",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 39,
+     "role": "method",
+     "headline": "The world model samples hypothesis boards consistent with the captain's observations.",
+     "summary": "The captain's partial board passes through the world model to a row of sampled hypothesis boards.",
+     "devices": [
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 40,
+     "page_end": 46,
+     "role": "method",
+     "headline": "The agent proposes questions, translates them to code, simulates them on sampled boards and scores EIG, so more compute gives better questions.",
+     "summary": "A pipeline is built step by step: propose, translate to Python, simulate yes/no on hypotheses, score; more questions are added and the best is highlighted, ending with an inference-scaling callout.",
+     "devices": [
+      "step_synced_diagram",
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 47,
+     "page_end": 51,
+     "role": "results",
+     "headline": "Humans ask good but not optimal questions, rarely ask redundant ones, perform better the more they ask and answer accurately.",
+     "summary": "Human-study findings revealed one at a time beside a bar, a donut chart with 2.8%, a scatter plot and an accuracy bar; earlier findings are greyed.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim",
+      "big_number"
+     ]
+    },
+    {
+     "page_start": 52,
+     "page_end": 52,
+     "role": "signpost",
+     "headline": "With human baselines collected, the talk turns to agents.",
+     "summary": "An 'Experiments & Results' slide with the Humans panel ticked and the Agents panel dimmed.",
+     "devices": [
+      "checklist_callback",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 53,
+     "page_end": 57,
+     "role": "results",
+     "headline": "Grounding answers in the world model raises LM answer accuracy by 14.7 points, more than chain-of-thought.",
+     "summary": "A bar chart across Base, CoT, World Model and World Model + CoT is filled bar by bar against a human-performance line.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 58,
+     "page_end": 60,
+     "role": "results",
+     "headline": "Sampling and scoring candidate questions reaches 94% of the theoretical EIG ceiling with 10 candidates and removes redundant questions.",
+     "summary": "EIG curves versus number of candidates for three LMs, with findings bullets added.",
+     "devices": [
+      "progressive_build",
+      "assertion_title",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 61,
+     "page_end": 65,
+     "role": "results",
+     "headline": "Using the world model to guide actions lifts Llama-4 from chance to superhuman targeting and beats GPT-5 at 100x lower cost.",
+     "summary": "Box plots of targeting F1 for random, human, agent-only and world-model agents are revealed group by group with bullets of gains.",
+     "devices": [
+      "progressive_build",
+      "assertion_title",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 66,
+     "page_end": 67,
+     "role": "results",
+     "headline": "The same strategies improve success rates on Guess Who, so the approach is not Battleship-specific.",
+     "summary": "Success-rate bars for Llama-4 and GPT-4o on Guess Who with and without the world model.",
+     "devices": [
+      "progressive_build",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 68,
+     "page_end": 70,
+     "role": "recap",
+     "headline": "The work formalises rational exploration, uses world models as interactive simulators, and argues controlled environments are a prerequisite for real-world discovery.",
+     "summary": "Takeaways revealed one per click with earlier ones greyed beside an illustration.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 71,
+     "page_end": 71,
+     "role": "closing",
+     "headline": "Thanks, with a link to code, data and interactive demos.",
+     "summary": "Thank-you slide with project URL, author photos and institution logos.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 72,
+     "page_end": 72,
+     "role": "non_content",
+     "headline": "ICLR venue bumper.",
+     "summary": "Venue logo frame after the talk.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10010691",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "A toy network whose output set is shaped by ReLU and sigmoid, then asks which activation would enforce a rhombus.",
+   "takeaway": "An orthogonal projection layer computed by alternating projections and differentiated via the implicit function theorem lets neural networks satisfy hard convex constraints by design, training faster and solving problems with better quality than other learned optimizers.",
+   "topics": [
+    "constrained optimization",
+    "hard constraints",
+    "neural networks",
+    "implicit differentiation",
+    "motion planning"
+   ],
+   "n_slides": 13,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Pinet optimizes hard-constrained neural networks with orthogonal projection layers.",
+     "summary": "Title slide over a campus photo with authors and date.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 8,
+     "role": "gap",
+     "headline": "Simple activations enforce boxes or orthants, but no single activation enforces a general set like a rhombus.",
+     "summary": "A small network mapping R3 to R2 is shown with its output set, then ReLU and sigmoid output sets, then a rhombus with question marks.",
+     "devices": [
+      "toy_example",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 11,
+     "role": "context",
+     "headline": "The goal is to learn the mapping from context x to the optimal solution of a parametric constrained optimization problem.",
+     "summary": "A boxed minimisation problem gains a context parameter and the stated goal of learning x to y*(x).",
+     "devices": [
+      "boxed_formula",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 16,
+     "role": "example",
+     "headline": "Multi-robot motion planning with dynamics and state/input constraints, possibly with a coverage objective, is such a parametric problem.",
+     "summary": "A motion-planning formulation with five robots; straight-line solutions are drawn, then the objective adds coverage and curved trajectories appear.",
+     "devices": [
+      "progressive_build",
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 22,
+     "role": "overview",
+     "headline": "Pinet maps context through a backbone, projects onto the constraint set and evaluates the objective, separating required from desired behaviour.",
+     "summary": "The architecture diagram is assembled block by block (backbone, projection layer, optimisation) with colour links to the constraint and objective terms.",
+     "devices": [
+      "progressive_build",
+      "semantic_color",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 38,
+     "role": "method",
+     "headline": "The forward pass computes the orthogonal projection by alternating easy projections onto two sets whose intersection is the constraint set.",
+     "summary": "Equations for the projection build up with 'Must be very fast!', an Idea box, the alternating projection iterates, the ADMM-derived algorithm box and a growing list of supported convex sets.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 45,
+     "role": "method",
+     "headline": "Because only gradients of the objective are needed, the loss can be any differentiable function such as trajectory coverage or human preferences.",
+     "summary": "Bullets of exotic objectives are added beside coverage bitmaps and trajectories, ending with the training problem box.",
+     "devices": [
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 46,
+     "page_end": 51,
+     "role": "method",
+     "headline": "Training needs the gradient through the projection, which is hard because the projection has no closed form.",
+     "summary": "The chain rule is shown under the architecture with its three factors colour-coded; boxes mark two as easy with autodiff and the projection Jacobian as hard.",
+     "devices": [
+      "equation_annotation",
+      "semantic_color",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 52,
+     "page_end": 60,
+     "role": "method",
+     "headline": "The projection is a fixed point of the algorithm, so the implicit function theorem gives a linear system for its Jacobian.",
+     "summary": "The iteration operator is written as a fixed-point equation and the implicit function theorem is applied, with known terms in blue and the unknown Jacobian in red.",
+     "devices": [
+      "equation_annotation",
+      "progressive_build",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 61,
+     "page_end": 65,
+     "role": "overview",
+     "headline": "Training samples contexts, projects, evaluates the loss, backpropagates via the implicit function theorem and needs no optimal solutions.",
+     "summary": "An algorithm box for training Pinet is filled line by line.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 66,
+     "page_end": 70,
+     "role": "results",
+     "headline": "Pinet trains faster, generalises with lower suboptimality and constraint violation, and infers in about 5 ms against DC3, JAXopt and a solver.",
+     "summary": "Three panels are added in turn: training curve, generalisation scatter and an inference-time table with the Pinet row highlighted.",
+     "devices": [
+      "progressive_build",
+      "table_highlight",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 71,
+     "page_end": 71,
+     "role": "closing",
+     "headline": "Paper, code and pip install for Pinet.",
+     "summary": "QR codes for paper and code, the pip install command and team credits; the attached speech is Q&A.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 72,
+     "page_end": 72,
+     "role": "non_content",
+     "headline": "ICLR venue bumper.",
+     "summary": "Venue logo frame after the talk.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

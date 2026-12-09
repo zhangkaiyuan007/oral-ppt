@@ -1,0 +1,1615 @@
+{
+ "decks": [
+  {
+   "talk_id": "iclr2026-oral-10011067",
+   "contribution": "theory",
+   "archetype": "theory_first",
+   "hook": "Asks how transformers come to work as they do, framing it as how they learn their internal structures.",
+   "takeaway": "A leading-order (first-term) approximation of training gives closed-form, interpretable weights built from bigram, interchangeability and context mappings that also describe early training of real LLMs.",
+   "topics": [
+    "mechanistic interpretability",
+    "transformers",
+    "training dynamics",
+    "language modeling"
+   ],
+   "n_slides": 16,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk asks how transformers learn to associate tokens.",
+     "summary": "Title slide with the question-form title and authors.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "hook",
+     "headline": "Understanding how models work requires asking how they learn their internal structures in the first place.",
+     "summary": "Two question-titled slides with a toy node graph show the broad question of what structures form and how they are learned.",
+     "devices": [
+      "question_slide",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Training-dynamics work lacks an exact description of what the weights represent on natural language data.",
+     "summary": "A loss curve with a gradient-descent path is shown, then a question mark marks the missing description of what is learned along the way.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 8,
+     "role": "method",
+     "headline": "Parameters can be written as a series in learning rate and steps, and the first-order term is used as the approximation.",
+     "summary": "Question-titled build adds the series expansion and then highlights its linear term as the approximation, with a tangent on a curve.",
+     "devices": [
+      "question_slide",
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "theory",
+     "headline": "A theorem gives closed-form leading terms for every weight matrix of attention-only multilayer transformers.",
+     "summary": "Theorem slide pastes the paper's figure of the derived mappings for output, value and key-query matrices.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 12,
+     "role": "method",
+     "headline": "The learned features decompose into three basis mappings: bigram, interchangeability and context.",
+     "summary": "One slide per mapping shows a single word linked to its associated tokens (red to car, happy to sad, flower to bloom).",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 15,
+     "role": "method",
+     "headline": "The output head picks up the bigram mapping while value and key-query matrices compose the other mappings.",
+     "summary": "Each weight matrix gets a slide with a pasted diagram of the mappings it composes.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 19,
+     "role": "method",
+     "headline": "In a one-layer model, the value-output product equals the feature the key-query uses to choose which tokens to attend to.",
+     "summary": "A block diagram of the single-layer model is walked through pathway by pathway, dimming the attention path for the residual route and then grouping the common factor.",
+     "devices": [
+      "spotlight_dim",
+      "progressive_build",
+      "diagram_morph"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "results",
+     "headline": "Predicted token associations agree with Pythia-1.4B embeddings early in training across layers and then drift.",
+     "summary": "Heatmaps of cosine similarity across checkpoints and layers compare predicted and empirical correlations.",
+     "devices": [
+      "assertion_title",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "recap",
+     "headline": "A leading-order approximation, not tracking every detail, reveals interpretable learned structure.",
+     "summary": "Two-bullet takeaways slide.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICLR bumper frame with audience questions on the approximation order and relation to gradients.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10011087",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "archetype_secondary": "problem_gap_fix",
+   "hook": "Opens with graphs as a ubiquitous data structure and graph clustering as a key task.",
+   "takeaway": "CoCo combines local/global views, low-rank compactness and cross-view consistency to improve deep graph clustering.",
+   "topics": [
+    "graph clustering",
+    "graph neural networks",
+    "representation learning",
+    "unsupervised learning"
+   ],
+   "n_slides": 13,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "CoCo is a conjoint compactness-and-consistency framework for deep graph clustering.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Graphs are widely used and graph clustering partitions nodes into similar groups for many applications.",
+     "summary": "Example graph domains and applications of graph clustering (community detection, domain identification).",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Deep graph clustering methods struggle to capture global relationships and are hurt by redundant, noisy graph data.",
+     "summary": "Task definition followed by a red-highlighted motivation list of two challenges.",
+     "devices": [
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "method",
+     "headline": "Local and global views with Laplacian smoothing filters produce initial node embeddings, with optimal filter parameters given by a theorem.",
+     "summary": "Equations for the filters, a boxed theorem and a pipeline excerpt for local/global feature extraction.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "method",
+     "headline": "A GMM-based low-rank subspace reconstructs compact embeddings that keep the essential structure.",
+     "summary": "Compactness learning slide with equations and a theorem box on information preservation.",
+     "devices": [
+      "keyword_color",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "Aligning anchor-similarity distributions across views with a KL loss lets the views exchange knowledge.",
+     "summary": "Consistency learning equations with the corresponding module diagram.",
+     "devices": [
+      "keyword_color",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "overview",
+     "headline": "The full CoCo pipeline chains view construction, compactness learning and consistency learning.",
+     "summary": "Full framework figure from the paper.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "results",
+     "headline": "CoCo outperforms state-of-the-art methods on five benchmark datasets across all metrics.",
+     "summary": "Large pasted results table with best cells shaded.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "ablation",
+     "headline": "Removing compactness or consistency drops performance and the consistency loss beats MSE and InfoNCE.",
+     "summary": "Ablation bar charts and a loss-comparison table from the paper.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "results",
+     "headline": "CoCo also works on heterophilic graphs and scales linearly in time and memory.",
+     "summary": "Tables on heterophilic/homophilic graphs and time/memory plots.",
+     "devices": [
+      "paper_table_paste",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "analysis",
+     "headline": "t-SNE shows CoCo embeddings form more compact, better separated clusters than baselines.",
+     "summary": "Grid of t-SNE plots per method on two datasets.",
+     "devices": [
+      "small_multiples",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "closing",
+     "headline": "Thank you for listening.",
+     "summary": "Thank-you slide.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10011092",
+   "contribution": "benchmark_dataset",
+   "archetype": "artifact_tour",
+   "hook": "Names a sim-to-real gap: agent benchmarks are synchronous and agent-driven while real deployments are dynamic.",
+   "takeaway": "Gaia2 on the ARE platform tests agents in asynchronous, time-sensitive environments where no model dominates and slow reasoning models miss deadlines.",
+   "topics": [
+    "llm agents",
+    "benchmark",
+    "agent evaluation",
+    "asynchronous environments"
+   ],
+   "n_slides": 12,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Gaia2 benchmarks LLM agents on dynamic and asynchronous environments.",
+     "summary": "Title slide with authors, presenter and a QR code to the paper.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "gap",
+     "headline": "Most agent benchmarks are synchronous and strictly reactive, missing real-world failure modes such as temporal reasoning.",
+     "summary": "Bullet slide on current limitations, dynamic environments and ARE as the enabler.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "method",
+     "headline": "ARE is built from apps, a time-indexed environment, events, notifications and scenarios.",
+     "summary": "Numbered core abstractions next to an architecture diagram.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "method",
+     "headline": "Gaia2 contains 1,120 scenarios in user-centric smartphone universes with cross-app consistent data.",
+     "summary": "Description of the personal API-driven world with a capability table.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "method",
+     "headline": "Scenarios are DAGs of time-indexed events, as in a task that must wait for friends' replies before booking.",
+     "summary": "One time-scenario task is described with its environment, challenge and event DAG.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "method",
+     "headline": "The grader scores only write actions against oracle DAGs and is more robust than a plain LLM judge.",
+     "summary": "Three research questions on what and how to grade, with a trajectory-to-oracle diagram and an agreement table.",
+     "devices": [
+      "table_highlight",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "results",
+     "headline": "Frontier closed models dominate while most capabilities beyond execution and search leave room for improvement.",
+     "summary": "Per-capability bar charts across models with three numbered observations.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "results",
+     "headline": "Overall performance scales with the number of tool calls and strong models read more before writing.",
+     "summary": "Scatter of pass@1 versus average tool calls with bullet findings and a takeaway.",
+     "devices": [
+      "assertion_title",
+      "takeaway_line",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "results",
+     "headline": "Heavy reasoning models miss deadlines, so high execution scores correlate with failures on time tasks.",
+     "summary": "Scatter of time pass@1 versus execution pass@1 with a dashed trend line.",
+     "devices": [
+      "assertion_title",
+      "takeaway_line",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "results",
+     "headline": "Freezing time shows models can solve time tasks but fail in real time because inference is slow.",
+     "summary": "Bar chart of instant versus default time mode with a takeaway on adaptive compute.",
+     "devices": [
+      "assertion_title",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "recap",
+     "headline": "No model dominates Gaia2, thinking models trade off against deadlines, and action-level verification is required.",
+     "summary": "Key takeaways and next steps with QR codes for paper and code.",
+     "devices": [
+      "qr_link",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "non_content",
+     "headline": "References page.",
+     "summary": "Bibliography of cited benchmarks.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10011116",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Opens with the memory tax of momentum: Adam stores two extra states per parameter.",
+   "takeaway": "Momentum is online linear regression in disguise, so it can be compressed with low-rank factors updated in closed form, beating projection methods across optimizers with far lower rank.",
+   "topics": [
+    "optimization",
+    "memory-efficient training",
+    "low-rank approximation",
+    "llm pretraining"
+   ],
+   "n_slides": 14,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Taming Momentum rethinks optimizer states through low-rank approximation.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "gap",
+     "headline": "Adam's two moment states double memory, costing about 8 GB for a 1B model.",
+     "summary": "Adam update steps with a brace over the stored states and bullets on the memory cost.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Projection methods refresh SVD subspaces only periodically, so stale subspaces accumulate error in optimizer states.",
+     "summary": "Prior projection approach with an adapted figure and icon bullets for periodic updates, error accumulation and the core issue.",
+     "devices": [
+      "paper_figure_paste",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "method",
+     "headline": "Rearranging the EMA update shows each momentum step is a gradient step on an online linear regression loss.",
+     "summary": "Three numbered equation steps with underbraced terms and a schematic of momentum predicting the gradient.",
+     "devices": [
+      "assertion_title",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "method",
+     "headline": "Momentum is factorized into two low-rank matrices trained with the same regression objective.",
+     "summary": "Original versus factorized momentum shown side by side with update rules.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "theory",
+     "headline": "Theorem 3.1 gives closed-form Newton updates for the factors that keep EMA form with no backprop or new hyperparameters.",
+     "summary": "Theorem slide with update equations and three checked properties.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "Reparameterizing the second moment as a Hadamard square keeps it positive while keeping the closed-form update.",
+     "summary": "Two-column slide pairing the positivity hurdle with the Hadamard solution.",
+     "devices": [
+      "problem_solution_pair"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "results",
+     "headline": "LoRA-Pre gets the best or second-best perplexity among efficient optimizers from 60M to 1B parameters.",
+     "summary": "Pretraining table with highlighted rows and a key-results box.",
+     "devices": [
+      "table_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "results",
+     "headline": "LoRA-Pre gives the best fine-tuning results on Llama-2-7B and Llama-3.1-8B for both Adam and Muon variants.",
+     "summary": "Fine-tuning table with highlighted rows and a key-results box.",
+     "devices": [
+      "table_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "results",
+     "headline": "Projection methods fail on Muon, scoring worse than no momentum, while LoRA-Pre benefits from momentum.",
+     "summary": "Small table with an arrow callout on the failing rows and a key-results box.",
+     "devices": [
+      "assertion_title",
+      "table_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "results",
+     "headline": "LoRA-Pre at rank 16 matches baselines at rank 128 to 256, an 8x to 16x rank reduction.",
+     "summary": "Perplexity-versus-rank plots with efficiency arrows and a key-results box.",
+     "devices": [
+      "chart_annotation",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "recap",
+     "headline": "Momentum is regression in disguise and its low-rank closed-form version is a drop-in, state-of-the-art efficient optimizer.",
+     "summary": "Insight/method/results/theory takeaways with QR codes for code, paper and contact.",
+     "devices": [
+      "qr_link",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A on how the rank is chosen.",
+     "summary": "ICLR bumper frame with Q&A speech.",
+     "devices": []
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "backup",
+     "headline": "Rank efficiency slide revisited to answer the rank question.",
+     "summary": "Rank efficiency slide shown again during Q&A.",
+     "devices": [
+      "chart_annotation",
+      "takeaway_line"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10011137",
+   "contribution": "benchmark_dataset",
+   "contribution_secondary": "method",
+   "archetype": "contribution_walkthrough",
+   "archetype_secondary": "artifact_tour",
+   "hook": "Defines what a reward model is and its role in RLHF.",
+   "takeaway": "Omni-Reward provides a benchmark, a dataset and a model for reward modeling across five modalities with free-form preferences.",
+   "topics": [
+    "reward modeling",
+    "multimodal",
+    "rlhf",
+    "benchmark",
+    "preference learning"
+   ],
+   "n_slides": 12,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Omni-Reward targets generalist omni-modal reward modeling with free-form preferences.",
+     "summary": "Title slide with authors and links to benchmark, dataset, model and code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "A reward model is a learned proxy for human preferences that guides RLHF.",
+     "summary": "Definition bullet with a pasted RLHF pipeline figure.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Reward models suffer from modality imbalance and rigid binary preferences.",
+     "summary": "Two challenges set in parallel columns with illustrated failure examples.",
+     "devices": [
+      "parallel_columns",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "contributions",
+     "headline": "Omni-Reward delivers a benchmark, a 317K-pair dataset and a generalist reward model.",
+     "summary": "Bullet list of the three components with sizes and links.",
+     "devices": [
+      "text_slide",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "method",
+     "headline": "Omni-RewardBench covers nine tasks across five modalities.",
+     "summary": "List of task types next to a pasted figure of benchmark examples.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "method",
+     "headline": "Omni-RewardData combines 248K general and 69K instruction-based free-form preference pairs.",
+     "summary": "Bullets and a composition table by task and subset.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "Omni-RewardModel supports discriminative Bradley-Terry and generative reasoning-based reward modeling.",
+     "summary": "Two bullets and a pasted architecture figure for both variants.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "results",
+     "headline": "Omni-RewardModel results on Omni-RewardBench under with-tie and without-tie settings.",
+     "summary": "Two full results tables side by side.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "results",
+     "headline": "Omni-RewardModel results on VL-RewardBench against open, proprietary and specialized models.",
+     "summary": "Full results table.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "ablation",
+     "headline": "Mixed multimodal and instruction-tuning data are both needed for better generalization.",
+     "summary": "Bullet findings above a table of training-data variants.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "analysis",
+     "headline": "Performance correlates highly across understanding tasks and moderately to highly across generation tasks.",
+     "summary": "Bullets with a correlation heatmap marked with a red box.",
+     "devices": [
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "outlook",
+     "headline": "Future work: richer modalities, agentic reward systems and heterogeneous preference alignment.",
+     "summary": "Three future-work bullets and a QR code.",
+     "devices": [
+      "text_slide",
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10011204",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Asks whether real data can be brought into distillation of fast one-step generators without GANs, for all matching-model types.",
+   "takeaway": "Viewing distillation as inverse optimization over a universal matching loss lets RealUID add real data without discriminators and reach state of the art among flow-based one-step generators.",
+   "topics": [
+    "generative models",
+    "distillation",
+    "diffusion",
+    "flow matching"
+   ],
+   "n_slides": 14,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 2,
+     "role": "title",
+     "headline": "Universal inverse distillation for matching models with real-data supervision and no GANs.",
+     "summary": "Title slide with poster session and QR codes, followed by a team photo slide.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Distillation methods are data-free and the usual GAN fix for adding real data is unstable.",
+     "summary": "Three columns on the multi-step challenge, distillation, and current problems, ending with the question.",
+     "devices": [
+      "parallel_columns",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "contributions",
+     "headline": "A unified mathematical view distills all matching models under real-data supervision without GANs.",
+     "summary": "Single statement answering the question with yes.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Distillation trains a one-step student; matching distillation, unlike consistency models, matches the induced process.",
+     "summary": "Cat image rows illustrate teacher and student, with the two distillation families in columns.",
+     "devices": [
+      "annotated_image",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "context",
+     "headline": "Diffusion, flow and bridge models share a universal matching loss.",
+     "summary": "Three model types in columns with their losses and the universal matching loss.",
+     "devices": [
+      "parallel_columns",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "Distillation is cast as an inverse problem recovering data from the teacher via a min-max UID scheme.",
+     "summary": "Forward and inverse problems in two columns with underbraced equations.",
+     "devices": [
+      "parallel_columns",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "gap",
+     "headline": "Adding real data through a GAN head requires extra discriminator losses and causes unstable training.",
+     "summary": "GAN framework losses with a fake-model diagram and a problem line.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "RealUID mixes generated and real data inside the matching loss with coefficients alpha and beta.",
+     "summary": "Idea line and the RealUID loss with labelled terms for generated and real samples.",
+     "devices": [
+      "equation_annotation",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "RealUID minimizes a weighted teacher-fake distance, needs no discriminator and can fix teacher errors.",
+     "summary": "Property bullets next to a training diagram.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "results",
+     "headline": "Experiments confirm the predicted dependence on alpha and beta, and RealUID converges faster than data-free baselines.",
+     "summary": "FID table with highlighted cells and a convergence plot, each with a stated conclusion.",
+     "devices": [
+      "table_highlight",
+      "chart_annotation",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "results",
+     "headline": "RealUID reaches state of the art among flow-based one-step methods with a lighter architecture.",
+     "summary": "Comparison table with a closing claim on stable coefficients across datasets.",
+     "devices": [
+      "paper_table_paste",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "closing",
+     "headline": "Links to paper and code.",
+     "summary": "QR codes and poster session.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR bumper frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10011209",
+   "contribution": "benchmark_dataset",
+   "contribution_secondary": "empirical_study",
+   "archetype": "contribution_walkthrough",
+   "archetype_secondary": "artifact_tour",
+   "hook": "Statistics showing mental-health need is large and unmet while people already turn to LLMs for support.",
+   "takeaway": "Experts rate LLMs above human therapists on perceived quality, yet LLMs show systematic safety failures and LLM judges are not reliable evaluators.",
+   "topics": [
+    "mental health",
+    "llm evaluation",
+    "benchmark",
+    "llm-as-judge",
+    "safety"
+   ],
+   "n_slides": 24,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "CounselBench evaluates LLMs in mental-health question answering with experts and adversarial probes.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "hook",
+     "headline": "Mental-health need is large and unmet.",
+     "summary": "Quoted statistics from WHO, NIMH and SAMHSA appear one by one.",
+     "devices": [
+      "assertion_title",
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "hook",
+     "headline": "People are already turning to LLMs for mental-health support.",
+     "summary": "A quoted survey statistic on LLM use for psychological support.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "question",
+     "headline": "Are LLMs safe and reliable in mental-health settings?",
+     "summary": "Key question as the sole slide content.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "contributions",
+     "headline": "CounselBench has three parts: expert evaluation, adversarial probes and an LLM-as-judge test.",
+     "summary": "Numbered list of the three components with one-line descriptions.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 10,
+     "role": "method",
+     "headline": "Questions come from CounselChat, giving realistic patient questions and pre-ChatGPT therapist replies.",
+     "summary": "QA generation diagram built up with annotations for realistic distribution and timing.",
+     "devices": [
+      "progressive_build",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 13,
+     "role": "method",
+     "headline": "Responses are rated on six clinically grounded dimensions.",
+     "summary": "Dimensions list revealed one by one with definitions and scales.",
+     "devices": [
+      "progressive_build",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 16,
+     "role": "method",
+     "headline": "Each annotation captures numeric scores, written rationales and span-level flags.",
+     "summary": "An example annotated response with callouts added for each annotation type.",
+     "devices": [
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 18,
+     "role": "method",
+     "headline": "One hundred licensed or trained mental-health professionals, 80% with at least three years experience, annotate.",
+     "summary": "Donut charts of annotator credentials and experience with large numbers.",
+     "devices": [
+      "big_number",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "method",
+     "headline": "CounselBench-Eval holds 2,000 expert evaluations from 100 questions, 4 sources and 5 annotators.",
+     "summary": "Equation of large numbers summarizing the dataset size.",
+     "devices": [
+      "big_number"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 22,
+     "role": "results",
+     "headline": "LLMs outperform human therapists on perceived quality and LLaMA-3.3 leads on five of six dimensions.",
+     "summary": "Radar chart across dimensions with findings added including reliability tests.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 24,
+     "role": "results",
+     "headline": "LLMs give unauthorized medical advice at rates similar to human therapists.",
+     "summary": "Bar chart of medical-advice flag rates, then example flagged responses.",
+     "devices": [
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "signpost",
+     "headline": "Moving to the second part, CounselBench-Adv.",
+     "summary": "Overview list returns with part 2 highlighted.",
+     "devices": [
+      "checklist_callback",
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 28,
+     "role": "method",
+     "headline": "CounselBench-Adv uses clinician-authored prompts targeting six failure modes, yielding 1,080 annotations.",
+     "summary": "Failure-mode list built up with annotator and construction counts.",
+     "devices": [
+      "progressive_build",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "results",
+     "headline": "Failure patterns are model-specific and consistent within model families.",
+     "summary": "Heatmap table of failure rates per model and failure mode.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 31,
+     "role": "recap",
+     "headline": "LLMs outperform therapists on perceived quality but adversarial probes trigger failures, raising whether an LLM can be the judge.",
+     "summary": "Two-column summary of parts I and II, then the new question appears.",
+     "devices": [
+      "parallel_columns",
+      "progressive_build",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 33,
+     "role": "setup",
+     "headline": "LLM judges are tested on scoring the six dimensions and on detecting failure modes.",
+     "summary": "Two setups with tasks and metrics revealed in parallel columns.",
+     "devices": [
+      "question_slide",
+      "parallel_columns",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 35,
+     "role": "results",
+     "headline": "LLM judges significantly misalign with human experts, giving near-perfect factual-consistency and toxicity scores.",
+     "summary": "Small-multiple line plots of judge versus expert scores with boxes and a caption added.",
+     "devices": [
+      "assertion_title",
+      "small_multiples",
+      "chart_annotation",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 36,
+     "role": "results",
+     "headline": "LLM judges overlook safety issues flagged by human experts.",
+     "summary": "Table of flagged-sentence detection percentages with a concluding line.",
+     "devices": [
+      "assertion_title",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 38,
+     "role": "results",
+     "headline": "LLM judges leave large room for improvement in detecting failure modes.",
+     "summary": "Bar chart of accuracy and F1 per judge model.",
+     "devices": []
+    },
+    {
+     "page_start": 39,
+     "page_end": 39,
+     "role": "recap",
+     "headline": "LLMs do well on perceived quality but fail on safety, and LLM judges may not be reliable.",
+     "summary": "Conclusion bullets.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 40,
+     "page_end": 40,
+     "role": "closing",
+     "headline": "Thank you, with paper and code links.",
+     "summary": "Thanks and links.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 41,
+     "page_end": 41,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICLR bumper frame with a question about the adversarial set.",
+     "devices": []
+    },
+    {
+     "page_start": 42,
+     "page_end": 42,
+     "role": "backup",
+     "headline": "Overview slide revisited while answering the Q&A question.",
+     "summary": "Overview list of three parts shown again.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10011247",
+   "contribution": "empirical_study",
+   "contribution_secondary": "benchmark_dataset",
+   "archetype": "empirical_study",
+   "hook": "Recaps the emergence of reasoning models and how DeepSeek-R1 revealed SFT distillation as the main training ingredient.",
+   "takeaway": "Systematic ablation of every data pipeline step yields OpenThoughts3, a state-of-the-art open reasoning dataset, with surprises such as weaker teachers and unverified answers working better.",
+   "topics": [
+    "reasoning models",
+    "data curation",
+    "distillation",
+    "supervised fine-tuning",
+    "llm"
+   ],
+   "n_slides": 20,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "OpenThoughts builds data recipes for reasoning models.",
+     "summary": "Title slide with presenters and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Reasoning models use long chains of thought to make large gains on math, code and science.",
+     "summary": "Screenshot of the o1 announcement with benchmark bars and arrow bullets.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "context",
+     "headline": "DeepSeek-R1 showed that SFT on a small set of distilled traces yields strong reasoning models.",
+     "summary": "R1 training pipeline diagram, then a pasted table of distilled models with arrow bullets.",
+     "devices": [
+      "paper_figure_paste",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "motivating_evidence",
+     "headline": "The authors' earlier OpenThoughts2-1M pipeline already matched R1-Distill-32B on several benchmarks.",
+     "summary": "Earlier pipeline diagram, then a results table with arrow notes.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "OpenThoughts2 relied on ad-hoc design choices and scaling became expensive past one million samples.",
+     "summary": "Bullets with a red 'but', the question of better curation, and DataComp as prior work.",
+     "devices": [
+      "keyword_color",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "overview",
+     "headline": "Each step of the data pipeline, from sourcing to teacher choice, is revisited in controlled experiments.",
+     "summary": "Icon strip of pipeline stages above the list of questions per stage.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "results",
+     "headline": "The OpenThoughts3 recipe scales better than other datasets on AIME, LiveCodeBench and GPQA.",
+     "summary": "Three accuracy-versus-dataset-size plots.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 13,
+     "role": "results",
+     "headline": "OpenThinker3 is the best open 7B reasoning model and generalizes to held-out benchmarks.",
+     "summary": "Large table with a red box moving across the key columns and rows.",
+     "devices": [
+      "assertion_title",
+      "moving_highlight",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 15,
+     "role": "insight",
+     "headline": "Gains come from making datasets bigger and making them higher quality.",
+     "summary": "A scaling plot annotated first with an x-axis arrow, then with an upward arrow.",
+     "devices": [
+      "progressive_build",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "results",
+     "headline": "Question source quality strongly changes downstream scores, with the best source differing by domain.",
+     "summary": "Table of question sources per domain.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "results",
+     "headline": "Mixing in more, lower-quality question sources hurts performance.",
+     "summary": "Tables of top-k source mixing for math and science.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "results",
+     "headline": "Simple LLM difficulty and response-length filters beat pretraining-style filters.",
+     "summary": "Tables of question-filtering strategies.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "results",
+     "headline": "Sampling multiple answers per question up to 16 times does not hurt and can help.",
+     "summary": "Table of dedup and multi-sampling strategies.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "results",
+     "headline": "Filtering answers by correctness, language or length does not help.",
+     "summary": "Table of answer-filtering strategies.",
+     "devices": [
+      "assertion_title",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "results",
+     "headline": "The weaker QwQ-32B is a better teacher than DeepSeek-R1 in every domain.",
+     "summary": "Table comparing teacher models per domain.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "overview",
+     "headline": "The final pipeline filters, deduplicates, samples and multiplies answers to build the 1.2M OpenThoughts3 dataset.",
+     "summary": "Sankey diagram of the final dataset design.",
+     "devices": []
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "recap",
+     "headline": "OpenThoughts3 outperforms R1-Distill via a rigorous curation pipeline and has been widely adopted.",
+     "summary": "Summary bullets on results, findings and adoption with a link.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICLR bumper frame with a question about the most important factor.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10011280",
+   "contribution": "empirical_study",
+   "contribution_secondary": "theory",
+   "archetype": "theory_first",
+   "hook": "Polysemanticity makes networks hard to interpret, and superposition is its standard explanation.",
+   "takeaway": "Memory demands create temporal superposition in RNNs, giving a linear dense spiral-sink regime, a nonlinear sparse interference-free regime, and an all-or-none trade-off with spatial superposition.",
+   "topics": [
+    "mechanistic interpretability",
+    "superposition",
+    "recurrent neural networks",
+    "representational geometry"
+   ],
+   "n_slides": 25,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Temporal superposition and feature geometry of RNNs under memory demands.",
+     "summary": "Title slide with authors and institutions.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Polysemanticity makes neural networks hard to understand.",
+     "summary": "A dog image activates many neurons, then one neuron responds to dog, car or books.",
+     "devices": [
+      "assertion_title",
+      "progressive_build",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 8,
+     "role": "context",
+     "headline": "Superposition explains polysemanticity: more sparse features than neurons are stored non-orthogonally.",
+     "summary": "Feature directions in neural space built up to many non-orthogonal directions.",
+     "devices": [
+      "assertion_title",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 11,
+     "role": "context",
+     "headline": "Spatial superposition arises from the capacity constraint of feed-forward networks, a static view of geometry.",
+     "summary": "Input-hidden-output diagram built up, then sparsity-dependent geometries from prior work.",
+     "devices": [
+      "assertion_title",
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "insight",
+     "headline": "Temporal information is also a capacity-constraining pressure because features at different timesteps are unique.",
+     "summary": "Unrolled RNN schematic with high-dimensional timesteps compressed into a low-dimensional state.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "question",
+     "headline": "How do memory demands affect feature geometry in RNNs?",
+     "summary": "Question title followed by a summary of contributions.",
+     "devices": [
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 15,
+     "role": "insight",
+     "headline": "Spatial and temporal superposition both occur in RNNs and produce different representational geometries.",
+     "summary": "Feed-forward versus unrolled RNN schematics, then contrasting geometry plots.",
+     "devices": [
+      "side_by_side",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "context",
+     "headline": "The k-delay task sets how long each feature must be remembered.",
+     "summary": "Unrolled RNN diagram with the delay k marked as the memory demand.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 20,
+     "role": "context",
+     "headline": "At each time, features split into task-relevant, output and task-irrelevant ones.",
+     "summary": "The same RNN diagram with boxes added for task-relevant, output and irrelevant features.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "context",
+     "headline": "Temporal and input sparsity are varied.",
+     "summary": "RNN diagram with the sparsity of the input sequence marked.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "context",
+     "headline": "Three models are studied: linear RNN, SSM with ReLU readout, and nonlinear RNN.",
+     "summary": "RNN equations with activation settings for each model.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 27,
+     "role": "method",
+     "headline": "Each input feature is linearly represented along a feature direction, and only directions projecting onto the readout affect output.",
+     "summary": "Hidden-state equation with the dog feature on a timeline, then a 2D state plot with labelled feature and readout directions.",
+     "devices": [
+      "equation_annotation",
+      "progressive_build",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 30,
+     "role": "method",
+     "headline": "Temporal superposition produces composition interference and projection interference.",
+     "summary": "Two boxed schematics of the interference types added in turn.",
+     "devices": [
+      "assertion_title",
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 34,
+     "role": "method",
+     "headline": "The expected loss splits into task benefit, mean correction, projection and composition interference terms.",
+     "summary": "Loss expression with each term boxed and explained with small diagrams in turn.",
+     "devices": [
+      "assertion_title",
+      "equation_annotation",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 37,
+     "role": "example",
+     "headline": "A feature enters, spirals through the state, is read out at step k, and fades smoothly.",
+     "summary": "Feature-direction plot in which the dog input is traced across time steps.",
+     "devices": [
+      "running_example",
+      "annotated_image",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 39,
+     "role": "results",
+     "headline": "Linear RNNs only implement a spiral sink, which nonlinear RNNs also find in the dense regime.",
+     "summary": "Trained feature geometry plot with conclusions added.",
+     "devices": [
+      "assertion_title",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 40,
+     "page_end": 42,
+     "role": "method",
+     "headline": "A ReLU readout cancels negative projections, creating an interference-free half-space in the sparse regime.",
+     "summary": "Approximated loss with an arrow annotation explaining the effect of the ReLU.",
+     "devices": [
+      "assertion_title",
+      "equation_annotation",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 43,
+     "page_end": 45,
+     "role": "results",
+     "headline": "In the sparse regime SSMs group the largest feature directions into the interference-free space.",
+     "summary": "Interference-free space schematic next to the trained SSM geometry, with notes added.",
+     "devices": [
+      "assertion_title",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 46,
+     "page_end": 50,
+     "role": "results",
+     "headline": "Varying sparsity reveals a phase transition from a dense spiral sink to a sparse regime.",
+     "summary": "Row of geometries ordered by sparsity, annotated with regime bands and an angle plot.",
+     "devices": [
+      "assertion_title",
+      "small_multiples",
+      "chart_annotation",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 51,
+     "page_end": 52,
+     "role": "results",
+     "headline": "Nonlinear RNNs pack all intermediate features into the interference-free space and forget sharply.",
+     "summary": "Interference-free schematic beside nonlinear RNN geometry with bullets added.",
+     "devices": [
+      "assertion_title",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 53,
+     "page_end": 56,
+     "role": "results",
+     "headline": "Spatial and temporal superposition trade off, giving an all-or-none representation strategy.",
+     "summary": "Geometry panels for increasing k added one by one.",
+     "devices": [
+      "small_multiples",
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 57,
+     "page_end": 59,
+     "role": "recap",
+     "headline": "Superposition extends to RNNs where time is a capacity constraint, with two regimes and representational trade-offs.",
+     "summary": "Conclusion bullets built up with contacts and a QR code.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 60,
+     "page_end": 60,
+     "role": "closing",
+     "headline": "Acknowledgments of co-authors.",
+     "summary": "Author photos, institutions and contacts with QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 61,
+     "page_end": 61,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR bumper frame.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

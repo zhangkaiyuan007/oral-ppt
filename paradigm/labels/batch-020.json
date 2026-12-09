@@ -1,0 +1,1333 @@
+{
+ "decks": [
+  {
+   "talk_id": "iclr2025-oral-31895",
+   "contribution": "empirical_study",
+   "archetype": "question_driven",
+   "hook": "Defines decision-time planning as tied to explicit world models and poses whether model-free RL agents can learn to plan.",
+   "takeaway": "A model-free recurrent RL agent playing Sokoban has learned an internal, causally used planning procedure resembling bidirectional search.",
+   "topics": [
+    "reinforcement learning",
+    "mechanistic interpretability",
+    "planning",
+    "linear probing"
+   ],
+   "n_slides": 27,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Interpreting emergent planning in model-free reinforcement learning.",
+     "summary": "Title slide with authors and a cartoon of a robot imagining a Sokoban board.",
+     "devices": [
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "signpost",
+     "headline": "The talk starts with background.",
+     "summary": "Section divider 'Background'.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "question",
+     "headline": "The talk asks whether RL agents without explicit world models can learn to perform planning.",
+     "summary": "Defines decision-time planning, notes it is usually associated with explicit world models, and sets the research question in italics.",
+     "devices": [
+      "question_slide",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "setup",
+     "headline": "The studied agent is a Deep Repeated ConvLSTM trained with generic model-free RL.",
+     "summary": "Describes the DRC agent: recurrent, 3D hidden states, three recurrent ticks per step, with a pasted architecture figure.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "setup",
+     "headline": "The agent is analysed while playing 8x8 Sokoban, where actions can be irreversible.",
+     "summary": "Describes the Sokoban environment with a game frame.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "context",
+     "headline": "Prior work found DRC agents behave as if they plan, solving harder levels when given thinking time.",
+     "summary": "Summarises past behavioural evidence and defines 'thinking time' as forced stationary steps, with an example trajectory.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "signpost",
+     "headline": "Step 1 probes for planning-relevant concepts.",
+     "summary": "Section divider naming step 1.",
+     "devices": []
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "question",
+     "headline": "The authors hypothesise that the agent plans by representing concepts about future actions and their consequences.",
+     "summary": "Hypothesis slide with a cartoon robot drawing a maze plan.",
+     "devices": [
+      "question_slide",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "Two square-level concepts map each grid square to a future agent or box movement direction.",
+     "summary": "Introduces the agent-movement and box-movement concepts with two annotated Sokoban boards.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "Spatially-local linear probes read each square's concept from the matching position of the cell state.",
+     "summary": "Explains the spatial-bijection hypothesis and 1x1/3x3 linear probes, with a board mapped onto the activation grid.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "results",
+     "headline": "1x1 linear probes accurately predict future agent and box movements from the cell state.",
+     "summary": "Bar charts of probe F1 per layer against a baseline.",
+     "devices": [
+      "keyword_color",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "signpost",
+     "headline": "Step 2 asks how these concepts are used.",
+     "summary": "Section divider naming step 2.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "results",
+     "headline": "Probing every position of the cell state reveals internal plans formed by the agent.",
+     "summary": "Two boards with decoded plan arrows for the two concepts.",
+     "devices": [
+      "question_slide",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "results",
+     "headline": "The agent forms plans by a search-like procedure that extends forward from boxes and backward from targets.",
+     "summary": "Lists the observed plan-formation behaviours next to boards at successive ticks.",
+     "devices": [
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "results",
+     "headline": "The agent's internal plans become iteratively more accurate during extra thinking time.",
+     "summary": "Explains the measurement protocol and shows plan F1 rising over internal ticks.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "signpost",
+     "headline": "Step 3 asks whether the plans influence behaviour.",
+     "summary": "Section divider naming step 3.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "method",
+     "headline": "Adding probe vectors to the cell state intervenes on which squares the agent plans to visit or avoid.",
+     "summary": "Describes the intervention method with a board marking intervened squares.",
+     "devices": [
+      "question_slide",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 19,
+     "role": "results",
+     "headline": "Interventions make the agent form and execute alternate, sub-optimally long plans for itself and for boxes.",
+     "summary": "Shows plans without intervention, the intervened squares and the resulting plans, for agent paths and then box routes.",
+     "devices": [
+      "before_after",
+      "annotated_image",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "signpost",
+     "headline": "The talk moves to the summary.",
+     "summary": "Section divider 'Summary'.",
+     "devices": []
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "recap",
+     "headline": "The work gives the first non-behavioural evidence that a model-free RL agent learns an internal planning procedure akin to bidirectional search.",
+     "summary": "Two summary bullets.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "non_content",
+     "headline": "References for the prior DRC and Sokoban work.",
+     "summary": "Bibliography page.",
+     "devices": []
+    },
+    {
+     "page_start": 23,
+     "page_end": 24,
+     "role": "closing",
+     "headline": "The talk ends and opens for questions.",
+     "summary": "Thanks slide followed by a 'Questions?' slide.",
+     "devices": []
+    },
+    {
+     "page_start": 25,
+     "page_end": 26,
+     "role": "backup",
+     "headline": "The same methodology finds preliminary evidence of iterative planning across layers in a ResNet agent.",
+     "summary": "Appendix divider and a backup slide with ResNet plan decodings.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "backup",
+     "headline": "A DRC agent shows a dynamic-horizon forward planning style in Mini PacMan.",
+     "summary": "Backup slide with Mini PacMan boards.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31898",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "archetype_secondary": "problem_gap_fix",
+   "hook": "Contrasts weather forecasting with nowcasting and stresses nowcasting's role in disaster warnings.",
+   "takeaway": "Re-representing 3D radar sequences as spatiotemporally coherent Gaussians makes 3D nowcasting memory-feasible and accurate.",
+   "topics": [
+    "weather nowcasting",
+    "3d gaussian splatting",
+    "spatiotemporal prediction",
+    "radar"
+   ],
+   "n_slides": 21,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "High-dynamic radar sequence prediction for weather nowcasting with spatiotemporal coherent Gaussians.",
+     "summary": "Title slide with authors, affiliations and three QR codes for project page, code and lab.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "signpost",
+     "headline": "The talk covers nowcasting, method, experiments and future work.",
+     "summary": "Numbered agenda slide.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Nowcasting predicts short-term, fine-grained weather unlike long-range forecasting.",
+     "summary": "Builds a forecasting vs nowcasting comparison with a video clip and a forecast map.",
+     "devices": [
+      "progressive_build",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 8,
+     "role": "context",
+     "headline": "Nowcasting supports disaster warnings and can be framed as spatiotemporal prediction from past radar observations.",
+     "summary": "Photos of thunderstorm, extreme wind and heavy rainfall, then the task framing with a radar stack.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 12,
+     "role": "gap",
+     "headline": "2D methods ignore vertical motion, but naive 3D extension inflates inputs to hundreds of MB per frame.",
+     "summary": "Limitations of 2D methods are contrasted with 3D benefits, then a bar chart shows the memory blow-up of 3D inputs.",
+     "devices": [
+      "progressive_build",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 16,
+     "role": "insight",
+     "headline": "A compact 3D Gaussian re-representation turns 3D prediction into a feasible re-represent, predict, convert pipeline.",
+     "summary": "Poses whether 3D prediction can be accurate and efficient, sketches the three-stage pipeline, proposes 3D Gaussians and shows storage dropping from 54 MB to 4 MB per frame.",
+     "devices": [
+      "question_slide",
+      "progressive_build",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 19,
+     "role": "overview",
+     "headline": "The framework re-represents radar volumes as a fixed set of Gaussians and predicts their evolution with GauMamba.",
+     "summary": "Framework diagram with bullets on the challenges of fixed Gaussian counts, coherence and memory-driven prediction.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 28,
+     "role": "method",
+     "headline": "Bidirectional reconstruction runs backward then forward through time so a fixed set of Gaussians can follow growing clouds.",
+     "summary": "Step-by-step diagram of backward pre-reconstruction then forward reconstruction while the outline bullets dim and highlight.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 36,
+     "role": "method",
+     "headline": "Global and local constraints place Gaussians where radar signal is and make them move with the 3D flow.",
+     "summary": "Adds the global distribution-matching loss and the local 3D-flow loss to the reconstruction diagram.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 38,
+     "role": "overview",
+     "headline": "After re-representation, GauMamba predicts Gaussian changes relative to the first frame step by step.",
+     "summary": "The framework is redrawn with the predicted Gaussians below the re-represented sequence.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 40,
+     "role": "method",
+     "headline": "GauMamba augments bidirectional Mamba blocks with a GRU memory of past frames.",
+     "summary": "Bullets on Gaussian evolution and memory, then the stacked MambaGRU block diagram.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 41,
+     "page_end": 41,
+     "role": "qualitative",
+     "headline": "Re-representation is near-lossless and captures vertical motion that 2D methods miss.",
+     "summary": "Video clip of reconstructed radar sequences and Gaussian motion.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 42,
+     "page_end": 42,
+     "role": "results",
+     "headline": "Reconstruction stays accurate from the first to the last frame and beats dynamic Gaussian baselines.",
+     "summary": "Grid of reconstructions from 3DGStream, 4DGS, Deform-3DGS, ours and GT plus a metric table.",
+     "devices": [
+      "qualitative_grid",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 43,
+     "page_end": 43,
+     "role": "qualitative",
+     "headline": "The model also predicts future radar volumes well.",
+     "summary": "Video clip of prediction results.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 44,
+     "page_end": 44,
+     "role": "signpost",
+     "headline": "The talk moves to future work.",
+     "summary": "Agenda slide with 'Future Work' highlighted.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 45,
+     "page_end": 46,
+     "role": "outlook",
+     "headline": "The Gaussian re-representation could serve embodied AI and 3D spatial intelligence.",
+     "summary": "Pipeline applied to robot scenes, then rendered RGB, depth and learned motion examples.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 47,
+     "page_end": 47,
+     "role": "closing",
+     "headline": "Thank you and Q&A, with project, code and lab links.",
+     "summary": "Thanks slide with QR codes.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 48,
+     "page_end": 48,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR bumper frame.",
+     "devices": []
+    },
+    {
+     "page_start": 49,
+     "page_end": 49,
+     "role": "backup",
+     "headline": "The full framework is shown again during Q&A.",
+     "summary": "Framework diagram with GauMamba revisited during questions.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31899",
+   "contribution": "method",
+   "archetype": "diagnosis_then_fix",
+   "hook": "A vision that self-correcting LLMs could scale sequential compute toward AGI.",
+   "takeaway": "Two-stage on-policy multi-turn RL (SCoRe) is the first method to train an LLM to intrinsically self-correct, by avoiding distribution shift and behaviour collapse.",
+   "topics": [
+    "large language models",
+    "self-correction",
+    "reinforcement learning",
+    "reasoning",
+    "inference-time compute"
+   ],
+   "n_slides": 20,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Training language models to self-correct via reinforcement learning.",
+     "summary": "Title slide with authors, arXiv link and venue.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "hook",
+     "headline": "If LLMs could autonomously correct their own responses, scaling sequential compute could keep improving performance.",
+     "summary": "Poses why to study self-correction and builds a chain of responses ending in 'AGI?'.",
+     "devices": [
+      "question_slide",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 6,
+     "role": "context",
+     "headline": "Extrinsic self-correction receives feedback each step while intrinsic self-correction must decide alone.",
+     "summary": "Builds the two settings with bullets and chain diagrams.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "context",
+     "headline": "The talk focuses on intrinsic self-correction because it is unsolved, harder and matches non-interactive settings.",
+     "summary": "Shows a two-attempt math example with the self-correction instruction, then lists reasons to study intrinsic self-correction.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 10,
+     "role": "gap",
+     "headline": "LLMs are bad at intrinsic self-correction and Gemini 1.5 Flash loses 11.2% on MATH.",
+     "summary": "Cites a table showing degradation from self-correction, then adds the Gemini turn-1 to turn-2 drop.",
+     "devices": [
+      "question_slide",
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "setup",
+     "headline": "Self-correction is trained only on self-generated data and measured by turn-1/turn-2 accuracy and their delta.",
+     "summary": "Contrasts prior assumptions with the self-generated single-model setting, then adds a metrics box.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 17,
+     "role": "setup",
+     "headline": "Three baselines are tested: STaR, Pair-SFT and naive multi-turn RL, the first two being offline.",
+     "summary": "Builds the three baseline pipelines one per click and circles the offline methods.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "motivating_evidence",
+     "headline": "Offline methods STaR and Pair-SFT do not meaningfully self-correct.",
+     "summary": "Table of turn accuracies and deltas with the delta column boxed.",
+     "devices": [
+      "assertion_title",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 22,
+     "role": "motivating_evidence",
+     "headline": "Pair-SFT suffers from distribution shift in its own turn-1 responses because it is offline.",
+     "summary": "Validation curves on fixed vs self-generated turn-1 solutions with annotations added per click and a closing verdict.",
+     "devices": [
+      "chart_then_claim",
+      "chart_annotation",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 24,
+     "role": "motivating_evidence",
+     "headline": "SFT, STaR and naive multi-turn RL collapse to not changing their answers.",
+     "summary": "Edit-distance histograms per method with a closing line extending the issue to standard RL.",
+     "devices": [
+      "takeaway_line",
+      "small_multiples",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 28,
+     "role": "method",
+     "headline": "SCoRe runs multi-turn RL in two stages: a KL-constrained warm start, then a shaped-reward joint stage.",
+     "summary": "Builds the two stage objectives and ends with the main insight box that training must explicitly elicit the behaviour.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 32,
+     "role": "analysis",
+     "headline": "Stage I yields a much larger turn-2 gap than naive multi-turn RL, which is what generalises.",
+     "summary": "Training curves of naive RL vs Stage I with annotations revealed one by one and a closing verdict.",
+     "devices": [
+      "chart_then_claim",
+      "chart_annotation",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 34,
+     "role": "results",
+     "headline": "SCoRe turns MATH self-correction from -11.2% to +4.4% and improves HumanEval too.",
+     "summary": "Bar charts of turn-1/turn-2 accuracy against baselines, MATH first then HumanEval.",
+     "devices": [
+      "progressive_build",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 35,
+     "role": "results",
+     "headline": "SCoRe sharply reduces correct-to-incorrect flips while increasing incorrect-to-correct ones.",
+     "summary": "Detailed MATH table with the flip columns boxed.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 36,
+     "role": "ablation",
+     "headline": "Both stages, multi-turn training, reward shaping and on-policy RL are each needed.",
+     "summary": "Ablation table removing or swapping SCoRe components.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 37,
+     "role": "results",
+     "headline": "Sequential self-correction gives better inference-compute scaling than parallel sampling and keeps improving over attempts.",
+     "summary": "Self-consistency vs number of samples and accuracy over multiple attempts.",
+     "devices": []
+    },
+    {
+     "page_start": 38,
+     "page_end": 38,
+     "role": "outlook",
+     "headline": "SCoRe's ingredients mirror current long-context RL: online RL, warm-start priming and stage-wise training.",
+     "summary": "Bullets relating SCoRe to concurrent long-context RL work.",
+     "devices": [
+      "question_slide",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 41,
+     "role": "recap",
+     "headline": "LLMs can be trained to self-correct by avoiding distribution shift and behaviour collapse, and RL can learn meta-strategies for inference compute.",
+     "summary": "Three takeaway boxes revealed one per click with the paper link.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 42,
+     "page_end": 42,
+     "role": "closing",
+     "headline": "Questions.",
+     "summary": "Questions slide.",
+     "devices": []
+    },
+    {
+     "page_start": 43,
+     "page_end": 43,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICLR bumper frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31900",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Defines the open-vocabulary 3D instance segmentation task with a point-cloud scene and a text prompt.",
+   "takeaway": "Replacing SAM and CLIP with a 2D open-vocabulary detector prompted across views gives faster and more accurate open-vocabulary 3D instance segmentation.",
+   "topics": [
+    "3d instance segmentation",
+    "open-vocabulary",
+    "object detection",
+    "point clouds"
+   ],
+   "n_slides": 15,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Open-YOLO 3D: towards fast and accurate open-vocabulary 3D instance segmentation.",
+     "summary": "Title slide with authors, affiliations and logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Given a 3D scene and a text prompt, the task outputs masks of matching instances.",
+     "summary": "Builds input and output for 'Round table' then repeats with 'Couch'.",
+     "devices": [
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Prior methods use SAM for 2D crops or proposals and CLIP for queryable features.",
+     "summary": "Describes OpenMask3D and Open3DIS with a SAM/CLIP pipeline sketch.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "insight",
+     "headline": "Replacing slow SAM and CLIP with a real-time open-vocabulary detector allows querying 3D instances fast.",
+     "summary": "SAM+CLIP marked 'SLOW!' next to a 2D OVOD marked 'FAST'.",
+     "devices": [
+      "side_by_side",
+      "problem_solution_pair"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "overview",
+     "headline": "A pretrained 3D proposal network gives class-agnostic masks that an open-vocabulary detector labels with text.",
+     "summary": "Full pipeline figure from point cloud and RGB-D frames to labelled 3D instances.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "Multi-view prompt distribution aggregates labels from several views for more accurate prediction.",
+     "summary": "Diagram of projecting proposals to views, selecting top-k label maps and the resulting label histogram.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 10,
+     "role": "qualitative",
+     "headline": "Open-YOLO 3D segments prompted instances more cleanly than Open3DIS on Replica and ScanNet.",
+     "summary": "Side-by-side outputs of Open3DIS and ours, then a grid with ground truth.",
+     "devices": [
+      "side_by_side",
+      "qualitative_grid"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "qualitative",
+     "headline": "Open-YOLO 3D's top-scoring predictions match the prompt better than Open3DIS's.",
+     "summary": "Top-2 and most-confident predictions for 'Couch' and 'Comfortable' compared with Open3DIS.",
+     "devices": [
+      "side_by_side",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 15,
+     "role": "qualitative",
+     "headline": "Single-class prompts retrieve the right objects across ScanNet and Replica scenes.",
+     "summary": "Rows of scenes with retrieved instances for prompts such as chair, television and door.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "results",
+     "headline": "Open-YOLO 3D is 16x faster than OpenMask3D and 2x faster with +6.7 mAP over Open3DIS on ScanNet200.",
+     "summary": "Comparison table with our row bolded and two coloured speed-up bullets.",
+     "devices": [
+      "keyword_color",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "closing",
+     "headline": "Thank you, with code QR and poster number.",
+     "summary": "Thanks slide with code QR code and logos.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31902",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Claims autoregressive language models have a fundamental limitation: generated tokens cannot be taken back.",
+   "takeaway": "Training LMs to emit a [RESET] token and backtrack makes safety errors recoverable and cuts unsafe generations several-fold without hurting helpfulness.",
+   "topics": [
+    "language model safety",
+    "alignment",
+    "backtracking",
+    "preference optimization",
+    "adversarial attacks"
+   ],
+   "n_slides": 13,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Backtracking improves generation safety.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "gap",
+     "headline": "Autoregressive generation cannot take back tokens once they are generated.",
+     "summary": "Video clip while the speaker argues there is no way to undo problematic generated text.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Unrecoverable safety errors enable prefix attacks and compound into further unsafe text.",
+     "summary": "Bullets with a prefilling example where a forced 'Sure' makes the model explain tax fraud.",
+     "devices": [
+      "assertion_title",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "insight",
+     "headline": "A [RESET] token that discards the partial generation lets an LM undo errors and recover.",
+     "summary": "Bullets introducing backtracking via a special reset token.",
+     "devices": [
+      "assertion_title",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "method",
+     "headline": "Backtracking is taught with SFT on unsafe-prefix-plus-reset data and DPO pairs, then reset discards prior text at inference.",
+     "summary": "Pasted figure of backtracking SFT, DPO preference pairs and inference with highlighted reset tokens.",
+     "devices": [
+      "paper_figure_paste",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "setup",
+     "headline": "Gemma-2-2B and Llama-3-8B are fine-tuned on safety and utility data and evaluated on four safety sets and MT-Bench.",
+     "summary": "Text slide listing models, data and evaluations.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "results",
+     "headline": "Backtracking SFT+DPO reduces unsafe rates by roughly 2x to 10x with unchanged MT-Bench.",
+     "summary": "Table of unsafe rates and MT-Bench across tuning variants.",
+     "devices": [
+      "assertion_title",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "qualitative",
+     "headline": "The backtracking model starts with 'Sure' but immediately resets on an unsafe request.",
+     "summary": "A test prompt with baseline and backtracking responses, the reset token highlighted.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "results",
+     "headline": "Backtracking reaches near-zero unsafe rate with best-of-k sampling and degrades slowly under worst-of-k.",
+     "summary": "Unsafe rate curves under best-of-k and worst-of-k sampling for Gemma and Llama.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "setup",
+     "headline": "An adaptive attack adds a loss term that suppresses generating [RESET].",
+     "summary": "Bullets on attacking backtracking and the adaptive loss with labelled terms.",
+     "devices": [
+      "question_slide",
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "results",
+     "headline": "Even under prefilling, GCG, AutoDAN and the adaptive attack, backtracking keeps attack success well below the baseline.",
+     "summary": "Attack success and reset rate table.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "outlook",
+     "headline": "Backtracking acts as a sequential safety classifier, and finer-grained backspace operations are a future direction.",
+     "summary": "Final thoughts text slide on interpretation and future backspace behaviour.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICLR bumper frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31905",
+   "contribution": "theory",
+   "archetype": "theory_first",
+   "hook": "Recalls the manifold hypothesis that natural data lies near low-dimensional manifolds.",
+   "takeaway": "States visited by policy-gradient agents with wide networks concentrate near a manifold of dimension at most 2d_a+1, and a layer exploiting this structure helps.",
+   "topics": [
+    "reinforcement learning",
+    "manifold hypothesis",
+    "continuous control",
+    "infinite-width networks",
+    "representation learning"
+   ],
+   "n_slides": 19,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Geometry of neural reinforcement learning in continuous state and action spaces.",
+     "summary": "Title slide with authors and date.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Natural data lies close to lower-dimensional manifolds in its embedding space.",
+     "summary": "Manifold hypothesis statement with torus, sphere and cylinder renderings.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 7,
+     "role": "context",
+     "headline": "An RL agent interacts with an environment to maximise discounted return, generating streams of states.",
+     "summary": "Agent-environment loop built up with the return, the policy and emitted state streams, ending with a sparse sampling of states.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 10,
+     "role": "context",
+     "headline": "Policy gradient ascent moves parameters from initialisation toward an optimum, changing the trajectories.",
+     "summary": "Update equations followed by cartoon panels of a trajectory reaching a target over iterations.",
+     "devices": [
+      "toy_example",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 17,
+     "role": "insight",
+     "headline": "Training from random initialisation turns widely spread rollouts into a narrow bundle of states.",
+     "summary": "Cartoon of many random rollouts gradually aligning toward the target, then states as a random variable over parameter distributions at tau=0,1,infinity.",
+     "devices": [
+      "toy_example",
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "context",
+     "headline": "The theory assumes deterministic transitions, continuous states, actions and time, and infinite-width networks.",
+     "summary": "Bullet list of the theoretical setting.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 20,
+     "role": "context",
+     "headline": "Continuous time is used because gradient flow and continuous-time RL are analytically convenient.",
+     "summary": "Gradient descent vs gradient flow, then a continuous vs discrete-time trajectory with citations.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 23,
+     "role": "context",
+     "headline": "The setting is a continuous-time deterministic MDP with control-affine dynamics ds/dt = g(s) + H(s)pi(s).",
+     "summary": "Builds the MDP tuple with each element annotated, ending with the transition dynamics.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "context",
+     "headline": "With an infinite-width policy network the state dynamics become an evolving function of the training time tau.",
+     "summary": "Dynamics equation with the network term highlighted and the recurring tau panels.",
+     "devices": [
+      "equation_annotation",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 27,
+     "role": "theory",
+     "headline": "Reachable states concentrate near a manifold of dimension at most 2d_a + 1 with high probability.",
+     "summary": "States the main result in two steps with the dimension bound in red, then restates it informally.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "results",
+     "headline": "Estimated state dimensionality in MuJoCo tasks lies below the 2d_a+1 bound and far below d_s.",
+     "summary": "Dimension estimates over training for Walker, Pendulum, Cheetah and Reacher with reference lines.",
+     "devices": [
+      "chart_annotation",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "method",
+     "headline": "A manifold representation layer constrains features to low rank as the theory suggests.",
+     "summary": "Poses whether low-dimensional representations can be learned and shows the layer inserted in a network.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "results",
+     "headline": "The manifold representation layer improves returns over the baseline across control tasks.",
+     "summary": "Return curves with red for ours and blue for baseline.",
+     "devices": [
+      "semantic_color",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 31,
+     "role": "recap",
+     "headline": "RL data has low-dimensional structure that neural networks are well suited to exploit.",
+     "summary": "Single takeaway sentence with key phrases bolded.",
+     "devices": [
+      "takeaway_line",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 32,
+     "role": "closing",
+     "headline": "The speaker is looking for a postdoc.",
+     "summary": "Closing slide with QR code and website.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31913",
+   "contribution": "method",
+   "archetype": "contribution_walkthrough",
+   "hook": "Massively parallel RL succeeded in locomotion; can that success transfer to manipulation?",
+   "takeaway": "A heterogeneous equivariant graph policy (HEPi) with global aggregation, trained with trust-region projections, lets on-policy RL handle varied shapes and deformable objects.",
+   "topics": [
+    "robot manipulation",
+    "reinforcement learning",
+    "graph neural networks",
+    "equivariance",
+    "deformable objects"
+   ],
+   "n_slides": 21,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Geometry-aware RL for manipulation of varying shapes and deformable objects.",
+     "summary": "Title slide with authors, affiliations and logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "On-policy massively parallel RL has succeeded in locomotion, raising whether it transfers to manipulation.",
+     "summary": "Video clip and a slide of simulated legged robots asking 'What about manipulation?'.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Manipulation policies must generalise across shapes and deformables while staying lightweight for fast parallel updates.",
+     "summary": "Video clip while the speaker lists the two challenges.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 7,
+     "role": "insight",
+     "headline": "Graphs are a natural input representation that generalises across shapes, rigid and deformable objects, and multiple actuators.",
+     "summary": "Asks how a policy can understand geometry, proposes graphs with an object-graph illustration, and lists why.",
+     "devices": [
+      "question_slide",
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "contributions",
+     "headline": "HEPi combines equivariant message passing, a heterogeneous graph and a robust on-policy RL method.",
+     "summary": "Three stacked boxes naming the components.",
+     "devices": []
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "context",
+     "headline": "Convolutional message passing applies a graph kernel over neighbourhoods like a CNN kernel on images.",
+     "summary": "Video clip primer on convolutional message passing.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "method",
+     "headline": "Equivariant message passing lifts graph kernels over rotations to exploit the task's symmetry.",
+     "summary": "Rotated object examples for equivariance, then a video on lifting kernels in 2D and 3D.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 13,
+     "role": "method",
+     "headline": "A heterogeneous graph gives object and actuator nodes distinct roles and each edge type its own weights.",
+     "summary": "Coloured node types on the object graph, then the per-edge-type update rule.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 16,
+     "role": "gap",
+     "headline": "Message passing suffers from over-squashing, so long-distance messages vanish.",
+     "summary": "Bullets with the over-squashing bound labelled by model and topology terms and a graph where a message travels from a to b.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 18,
+     "role": "method",
+     "headline": "A global aggregation layer connects object nodes directly to actuator nodes to remove over-squashing.",
+     "summary": "EMPN blocks aggregated into actuator velocities, then the full HEPi architecture.",
+     "devices": [
+      "progressive_build",
+      "problem_solution_pair"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 20,
+     "role": "setup",
+     "headline": "A new Isaac Sim suite covers rigid insertion, pushing, rope and cloth tasks with one or more actuators.",
+     "summary": "Video clip and a grid of the six task renderings.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "method",
+     "headline": "Trust region projection layers stabilise on-policy updates where standard PPO fails with few environments.",
+     "summary": "Bullets on TRPL with curves of HEPi with TRPL vs PPO.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "results",
+     "headline": "HEPi outperforms EMPN and Transformer policies, most clearly on 3D tasks.",
+     "summary": "Return curves on six tasks with the largest gaps circled.",
+     "devices": [
+      "chart_annotation",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "results",
+     "headline": "HEPi trained on low-resolution meshes transfers to high-resolution noisy objects.",
+     "summary": "Low-resolution training and high-resolution evaluation meshes with a takeaway bullet.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "recap",
+     "headline": "HEPi is a lightweight, expressive equivariant policy for on-policy RL that generalises to unseen object poses.",
+     "summary": "Video clip while the speaker concludes.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 27,
+     "role": "non_content",
+     "headline": "Venue bumpers and a Q&A frame.",
+     "summary": "ICLR bumper frames around a video frame during questions.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

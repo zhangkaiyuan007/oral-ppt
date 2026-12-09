@@ -1,0 +1,1371 @@
+{
+ "decks": [
+  {
+   "talk_id": "iclr2023-oral-12736",
+   "contribution": "theory",
+   "archetype": "theory_first",
+   "hook": "Opens with the depth-separation background: deep nets beat shallow ones, and known separations are only approximation results.",
+   "takeaway": "With symmetry, gradient flow on a polynomially wide 3-layer mean-field network provably learns a function no 2-layer network can approximate, so the depth separation is algorithmic.",
+   "topics": [
+    "deep learning theory",
+    "depth separation",
+    "mean-field networks",
+    "gradient flow"
+   ],
+   "n_slides": 13,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents depth separation with multilayer mean-field networks.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Known depth separations show 3-layer networks can approximate functions 2-layer networks cannot, leaving open whether this is algorithmic.",
+     "summary": "Bullets built up over three clicks recall approximation-based separations and the Safran et al. theorem, ending with the question whether GD can actually learn the target.",
+     "devices": [
+      "progressive_build",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "theory",
+     "headline": "Gradient flow on a poly-width 3-layer network learns the target to accuracy epsilon in polynomial time with high probability.",
+     "summary": "Boxed informal main theorem, then the proof strategy bullets: a multilayer mean-field framework, infinite-width dynamics, and poly-width discretization under symmetry.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "signpost",
+     "headline": "The talk proceeds through mean-field framework, infinite-width dynamics and discretization.",
+     "summary": "Three-item numbered outline.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "context",
+     "headline": "Two-layer mean-field networks replace the average over neurons with an integral over a neuron distribution.",
+     "summary": "Equation-based review of 2-layer mean-field networks, ending with the question how to generalize to three or more layers.",
+     "devices": [
+      "progressive_build",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 12,
+     "role": "method",
+     "headline": "Projecting intermediate representations to a finite D-dimensional bottleneck avoids an infinite-by-infinite weight matrix.",
+     "summary": "Architecture sketch; the main challenge and existing workarounds are listed, then the bottleneck solution and its properties are added.",
+     "devices": [
+      "progressive_build",
+      "problem_solution_pair"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 14,
+     "role": "method",
+     "headline": "The learner is a 3-layer network with a scalar bottleneck whose first layer computes a multiple of the input norm under spherical symmetry.",
+     "summary": "Defines the first and second layers and a lemma that a spherically symmetric first layer outputs alpha_t times the norm of x.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 16,
+     "role": "method",
+     "headline": "By symmetry the infinite-width first-layer dynamics reduce to tracking a single real number.",
+     "summary": "Numbered facts about symmetric initialization, input and target, concluding that only alpha_t matters and claiming gradient flow fits the target.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "analysis",
+     "headline": "Finite-width simulations stay spherically symmetric and closely track the infinite-width dynamics.",
+     "summary": "Three plots of loss, learned function and second-layer neurons from a finite-width simulation, with observation bullets.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 20,
+     "role": "method",
+     "headline": "Viewing the infinite-width network as a symmetrization of the finite one splits the loss into an infinite-width error and a discretization error.",
+     "summary": "States the compounding-error challenge, defines symmetrization and builds a colour-coded MSE decomposition with labelled terms.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "method",
+     "headline": "The gradients of the two loss terms do not interfere, so discretization error does not compound and poly(d) neurons suffice.",
+     "summary": "Simplified two-term loss with the claim and its consequences.",
+     "devices": [
+      "equation_annotation",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "insight",
+     "headline": "Under symmetry the finite-width network is pulled towards the infinite-width trajectory instead of drifting away.",
+     "summary": "Two schematic trajectory sketches contrast the general case with compounding errors and the symmetric case, with a Q/A note on the Taylor-expansion proof.",
+     "devices": [
+      "side_by_side",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "recap",
+     "headline": "The 3-layer vs 2-layer separation is algorithmic and symmetry makes poly-width discretization possible.",
+     "summary": "Conclusion with poster pointer, three takeaways and future directions.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12739",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "archetype_secondary": "question_driven",
+   "hook": "Opens by defining offline RL and its appeal for settings where online interaction is costly or unsafe.",
+   "takeaway": "Learning Q-values conditioned on every confidence level and adapting the level online removes the fixed pessimism of conservative offline RL.",
+   "topics": [
+    "offline reinforcement learning",
+    "value functions",
+    "uncertainty",
+    "pessimism"
+   ],
+   "n_slides": 14,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents confidence-conditioned value functions for offline RL.",
+     "summary": "Title slide with authors and university seal.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Offline RL learns a policy from a static dataset by stitching good sub-trajectories.",
+     "summary": "Diagrams contrast on-policy, off-policy and offline RL and show a maze stitching example.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Distribution shift makes naive offline RL massively overestimate returns.",
+     "summary": "Title question answered by a cartoon of an overestimated action and paired return/Q-value plots with callouts.",
+     "devices": [
+      "question_slide",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "Conservative methods like CQL learn lower-bound Q-values but at one fixed, hyperparameter-set level of pessimism.",
+     "summary": "CQL objective with callouts on its two terms, followed by three video-clip pages whose content is not visible in the keyframes while the speaker explains the fixed-pessimism issue.",
+     "devices": [
+      "question_slide",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "insight",
+     "headline": "Estimate Q-values for all levels of pessimism and adapt how pessimistic to be online.",
+     "summary": "Single centred 'Our solution' sentence with coloured key words.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 12,
+     "role": "method",
+     "headline": "CCVL learns Q(s,a,delta) as a 1-delta probability lower bound, modelled by an ensemble or a parametric network.",
+     "summary": "Definition of confidence-conditioned Q-values and network options, then a pop-up answering why distributional RL is not enough (it captures only aleatoric uncertainty).",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 16,
+     "role": "method",
+     "headline": "The lower-bound target is built by bounding estimation error, bounding the next-state value, and taking the tightest bound.",
+     "summary": "Bellman equation transformed step by step with numbered callouts on each modified term.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 19,
+     "role": "method",
+     "headline": "The resulting objective provably gives lower bounds but needs state-action visitation counts.",
+     "summary": "Combined objective, then a 'Can prove' guarantee line and a red 'Problem' line about estimating n(s,a).",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 21,
+     "role": "method",
+     "headline": "A CQL-like practical objective needs only state visitations and still gives lower bounds in expectation.",
+     "summary": "Alternative objective with a callout on the state-dependent weight and an added guarantee line.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 23,
+     "role": "method",
+     "headline": "A confidence-adaptive policy maintains a belief over delta from online observations.",
+     "summary": "Naive fixed-delta choice in red, then the adaptive-policy formula in the 'Our solution' line.",
+     "devices": [
+      "progressive_build",
+      "problem_solution_pair"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 26,
+     "role": "results",
+     "headline": "CCVL outperforms REM, CQL and its own ablations across 17 Atari games.",
+     "summary": "Results table built column by column: baselines, two ablations with callouts, then full CCVL in bold.",
+     "devices": [
+      "progressive_build",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "results",
+     "headline": "CCVL also performs best after fine-tuning on a small amount of online data.",
+     "summary": "Per-game before/after fine-tuning table against REM and CQL.",
+     "devices": [
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 29,
+     "role": "recap",
+     "headline": "Prior methods fix the level of pessimism; CCVL learns all levels and adapts online.",
+     "summary": "Summary built in two clicks: 'So far' in red, 'We propose' in green.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12740",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Opens by defining unsupervised semantic segmentation with an image strip and colour-coded label masks.",
+   "takeaway": "Combining self-supervised localization and categorization priors, filtering uncertain object proposals and self-training yields state-of-the-art unsupervised semantic segmentation.",
+   "topics": [
+    "unsupervised semantic segmentation",
+    "self-supervised learning",
+    "object-centric representations",
+    "clustering",
+    "self-training"
+   ],
+   "n_slides": 20,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents unsupervised semantic segmentation with self-supervised object-centric representations.",
+     "summary": "Title slide with author photos and company logo.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Unsupervised semantic segmentation discovers object categories and labels every pixel without human annotations.",
+     "summary": "Image strip, then the segmentation masks and two task bullets are added.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 7,
+     "role": "insight",
+     "headline": "Segmentation can be split into segmenting salient objects and then categorizing them, each with its own prior.",
+     "summary": "Images, masks and colour-coded categories built up beside bullets, ending with the question whether learning can be bootstrapped and the answer that both tasks have priors learnable from object-centric data.",
+     "devices": [
+      "progressive_build",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "Localization and categorization priors come from self-supervised pretraining without labels.",
+     "summary": "Box diagram of the two priors: a saliency detector (DeepUSPS) and self-supervised representations (DINO).",
+     "devices": []
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "An unsupervised saliency detector is a stronger localization prior than DINO-based alternatives.",
+     "summary": "Foreground IoU numbers above a grid of masks, with the chosen detector boxed.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "DINO features serve as a label-free, clusterable categorization prior.",
+     "summary": "Nearest-neighbour image clusters with two bullets.",
+     "devices": []
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "overview",
+     "headline": "COMUS combines both priors, object category discovery and iterative self-training.",
+     "summary": "Full pipeline diagram, then the discovery stage is emphasised.",
+     "devices": [
+      "paper_figure_paste",
+      "moving_highlight"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 17,
+     "role": "method",
+     "headline": "Object proposals are cropped, embedded, spectrally clustered and turned into pseudo masks.",
+     "summary": "The discovery stage diagram is built stage by stage from images to noisy pseudo masks.",
+     "devices": [
+      "progressive_build",
+      "zoom_inset"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "analysis",
+     "headline": "Discovered clusters group object proposals of the same category.",
+     "summary": "t-SNE of DINO proposal embeddings linked to example rows of clustered objects.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 21,
+     "role": "gap",
+     "headline": "Pseudo masks suffer from saliency failures, partial masks and one category per image.",
+     "summary": "Question title; limitations listed one per click with example images and boxed masks.",
+     "devices": [
+      "progressive_build",
+      "failure_gallery",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 23,
+     "role": "method",
+     "headline": "Filtering proposals far from their cluster centre removes unreliable pseudo labels.",
+     "summary": "Schematic of masks plus cluster IDs giving filtered masks, then a grid splitting core-cluster from filtered examples.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "overview",
+     "headline": "The full COMUS pipeline is shown again with self-training highlighted.",
+     "summary": "Reassembled pipeline diagram.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "method",
+     "headline": "Iterative teacher-student self-training refines the filtered pseudo masks.",
+     "summary": "Vertical flow diagram from pseudo masks to teacher and student networks.",
+     "devices": []
+    },
+    {
+     "page_start": 26,
+     "page_end": 28,
+     "role": "qualitative",
+     "headline": "COMUS gives coherent predictions with better categorization than prior work on PASCAL VOC.",
+     "summary": "Image/label/baseline/COMUS grid with COMUS rows boxed and observations added one per click.",
+     "devices": [
+      "qualitative_grid",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 30,
+     "role": "results",
+     "headline": "COMUS reaches 50.0 mIoU on PASCAL VOC, above all baselines.",
+     "summary": "Bar chart of baselines and COMUS iterations, then a note that it also works on COCO.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 31,
+     "role": "ablation",
+     "headline": "Spectral clustering, self-training, filtering and a second self-training round each add mIoU.",
+     "summary": "Check-mark table of components against mIoU.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 32,
+     "role": "recap",
+     "headline": "Combining localization and categorization priors with filtering and self-training discovers categories without labels.",
+     "summary": "Conclusion bullets with bold key phrases.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 33,
+     "role": "closing",
+     "headline": "Poster, website, code and contact.",
+     "summary": "QR code, links and author photos.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 34,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12753",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Opens with an outline after the title, then reviews equivariant networks and Transformers as two lines of work.",
+   "takeaway": "Equiformer brings Transformers to 3D atomistic graphs by combining equivariant irreps features with a nonlinear equivariant graph attention.",
+   "topics": [
+    "equivariant neural networks",
+    "graph transformers",
+    "3d atomistic graphs",
+    "molecular property prediction"
+   ],
+   "n_slides": 16,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents Equiformer, an equivariant graph attention Transformer.",
+     "summary": "Title slide with author photos and affiliation link.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "signpost",
+     "headline": "The talk covers Introduction, Equiformer, Experiments and Conclusion.",
+     "summary": "Bulleted outline with method subsections.",
+     "devices": [
+      "agenda_progress",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Equivariant networks for 3D atomistic systems and Transformers across domains are two parallel lines of research.",
+     "summary": "A timeline of equivariant models, then a second timeline of Transformers with the first greyed.",
+     "devices": [
+      "field_map",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "contributions",
+     "headline": "Equiformer combines the inductive bias of equivariance with the strength of Transformers.",
+     "summary": "Two arrows merging into the Equiformer architecture figure.",
+     "devices": [
+      "keyword_color",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "method",
+     "headline": "Irreps features make internal representations rotate with the input.",
+     "summary": "Bullets and a rotated-molecule illustration of equivariant vectors.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "Transformer operations are replaced by equivariant linear, normalization, gate and tensor-product operations.",
+     "summary": "Bullets above four paper subfigures of the operations.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "Equivariant graph attention uses tensor products, nonlinear attention and nonlinear messages.",
+     "summary": "Bullets and the message equation with its scalar weights and irreps values.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "overview",
+     "headline": "The full Equiformer architecture assembles embedding, equivariant graph attention and feed-forward blocks.",
+     "summary": "Paper architecture figure with its sub-panels.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "signpost",
+     "headline": "The talk moves to Experiments.",
+     "summary": "Outline repeated with Experiments active and other items greyed.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "results",
+     "headline": "Equiformer achieves overall better results than prior equivariant Transformers and message-passing networks on QM9.",
+     "summary": "Task bullets with coloured method families above the QM9 table.",
+     "devices": [
+      "paper_table_paste",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "results",
+     "headline": "Equiformer achieves overall better energy and force prediction on MD17.",
+     "summary": "Dataset bullets above the MD17 table.",
+     "devices": [
+      "paper_table_paste",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "results",
+     "headline": "Equiformer improves over previous methods on OC20 IS2RE.",
+     "summary": "Task bullets above the OC20 testing table.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "results",
+     "headline": "With extra relaxed-structure data Equiformer beats GNS + Noisy Nodes and Graphormer with 2.3x to 15.5x less training time.",
+     "summary": "Bullets above a three-row comparison table with training time.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "recap",
+     "headline": "Equiformer shows Transformers generalize to 3D atomistic systems and equivariant graph attention improves self-attention.",
+     "summary": "Conclusion bullets with code link.",
+     "devices": [
+      "text_slide",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "closing",
+     "headline": "Thank you.",
+     "summary": "Thank-you text over a faded architecture figure.",
+     "devices": []
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12757",
+   "contribution": "theory",
+   "contribution_secondary": "method",
+   "archetype": "problem_gap_fix",
+   "archetype_secondary": "theory_first",
+   "hook": "Opens with PDEs in science and engineering whose solutions have discontinuities, shown as flow simulation images.",
+   "takeaway": "Linear-reconstruction operator learners like DeepONet provably cannot efficiently approximate PDE operators with discontinuities, while nonlinear ones like shift-DeepONet and FNO can.",
+   "topics": [
+    "operator learning",
+    "partial differential equations",
+    "approximation theory",
+    "neural operators"
+   ],
+   "n_slides": 16,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents nonlinear reconstruction for operator learning of PDEs with discontinuities.",
+     "summary": "Title slide with authors and university logo.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Many science and engineering PDEs have discontinuous solutions.",
+     "summary": "Bullets naming example equations above three simulation images.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Hyperbolic conservation laws develop shocks, making numerical solvers expensive and many-query problems intractable.",
+     "summary": "Conservation law equations, then bullets on discontinuities and solver cost are added.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Operator learning approximates the solution operator with fast surrogate models.",
+     "summary": "Operator definition with a function-to-function sketch.",
+     "devices": []
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "context",
+     "headline": "Linear reconstruction operators like DeepONet output a linear combination of input-independent basis functions.",
+     "summary": "Branch/trunk block diagram with equations, first in general and then for DeepONet.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "gap",
+     "headline": "A lower bound shows linear reconstruction needs many basis functions when covariance eigenvalues decay slowly.",
+     "summary": "Boxed approximation lower bound, then its main implication in coloured text.",
+     "devices": [
+      "question_slide",
+      "boxed_formula",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "motivating_evidence",
+     "headline": "Sharper advection solutions show slower eigenvalue decay, with the discontinuous case decaying slowest.",
+     "summary": "Initial data for decreasing sharpness, then the eigenvalue decay plot is added with a caption.",
+     "devices": [
+      "progressive_build",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "method",
+     "headline": "Shift-DeepONet makes the basis input-dependent through learned scale and shift networks.",
+     "summary": "Block diagram with scale and shift nets and the defining equation.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "context",
+     "headline": "The Fourier neural operator is another nonlinear reconstruction model.",
+     "summary": "FNO block diagram with layer equation and bullets.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 15,
+     "role": "context",
+     "headline": "The first test case is linear advection with a discontinuous step initial condition.",
+     "summary": "Equation and operator, then the random step initial data with a sketch.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 17,
+     "role": "context",
+     "headline": "The second test case is inviscid Burgers' equation, which forms shocks from smooth data.",
+     "summary": "Equation and operator, then the shifted sine initial data with a sketch.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "theory",
+     "headline": "DeepONet needs model size growing like a power of 1/epsilon, while shift-DeepONet and FNO need only logarithmic size.",
+     "summary": "Grid of boxed bounds per model (columns) and equation (rows).",
+     "devices": [
+      "parallel_columns",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "results",
+     "headline": "Nonlinear models achieve much lower error than DeepONet on advection, Burgers and Euler equations.",
+     "summary": "Small error table grouped into linear and nonlinear models.",
+     "devices": [
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "recap",
+     "headline": "Linear reconstruction fails for discontinuous PDE operators and nonlinear reconstruction is provably needed.",
+     "summary": "Three conclusion bullets.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "closing",
+     "headline": "Thank you and check the poster.",
+     "summary": "Thank-you text with poster number and QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR logo frame.",
+     "devices": []
+    },
+    {
+     "page_start": 23,
+     "page_end": 24,
+     "role": "backup",
+     "headline": "Theoretical results and the advection setting are revisited during Q&A.",
+     "summary": "Earlier slides shown again after the talk.",
+     "devices": []
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR logo frame.",
+     "devices": []
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "backup",
+     "headline": "The theoretical results slide is revisited during Q&A.",
+     "summary": "Earlier slide shown again.",
+     "devices": []
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR logo frame.",
+     "devices": []
+    },
+    {
+     "page_start": 28,
+     "page_end": 29,
+     "role": "backup",
+     "headline": "Theoretical and numerical results are revisited during Q&A.",
+     "summary": "Earlier slides shown again.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2024-oral-19714",
+   "contribution": "benchmark_dataset",
+   "archetype": "artifact_tour",
+   "hook": "Opens with a cartoon of segmenting an apple to introduce label ambiguity and unknown apple types, then transfers the stakes to tumours.",
+   "takeaway": "Uncertainty methods in segmentation should be validated with explicit AU/EU references, all method components and all relevant downstream tasks, which ValUES provides.",
+   "topics": [
+    "uncertainty estimation",
+    "semantic segmentation",
+    "evaluation framework",
+    "medical imaging"
+   ],
+   "n_slides": 11,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents ValUES, a framework for validating uncertainty estimation in segmentation.",
+     "summary": "Title slide with authors, affiliations and photos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "example",
+     "headline": "Segmenting an apple exposes label ambiguity (aleatoric) and unseen apple types (epistemic).",
+     "summary": "An apple image is built out into ambiguous annotations and novel apple types labelled AU and EU.",
+     "devices": [
+      "progressive_build",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "hook",
+     "headline": "In tumour segmentation the same two uncertainties decide treatment, so detecting them is crucial.",
+     "summary": "The apple diagram redrawn with tumour images.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 8,
+     "role": "gap",
+     "headline": "There is a gap between uncertainty theory and practice: claims are not checked and influencing components are ignored.",
+     "summary": "Uncertainty heatmaps of apples, then a BUT line and numbered problems added.",
+     "devices": [
+      "progressive_build",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "question",
+     "headline": "A systematic evaluation framework must fulfil three requirements.",
+     "summary": "Single large statement framed in corner brackets.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 12,
+     "role": "question",
+     "headline": "Requirement 1: methods claiming to separate AU and EU must be evaluated with explicit references and metrics.",
+     "summary": "Pitfall of failure-detection scores mixing both uncertainty types, using test-time augmentation as the example, then the requirement box over a dimmed slide.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 19,
+     "role": "question",
+     "headline": "Requirement 2: uncertainty methods must be evaluated with regard to all components, such as aggregation.",
+     "summary": "Active-learning pitfall built up with a quoted study; summing pixel uncertainty favours large objects, then the requirement box over a dimmed slide.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 23,
+     "role": "question",
+     "headline": "Requirement 3: uncertainty methods must be evaluated on all relevant downstream tasks.",
+     "summary": "Same layout shows that a method not filtering label ambiguity selects ambiguous samples, then the requirement box over a dimmed slide.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 26,
+     "role": "overview",
+     "headline": "ValUES combines explicit uncertainty references, all method components and multiple downstream tasks.",
+     "summary": "Framework diagram, with a bottom line saying it yields insights for practitioners.",
+     "devices": [
+      "paper_figure_paste",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 30,
+     "role": "results",
+     "headline": "Separating uncertainty types works on simulated but not necessarily real data, the best method depends on the task, and performance varies with dataset properties.",
+     "summary": "Questions/Study/Insights grid filled column by column.",
+     "devices": [
+      "progressive_build",
+      "parallel_columns",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 31,
+     "role": "closing",
+     "headline": "The benchmark is on GitHub.",
+     "summary": "Logo with repository link.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2024-oral-19728",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Opens with deep RL's low sample efficiency on complex, long-horizon tasks like Minecraft.",
+   "takeaway": "Pre-training a goal-conditioned low-level policy, a discrete goal space and a goal prior from task-agnostic data makes downstream RL sample-efficient.",
+   "topics": [
+    "reinforcement learning",
+    "pre-training",
+    "skill learning",
+    "goal-conditioned policies",
+    "minecraft"
+   ],
+   "n_slides": 19,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents pre-training goal-based models for sample-efficient RL.",
+     "summary": "Title slide with author photos and logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "gap",
+     "headline": "Deep RL is sample-inefficient on complex, long-horizon tasks.",
+     "summary": "One bullet with a Minecraft long-horizon task and RL agent illustration.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Large task-agnostic datasets can be used to pre-train skills, rewards or representations as priors for RL.",
+     "summary": "Gameplay datasets, then pre-training to downstream RL, then a map of pre-training families with skills boxed.",
+     "devices": [
+      "field_map"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Skill pre-training suffers from a VAE accuracy-KL trade-off and a continuous high-level action space.",
+     "summary": "Diagram of skill pre-training and downstream RL with the two issues numbered in red.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "Goal-conditioned behaviour cloning with hindsight relabeling learns diverse skills without a loss trade-off.",
+     "summary": "Frame sequence with the final state as goal and the policy diagram, addressing issue (1).",
+     "devices": [
+      "checklist_callback",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "Clustering dataset states into discrete goals gives the high-level policy a discrete action space.",
+     "summary": "Dataset, t-SNE plus K-means goal clusters and a high-level policy picking discrete goals, addressing issue (2).",
+     "devices": [
+      "checklist_callback"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 10,
+     "role": "ablation",
+     "headline": "Moderate numbers of goal clusters work while no clustering fails.",
+     "summary": "Success curves for different cluster counts with an ellipse moving from the best curves to the failing ones.",
+     "devices": [
+      "moving_highlight",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "method",
+     "headline": "A goal prior model pre-trained on the dataset regularizes the high-level policy with a KL reward.",
+     "summary": "Diagram of the goal prior and high-level policy with the regularized RL objective.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 13,
+     "role": "ablation",
+     "headline": "A moderate KL weight on the goal prior gives the best learning.",
+     "summary": "Success curves for different KL weights with a moving ellipse.",
+     "devices": [
+      "moving_highlight",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "overview",
+     "headline": "Goal prior, high-level policy, discrete goal space and goal-conditioned policy form the full method.",
+     "summary": "Summary diagram with the objective.",
+     "devices": []
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "setup",
+     "headline": "Minecraft has a huge action space, 30 fps control and 2K-step tasks, with a 39M-frame human dataset.",
+     "summary": "Bullets and six task screenshots.",
+     "devices": []
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "results",
+     "headline": "PTGM learns Minecraft tasks more sample-efficiently than baselines.",
+     "summary": "Six learning-curve panels with legend entries circled.",
+     "devices": [
+      "small_multiples",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 19,
+     "role": "analysis",
+     "headline": "A single discrete goal leads to varied behaviours conditioned on the state.",
+     "summary": "Question why a clustered goal space suffices, then one goal applied in different scenarios with success tables, and a policy diagram with the state circled.",
+     "devices": [
+      "question_slide",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "recap",
+     "headline": "PTGM overcomes two weaknesses of skill pre-training and improves sample efficiency in Minecraft.",
+     "summary": "Conclusion bullets with bold phrases.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "closing",
+     "headline": "Thank you, project site and poster session.",
+     "summary": "Thank-you text with link.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2024-oral-19732",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Opens with teaser videos of a robot stacking objects and playing shuffleboard, tasks that need unknown physics parameters.",
+   "takeaway": "Exploring the real world with a Fisher-information policy, identifying the physics parameters and retraining in an accurate simulation enables zero-shot sim-to-real on dynamic tasks.",
+   "topics": [
+    "robot manipulation",
+    "sim-to-real",
+    "system identification",
+    "active exploration"
+   ],
+   "n_slides": 20,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents ASID, active exploration for system identification.",
+     "summary": "Title slide with logo and authors.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "hook",
+     "headline": "Dynamic tasks like stacking and shuffleboard need unknown physics such as centre of mass and friction, and ASID solves them zero-shot.",
+     "summary": "Two task videos side by side with the method logo, including a full video clip page.",
+     "devices": [
+      "video_grid"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "example",
+     "headline": "Balancing a rod on a tower requires identifying the rod's unknown centre of mass.",
+     "summary": "Robot scene with labelled tower and rod, then a close-up marking the unknown centre of mass.",
+     "devices": [
+      "annotated_image",
+      "running_example",
+      "zoom_inset"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 10,
+     "role": "context",
+     "headline": "Sim-to-real with domain randomization trains one policy over many centre-of-mass configurations.",
+     "summary": "Simulation inset beside the real scene, a randomized simulation, a grid of randomized simulations and a video clip.",
+     "devices": [
+      "running_example",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "gap",
+     "headline": "The domain-randomized policy fails catastrophically in the real world by averaging over configurations.",
+     "summary": "Video of the failure, then a crossed-out real robot beside the simulation.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "insight",
+     "headline": "Transferring dynamic tasks inevitably requires real-world exploration before solving the task.",
+     "summary": "Video clip of ASID exploring and then succeeding while the key insight is stated.",
+     "devices": []
+    },
+    {
+     "page_start": 14,
+     "page_end": 15,
+     "role": "overview",
+     "headline": "ASID separates exploration from the task: learn to explore in sim, collect data in real, identify the system, then solve the task in an accurate sim.",
+     "summary": "Four numbered stage boxes added to a two-row loop diagram.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "demo",
+     "headline": "The exploration policy pushes the rod and the identified simulation yields a successful task policy.",
+     "summary": "Long video clip while the speaker describes the Fisher-information exploration objective and the pipeline running.",
+     "devices": []
+    },
+    {
+     "page_start": 17,
+     "page_end": 18,
+     "role": "results",
+     "headline": "ASID succeeds on 5/6 rod configurations while domain randomization succeeds on 0/6.",
+     "summary": "Video clip, then a grid of real trials with crosses and checks per method.",
+     "devices": [
+      "side_by_side",
+      "failure_gallery",
+      "video_grid"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 20,
+     "role": "results",
+     "headline": "On shuffleboard both methods reach the yellow zone.",
+     "summary": "Grids of trials for domain randomization and ASID, then a video clip.",
+     "devices": [
+      "side_by_side",
+      "video_grid"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 22,
+     "role": "results",
+     "headline": "Only ASID reaches the farther blue zone on shuffleboard.",
+     "summary": "Same grid layout for the blue zone, then a video clip.",
+     "devices": [
+      "side_by_side",
+      "video_grid",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "recap",
+     "headline": "ASID decouples exploration and task solving with a Fisher-information exploration objective.",
+     "summary": "Video clip while the speaker summarises the method.",
+     "devices": []
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "closing",
+     "headline": "Poster session and website.",
+     "summary": "Title, team photos, link and QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  }
+ ]
+}

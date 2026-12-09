@@ -1,0 +1,1047 @@
+{
+ "decks": [
+  {
+   "talk_id": "iclr2026-oral-10008532",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Asks whether graph learning can reach the task-from-context generality of LLM in-context learning, with a criteria table of prior graph models.",
+   "takeaway": "Gradient fingerprints let a frozen graph model align unseen domains without text and do true in-context prediction.",
+   "topics": [
+    "graph neural networks",
+    "in-context learning",
+    "graph foundation models",
+    "domain alignment"
+   ],
+   "n_slides": 11,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents Modality-Free Graph In-Context Alignment (MF-GIA).",
+     "summary": "Title page with authors and affiliation.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "gap",
+     "headline": "No existing graph model is simultaneously tuning-free, domain-aligning and modality-free as LLM in-context learning is.",
+     "summary": "Contrasts frozen LLMs prompted by context with domain-specific GNNs and tabulates prior graph methods against three criteria with ticks and crosses, MF-GIA last.",
+     "devices": [
+      "question_slide",
+      "field_map",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Current graph alignment needs raw text as a bridge, which is unavailable for pre-encoded or private graphs.",
+     "summary": "Three domains (social, bio-medical, financial) with pre-encoded features; a click inserts brick 'alignment walls' between them.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "overview",
+     "headline": "MF-GIA consists of modality-free alignment, episodic pretraining and in-context prediction.",
+     "summary": "Three-column framework figure with trainable/frozen icons and a one-line description per stage.",
+     "devices": [
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "method",
+     "headline": "A one-step gradient on a dataset serves as a fingerprint that is embedded into a domain embedding.",
+     "summary": "Loss-landscape illustration of the gradient fingerprint, with the domain embedding equation added on the second click.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "method",
+     "headline": "The domain embedding modulates features via FiLM and shifts shared label prototypes to align domains.",
+     "summary": "Feature alignment callout over a unified graph-space figure, then a label-alignment callout with distribution plots is added.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "method",
+     "headline": "Dual prompt-aware attention trained on m-way k-shot episodes learns to read the prompt rather than memorise datasets.",
+     "summary": "Flow of query node through feature and label attention, then an episode diagram with support and query sets is added.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 16,
+     "role": "overview",
+     "headline": "At test time one gradient step yields a fingerprint that triggers alignment and prediction with fully frozen parameters.",
+     "summary": "Inference pipeline built stage by stage (prompt, fingerprint, FiLM generators, DPAA prediction), ending with ticked criteria tuning-free, cross-domain and modality-free.",
+     "devices": [
+      "progressive_build",
+      "checklist_callback"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 18,
+     "role": "results",
+     "headline": "MF-GIA beats fine-tuned and in-context baselines on few-shot node tasks while text-based models cannot run.",
+     "summary": "Compact accuracy table with MF-GIA row highlighted; a callout explains the dashed entries for text-attributed baselines.",
+     "devices": [
+      "minimal_table",
+      "table_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "results",
+     "headline": "Pretrained only on node tasks, MF-GIA reaches 91.38% on edge classification versus 71.45% for Prodigy.",
+     "summary": "Node-to-edge transfer via line-graph conversion and a three-row accuracy table with a bottom takeaway.",
+     "devices": [
+      "minimal_table",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "recap",
+     "headline": "MF-GIA is modality-free, cross-domain aligned, truly in-context and state of the art.",
+     "summary": "Summary with four coloured headed blocks beneath the unified-space figure.",
+     "devices": [
+      "recurring_motif",
+      "keyword_color"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10008564",
+   "contribution": "theory",
+   "contribution_secondary": "method",
+   "archetype": "diagnosis_then_fix",
+   "hook": "States the alignment problem formally: find a policy more aligned with preference pairs than the base LLM.",
+   "takeaway": "DPO is a projection onto its implicit reward manifold, so for parametric LLMs it is a misspecified estimator, and AuxDPO adds degrees of freedom to move it toward the RLHF solution.",
+   "topics": [
+    "preference alignment",
+    "dpo",
+    "rlhf",
+    "information geometry",
+    "language models"
+   ],
+   "n_slides": 13,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Why DPO is a misspecified estimator and how to fix it.",
+     "summary": "Title page with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "RLHF aligns an LLM by fitting a Bradley-Terry reward and then optimising an entropy-regularised policy.",
+     "summary": "Bulleted problem statement, then a two-stage RLHF block diagram with the MLE and policy-optimisation equations.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 6,
+     "role": "context",
+     "headline": "DPO collapses RLHF's two stages into one reparameterised maximum-likelihood problem with an implicit reward.",
+     "summary": "The RLHF diagram is reused: the policy step is crossed out, a yellow box shows the reparameterised MLE, then the DPO objective is shown with implicit reward terms bracketed.",
+     "devices": [
+      "diagram_morph",
+      "equation_annotation",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "insight",
+     "headline": "In the tabular case DPO is a reverse-KL projection of the true reward onto reparameterised rewards, i.e. onto itself.",
+     "summary": "Schematic of the space of reward functions with reparameterised rewards as points.",
+     "devices": [
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "gap",
+     "headline": "For parametric LLMs the reparameterised rewards form a manifold, so DPO is a misspecified MLE with no guarantees.",
+     "summary": "Bullets on worse-than-initial policies, preference reversal and data sensitivity beside a curve-and-projection schematic.",
+     "devices": [
+      "recurring_motif",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "Locally, RLHF is a natural-gradient step on the tangent space and reward functions form equivalence classes under DPO's output.",
+     "summary": "The manifold schematic is extended with the local linearisation, RLHF solution and equivalence-class lines.",
+     "devices": [
+      "recurring_motif",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "AuxDPO adds auxiliary variables along the equivalence-class direction to move the DPO solution toward RLHF.",
+     "summary": "Same schematic with a highlighted arrow and yellow note for the auxiliary degrees of freedom.",
+     "devices": [
+      "recurring_motif",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "results",
+     "headline": "AuxDPO improves accuracy over the base policy in-domain and cross-domain where other methods lose accuracy.",
+     "summary": "Two compact tables for Qwen-0.6B on RewardBench-v2 comparing DPO, AuxDPO, IPO and DPOP.",
+     "devices": [
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "recap",
+     "headline": "DPO's equivalence to RLHF breaks for parametric LLMs; AuxDPO is a remedy via information geometry.",
+     "summary": "Numbered text summary.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "non_content",
+     "headline": "Blank page.",
+     "summary": "Empty slide.",
+     "devices": []
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "closing",
+     "headline": "Thank you.",
+     "summary": "Thanks page with the manifold schematic and a zoomed inset of AuxDPO's added direction.",
+     "devices": [
+      "zoom_inset",
+      "recurring_motif"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10008566",
+   "contribution": "method",
+   "contribution_secondary": "theory",
+   "archetype": "problem_gap_fix",
+   "hook": "Introduces decision making with a portfolio-optimisation example where predict-then-optimize risks large losses.",
+   "takeaway": "Directly constraining robustness instead of uncertainty-set coverage yields less conservative risk certificates with guaranteed robustness.",
+   "topics": [
+    "robust decision making",
+    "conformal prediction",
+    "contextual optimization",
+    "uncertainty quantification"
+   ],
+   "n_slides": 17,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Conformal Robustness Control is a new strategy for robust decision making.",
+     "summary": "Title page with authors and university logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Predict-then-optimize chooses a decision by minimising the loss at a point prediction of the unknown label.",
+     "summary": "Loss-function bullets with a portfolio example, then a pipeline of input, ML model and optimiser.",
+     "devices": [
+      "running_example",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Robust decision making minimises an expected risk certificate subject to a probabilistic robustness constraint.",
+     "summary": "Portfolio loss distribution under predict-then-optimize shows substantial losses; the formal robust problem is then added in a box.",
+     "devices": [
+      "running_example",
+      "boxed_formula",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 8,
+     "role": "context",
+     "headline": "Contextual robust optimization builds a conformal uncertainty set with coverage, which implies robustness.",
+     "summary": "Pipeline of ML model, uncertainty set and minimax optimisation, with the coverage-implies-robustness inequality and bullets on set shapes added.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 10,
+     "role": "example",
+     "headline": "On the portfolio example the CRO decision avoids the large losses of predict-then-optimize.",
+     "summary": "Ellipsoidal set construction and the resulting decision, then overlaid loss distributions for the two approaches.",
+     "devices": [
+      "running_example",
+      "progressive_build",
+      "before_after"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "gap",
+     "headline": "Coverage is sufficient but not necessary for robustness, so CRO yields overly conservative decisions.",
+     "summary": "Boxed inequality, then side-by-side plots of CRO and CRC sets with robustness, coverage, risk certificate and loss values.",
+     "devices": [
+      "side_by_side",
+      "keyword_color",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 14,
+     "role": "method",
+     "headline": "CRC learns the uncertainty set that minimises the risk certificate under a direct robustness constraint.",
+     "summary": "Recalls the minimax decision and certificate, then a box defines the CRC optimisation problem.",
+     "devices": [
+      "boxed_formula",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 16,
+     "role": "method",
+     "headline": "The uncertainty set is parameterised as box or ellipsoidal sets, giving a parameterised CRC problem.",
+     "summary": "Greyed set definitions followed by a boxed parameterised CRC problem.",
+     "devices": [
+      "boxed_formula",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 18,
+     "role": "method",
+     "headline": "Expectations are replaced by empirical averages over i.i.d. data to estimate the optimal set.",
+     "summary": "Dataset statement, then a boxed empirical parameterised CRC problem.",
+     "devices": [
+      "boxed_formula",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 22,
+     "role": "method",
+     "headline": "A smoothed Lagrangian dual is solved by alternating gradient descent.",
+     "summary": "Lagrangian definition, smoothed dual box, then bullets on differentiability and a smooth surrogate for the indicator.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "overview",
+     "headline": "The CRC workflow loops gradient descent on the set and ascent on the multiplier until convergence.",
+     "summary": "Flow diagram from dataset through uncertainty set, decisions and Lagrangian, with robustness and optimality guarantees below.",
+     "devices": []
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "theory",
+     "headline": "CRC satisfies the robustness constraint up to a vanishing gap with high probability.",
+     "summary": "Theorem 1 box with the robustness-gap rate and a note on covering-number dependence.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "theory",
+     "headline": "The CRC risk certificate is near-optimal at a rate governed by parameter-space complexity.",
+     "summary": "Theorem 2 box on risk-certificate optimality.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "results",
+     "headline": "On US stock data CRC attains a much lower risk certificate while meeting the robustness level.",
+     "summary": "Dataset and decision-framework bullets above a table of risk certificate, decision loss and robustness for several methods.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 28,
+     "role": "results",
+     "headline": "On battery storage CRC also lowers the risk certificate across nominal levels.",
+     "summary": "Problem formulation slide, then grouped bar charts of risk certificate, decision loss and robustness versus alpha.",
+     "devices": [
+      "paper_figure_paste",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "recap",
+     "headline": "CRC directly minimises the risk certificate under explicit robustness constraints and improves decision efficiency.",
+     "summary": "Summary box with future directions.",
+     "devices": [
+      "text_slide"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10008574",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Opens with the question of what we represent when we produce language, separating high-level intent from low-level syntax.",
+   "takeaway": "Adding a temporal-smoothness prior to sparse autoencoders recovers high-level semantic features of LLMs without supervision.",
+   "topics": [
+    "interpretability",
+    "sparse autoencoders",
+    "language models",
+    "steering"
+   ],
+   "n_slides": 13,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 2,
+     "role": "title",
+     "headline": "The talk presents Temporal Sparse Autoencoders.",
+     "summary": "Title page followed by a collaborators page with photos.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 6,
+     "role": "hook",
+     "headline": "Language production involves both high-level features (intent, topic) and low-level ones (syntax), and LLMs likely represent both.",
+     "summary": "Italic question slide, then icon diagrams of a speaker and then a network pointing to coloured high-level and low-level boxes.",
+     "devices": [
+      "question_slide",
+      "progressive_build",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 10,
+     "role": "context",
+     "headline": "Explainability serves knowledge discovery, steering and monitoring, which depend mostly on high-level features.",
+     "summary": "The high/low boxes return beside a model-with-magnifier icon while three goal badges appear one per click.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "gap",
+     "headline": "SAE training shuffles tokens and reconstructs them independently, ignoring contextual information.",
+     "summary": "SAE schematic with loss and shuffled token grid, then an orange callout states the critique.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 19,
+     "role": "motivating_evidence",
+     "headline": "Current SAE features are local and syntactic, because existing methods fail to capture high-level concepts.",
+     "summary": "Top activations on spliced Latin, MMLU and religious text are noisy and syntactic; a Neuronpedia example and a question about LLMs are added, ending in a callout.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 22,
+     "role": "method",
+     "headline": "T-SAEs assume high-level features are smooth over time and enforce it with a split dictionary and contrastive loss, without semantic supervision.",
+     "summary": "Assumption line with coloured keywords, then a diagram of high/low partitions and the temporal contrastive matrix, then a callout.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "analysis",
+     "headline": "T-SAE features are smooth and track the semantic shifts between spliced texts.",
+     "summary": "The earlier activation plot returns with the baseline above and the temporal SAE below, with high-level feature explanations.",
+     "devices": [
+      "bookend",
+      "before_after"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 25,
+     "role": "analysis",
+     "headline": "T-SAE high-level features organise by semantics while low-level features keep syntax.",
+     "summary": "Grid of embeddings under semantic, contextual and syntactic labelings for ours high, ours low and baseline, then a highlight box and callout.",
+     "devices": [
+      "small_multiples",
+      "moving_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "results",
+     "headline": "Probes on T-SAE features recover more semantic and context information while remaining competitive on syntax.",
+     "summary": "Three bar charts of probe accuracy across sparsity for several SAEs.",
+     "devices": [
+      "small_multiples",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 28,
+     "role": "extension",
+     "headline": "Steering with temporal features gives better coherence-success trade-offs and avoids token repetition.",
+     "summary": "Scatter of coherence versus intervention success with bullets on repetition failure and steering applied over sequences.",
+     "devices": [
+      "progressive_build",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "closing",
+     "headline": "Come chat; paper link.",
+     "summary": "Thank-you page with the activation plot and a paper QR code.",
+     "devices": [
+      "qr_link",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "backup",
+     "headline": "The steering slide is revisited during Q&A.",
+     "summary": "Steering slide shown again while answering questions.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10008631",
+   "contribution": "system",
+   "contribution_secondary": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Shows a drifting-car demo and notes the hidden tuning behind such demos, then contrasts with learning in randomised simulation.",
+   "takeaway": "MPC can be made GPU-native and differentiable, so structured MPC policies can be learned with data-efficient robustness.",
+   "topics": [
+    "model predictive control",
+    "differentiable optimization",
+    "robot learning",
+    "autonomous driving",
+    "gpu acceleration"
+   ],
+   "n_slides": 12,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Differentiable Model Predictive Control on the GPU.",
+     "summary": "Title with a photo of the car drifting near a water puddle.",
+     "devices": [
+      "teaser_on_title"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "hook",
+     "headline": "Robust real-world control is hard; randomised simulation gives learned policies robustness.",
+     "summary": "Video of tandem drifting cars and simulated legged robots while the speaker motivates the problem.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 6,
+     "role": "context",
+     "headline": "State-of-the-art limit handling uses MPC for its data efficiency, reliability and physical priors.",
+     "summary": "Optimal control problem and track video, then MPC benefits, a Venn diagram of model-based and learning-based strengths, and the question of using differentiable MPC as a policy class.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "contributions",
+     "headline": "DiffMPC is a tool for differentiable MPC, accelerated on GPU, demonstrated drifting a Supra via RL.",
+     "summary": "The question and Venn diagram stay on the left while contribution bullets build on the right.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "gap",
+     "headline": "Learning with optimisation-based policies is slow because optimisation is sequential and CPU-bound.",
+     "summary": "Diagram of state and parameters feeding either MPC or a neural net, with red and green keywords.",
+     "devices": [
+      "assertion_title",
+      "keyword_color",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "method",
+     "headline": "Every step of the MPC forward and backward pass has parallel components that map onto the GPU.",
+     "summary": "Numbered forward-pass steps with parallel parts highlighted next to a block diagram, then the backward pass reusing the same linear solve is added.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "results",
+     "headline": "DiffMPC is 4-20x faster forward and 6-19x faster backward than alternatives.",
+     "summary": "Bar chart of forward/backward time with dashed reference lines and speedup labels.",
+     "devices": [
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 15,
+     "role": "demo",
+     "headline": "A policy trained with DiffMPC in simulation keeps drifting through puddles where hand-tuned MPC spins out.",
+     "summary": "Video clips and a side-by-side before-RL/after-RL video of the real car.",
+     "devices": [
+      "video_grid",
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "results",
+     "headline": "The policy trained on a simulated figure-eight generalises zero-shot to real figure-eight and donut trajectories.",
+     "summary": "Three trajectory plots comparing baseline and learned policies in sim and real.",
+     "devices": [
+      "small_multiples",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "recap",
+     "headline": "MPC can be GPU-native and differentiable; limitations are inequality constraints and dependence on convergence.",
+     "summary": "Limitations and takeaway bullets with a code/paper link.",
+     "devices": [
+      "text_slide",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR end frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10008639",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Walks through a goal-conditioned robot task that requires a hook tool and six stitched manipulation segments.",
+   "takeaway": "Guiding compositional diffusion with population search, iterative resampling and inversion-based pruning yields coherent long-horizon plans without retraining.",
+   "topics": [
+    "diffusion models",
+    "compositional generation",
+    "long-horizon planning",
+    "robot manipulation",
+    "inference-time search"
+   ],
+   "n_slides": 45,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Compositional Diffusion with Guided Search.",
+     "summary": "Title page with authors, date and lab logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Goal-conditioned planning must find an action sequence from a start state to a goal state.",
+     "summary": "Start and goal photos of a robot workspace, then a video of the robot executing the task.",
+     "devices": [
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Long-horizon plans are hard because they are hybrid multi-step and need inter-step constraint satisfaction.",
+     "summary": "Six-segment storyboard of the hook task, with circled difficulty labels added one per click.",
+     "devices": [
+      "progressive_build",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 9,
+     "role": "context",
+     "headline": "Long-horizon robot plans, panoramas and long videos are all sequences of samples from one atomic distribution.",
+     "summary": "Video clips of other domains around a chain diagram of a long-horizon plan as stitched samples.",
+     "devices": [
+      "video_grid"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 12,
+     "role": "context",
+     "headline": "Compositional generative planning learns atomic skill distributions and composes them at inference without training.",
+     "summary": "Bullets beside blob diagrams of atomic distributions forming a task-level distribution, then a video.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 19,
+     "role": "context",
+     "headline": "Naive compositional sampling approximates the joint as a product of short-horizon distributions and sums their scores.",
+     "summary": "Atomic samples, a question-mark bridge between states, then the factorisation and score-composition equations built line by line.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 25,
+     "role": "gap",
+     "headline": "With multimodal transitions the number of plan modes grows exponentially with horizon while few are feasible.",
+     "summary": "Toy distributions with two modes per transition, extended to seven states and a tangle of feasible and infeasible paths.",
+     "devices": [
+      "toy_example",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "gap",
+     "headline": "Simple composition averages modes and passes through low-likelihood infeasible states.",
+     "summary": "The toy path tangle with an arrow to a low-likelihood point on a 3D density surface.",
+     "devices": [
+      "toy_example",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 29,
+     "role": "question",
+     "headline": "The goal is to search for a feasible mode sequence while avoiding local traps of partially feasible plans.",
+     "summary": "Question with a peaked likelihood surface, then requirement bullets added.",
+     "devices": [
+      "question_slide",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 32,
+     "role": "overview",
+     "headline": "CDGS searches candidate plans at every denoising step, prunes inconsistent ones and selects the best.",
+     "summary": "Atomic distribution blobs, then a three-panel diagram of search, prune with ticks and crosses, and select.",
+     "devices": [
+      "progressive_build",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 36,
+     "role": "question",
+     "headline": "Guided search needs better candidate proposals and a metric to prune mode-averaged candidates.",
+     "summary": "Question title, the guided transition equation, then two requirements colour-matched to boxed terms.",
+     "devices": [
+      "question_slide",
+      "equation_annotation",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 43,
+     "role": "method",
+     "headline": "Iterative resampling re-noises and denoises at each step so neighbouring segments exchange information.",
+     "summary": "Toy density maps show two segments sampled apart, composed off-manifold, then converging after resampling, with a takeaway caption.",
+     "devices": [
+      "toy_example",
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 44,
+     "page_end": 44,
+     "role": "ablation",
+     "headline": "Iterative resampling yields better long-horizon candidates than naive composition.",
+     "summary": "Toy path tangles for naive composition and with resampling.",
+     "devices": [
+      "side_by_side",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 45,
+     "page_end": 49,
+     "role": "insight",
+     "headline": "Mode-averaged plans contain atomic segments in low-likelihood regions, so identifying those segments is enough.",
+     "summary": "The equation returns with the pruning term boxed, then the path tangle with arrows to high- and low-likelihood points and an insight caption.",
+     "devices": [
+      "checklist_callback",
+      "annotated_image",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 50,
+     "page_end": 53,
+     "role": "method",
+     "headline": "DDIM inversion paths of low-likelihood samples are less smooth than those of high-likelihood samples.",
+     "summary": "Noising distributions across steps with green high-likelihood and red low-likelihood sample paths built up.",
+     "devices": [
+      "progressive_build",
+      "semantic_color",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 54,
+     "page_end": 56,
+     "role": "method",
+     "headline": "The pruning score sums inversion-path smoothness over segments, measuring distance to the principal mode.",
+     "summary": "Smoothness formula, then the plan-level objective, then a schematic showing the metric as distance on the density surface.",
+     "devices": [
+      "boxed_formula",
+      "progressive_build",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 57,
+     "page_end": 57,
+     "role": "ablation",
+     "headline": "Resampling plus pruning removes mode-averaged paths that remain with naive composition or resampling alone.",
+     "summary": "Three toy path tangles in a row.",
+     "devices": [
+      "small_multiples",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 58,
+     "page_end": 60,
+     "role": "overview",
+     "headline": "In practice a batch of candidates is resampled, scored, filtered by best-of-n and repopulated at each step.",
+     "summary": "Batch pipeline diagram panned across three pages.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 61,
+     "page_end": 63,
+     "role": "setup",
+     "headline": "CDGS is evaluated on task-and-motion planning, learning from play, panoramas and long videos.",
+     "summary": "Plug-and-play title followed by videos of the domains and the TAMP tool task.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 64,
+     "page_end": 64,
+     "role": "results",
+     "headline": "CDGS matches privileged baselines on TAMP without extra information.",
+     "summary": "Bar chart of success rates with privileged baselines and compositional methods grouped.",
+     "devices": [
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 65,
+     "page_end": 67,
+     "role": "results",
+     "headline": "Success rises with more candidate plans and message-passing steps at inference, solving harder tasks.",
+     "summary": "Heatmap of success versus candidates and resampling steps, with bullets added.",
+     "devices": [
+      "progressive_build",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 68,
+     "page_end": 69,
+     "role": "setup",
+     "headline": "CDGS samples goal-directed plans from a learned play-data transition distribution.",
+     "summary": "Diagram of the play environment feeding CDGS, then a video.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 70,
+     "page_end": 70,
+     "role": "ablation",
+     "headline": "Adding resampling and pruning improves success over naive composition on play tasks.",
+     "summary": "Grouped bar chart per task for naive composition, +resampling and +pruning.",
+     "devices": []
+    },
+    {
+     "page_start": 71,
+     "page_end": 72,
+     "role": "qualitative",
+     "headline": "CDGS improves subject consistency in long image and video generation.",
+     "summary": "Two generated images with and without pruning, then a video.",
+     "devices": [
+      "side_by_side",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 73,
+     "page_end": 73,
+     "role": "recap",
+     "headline": "CDGS combines atomic foundation models with compositional planning and scales it via inference-time search.",
+     "summary": "Animated 'Foundation Models' slide while the speaker concludes.",
+     "devices": []
+    },
+    {
+     "page_start": 74,
+     "page_end": 74,
+     "role": "extension",
+     "headline": "A notebook is released to apply CDGS to new domains.",
+     "summary": "Screenshot of the notebook with a QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 75,
+     "page_end": 76,
+     "role": "closing",
+     "headline": "Thank you.",
+     "summary": "Short video, then a thank-you page with QR code and team photos.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 77,
+     "page_end": 77,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICLR end frame with question-and-answer speech.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

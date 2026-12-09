@@ -1,0 +1,1024 @@
+{
+ "decks": [
+  {
+   "talk_id": "neurips2023-oral-73817",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "A vision of a visual assistant: humans see, reason about the world and interact through language (doctors, teachers, social media).",
+   "takeaway": "Visual instruction-following data can be generated with a text-only GPT fed symbolic image context, and a simple CLIP-projector-LLM model tuned on it (LLaVA) gains strong multimodal chat abilities.",
+   "topics": [
+    "multimodal models",
+    "instruction tuning",
+    "vision-language",
+    "large language models",
+    "data generation"
+   ],
+   "n_slides": 32,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents Visual Instruction Tuning (LLaVA).",
+     "summary": "Title slide with authors and affiliations; speaker introduces himself.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "hook",
+     "headline": "A visual assistant that reasons about the visual world and responds in language would be valuable.",
+     "summary": "Built-up slide of images of doctors reading CT scans, teachers and social media posts illustrating seeing and interacting through language.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Prior image-to-text generative models lack the ability to follow complex instructions.",
+     "summary": "Pasted architecture figures of GIT, BLIP-2 and Flamingo, then a bullet that they lack instruction-following capabilities.",
+     "devices": [
+      "paper_figure_paste",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 9,
+     "role": "gap",
+     "headline": "GPT-4V shows strong visual reasoning but is closed-source, so the community cannot study or improve it.",
+     "summary": "The extreme ironing example from the GPT-4 report, then 'but closed-source' and the benefits an open-source model would bring.",
+     "devices": [
+      "progressive_build",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "question",
+     "headline": "How can we create multimodal models that follow human intent?",
+     "summary": "A full-slide question setting up the rest of the talk.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 14,
+     "role": "context",
+     "headline": "Instruction tuning in LLMs relies on instruction data, which self-instruct obtains cheaply from a strong LLM teacher.",
+     "summary": "Instruction/answer examples, the cost of human vs machine-generated data, and a table of open LLMs (Alpaca, Vicuna, etc.) with their instruction data sources.",
+     "devices": [
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 16,
+     "role": "context",
+     "headline": "An instruction-following multimodal model needs a visual encoder, a cross-modal connector and a language decoder tuned on multimodal instructions.",
+     "summary": "Question-titled slide building up the basic architecture on the taxi example and noting the need for tuning data.",
+     "devices": [
+      "question_slide",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "gap",
+     "headline": "All existing instruction-data teachers are text-only, so there is no powerful multimodal teacher to self-instruct from.",
+     "summary": "The LLM instruction-tuning table returns with the data-source row boxed in red and a red caption.",
+     "devices": [
+      "table_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 20,
+     "role": "insight",
+     "headline": "A text-only GPT can generate visual instruction data if the image is given to it as textual context (captions and boxes).",
+     "summary": "An example COCO image is converted step by step into caption context and bounding-box context.",
+     "devices": [
+      "progressive_build",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 26,
+     "role": "method",
+     "headline": "The text-only data engine prompts GPT with in-context examples and image context to generate instruction-answer pairs, yielding image-instruction-answer triplets.",
+     "summary": "A diagram of the data engine built click by click: in-context examples with human-written instructions, then inference with GPT-generated instructions, then the assembled triplet.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 29,
+     "role": "method",
+     "headline": "LLaVA-Instruct-158K contains three response types: conversation, detailed description and complex reasoning.",
+     "summary": "One annotated image with its data statistics, then each response type is added as text with an example.",
+     "devices": [
+      "progressive_build",
+      "running_example",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "method",
+     "headline": "LLaVA connects a CLIP vision encoder to a Vicuna language model with a single linear projection.",
+     "summary": "Architecture diagram with component list; speaker notes a linear layer suffices because visual features already carry semantics.",
+     "devices": []
+    },
+    {
+     "page_start": 31,
+     "page_end": 33,
+     "role": "method",
+     "headline": "LLaVA is trained in two stages: projector-only feature alignment, then end-to-end visual instruction tuning.",
+     "summary": "The same architecture diagram redrawn with frozen/trainable icons for stage 1 and stage 2, plus a note on LoRA/QLoRA alternatives for limited compute.",
+     "devices": [
+      "diagram_morph",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 34,
+     "role": "signpost",
+     "headline": "The next section shows emerging properties of LLaVA.",
+     "summary": "Section divider 'Emerging Properties of LLaVA'.",
+     "devices": []
+    },
+    {
+     "page_start": 35,
+     "page_end": 35,
+     "role": "setup",
+     "headline": "LLaVA's training data is English-only COCO/CC3M with no human names or explicit OCR data.",
+     "summary": "Bullet list of training-data properties used to frame which abilities are emergent.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 37,
+     "role": "qualitative",
+     "headline": "LLaVA reasons about unusual images like GPT-4V and handles out-of-distribution art.",
+     "summary": "The extreme ironing comparison with GPT-4, BLIP-2 and OpenFlamingo, and the parodied Mona Lisa example, with key phrases boxed.",
+     "devices": [
+      "annotated_image",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 39,
+     "role": "qualitative",
+     "headline": "LLaVA shows emergent OCR and multilingual abilities despite English-only, OCR-free training data.",
+     "summary": "Chat examples reading 'NeurIPS 2023' from a poster and describing the French Quarter in Chinese, key spans boxed.",
+     "devices": [
+      "annotated_image",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 40,
+     "page_end": 40,
+     "role": "signpost",
+     "headline": "The next section is about evaluating large multimodal models.",
+     "summary": "Section divider 'Evaluating large multimodal models'.",
+     "devices": []
+    },
+    {
+     "page_start": 41,
+     "page_end": 42,
+     "role": "method",
+     "headline": "Multimodal chat is evaluated by giving a text-only GPT the image context, the instruction and two model outputs and asking for scores with explanations.",
+     "summary": "Diagram of the inputs and an example GPT judgement.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 43,
+     "page_end": 43,
+     "role": "method",
+     "headline": "LLaVA-Bench (In-the-Wild) is a challenging benchmark requiring knowledge beyond training data, multilingual understanding and fine details.",
+     "summary": "Bullet list of benchmark properties beside pasted example images with detailed annotations.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 44,
+     "page_end": 44,
+     "role": "signpost",
+     "headline": "The next section covers community efforts on large multimodal models.",
+     "summary": "Section divider 'Community efforts on LMMs'.",
+     "devices": []
+    },
+    {
+     "page_start": 45,
+     "page_end": 45,
+     "role": "results",
+     "headline": "Many follow-up models and benchmarks built on LLaVA within months of its release.",
+     "summary": "A timeline from March to June 2023 of community LMM works with LLaVA marked.",
+     "devices": [
+      "field_map"
+     ]
+    },
+    {
+     "page_start": 46,
+     "page_end": 46,
+     "role": "extension",
+     "headline": "The LLaVA team extended it to medicine, RLHF, tool use and visual prompting.",
+     "summary": "Timeline and thumbnails of LLaVA-Med, LLaVA-RLHF, LLaVA-Plus, ViP-LLaVA, with citation and GitHub-star counts.",
+     "devices": []
+    },
+    {
+     "page_start": 47,
+     "page_end": 47,
+     "role": "extension",
+     "headline": "LLaVA-1.5 reaches strong performance on 12 benchmarks with under 1% of the data other approaches use.",
+     "summary": "Radar chart and training-sample bar chart for LLaVA-1.5 with a workshop poster pointer.",
+     "devices": [
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 48,
+     "page_end": 48,
+     "role": "recap",
+     "headline": "LLaVA reasons about the visual world in language with a simple, efficient, fully open design.",
+     "summary": "Conclusion bullet list on capabilities, one-day training and compatibility with LLM optimizations.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 49,
+     "page_end": 49,
+     "role": "closing",
+     "headline": "Thanks with poster location and links to demo, code, data and model.",
+     "summary": "Thank-you slide with poster number and QR code; speaker mentions the planned live demo.",
+     "devices": [
+      "qr_link",
+      "big_number"
+     ]
+    },
+    {
+     "page_start": 50,
+     "page_end": 50,
+     "role": "demo",
+     "headline": "LLaVA runs live on a laptop, describing a photo of a crowded NeurIPS talk and drafting a tweet.",
+     "summary": "Live demo video clip of a chat session with LLaVA.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 51,
+     "page_end": 51,
+     "role": "closing",
+     "headline": "Everything is open source; visit the poster.",
+     "summary": "Return to the thank-you slide with QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 52,
+     "page_end": 52,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "NeurIPS bumper frame; speech is audience Q&A.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2023-oral-73818",
+   "contribution": "theory",
+   "archetype": "question_driven",
+   "hook": "A key-message slide stating the surprising claim that softmax PG and NPG can converge globally despite non-zero approximation error.",
+   "takeaway": "Global convergence of softmax PG and NPG with log-linear policies is characterized by ordering-based conditions on the features and rewards, not by approximation error.",
+   "topics": [
+    "reinforcement learning",
+    "policy gradient",
+    "convergence theory",
+    "function approximation"
+   ],
+   "n_slides": 27,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents ordering-based conditions for global convergence of policy gradient methods.",
+     "summary": "Title slide with authors, affiliations and photos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "hook",
+     "headline": "Standard softmax PG and NPG can achieve global convergence with non-zero approximation errors.",
+     "summary": "A 'Key Message' slide whose text is recoloured in two clicks to stress the algorithms and then the claim.",
+     "devices": [
+      "keyword_color",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 6,
+     "role": "context",
+     "headline": "Policy optimization with log-linear (softmax + low-dimensional feature) policies is used in practice but non-concave and not realizable.",
+     "summary": "Build of the problem statement, the log-linear parameterization, then the two reasons it is hard to analyze in red.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "context",
+     "headline": "Softmax PG and NPG are the two algorithms analyzed.",
+     "summary": "Algorithm boxes for softmax PG and NPG, then their update derivations.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 10,
+     "role": "gap",
+     "headline": "Existing results either deny global convergence for softmax PG with features or only bound NPG up to an additive approximation error.",
+     "summary": "Lists of prior results for softmax PG and NPG with the limitations in red.",
+     "devices": [
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 16,
+     "role": "motivating_evidence",
+     "headline": "On a small example with non-zero approximation error, both softmax PG and NPG still converge to the optimal action.",
+     "summary": "Example 1 is defined, its approximation error computed, and a 3D landscape with PG and NPG trajectories shown converging; Finding 1 is stated and a question is raised about whether approximation error is useful.",
+     "devices": [
+      "toy_example",
+      "running_example",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 21,
+     "role": "motivating_evidence",
+     "headline": "Non-zero approximation error does not characterize global convergence: problems with similar error behave differently.",
+     "summary": "Examples 2 and 3 with similar approximation errors are added and their landscapes compared, leading to Finding 2.",
+     "devices": [
+      "toy_example",
+      "small_multiples",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 23,
+     "role": "motivating_evidence",
+     "headline": "Even with zero approximation error, softmax PG can fail to converge globally from a bad initialization.",
+     "summary": "A realizable example with a bad initialization proposition, then Finding 3.",
+     "devices": [
+      "toy_example",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 25,
+     "role": "recap",
+     "headline": "Since approximation error neither ensures nor precludes convergence, what conditions do characterize global convergence?",
+     "summary": "The three findings are listed together, then the guiding question is added at the bottom.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 30,
+     "role": "theory",
+     "headline": "Softmax PG converges globally if the features preserve the ordering of rewards and a second ordering condition holds (sufficient, not necessary).",
+     "summary": "The condition is stated, illustrated on Examples 1 and 2 with landscape plots and constructed vectors, and a proof idea explains that it removes finite stationary points and bad plateaus.",
+     "devices": [
+      "running_example",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 32,
+     "role": "theory",
+     "headline": "For NPG, convergence to the optimal action holds exactly when the least-squares projection of the reward preserves the optimal action, with a linear rate.",
+     "summary": "Sufficient-and-necessary condition for NPG with rate, then an intuition using Example 1.",
+     "devices": [
+      "keyword_color",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 35,
+     "role": "limitations",
+     "headline": "The softmax PG condition is not necessary, as an example violating it still converges.",
+     "summary": "Example 5 violates the condition yet the landscape shows convergence; a speculation for a weaker condition is added.",
+     "devices": [
+      "toy_example",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 36,
+     "role": "recap",
+     "headline": "NPG's condition is weaker than zero approximation error and for softmax PG approximation error is irrelevant.",
+     "summary": "Summary slide of the two ordering-based conditions.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 37,
+     "role": "outlook",
+     "headline": "Open directions include general MDPs, stochastic updates, representation learning, transformers and RLHF.",
+     "summary": "List of future directions.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 38,
+     "role": "non_content",
+     "headline": "References.",
+     "summary": "Bibliography page.",
+     "devices": []
+    },
+    {
+     "page_start": 39,
+     "page_end": 39,
+     "role": "closing",
+     "headline": "Thanks and questions.",
+     "summary": "End slide.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2023-oral-73820",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "A video of how current video models encode frames for instantaneous action recognition, contrasted with a long egocentric video in a persistent space.",
+   "takeaway": "Environment-aware features learned by predicting local surroundings in simulated agent videos transfer to real egocentric video and improve room prediction and natural-language queries.",
+   "topics": [
+    "egocentric video",
+    "video understanding",
+    "representation learning",
+    "simulation",
+    "sim-to-real"
+   ],
+   "n_slides": 23,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents EgoEnv, human-centric environment representations from egocentric video.",
+     "summary": "Title slide with authors, photos and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Current video models encode fixed-size chunks of frames for instantaneous video understanding.",
+     "summary": "Video clip and slide showing a clip fed through a video encoder for action classification.",
+     "devices": []
+    },
+    {
+     "page_start": 4,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Short clips give only a partial view; activity happens in a persistent space tied to the camera-wearer's state.",
+     "summary": "Video then a cartoon of the surrounding kitchen around a clip, labelled camera-wearer state.",
+     "devices": [
+      "metaphor_figure",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 9,
+     "role": "gap",
+     "headline": "Existing long-video methods encode clips in isolation and aggregate them over time, missing the shared environment.",
+     "summary": "Build of the clip-encoder plus LSTM/Transformer pipeline, then the environment cartoon and a 'Need' box.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 14,
+     "role": "insight",
+     "headline": "Learn representations predictive of the camera-wearer's local surroundings and combine them with standard clip features.",
+     "summary": "Built example of a video trajectory with objects around the camera labelled by direction, then an environment encoder as a second stream beside the video model.",
+     "devices": [
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 16,
+     "role": "gap",
+     "headline": "Egocentric video lacks the object-layout supervision the local-state task needs.",
+     "summary": "Video clip and slide showing that only RGB and approximate SLAM pose are available.",
+     "devices": []
+    },
+    {
+     "page_start": 17,
+     "page_end": 19,
+     "role": "insight",
+     "headline": "Learn the representation from simulated agent videos with full environment state, then transfer it to real-world video.",
+     "summary": "Video of simulation, then two panels: learn from simulated video, transfer to real-world video.",
+     "devices": [
+      "parallel_columns",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 25,
+     "role": "method",
+     "headline": "Training videos come from agents exploring 900 photo-realistic Habitat scenes with full object and pose metadata.",
+     "summary": "Video clips and slides of the simulator, an egocentric view beside a top-down map, and per-direction object labels for a query frame.",
+     "devices": [
+      "annotated_image",
+      "video_grid"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 33,
+     "role": "method",
+     "headline": "A transformer encoder builds an environment memory from the walkthrough, a decoder queried by a frame predicts objects and distances, and the encoder then supplies features for real video.",
+     "summary": "Framework overview with stage 2 highlighted, the encoder-decoder diagram built click by click up to fusion with clip features, then the framework with stage 3 highlighted.",
+     "devices": [
+      "spotlight_dim",
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 41,
+     "role": "setup",
+     "headline": "Evaluation uses HouseTours and Ego4D on room prediction and episodic-memory natural-language queries.",
+     "summary": "Video clips and slides introducing the two datasets and two tasks, with callouts on head motion and unseen staircases.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 42,
+     "page_end": 47,
+     "role": "results",
+     "headline": "EgoEnv features outperform scene, self-supervised and temporal-aggregation baselines on room prediction, especially on hard instances.",
+     "summary": "Accuracy versus instance difficulty curves built up baseline by baseline, with arrows and a bottom callout.",
+     "devices": [
+      "progressive_build",
+      "chart_annotation",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 48,
+     "page_end": 49,
+     "role": "analysis",
+     "headline": "The environment encoder attends to spatially distant but relevant trajectory observations, not just temporally nearby ones.",
+     "summary": "Top-down maps with the most-attended views and weights, then a callout.",
+     "devices": [
+      "annotated_image",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 50,
+     "page_end": 52,
+     "role": "results",
+     "headline": "EgoEnv features give state-of-the-art NLQ results on real videos despite the sim-to-real gap.",
+     "summary": "Bar charts on HouseTours and Ego4D, adding EgoEnv to top challenge methods, with a Rank #3 callout.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 53,
+     "page_end": 54,
+     "role": "analysis",
+     "headline": "Gains are larger on Ego4D scenarios resembling the simulated training scenes, pointing to the sim-to-real gap.",
+     "summary": "Viewpoint/object/scene factors, then a table of NLQ results on indoor and navigation subsets.",
+     "devices": [
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 55,
+     "page_end": 55,
+     "role": "outlook",
+     "headline": "Datasets, simulators and 3D-context efforts are converging toward treating the camera-wearer and environment as first-class.",
+     "summary": "Video clip surveying related datasets and simulators such as CIRCLE, Habitat 3.0, EPIC Fields and Ego-Exo4D.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 56,
+     "page_end": 56,
+     "role": "closing",
+     "headline": "Thanks with poster location and paper and project links.",
+     "summary": "Closing slide with title, poster number and two QR codes.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 57,
+     "page_end": 57,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "NeurIPS bumper frame; speech is audience Q&A.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2023-oral-73824",
+   "contribution": "method",
+   "contribution_secondary": "theory",
+   "archetype": "paper_order",
+   "archetype_secondary": "problem_gap_fix",
+   "hook": "Defines the setting: a learner observes an expert in an MDP and must infer reward, policy and dynamics.",
+   "takeaway": "Offline IRL can be posed as a bi-level maximum-likelihood problem over a learned world model, solved by a surrogate objective and a two-timescale algorithm with guarantees and strong benchmark results.",
+   "topics": [
+    "inverse reinforcement learning",
+    "offline reinforcement learning",
+    "world models",
+    "bi-level optimization",
+    "llm alignment"
+   ],
+   "n_slides": 20,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents a maximum-likelihood framework for offline inverse RL with generative world models.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Inverse RL infers a reward and optimal policy from expert demonstrations, classically with online access to the environment.",
+     "summary": "Overview of the setting and question, RL vs IRL, and the online IRL pipeline diagram.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Without environment access a world model must be learned, raising error propagation, distribution mismatch and efficiency challenges.",
+     "summary": "Model-based offline IRL slide with challenges in red and a pipeline diagram.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "context",
+     "headline": "Offline IRL matters for autonomous driving and LLM alignment, where online interaction is unsafe or unavailable.",
+     "summary": "Two application slides with a driving image and a pasted RLHF figure.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "contributions",
+     "headline": "The paper offers a new formulation integrating world-model estimation with offline reward learning, linked to bi-level optimization, with algorithms and analysis.",
+     "summary": "Literature review and numbered contribution list.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "Offline ML-IRL first fits a world model, then solves a bi-level problem maximizing demonstration likelihood over a conservative policy in the model.",
+     "summary": "Two-step formulation with the bi-level objective and penalty term.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "gap",
+     "headline": "The likelihood entangles the true and estimated dynamics, making its gradient intractable.",
+     "summary": "Key challenge slide on dynamics model mismatch.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "method",
+     "headline": "A surrogate objective disentangles the true and estimated dynamics, giving an easy gradient and a bound on the gap to the true likelihood.",
+     "summary": "Surrogate objective with underbraced terms, its gradient and an error bound.",
+     "devices": [
+      "equation_annotation",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "theory",
+     "headline": "With enough transition samples on the expert-visited space, the surrogate is epsilon-close to the true likelihood with high probability.",
+     "summary": "Informal proposition with a sample-complexity bound in a box.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "method",
+     "headline": "The algorithm alternates one soft policy-improvement step and one stochastic reward-gradient step.",
+     "summary": "Two-part algorithm description with update equations.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "theory",
+     "headline": "The algorithm converges at rate O(K^-1/2) up to approximation error.",
+     "summary": "Convergence theorem in a box, motivated by two-timescale stochastic approximation.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "theory",
+     "headline": "With a linear reward the algorithm finds a global optimum, and an epsilon-optimal reward with enough data.",
+     "summary": "Optimality guarantee bullets for the linear reward case.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "results",
+     "headline": "Offline ML-IRL achieves the best performance among offline imitation and IRL methods on MuJoCo.",
+     "summary": "Pasted results table against BC, ValueDICE and CLARE.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "results",
+     "headline": "Better transition-data coverage yields better reward learning.",
+     "summary": "Learning curves on three MuJoCo tasks with different transition datasets.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "extension",
+     "headline": "The approach extends to preference data, and adding demonstrations improves LLM alignment over RLHF.",
+     "summary": "Score curves on IMDb and Helpful-and-Harmless comparing IRL-HF, RLHF and IRL.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "closing",
+     "headline": "Thank you.",
+     "summary": "Thank-you slide with a QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "NeurIPS bumper frame; speech is chair question and Q&A.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2023-oral-73826",
+   "contribution": "theory",
+   "archetype": "theory_first",
+   "hook": "Combinatorial problems like Max-Cut and TSP are fundamental yet NP-hard, so practitioners rely on heuristics.",
+   "takeaway": "For many combinatorial problems there exist compressed solution-sampler families whose policy-gradient landscape, with entropy regularization and a fast/slow mixture, lets gradient descent reach near-optimal samplers in polynomial time.",
+   "topics": [
+    "neural combinatorial optimization",
+    "policy gradient",
+    "optimization landscape",
+    "learning theory"
+   ],
+   "n_slides": 15,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents the landscape of policy-gradient methods for combinatorial solution samplers.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Combinatorial problems are NP-hard and rely on hand-designed heuristics, which neural combinatorial optimization tries to automate.",
+     "summary": "Max-Cut and TSP illustrations with a build adding NP-hardness and heuristics, then pasted paper titles from neural CO.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 8,
+     "role": "context",
+     "headline": "A solution sampler is trained by policy gradient on a cost oracle, which empirically gives near-optimal TSP samplers.",
+     "summary": "Solution-sampler diagram, then the policy-gradient framework built up and a pasted result table with circled columns.",
+     "devices": [
+      "progressive_build",
+      "paper_table_paste",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 12,
+     "role": "question",
+     "headline": "Is there a family of solution samplers whose landscape is benign (GD converges in poly time) and compressed (poly many parameters)?",
+     "summary": "The question and its two requirements built up with colour-coded keywords and a disclaimer, ending with 'Answer: YES for many important CO problems'.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "context",
+     "headline": "The framework assumes feature mappings with a bilinear cost oracle and covariance preservation.",
+     "summary": "Model requirements slide listing the assumptions with formulas.",
+     "devices": []
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "theory",
+     "headline": "There exists a solution-sampler family with poly(n, log 1/eps) parameters on which GD reaches an eps-suboptimal sampler in poly time.",
+     "summary": "The assumptions are dimmed and a boxed theorem is overlaid.",
+     "devices": [
+      "spotlight_dim",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "theory",
+     "headline": "Max/Min-Cut, Max-k CSPs, maximum weight matching and TSP satisfy the assumptions.",
+     "summary": "List of applications with check marks next to the two assumptions.",
+     "devices": []
+    },
+    {
+     "page_start": 16,
+     "page_end": 18,
+     "role": "method",
+     "headline": "The sampler is an exponential family with a learned bilinear weight W, derived from sampling uniformly over optimal solutions.",
+     "summary": "Derivation built in steps from the uniform distribution over optima to the exponential-family sampler with W highlighted.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 20,
+     "role": "gap",
+     "headline": "The vanilla policy-gradient loss is minimized at infinity and has vanishing gradients, so GD can get stuck.",
+     "summary": "The two issues are listed, then a landscape plot with marked flat regions and the optimum.",
+     "devices": [
+      "annotated_image",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 23,
+     "role": "gap",
+     "headline": "Entropy regularization makes the loss quasar-convex, but vanishing gradients can still make convergence exponentially slow.",
+     "summary": "Entropy-regularized loss and a quasar-convex landscape with gradient arrows, then the slide is dimmed and a callout states it is still not enough for poly-time convergence.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 26,
+     "role": "method",
+     "headline": "A fast/slow mixture sampler keeps covariance and therefore non-vanishing gradients near the origin, giving quasar convexity with fast GD convergence.",
+     "summary": "Covariance preservation implies gradient lower bound, then the mixture definition with a highlighted rescaling and ticks for both properties beside a landscape plot.",
+     "devices": [
+      "keyword_color",
+      "checklist_callback"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "recap",
+     "headline": "The work gives a theoretical framework for NCO with benign compressed landscapes and applications to Max-Cut, Max-k-CSP and TSP.",
+     "summary": "Summary bullets with a 'Thank You!'.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "NeurIPS bumper frame; speech is Q&A.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

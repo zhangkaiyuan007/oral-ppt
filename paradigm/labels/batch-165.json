@@ -1,0 +1,922 @@
+{
+ "decks": [
+  {
+   "talk_id": "icml2023-oral-25555",
+   "contribution": "method",
+   "archetype": "question_driven",
+   "hook": "A one-sentence claim plus a bar chart showing BEATs above prior models on AudioSet mAP.",
+   "takeaway": "Audio pre-training with discrete label prediction from iteratively refined acoustic tokenizers beats reconstruction-based audio SSL with less data and parameters.",
+   "topics": [
+    "audio representation learning",
+    "self-supervised learning",
+    "acoustic tokenizer",
+    "audio classification"
+   ],
+   "n_slides": 17,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "BEATs is audio pre-training with acoustic tokenizers.",
+     "summary": "Title page with authors, presenter and links to the paper and code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "hook",
+     "headline": "Discrete label prediction pre-training outperforms prior state of the art on AudioSet with less data and fewer parameters.",
+     "summary": "One-sentence summary of the approach above a bar chart comparing AudioSet mAP of PSLA, AST, HTS-AT, PaSST and BEATs.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Discrete label prediction is the dominant SSL objective for language, speech and vision and encourages high-level semantics.",
+     "summary": "Bullets built up over BERT/GPT, HuBERT/WavLM and BEiT figures explaining why discrete label prediction beats reconstruction loss.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "question",
+     "headline": "Since audio SSL still uses reconstruction loss, the talk asks whether discrete labels help audio and how to design the tokenizer.",
+     "summary": "Audio-MAE is shown as the reconstruction-based SOTA, then two numbered questions appear with a tokenizer/SSL-model loop diagram.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 10,
+     "role": "insight",
+     "headline": "Discrete label prediction suits audio because humans abstract sound semantics, it is more efficient, and it unifies pre-training across modalities.",
+     "summary": "Question-titled slide built up with three reasons, illustrated by a 'sounds of frogs' cartoon and a cross-modal foundation-model sketch.",
+     "devices": [
+      "question_slide",
+      "progressive_build",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 15,
+     "role": "gap",
+     "headline": "Audio is continuous, varied and variable in duration, so text, speech or visual tokenizers cannot be reused directly.",
+     "summary": "Question-titled slides list audio properties over a waveform and then test text, speech and visual tokenizers in turn as candidates.",
+     "devices": [
+      "question_slide",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 20,
+     "role": "overview",
+     "headline": "BEATs alternates between generating discrete labels with a tokenizer, training the SSL model on them, and distilling the model back into the tokenizer.",
+     "summary": "The tokenizer/SSL-model loop diagram is built up step by step with the inactive parts faded, ending with the random-projection cold start.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "method",
+     "headline": "Training proceeds from a random-projection tokenizer through successive BEATs and tokenizer iterations, optionally using fine-tuned teachers.",
+     "summary": "Flow chart of iterations 1 to 3+, showing which model trains which tokenizer.",
+     "devices": []
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "results",
+     "headline": "BEATs single models reach state of the art on audio and speech classification benchmarks without external data.",
+     "summary": "Full results table with BEATs rows boxed and external-data models greyed, next to the iteration chart.",
+     "devices": [
+      "table_highlight",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 24,
+     "role": "results",
+     "headline": "BEATs ensembles beat prior ensembles and top public leaderboards on AudioSet and ESC-50.",
+     "summary": "Small ensemble table followed by leaderboard plots with BEATs marked by red boxes.",
+     "devices": [
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "analysis",
+     "headline": "Discrete-label targets produce more semantically clustered representations than reconstruction targets.",
+     "summary": "t-SNE plots comparing reconstruction, BEATs iter1 and BEATs iter3 representations.",
+     "devices": [
+      "paper_figure_paste",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 27,
+     "role": "results",
+     "headline": "BEATs was adopted by all top-5 DCASE 2023 sound event detection systems and the winning audio captioning system.",
+     "summary": "DCASE leaderboard with BEATs-based systems boxed, then a captioning system diagram built on the BEATs encoder.",
+     "devices": [
+      "table_highlight",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "recap",
+     "headline": "BEATs opens audio pre-training to discrete label prediction with effective acoustic tokenizers and SOTA results.",
+     "summary": "Conclusion bullets listing the framework, tokenizers, results and released code link.",
+     "devices": [
+      "text_slide",
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2023-oral-25557",
+   "contribution": "method",
+   "contribution_secondary": "theory",
+   "archetype": "theory_first",
+   "hook": "A hospital holding private data and an ML party without access, asking how to release a privacy-preserving representation.",
+   "takeaway": "Locality sensitive quantization turns efficient non-private KDE techniques into differentially private KDE that scales linearly with dimension.",
+   "topics": [
+    "differential privacy",
+    "kernel density estimation",
+    "locality sensitive hashing",
+    "random features"
+   ],
+   "n_slides": 14,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Fast private kernel density estimation via locality sensitive quantization.",
+     "summary": "Title page with authors and affiliation.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "context",
+     "headline": "A data curator wants to release a privacy-preserving representation of a private dataset to an analyst.",
+     "summary": "Cartoon of a hospital holding private data and an ML party without access, built up to the stated goal.",
+     "devices": [
+      "progressive_build",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 10,
+     "role": "context",
+     "headline": "KDE turns a discrete dataset into a continuous density by averaging Gaussians centred at the points.",
+     "summary": "Diabetic-patient histogram is converted into a KDE heat map, with 1D Gaussians and the KDE formula added step by step.",
+     "devices": [
+      "progressive_build",
+      "running_example",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 16,
+     "role": "context",
+     "headline": "KDE is standard, captures statistics and exploits the geometry of the data space.",
+     "summary": "Bullets plus 1D cartoons showing that ages 80 and 85 inform 82 and that 'heart' and 'cardiac' inform 'arrhythmia' in embedding space.",
+     "devices": [
+      "progressive_build",
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 20,
+     "role": "context",
+     "headline": "DP-KDE asks the curator to release an epsilon-DP function that approximates the KDE at every query point.",
+     "summary": "Curator and client boxes with requirements highlighted, ending with synthetic hospital-visit samples drawn from the private KDE.",
+     "devices": [
+      "progressive_build",
+      "running_example",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 28,
+     "role": "contributions",
+     "headline": "The mechanisms achieve runtime linear in dimension for high-dimensional data and near-linear error decay in low dimensions.",
+     "summary": "Results bullets built up for high- and low-dimensional cases, each contrasted with prior work in red text, with curator/client icons.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 34,
+     "role": "gap",
+     "headline": "Releasing an averaged noisy feature map would give DP-KDE, but the Gaussian feature map is infinite-dimensional and highly sensitive.",
+     "summary": "Kernel separability leads to an idealized curator/client mechanism whose correctness derivation is shown before a 'However' line states why it fails.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 37,
+     "role": "method",
+     "headline": "LSQ replaces the feature map with low-dimensional, low-sensitivity random feature functions in the same release mechanism.",
+     "summary": "The LSQ approximation formula is stated and the actual curator/client mechanism is built up.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 40,
+     "role": "method",
+     "headline": "Random Fourier features, the fast Gauss transform and LSH all instantiate LSQ and yield efficient DP-KDE.",
+     "summary": "List of three constructions from the non-private KDE literature mapped to resulting DP-KDE guarantees, with a fan-in diagram.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 41,
+     "page_end": 44,
+     "role": "results",
+     "headline": "On the low-dimensional diabetes data the low-dimensional LSQ mechanism has the best privacy-error and runtime-error trade-off.",
+     "summary": "After a 'three-way trade-off' transition, privacy-vs-error and runtime-vs-error plots compare both mechanisms with prior work.",
+     "devices": [
+      "progressive_build",
+      "running_example",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 45,
+     "page_end": 45,
+     "role": "results",
+     "headline": "On high-dimensional GloVe embeddings the high-dimensional mechanism gives good trade-offs where no prior method is feasible.",
+     "summary": "Privacy-vs-error and runtime-vs-error curves for the RFF-based mechanism on GloVe.",
+     "devices": [
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 46,
+     "page_end": 48,
+     "role": "recap",
+     "headline": "LSQ yields efficient DP for high-dimensional data; sampling in high dimensions and downstream use remain open.",
+     "summary": "Conclusion bullets built up with two open questions.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 49,
+     "page_end": 49,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICML bumper frame over which a Q&A exchange about asymmetric embeddings takes place.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2023-oral-25558",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "archetype_secondary": "example_driven",
+   "hook": "A New Scientist headline asking whether gut bacteria influence intelligence.",
+   "takeaway": "With fewer instruments than treatments, sequentially chosen instrument experiments can be combined to identify causal effects in the instrumented subspace and detect when individual components are identified.",
+   "topics": [
+    "causal inference",
+    "instrumental variables",
+    "experimental design",
+    "microbiome"
+   ],
+   "n_slides": 27,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Sequential underspecified instrument selection for cause-effect estimation.",
+     "summary": "Title page with authors, photos and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "hook",
+     "headline": "Popular science asks whether gut bacteria make us smarter.",
+     "summary": "Screenshot of a New Scientist article, then the headline highlighted.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 10,
+     "role": "gap",
+     "headline": "Individual bacteria cannot be intervened on, and there are millions of types.",
+     "summary": "Microbiome-to-outcome diagram with a cartoon person asking whether bacteria can be experimented on; thought bubbles answer no.",
+     "devices": [
+      "progressive_build",
+      "metaphor_figure",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "insight",
+     "headline": "We can still run some experiments, using antibiotics that act on the microbiome as instruments.",
+     "summary": "The cartoon returns with pills next to the microbiome and the bubble 'We can do some experiments!!!'.",
+     "devices": [
+      "metaphor_figure",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 18,
+     "role": "context",
+     "headline": "The setting is an instrumental-variable model with relevance, unconfounded-instrument and exclusion assumptions.",
+     "summary": "Graph of antibiotics, bacteria, body mechanisms and outcome built up with labelled assumption arrows, then reduced to the linear Z-X-Y equations.",
+     "devices": [
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 25,
+     "role": "context",
+     "headline": "Two-stage least squares recovers the true effect from confounded data using the instrument.",
+     "summary": "The Z-X-Y graph animates the two regression stages, then a toy scatter plot shows the confounded fit against the IV estimate and true effect.",
+     "devices": [
+      "progressive_build",
+      "toy_example",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 27,
+     "role": "gap",
+     "headline": "With fewer instruments than treatments the 2SLS matrix is not invertible.",
+     "summary": "The same plot returns with the inverse term boxed and a callout stating it is not invertible when d_z < d_x.",
+     "devices": [
+      "equation_annotation",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 33,
+     "role": "method",
+     "headline": "Replacing the inverse with the pseudoinverse estimates the projection of the effect onto the instrumented subspace.",
+     "summary": "The 2SLS formula is edited in colour to a pseudoinverse projection while 3D vector sketches show beta projected onto im(alpha).",
+     "devices": [
+      "equation_annotation",
+      "progressive_build",
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 46,
+     "role": "method",
+     "headline": "Adding experiments grows the projected norm until it matches the norm of beta, though that may require many experiments.",
+     "summary": "A plot of projected norm versus experiment number grows point by point beside the projection sketches, with target norm lines and a final worried cartoon.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 47,
+     "page_end": 51,
+     "role": "method",
+     "headline": "Estimators from several rounds are combined by using earlier experiments as constraints and minimising the norm of beta.",
+     "summary": "3D sketches add subspace planes and constraint equations, ending with the minimum-norm objective.",
+     "devices": [
+      "progressive_build",
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 52,
+     "page_end": 54,
+     "role": "method",
+     "headline": "Even before full identification, a component is identified when its basis vector lies in the instrumented subspace.",
+     "summary": "The cartoon asks what happens if money runs out; the slide answers with the per-component identification condition.",
+     "devices": [
+      "question_slide",
+      "recurring_motif",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 55,
+     "page_end": 60,
+     "role": "recap",
+     "headline": "The work delivers a single-round estimator, a combined estimator, a sequential selection algorithm with stopping criterion, and component identification.",
+     "summary": "Four numbered cards appear one by one, with the cartoon finally asking whether this is all linear.",
+     "devices": [
+      "progressive_build",
+      "parallel_columns",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 61,
+     "page_end": 61,
+     "role": "outlook",
+     "headline": "Extending to nonlinear relationships and to real-world instrument proposals are open questions.",
+     "summary": "Discussion slide listing questions on nonlinear instrumented subspaces, stopping criteria and similarity metrics.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 62,
+     "page_end": 62,
+     "role": "closing",
+     "headline": "Closing title page.",
+     "summary": "Repeat of the title page with author photos and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 63,
+     "page_end": 65,
+     "role": "backup",
+     "headline": "Sequential selection lowers MSE faster than random selection and the projected norm approaches the true norm over rounds.",
+     "summary": "Appendix divider followed by boxplots of MSE and norm over six rounds for SIS versus random selection.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2023-oral-25561",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "The standard central training setup, restated with the goal of training under differential privacy.",
+   "takeaway": "Optimizing multi-epoch matrix factorization mechanisms with (k,b)-participation correlates noise and beats DP-SGD by about 5 points without amplification assumptions.",
+   "topics": [
+    "differential privacy",
+    "private machine learning",
+    "matrix mechanism",
+    "dp-ftrl"
+   ],
+   "n_slides": 18,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Multi-epoch matrix factorization mechanisms for private machine learning.",
+     "summary": "Title page with authors, affiliations and a personal link.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "The goal is to train a high-utility model with SGD under a differential privacy guarantee, trading off utility, privacy and computation.",
+     "summary": "Diagram of server data feeding SGD and deployment, then a trusted learning algorithm behind a trust boundary.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "DP-SGD relies on privacy amplification whose assumptions are not valid in practice; this work instead reduces noise via B and C matrices.",
+     "summary": "DP-SGD pipeline diagram, then dimmed with the amplification step called out and finally crossed out with the replacement update formula.",
+     "devices": [
+      "spotlight_dim",
+      "problem_solution_pair"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "context",
+     "headline": "DP-FTRL adds noise to prefix sums of the gradient stream instead of independent noise per step.",
+     "summary": "Side-by-side training-round diagrams for DP-SGD and DP-FTRL with a matrix mechanism releasing DP prefix sums.",
+     "devices": [
+      "side_by_side",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 12,
+     "role": "context",
+     "headline": "Prefix sums are a workload matrix A that is factorized as BC, with C encoding and B decoding the noise.",
+     "summary": "Prefix-sum matrix-vector product, then Ax = BCx and Ax = B(Cx+z) with heat maps of the matrices and encoder/decoder labels.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 14,
+     "role": "method",
+     "headline": "Choose B and C to minimise the total noise subject to the encoder having bounded sensitivity.",
+     "summary": "Objective slide with two boxed goals then the formal optimization problem.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 16,
+     "role": "question",
+     "headline": "The sensitivity bound must be tight, efficient and practical, yet in general it is NP-hard to compute.",
+     "summary": "The objective slide dims all but the encoder, then a desiderata and challenges list.",
+     "devices": [
+      "spotlight_dim",
+      "checklist_callback",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 18,
+     "role": "method",
+     "headline": "Restricting to (k,b)-participation makes the sensitivity bound tight and efficiently computable.",
+     "summary": "Participation patterns and neighbouring streams are defined, then (k,b)-participation is proposed with practical, efficient and tight properties.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 20,
+     "role": "method",
+     "headline": "Solving the dual with fixed-point iteration yields factorizations that add less noise than all prior mechanisms.",
+     "summary": "The objective slide dims all but the decoder, then bullets on the Lagrangian dual and heat maps of A, B, C with a noise-versus-step plot.",
+     "devices": [
+      "spotlight_dim",
+      "checklist_callback"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "setup",
+     "headline": "CIFAR-10 runs train for 20 epochs with (20,100)-participation and data-independent factorized matrices.",
+     "summary": "Bullet list of empirical details including noise calibration.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 25,
+     "role": "results",
+     "headline": "The multi-epoch MF mechanism beats DP-SGD with amplification and prior MF and tree mechanisms by about 5 points down to epsilon around 2.",
+     "summary": "Privacy-accuracy curves are added one baseline at a time, with arrows marking crossover and gains.",
+     "devices": [
+      "progressive_build",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "results",
+     "headline": "Other mechanisms enabled by the framework fall along the same privacy-accuracy trade-off.",
+     "summary": "Same chart with additional mechanism curves, skipped quickly.",
+     "devices": []
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "recap",
+     "headline": "The new mechanisms give state-of-the-art privacy-utility trade-offs with realistic assumptions and stay compatible with DP-SGD tricks.",
+     "summary": "Conclusion bullets with contact link.",
+     "devices": [
+      "text_slide",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICML bumper frame during a Q&A exchange about memory cost.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2023-oral-25563",
+   "contribution": "method",
+   "archetype": "question_driven",
+   "archetype_secondary": "problem_gap_fix",
+   "hook": "Why design another vision transformer when ViTs are accurate, scalable and simple?",
+   "takeaway": "With MAE pre-training supplying spatial bias, a hierarchical ViT can drop all specialised modules and become both faster and more accurate.",
+   "topics": [
+    "vision transformer",
+    "hierarchical architecture",
+    "masked autoencoder",
+    "video recognition"
+   ],
+   "n_slides": 10,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Hiera is a hierarchical vision transformer without the bells and whistles.",
+     "summary": "Title page with authors, affiliation and code link.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "ViTs use parameters inefficiently, and hierarchical ViTs fix this with complex modules that have good FLOPs but run slower.",
+     "summary": "'Why?' slide built up from ViT costs to hierarchical models and a list of hierarchical-ViT modules marked slower.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 7,
+     "role": "question",
+     "headline": "The hypothesis is that spatial bias can be learned with MAE instead of built in, tested by stripping an existing hierarchical ViT.",
+     "summary": "Question-titled slide built up with the answer 'no', the hypothesis with an MAE diagram, and the test plan.",
+     "devices": [
+      "question_slide",
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 14,
+     "role": "method",
+     "headline": "Mask units larger than tokens and kernels that do not cross mask units make MAE work with multiscale models.",
+     "summary": "Problems of MAE with hierarchical models are listed with illustrations and paired with candidate solutions until Hiera's own fix.",
+     "devices": [
+      "progressive_build",
+      "problem_solution_pair"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 16,
+     "role": "analysis",
+     "headline": "Bells-and-whistles are unnecessary under MAE pre-training, but removing them hurts under supervised training.",
+     "summary": "Hiera architecture and a cumulative table of removed components with image and video accuracy and speed, then a plot of the opposite trend from scratch.",
+     "devices": [
+      "assertion_title",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "ablation",
+     "headline": "The multi-scale decoder matters, especially for video.",
+     "summary": "Hiera diagram with a small ablation table and a verdict line.",
+     "devices": [
+      "minimal_table",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "results",
+     "headline": "Hiera is up to 2.8x faster than concurrent work at similar or better accuracy.",
+     "summary": "Bar chart of image and video accuracy and inference speed against ConvNeXtV2 and ViT, labelled with gains.",
+     "devices": [
+      "assertion_title",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "results",
+     "headline": "Hiera also performs strongly in the small-model regime dominated by convolutions.",
+     "summary": "ImageNet table for small models with a takeaway statement.",
+     "devices": [
+      "paper_table_paste",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "recap",
+     "headline": "Hiera is simple, scalable and fast, setting state of the art on images and a new frontier on video.",
+     "summary": "Two accuracy-versus-speed plots for images and video with poster info and QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICML bumper frame during a Q&A question about scaling.",
+     "devices": []
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "backup",
+     "headline": "Gains hold across model scales.",
+     "summary": "The summary slide is shown again while answering the scaling question.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICML bumper frame at the end of Q&A.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2023-oral-25565",
+   "contribution": "method",
+   "contribution_secondary": "system",
+   "archetype": "demo_first",
+   "hook": "Two motivations: making large models accessible on consumer hardware and serving throughput-oriented batch LLM tasks.",
+   "takeaway": "Searching offloading and scheduling policies with a cost model and LP, plus 4-bit compression, lets a single GPU run 175B LLMs at up to 100x higher throughput.",
+   "topics": [
+    "llm inference",
+    "offloading",
+    "systems for ml",
+    "quantization"
+   ],
+   "n_slides": 12,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "FlexGen enables high-throughput generative LLM inference on a single GPU.",
+     "summary": "Title page with authors and institution logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "hook",
+     "headline": "LLMs should become accessible beyond data centres, and many batch tasks care about throughput rather than latency.",
+     "summary": "Two motivation slides: data centre to laptop/phone, and latency-sensitive to throughput-oriented tasks.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "question",
+     "headline": "The goal is to run a 175B-parameter LLM efficiently on a single 16 GB GPU.",
+     "summary": "Question title with a GPT-175B icon much larger than an NVIDIA T4.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 8,
+     "role": "results",
+     "headline": "FlexGen reaches orders of magnitude higher throughput than offloading baselines on OPT-30B and 175B.",
+     "summary": "Throughput table with arrows added row by row explaining baseline batch-size limits, FlexGen's batch of 256 and 4-bit avoiding disk swapping.",
+     "devices": [
+      "progressive_build",
+      "table_highlight",
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "gap",
+     "headline": "Existing offloading strategies ignore the KV cache and autoregressive decoding and are inefficient for generative inference.",
+     "summary": "GPU-DRAM-SSD memory hierarchy diagram with the limitations stated below.",
+     "devices": []
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "context",
+     "headline": "Offline inference is formulated as a graph traversal over batches, layers and tokens.",
+     "summary": "Grid of compute squares by batch and layer across prefill and decode tokens.",
+     "devices": []
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "overview",
+     "headline": "The solution builds a search space, a cost model, and solves for the policy with linear programming.",
+     "summary": "Three-step solution overview as bullets.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 13,
+     "role": "method",
+     "headline": "A zig-zag block schedule reuses weights across GPU batches, and tensor placement percentages complete the policy space.",
+     "summary": "Row-by-row versus zig-zag schedule diagrams, then tensor-placement variables added to the policy list.",
+     "devices": [
+      "progressive_build",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 16,
+     "role": "results",
+     "headline": "FlexGen extends the latency-throughput frontier with 69x higher throughput, and 112x with 4-bit compression.",
+     "summary": "Latency-throughput plot built up from baselines to FlexGen and FlexGen with compression, with points labelled by throughput and batch size.",
+     "devices": [
+      "progressive_build",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 20,
+     "role": "recap",
+     "headline": "FlexGen contributes efficient offloading policy search, 4-bit weight and KV-cache quantization, and a distributed extension.",
+     "summary": "Summary bullets built up, ending with poster location, thanks and paper link.",
+     "devices": [
+      "progressive_build",
+      "text_slide",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICML bumper frame during a Q&A about linear programming relaxation.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

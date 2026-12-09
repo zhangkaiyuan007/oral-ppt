@@ -1,0 +1,1068 @@
+{
+ "decks": [
+  {
+   "talk_id": "neurips2023-oral-73840",
+   "contribution": "method",
+   "contribution_secondary": "empirical_study",
+   "archetype": "paper_order",
+   "hook": "Opens with a two-item 'what you'll learn' slide promising lessons for both humans (cognitive model) and machines (better LLM inductive reasoning).",
+   "takeaway": "Bayesian inference over natural-language hypotheses, with LLM bottom-up proposals and a prior tuned on human judgments, yields a few-shot concept learner that is efficient, flexible and closely matches human generalisation.",
+   "topics": [
+    "few-shot learning",
+    "concept learning",
+    "bayesian inference",
+    "large language models",
+    "cognitive modeling"
+   ],
+   "n_slides": 23,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Human-like few-shot learning via Bayesian reasoning over natural language.",
+     "summary": "Title slide with author, affiliation and lab logo.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "contributions",
+     "headline": "The talk delivers a new model of human few-shot learning and a way to make LLMs better at few-shot inductive reasoning.",
+     "summary": "Two-item 'what you'll learn' list built up with a head icon (humans) and a robot icon (machines).",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 7,
+     "role": "question",
+     "headline": "The goal is to map data to hypotheses that generalise to unseen test data with human-like efficiency and flexibility, restricted to few examples and low-dimensional inputs.",
+     "summary": "A Data -> brain -> Hypothesis diagram is built up with the goal statement and an asterisked caveat about scope.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 13,
+     "role": "question",
+     "headline": "Human-like learning requires a human-like prior, an expressive hypothesis space and low compute, and the last two are in tension.",
+     "summary": "Under the same diagram, three requirements (efficient, flexible, efficient v2) are revealed one by one with arrows to what each demands, ending with the tension against flexibility.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif",
+      "problem_solution_pair"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 16,
+     "role": "example",
+     "headline": "Seeing 16, 8, 2, 64, people infer the concept 'powers of 2'.",
+     "summary": "The warm-up number-concept task from Tenenbaum 1999 is walked through on the Data -> Hypothesis diagram.",
+     "devices": [
+      "progressive_build",
+      "running_example",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 19,
+     "role": "method",
+     "headline": "The model approximates Bayes: a posterior over hypotheses from a prior and likelihood, with natural language as the hypothesis space.",
+     "summary": "Bayes rule is shown with Reverend Bayes; the diagram gains a posterior bar chart over hypotheses and labels for prior, likelihood and natural-language hypothesis space.",
+     "devices": [
+      "progressive_build",
+      "running_example",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 23,
+     "role": "insight",
+     "headline": "Tractable inference combines imprecise bottom-up LLM proposals with top-down probabilistic reweighting.",
+     "summary": "A two-arrow schematic is built: bottom-up arrow from data to candidate hypotheses, then top-down reasoning back, with the bottom-up labelled as an LLM.",
+     "devices": [
+      "progressive_build",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 29,
+     "role": "overview",
+     "headline": "The model is a Bayesian network where a latent natural-language string generates the data, with an LLM prior tunable to humans, an LLM proposal distribution, and a likelihood via Python translation.",
+     "summary": "A graphical model is grown slide by slide: learnable LLM prior (Occam's razor, tuned to human data), data-driven proposal distribution, and likelihood through Python code.",
+     "devices": [
+      "progressive_build",
+      "diagram_morph"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "signpost",
+     "headline": "Round 1 compares model and humans on number concepts.",
+     "summary": "Section-divider slide.",
+     "devices": []
+    },
+    {
+     "page_start": 31,
+     "page_end": 35,
+     "role": "results",
+     "headline": "On number concepts the model reproduces human generalisation, from rule-like to similarity-based, across training sets.",
+     "summary": "Human rating histograms for three training sets are built up, then model predictions are overlaid in orange.",
+     "devices": [
+      "progressive_build",
+      "small_multiples",
+      "chart_then_claim"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 36,
+     "role": "results",
+     "headline": "Model predictions align tightly with human ratings (R^2 = 0.95).",
+     "summary": "Scatter plot of human rating versus model prediction.",
+     "devices": []
+    },
+    {
+     "page_start": 37,
+     "page_end": 37,
+     "role": "ablation",
+     "headline": "Even a pretrained LLM prior fits humans well (R^2 = 0.86), while tuning the prior reaches 0.95.",
+     "summary": "Side-by-side scatter plots for pretrained and tuned priors.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 39,
+     "role": "setup",
+     "headline": "Round 2 uses 112 logical concepts, including propositional and first-order rules, with data from over 1000 participants.",
+     "summary": "Logical concept examples (bachelor, valedictorian) in formal notation, then the source dataset.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 40,
+     "page_end": 42,
+     "role": "setup",
+     "headline": "Participants see labelled shape sets trial by trial and predict which new shapes belong to the concept.",
+     "summary": "The experimental paradigm is walked through over three trials of coloured shapes.",
+     "devices": [
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 43,
+     "page_end": 45,
+     "role": "overview",
+     "headline": "The same model is reused: natural-language hypotheses translated to code, a learnable neural prior, and an LLM proposal distribution.",
+     "summary": "Three icons for the model's parts are added one at a time.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 46,
+     "page_end": 48,
+     "role": "results",
+     "headline": "The model tracks fine-grained human learning dynamics over trials and recovers a natural-language rule equivalent to the hidden first-order rule.",
+     "summary": "Human and model accuracy curves over responses, then the hidden logical rule and the model's hypothesised natural-language rule.",
+     "devices": [
+      "progressive_build",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 49,
+     "page_end": 50,
+     "role": "results",
+     "headline": "The model predicts specific human failures, failing at the same trial as people.",
+     "summary": "Accuracy curves for a concept where both humans and model drop on the last trial, with an arrow annotation.",
+     "devices": [
+      "assertion_title",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 51,
+     "page_end": 51,
+     "role": "limitations",
+     "headline": "The model explains 81% of the variation in human responses, leaving some behaviour unexplained.",
+     "summary": "Scatter plot of human versus model responses and a curve where the model diverges.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 52,
+     "page_end": 53,
+     "role": "results",
+     "headline": "The model is about as sample efficient as humans and much more accurate than GPT-4, within 3% of human accuracy.",
+     "summary": "Average accuracy versus training batches for humans and the model, then GPT-4 added.",
+     "devices": [
+      "progressive_build",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 54,
+     "page_end": 55,
+     "role": "ablation",
+     "headline": "Without bottom-up proposals the model fits human data much worse, especially at few samples.",
+     "summary": "Model-human R^2 versus number of samples, then the top-down-only variant added below.",
+     "devices": [
+      "progressive_build",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 56,
+     "page_end": 57,
+     "role": "results",
+     "headline": "On out-of-distribution concepts (majority/minority colour) humans and the model learn readily while a program-synthesis baseline does not.",
+     "summary": "Flexibility-test title then accuracy curves for humans, model and program synthesis.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 58,
+     "page_end": 61,
+     "role": "recap",
+     "headline": "Lessons: top-down plus bottom-up and language-like representations for cognition; alignment with human priors and Bayesian AI plus LLMs for machines.",
+     "summary": "Lessons list built up under head and robot icons, with a poster pointer bar.",
+     "devices": [
+      "progressive_build",
+      "bookend",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 62,
+     "page_end": 62,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "NeurIPS bumper over which the Q&A speech is attached.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2023-oral-73841",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "archetype_secondary": "problem_gap_fix",
+   "hook": "Opens with the scaling of foundation models in size and context length and the quadratic cost of attention and MLPs.",
+   "takeaway": "Monarch matrices give one sub-quadratic, hardware-efficient primitive that can replace both attention and MLPs while matching Transformer quality in BERT, ViT and GPT settings.",
+   "topics": [
+    "efficient architectures",
+    "structured matrices",
+    "sub-quadratic models",
+    "language modeling",
+    "transformers"
+   ],
+   "n_slides": 30,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Monarch Mixer: a simple sub-quadratic GEMM-based architecture.",
+     "summary": "Dark title slide with authors, affiliations and repo link.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Foundation models have scaled from 100M to 500B parameters and from 512 to 200K tokens of context.",
+     "summary": "Two charts of model size and context length growth are added one at a time.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Current models scale quadratically: attention in sequence length and MLPs in model dimension.",
+     "summary": "Transformer encoder diagram with complexity annotations and a red takeaway line.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 9,
+     "role": "question",
+     "headline": "Rather than paying for more FLOPs, is there a better way that scales sub-quadratically?",
+     "summary": "A cartoon general demanding more FLOPs, then quadratic versus sub-quadratic curves.",
+     "devices": [
+      "progressive_build",
+      "metaphor_figure",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "question",
+     "headline": "Can a single primitive scale sub-quadratically and replace both attention and MLPs?",
+     "summary": "Full-slide question on a dark background.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 13,
+     "role": "contributions",
+     "headline": "Monarch Mixer scales sub-quadratically in sequence length and model dimension and matches BERT and ViT quality with fewer FLOPs.",
+     "summary": "A butterfly illustration with a bullet list of the architecture's claims built up.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "signpost",
+     "headline": "The talk covers background, sub-quadratic architectures, Monarch Mixer results and future directions.",
+     "summary": "Four-tile agenda with the current section highlighted.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 16,
+     "role": "context",
+     "headline": "Monarch matrices are block-diagonal matrices interleaved with permutations that are sub-quadratic, hardware efficient and expressive.",
+     "summary": "Schematic of the P-block-P-block-P structure with labels.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "context",
+     "headline": "Setting the block sizes appropriately gives sub-quadratic compute such as O(N^{3/2}).",
+     "summary": "Block-diagonal factor shown next to an enlarged block matrix.",
+     "devices": [
+      "zoom_inset"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 19,
+     "role": "context",
+     "headline": "Dense blocks run on tensor cores, which compute matrix multiplies about 16x faster than general arithmetic.",
+     "summary": "Block-diagonal to dense blocks diagram, then a GPU TFLOPs chart with a red takeaway.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 21,
+     "role": "context",
+     "headline": "The permutations generalise the FFT and its O(N log N) divide-and-conquer algorithm.",
+     "summary": "The Monarch schematic is paired with a Fourier transform image and an FFT butterfly diagram.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 23,
+     "role": "context",
+     "headline": "Monarch matrices capture many structured linear transforms, including convolution.",
+     "summary": "Row of structured-matrix images, with convolution boxed as a note for later.",
+     "devices": [
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "question",
+     "headline": "Can attention and MLPs both be replaced to scale sub-quadratically?",
+     "summary": "Transformer encoder with attention and MLP crossed out next to the butterfly mascot.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "method",
+     "headline": "The MLP is made sub-quadratic by replacing dense layers with Monarch or block-diagonal matrices.",
+     "summary": "Dense MLP versus Monarch MLP diagram.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 30,
+     "role": "context",
+     "headline": "Gated convolutions built on long convolutions match Transformers and are computed with the FFT convolution theorem.",
+     "summary": "Gated convolution diagram from prior work, a small table versus Transformer, a note on long filters via FFT, and a video clip explaining the FFT convolution.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 34,
+     "role": "gap",
+     "headline": "Naively swapping the FFT for Monarch matrices gives perplexity 1.0 because the model becomes non-causal and cheats.",
+     "summary": "Drop-in replacement code, then a perplexity table with the 1.0 highlighted in red and a puzzled butterfly, then the explanation.",
+     "devices": [
+      "progressive_build",
+      "table_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 36,
+     "role": "context",
+     "headline": "A causal map requires each output h_i to depend only on inputs u_0..u_i.",
+     "summary": "Input and output vectors with arrows illustrating causal dependence.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 40,
+     "role": "gap",
+     "headline": "Masking future tokens keeps causality but makes the overall operation quadratic.",
+     "summary": "Masking is animated across steps, ending with a red 'critical drawback: quadratic compute' line.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 41,
+     "page_end": 43,
+     "role": "method",
+     "headline": "Making the transform itself causal via a polynomial view gives conditions on the block-diagonal matrices.",
+     "summary": "Make-this-causal diagram, then the polynomial interpretation of u and a reference to the theorem on block-diagonal conditions.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 44,
+     "page_end": 44,
+     "role": "overview",
+     "headline": "Monarch Mixer replaces attention with gated Monarch convolutions and MLPs with Monarch MLPs.",
+     "summary": "Two component diagrams side by side.",
+     "devices": []
+    },
+    {
+     "page_start": 45,
+     "page_end": 45,
+     "role": "setup",
+     "headline": "Evaluation covers three Transformer-dominated settings: BERT-style, ViT-style and GPT-style models.",
+     "summary": "Three illustrated panels labelled M2-BERT, M2-ViT and M2-GPT.",
+     "devices": [
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 46,
+     "page_end": 49,
+     "role": "results",
+     "headline": "M2-BERT matches BERT-base and BERT-large GLUE quality with 27% fewer parameters, up to 9.1x faster wall clock, and enables 8K-length retrieval models.",
+     "summary": "The M2-BERT panel is highlighted while the others dim, and result callouts are added one by one.",
+     "devices": [
+      "spotlight_dim",
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 50,
+     "page_end": 52,
+     "role": "results",
+     "headline": "M2-ViT matches ViT-b on ImageNet with 49% fewer parameters and beats ResNet-152 with 25% fewer.",
+     "summary": "The M2-ViT panel is highlighted with result callouts added.",
+     "devices": [
+      "spotlight_dim",
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 53,
+     "page_end": 54,
+     "role": "results",
+     "headline": "M2-GPT matches GPT-2 pretraining performance with no MLPs at all.",
+     "summary": "The M2-GPT panel is highlighted with result callouts added.",
+     "devices": [
+      "spotlight_dim",
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 55,
+     "page_end": 55,
+     "role": "signpost",
+     "headline": "Moving on to future directions.",
+     "summary": "Agenda tiles with future directions highlighted.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 56,
+     "page_end": 58,
+     "role": "outlook",
+     "headline": "Next steps are longer contexts, more architectures such as Flan-T5 and diffusion, and fundamentally efficient architectures.",
+     "summary": "Three illustrated panels highlighted in turn.",
+     "devices": [
+      "spotlight_dim",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 59,
+     "page_end": 59,
+     "role": "recap",
+     "headline": "Monarch Mixer is a sub-quadratic, hardware-efficient architecture that matches BERT and ViT quality with fewer FLOPs.",
+     "summary": "Summary repeating the contribution slide.",
+     "devices": [
+      "recurring_motif",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 60,
+     "page_end": 60,
+     "role": "closing",
+     "headline": "Thanks, poster number, team photos and links.",
+     "summary": "Dark closing slide with team photos, QR code and links.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 61,
+     "page_end": 61,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "NeurIPS bumper carrying the Q&A speech.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2023-oral-73842",
+   "contribution": "empirical_study",
+   "archetype": "empirical_study",
+   "hook": "Opens with models being trained on private data such as emails, text messages and medical images.",
+   "takeaway": "Distillation does not protect worst-case privacy: membership of a teacher example can be inferred from the student, and even from the student queries alone.",
+   "topics": [
+    "privacy",
+    "membership inference",
+    "knowledge distillation",
+    "security"
+   ],
+   "n_slides": 8,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Students parrot their teachers: membership inference on model distillation.",
+     "summary": "Title slide with authors and DeepMind/ETH logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Machine learning models are trained on sensitive data such as messages and medical images.",
+     "summary": "Smart-reply screenshot, then medical images added.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Models leak training data, most studied through membership inference attacks that tell whether a record was in the training set.",
+     "summary": "Bullet slide defining membership inference with a small attacker cartoon and references.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "context",
+     "headline": "Distillation transfers knowledge from teacher to student and is used in heuristic privacy defenses; this work attacks it with membership inference.",
+     "summary": "Teacher-to-student pipeline diagram with bullets, ending with the paper's aim.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "context",
+     "headline": "LiRA, the state-of-the-art attack, trains shadow models and shows outliers are most vulnerable.",
+     "summary": "Shadow-model diagram with bullets, then loss histograms from the LiRA paper for easy and hard examples.",
+     "devices": [
+      "progressive_build",
+      "paper_figure_paste",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 10,
+     "role": "results",
+     "headline": "End-to-end LiRA through the distillation pipeline still attacks many examples as strongly on the student as on the teacher.",
+     "summary": "Extended shadow pipeline including student training, then a scatter of teacher versus student attack accuracy around y=x.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 13,
+     "role": "analysis",
+     "headline": "The student queries themselves carry membership information: unrelated student images leak whether a teacher image was trained on.",
+     "summary": "Pipeline truncated at student queries, then a parrot target image with ten student query images, ending with thanks.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "NeurIPS bumper carrying the Q&A speech.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2023-oral-73843",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Opens with ChatGPT failing on the current president, today's weekday and a multiplication.",
+   "takeaway": "A language model can teach itself when and how to call tools by self-generating API calls and keeping only those that lower perplexity, outperforming a much larger model.",
+   "topics": [
+    "large language models",
+    "tool use",
+    "self-supervised learning",
+    "data augmentation"
+   ],
+   "n_slides": 21,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Toolformer: language models can teach themselves to use tools.",
+     "summary": "Title slide with QR code, authors and Meta logo.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "ChatGPT cannot answer time-sensitive questions and miscalculates arithmetic.",
+     "summary": "Three queries and ChatGPT answers, then tool icons added beside each.",
+     "devices": [
+      "progressive_build",
+      "failure_gallery"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "method",
+     "headline": "Toolformer has five tools: QA, Wikipedia search, calculator, calendar and machine translation.",
+     "summary": "Five tool icons in columns with example input and output.",
+     "devices": [
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "question",
+     "headline": "The model should learn which tool to use, when, and how, without human annotation, by inserting API calls into text.",
+     "summary": "Bulleted goals and an example sentence augmented with a QA API call.",
+     "devices": [
+      "running_example",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "overview",
+     "headline": "Toolformer is GPT-J fine-tuned on a language-modeling dataset augmented with API calls.",
+     "summary": "Two-step list and a GPT-J plus augmented dataset diagram.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "overview",
+     "headline": "The training set is built from CCNet in three steps: generate, execute and filter API calls.",
+     "summary": "Pipeline diagram with the CCNet source highlighted and the steps greyed.",
+     "devices": [
+      "spotlight_dim",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "method",
+     "headline": "API calls are generated by prompting the model with a few-shot instruction, yielding a mix of useful and useless calls.",
+     "summary": "Prompt text, then three generated calls for the Pittsburgh example.",
+     "devices": [
+      "running_example",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 12,
+     "role": "method",
+     "headline": "Generated calls are executed and their outputs inserted back into the text.",
+     "summary": "Pipeline with step 2 highlighted, then call-to-output diagrams for the running example.",
+     "devices": [
+      "moving_highlight",
+      "running_example",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 18,
+     "role": "method",
+     "headline": "API calls are kept only if the executed call reduces the perplexity of the continuation relative to no call or a call without result.",
+     "summary": "Pipeline with step 3 highlighted, then the loss definition and three settings A, B, C built up to the usefulness formula.",
+     "devices": [
+      "moving_highlight",
+      "progressive_build",
+      "running_example",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 20,
+     "role": "example",
+     "headline": "A calendar call scores high usefulness while an unhelpful calculator call scores near zero and is filtered.",
+     "summary": "Two example sentences with their usefulness scores.",
+     "devices": [
+      "progressive_build",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "method",
+     "headline": "After filtering, Wikipedia search has the most examples and calculator and translation the fewest, capped at 25K per tool.",
+     "summary": "Bar chart of samples per tool for two thresholds with tool icons.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "method",
+     "headline": "GPT-J is fine-tuned on the merged augmented dataset to produce Toolformer.",
+     "summary": "GPT-J plus augmented dataset diagram.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "setup",
+     "headline": "Evaluation covers fact completion and QA, math, multilingual and temporal questions.",
+     "summary": "Numbered task list with examples.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "results",
+     "headline": "Toolformer beats GPT-J on almost all tasks and outperforms the 30x larger GPT-3.",
+     "summary": "Grouped bar chart for GPT-J, Toolformer and GPT-3 across five tasks.",
+     "devices": []
+    },
+    {
+     "page_start": 25,
+     "page_end": 26,
+     "role": "results",
+     "headline": "Tool use emerges around 775M parameters.",
+     "summary": "Fact completion, then QA and math curves for Toolformer versus disabled across model sizes with a GPT-3 reference line.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "results",
+     "headline": "Toolformer keeps the language modeling perplexity of the base model.",
+     "summary": "Perplexity bars on WikiText and CCNet for three models.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "closing",
+     "headline": "Thanks, QR code to the paper, poster location and authors.",
+     "summary": "QR code, poster number and author photos.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "NeurIPS bumper carrying the Q&A speech.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2023-oral-73844",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Opens with the hidden memory cost of backpropagation: fine-tuning with Adam costs up to 12x the memory of inference.",
+   "takeaway": "MeZO fine-tunes language models with only forward passes using a memory-free SPSA gradient estimate, staying within 1% of backprop while cutting memory up to 12x.",
+   "topics": [
+    "large language models",
+    "fine-tuning",
+    "zeroth-order optimization",
+    "memory efficiency"
+   ],
+   "n_slides": 12,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Fine-tuning language models with forward passes.",
+     "summary": "Title slide with authors, Princeton logos and QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Backpropagation fine-tuning costs up to 12x the memory of inference, is hard to predict, and requires a differentiable objective.",
+     "summary": "Memory bar chart across model sizes with lines of drawbacks added under it.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 9,
+     "role": "method",
+     "headline": "MeZO uses an unbiased SPSA gradient estimate that resamples the perturbation from a seed, so it needs only inference memory and two scalars per step.",
+     "summary": "The SPSA estimator with an annotated scalar, then unbiasedness, the seed trick, and a key-features box are added.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "results",
+     "headline": "On OPT-13B MeZO is within 1% of backprop fine-tuning on 7 of 11 tasks with up to 12x less memory.",
+     "summary": "Bar chart across tasks with coloured takeaway lines.",
+     "devices": [
+      "takeaway_line",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "results",
+     "headline": "MeZO fine-tunes up to 66B-parameter models on only two A100 GPUs.",
+     "summary": "Bar charts for OPT-30B and OPT-66B with a takeaway line.",
+     "devices": [
+      "takeaway_line",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "results",
+     "headline": "MeZO can optimize non-differentiable objectives such as accuracy or F1.",
+     "summary": "Table pasted from the paper with a proof-of-concept line.",
+     "devices": [
+      "paper_table_paste",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 15,
+     "role": "results",
+     "headline": "MeZO works with LoRA and prefix tuning and reduces checkpoint storage to 0.1MB.",
+     "summary": "PEFT definition, then an accuracy chart and storage numbers added as takeaways.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 20,
+     "role": "results",
+     "headline": "MeZO takes more but faster steps and larger batches, saving GPU-hours when fine-tuning would need more than one GPU.",
+     "summary": "Wall-clock statements built up to a rough takeaway and a future-work note on combining with FlashAttention and quantization.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 24,
+     "role": "theory",
+     "headline": "Under a low effective-rank Hessian assumption, MeZO's slowdown is proportional to the effective rank rather than the parameter count.",
+     "summary": "Classical analysis predicting d-fold slowdown, then the fine-tuning observation, the assumption and an informal theorem.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 31,
+     "role": "recap",
+     "headline": "Use MeZO for fuzzy gradient estimates, non-differentiable objectives or huge models; avoid it for mechanistic study, tasks without prompts, or single-GPU models.",
+     "summary": "Yes/no columns filled in item by item in green and red.",
+     "devices": [
+      "progressive_build",
+      "parallel_columns",
+      "question_slide",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 34,
+     "role": "outlook",
+     "headline": "Future work applies MeZO to distillation, pruning, data selection, RL-free human feedback and quantization.",
+     "summary": "Future directions built up, ending with the poster pointer.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 35,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "NeurIPS bumper carrying Q&A speech.",
+     "devices": []
+    },
+    {
+     "page_start": 36,
+     "page_end": 36,
+     "role": "backup",
+     "headline": "The theory slide is revisited to explain why the prompt matters.",
+     "summary": "Why-does-MeZO-work slide shown again during Q&A.",
+     "devices": []
+    },
+    {
+     "page_start": 37,
+     "page_end": 37,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "NeurIPS bumper carrying Q&A speech.",
+     "devices": []
+    },
+    {
+     "page_start": 38,
+     "page_end": 38,
+     "role": "backup",
+     "headline": "The MeZO estimator slide is revisited to answer a question on the gradient computation.",
+     "summary": "Method slide shown again during Q&A.",
+     "devices": []
+    },
+    {
+     "page_start": 39,
+     "page_end": 39,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "NeurIPS bumper carrying Q&A speech.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1547 @@
+{
+ "decks": [
+  {
+   "talk_id": "cvpr2024-oral-31995",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Opens with the growth of remote sensing big data across optical, multispectral, hyperspectral and SAR sensors.",
+   "takeaway": "A 3D spatial-spectral masked autoencoder with high masking ratio and progressive pretraining gives a strong foundation model for spectral remote sensing imagery.",
+   "topics": [
+    "remote sensing",
+    "self-supervised learning",
+    "masked autoencoders",
+    "hyperspectral imaging",
+    "foundation models"
+   ],
+   "n_slides": 17,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "S2MAE is a spatial-spectral pretraining foundation model for spectral remote sensing data.",
+     "summary": "Title page with authors and institution logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Remote sensing produces large volumes of multi-sensor data, and spectral imagery carries a per-material spectral signature.",
+     "summary": "Introduces remote sensing data types and the difference between multispectral and hyperspectral imagery.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Spectral remote sensing imagery differs from natural images, RGB remote sensing images and video in channels, content and detail.",
+     "summary": "Bullet comparisons of remote sensing spectral imagery against natural images, RGB RS imagery and video, with small illustrative figures.",
+     "devices": [
+      "text_slide",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Most remote sensing pretraining foundation models target RGB imagery and few address spectral imagery.",
+     "summary": "States that RS big data suits pretrained foundation models but existing ones focus on RGB, naming SatMAE as a rare spectral one.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "gap",
+     "headline": "SatMAE's band grouping causes inappropriate group interactions, limited band combinations and extra inductive bias.",
+     "summary": "Shows the SatMAE architecture, then lists its limitations and ends with the research question about exploiting local spectral continuity.",
+     "devices": [
+      "paper_figure_paste",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "insight",
+     "headline": "Masking small 3D spatial-spectral cubes lets an MAE exploit local spectral continuity and spatial invariance.",
+     "summary": "Schematic of 3D masking and prediction on tensor cubes with spectral curves.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "overview",
+     "headline": "S2MAE combines 3D random masking, spectral-spatial embeddings and progressive pretraining across datasets before finetuning.",
+     "summary": "Full framework diagram of S2MAE pretraining and downstream finetuning.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "method",
+     "headline": "Pretraining proceeds by 3D masked image modeling and progressively across datasets, then finetunes on downstream tasks.",
+     "summary": "Splits the framework into 3D masked image modeling, progressive pretraining across datasets and finetuning.",
+     "devices": []
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "results",
+     "headline": "S2MAE achieves the best accuracy on EuroSAT and BigEarthNet classification.",
+     "summary": "Single- and multi-label classification tables against pretrained baselines with a closing generalization statement.",
+     "devices": [
+      "paper_table_paste",
+      "takeaway_line",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "results",
+     "headline": "S2MAE gives the best F1 on change detection.",
+     "summary": "Change detection maps per method and a precision/recall/F1 table.",
+     "devices": [
+      "paper_figure_paste",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "qualitative",
+     "headline": "S2MAE reconstructs masked spectral images at various masking ratios.",
+     "summary": "Rows of reconstruction visualizations at different mask ratios compared with SatMAE.",
+     "devices": [
+      "qualitative_grid",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "ablation",
+     "headline": "Embedding type, patch size, masking ratio and progressive pretraining each affect S2MAE's accuracy.",
+     "summary": "Ablation tables and a training-epoch curve from the paper.",
+     "devices": [
+      "paper_table_paste",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "recap",
+     "headline": "S2MAE extends MAE to spectral imagery, with high masking ratio, spectrum-aligned masking and progressive pretraining as key observations.",
+     "summary": "Summary bullets and key observations.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "outlook",
+     "headline": "Future work targets longer spectral sequences and multimodal remote sensing self-supervision.",
+     "summary": "Two future-work bullets with emoji icons.",
+     "devices": [
+      "text_slide",
+      "question_slide"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "cvpr2024-oral-32008",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Opens by walking through the classical SfM pipeline and marking the robust initial reconstruction stage as the part to learn.",
+   "takeaway": "A graph attention network over views, scene points and projections can regress an initial SfM reconstruction that is fast and refinable with bundle adjustment.",
+   "topics": [
+    "structure from motion",
+    "3d reconstruction",
+    "graph neural networks",
+    "attention",
+    "multi-view geometry"
+   ],
+   "n_slides": 12,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Learning structure-from-motion with graph attention networks.",
+     "summary": "Title page with author, collaborators and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 6,
+     "role": "context",
+     "headline": "In the SfM pipeline the robust initial reconstruction step is the one this work learns.",
+     "summary": "The SfM pipeline diagram is stepped through stage by stage with the rest dimmed, ending on 'Learn this!' at the initial reconstruction.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 10,
+     "role": "context",
+     "headline": "Multi-view geometry consists of scene points, views and their projections.",
+     "summary": "A fixed camera-and-points diagram with highlights moving to projections, views and scene points.",
+     "devices": [
+      "moving_highlight",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 18,
+     "role": "method",
+     "headline": "Geometric entities are organised as view, scene-point, projection and global feature vectors in a sparse matrix layout.",
+     "summary": "Builds the feature-type layout element by element, using the projection of point 4 in view 2 as an example.",
+     "devices": [
+      "progressive_build",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 23,
+     "role": "method",
+     "headline": "Features are aggregated with sparse graph attention via cross-attention between feature types, giving bilinear complexity.",
+     "summary": "Bullets 'Connecting the dots' are revealed one by one, justifying GNN, attention and type-to-type cross-attention.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 30,
+     "role": "overview",
+     "headline": "Stacked layers update projection, view, scene-point and global features, then regress camera poses and 3D points.",
+     "summary": "The architecture diagram is built stage by stage, ending with update steps labelled as resection and intersection.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 33,
+     "role": "setup",
+     "headline": "The model is trained on 12 outlier-free scenes with an average reprojection loss.",
+     "summary": "Implementation bullets revealed with example training reconstructions.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 34,
+     "role": "results",
+     "headline": "On novel test scenes the model with bundle adjustment reaches reprojection errors comparable to Colmap and far below DPESFM.",
+     "summary": "Per-scene reprojection error table with the average row highlighted.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 35,
+     "role": "results",
+     "headline": "Inference plus bundle adjustment is 4 to 12 times faster than Colmap.",
+     "summary": "Runtime table with the speedup column highlighted.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 36,
+     "role": "results",
+     "headline": "Trained with artificial outliers, the model keeps lower reprojection error than DPESFM.",
+     "summary": "Initial table of training and evaluation with corrupted correspondences.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 39,
+     "role": "outlook",
+     "headline": "Future work: more training scenes, real outlier matches and built-in equivariance.",
+     "summary": "Future-work bullets revealed one at a time.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 40,
+     "page_end": 40,
+     "role": "closing",
+     "headline": "Code, paper and poster are available.",
+     "summary": "Thank-you slide with GitHub and arXiv QR codes and poster number.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "cvpr2024-oral-32011",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Opens with the task of 3D object detection in sparse LiDAR point clouds.",
+   "takeaway": "Adaptive feature diffusion solves the center feature missing problem so a fully sparse detector matches hybrid accuracy at higher speed.",
+   "topics": [
+    "3d object detection",
+    "point clouds",
+    "autonomous driving",
+    "sparse convolution"
+   ],
+   "n_slides": 10,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "SAFDNet is a simple and effective network for fully sparse 3D object detection.",
+     "summary": "Title page with authors and logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "LiDAR point clouds are highly sparse and lie on object surfaces.",
+     "summary": "Point cloud scene with object boxes and two bullets.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Dense, hybrid and sparse detectors each trade off efficiency, long-range performance or accuracy.",
+     "summary": "Table of detector families by backbone and head type with drawbacks in red.",
+     "devices": [
+      "field_map",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Hybrid detectors diffuse features densely to fix center feature missing, which is inefficient because few voxels are non-empty.",
+     "summary": "Annotated CenterPoint/SECOND architecture naming the Center Feature Missing problem.",
+     "devices": [
+      "annotated_image",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Existing sparse detectors solve center feature missing with complex pipelines or lose accuracy.",
+     "summary": "FSD and VoxelNeXt diagrams with their drawbacks and a list of what a desired solution should do.",
+     "devices": [
+      "paper_figure_paste",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "motivating_evidence",
+     "headline": "Predicting from nearest voxels instead of center voxels drops accuracy sharply on large objects.",
+     "summary": "The authors' preliminary Waymo experiment comparing HEDNet with a VoxelNeXt-style head, followed by requirements for the solution.",
+     "devices": [
+      "table_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "insight",
+     "headline": "Diffusing features adaptively, with larger ranges for larger objects, recovers center features while keeping sparsity.",
+     "summary": "Grid illustration contrasting input features, uniform diffusion and adaptive diffusion.",
+     "devices": [
+      "toy_example",
+      "side_by_side",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "overview",
+     "headline": "SAFDNet stacks a 3D sparse backbone, voxel classification with AFD and a 2D sparse backbone before a sparse head.",
+     "summary": "Full architecture diagram.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "results",
+     "headline": "SAFDNet is 2x faster and more accurate than FSDv2 and matches HEDNet on Waymo while being 2.1x faster on Argoverse2.",
+     "summary": "Results table on Waymo and Argoverse2 with summary bullets in colour.",
+     "devices": [
+      "paper_table_paste",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "closing",
+     "headline": "Code and paper are linked for Q&A and the poster session.",
+     "summary": "Q&A slide with QR codes and poster location.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "cvpr2024-oral-32022",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Opens by defining visual localization and the 2D-3D feature matching pipeline.",
+   "takeaway": "Inferring semi-dense 3D points with confidence lets localization work robustly even from noisy, sparse 3D models.",
+   "topics": [
+    "visual localization",
+    "feature matching",
+    "camera pose estimation",
+    "3d point clouds"
+   ],
+   "n_slides": 10,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Learning to produce semi-dense correspondences for visual localization.",
+     "summary": "Title page over a venue photo.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Visual localization estimates camera pose by matching 2D pixels to an SfM point cloud and solving PnP with RANSAC.",
+     "summary": "Background definition with SfM, database and query image illustrations.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "The state-of-the-art HLoc pipeline depends on a robust SfM model and lifts only sparse 2D-2D matches to 3D.",
+     "summary": "Pipeline diagram of HLoc with the relevant stages emphasised and others greyed.",
+     "devices": [
+      "spotlight_dim",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "overview",
+     "headline": "DeViLoc replaces lifting with a point inference network and confidence-based aggregation and works from a noisy, sparse 3D model.",
+     "summary": "Same pipeline diagram redrawn with the new modules highlighted in red.",
+     "devices": [
+      "diagram_morph",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "method",
+     "headline": "The point inference network predicts 3D points and confidences from keypoints, depths and visual features.",
+     "summary": "Architecture of the point inference network.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "method",
+     "headline": "3D points from multiple reference views are merged per query keypoint by a confidence-weighted average.",
+     "summary": "Aggregation formula with notation and a figure of points from several reference views.",
+     "devices": [
+      "boxed_formula",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "results",
+     "headline": "DeViLoc leads on challenging Aachen, RobotCar and CMU-Seasons benchmarks.",
+     "summary": "Large benchmark table with an inset pose estimation illustration on CMU-Seasons.",
+     "devices": [
+      "paper_table_paste",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "results",
+     "headline": "Localization stays accurate with noisy or sparse point clouds from different SfM pipelines.",
+     "summary": "Point clouds from SIFT, SuperPoint+SuperGlue and LoFTR with a small results table.",
+     "devices": [
+      "annotated_image",
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "qualitative",
+     "headline": "DeViLoc keeps more valid 3D points than HLoc across illumination and season changes.",
+     "summary": "Grid of images, keypoints and filtered 3D points for RobotCar and CMU.",
+     "devices": [
+      "qualitative_grid"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "closing",
+     "headline": "Thanks for listening.",
+     "summary": "Thank-you slide.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "cvpr2024-oral-32024",
+   "contribution": "theory",
+   "contribution_secondary": "method",
+   "archetype": "theory_first",
+   "archetype_secondary": "question_driven",
+   "hook": "Opens with neural fields and their success in image regression, SDF reconstruction and view synthesis.",
+   "takeaway": "The grid tangent kernel explains training dynamics and generalization of grid-based neural fields and guides a better model, MulFAGrid.",
+   "topics": [
+    "neural fields",
+    "neural tangent kernel",
+    "generalization theory",
+    "grid-based models"
+   ],
+   "n_slides": 17,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Grounding and enhancing grid-based models for neural fields.",
+     "summary": "Title page.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Grid-based models output a kernel-weighted average of feature vectors indexed by the query coordinate.",
+     "summary": "Introduces neural fields and the generic grid-based model diagram.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "question",
+     "headline": "How can we understand training dynamics, measure generalization and design better grid-based models?",
+     "summary": "Three numbered questions answered by a tangent-kernel theoretical framework.",
+     "devices": [
+      "question_slide",
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "method",
+     "headline": "The grid tangent kernel measures data-point distance in gradient space and arises from the gradient-flow derivation.",
+     "summary": "Definition of the GTK and its derivation under gradient flow with the kernel term boxed.",
+     "devices": [
+      "boxed_formula",
+      "equation_annotation",
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "theory",
+     "headline": "Under gradient descent, grid-model outputs follow an ODE governed by the GTK.",
+     "summary": "Theorem 1 in informal and formal versions.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "theory",
+     "headline": "The GTK of a grid-based model stays stationary during training.",
+     "summary": "Theorem 2 in informal and formal versions.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "theory",
+     "headline": "The generalization bound of a grid-based model is determined by Y^T G^-1 Y.",
+     "summary": "Theorem 3 with assumptions and the bound.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "MulFAGrid adds Fourier features and multiplicative filters to a grid model.",
+     "summary": "Model diagram and two-sentence description.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "analysis",
+     "headline": "MulFAGrid's GTK has a wide spectrum, especially at high frequencies, implying faster convergence for high-frequency components.",
+     "summary": "GTK Fourier spectra for InstantNGP, NFFB, NeuRBF and MulFAGrid.",
+     "devices": [
+      "small_multiples",
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "analysis",
+     "headline": "MulFAGrid has a tighter generalization bound for most label values on a two-point dataset.",
+     "summary": "Heatmaps of bound differences against each baseline.",
+     "devices": [
+      "small_multiples",
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "qualitative",
+     "headline": "MulFAGrid's fitted image has the smallest error map.",
+     "summary": "Error maps of fitted images for four models.",
+     "devices": [
+      "qualitative_grid",
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "results",
+     "headline": "MulFAGrid converges faster and higher in image regression and 3D SDF reconstruction.",
+     "summary": "Training curves of PSNR and NAE against baselines.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "qualitative",
+     "headline": "MulFAGrid produces higher-PSNR novel views than NFFB, NeuRBF and Gaussian Splatting.",
+     "summary": "Grid of rendered views with PSNR labels per method.",
+     "devices": [
+      "qualitative_grid",
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "non_content",
+     "headline": "References.",
+     "summary": "Bibliography page.",
+     "devices": []
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "closing",
+     "headline": "Thank you.",
+     "summary": "Thank-you slide with authors.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "cvpr2024-oral-32054",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Opens with preliminaries defining scene graph generation and DETR.",
+   "takeaway": "Relation graphs can be extracted directly from the self-attention of a DETR decoder, giving a light and efficient one-stage scene graph generator.",
+   "topics": [
+    "scene graph generation",
+    "object detection",
+    "transformers",
+    "relation extraction"
+   ],
+   "n_slides": 25,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "EGTR extracts the scene graph from the transformer for scene graph generation.",
+     "summary": "Title page with logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "A scene graph has object nodes and relation triplets, and DETR detects objects with one query per object.",
+     "summary": "Preliminaries on the scene-graph formalism and on DETR.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "context",
+     "headline": "SGG methods are either two-stage detector-plus-relation-predictor or one-stage scene graph detectors.",
+     "summary": "Side-by-side diagrams of two-stage and one-stage approaches.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 8,
+     "role": "context",
+     "headline": "One-stage SGG models fall into object-triplet detection, triplet detection and relation extraction models.",
+     "summary": "Three-column taxonomy diagram with a box moving across each family and its citations.",
+     "devices": [
+      "moving_highlight",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 10,
+     "role": "insight",
+     "headline": "The self-attention between object queries in a DETR decoder already resembles a relation graph between objects.",
+     "summary": "DETR decoder self-attention maps visualised, then a scene graph next to an attention graph.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "overview",
+     "headline": "EGTR builds relation representations from all decoder self-attention layers and predicts a relation graph with a light head.",
+     "summary": "Full EGTR architecture diagram.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 14,
+     "role": "method",
+     "headline": "Relation representations concatenate attention queries and keys of each layer plus the final object-query representations.",
+     "summary": "Architecture with zoomed boxes on the pairwise concat and corresponding formulas.",
+     "devices": [
+      "zoom_inset",
+      "moving_highlight"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 16,
+     "role": "method",
+     "headline": "A gated sum combines layer-wise relation representations before the relation MLP.",
+     "summary": "Architecture returns, then the gated-sum part is highlighted with its equations.",
+     "devices": [
+      "zoom_inset",
+      "moving_highlight"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "example",
+     "headline": "A relation graph encodes subject-predicate-object labels as an N x N x |C_p| tensor with GT, negative and non-matching regions.",
+     "summary": "Image of a girl riding a horse mapped to the relation-graph tensor.",
+     "devices": [
+      "running_example",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "method",
+     "headline": "Adaptive smoothing scales relation labels by object-query uncertainty from detection matching cost.",
+     "summary": "Smoothing formula boxed next to the relation-graph tensor.",
+     "devices": [
+      "boxed_formula",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "method",
+     "headline": "Hard negatives and non-matchings are sampled by predicted relation score to handle sparse relation graphs.",
+     "summary": "Sampling bullets with the tensor highlighting negative and non-matching regions.",
+     "devices": [
+      "running_example",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "method",
+     "headline": "Connectivity prediction is added as an auxiliary task for relation extraction.",
+     "summary": "Relation graph mapped to a connectivity graph.",
+     "devices": [
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "method",
+     "headline": "Object detection, relation extraction and connectivity losses are trained jointly.",
+     "summary": "Architecture with the multi-task loss formula boxed.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 23,
+     "role": "setup",
+     "headline": "Evaluation uses Visual Genome and Open Images V6 with efficiency, AP50 and recall metrics on Deformable DETR.",
+     "summary": "Datasets, metrics and implementation hyperparameters.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 25,
+     "role": "results",
+     "headline": "EGTR has the fewest parameters, highest FPS and best AP50 with competitive triplet recall.",
+     "summary": "Main comparison tables on Visual Genome and Open Images V6.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "qualitative",
+     "headline": "EGTR's predicted scene graph closely matches the ground truth on an example image.",
+     "summary": "Image with ground truth and predicted scene graphs side by side.",
+     "devices": [
+      "side_by_side",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "ablation",
+     "headline": "Using all attention layers plus the final hidden layer as relation source works best.",
+     "summary": "Ablation table over relation sources.",
+     "devices": [
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "ablation",
+     "headline": "Concatenation is the best pairwise function for relation representations.",
+     "summary": "Table of pairwise functions with parameter counts and recall.",
+     "devices": [
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "ablation",
+     "headline": "Adaptive smoothing, connectivity prediction and sampling each improve recall.",
+     "summary": "Ablation table over the three techniques.",
+     "devices": [
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "results",
+     "headline": "EGTR detects subjects and objects better than triplet detectors.",
+     "summary": "AP50 table for object subsets and detection images versus SSR-CNN.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 31,
+     "role": "analysis",
+     "headline": "Learned gates weight most attention layers highly except the first.",
+     "summary": "Bar chart of aggregated gate values per layer.",
+     "devices": []
+    },
+    {
+     "page_start": 32,
+     "page_end": 32,
+     "role": "recap",
+     "headline": "EGTR uses self-attention by-products with adaptive smoothing and connectivity prediction to achieve top detection and efficiency.",
+     "summary": "Conclusion bullets.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 33,
+     "role": "closing",
+     "headline": "Poster session details and code link.",
+     "summary": "Thank-you slide with QR, poster, email and GitHub.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "cvpr2024-oral-32069",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Opens with background on affine and deformable medical image registration.",
+   "takeaway": "Correlation-aware multi-window MLPs in a coarse-to-fine decoder capture fine-grained long-range dependence and outperform transformer registration.",
+   "topics": [
+    "medical image registration",
+    "mlp",
+    "deformable registration",
+    "coarse-to-fine"
+   ],
+   "n_slides": 16,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Correlation-aware coarse-to-fine MLPs for deformable medical image registration.",
+     "summary": "Title page with venue photo.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Deformable registration after affine alignment is the main focus of medical image registration.",
+     "summary": "Definition with moving, warped and fixed brain images.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Registration backbones moved from CNNs to transformers, architectures to coarse-to-fine, and MLPs offer cheap long-range modeling.",
+     "summary": "Three literature-review slides with pasted architecture figures.",
+     "devices": [
+      "text_slide",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "Transformers cannot model fine-grained long-range dependence at full resolution, and existing MLP models ignore coarse-to-fine design and local correlations.",
+     "summary": "Limitations bullets with transformer and MLP model diagrams and examples of large and small deformations.",
+     "devices": [
+      "text_slide",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "overview",
+     "headline": "CorrMLP uses a CNN encoder and a correlation-aware coarse-to-fine decoder built from CMW-MLP blocks.",
+     "summary": "Full architecture diagram with three bullets.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "The CMW-MLP block computes local 3D correlations and multi-window MLPs to handle both large and small deformations.",
+     "summary": "Block diagram with explanatory bullets.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "contributions",
+     "headline": "The contributions are the first MLP coarse-to-fine registration network, the CMW-MLP block and the correlation-aware architecture.",
+     "summary": "Three-bullet contribution summary.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "setup",
+     "headline": "Evaluation covers inter-patient brain and intra-patient cardiac registration across seven public datasets.",
+     "summary": "Datasets and splits for both tasks.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "results",
+     "headline": "CorrMLP achieves significantly higher Dice without sacrificing smoothness at real-time runtime.",
+     "summary": "Two comparison tables with summary bullets.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "ablation",
+     "headline": "MLP blocks and image- and step-level correlations in the coarse-to-fine architecture each improve accuracy.",
+     "summary": "Architecture ablation table with explanatory bullets.",
+     "devices": [
+      "paper_table_paste",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "ablation",
+     "headline": "CMW-MLP beats five existing MLP blocks, and its 3, 5 and 7 window branches all contribute.",
+     "summary": "MLP-block ablation table with explanatory bullets.",
+     "devices": [
+      "paper_table_paste",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "recap",
+     "headline": "MLPs can be a superior alternative to transformers for deformable registration, and CMW-MLP can serve as a general block.",
+     "summary": "Conclusion bullets.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "closing",
+     "headline": "Code link and funding acknowledgement.",
+     "summary": "Thank-you slide.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "cvpr2025-oral-35298",
+   "contribution": "method",
+   "contribution_secondary": "empirical_study",
+   "archetype": "contribution_walkthrough",
+   "hook": "Opens with a three-part roadmap: decoding motion, decoding video and predicting brain activity from video.",
+   "takeaway": "Decoding motion from fMRI as a prior improves brain-to-video generation, and video encoders predict brain responses better than image models.",
+   "topics": [
+    "fmri decoding",
+    "neuroscience",
+    "video generation",
+    "optical flow",
+    "brain encoding"
+   ],
+   "n_slides": 19,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Reanimating images using neural representations of dynamic stimuli.",
+     "summary": "Title page with logos and QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "signpost",
+     "headline": "The talk has three parts: decoding motion, decoding video and predicting the brain from video.",
+     "summary": "Roadmap with the first part highlighted.",
+     "devices": [
+      "agenda_progress",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "context",
+     "headline": "fMRI measures slow blood-oxygenation changes, and a paired video-fMRI dataset of about 1000 clips is used.",
+     "summary": "fMRI background followed by the dataset reference.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 10,
+     "role": "gap",
+     "headline": "MindVideo decodes video and SVD animates frames without the brain, while BrainNRDS decodes motion from fMRI first.",
+     "summary": "Pipelines of MindVideo, SVD and ours are added row by row with their decoded motion.",
+     "devices": [
+      "progressive_build",
+      "parallel_columns",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "method",
+     "headline": "A motion decoder maps fMRI activity and DINOv2 features of the initial frame to optical flow.",
+     "summary": "Method diagram built in two steps.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "setup",
+     "headline": "Motion decoding is scored by end-point error between predicted and ground-truth flow.",
+     "summary": "Metric illustration.",
+     "devices": []
+    },
+    {
+     "page_start": 14,
+     "page_end": 17,
+     "role": "results",
+     "headline": "BrainNRDS decodes motion with lower end-point error than MindVideo and brain-free SVD.",
+     "summary": "Bar chart where each method's bars are highlighted in turn next to its pipeline.",
+     "devices": [
+      "moving_highlight",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 20,
+     "role": "qualitative",
+     "headline": "Brain data resolves ambiguous motion that video diffusion alone gets wrong.",
+     "summary": "Columns of ground-truth video, flow, ours and SVD, spotlighting three ambiguity cases in turn.",
+     "devices": [
+      "spotlight_dim",
+      "qualitative_grid"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "signpost",
+     "headline": "Part two: decoding video from the brain.",
+     "summary": "Roadmap with the second item highlighted.",
+     "devices": [
+      "agenda_progress",
+      "spotlight_dim",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 23,
+     "role": "method",
+     "headline": "Decoded motion conditions a motion-conditioned video diffusion model to reanimate the initial frame.",
+     "summary": "Previous pipeline greyed, then extended with a DragNUWA image reanimation module.",
+     "devices": [
+      "diagram_morph"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "qualitative",
+     "headline": "Reanimated videos from G.T. or MindVideo initial frames follow the ground-truth motion.",
+     "summary": "Rows of ground truth and generated video frames.",
+     "devices": [
+      "qualitative_grid"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "qualitative",
+     "headline": "BrainNRDS videos look closer to the stimulus than MindVideo's.",
+     "summary": "Side-by-side generated frames.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "results",
+     "headline": "BrainNRDS outperforms MindVideo on video- and frame-based reconstruction metrics.",
+     "summary": "Minimal table with both pipelines drawn below.",
+     "devices": [
+      "assertion_title",
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "signpost",
+     "headline": "Part three: predicting the brain from video.",
+     "summary": "Roadmap with the third item highlighted.",
+     "devices": [
+      "agenda_progress",
+      "spotlight_dim",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "method",
+     "headline": "A regression model maps video-encoder features to fMRI activations to find regions tuned to dynamics.",
+     "summary": "Encoding-model diagram.",
+     "devices": []
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "results",
+     "headline": "VideoMAE predicts brain voxels better than static image and embodied AI models.",
+     "summary": "Bar chart of prediction performance by model family with VideoMAE boxed.",
+     "devices": [
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "analysis",
+     "headline": "The video model better predicts most of visual cortex and visuomotor regions than an image model.",
+     "summary": "Cortical maps of prediction difference between VideoMAE and CLIP ConvNeXt with marked regions.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 31,
+     "role": "recap",
+     "headline": "Motion priors improve fMRI video generation and video encoders better predict brain responses.",
+     "summary": "Roadmap revisited with two takeaway bullets.",
+     "devices": [
+      "recurring_motif",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 32,
+     "role": "closing",
+     "headline": "Poster session, contact and project page.",
+     "summary": "Closing slide with QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "cvpr2025-oral-35301",
+   "contribution": "method",
+   "archetype": "contribution_walkthrough",
+   "archetype_secondary": "problem_gap_fix",
+   "hook": "Opens with the human mesh recovery task and its depth and occlusion ambiguity.",
+   "takeaway": "Masked generative modeling over tokenized meshes gives one model for mesh generation, accurate single-output HMR and fast multi-output HMR.",
+   "topics": [
+    "human mesh recovery",
+    "masked generative modeling",
+    "3d human pose",
+    "tokenization"
+   ],
+   "n_slides": 24,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "MEGA is a masked generative autoencoder for human mesh recovery.",
+     "summary": "Title page with a strip of example meshes.",
+     "devices": [
+      "teaser_on_title"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Human mesh recovery predicts an SMPL mesh from an image.",
+     "summary": "Task diagram from image to mesh.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Many 3D meshes share the same 2D projection, making HMR ambiguous.",
+     "summary": "Several distinct meshes for one image.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 6,
+     "role": "context",
+     "headline": "State-of-the-art single-output methods use transformers over tokenized mesh representations.",
+     "summary": "Single-output scheme, observation box, then a wishlist overlay adding a tokenized latent space.",
+     "devices": [
+      "checklist_callback",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 10,
+     "role": "gap",
+     "headline": "Single-output methods can produce unrealistic meshes, train on little pose diversity and ignore ambiguity.",
+     "summary": "Weakness boxes with example meshes, each followed by a wishlist overlay adding a requirement.",
+     "devices": [
+      "checklist_callback",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "context",
+     "headline": "Multi-output methods predict a set of plausible meshes to address ambiguity.",
+     "summary": "Per-vertex uncertainty visualisation, then the multi-output scheme with diffusion examples.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 16,
+     "role": "gap",
+     "headline": "Diffusion-based multi-output methods are slow and lose accuracy when asked for a single prediction.",
+     "summary": "Weakness boxes with a diffusion diagram and an MPJPE comparison, each followed by a wishlist overlay.",
+     "devices": [
+      "checklist_callback",
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "question",
+     "headline": "An HMR method should have a tokenized latent space, mocap pretraining, a generative model, fast prediction and good single output.",
+     "summary": "Full wishlist, answered by masked generative modeling.",
+     "devices": [
+      "checklist_callback"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "contributions",
+     "headline": "MEGA applies masked generative modeling to HMR, learning an unconditional mesh distribution and handling three tasks with one model.",
+     "summary": "Contribution bullets with images of the three tasks.",
+     "devices": []
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "method",
+     "headline": "MEGA is pretrained on mocap meshes as a masked autoencoder over 54 Mesh-VQ-VAE tokens with cross-entropy.",
+     "summary": "Token-recovery diagram with a contribution tag.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 23,
+     "role": "method",
+     "headline": "Unconditional generation iteratively samples token distributions and freezes the most confident tokens.",
+     "summary": "Diagram of masked generative sampling built step by step.",
+     "devices": [
+      "progressive_build",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "qualitative",
+     "headline": "MEGA generates diverse random human meshes.",
+     "summary": "Row of generated meshes.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "method",
+     "headline": "Fine-tuning adds image conditioning to recover a mesh from an image and partial tokens.",
+     "summary": "Conditioned MEGA diagram.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "method",
+     "headline": "Single-output HMR selects all tokens with argmax in one forward pass.",
+     "summary": "Argmax prediction diagram with runtime.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "results",
+     "headline": "MEGA's single-output errors on 3DPW are on par with or lower than TokenHMR, VQ-HPS and HMR2.0.",
+     "summary": "Bar chart of PVE, MPJPE and PA-MPJPE.",
+     "devices": []
+    },
+    {
+     "page_start": 28,
+     "page_end": 29,
+     "role": "method",
+     "headline": "Multi-output HMR reuses iterative masked sampling in 5 steps, ticking every wishlist item.",
+     "summary": "Sampling diagram, then the wishlist overlay with all items checked.",
+     "devices": [
+      "checklist_callback",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 32,
+     "role": "results",
+     "headline": "MEGA's best-of-n error falls below ProHMR and ScoreHypo as sample size grows.",
+     "summary": "Line plot of error versus sample size built up method by method.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 35,
+     "role": "analysis",
+     "headline": "MEGA predicts high-influence pose tokens first and fine details last.",
+     "summary": "Iteration sequence of meshes with the current stage boxed and explanation.",
+     "devices": [
+      "moving_highlight",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 36,
+     "role": "recap",
+     "headline": "MEGA is the first masked generative HMR approach, trained with one loss and usable for diverse applications.",
+     "summary": "Takeaways with images of the applications.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 37,
+     "role": "closing",
+     "headline": "Code, project page, contact and poster.",
+     "summary": "Closing slide with links and QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  }
+ ]
+}

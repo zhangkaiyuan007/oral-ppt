@@ -1,0 +1,981 @@
+{
+ "decks": [
+  {
+   "talk_id": "rss2020-oral-37",
+   "contribution": "method",
+   "archetype": "contribution_walkthrough",
+   "hook": "Robots deployed in human-centric environments must learn from naive users rather than experts.",
+   "takeaway": "Crowdsourced labels on simulated robot actions can ground natural-language labels in a robot-centric affordance model and reveal label hierarchies.",
+   "topics": [
+    "affordance learning",
+    "crowdsourcing",
+    "human-robot interaction",
+    "natural language grounding",
+    "simulation"
+   ],
+   "n_slides": 14,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Learning labeled robot affordance models using simulations and crowdsourcing.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Robots in human-centric environments need affordance models that connect to how humans describe tasks.",
+     "summary": "Icons of a robot and a human introduce the goal; the object-action-effect affordance triangle is presented as a common task representation.",
+     "devices": []
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "contributions",
+     "headline": "The work connects natural-language labels to a robot-centric affordance model using crowdsourced data in three steps.",
+     "summary": "Goal statement with a numbered list: define a labeled affordance model, collect naive-user labels via simulation and crowdsourcing, learn labeling functions.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "insight",
+     "headline": "Labels can describe whole affordances, linking the human-centric label space to the robot-centric affordance space.",
+     "summary": "The affordance triangle gains a label node; bullets note that this relation was not analysed in depth by prior work.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "Each affordance is defined by a discrete object class, a linear end-effector motion and the measured object pose change.",
+     "summary": "Bullets define the object, action and effect spaces with their notation next to the labeled-affordance diagram.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 10,
+     "role": "overview",
+     "headline": "The model is built by sampling simulated affordances, collecting crowdsourced labels and fitting classifiers.",
+     "summary": "A pipeline diagram is built stage by stage: simulations to a simulated dataset, crowdsourced labels to a labeled dataset, then learning.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "method",
+     "headline": "An in-person pilot gave a set of common labels but was too slow and unconstrained for data collection.",
+     "summary": "Photo of passers-by labeling a robot action with a fill-in-the-blank prompt; the speaker explains what the pilot did and did not deliver.",
+     "devices": []
+    },
+    {
+     "page_start": 12,
+     "page_end": 13,
+     "role": "method",
+     "headline": "A Mechanical Turk study collected labels for hundreds of simulated affordances from 319 participants.",
+     "summary": "A rendered simulation video with a checklist of candidate labels, then a grid of simulated trials with participant and response counts.",
+     "devices": []
+    },
+    {
+     "page_start": 14,
+     "page_end": 15,
+     "role": "results",
+     "headline": "Effect data predicts whether a human gives a label better than action data.",
+     "summary": "ROC curves for SVM labeling functions trained on action versus effect data, with the conclusion revealed below.",
+     "devices": [
+      "chart_then_claim",
+      "takeaway_line",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "method",
+     "headline": "Conditional probabilities between labels decide whether labels are equivalent, parent-child or unrelated.",
+     "summary": "Label Hierarchies slide with the conditional-probability definition and a boxed case rule.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 18,
+     "role": "analysis",
+     "headline": "Co-occurrence in the crowdsourced labels yields a plausible label hierarchy such as knock over under tip under touch.",
+     "summary": "A conditional-probability heatmap over labels, then the resulting hierarchy graph at a chosen threshold.",
+     "devices": [
+      "takeaway_line",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 20,
+     "role": "recap",
+     "headline": "Crowdsourced data grounds a shared understanding of affordances that enables human-robot communication.",
+     "summary": "The speaker summarises the findings and notes relevance to remote data collection over a slide with team photos, contact details and funder logos.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2020-oral-39",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "A plastic bag on the road: an autonomous car either brakes abruptly or drives over it and risks an accident.",
+   "takeaway": "A high-level RL policy that switches between low-level imitation-learned driving modes handles near-accident scenarios with a better safety-efficiency trade-off.",
+   "topics": [
+    "autonomous driving",
+    "reinforcement learning",
+    "imitation learning",
+    "hierarchical policies",
+    "safety"
+   ],
+   "n_slides": 12,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Reinforcement-learning-based control of imitative policies for near-accident driving.",
+     "summary": "Title slide over an accident photo; the speaker states that current autonomous vehicles cannot handle near-accident scenarios.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "In near-accident scenarios both abrupt braking and ignoring the obstacle are bad choices.",
+     "summary": "Two panels are revealed in turn: a nauseous passenger from abrupt braking and a crash from driving over.",
+     "devices": [
+      "progressive_build",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "question",
+     "headline": "Autonomous vehicles must balance safe and efficient driving in near-accident scenarios.",
+     "summary": "A single centred sentence states the required trade-off.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Near-accident scenarios are formalised as phase transitions: small state changes require large action changes.",
+     "summary": "A bird's-eye video of an occluded intersection illustrates a phase transition with its definition as caption.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "context",
+     "headline": "Phase transitions create distinct driving modes such as aggressive, timid and swerving.",
+     "summary": "Three simulator panels show the driving modes.",
+     "devices": []
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "method",
+     "headline": "Low-level policies learned by imitation per mode are switched by a high-level policy learned with RL.",
+     "summary": "An intersection icon switching among mode panels is extended with an imitation-learning network; the speaker explains why neither pure RL nor pure IL suffices.",
+     "devices": [
+      "diagram_morph",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "The hierarchical approach uses an RL agent to switch optimally between imitation-learned low-level policies.",
+     "summary": "A single summary sentence of the method with RL and IL coloured.",
+     "devices": [
+      "keyword_color",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "setup",
+     "headline": "The approach is evaluated on five near-accident driving scenarios.",
+     "summary": "A grid of five scenario thumbnails: cross traffic, wrong direction, merge, halting car, unprotected turn.",
+     "devices": []
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "setup",
+     "headline": "In the merge scenario the ego car must merge into the right lane as quickly as possible.",
+     "summary": "The scenario grid shrinks and the merge scenario plays enlarged.",
+     "devices": [
+      "zoom_inset"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "results",
+     "headline": "The hierarchical policy gives the best safety-efficiency trade-off and is preferred by users over the baselines.",
+     "summary": "Four synchronised videos of timid IL, aggressive IL, IL and the proposed method, the latter highlighted; the speaker reports the user-study preference.",
+     "devices": [
+      "video_grid",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "recap",
+     "headline": "Combining RL and IL handles near-accident driving with better safety and efficiency and is preferred by users.",
+     "summary": "Key Contributions bullet list.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "non_content",
+     "headline": "Sponsor logos.",
+     "summary": "Conference sponsor frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2020-oral-4",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Demonstrations alone often do not contain enough information to learn a task, e.g. spilling while pouring.",
+   "takeaway": "Turning LTL specifications into a differentiable loss lets learning from demonstration also satisfy precise task constraints, generalised by adversarial training.",
+   "topics": [
+    "learning from demonstration",
+    "temporal logic",
+    "robot manipulation",
+    "adversarial training"
+   ],
+   "n_slides": 1,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "method",
+     "headline": "LTL constraints become a differentiable loss added to the learning-from-demonstration objective and enforced over all inputs by adversarial training.",
+     "summary": "The only keyframe shows the title slide beside the speaker while the whole talk is spoken: motivation with a pouring example, the combined loss, a pouring experiment, and the adversarial counterexample loop.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2020-oral-40",
+   "contribution": "method",
+   "contribution_secondary": "theory",
+   "archetype": "paper_order",
+   "hook": "Video of a quadrotor flying acrobatic maneuvers using only onboard sensing and computation.",
+   "takeaway": "An end-to-end sensorimotor policy trained only in simulation on abstracted inputs flies acrobatic maneuvers on a real drone.",
+   "topics": [
+    "aerial robotics",
+    "sim-to-real",
+    "imitation learning",
+    "agile flight",
+    "sensorimotor control"
+   ],
+   "n_slides": 9,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Deep drone acrobatics.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "hook",
+     "headline": "A vision-based quadrotor with only onboard sensing flies acrobatic maneuvers with very high accelerations.",
+     "summary": "Full-frame video of the drone performing acrobatics while the speaker states the first-time claim.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "overview",
+     "headline": "A neural network maps images, IMU readings and a reference directly to thrust and body rates.",
+     "summary": "Our Approach: End-to-End Control diagram from inputs through a network to commands with a drone drawing.",
+     "devices": []
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "method",
+     "headline": "An asynchronous architecture processes feature tracks, IMU and reference streams arriving at different rates.",
+     "summary": "Bullets on asynchronous data, then the architecture with temporal convolutions per stream and an MLP.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "method",
+     "headline": "The controller is trained exclusively in simulation by imitating a privileged expert.",
+     "summary": "Simulated trajectories in a grid world play while the speaker explains the privileged optimal-control expert.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "The privileged expert has perfect state information that the sensorimotor policy lacks.",
+     "summary": "Simulated trajectory beside a real flight video under a Zero-Shot Sim2Real title.",
+     "devices": []
+    },
+    {
+     "page_start": 8,
+     "page_end": 10,
+     "role": "theory",
+     "headline": "The sim-to-real performance gap is upper bounded by the observation-model shift, which an abstraction function reduces.",
+     "summary": "Theoretical Contribution builds a bound and an abstraction inequality, then an illustration mapping images to feature tracks; the speaker closes with generalisation claims.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "closing",
+     "headline": "Lab and sponsor logos with a web link.",
+     "summary": "Closing frame with group logo and URL.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "non_content",
+     "headline": "Sponsor logos.",
+     "summary": "Conference sponsor frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2020-oral-41",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "A user has an internal reward function that the robot does not know.",
+   "takeaway": "Modelling the reward as a Gaussian process with actively chosen preference queries learns nonlinear rewards without hand-designed features.",
+   "topics": [
+    "reward learning",
+    "preference-based learning",
+    "gaussian processes",
+    "active learning",
+    "human-robot interaction"
+   ],
+   "n_slides": 13,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Active preference-based Gaussian process regression for reward learning.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "The robot learns the user's reward from pairwise trajectory preferences, illustrated with a minigolf task.",
+     "summary": "Icons of a user and a robot with reward thought bubbles, then a minigolf robot setup with a preference R(ξA) > R(ξB).",
+     "devices": [
+      "progressive_build",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Prior preference-based methods assume a reward linear in hand-designed features, and designing those features is hard.",
+     "summary": "The linear reward formula is shown, then dimmed behind a warning callout and an excerpt of an ad hoc feature definition from prior work.",
+     "devices": [
+      "spotlight_dim",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "insight",
+     "headline": "Modelling the reward as a nonlinear function of simple features avoids feature engineering, and GPs make this data-efficient.",
+     "summary": "With shot speed and angle as features, a linear reward only reaches corner shots; the slide adds R = f(ψ) over the target layout.",
+     "devices": [
+      "progressive_build",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "insight",
+     "headline": "Each query gives at most one bit, so queries should be generated actively.",
+     "summary": "Two sentences with keywords coloured next to the running minigolf image.",
+     "devices": [
+      "keyword_color",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "overview",
+     "headline": "The robot keeps a GP posterior, generates the most informative query, records the user response and refits.",
+     "summary": "A loop diagram from GP approximation to information-gain maximisation, user response and database, with the probit response model.",
+     "devices": [
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "qualitative",
+     "headline": "Optimal queries under a linear reward hit the ball to the boundaries.",
+     "summary": "Title card, then two query videos under the linear reward.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 13,
+     "role": "qualitative",
+     "headline": "Under the GP reward, optimal queries explore different target regions.",
+     "summary": "Title card, then two query videos with arrows to the landing regions and a caption.",
+     "devices": [
+      "side_by_side",
+      "annotated_image",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 15,
+     "role": "qualitative",
+     "headline": "The linear-reward policy misses while the GP-reward policy hits the desired targets.",
+     "summary": "Learned-policy videos for the linear reward, then beside the GP reward.",
+     "devices": [
+      "side_by_side",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 17,
+     "role": "results",
+     "headline": "The GP reward predicts user responses to random queries more accurately than the linear reward.",
+     "summary": "Prediction-accuracy bar chart with a significance bracket.",
+     "devices": [
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "results",
+     "headline": "Users rate trajectories optimal under the GP reward higher than under the linear reward.",
+     "summary": "User Ratings title page while the speaker reports the ratings.",
+     "devices": []
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "recap",
+     "headline": "Active preference-based GP regression learns reward functions in robotics; code is open source.",
+     "summary": "Key Idea sentence with a GitHub link and a thank-you.",
+     "devices": [
+      "qr_link",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "non_content",
+     "headline": "Sponsor logos.",
+     "summary": "Conference sponsor frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2020-oral-43",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Asks 'Why mimic bats?' and answers with agility, efficiency and safety around humans.",
+   "takeaway": "Fitting a first-principles bat-robot model with a wing-tail coupling term to few free-flight trials greatly improves its accuracy.",
+   "topics": [
+    "bio-inspired robots",
+    "flapping flight",
+    "system identification",
+    "aerial robotics"
+   ],
+   "n_slides": 8,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Data-driven modeling of a flapping bat robot with a single flexible wing surface.",
+     "summary": "Title slide with robot photos and a speaker inset.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Bats are agile, efficient and safe fliers, and the B2 robot mimics their flight with five actuators.",
+     "summary": "A 'Why Mimic Bats?' slide builds advantages with a bat photo, then the robot's properties and photo.",
+     "devices": [
+      "progressive_build",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Unsteady aerodynamics, a flexible membrane and a combined wing-tail surface make B2 hard to model.",
+     "summary": "Bullet list of modeling challenges beside a flight video.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "contributions",
+     "headline": "The existing first-principles model is extended with flight and load-cell data and additional coupling terms.",
+     "summary": "Contribution slide starts with the existing model diagram and adds data sources and added model terms with arrows into it.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 11,
+     "role": "method",
+     "headline": "Launched free flights with varied tail positions give data for estimating model parameters, with a wing-tail coupling term.",
+     "summary": "Free-Flight Data Collection bullets and launcher photos build up to a plot of 43 recorded flights; the speaker describes the coupling term and the parameter-estimation loop.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "results",
+     "headline": "Only a few training flights are needed to reduce model error substantially.",
+     "summary": "NRMSE versus number of training flights with bullet definitions and a bold result line.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "qualitative",
+     "headline": "The optimized model tracks actual flight trajectories better than the original model.",
+     "summary": "Animated trajectory plots for two tail settings comparing actual, baseline and optimized models.",
+     "devices": []
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "non_content",
+     "headline": "Sponsor logos.",
+     "summary": "Conference sponsor frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2020-oral-44",
+   "contribution": "theory",
+   "contribution_secondary": "method",
+   "archetype": "theory_first",
+   "hook": "Autonomous driving promises safety, but a predictive controller cannot see the road beyond its horizon.",
+   "takeaway": "Treating the road curvature beyond the horizon as an adversary yields provable safe sets that let short-horizon MPC drive safely.",
+   "topics": [
+    "autonomous driving",
+    "safe motion planning",
+    "model predictive control",
+    "viability theory"
+   ],
+   "n_slides": 5,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Safe motion planning for autonomous driving using an adversarial road model.",
+     "summary": "Title slide over a campus photo with speaker inset.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "A predictive path-following controller cannot guarantee staying on the road after its prediction horizon.",
+     "summary": "Motivation bullets with a car on a road, then an unknown road region beyond the horizon and the question of where and how fast the car can be; the speaker proposes treating the road as an adversary.",
+     "devices": [
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 6,
+     "role": "method",
+     "headline": "With a kinematic bicycle model in curvilinear coordinates, bounded curvature acts as an adversary under road and acceleration constraints.",
+     "summary": "Equations of the model are shown, the progress state is struck out, then road and acceleration constraints are added with a car-geometry figure.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "Discretising the dynamics gives a difference inclusion for discrete-time viability theory.",
+     "summary": "Discretised dynamics and the difference inclusion G(z,u).",
+     "devices": []
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "theory",
+     "headline": "Under mild assumptions an explicit set is a discriminating domain inside the constraints, with a velocity bound set by acceleration and curvature limits.",
+     "summary": "A boxed theorem with the set definition and bullets; the speech continues with the discriminating kernel, a neural-network classifier for MPC and a simulation comparison against baselines.",
+     "devices": [
+      "boxed_formula",
+      "text_slide"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2020-oral-45",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "States the proposal directly: a motion taxonomy that encodes manipulations as binary motion codes.",
+   "takeaway": "Motion codes from a mechanics-based taxonomy give an embedding whose distances reflect physical properties of motion, unlike word2vec.",
+   "topics": [
+    "manipulation",
+    "motion taxonomy",
+    "representation learning",
+    "knowledge representation"
+   ],
+   "n_slides": 5,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "method",
+     "headline": "A tree taxonomy of contact and trajectory attributes encodes manipulations as binary motion codes obtainable from demonstrations.",
+     "summary": "The keyframe shows the title slide while the speaker covers the motivation against word2vec, the taxonomy attributes and the pipeline for obtaining motion codes.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "setup",
+     "headline": "Motion codes are compared to word vectors from Google News, ConceptNet and Wikipedia word2vec models.",
+     "summary": "Experiments slide listing the three baseline embeddings.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "analysis",
+     "headline": "Word-vector distances do not reflect mechanical properties, whereas motion-code distances cluster mechanically similar motions.",
+     "summary": "A t-SNE projection of ConceptNet word vectors taken from the paper; the speaker also describes motion-code projections and concludes.",
+     "devices": [
+      "paper_figure_paste",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "closing",
+     "headline": "Thank you with contact emails and lab web link.",
+     "summary": "Thank-you slide with contact information and a website link.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "non_content",
+     "headline": "Sponsor logos.",
+     "summary": "Conference sponsor frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2020-oral-46",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Opens on the title slide.",
+   "takeaway": "A hybrid force and position NMPC lets an aerial manipulator with a delta arm write on surfaces.",
+   "topics": [
+    "aerial manipulation",
+    "model predictive control",
+    "force control",
+    "aerial robotics"
+   ],
+   "n_slides": 5,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Aerial manipulation using hybrid force and position NMPC applied to aerial writing.",
+     "summary": "Title slide with authors and lab logos; no speech is recorded.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "method",
+     "headline": "The hybrid model combines rigid-body Newton-Euler equations with quasi-static contact forces and moments.",
+     "summary": "Hybrid Model slide with equations whose terms are boxed and labelled, under a section strip with Method highlighted.",
+     "devices": [
+      "equation_annotation",
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "method",
+     "headline": "The NMPC computes optimal inputs, then motor thrusts, with closed-form delta-arm inverse kinematics.",
+     "summary": "NMPC slide with the optimisation problems, labelled callouts and a delta-arm sketch, under the section strip.",
+     "devices": [
+      "equation_annotation",
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "closing",
+     "headline": "The aerial robot writes 'Thanks' on a wall, with lab link and QR code.",
+     "summary": "Video of the drone writing on a board with a QR code and lab URL.",
+     "devices": [
+      "fullscreen_video",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "non_content",
+     "headline": "Sponsor logos.",
+     "summary": "Conference sponsor frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2020-oral-47",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "A video of human finger dexterity next to a robot, noting robots fail to generalise dexterous behaviour.",
+   "takeaway": "Approximating the mechanics as a mixed-integer convex program gives a global contact-trajectory optimisation model that keeps physical fidelity.",
+   "topics": [
+    "robot manipulation",
+    "contact-trajectory optimization",
+    "mixed-integer programming",
+    "dexterous manipulation"
+   ],
+   "n_slides": 13,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "hook",
+     "headline": "Dexterous manipulation is easy for humans but robots fail to generalise it across multi-contact settings.",
+     "summary": "Dexterity slide with a human hand video and an arrow to a robot gripper video.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Contact-trajectory optimization asks how a robot should interact to produce a given object motion.",
+     "summary": "Line drawings of a hand and of contact forces on a light bulb.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Prior work either models mechanics precisely with hard optimisation or approximates them for friendly formulations; this work sits between.",
+     "summary": "A dichotomy slide with two approach families, then a 'This Work' arrow placed between them.",
+     "devices": [
+      "field_map",
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 7,
+     "role": "context",
+     "headline": "The problem is governed by rigid-body dynamics, geometric consistency and contact mechanics.",
+     "summary": "Three relations appear one per click with icons, the not-yet-discussed ones dimmed.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 11,
+     "role": "gap",
+     "headline": "Bilinear torque terms, ill-defined distance functions and non-smooth complementarity make multi-contact modelling hard.",
+     "summary": "Three Fundamental Problems builds one difficulty per click on the same icons; the speaker then states the assumptions of the approach.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "method",
+     "headline": "Under these assumptions the problem can be written as a mixed-integer convex program.",
+     "summary": "A framed MICP definition with a note on convex cost and constraints.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "method",
+     "headline": "McCormick envelopes, disjoint convex regions and discrete contact assignments replace the three problematic relations.",
+     "summary": "The three problem icons reappear under the MICP title with citations.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 15,
+     "role": "method",
+     "headline": "The resulting global model is globally optimal and detects infeasibility at worst-case exponential complexity.",
+     "summary": "The full MIQP formulation and contact figure, then a list of inherited properties with the cost in red.",
+     "devices": [
+      "spotlight_dim",
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 18,
+     "role": "example",
+     "headline": "Given an object motion, the model returns contact locations, applied forces and reaction forces.",
+     "summary": "A triangle-on-table example builds from the given motion to the model's solution to a colour-coded list of outputs.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "demo",
+     "headline": "The method generates trajectories for different objects including non-convex polygons.",
+     "summary": "Two animations of planned manipulation of polygonal objects.",
+     "devices": []
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "demo",
+     "headline": "The method generates long-horizon trajectories with environment interaction in side and top views.",
+     "summary": "Sagittal and transversal views of planned interactions shown together.",
+     "devices": [
+      "video_grid"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 22,
+     "role": "demo",
+     "headline": "Generated solutions transfer to a real robot for in-place rotation and grasping.",
+     "summary": "Results title page, then two real-robot videos.",
+     "devices": [
+      "video_grid"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "limitations",
+     "headline": "The approach needs a feasible given object motion and explicit parameters and scales exponentially, limiting it to simple shapes and medium horizons.",
+     "summary": "The keyframe shows a grid of four real-robot videos while the speaker finishes the results, then gives a short conclusion and a list of limitations.",
+     "devices": [
+      "video_grid"
+     ]
+    }
+   ]
+  }
+ ]
+}

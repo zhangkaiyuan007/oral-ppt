@@ -1,0 +1,906 @@
+{
+ "decks": [
+  {
+   "talk_id": "icml2025-oral-47249",
+   "contribution": "method",
+   "contribution_secondary": "theory",
+   "archetype": "problem_gap_fix",
+   "archetype_secondary": "paper_order",
+   "hook": "Opens with the research question of how to proportionally summarize a large dataset of diverse opinions, visualised as users mapped to a slate of statements.",
+   "takeaway": "Specifying an LLM-based process through approximately answered queries makes proportional summarisation trustworthy, with guarantees that degrade gracefully with query error.",
+   "topics": [
+    "social choice",
+    "large language models",
+    "proportional representation",
+    "ai and democracy",
+    "summarization"
+   ],
+   "n_slides": 14,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents Generative Social Choice: The Next Generation at ICML 2025.",
+     "summary": "Title slide with authors, affiliations and a QR code linking to the paper.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "question",
+     "headline": "The goal is to summarise a large set of diverse opinions so that an x fraction of users controls an x fraction of the slate's words.",
+     "summary": "The problem statement is posed as a question and then illustrated with coloured user dots mapped to a slate of statements whose lengths reflect support.",
+     "devices": [
+      "progressive_build",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Ad hoc LLM-based methods for collective-response systems like Polis lack reliability, robustness and interpretability.",
+     "summary": "Motivating application in AI and democracy (Polis voting) is built up; LLMs add flexibility but raise hallucination and trust problems, shown in green and red bands.",
+     "devices": [
+      "progressive_build",
+      "problem_solution_pair"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 12,
+     "role": "insight",
+     "headline": "Decoupling the process into black-box queries with proven guarantees and empirically tested query implementations reduces trust in the whole system to trust in the queries.",
+     "summary": "The goal of a trustworthy LLM-based process is set against the generative social choice framework, built as two columns (theory vs instantiation) ending with the key observation.",
+     "devices": [
+      "progressive_build",
+      "parallel_columns",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "contributions",
+     "headline": "The new work lets the algorithm choose the number and lengths of statements and keeps guarantees under noisy queries.",
+     "summary": "Prior generative social choice and the next generation are contrasted as two numbered lists of features.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 19,
+     "role": "context",
+     "headline": "Proportional summarisation can be cast as participatory budgeting with users as voters and all possible statements as candidates.",
+     "summary": "The input (free-text opinions and a word budget) and a social-choice primer are built up with icons; the final click notes the novelty of a virtually infinite candidate space.",
+     "devices": [
+      "progressive_build",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 21,
+     "role": "method",
+     "headline": "A generative query proposes statements for a user subset and a discriminative query rates a user's agreement with a statement.",
+     "summary": "The two query types are introduced with their inputs and outputs as small icon rows.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 27,
+     "role": "method",
+     "headline": "The slate is built greedily by adding a statement only when enough users approve it to afford its length, then removing the covered users.",
+     "summary": "The slate generation algorithm is revealed step by step with icon notation and a user-by-statement rating table; the speaker notes perfect and approximate proportionality guarantees.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 30,
+     "role": "setup",
+     "headline": "PROSE implements the queries with GPT-4o and is evaluated on UCI drug-review and Polis Bowling Green data against zero-shot, clustering and unit-cost baselines.",
+     "summary": "Query implementations, datasets and four baselines are added in turn on one slide.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 31,
+     "role": "results",
+     "headline": "PROSE produces far fewer proportionality violations than all four baselines on Bowling Green, though not zero.",
+     "summary": "Bar chart of proportionality violation rates per method.",
+     "devices": []
+    },
+    {
+     "page_start": 32,
+     "page_end": 32,
+     "role": "results",
+     "headline": "PROSE achieves both higher mean and higher lowest-quartile agent utility than the baselines.",
+     "summary": "Stacked bar chart of mean and lowest-quartile utilities with significance markers.",
+     "devices": []
+    },
+    {
+     "page_start": 33,
+     "page_end": 34,
+     "role": "recap",
+     "headline": "Query frameworks increase the trustworthiness of LLM-based algorithms and LLMs can enable new forms of civic participation.",
+     "summary": "Two high-level takeaways are revealed one at a time, followed by thanks.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 35,
+     "role": "non_content",
+     "headline": "Venue bumper shown during Q&A.",
+     "summary": "ICML bumper frame; attached speech is a Q&A exchange on impossibility results.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2025-oral-47250",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Opens with human-LLM collaboration being everywhere, then walks through chat examples where LLMs jump to wrong conclusions.",
+   "takeaway": "Rewarding responses by their simulated long-term impact on the conversation turns LLMs from passive responders into active collaborators.",
+   "topics": [
+    "large language models",
+    "multi-turn interaction",
+    "reinforcement learning from human feedback",
+    "user simulation",
+    "human-ai collaboration"
+   ],
+   "n_slides": 20,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents CollabLLM, an ICML 2025 outstanding paper.",
+     "summary": "Title slide with author photos and Stanford/Microsoft logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "People increasingly collaborate with LLMs on editing, coding, math and science.",
+     "summary": "Diagram of human, LLM agent and environment linked to four task types.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 10,
+     "role": "gap",
+     "headline": "LLMs act as passive responders that jump to wrong conclusions instead of clarifying needs, wasting tokens or giving useless answers.",
+     "summary": "Two chat examples (a pasta recipe for a vegetarian, a patient with weak muscles) are built line by line and labelled inefficient and useless, then summarised in bullets.",
+     "devices": [
+      "progressive_build",
+      "annotated_image",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 14,
+     "role": "gap",
+     "headline": "Single-turn preference rewards favour responses that look helpful now but are not useful over a conversation.",
+     "summary": "A query with two candidate responses (full article vs clarifying question) is built up to show single-turn rewards prefer the article.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "insight",
+     "headline": "Responses should be rewarded by their long-term impact on the conversation, giving a multiturn-aware reward.",
+     "summary": "Green box states CollabLLM's aim, followed by the key insight in coloured text.",
+     "devices": [
+      "keyword_color",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 21,
+     "role": "insight",
+     "headline": "A response's long-term impact can be estimated by sampling future conversations and scoring how well the response helped.",
+     "summary": "Under the key question, a diagram of context, LLM, response and sampled futures is built up with a reward loop; the final click notes this requires sampling future trajectories.",
+     "devices": [
+      "progressive_build",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 23,
+     "role": "method",
+     "headline": "An LLM prompted with task, persona and context role-plays the user to generate synthetic future conversations.",
+     "summary": "Inputs to the user simulator and a synthetic dialogue between simulator and model are revealed.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 27,
+     "role": "method",
+     "headline": "The multiturn-aware reward averages task and efficiency/interactivity rewards over several simulated conversations.",
+     "summary": "Numbered steps (sample, compute reward, average) are revealed in sync with the sample-and-reward diagram.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "overview",
+     "headline": "CollabLLM combines collaborative simulation, multiturn-aware reward estimation and reinforcement fine-tuning.",
+     "summary": "Three-item summary with icons of the framework's components.",
+     "devices": []
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "gap",
+     "headline": "Popular benchmarks are single-turn and assume clear, unambiguous inputs.",
+     "summary": "Screenshots of BigCodeBench, HotpotQA and MathVista under a question title with a red verdict line.",
+     "devices": [
+      "question_slide",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 32,
+     "role": "setup",
+     "headline": "Models are evaluated on three new multiturn benchmarks with task-performance, token and interactivity metrics against a base and a proactively prompted Llama-3.1-8B.",
+     "summary": "Icons for MediumDocEdit-Chat, BigCodeBench-Chat and Math-Chat with metrics, then a slide on CollabLLM vs base and proactive base.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 34,
+     "role": "results",
+     "headline": "CollabLLM improves task performance, efficiency and interactivity by 18%, 13% and 46% on average over the baselines.",
+     "summary": "A single-benchmark table expands to all three benchmarks with a coloured summary line.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 35,
+     "role": "results",
+     "headline": "In a 201-person writing study CollabLLM yields better documents and interaction ratings and cuts time by over 10%.",
+     "summary": "Violin plots of document quality, interaction experience and time spent with a green verdict bar.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 39,
+     "role": "qualitative",
+     "headline": "Participants describe the base model as over-agreeable, the proactive base as redundant, and CollabLLM as asking the right questions.",
+     "summary": "Representative participant quotes per model are revealed one by one in model colours.",
+     "devices": [
+      "progressive_build",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 40,
+     "page_end": 40,
+     "role": "results",
+     "headline": "CollabLLM maintains interaction ratings across turns while the base model degrades after several turns.",
+     "summary": "Line chart of interaction rating every three turns with a callout.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 41,
+     "page_end": 41,
+     "role": "results",
+     "headline": "On Abg-CoQA CollabLLM asks about three times more questions on ambiguous queries while barely changing behaviour on clear ones.",
+     "summary": "Action-level accuracy table for GPT-4o, base and CollabLLM with a green verdict box.",
+     "devices": [
+      "minimal_table",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 42,
+     "page_end": 42,
+     "role": "recap",
+     "headline": "CollabLLM redefines the objective with a longer lens on what matters in human-AI collaboration.",
+     "summary": "Thank-you slide with a one-line summary, links, QR code and team photos; followed by Q&A.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 43,
+     "page_end": 43,
+     "role": "non_content",
+     "headline": "Venue bumper during the award ceremony.",
+     "summary": "ICML bumper frame with speech about the outstanding paper certificate.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2025-oral-47251",
+   "contribution": "empirical_study",
+   "contribution_secondary": "theory",
+   "archetype": "diagnosis_then_fix",
+   "hook": "Opens with the success of autoregressive LLMs and the recent emergence of faster diffusion language models, asking what their strengths and limits are.",
+   "takeaway": "Masked diffusion models train on subproblems of very uneven difficulty, and simple adaptive token ordering at inference sidesteps the poorly trained ones.",
+   "topics": [
+    "masked diffusion models",
+    "language modeling",
+    "token ordering",
+    "inference strategies",
+    "learning theory"
+   ],
+   "n_slides": 16,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents Train for the Worst, Plan for the Best: Understanding Token Ordering in Masked Diffusions.",
+     "summary": "Title slide with author photos and logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Masked diffusion models are emerging as a faster alternative to left-to-right autoregressive language models, raising the question of their strengths and limitations.",
+     "summary": "Autoregressive LLM products with the next-token factorisation, then a video clip while the speaker introduces diffusion LMs and the motivating question.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "signpost",
+     "headline": "The talk moves to preliminaries of masked diffusion models.",
+     "summary": "Outline with the current section highlighted.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 9,
+     "role": "context",
+     "headline": "Masked diffusion models learn to predict masked tokens with a cross-entropy objective and generate by unmasking random positions.",
+     "summary": "Forward masking process, denoising network and score-entropy loss are built on one example sentence, followed by the inference procedure.",
+     "devices": [
+      "progressive_build",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "context",
+     "headline": "The MDM loss equals an any-order autoregressive loss, so MDMs solve exponentially more subproblems than autoregressive models.",
+     "summary": "Observation and equation from prior work, with a red final line on the number of subproblems.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "signpost",
+     "headline": "The talk moves to the hardness of MDMs at training time.",
+     "summary": "Outline with the current section highlighted.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 14,
+     "role": "theory",
+     "headline": "For a simple left-to-right distribution, no polynomial-time algorithm can compute the MDM posterior for masked positions, though it is easy for autoregressive models.",
+     "summary": "Informal theorem with a token-dependency diagram, contrasting easy autoregressive and hard MDM subproblems.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 17,
+     "role": "motivating_evidence",
+     "headline": "Training transformers on fixed token orders shows that orders further from left-to-right scale worse, so some MDM subproblems are poorly learned.",
+     "summary": "Setup with permutation-based log-likelihood, then scaling curves per permutation, then a takeaway box.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 19,
+     "role": "gap",
+     "headline": "Vanilla MDM inference unmasks random positions, but not all marginals are trained equally well.",
+     "summary": "Two-step vanilla inference procedure with a red final line.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 22,
+     "role": "method",
+     "headline": "Adaptive MDM inference chooses which positions to unmask using simple confidence rules such as top probability, probability margin or entropy.",
+     "summary": "Position-selection rules are added with small bar illustrations of top probability and margin.",
+     "devices": [
+      "progressive_build",
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "results",
+     "headline": "Adaptive inference raises Sudoku accuracy from 6.88% to 89.49%, beating larger autoregressive models trained with the solver's order.",
+     "summary": "Takeaway bullets with bold numbers beside a table from the paper.",
+     "devices": [
+      "paper_table_paste",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "results",
+     "headline": "Adaptive inference mostly outperforms vanilla inference for LLaDA-8B on coding and math tasks.",
+     "summary": "Paper table of inference strategies across HumanEval, Math, MMLU and ROCStories.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 26,
+     "role": "recap",
+     "headline": "MDMs train on subproblems of widely varying complexity, and adaptive inference avoids poorly trained ones.",
+     "summary": "Takeaways with future directions, then a poster callout is added.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2025-oral-47254",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Opens with a TL;DR: thousands of sparse decision trees that beat greedy trees and are 100x faster than optimal ones.",
+   "takeaway": "Optimising only the top of a decision tree while assuming greedy subtrees gives near-optimal trees and Rashomon sets orders of magnitude faster than exact methods.",
+   "topics": [
+    "decision trees",
+    "interpretable machine learning",
+    "combinatorial optimization",
+    "rashomon set",
+    "tabular data"
+   ],
+   "n_slides": 20,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents Near-Optimal Decision Trees in a SPLIT Second.",
+     "summary": "Title slide with authors and institution logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "contributions",
+     "headline": "The method yields thousands of sparse trees that beat CART/greedy trees and are about 100x faster to compute than optimal trees.",
+     "summary": "TL;DR bullets revealed one at a time.",
+     "devices": [
+      "progressive_build",
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 8,
+     "role": "context",
+     "headline": "Trees are interpretable, optimal trees approach state-of-the-art on noisy tabular data, and the Rashomon effect motivates finding many good trees.",
+     "summary": "Why-trees bullets built up with a small tree illustration.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "context",
+     "headline": "The objective is misclassification loss plus a sparsity penalty on the number of leaves.",
+     "summary": "Boxed objective with labelled terms and a closing question on why prior approaches fail.",
+     "devices": [
+      "equation_annotation",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 13,
+     "role": "gap",
+     "headline": "Greedy tree induction is fast but can lock in a wrong early split, giving suboptimal objectives.",
+     "summary": "After a blank transition, the greedy definition is shown with an example tree whose wrong split is circled, then placed top-left on an objective-vs-runtime plot.",
+     "devices": [
+      "progressive_build",
+      "annotated_image",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 16,
+     "role": "gap",
+     "headline": "Optimal decision tree methods reach the best objective but take far too long because the search explodes combinatorially.",
+     "summary": "Optimal tree added bottom-right on the plot, then overlaid with an exploding grid of candidate trees.",
+     "devices": [
+      "progressive_build",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 18,
+     "role": "gap",
+     "headline": "The goal is to split the difference: optimal-level objective at near-greedy runtime.",
+     "summary": "Objective-vs-runtime plot with greedy and optimal marked with crosses, then LicketySPLIT added bottom-left with a check mark.",
+     "devices": [
+      "progressive_build",
+      "field_map",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 21,
+     "role": "insight",
+     "headline": "Choose the best splits near the top assuming greedy behaviour below, since the gap between greedy and optimal shrinks further down the tree.",
+     "summary": "Optimal tree and SPLIT step 1 are drawn side by side with their one-line rules; the final click adds the reason.",
+     "devices": [
+      "progressive_build",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 23,
+     "role": "method",
+     "headline": "SPLIT then re-optimises the greedy subtrees conditioned on the chosen prefix, monotonically improving the tree.",
+     "summary": "SPLIT step 1 and step 2 diagrams with an arrow replacing greedy subtrees by optimal ones.",
+     "devices": [
+      "progressive_build",
+      "before_after"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 26,
+     "role": "method",
+     "headline": "Post-processing is fastest at a lookahead depth of about half the total depth and remains exponentially faster than an optimal approach.",
+     "summary": "Bullets with the lookahead-depth formula and complexity statement beside the two-step diagram.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 30,
+     "role": "method",
+     "headline": "LicketySPLIT applies the lookahead-one idea recursively, giving runtime O(nk^2d^2).",
+     "summary": "Stage 1 and stage 2 tree diagrams built up with a recursion arrow and runtime.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 36,
+     "role": "results",
+     "headline": "SPLIT and LicketySPLIT match GOSDT's objectives on several datasets while running 100-500x faster.",
+     "summary": "Under a question title, a results table is filled column by column for HELOC and then extended to COMPAS and Netherlands.",
+     "devices": [
+      "progressive_build",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 43,
+     "role": "method",
+     "headline": "RESPLIT approximates the Rashomon set by enumerating near-optimal prefixes and taking cross products of subtrees at least as good as greedy.",
+     "summary": "Rashomon set definition, stacked prefix trees and left/right completion sets are built up step by step.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 44,
+     "page_end": 47,
+     "role": "results",
+     "headline": "RESPLIT is orders of magnitude faster than exact Rashomon set enumeration with almost perfectly correlated variable importances.",
+     "summary": "Runtime table and bullets are built up, ending with variable-importance correlations near 1.",
+     "devices": [
+      "progressive_build",
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 48,
+     "page_end": 48,
+     "role": "closing",
+     "headline": "Pointers to the paper, code and poster.",
+     "summary": "Thank-you slide with QR codes for paper and GitHub and the poster location.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 49,
+     "page_end": 49,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame with Q&A speech.",
+     "devices": []
+    },
+    {
+     "page_start": 50,
+     "page_end": 51,
+     "role": "backup",
+     "headline": "Post-processing slides are revisited to answer a question about why re-optimising subtrees is needed.",
+     "summary": "Optimal post-processing and SPLIT step diagrams shown again during Q&A.",
+     "devices": []
+    },
+    {
+     "page_start": 52,
+     "page_end": 52,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame with Q&A speech about data conditions where the method degrades.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2025-oral-47255",
+   "contribution": "method",
+   "contribution_secondary": "theory",
+   "archetype": "paper_order",
+   "hook": "Opens by framing the work as a case study in ML guiding mathematical intuition, with the idea that an image can prove or disprove a statement.",
+   "takeaway": "Neural implicit representations trained on a probabilistic conflict loss can discover plane colourings that lead to new formal results on Hadwiger-Nelson variants.",
+   "topics": [
+    "ai for mathematics",
+    "implicit neural representations",
+    "combinatorics",
+    "graph coloring",
+    "scientific discovery"
+   ],
+   "n_slides": 24,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 2,
+     "role": "title",
+     "headline": "The talk presents Neural Discovery in Mathematics: Do Machines Dream of Colored Planes?",
+     "summary": "Title slide with a coloured tiling figure, then an about-us slide with an illustrated group portrait of the five authors.",
+     "devices": [
+      "teaser_on_title"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "signpost",
+     "headline": "The talk has three parts: the problem, the implicit-representation approach, and results.",
+     "summary": "Agenda slide with numbered parts and slide counts.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Extremal problems have two sides: constructing an extremal structure and proving its optimality; the work targets constructions.",
+     "summary": "Pasted lecture-note excerpt with highlighted sentences under a question title.",
+     "devices": [
+      "question_slide",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 7,
+     "role": "context",
+     "headline": "The chromatic number of the plane is known to lie between 5 and 7, with upper bounds coming from explicit tessellation colourings.",
+     "summary": "Problem box, de Grey's lower-bound theorem and the upper-bound paragraph are revealed while other parts stay greyed.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "example",
+     "headline": "Shifted square and hexagon tilings give valid 7-colourings when scaled so no unit segment joins two same-coloured points.",
+     "summary": "Full-slide tilings with matchsticks drawn on them.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "signpost",
+     "headline": "The talk moves to the implicit-representation approach.",
+     "summary": "Agenda slide with the second part highlighted.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 13,
+     "role": "method",
+     "headline": "Relaxing colourings to per-point colour distributions gives a differentiable loss counting expected unit-distance conflicts.",
+     "summary": "Question, idea with the loss equation, and challenge are revealed in turn with the rest greyed.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 15,
+     "role": "method",
+     "headline": "A feed-forward network with sine activations is trained by batched gradient descent on Monte Carlo sampled matchsticks.",
+     "summary": "Candidate parameterisations, then the algorithm box with the update rule.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 18,
+     "role": "demo",
+     "headline": "Training the network for six colours makes a structured tiling of pentagon-like rods emerge from noise.",
+     "summary": "Untrained network output, training video and the converged colouring shown full screen.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "limitations",
+     "headline": "The learned six-colouring is not exact: any matchstick length leaves conflicts inside or between colour regions.",
+     "summary": "Zoomed colouring with a matchstick drawn to show the conflict.",
+     "devices": [
+      "annotated_image",
+      "zoom_inset"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "results",
+     "headline": "The network rediscovers Pritikin's known colouring of 99.985% of the plane with six colours, showing the principle works.",
+     "summary": "Assertion title with pasted figures from prior work and the prior theorem, ending with a pointer to variants.",
+     "devices": [
+      "assertion_title",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "results",
+     "headline": "For the fraction of the plane that must be removed for c-colourability, numerics recover prior bounds and improve the five-colour case.",
+     "summary": "Table of prior, numerical and formalised percentages with the five-colour improvement in bold and the resulting theorem.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 24,
+     "role": "qualitative",
+     "headline": "The network's five-colouring is formalised by isolating a tile, discretising it and polishing it.",
+     "summary": "Full-slide network output, then a boxed region and its pixel grid.",
+     "devices": [
+      "zoom_inset",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 28,
+     "role": "theory",
+     "headline": "Six-colourings with the last colour avoiding distance d exist for an interval much wider than previously known.",
+     "summary": "The off-diagonal problem and prior constructions are revealed with greyed parts, a prior construction figure is shown, and the new theorem is highlighted.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 30,
+     "role": "qualitative",
+     "headline": "The network output for the off-diagonal variant is turned into a construction by identifying its tile shapes.",
+     "summary": "Full-slide colouring, then the same image with geometric shapes and measurements drawn on it.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 31,
+     "role": "closing",
+     "headline": "Pointer to the poster and recruitment.",
+     "summary": "Thank-you slide with a poster image, location, logos and a join-us call.",
+     "devices": []
+    },
+    {
+     "page_start": 32,
+     "page_end": 32,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame with Q&A speech.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

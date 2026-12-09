@@ -1,0 +1,1553 @@
+{
+ "decks": [
+  {
+   "talk_id": "icml2025-oral-47270",
+   "contribution": "method",
+   "contribution_secondary": "theory",
+   "archetype": "problem_gap_fix",
+   "hook": "Opens with MCMC on general graphs as a fundamental tool with a list of applications.",
+   "takeaway": "Moving the history-driven self-repellence from the kernel into the target distribution keeps near-zero variance while making it O(1) per sample and usable with any MCMC sampler.",
+   "topics": [
+    "mcmc",
+    "random walks",
+    "graph sampling",
+    "nonlinear markov chains"
+   ],
+   "n_slides": 22,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "History-Driven Target extends self-repellent MCMC beyond kernel modification on general graphs.",
+     "summary": "Title page with authors, NC State affiliation and venue.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "MCMC on graphs samples from a distribution known up to a constant to estimate expectations over infeasibly large state spaces.",
+     "summary": "Defines graph MCMC and lists applications from bot detection to Ising models, with icons and logos.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "question",
+     "headline": "An efficient graph sampler must be scale invariant, provably convergent and sample-efficient.",
+     "summary": "Three numbered design criteria for graph samplers, summarised in a three-part circle diagram.",
+     "devices": []
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "context",
+     "headline": "The self-repellent random walk uses visit history to reach near-zero sampling variance while still converging to the target.",
+     "summary": "Introduces the authors' earlier SRRW kernel, its nonlinear form and its benefits (convergence, scale invariance, O(1/alpha) variance).",
+     "devices": [
+      "keyword_color",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "SRRW costs O(degree) per sample, requires reversible base chains and needs memory proportional to the state space.",
+     "summary": "Contrasts lightweight Metropolis-Hastings with SRRW's precomputed transition probabilities, then lists the reversibility and memory issues; a green box previews that HDT addresses the first two.",
+     "devices": [
+      "side_by_side",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "insight",
+     "headline": "Instead of altering the walker's kernel, HDT modifies the target distribution based on history.",
+     "summary": "Two flowcharts side by side: SRRW's kernel modification versus HDT's adaptive target that plugs into any sampler.",
+     "devices": [
+      "side_by_side",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "HDT multiplies the original target by a repellence penalty and only needs unnormalised values, so it wraps any sampler at O(1) cost.",
+     "summary": "The HDT formula with labelled terms and its advantages, shown via the MHRW acceptance rate.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "theory",
+     "headline": "HDT is unbiased, keeps SRRW's O(1/alpha) variance and is provably more cost-efficient than SRRW.",
+     "summary": "Three theoretical guarantees with references to the theorems in the paper.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "results",
+     "headline": "HDT improves every tested base MCMC sampler on real-world graphs.",
+     "summary": "NRMSE and TVD curves for baselines (dashed) versus HDT versions (solid) for MHRW, MTM and MHDA.",
+     "devices": [
+      "assertion_title",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "results",
+     "headline": "Under a fixed computational budget HDT beats SRRW, more so on denser graphs.",
+     "summary": "TVD versus computational cost on Facebook and p2p-Gnutella graphs, with annotations on degree.",
+     "devices": [
+      "assertion_title",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "method",
+     "headline": "An LRU cache tracks only recent states and extrapolates missing frequencies from cached neighbours.",
+     "summary": "Describes the heuristic memory reduction scheme with an annotated extrapolation formula.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "results",
+     "headline": "HDT with an LRU cache gives 10% smaller TVD than MHRW with over 90% memory reduction.",
+     "summary": "TVD curves for several compression ratios on two graphs.",
+     "devices": [
+      "assertion_title",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "recap",
+     "headline": "HDT makes history-aware MCMC practical, universal, cost-efficient and scalable.",
+     "summary": "Checklist of four conclusions.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "closing",
+     "headline": "Thank you; questions and poster location.",
+     "summary": "Thanks, Q&A, poster booth and arXiv QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 22,
+     "role": "backup",
+     "headline": "Backup slides compare SRRW and HDT and state the deterministic, stochastic and cost-based theorems.",
+     "summary": "Comparison table and theorem statements for ODE stability, SLLN/CLT and cost-based CLT.",
+     "devices": [
+      "text_slide"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2025-oral-47271",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "archetype_secondary": "example_driven",
+   "hook": "An analogy from psychology: humans improve a skill by deliberate practice on harder material rather than repeating the same song.",
+   "takeaway": "Generating samples that are hard for the current learner, via entropy-guided diffusion sampling when validation plateaus, improves the scaling of synthetic training data.",
+   "topics": [
+    "synthetic data",
+    "diffusion models",
+    "image classification",
+    "scaling laws",
+    "active learning"
+   ],
+   "n_slides": 15,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Deliberate practice improves the scaling laws of synthetic data.",
+     "summary": "Title with authors, Meta logo and a QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "hook",
+     "headline": "Humans keep improving only when they practice deliberately on harder material.",
+     "summary": "Hand-drawn skill-versus-time curves for just practice versus deliberate practice, explained with learning guitar.",
+     "devices": [
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "insight",
+     "headline": "Neural networks can likewise keep improving if challenging examples are added once they plateau on the current data.",
+     "summary": "The same hand-drawn curves relabelled as accuracy versus time for neural networks.",
+     "devices": [
+      "metaphor_figure",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Current training relies on expensive, static datasets that do not adapt to the model and are used inefficiently.",
+     "summary": "Three numbered problems with the current paradigm next to a box previewing deliberate practice with synthetic data.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "motivating_evidence",
+     "headline": "Naively adding synthetic ImageNet data yields diminishing returns because samples are near duplicates.",
+     "summary": "Accuracy versus synthetic dataset size plateaus; a grid of nearly identical yellow school buses illustrates the lack of diversity.",
+     "devices": [
+      "assertion_title",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "insight",
+     "headline": "DP directly generates informative samples instead of generating many and pruning the easy ones.",
+     "summary": "Regular samples of school buses, then entropy-guided samples with varied colours and backgrounds appear beside them.",
+     "devices": [
+      "side_by_side",
+      "running_example",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "overview",
+     "headline": "A criterion-guided generator replaces the expensive generate-then-select pipeline.",
+     "summary": "Two pipeline diagrams: generator plus selector versus a generator guided by the learner's criterion; states assumptions and goal.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "context",
+     "headline": "Each DDIM denoising step carries an x0 approximation that already shows the image's features.",
+     "summary": "Diffusion sampling equation with a row of x0 estimates of a school bus over the denoising steps.",
+     "devices": [
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "method",
+     "headline": "Adding the gradient of classifier entropy on x0 to the score at inference time yields hard, rare samples.",
+     "summary": "The modified score equation, then regular versus entropy-guided bus samples.",
+     "devices": [
+      "boxed_formula",
+      "side_by_side",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 16,
+     "role": "overview",
+     "headline": "DP starts from naive data and adds entropy-guided samples whenever validation accuracy plateaus, then resumes training.",
+     "summary": "Four numbered steps (initial data, patience, entropy-guided generation, resume) revealed next to accuracy and loss curves with the added-data bumps.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "results",
+     "headline": "DP matches static training with 7.5x less data on ImageNet-100 and about 20x less on ImageNet-1k.",
+     "summary": "Accuracy versus data size curves for DP and static generation on both datasets.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "results",
+     "headline": "DP beats prior synthetic-data work with millions fewer samples and surpasses real data on ImageNet-R and Sketch.",
+     "summary": "Three bullets with highlighted numbers above the paper's comparison table.",
+     "devices": [
+      "paper_table_paste",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "recap",
+     "headline": "Not all samples contribute equally; prioritising challenging ones is the key to better scaling.",
+     "summary": "Three takeaways on informative samples, guidance as one route, and untapped generative capacity.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "closing",
+     "headline": "Thank you; see you at the poster session.",
+     "summary": "Thanks, poster time and a QR code next to a school bus illustration.",
+     "devices": [
+      "qr_link",
+      "bookend"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "non_content",
+     "headline": "Venue bumper shown during Q&A.",
+     "summary": "ICML logo frame while audience questions are answered.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2026-oral-71029",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Post-training is bottlenecked by data: we cannot tell which long-tail cases our data still misses.",
+   "takeaway": "Measuring and filling missing task-relevant features in sparse-autoencoder space yields more effective synthetic post-training data with far fewer samples.",
+   "topics": [
+    "llm post-training",
+    "synthetic data",
+    "sparse autoencoders",
+    "interpretability",
+    "data diversity"
+   ],
+   "n_slides": 16,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 2,
+     "role": "title",
+     "headline": "Diverse synthetic data can be produced in LLM feature space with sparse autoencoders.",
+     "summary": "Title page with affiliations, then a project page with authors and QR links to project, Hugging Face and GitHub.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "signpost",
+     "headline": "The talk covers background, method, experiments and conclusion.",
+     "summary": "Numbered outline with one-line descriptions.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Post-training is bottlenecked by data because we lack a metric for which long-tail cases are still missing.",
+     "summary": "Bullets on costly data and long-tail cases with a head/long-tail curve and a red key-problem band asking how to identify and generate missing cases.",
+     "devices": [
+      "question_slide",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "motivating_evidence",
+     "headline": "Text- and embedding-space diversity metrics correlate only weakly with downstream performance.",
+     "summary": "Authors' preliminary correlation analysis between diversity metrics and AUPRC, introduced by the question of which space to use.",
+     "devices": [
+      "question_slide",
+      "paper_figure_paste",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "insight",
+     "headline": "Measure coverage in SAE feature space, then synthesise data for the missing features.",
+     "summary": "Two numbered idea cards: feature activation coverage as a metric and targeted synthesis for missing features.",
+     "devices": [
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "theory",
+     "headline": "Generalisation error is bounded by a distribution gap term and a sampling error term.",
+     "summary": "A boxed theorem with an error upper bound splits into two terms, each mapped to what to do about it.",
+     "devices": [
+      "boxed_formula",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "context",
+     "headline": "SAEs map LLM embeddings to sparse, interpretable features whose meaning can be read from activating spans.",
+     "summary": "Preliminary on sparse autoencoders with an architecture figure and example top-activating spans.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "Extract features from anchor and seed data, find the missing ones, and synthesise samples that activate them.",
+     "summary": "Three-step pipeline for reducing the distribution gap with a key-insight bar that better data covers missing features.",
+     "devices": [
+      "takeaway_line",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "Contrastive two-step generation with strong and weak examples lowers synthetic-set entropy and sampling error.",
+     "summary": "Naive one-step prompting versus the contrastive two-step prompt, with a key-insight bar.",
+     "devices": [
+      "side_by_side",
+      "problem_solution_pair",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "results",
+     "headline": "FAC synthesis beats baselines across four tasks with about 150x less data.",
+     "summary": "Main results table and data-efficiency plot with two takeaway bullets.",
+     "devices": [
+      "paper_table_paste",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "analysis",
+     "headline": "Performance tracks feature coverage, not the number of samples per feature.",
+     "summary": "Correlation plot between FAC and AUPRC and a feature-proportion sweep, explained as why it works.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "results",
+     "headline": "Synthetic data transfers across model families, with a weak-to-strong effect.",
+     "summary": "Table and bar chart of gains when data generated with one family trains others.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "results",
+     "headline": "Iterating the pipeline keeps finding blind spots and improving the model.",
+     "summary": "Bar chart of base versus self-improved rounds.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "recap",
+     "headline": "Coverage is a better objective than diversity, and interpretability becomes a control surface.",
+     "summary": "Three numbered conclusions followed by thanks.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML logo frame.",
+     "devices": []
+    },
+    {
+     "page_start": 17,
+     "page_end": 19,
+     "role": "backup",
+     "headline": "Experiment slides are revisited to answer audience questions.",
+     "summary": "The transfer and main-results slides reappear during Q&A.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2026-oral-71030",
+   "contribution": "method",
+   "archetype": "contribution_walkthrough",
+   "archetype_secondary": "problem_gap_fix",
+   "hook": "Opens with scaling laws: once model size is fixed, data is the only lever left and volume alone gives diminishing returns.",
+   "takeaway": "Scoring candidate data by its optimizer-preconditioned projected utility against a benchmark-aligned proxy, at every step and with little overhead, gives better LLM pre-training than static or raw-gradient selection.",
+   "topics": [
+    "llm pre-training",
+    "data selection",
+    "optimizers",
+    "data efficiency"
+   ],
+   "n_slides": 22,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "OPUS performs efficient and principled data selection at every iteration of LLM pre-training.",
+     "summary": "Title page with author list, presenter and university imagery.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Under scaling laws, with model size fixed, data is the only lever and volume alone gives diminishing returns.",
+     "summary": "Chinchilla-style loss formula and curve with a highlighted diminishing-returns note.",
+     "devices": [
+      "assertion_title",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "High-quality text is running out and repetition cannot replace it, so pre-training must shift to better tokens.",
+     "summary": "Data-wall projection and repetition-return plots, with a bottom band stating the question is which data, not how much.",
+     "devices": [
+      "assertion_title",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Static filters ignore the evolving model and dynamic selectors score in raw-gradient space misaligned with modern optimizers.",
+     "summary": "Two panels on static and dynamic selection with schematic plots, ending in a call for a principled dynamic recipe.",
+     "devices": [
+      "assertion_title",
+      "side_by_side",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "question",
+     "headline": "Pre-training data selection must be principled, reliable and efficient.",
+     "summary": "Three requirements listed as the main content of the slide.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "method",
+     "headline": "Data utility must be measured on the optimizer's effective update, not on the raw gradient.",
+     "summary": "Utility definition with an optimizer-induced preconditioner, and three columns deriving the preconditioner for SGD, AdamW and Muon.",
+     "devices": [
+      "parallel_columns",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "method",
+     "headline": "A first-order expansion turns utility into an importance (alignment) term minus a diversity (redundancy) term.",
+     "summary": "Tractable score with coloured importance and diversity terms; the next click highlights the validation gradient and asks how to choose a good validation set.",
+     "devices": [
+      "equation_annotation",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "Bench-Proxy retrieves benchmark-aligned documents from the pre-training corpus as a reliable validation set.",
+     "summary": "Retrieval pipeline from benchmark samples to an in-distribution proxy pool, with a small bar chart showing Bench-Proxy beats other validation choices.",
+     "devices": [
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "Ghost gradients and CountSketch projections make every-step selection cost only 4.7% over random.",
+     "summary": "Bullets on naive online scoring cost and the two efficiency techniques, beside a runtime bar chart.",
+     "devices": [
+      "takeaway_line",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "overview",
+     "headline": "OPUS combines proxy construction, projected utility estimation and Boltzmann sampling in one training loop.",
+     "summary": "Full pipeline diagram with notation panel reassembling all components.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "results",
+     "headline": "Under Muon, OPUS achieves the best average across 10 benchmarks for GPT-2 Large and XL.",
+     "summary": "Two horizontal bar charts of average benchmark performance.",
+     "devices": []
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "results",
+     "headline": "Under AdamW, OPUS also achieves the best average across 10 benchmarks.",
+     "summary": "Same bar-chart layout for the AdamW optimizer.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "results",
+     "headline": "Selecting only from mid-quality data, OPUS beats baselines trained on higher-quality data.",
+     "summary": "Bar charts for the strict regime combined with static quality filters.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "results",
+     "headline": "OPUS reaches random selection's 60B-token loss with about 17B tokens.",
+     "summary": "Validation loss curves for OPUS and baselines on two model sizes.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "results",
+     "headline": "OPUS gives the lowest domain perplexity on FineWeb and FineWeb-Edu.",
+     "summary": "Full perplexity tables with a side callout and highlighted rows.",
+     "devices": [
+      "paper_table_paste",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "results",
+     "headline": "In continued pre-training of Qwen3-8B, OPUS at 0.5B tokens beats random at 3B.",
+     "summary": "Radar and bar charts on SciAssess and OlympicArena.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "extension",
+     "headline": "Without any training, a single OPUS scoring pass filters toxic and spam text from clean documents.",
+     "summary": "Case study listing selected and rejected documents.",
+     "devices": []
+    },
+    {
+     "page_start": 19,
+     "page_end": 20,
+     "role": "closing",
+     "headline": "Thanks to the collaborators.",
+     "summary": "Photo grid of the team, then a thanks page with QR codes for paper, code and WeChat.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 22,
+     "role": "backup",
+     "headline": "Boltzmann sampling beats greedy top-k, and OPUS is stable across hyperparameters.",
+     "summary": "Ablation slides after the closing on sampling strategy and buffer size, temperature and sketch dimension.",
+     "devices": [
+      "takeaway_line"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2026-oral-71031",
+   "contribution": "benchmark_dataset",
+   "archetype": "problem_gap_fix",
+   "hook": "A bar chart builds up, benchmark by benchmark, how every math benchmark from GSM8K to HLE has saturated.",
+   "takeaway": "Replacing full verification with checking only claims of mistakes lets LLMs benchmark each other at the edge of human comprehension, and even GPT-3.5 can adjudicate.",
+   "topics": [
+    "llm evaluation",
+    "benchmarking",
+    "mathematical reasoning",
+    "scalable oversight"
+   ],
+   "n_slides": 13,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Benchmarking can continue at the edge of comprehension.",
+     "summary": "Title with authors and institutional logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 8,
+     "role": "hook",
+     "headline": "Every new math benchmark saturates, and building harder ones keeps getting harder.",
+     "summary": "Bars for GSM8K, MATH, GPQA, AIME and HLE appear one by one, then an empty question-mark bar and a callout that benchmarking is getting harder.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 13,
+     "role": "gap",
+     "headline": "In the post-comprehension regime, writing, answering, verifying and grading questions all become infeasible, and relying on LLMs creates a regress.",
+     "summary": "Four capability cards each tagged infeasible appear one per click, then a band notes the LLM regression problem.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 17,
+     "role": "insight",
+     "headline": "Instead of verifying an entire answer, check only a specific claim of mistake: an answer is correct if no one can prove it wrong.",
+     "summary": "Whole-answer verification tagged infeasible versus a tractable claim of mistake, then a callout defining critique-resilient correctness.",
+     "devices": [
+      "progressive_build",
+      "side_by_side",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 24,
+     "role": "overview",
+     "headline": "Alice poses a question with a sealed answer, Bob answers or objects, and a human judge sees only claims of mistakes.",
+     "summary": "The protocol diagram is built step by step: players, judge, then the numbered message exchange.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 30,
+     "role": "method",
+     "headline": "Match outcomes feed a bipartite Bradley-Terry model that estimates benchmarking and answering skills.",
+     "summary": "A decision tree of void, Bob-wins and Alice-wins outcomes is built click by click, then the Bradley-Terry formula appears beside it.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 35,
+     "role": "setup",
+     "headline": "Eight models across 44 math categories give 352 questions and 2,464 match-ups.",
+     "summary": "Large numbers multiply out across clicks with model and category lists.",
+     "devices": [
+      "progressive_build",
+      "big_number"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 37,
+     "role": "results",
+     "headline": "The scores are internally consistent and correlate strongly with external benchmarks.",
+     "summary": "Answerer Elo with bootstrap intervals, then a panel of Spearman correlations with AIME, BRUMO and HMMT.",
+     "devices": [
+      "progressive_build",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 38,
+     "role": "results",
+     "headline": "Critiquing is much easier than answering, even for weak models.",
+     "summary": "Dumbbell plot of answer correctness versus critique accuracy per model.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 41,
+     "role": "results",
+     "headline": "Replacing expert human judges with GPT-3.5 gives 93.4% agreement and rank correlation of at least 0.98.",
+     "summary": "Two large numbers revealed one at a time under the premise of replacing human evaluators.",
+     "devices": [
+      "progressive_build",
+      "big_number",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 42,
+     "page_end": 46,
+     "role": "recap",
+     "headline": "At the edge of comprehension, we can still scale benchmarking.",
+     "summary": "Four conclusion chips appear one by one, then the closing sentence.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 47,
+     "page_end": 47,
+     "role": "closing",
+     "headline": "Thank you; questions welcome.",
+     "summary": "Thanks with logos and QR codes for posts and the project site.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 48,
+     "page_end": 48,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2026-oral-71032",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "A bet: agentic coding skill must be built during mid-training from whole pull requests, and the frontier later converged on it.",
+   "takeaway": "Agent-native mid-training on bundled pull requests plus executable trajectories is a scalable, token-efficient and open complement to post-training for software agents.",
+   "topics": [
+    "code llms",
+    "software engineering agents",
+    "mid-training",
+    "training data"
+   ],
+   "n_slides": 15,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "daVinci-Dev bets on agent-native mid-training for software engineering.",
+     "summary": "Title with the bet stated as a subtitle and QR codes for code and models; the speaker previews the three points of the talk.",
+     "devices": [
+      "qr_link",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "gap",
+     "headline": "Models are trained on finished code artifacts but deployed in interactive edit-test loops.",
+     "summary": "A static code snapshot contrasted with an agent loop of localize, read, edit, run tests and revise, ending in a question about where to fix the mismatch.",
+     "devices": [
+      "assertion_title",
+      "side_by_side",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Post-training only refines the foundation; mid-training sets the ceiling, so the question is what data to mid-train on.",
+     "summary": "Training-stage diagram with mid-training highlighted and a bottom band restating the question.",
+     "devices": [
+      "assertion_title",
+      "takeaway_line",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "insight",
+     "headline": "Agent-native data preserves the full information flow and environment dynamics, in two complementary types.",
+     "summary": "Two cards for contextually-native and environmentally-native data with token counts, joined by 'neither alone is the agent'.",
+     "devices": [
+      "parallel_columns",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "method",
+     "headline": "Each pull request is reconstructed whole, issue plus context plus patch, instead of being sliced into separate tasks.",
+     "summary": "Check and cross lines contrast keeping PRs whole with prior slicing, next to a sample training sequence; 68.6B tokens.",
+     "devices": [
+      "problem_solution_pair",
+      "big_number"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "method",
+     "headline": "Real agent rollouts in executable Docker environments supply live feedback, trained without loss masking.",
+     "summary": "Bullets on authenticity and no loss mask beside a rollout diagram; 3.1B tokens.",
+     "devices": [
+      "big_number"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "overview",
+     "headline": "An automated, decontaminated pipeline builds both data types at scale from a fraction of public PRs.",
+     "summary": "Data construction pipeline diagram from sources through collection, filtering and reconstruction, with a QR code for the open-source release.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "setup",
+     "headline": "Training starts from a non-coder Qwen2.5 base, then SFT, evaluated on SWE-Bench Verified.",
+     "summary": "Four-stage setup strip from base model to evaluation.",
+     "devices": []
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "results",
+     "headline": "daVinci-Dev is state of the art among open recipes from the weakest starting line.",
+     "summary": "Large 56.1% and 58.5% scores beside a ranked table that marks each rival's starting model.",
+     "devices": [
+      "assertion_title",
+      "big_number",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "results",
+     "headline": "Turning mid-training on raises scores across both model sizes and both SFT regimes.",
+     "summary": "A 2x2 grid of before-after numbers with gains.",
+     "devices": [
+      "assertion_title",
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "results",
+     "headline": "daVinci-Dev beats the best prior open mid-training recipe with fewer than half the tokens.",
+     "summary": "Token-count bars against Kimi-Dev and scores under weak and strong SFT.",
+     "devices": [
+      "assertion_title",
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 13,
+     "role": "analysis",
+     "headline": "The model localizes better and the two data types need each other.",
+     "summary": "Analysis 1 shows higher edited-file recall and precision with the same exploration; Analysis 2 appears showing contextual data adds 7.7 points over environment-only data.",
+     "devices": [
+      "progressive_build",
+      "parallel_columns",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 15,
+     "role": "results",
+     "headline": "Gains spread to held-out code and science tasks and keep growing log-linearly with tokens.",
+     "summary": "Generalization table, then a scaling plot is added beside it.",
+     "devices": [
+      "progressive_build",
+      "assertion_title",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "recap",
+     "headline": "The frontier converged on the same bet, but this recipe is open; agent-native mid-training is scalable, token-efficient and open.",
+     "summary": "Returns to the bet, lists the open-sourced checkpoints, data and pipeline, states the takeaway and shows QR codes.",
+     "devices": [
+      "bookend",
+      "qr_link",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML logo frame.",
+     "devices": []
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "backup",
+     "headline": "The generalization slide is revisited to answer a question.",
+     "summary": "Generalization and scaling slide shown again during Q&A.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2026-oral-71034",
+   "contribution": "benchmark_dataset",
+   "archetype": "question_driven",
+   "archetype_secondary": "artifact_tour",
+   "hook": "A roadmap of three questions: what to evaluate, how to evaluate, and what current mobile agents fail at.",
+   "takeaway": "Evaluating mobile GUI agents from user intents with capability-level diagnostics shows they remain far from reliable, especially under dynamic states and variations.",
+   "topics": [
+    "gui agents",
+    "mobile agents",
+    "benchmark",
+    "multimodal llms"
+   ],
+   "n_slides": 15,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "VenusBench-Mobile is a challenging, user-centric benchmark for mobile GUI agents with capability diagnostics.",
+     "summary": "Title with authors, presenter and logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "question",
+     "headline": "The talk asks what to evaluate, how to evaluate, and what current agents fail at.",
+     "summary": "Roadmap of three question boxes and a takeaway box, under a section navigation strip.",
+     "devices": [
+      "question_slide",
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "motivating_evidence",
+     "headline": "Agents that look strong on AndroidWorld drop sharply on VenusBench-Mobile.",
+     "summary": "Success-rate drop chart and score distributions with a box stating that high scores do not imply reliable assistance.",
+     "devices": [
+      "assertion_title",
+      "chart_annotation",
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "insight",
+     "headline": "A general mobile assistant should be evaluated by user intent, not by isolated app functions.",
+     "summary": "Prior app-centric view versus user-centric view in two columns with a bold bottom line.",
+     "devices": [
+      "side_by_side",
+      "assertion_title",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "method",
+     "headline": "Starting from user needs yields ten task categories such as conflict handling, vague instructions and noise resistance.",
+     "summary": "Category list with abbreviations and side notes on what becomes visible.",
+     "devices": [
+      "assertion_title",
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "method",
+     "headline": "149 tasks across 27 apps plus 80 stability variants stress real mobile assistance.",
+     "summary": "Task distribution bar chart with dataset scale bullets.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "PUDAM annotates each task by required capability and proficiency, mapping failures to missing capabilities.",
+     "summary": "Capability-level heatmaps for AndroidWorld and VenusBench-Mobile side by side.",
+     "devices": [
+      "assertion_title",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "Closed-loop Android execution with hybrid program and MLLM verification makes realistic failures verifiable.",
+     "summary": "Infrastructure diagram of agent, emulator and judges with three explanatory boxes.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "gap",
+     "headline": "Prior online benchmarks rarely cover conflict handling, vague instructions, state awareness, visual manipulation and stability together.",
+     "summary": "Comparison table of benchmarks by apps, tasks, verification and categories with ours as the last row.",
+     "devices": [
+      "field_map",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "results",
+     "headline": "The best agent reaches only 36.9% success; dynamic state and visual manipulation are nearly unsolved.",
+     "summary": "Per-category success table for open and closed models with three large summary numbers below.",
+     "devices": [
+      "big_number",
+      "assertion_title",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "results",
+     "headline": "PUDAM shows perception and memory collapse at higher proficiency levels.",
+     "summary": "Radar charts for level 1-2 and level 3-4 with reading notes.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "results",
+     "headline": "Small realistic variations break agents: most have a stability pass rate of zero.",
+     "summary": "Table of success under language, dark mode, pad and other settings with the stability pass rate.",
+     "devices": [
+      "assertion_title",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "results",
+     "headline": "Agentic reasoning frameworks add substantial token cost per step.",
+     "summary": "Token-cost table with notes on why token cost and deployment implications.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "recap",
+     "headline": "VenusBench-Mobile changes benchmark design, diagnostic evaluation and the empirical picture of mobile agents.",
+     "summary": "Three numbered takeaways and a one-line description of the benchmark.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "closing",
+     "headline": "Thank you; questions.",
+     "summary": "Thanks, contacts and code link.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2026-oral-71035",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Why build foundation models for DNA: a predictive prior, zero-shot scoring and a generative prior.",
+   "takeaway": "Learning the tokenization inside a hierarchical H-Net lets a genomic model keep nucleotide resolution while outscaling StripedHyena2 and cutting inference cost.",
+   "topics": [
+    "genomics",
+    "foundation models",
+    "tokenization",
+    "scaling laws",
+    "sequence modeling"
+   ],
+   "n_slides": 14,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "dnaHNet learns the tokenizer for DNA foundation models.",
+     "summary": "Dark title slide with a nucleotide-to-chunk graphic and a one-line pitch.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Genomic foundation models give a predictive prior, zero-shot scoring and a generative prior.",
+     "summary": "Three cards answering why to build foundation models for DNA.",
+     "devices": [
+      "question_slide",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Fixed tokenization hides single-base mutations that downstream biology depends on.",
+     "summary": "A k-mer token hiding a missense mutation, with notes that better perplexity still harms variant effect prediction.",
+     "devices": [
+      "annotated_image",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "DNA modeling faces a tradeoff between fixed-token efficiency and nucleotide-level fidelity.",
+     "summary": "Fixed tokenization versus nucleotide-level modeling with pros and cons, and a band asking whether DNA can be compressed without fixing units in advance.",
+     "devices": [
+      "side_by_side",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Long-context architectures solve sequence length but not representation.",
+     "summary": "Evo scaling plots for Transformer++, Mamba, Hyena and StripedHyena with a note that all keep nucleotide tokens.",
+     "devices": [
+      "assertion_title",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "context",
+     "headline": "StripedHyena2 is a convolutional multi-hybrid built for long nucleotide sequences, the main baseline.",
+     "summary": "Hyena operator equations and the three convolution types of StripedHyena2, with a note on where dnaHNet differs.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "insight",
+     "headline": "Learn where to compress: tokenization should be learned jointly with next-token prediction.",
+     "summary": "Progression from Byte Latent Transformer to H-Net dynamic chunking to this work.",
+     "devices": [
+      "field_map"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "dnaHNet encodes nucleotides, chunks them by learned boundaries, processes chunks and decodes back to nucleotides.",
+     "summary": "Architecture figure with numbered pipeline steps and the boundary formula, focusing on the chunking mechanism.",
+     "devices": [
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "Two-stage 6x compression, more encoder-decoder capacity and a small auxiliary loss make H-Net work on DNA.",
+     "summary": "Four recipe cards with the chosen configuration.",
+     "devices": []
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "results",
+     "headline": "dnaHNet scales better than StripedHyena2, about 3.8x more compute-efficient.",
+     "summary": "Scaling plot with two large efficiency numbers.",
+     "devices": [
+      "big_number",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "results",
+     "headline": "Better scaling translates into better zero-shot variant effect and gene essentiality prediction.",
+     "summary": "Task schematics and scaling curves for two biological evaluations.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "results",
+     "headline": "dnaHNet has far lower inference FLOPs, 6x throughput and 3.5x less memory.",
+     "summary": "FLOPs and wall-clock curves versus sequence length with three large numbers.",
+     "devices": [
+      "big_number"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "analysis",
+     "headline": "The learned chunk boundaries recover codons and functional regions without supervision.",
+     "summary": "Chunking schematic over a gene with bar charts of codon awareness and region selection rates.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML logo frame while questions are answered.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2026-oral-71036",
+   "contribution": "benchmark_dataset",
+   "contribution_secondary": "empirical_study",
+   "archetype": "question_driven",
+   "hook": "A primer on proteins as the workhorses of life and on foundation models that map between sequence and structure.",
+   "takeaway": "On new protein fitness datasets with practitioner-style splits, simple ridge regression often matches fine-tuned protein language models, and no foundation model is clearly best.",
+   "topics": [
+    "protein engineering",
+    "fitness prediction",
+    "benchmark",
+    "protein language models"
+   ],
+   "n_slides": 15,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 2,
+     "role": "title",
+     "headline": "FLIP2 expands protein fitness landscape benchmarks for real-world ML.",
+     "summary": "Title slide with logos and URL, then a camera clip while the speaker introduces himself and the project's history.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Protein foundation models map between sequence and structure, and their representations seem generally applicable.",
+     "summary": "A sequence and a structure, an arrow mapping between them, then a matrix embedding; the speaker frames protein engineering by analogy to modifying a car.",
+     "devices": [
+      "recurring_motif",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "question",
+     "headline": "How do we assess performance on practical engineering tasks, and how well do foundation models perform on them?",
+     "summary": "Two numbered question boxes under a question title.",
+     "devices": [
+      "question_slide",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "Seven new datasets span enzymes, stability, light sensitivity and complexes.",
+     "summary": "Grid of protein structures grouped by biology.",
+     "devices": []
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "Splits mimic the generalisation lab practitioners need: fitness, number, mutation, position and wild type.",
+     "summary": "Five boxes each stating what to train on and what to test on.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "The fitness split trains on low-fitness variants and tests on high-fitness ones.",
+     "summary": "Split definition beside hand-drawn sequence tags arranged from low to high.",
+     "devices": [
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "The position split trains on mutations in one region of the structure and tests on another.",
+     "summary": "Split definition beside a protein structure with circled regions.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "results",
+     "headline": "Linear models on one-hot inputs become competitive with zero-shot likelihoods, and curated splits are harder than random.",
+     "summary": "Overview of three result plots, then the data-efficiency plot alone, with coloured split markers against grey random splits.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "results",
+     "headline": "Fine-tuning does not consistently beat ridge regression on zero-shot features.",
+     "summary": "Scatter of fine-tuned pLM versus ridge performance per split and model.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "results",
+     "headline": "There is no clear best foundation model; performance depends on dataset and split.",
+     "summary": "Per-model performance for two datasets with arrows labelling clusters and rank changes.",
+     "devices": [
+      "assertion_title",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "recap",
+     "headline": "FLIP2 adds seven datasets and realistic splits, and simple ridge regression often matches fine-tuned protein language models.",
+     "summary": "Camera clip during which the speaker summarises datasets, splits and findings.",
+     "devices": []
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML logo frame.",
+     "devices": []
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "recap",
+     "headline": "Seven new datasets, practitioner splits, and ridge regression often matching fine-tuned pLMs.",
+     "summary": "The title slide returns with three summary bullets.",
+     "devices": [
+      "bookend",
+      "text_slide"
+     ]
+    }
+   ]
+  }
+ ]
+}

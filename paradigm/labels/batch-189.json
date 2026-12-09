@@ -1,0 +1,1110 @@
+{
+ "decks": [
+  {
+   "talk_id": "icml2025-oral-47170",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Two co-first authors introduce themselves and frame the task as uncertainty quantification with few or no labelled data, using cardiovascular parameter inference from pulse signals as a running example.",
+   "takeaway": "Matching real and simulated data with optimal transport in a learned embedding space, plus calibration on a small labelled set when the gap is large, makes simulation-based inference usable with misspecified simulators.",
+   "topics": [
+    "simulation-based inference",
+    "model misspecification",
+    "optimal transport",
+    "uncertainty quantification",
+    "sim-to-real"
+   ],
+   "n_slides": 20,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 3,
+     "role": "title",
+     "headline": "The talk presents RoPE, a method for simulation-based inference under simulator misspecification.",
+     "summary": "Title slide, author photos, and the title again while the speaker states the paper extends SBI to very misspecified simulators.",
+     "devices": []
+    },
+    {
+     "page_start": 4,
+     "page_end": 8,
+     "role": "context",
+     "headline": "The task is to infer hard-to-measure parameters from readily available observations with calibrated uncertainty and almost no labels.",
+     "summary": "An inference arrow from observations to parameters is built up and instantiated with pulse measurements and cardiovascular parameters, which become the running example.",
+     "devices": [
+      "progressive_build",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 11,
+     "role": "context",
+     "headline": "A simulator encodes domain knowledge but runs in the forward direction and is a black box.",
+     "summary": "The simulator mapping cardiovascular parameters to simulated pulse measurements is drawn stage by stage, followed by a video clip, motivating the need to invert it.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 16,
+     "role": "context",
+     "headline": "Standard SBI trains an encoder and a neural density estimator on simulated pairs and recovers good posteriors on simulated data.",
+     "summary": "The SBI pipeline (neural statistic estimator, embedding, neural density estimator) is built step by step, its maximum-likelihood training is shown, and a posterior on simulated data is displayed.",
+     "devices": [
+      "progressive_build",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 20,
+     "role": "gap",
+     "headline": "Applied to real measurements, the SBI pipeline operates out of distribution and its posterior collapses away from the ground truth.",
+     "summary": "Under the heading 'Problem solved?', real measurements are fed through the same pipeline; both networks are marked OOD and the estimate lands far from the ground truth.",
+     "devices": [
+      "question_slide",
+      "diagram_morph",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "insight",
+     "headline": "Model the sim-to-real misspecification explicitly with optimal transport so the density estimator is never used out of distribution.",
+     "summary": "One slide states the main idea and crosses out the NDE on the real-data path.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 31,
+     "role": "method",
+     "headline": "Under the assumption that misspecification does not depend on the parameters, RoPE couples real and simulated embeddings with entropy-regularised OT in the NSE space.",
+     "summary": "The modelling assumption theta -> x_s -> x_o is built, the two unlabeled sets are matched by an OT coupling, and the cost is chosen as Euclidean distance between NSE embeddings, solved with semi-balanced Sinkhorn.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 37,
+     "role": "method",
+     "headline": "The RoPE posterior for a test example is a mixture of simulation posteriors weighted by the OT coupling, which here works zero-shot.",
+     "summary": "The inference procedure is built for one test example: its embedding is coupled to simulated embeddings, posteriors are mixed by OT weights, and the result covers the ground truth without labels.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "diagram_morph"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 39,
+     "role": "limitations",
+     "headline": "In this first example both 'real' and simulated signals were synthetic, so the gap was small.",
+     "summary": "Simulated and real pulse traces are shown side by side and revealed to both come from the simulator with different parameters.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 40,
+     "page_end": 44,
+     "role": "setup",
+     "headline": "A causal chamber optical experiment gives real data with ground truth and a much larger sim-to-real gap.",
+     "summary": "The question of larger misspecification is posed, the causal chamber is shown with a video clip, and real images are compared with crude simulated hexagons.",
+     "devices": [
+      "question_slide",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 45,
+     "page_end": 48,
+     "role": "gap",
+     "headline": "When misspecification is large the NSE does not generalise and the OT coupling becomes near uniform, returning the prior.",
+     "summary": "The pipeline is redrawn for chamber data with the NSE marked OOD; the RoPE posterior covers the whole prior and the coupling is annotated as close to uniform.",
+     "devices": [
+      "assertion_title",
+      "diagram_morph"
+     ]
+    },
+    {
+     "page_start": 49,
+     "page_end": 54,
+     "role": "method",
+     "headline": "RoPE-n fine-tunes the NSE on a small labelled calibration set so real embeddings match the average embedding of their simulations.",
+     "summary": "A calibration set is added, the consistency fine-tuning loss is shown and labelled, a video clip plays, and the fine-tuned NSE yields an informative posterior on the example.",
+     "devices": [
+      "diagram_morph",
+      "equation_annotation",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 55,
+     "page_end": 57,
+     "role": "results",
+     "headline": "With 50 calibration samples RoPE gives informative posteriors, while a supervised model needs about 20x more labels to match.",
+     "summary": "Posterior plots over four parameters compare RoPE-0, RoPE-50 and a supervised model with n=50 and n=1000.",
+     "devices": [
+      "assertion_title",
+      "small_multiples",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 58,
+     "page_end": 58,
+     "role": "closing",
+     "headline": "The paper and poster session are pointed to.",
+     "summary": "Paper title, authors, poster session pointer and a picture of the causal chamber.",
+     "devices": []
+    },
+    {
+     "page_start": 59,
+     "page_end": 59,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame with audience Q&A speech.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2025-oral-47172",
+   "contribution": "benchmark_dataset",
+   "archetype": "artifact_tour",
+   "hook": "The title poses the question whether frontier LLMs can earn $1 million from real-world freelance software engineering.",
+   "takeaway": "SWE-Lancer evaluates LLMs on 1,400+ real Upwork software tasks worth $1M, graded by end-to-end tests, and current models earn only part of that.",
+   "topics": [
+    "llm evaluation",
+    "software engineering",
+    "benchmark",
+    "coding agents"
+   ],
+   "n_slides": 12,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "SWE-Lancer asks whether frontier LLMs can earn $1 million from real freelance software engineering.",
+     "summary": "Title slide with question title and a landscape photo.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "contributions",
+     "headline": "SWE-Lancer contains over 1,400 Upwork software engineering tasks worth over $1M in payouts.",
+     "summary": "Overview slide announcing the benchmark and its headline scale.",
+     "devices": [
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "method",
+     "headline": "The benchmark has IC SWE tasks graded by end-to-end tests and SWE Manager tasks that select the best proposal.",
+     "summary": "Bullets define the two task types with a task-category breakdown, followed by pasted paper figures of both evaluation flows.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "method",
+     "headline": "SWE-Lancer reduces collection bias and uses end-to-end tests that are harder to hack than unit tests.",
+     "summary": "A grid of six advantage boxes (real payouts, management assessment, full-stack, E2E grading, difficulty, reduced bias), contrasted in speech with GitHub-scraped benchmarks.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "example",
+     "headline": "An end-to-end test logs into the app and performs the action, e.g. checking that sending an emoji no longer crashes the page.",
+     "summary": "A video of an E2E test running in the browser, then a still frame of the Expensify app.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "gap",
+     "headline": "Unlike most existing benchmarks, SWE-Lancer focuses on front-end tasks.",
+     "summary": "A comparison table of benchmarks along several attributes, with the front-end focus named on the left.",
+     "devices": [
+      "field_map",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "signpost",
+     "headline": "The rest covers methodology: task collection and the leaderboard split.",
+     "summary": "Methodology agenda with two stages.",
+     "devices": [
+      "agenda_progress",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "Tasks come from Expensify's Upwork issues, with E2E tests written by hired engineers and a user tool that simulates a stakeholder.",
+     "summary": "Numbered list of collection steps: repository selection, task selection, generation, E2E tests, user tool.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "results",
+     "headline": "Claude 3.5 Sonnet outperforms GPT-4o and o1, and SWE Manager tasks are easier than IC tasks.",
+     "summary": "A results table of pass@1 and dollars earned per model and split, with diamond-subset rows highlighted.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "limitations",
+     "headline": "The benchmark covers one company and repository, is not multimodal and has noisy tasks; a public leaderboard split is released.",
+     "summary": "The slide describes the 198-task leaderboard split, Docker images and GitHub; the speech then spends longest on limitations and future directions before thanking the audience.",
+     "devices": [
+      "text_slide",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame with audience Q&A speech.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2025-oral-47173",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Opens by presenting LoRA, DoRA and PiSSA as instances of a single weight-tuning view of PEFT.",
+   "takeaway": "Viewing PEFT as control of intermediate states rather than weight updates allows parallel control schemes that cut fine-tuning memory enough to train 7B/8B models on a 3090.",
+   "topics": [
+    "parameter-efficient fine-tuning",
+    "lora",
+    "control theory",
+    "memory efficiency",
+    "large language models"
+   ],
+   "n_slides": 14,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk proposes state-based fine-tuning for further memory reduction over LoRA.",
+     "summary": "Title slide with university and ICML logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "LoRA, DoRA and PiSSA all share the idea of tuning weights.",
+     "summary": "Three architecture diagrams with their update equations and a bar stating the key idea is weight-tuning.",
+     "devices": [
+      "takeaway_line",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Adapters and attention-module tuning do not fit the low-rank weight-update view.",
+     "summary": "Counter-examples from adapters and attention modules question whether PEFT is a low-rank update to a matrix.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "insight",
+     "headline": "Fine-tuning can be seen as feedback control rather than weight editing.",
+     "summary": "A feedback control diagram is placed next to a PEFT block with an arrow linking them.",
+     "devices": [
+      "side_by_side",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "method",
+     "headline": "LoRA corresponds to a linear time-invariant control system, but control acts on states and can add new edges.",
+     "summary": "Numbered statements write a layer as an LTI system recovering LoRA and list distinctions between control and weight tuning.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "method",
+     "headline": "State-based tuning modifies intermediate states of the network's computation graph with a control function between any chosen nodes.",
+     "summary": "A transformer block is redrawn as a DAG with numbered nodes and the state-based tuning definition.",
+     "devices": [
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "A control-affine system with parallel control branches is one concrete instance of state-based tuning.",
+     "summary": "A ladder from LTI to fully nonlinear control systems with diagrams of the parallel control-affine design and its attention formula.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "method",
+     "headline": "Low-rank state controls retain expressivity comparable to weight updates under stated conditions.",
+     "summary": "Two 'Performance Analysis' slides give formal statements about deep linear networks and pushforward of tangent spaces in boxed text.",
+     "devices": []
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "motivating_evidence",
+     "headline": "Most fine-tuning memory goes to stored states rather than weights.",
+     "summary": "A pie chart of memory consumption for a 2-FFN block at given batch and sequence size.",
+     "devices": []
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "method",
+     "headline": "Parallel control skips the large FFN states, removing much of the memory consumption.",
+     "summary": "The same diagram and pie chart are redrawn with the parallel control branch and a list of what consumes memory for LoRA, QLoRA and control.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "results",
+     "headline": "State-based tuning trains 7B/8B models on an RTX 3090 with lower memory and comparable accuracy on commonsense benchmarks.",
+     "summary": "A commonsense benchmark table with memory and time columns marked by coloured boxes.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "recap",
+     "headline": "PEFT is control, tuning can move from weights to states, and parallel control reduces memory.",
+     "summary": "Three summary bullets with the DAG figure and an email address.",
+     "devices": [
+      "text_slide",
+      "keyword_color",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "closing",
+     "headline": "Thank you.",
+     "summary": "Thank-you slide.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2025-oral-47174",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "A presenter on behalf of the author introduces MoLE as an edge-friendly LLM architecture.",
+   "takeaway": "Feeding routed experts with embedding tokens lets them be precomputed into offloaded lookup tables, giving MoE-level accuracy with dense-model VRAM and speed.",
+   "topics": [
+    "mixture of experts",
+    "large language models",
+    "edge deployment",
+    "inference efficiency",
+    "expert offloading"
+   ],
+   "n_slides": 13,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Mixture of Lookup Experts is an MoE architecture designed for edge devices.",
+     "summary": "Title slide with affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "On edge devices MoE does not fit in VRAM, and expert offloading is bottlenecked by parameter loading.",
+     "summary": "The MoE architecture and its benefits are listed, then edge-device VRAM limits and the loading cost of offloading are added bullet by bullet.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 9,
+     "role": "insight",
+     "headline": "Experts that need no computation need no VRAM, and experts fed only embedding tokens can become lookup tables.",
+     "summary": "A chain of reasoning boxes is built under the question how to reduce VRAM and loading latency, ending with lookup experts and the finite set of embedding tokens.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "method",
+     "headline": "During training MoLE feeds embedding tokens to all routed experts and activates all of them.",
+     "summary": "Three architectures (MoE, MoLE training, MoLE inference) with a box on the training diagram while bullets are added.",
+     "devices": [
+      "moving_highlight",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 13,
+     "role": "method",
+     "headline": "Before inference all expert outputs are precomputed per token ID into a lookup table stored off-GPU.",
+     "summary": "The box moves to the inference diagram and bullets describe LUT construction and offloading.",
+     "devices": [
+      "moving_highlight",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "method",
+     "headline": "MoLE can be read as a dense model augmented with an offloaded, router-weighted embedding layer.",
+     "summary": "Same diagram with an alternative interpretation of the inference phase.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "method",
+     "headline": "Under equal VRAM and compute, MoLE offloads more parameters but loads far fewer per token than MoE.",
+     "summary": "A table of FLOPs and parameters in VRAM, offloaded and loaded per token for dense, MoE, offloaded MoE and MoLE.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 17,
+     "role": "results",
+     "headline": "With equal training-time parameters MoLE matches MoE accuracy while loading 300-2000x fewer parameters.",
+     "summary": "Training setup on Pile is given, then a large comparison table with callouts on comparable performance and reduced loading.",
+     "devices": [
+      "takeaway_line",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 19,
+     "role": "results",
+     "headline": "MoLE needs no auxiliary load-balancing loss and decodes as fast as a dense model on a V100.",
+     "summary": "A training-loss table and a decoding latency bar chart across batch sizes, each with a callout.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 21,
+     "role": "results",
+     "headline": "Scaling expert number improves MoLE more than scaling expert size, trading storage for accuracy.",
+     "summary": "Two scaling tables are added with callouts on expert size and number of experts.",
+     "devices": [
+      "takeaway_line",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "ablation",
+     "headline": "Switching expert inputs to embeddings hurts, but full activation enabled by lookup conversion recovers the loss.",
+     "summary": "An architecture ablation table stepping from MoE-10E to MoLE with an explanatory callout.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "recap",
+     "headline": "Lookup experts give MoE performance with dense-model efficiency on edge devices.",
+     "summary": "Four numbered takeaways with QR codes for code and checkpoints.",
+     "devices": [
+      "qr_link",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "closing",
+     "headline": "Thanks and contact details.",
+     "summary": "Thank-you slide with QR codes and email.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2025-oral-47175",
+   "contribution": "method",
+   "contribution_secondary": "theory",
+   "archetype": "problem_gap_fix",
+   "archetype_secondary": "theory_first",
+   "hook": "A stand-in presenter motivates knowledge distillation with the growth of foundation models under scaling laws and the cost of serving them.",
+   "takeaway": "FKLD and RKLD are two extremes of how the student reallocates probability mass, and the alpha-beta divergence lets KD control hardness and confidence concentration separately.",
+   "topics": [
+    "knowledge distillation",
+    "divergence measures",
+    "large language models",
+    "model compression",
+    "learning dynamics"
+   ],
+   "n_slides": 25,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "ABKD pursues a proper allocation of probability mass in knowledge distillation via alpha-beta divergence.",
+     "summary": "Title slide with banner image and QR codes.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "hook",
+     "headline": "Models grow exponentially under scaling laws while affordable GPUs fall far short of the memory needed.",
+     "summary": "Scaling-law plots and a table of model VRAM needs versus GPU tiers.",
+     "devices": [
+      "takeaway_line",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Knowledge distillation aligns the student's output distribution with the teacher's by minimising a divergence.",
+     "summary": "Pasted technical-report snippets show KD's use in DeepSeek-R1 and Qwen3, then the distribution-matching objective is shown with a bottom band asking how to find a proper divergence.",
+     "devices": [
+      "paper_figure_paste",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "KD uses forward or reverse KL, but which works better has not been analysed theoretically.",
+     "summary": "The two KL definitions are shown, marked asymmetric, with a bottom band asking which to choose.",
+     "devices": [
+      "question_slide",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "theory",
+     "headline": "FKLD and RKLD drive the student's probability reallocation in opposite extremes: FKLD is too conservative, RKLD too aggressive.",
+     "summary": "The log-ratio reallocation tool is defined, then a labelled proposition decomposes the update into confidence and hardness concentration terms for both divergences.",
+     "devices": [
+      "question_slide",
+      "equation_annotation",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "insight",
+     "headline": "Since the teacher might be wrong, the student should learn at a proper rate by interpolating between FKLD and RKLD.",
+     "summary": "A key-idea slide with a callout and a schematic of one- and two-parameter interpolation.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "The alpha-divergence interpolates between FKLD and RKLD with one parameter.",
+     "summary": "Definition of the alpha-divergence with its two limits.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "theory",
+     "headline": "Under the alpha-divergence the two effects' powers must sum to one, so strengthening one weakens the other.",
+     "summary": "A labelled proposition gives the alpha-divergence update, with a bottom band on the sum-to-one constraint.",
+     "devices": [
+      "equation_annotation",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "method",
+     "headline": "The alpha-beta divergence introduces two separate trade-off parameters and contains alpha- and beta-divergence as special cases.",
+     "summary": "Definition of the alpha-beta divergence with its special cases.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "theory",
+     "headline": "With the alpha-beta divergence, hardness and confidence concentration are controlled separately by alpha and beta.",
+     "summary": "A labelled proposition for the alpha-beta update with the conclusion in a bottom band.",
+     "devices": [
+      "equation_annotation",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "theory",
+     "headline": "Smaller alpha speeds escape from local optima; smaller beta spreads learning to non-target classes.",
+     "summary": "An informal theorem gives hyperparameter tuning guidelines, summarised in a green box.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "method",
+     "headline": "ABKD minimises cross entropy plus an alpha-beta divergence, covering FKLD and RKLD as extremes of a continuous surface.",
+     "summary": "The pipeline from teacher to student with a hardness-confidence surface and the objective with labelled terms.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "method",
+     "headline": "ABKD is insensitive to extreme modes and avoids vanishing gradients when distributions are far apart.",
+     "summary": "Two panels state the robustness and gradient advantages with formulas and a sketch of distant distributions.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 18,
+     "role": "ablation",
+     "headline": "Small alpha speeds convergence and small beta smooths the student; the right setting depends on output dimensionality.",
+     "summary": "Sensitivity plots over alpha and beta with callouts, then hyperparameter tables for image classification and instruction following.",
+     "devices": [
+      "takeaway_line",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "results",
+     "headline": "Changing only the distillation objective, ABKD beats vanilla KD and SFT on instruction following from GPT-2 XL.",
+     "summary": "A pasted instruction-following table with bullet takeaways.",
+     "devices": [
+      "paper_table_paste",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "results",
+     "headline": "ABKD trains as fast as vanilla KD.",
+     "summary": "Pasted paper figures on training speed and the effect of student-generated outputs.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 22,
+     "role": "results",
+     "headline": "ABKD outperforms baselines distilling OpenLLaMA2 7B to 3B and Qwen2.5-Math 7B to 1.5B.",
+     "summary": "Two pasted tables with bottom callouts stating ROUGE-L and pass@1 gains.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "results",
+     "headline": "The alpha-beta divergence outperforms other divergence choices as the distillation loss.",
+     "summary": "A table of loss functions on instruction-following datasets with a bottom callout.",
+     "devices": [
+      "takeaway_line",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "results",
+     "headline": "ABKD is also effective on image classification across teacher-student pairs.",
+     "summary": "A grid of pasted bar charts for vision distillation pairs.",
+     "devices": [
+      "paper_figure_paste",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "recap",
+     "headline": "ABKD identifies the limits of FKLD and RKLD and offers a unified, empirically effective alpha-beta framework.",
+     "summary": "Theoretical, methodological and empirical conclusions with QR codes and an email.",
+     "devices": [
+      "qr_link",
+      "text_slide"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2025-oral-47176",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Opens with a primer on speculative decoding.",
+   "takeaway": "Lossless speculative decoding no longer requires drafter and target to share a vocabulary, so any off-the-shelf drafter can speed up inference.",
+   "topics": [
+    "speculative decoding",
+    "llm inference",
+    "tokenization",
+    "inference acceleration"
+   ],
+   "n_slides": 10,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents lossless speculative decoding algorithms for heterogeneous vocabularies.",
+     "summary": "Title slide with authors, affiliations and a QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Speculative decoding drafts tokens with a small model and verifies them with the target, giving lossless speedups.",
+     "summary": "Autoregressive decoding and the draft-verify scheme are drawn as diagrams with bullets.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "contributions",
+     "headline": "The work removes the shared-vocabulary constraint, needing no training and reaching up to 2.8x speedup.",
+     "summary": "The current limitation (drafter must share the target's vocabulary) is followed by the contribution bullets, including default integration in Transformers.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "extension",
+     "headline": "Using a drafter with a different vocabulary is a one-line change in the Transformers pipeline.",
+     "summary": "A code snippet with the drafter model line swapped and a 1.5x speedup comment.",
+     "devices": [
+      "before_after"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "method",
+     "headline": "Three algorithms (TLI, SLEM, SLRS) make speculative decoding work across vocabularies.",
+     "summary": "Bullet list of the three algorithms with one-line descriptions.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "theory",
+     "headline": "The algorithms are lossless and their expected acceptance rates exceed the baseline.",
+     "summary": "Bullets list the theoretical guarantees.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "results",
+     "headline": "The algorithms reach up to 2.8x speedup across hardware and tasks, confirmed by independent evaluation.",
+     "summary": "Bullets list the speedup, hardware, tasks and independent evaluation.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 10,
+     "role": "recap",
+     "headline": "Speculative decoding now works with any off-the-shelf drafter and is the default in Transformers.",
+     "summary": "A summary slide, then the same summary with poster location and QR code for questions and thanks.",
+     "devices": [
+      "text_slide",
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2025-oral-47177",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "archetype_secondary": "problem_gap_fix",
+   "hook": "After an outline, the speaker motivates data valuation with model debugging (a Slack-tuned LLM that refuses work) and fair compensation for data.",
+   "takeaway": "Detrimental training samples have outlier gradients, so outlier detection in gradient space identifies them without computing the Hessian.",
+   "topics": [
+    "data valuation",
+    "influence functions",
+    "noisy labels",
+    "training data attribution",
+    "outlier detection"
+   ],
+   "n_slides": 16,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Outlier gradient analysis efficiently identifies detrimental training samples.",
+     "summary": "Title slide.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "signpost",
+     "headline": "The talk covers data valuation, influence functions, outlier gradient analysis and results.",
+     "summary": "Outline slide with four items.",
+     "devices": [
+      "agenda_progress",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 9,
+     "role": "context",
+     "headline": "Data valuation asks whether training can be restricted to samples that teach desirable outcomes, e.g. by removing noisy labels.",
+     "summary": "Bullets on the goal of detrimental sample identification and its benefits are revealed one at a time.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 16,
+     "role": "example",
+     "headline": "An LLM fine-tuned on 140k Slack messages learned to procrastinate, showing more data does not mean better behaviour.",
+     "summary": "A model-debugging use case is built up with a chat transcript borrowed from a blog post.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 20,
+     "role": "context",
+     "headline": "Compensating data providers fairly also needs a framework for valuing data.",
+     "summary": "Bullets and an example query with ranked training statements are revealed.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 24,
+     "role": "context",
+     "headline": "Influence functions approximate leave-one-out retraining from a gradient, an inverse Hessian and a loss gradient.",
+     "summary": "The influence formula is introduced with its three terms labelled.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 31,
+     "role": "gap",
+     "headline": "Inverting the Hessian is cubic and still a bottleneck even with approximations, which suggests relying only on gradients.",
+     "summary": "Bullets are revealed under the question whether influence functions have an issue, ending with the idea of using only the cheap gradient terms.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 33,
+     "role": "gap",
+     "headline": "TracIn drops the Hessian but its gradient similarity is often not satisfactory.",
+     "summary": "TracIn is introduced as an inner product of gradients with its limitation.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 37,
+     "role": "insight",
+     "headline": "Most samples help the model, and a sample's influence is decided mainly by its own loss gradient.",
+     "summary": "Two observations are revealed and the influence formula is annotated to mark the sample-specific term.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 41,
+     "role": "motivating_evidence",
+     "headline": "Detrimental samples should be few and have out-of-distribution gradients, which synthetic data confirms.",
+     "summary": "After a title-only page, the hypothesis is built and plotted on linearly separable and half-moons data where mislabelled points appear as gradient outliers.",
+     "devices": [
+      "progressive_build",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 42,
+     "page_end": 44,
+     "role": "method",
+     "headline": "Running an outlier detection algorithm in gradient space finds detrimental samples to remove before retraining.",
+     "summary": "The method statement is shown with the synthetic plots and a table of detection and post-trimming accuracy.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 45,
+     "page_end": 48,
+     "role": "results",
+     "headline": "Outlier gradient analysis achieves top accuracy among influence baselines on CIFAR-10N and CIFAR-100N with ResNet-34.",
+     "summary": "A results table is revealed followed by examples of images flagged as mislabelled.",
+     "devices": [
+      "progressive_build",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 49,
+     "page_end": 50,
+     "role": "results",
+     "headline": "On GLUE with 20% flipped labels and RoBERTa, outlier gradient trimming beats the baselines.",
+     "summary": "Accuracy-over-epoch curves on four GLUE tasks.",
+     "devices": [
+      "paper_figure_paste",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 51,
+     "page_end": 53,
+     "role": "results",
+     "headline": "For fine-tuned LLMs, outlier gradient analysis identifies the most influential training sample almost perfectly on simple benchmarks.",
+     "summary": "Influence heatmaps for three datasets with example test prompts and their most influential training samples; the speaker notes the benchmarks are simple.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 54,
+     "page_end": 54,
+     "role": "closing",
+     "headline": "Thanks, questions and poster location.",
+     "summary": "Thank-you slide with poster pointer.",
+     "devices": []
+    },
+    {
+     "page_start": 55,
+     "page_end": 55,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame with audience Q&A speech.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

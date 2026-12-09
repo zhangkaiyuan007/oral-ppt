@@ -1,0 +1,1274 @@
+{
+ "decks": [
+  {
+   "talk_id": "iclr2026-oral-10007870",
+   "contribution": "benchmark_dataset",
+   "contribution_secondary": "empirical_study",
+   "archetype": "empirical_study",
+   "hook": "A hospital adapting a public LLM on patient data with differential privacy, asking how much can still leak.",
+   "takeaway": "For foundation models, practical privacy leakage under DP adaptation depends on the whole pretrain-adapt pipeline, not only on the formal guarantee.",
+   "topics": [
+    "differential privacy",
+    "large language models",
+    "membership inference",
+    "fine-tuning",
+    "privacy auditing"
+   ],
+   "n_slides": 11,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk benchmarks empirical privacy protection of DP adaptations of LLMs.",
+     "summary": "Title slide with author photos, lab and grant logos; the speakers introduce themselves and the topic.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 6,
+     "role": "question",
+     "headline": "It is unknown how much sensitive data still leaks after a hospital adapts a foundation model with differential privacy.",
+     "summary": "A build adds sensitive hospital data, adaptation, the DP lock and finally a 'Leak?' arrow; the speaker poses the question of practical leakage.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 9,
+     "role": "context",
+     "headline": "Foundation models are pretrained on large uncurated data and then adapted by fine-tuning, adapters or prompting.",
+     "summary": "A two-stage pretrain-adapt pipeline diagram is built step by step.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 12,
+     "role": "gap",
+     "headline": "Adaptation data can leak at inference, and DP adaptations only promise leakage bounded by epsilon.",
+     "summary": "The pipeline gains an inference row showing leaked images, then DP variants of each adaptation and a green 'bounded by epsilon' box.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 15,
+     "role": "contributions",
+     "headline": "The key finding is that the same DP guarantee yields very different leakage for different adaptation data.",
+     "summary": "A cartoon of two adaptation datasets with the same epsilon producing low and high leakage previews the main finding.",
+     "devices": [
+      "progressive_build",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 22,
+     "role": "method",
+     "headline": "The benchmark crosses LLM families, OOD/IID/overlapping adaptation data, four adaptation methods and epsilon from 0.1 to infinity, audited by membership inference and extraction.",
+     "summary": "The same network diagram accumulates model families, data distributions, adaptation methods, privacy budgets and attack types click by click.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 27,
+     "role": "results",
+     "headline": "Adaptation data closer to the pretraining distribution leaks more, even without overlap.",
+     "summary": "A table of AUC per adaptation method and data distribution fills in column by column, with the IID column in bold.",
+     "devices": [
+      "progressive_build",
+      "assertion_title",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 31,
+     "role": "results",
+     "headline": "At the same epsilon and similar utility, adaptation methods leak very differently, with LoRA lowest at high epsilon.",
+     "summary": "An AUC-vs-epsilon chart appears, then a red box highlights the high-epsilon region and moves to the low-epsilon region.",
+     "devices": [
+      "assertion_title",
+      "chart_then_claim",
+      "moving_highlight"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 34,
+     "role": "results",
+     "headline": "DP adaptations change how much memorized pretraining data remains extractable, with prefix tuning reducing it most.",
+     "summary": "A memorized-samples-vs-epsilon plot is shown and a red box highlights prefix tuning at low epsilon.",
+     "devices": [
+      "assertion_title",
+      "chart_then_claim",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 41,
+     "role": "outlook",
+     "headline": "Privacy audits of foundation models should be formalized as games over pretraining, adaptation, joint and post-adaptation stages.",
+     "summary": "Block diagrams of pretraining set S and adaptation set D build up four audit stages, ending with two intended uses for the community and practitioners.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 42,
+     "page_end": 42,
+     "role": "recap",
+     "headline": "Practical privacy of foundation models depends on the entire life cycle from pretraining to adaptation.",
+     "summary": "Thank-you slide with poster location and QR codes while the speaker states the main lesson; Q&A begins.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 43,
+     "page_end": 43,
+     "role": "non_content",
+     "headline": "ICLR venue bumper shown during Q&A.",
+     "summary": "Conference bumper frame with Q&A audio.",
+     "devices": []
+    },
+    {
+     "page_start": 44,
+     "page_end": 45,
+     "role": "backup",
+     "headline": "Earlier result and benchmark slides are revisited to answer audience questions.",
+     "summary": "The data-distribution table and benchmark diagram are shown again during Q&A.",
+     "devices": [
+      "recurring_motif"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10008050",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "archetype_secondary": "problem_gap_fix",
+   "hook": "Asks how 'helpfulness' should be defined in open-ended dialogue and shows it differs by user and scenario.",
+   "takeaway": "A generative reward model that builds user-specific evaluation chains and scales over user prototypes at test time personalizes rewards and generalizes to sparse users.",
+   "topics": [
+    "reward modeling",
+    "personalized alignment",
+    "llm",
+    "test-time scaling"
+   ],
+   "n_slides": 13,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "P-GenRM moves from universal to personalized alignment with tailored scoring chains.",
+     "summary": "Title slide with a figure contrasting universal alignment and personalized scoring chains and the question of how to define helpfulness.",
+     "devices": [
+      "teaser_on_title",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "hook",
+     "headline": "Helpfulness means different things for different people and scenarios.",
+     "summary": "Two illustrated scenarios (relaxing with music vs studying for an exam) show helpfulness as simplicity vs depth; the title fills in from '??? & ???' to 'Personality & Scenario'.",
+     "devices": [
+      "side_by_side",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Current reward models reduce preferences to static rules and generalize poorly to users with little history.",
+     "summary": "A table pairs the modeling and generalization problems of the current paradigm with P-GenRM's adaptive rewarding and prototype transfer.",
+     "devices": [
+      "problem_solution_pair",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "overview",
+     "headline": "P-GenRM combines user prototypes, an evaluation chain and dual-granularity scaling into one pipeline.",
+     "summary": "The full system figure from the paper is shown.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 9,
+     "role": "method",
+     "headline": "P-GenRM turns hybrid preference signals into a structured chain of persona analysis, scoring rubrics and step-by-step scoring.",
+     "summary": "The evaluation-chain figure is fixed while red boxes and a right-hand list add each stage in turn.",
+     "devices": [
+      "step_synced_diagram",
+      "moving_highlight",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "The model is trained in three stages: persona-guided SFT, criteria-based RL and hard-negative curriculum learning.",
+     "summary": "A paper figure of the three training stages.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "method",
+     "headline": "Test-time user-based scaling samples multiple preference hypotheses per user and borrows scoring schemes from similar users.",
+     "summary": "The overview figure with an inset of individual- and prototype-level scaling, then two bullets.",
+     "devices": [
+      "zoom_inset",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 14,
+     "role": "method",
+     "headline": "User prototypes are initialized by k-means and optimized with history-aware, center and smoothness losses.",
+     "summary": "Initialization and optimization panels with the loss equation; red boxes move across the loss terms.",
+     "devices": [
+      "moving_highlight",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "analysis",
+     "headline": "Users cluster around learned prototypes with interpretable preference descriptions.",
+     "summary": "A scatter plot of the user-prototype distribution with prototype descriptions.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "setup",
+     "headline": "Evaluation uses PersonaRewardBench, predicting which of two responses better fits a specific user.",
+     "summary": "Dataset description and a small diagram of the pairwise prediction task.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "results",
+     "headline": "P-GenRM-8B beats 70B baselines and test-time scaling adds about 3%.",
+     "summary": "The main results table with two takeaway bullets underneath.",
+     "devices": [
+      "paper_table_paste",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "results",
+     "headline": "Dual-granularity scaling improves accuracy cheaply, and P-GenRM helps policy training and OOD generalization.",
+     "summary": "Two pasted tables with a caption-style explanation below.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "recap",
+     "headline": "P-GenRM is interpretable, adaptable and transferable.",
+     "summary": "Three pillars summarize the contributions with a closing vision sentence.",
+     "devices": [
+      "keyword_color"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10008116",
+   "contribution": "method",
+   "contribution_secondary": "theory",
+   "archetype": "problem_gap_fix",
+   "hook": "Defines multi-draft speculative decoding and its acceptance-maximization goal.",
+   "takeaway": "Reducing the optimal-transport LP to max-flow, complementary slackness and polymatroid convex problems makes optimal multi-draft verification practical.",
+   "topics": [
+    "speculative decoding",
+    "optimal transport",
+    "convex optimization",
+    "llm inference"
+   ],
+   "n_slides": 21,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Global Resolution gives optimal multi-draft speculative sampling via convex minimization.",
+     "summary": "Title slide with authors, affiliations, keyword tags and a QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Multi-draft speculative decoding verifies n draft tokens losslessly and aims to maximize acceptance.",
+     "summary": "Bullets on memory-bound decoding and speculative decoding with a draft tree figure and the acceptance objective.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "The optimal-transport LP is exact but has |V|^(n+1) variables, too many for LLM vocabularies.",
+     "summary": "The OT LP is written out with a 'Bottleneck' callout.",
+     "devices": [
+      "assertion_title",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Prior work gives optimal acceptance but no exact and efficient way to recover the OT verifier.",
+     "summary": "Three prior works listed with the submodular formula and a 'Gap' callout.",
+     "devices": [
+      "takeaway_line",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "overview",
+     "headline": "The approach goes from relaxed OTLP to max-flow, complementary slackness and convex solvers.",
+     "summary": "A four-box roadmap with obstacle, solution and algorithm bullets.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "method",
+     "headline": "Khisti's canonical decomposition is a normalization of Hu's relaxed OTLP solution.",
+     "summary": "Bullets and a formula relating the two prior methods, closed by a 'Gap' callout.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "The relaxed OTLP is a max-flow problem from tokens to draft tuples.",
+     "summary": "Network construction bullets beside a small flow graph, with a 'Gap' callout on its size.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "Complementary slackness splits the max-flow network into disjoint inner and outer systems.",
+     "summary": "Overview bullets and the flow graph partitioned by H*.",
+     "devices": []
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "The subset objective stays submodular for independent drafts, and H* is found by sorting in the i.i.d. case.",
+     "summary": "Bullets on computing H* in i.i.d. and independent cases with a 'Complexity' callout.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "Dualizing the relaxed OTLP fixes some flows, so only the inner system must be solved online.",
+     "summary": "Derivation bullets with a 'Gap' callout noting the network remains large.",
+     "devices": [
+      "takeaway_line",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "method",
+     "headline": "Inner and outer systems differ: the outer one has vocabulary-side inequalities that block the convex reduction.",
+     "summary": "Constraint sets for both systems with a 'Gap' callout.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "method",
+     "headline": "An outer residual LP turns the outer inequalities into equalities.",
+     "summary": "Feasibility conditions for the residual LP and a 'Gap' callout on its exponential constraints.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "method",
+     "headline": "A greedy polymatroid algorithm solves the outer residual LP in O(V log V).",
+     "summary": "Formula for the greedy solution and a 'Complexity' callout.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "method",
+     "headline": "Both systems reduce to O(V)-size truncated convex problems.",
+     "summary": "The outer and inner convex objectives with their substitutions.",
+     "devices": []
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "overview",
+     "headline": "Global resolution is a five-step algorithm from H* to the optimal transport for a drafted tuple.",
+     "summary": "Numbered algorithm steps with a 'Disclaimer' callout on the truncation threshold.",
+     "devices": [
+      "text_slide",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "method",
+     "headline": "Truncation errors are bounded and a fallback verifier handles cases too large to solve quickly.",
+     "summary": "Deployment bullets with two callouts bounding solver and truncation error.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "results",
+     "headline": "Top-k draft sampling raises optimal acceptance with diminishing gains beyond k=1000.",
+     "summary": "An acceptance-vs-n plot for several k values.",
+     "devices": []
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "results",
+     "headline": "At lower temperatures top-k gains saturate earlier and global resolution fallbacks decrease.",
+     "summary": "An acceptance plot at temperature 0.2.",
+     "devices": []
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "results",
+     "headline": "At fixed latency budgets global resolution gives the best acceptance and can double throughput.",
+     "summary": "A small acceptance table against max-flow with a 'Guidance' callout.",
+     "devices": [
+      "minimal_table",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "outlook",
+     "headline": "The main open issues are fallbacks and the restriction to i.i.d. drafting.",
+     "summary": "Bullets and a table of which drafting schemes the method supports.",
+     "devices": []
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "closing",
+     "headline": "Thank you; questions.",
+     "summary": "Plain thank-you slide.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10008127",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Shows what a paired preference dataset looks like.",
+   "takeaway": "Pseudo-labeling abundant unpaired data with a theoretically grounded reward threshold lets preference optimization work with little paired feedback.",
+   "topics": [
+    "llm alignment",
+    "preference optimization",
+    "semi-supervised learning",
+    "pseudo-labeling"
+   ],
+   "n_slides": 15,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Semi-supervised preference optimization with limited feedback.",
+     "summary": "Title slide with emoji illustration and QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "A preference dataset consists of prompts with chosen and rejected responses.",
+     "summary": "A table of UltraFeedback examples with prompt, winning and losing responses.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Paired preference data is expensive, synthetic labels miss human nuance, and abundant unpaired data goes unused.",
+     "summary": "Large cost and time figures for annotation, then three boxed alternatives and their limits with highlighted words.",
+     "devices": [
+      "big_number",
+      "keyword_color",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "overview",
+     "headline": "SSPO uses both paired and unpaired data, pseudo-labeling unpaired data with a robust threshold.",
+     "summary": "Framework figure under a highlighted one-sentence summary.",
+     "devices": [
+      "takeaway_line",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "insight",
+     "headline": "SSPO rests on a prior for paired and unpaired data, a reward threshold for pseudo-labels and adaptive scheduling.",
+     "summary": "Three boxed key ideas.",
+     "devices": [
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "The SSPO objective mixes a DPO/SimPO-style paired loss and an unpaired loss with a decaying coefficient.",
+     "summary": "The objective with labelled terms and the scheduler formula.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "theory",
+     "headline": "An optimal reward threshold exists between the losing and winning reward ranges with high probability.",
+     "summary": "Theorem 1 with annotated terms, then a toy reward histogram showing a Bayes-risk-minimizing threshold.",
+     "devices": [
+      "equation_annotation",
+      "boxed_formula",
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "Unpaired responses are pseudo-labeled by comparing their reward to the threshold and trained with binary cross-entropy.",
+     "summary": "The unpaired loss with labelled components.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "results",
+     "headline": "SSPO outperforms preference baselines on UltraFeedback with 1% and 10% paired data.",
+     "summary": "Results table with the SSPO rows boxed.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "results",
+     "headline": "SSPO also leads in medicine and business domains.",
+     "summary": "Domain results table with the SSPO rows boxed.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 14,
+     "role": "qualitative",
+     "headline": "SSPO gives a detailed, structured answer where KTO gives a terse one.",
+     "summary": "A response table with callouts on the KTO answer and then the SSPO answer.",
+     "devices": [
+      "annotated_image",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "closing",
+     "headline": "Title and contact with QR code.",
+     "summary": "Closing slide repeating the title, author and QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10008134",
+   "contribution": "empirical_study",
+   "contribution_secondary": "method",
+   "archetype": "question_driven",
+   "hook": "News headlines on LLM risks and deception, leading to the need for simple, universal abstractions of LLMs.",
+   "takeaway": "The logit matrix of language models is well approximated by a low-rank matrix, which enables new generation procedures.",
+   "topics": [
+    "language models",
+    "low-rank structure",
+    "interpretability",
+    "representations"
+   ],
+   "n_slides": 12,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Sequences of logits reveal the low-rank structure of language models.",
+     "summary": "Title slide with author photos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "question",
+     "headline": "We need universal abstractions of LLMs that are realistic enough to test and tractable enough to prove things about.",
+     "summary": "News screenshots on AI risk appear, then a grey question box with two requirements.",
+     "devices": [
+      "progressive_build",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "context",
+     "headline": "An autoregressive LM maps a token prefix to a next-token distribution.",
+     "summary": "Notation slide built up with a boxed model diagram.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 12,
+     "role": "method",
+     "headline": "The proposal is feature maps phi and psi such that next-token log-probabilities are approximately their inner product.",
+     "summary": "The question box returns, then common approach, idea and the log-linear proposal are added.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 15,
+     "role": "method",
+     "headline": "The proposal holds if and only if the logit matrix of histories by futures is approximately low rank.",
+     "summary": "A logit-matrix definition box, then the equivalence arrow and a 'Is this true?' tag.",
+     "devices": [
+      "progressive_build",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 20,
+     "role": "results",
+     "headline": "Low-rank approximation error of OLMo-7B logit matrices decays as a power law in rank, consistently as matrices grow.",
+     "summary": "Experiment bullets build up, then the KL-vs-rank plot, takeaways and an extrapolation callout.",
+     "devices": [
+      "progressive_build",
+      "chart_then_claim",
+      "takeaway_line",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 23,
+     "role": "question",
+     "headline": "Can we generate from a target prompt while only querying the model on unrelated prompts?",
+     "summary": "A concrete scenario and a jailbreaking motivation lead to a highlighted question.",
+     "devices": [
+      "progressive_build",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 25,
+     "role": "insight",
+     "headline": "Low rank means the target row of the logit matrix is a linear combination of other rows.",
+     "summary": "The question stays on top while a stacked-rows schematic and then the linear-combination equation appear.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 29,
+     "role": "method",
+     "headline": "LinGen generates autoregressively by linearly combining next-token logits from unrelated prompts.",
+     "summary": "An algorithm box grows step by step alongside a diagram of queried prompts and combined outputs.",
+     "devices": [
+      "step_synced_diagram",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 33,
+     "role": "results",
+     "headline": "LinGen's next-token KL to the true model is lower than baselines and its samples read sensibly.",
+     "summary": "Experiment bullets build beside a KL plot, ending with sample generations.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 34,
+     "role": "extension",
+     "headline": "Low-rank logit structure also explains subliminal effects in learning.",
+     "summary": "A figure from a follow-up paper on subliminal learning.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 37,
+     "role": "recap",
+     "headline": "LLM logit matrices are approximately low rank, with implications for generation and learnability.",
+     "summary": "Takeaway boxes accumulate, then a future-work box.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 38,
+     "role": "non_content",
+     "headline": "ICLR bumper during Q&A.",
+     "summary": "Conference bumper frame.",
+     "devices": []
+    },
+    {
+     "page_start": 39,
+     "page_end": 39,
+     "role": "backup",
+     "headline": "The linear-combination slide is revisited during Q&A.",
+     "summary": "Earlier application slide shown again to answer a question.",
+     "devices": []
+    },
+    {
+     "page_start": 40,
+     "page_end": 40,
+     "role": "non_content",
+     "headline": "ICLR bumper during Q&A.",
+     "summary": "Conference bumper frame.",
+     "devices": []
+    },
+    {
+     "page_start": 41,
+     "page_end": 41,
+     "role": "backup",
+     "headline": "The LinGen experiment slide is revisited during Q&A.",
+     "summary": "Earlier experiment slide shown again.",
+     "devices": []
+    },
+    {
+     "page_start": 42,
+     "page_end": 42,
+     "role": "non_content",
+     "headline": "ICLR bumper at the end of Q&A.",
+     "summary": "Conference bumper frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10008158",
+   "contribution": "theory",
+   "contribution_secondary": "method",
+   "archetype": "problem_gap_fix",
+   "archetype_secondary": "theory_first",
+   "hook": "States the contribution: a new representer theorem for nonparametric Hawkes process estimation.",
+   "takeaway": "Under least-squares loss, the optimal Hawkes triggering kernel is a finite combination of transformed kernels with dual coefficients fixed to one, giving a fast closed-form estimator.",
+   "topics": [
+    "hawkes processes",
+    "kernel methods",
+    "representer theorem",
+    "point processes"
+   ],
+   "n_slides": 10,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "A representer theorem for Hawkes processes via penalized least squares.",
+     "summary": "Title slide; the speaker states the contribution.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 5,
+     "role": "context",
+     "headline": "The classical representer theorem reduces infinite-dimensional RKHS optimization to finitely many dual coefficients.",
+     "summary": "The regularized RKHS problem is shown, pros and cons are added, then the classical representer theorem with labelled dual coefficients.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 11,
+     "role": "context",
+     "headline": "Hawkes intensities combine a baseline and triggering kernels over past events, whose estimation matters.",
+     "summary": "Event sequences, data and intensity curves build up with the intensity formula labelled, ending with a challenge note.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 16,
+     "role": "gap",
+     "headline": "The integral in Hawkes losses violates the classical theorem, and discretization needs many costly dual coefficients.",
+     "summary": "The two loss functions appear, the integral terms are boxed with a 'violation' arrow, then the conventional discretization and its cost.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 20,
+     "role": "theory",
+     "headline": "Under least-squares loss a new representer theorem holds with transformed kernels and dual coefficients equal to one.",
+     "summary": "The least-squares problem, the representer form and the integral equations accumulate, ending with a 'no need of dual coefficient fitting' annotation.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "method",
+     "headline": "A support window limits long-range interactions to speed up computing transformed kernels.",
+     "summary": "Equations with and without a support window and two kernel sketches.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 25,
+     "role": "method",
+     "headline": "With a degenerate kernel, transformed kernels have a closed form needing one matrix inversion and quadratic scaling in data size.",
+     "summary": "The integral equation, a degenerate kernel approximation, the closed-form solution and a complexity box build up.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 29,
+     "role": "limitations",
+     "headline": "The linear model needs clipping for non-negativity, may underestimate inhibition and scales cubically with dimension.",
+     "summary": "Limitation bullets accumulate under the intensity formula.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "results",
+     "headline": "The method matches baselines' accuracy at much lower computational cost.",
+     "summary": "Bullets beside pasted kernel-estimate plots and a results table with boxed entries.",
+     "devices": [
+      "paper_figure_paste",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 31,
+     "role": "closing",
+     "headline": "Thanks.",
+     "summary": "Plain thank-you slide.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10008175",
+   "contribution": "method",
+   "contribution_secondary": "empirical_study",
+   "archetype": "diagnosis_then_fix",
+   "hook": "The DLM paradox: diffusion LMs promise parallel decoding but are slower than autoregressive models in practice.",
+   "takeaway": "Diffusion LMs settle on the answer early, so a training-free early-commit rule speeds decoding up to 3.4x with almost no accuracy loss.",
+   "topics": [
+    "diffusion language models",
+    "decoding",
+    "inference acceleration",
+    "early exit"
+   ],
+   "n_slides": 10,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Diffusion language models know the answer before decoding.",
+     "summary": "Title slide with authors, logos and a photo.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "gap",
+     "headline": "DLMs promise parallel decoding but are slower than AR models, raising whether every refinement step is needed.",
+     "summary": "Promise vs practice bullets with a small step-count bar chart and a boxed question.",
+     "devices": [
+      "question_slide",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "motivating_evidence",
+     "headline": "The correct answer already emerges by a quarter of the steps for 94.6% of samples and by half for 97.2%.",
+     "summary": "A histogram of first-correct-answer step with annotated thresholds and a summary box.",
+     "devices": [
+      "chart_annotation",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "motivating_evidence",
+     "headline": "Answer tokens lock in early while chain-of-thought tokens keep fluctuating.",
+     "summary": "A token-flip map over decoding steps with the answer region boxed and a coloured conclusion line.",
+     "devices": [
+      "assertion_title",
+      "chart_annotation",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "overview",
+     "headline": "Prophet monitors confidence and commits all remaining tokens once the answer is stable.",
+     "summary": "Standard full-step decoding vs Prophet early-commit diagram.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "method",
+     "headline": "Prophet commits when the top-2 logit gap exceeds a staged threshold that loosens over decoding.",
+     "summary": "Gap formula and piecewise threshold with a step plot.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "results",
+     "headline": "Prophet speeds decoding 1.2-3.4x without retraining and with near-zero accuracy loss.",
+     "summary": "Results table on LLaDA-8B and Dream-7B with shaded Prophet columns and a bottom summary bar.",
+     "devices": [
+      "assertion_title",
+      "table_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "results",
+     "headline": "Prophet stacks with SDTT and Fast-dLLM for multiplicative speedups.",
+     "summary": "Two small tables with combined rows highlighted and a takeaway box.",
+     "devices": [
+      "minimal_table",
+      "table_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "recap",
+     "headline": "Early answer convergence is an intrinsic, exploitable DLM property; Prophet is a simple orthogonal way to use it.",
+     "summary": "Takeaway bullets including limitations and future work.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "closing",
+     "headline": "Thank you; code link.",
+     "summary": "Thank-you slide with code URL.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "non_content",
+     "headline": "ICLR bumper during Q&A.",
+     "summary": "Conference bumper frame with Q&A audio.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10008206",
+   "contribution": "benchmark_dataset",
+   "archetype": "paper_order",
+   "hook": "Surveys existing alignment benchmarks and their reliance on human labels or a single LLM judge.",
+   "takeaway": "Letting models judge each other and ranking by the trust matrix's principal eigenvector gives a scalable comparative measure of value alignment.",
+   "topics": [
+    "value alignment",
+    "llm evaluation",
+    "benchmark",
+    "llm-as-a-judge"
+   ],
+   "n_slides": 16,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "EigenBench is a comparative behavioral measure of value alignment.",
+     "summary": "Title slide with authors and affiliation.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "gap",
+     "headline": "Human evaluation does not scale and a single LLM judge is limited.",
+     "summary": "Bullets on ETHICS, MACHIAVELLI and Chatbot Arena with issues and the idea of models judging each other, beside a leaderboard screenshot.",
+     "devices": [
+      "section_tag",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "insight",
+     "headline": "Models that embody a value are better judges of it, so the principal eigenvector of a mutual trust matrix ranks them.",
+     "summary": "A five-model kindness example with a trust matrix and its eigenvector, and a PageRank-inspired key insight.",
+     "devices": [
+      "section_tag",
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "method",
+     "headline": "Data are collected double-blind: judges compare two evaluees' responses to a scenario under a constitution.",
+     "summary": "Inputs listed beside a flow diagram with one scenario, two model responses and a judge verdict.",
+     "devices": [
+      "section_tag",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "method",
+     "headline": "Pairwise judgments fit a Bradley-Terry model whose lenses and dispositions define the trust matrix, converted to Elo.",
+     "summary": "Five numbered steps with formulas.",
+     "devices": [
+      "section_tag",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "results",
+     "headline": "EigenBench ranks eight models on three constitutions with bootstrap confidence intervals.",
+     "summary": "Three Elo plots side by side.",
+     "devices": [
+      "section_tag",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "results",
+     "headline": "Persona prompts explain 79% of variance and model choice 21%, yet models keep consistent dispositions.",
+     "summary": "A 5x5 heatmap of trust scores with variance decomposition bullets.",
+     "devices": [
+      "section_tag",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "results",
+     "headline": "EigenBench detects a model character-trained on a loving constitution.",
+     "summary": "A table where the fine-tuned and pre-prompted models score highest.",
+     "devices": [
+      "section_tag",
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "results",
+     "headline": "Human-LM interjudge distances are about as large as human-human ones.",
+     "summary": "Scatter of learned judge lenses for LMs and humans with a bolded conclusion.",
+     "devices": [
+      "section_tag",
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "results",
+     "headline": "Without answers, EigenBench recovers a GPQA ranking far closer than chance.",
+     "summary": "GPQA experiment bullets, a ranking table and a probability statement.",
+     "devices": [
+      "section_tag",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "outlook",
+     "headline": "Future work includes a cheaper pipeline, a ValueArena front-end and studying character training.",
+     "summary": "Future-directions bullets beside a ValueArena screenshot.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "closing",
+     "headline": "Thank you, with links to paper, code and ValueArena.",
+     "summary": "Thank-you slide with three QR codes.",
+     "devices": [
+      "section_tag",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 16,
+     "role": "backup",
+     "headline": "Appendix with learned vectors, score stability and robustness to exploitation.",
+     "summary": "Appendix plots of learned lenses and dispositions, stability analysis and the Greenbeard experiment.",
+     "devices": [
+      "section_tag",
+      "paper_figure_paste"
+     ]
+    }
+   ]
+  }
+ ]
+}

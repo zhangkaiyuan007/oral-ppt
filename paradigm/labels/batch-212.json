@@ -1,0 +1,1567 @@
+{
+ "decks": [
+  {
+   "talk_id": "icml2026-oral-71129",
+   "contribution": "system",
+   "contribution_secondary": "method",
+   "archetype": "paper_order",
+   "hook": "Nature computes continuously: ink diffusing in water performs ~10^27 molecular updates per second at tiny energy cost.",
+   "takeaway": "A programmable electronic dynamical system whose physical evolution follows the target dynamics solves time-dependent differential equations without the accuracy-latency trade-off of digital solvers.",
+   "topics": [
+    "analog computing",
+    "differential equations",
+    "dynamical systems",
+    "hardware",
+    "scientific computing"
+   ],
+   "n_slides": 20,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "DS-TS is a physical dynamical system machine for solving time-dependent differential equations.",
+     "summary": "Title slide with authors and affiliations; the speaker states that the hardware's own continuous evolution follows the dynamics to compute.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "signpost",
+     "headline": "The talk has four parts: motivation, DS-TS design, experiments and conclusion.",
+     "summary": "Outline slide with the first item highlighted.",
+     "devices": [
+      "agenda_progress",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "hook",
+     "headline": "Nature computes continuously, fast and with tiny energy, e.g. ink diffusing via Langevin dynamics.",
+     "summary": "Video clip of ink diffusing in water; the speaker frames molecular motion as a natural computation of stochastic differential equations.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Digital solvers discretise continuous dynamics, forcing a trade-off between accuracy and latency.",
+     "summary": "A physical system panel is contrasted with step-by-step digital solvers; the build adds fine vs coarse time-step plots showing accurate-but-slow vs fast-but-distorted trajectories.",
+     "devices": [
+      "progressive_build",
+      "side_by_side",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 8,
+     "role": "gap",
+     "headline": "Applications such as physical experiments and power-grid control need accuracy, real-time speed and low power at once.",
+     "summary": "A triangle of accuracy, real-time and low power is built up with two application panels listing what fails when each requirement is missed.",
+     "devices": [
+      "progressive_build",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 11,
+     "role": "question",
+     "headline": "Could a programmable molecule-like physical system solve differential equations, being general, trainable and low-cost?",
+     "summary": "The question title with a molecule-to-solution schematic; requirements (general, trainable, low cost) and then programmability challenges are added.",
+     "devices": [
+      "question_slide",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 13,
+     "role": "context",
+     "headline": "Electronic dynamical system machines replace molecules with capacitors and programmable conductances, and already work for optimisation and graph learning.",
+     "summary": "Build shows molecules mapped to electronic components and then the DSM hardware with its properties and prior applications.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 18,
+     "role": "gap",
+     "headline": "Existing DSMs lack complex spatial coupling, high-order temporal dynamics and evolving correlations.",
+     "summary": "Three numbered challenge columns are filled one per click, each with a need and a current limitation; a bottom bar states the need for a spatially expressive, temporally integrative, evolution-aware DSM.",
+     "devices": [
+      "progressive_build",
+      "parallel_columns",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "signpost",
+     "headline": "Next section: the proposed DS-TS.",
+     "summary": "Outline slide with the second item highlighted.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 24,
+     "role": "overview",
+     "headline": "DS-TS augments the original DSM with excitatory-inhibitory coupling, hierarchical temporal integration and state-aware dynamic nonlinearity.",
+     "summary": "Starting from the original DSM hardware and equation, the three mechanisms are added around it one per click, ending with the DS-TS dynamics equation.",
+     "devices": [
+      "progressive_build",
+      "diagram_morph",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 29,
+     "role": "method",
+     "headline": "The hardware itself instantiates the TDDE dynamics through integrator chains, EI coupling, a coefficient generator and polynomial expansion.",
+     "summary": "A circuit-array diagram with a key-idea banner; four numbered circuit blocks are labelled one by one.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram",
+      "zoom_inset"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 31,
+     "role": "method",
+     "headline": "Quantization-aware training puts 8-bit hardware constraints in the loop so the trained model deploys faithfully.",
+     "summary": "Forward/backward pass diagram with quantization; the second click adds the hardware-ready outcome.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 33,
+     "role": "method",
+     "headline": "Boundary conditions are enforced by construction by programming boundary nodes directly in hardware.",
+     "summary": "Grid of boundary and interior nodes; the build adds a comparison of ML solvers' penalty terms against DS-TS's built-in enforcement.",
+     "devices": [
+      "progressive_build",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 34,
+     "role": "signpost",
+     "headline": "Next section: experimental results.",
+     "summary": "Outline slide with the results item highlighted.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 35,
+     "role": "results",
+     "headline": "DS-TS achieves the lowest MAE across five equation families, one to three orders of magnitude better than baselines.",
+     "summary": "Colour-coded MAE table over five equation families, resolutions and short/long rollouts, with a results callout.",
+     "devices": [
+      "table_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 37,
+     "role": "results",
+     "headline": "DS-TS is ~10^3x faster than ML solvers and ~10^5x more energy efficient than GPU solvers.",
+     "summary": "Bar charts of normalized latency and then energy per benchmark, each with a large speedup callout.",
+     "devices": [
+      "progressive_build",
+      "big_number",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 38,
+     "role": "signpost",
+     "headline": "Next section: conclusion.",
+     "summary": "Outline slide with conclusion highlighted.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 41,
+     "role": "recap",
+     "headline": "DS-TS removes the accuracy-efficiency trade-off, extends DSMs to scientific computing and enables real-time applications.",
+     "summary": "Three takeaways added one per click.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 42,
+     "page_end": 42,
+     "role": "closing",
+     "headline": "Thanks to sponsors and team.",
+     "summary": "Thank-you slide with sponsor logos, team photos and email.",
+     "devices": []
+    },
+    {
+     "page_start": 43,
+     "page_end": 43,
+     "role": "non_content",
+     "headline": "ICML bumper during Q&A.",
+     "summary": "Venue bumper frame with Q&A speech attached.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2026-oral-71130",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Weather forecasting has improved dramatically thanks to better dynamical models and compute.",
+   "takeaway": "A pretrained diffusion emulator lets a particle filter sample from the optimal proposal zero-shot, mitigating weight degeneracy without further training.",
+   "topics": [
+    "data assimilation",
+    "bayesian filtering",
+    "particle filters",
+    "diffusion models",
+    "weather forecasting"
+   ],
+   "n_slides": 14,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Training-free Bayesian filtering with generative emulators.",
+     "summary": "Title slide with author photos, affiliations and poster session.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Weather forecasting has improved through better dynamical models and computing.",
+     "summary": "Two global atmospheric field maps with sentence captions.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 6,
+     "role": "context",
+     "headline": "Forecasts need an initial condition, and Bayesian filtering estimates it by combining dynamics with noisy observations.",
+     "summary": "A gridded globe is built up with a warning that initial conditions are hard to estimate, then the Navier-Stokes prior and sparse observations are attached.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 10,
+     "role": "context",
+     "headline": "Bayesian filtering estimates the state posterior from a prior, a Markov transition and an observation model.",
+     "summary": "A state-space chain is drawn node by node with transition and observation arrows, ending with the filtering recursion.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 13,
+     "role": "gap",
+     "headline": "ML is expected to make particle filters practical in high dimensions, where they have been limited by cost; this work sits there.",
+     "summary": "Venn diagram of variational, ensemble and particle filter methods; a deep-learning set is added, then 'Ours' is marked with a quote from a recent survey.",
+     "devices": [
+      "field_map",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 16,
+     "role": "context",
+     "headline": "Particle filters approximate the posterior with weighted particles that are propagated and reweighted.",
+     "summary": "Ellipse cartoons of particles propagated and reweighted, built with the corresponding formulas.",
+     "devices": [
+      "progressive_build",
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 18,
+     "role": "gap",
+     "headline": "The optimal proposal minimises weight degeneracy but is very hard to sample for classical solvers, though not for diffusion emulators.",
+     "summary": "The same particle cartoon with the optimal proposal; a warning line adds the difficulty and the diffusion-emulator exception.",
+     "devices": [
+      "progressive_build",
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "insight",
+     "headline": "Given a diffusion emulator of the transition, one can sample approximately from the optimal proposal zero-shot.",
+     "summary": "Schematic of a diffusion emulator transition and Gaussian likelihood with a lightbulb key-idea line.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 22,
+     "role": "method",
+     "headline": "Optimal-proposal samples are drawn by solving a reverse SDE whose posterior score splits into the denoiser score and an approximated likelihood score.",
+     "summary": "Equations added line by line: the SDE, the Bayes decomposition of the score and the approximation of the second term.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "method",
+     "headline": "Particle weights are approximated with a Dirac transition so they need only one denoiser call.",
+     "summary": "Equation slide deriving the approximate weights and the expectation via one denoiser evaluation.",
+     "devices": []
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "results",
+     "headline": "On stochastic Lorenz-63 the method beats the bootstrap particle filter, especially with few particles.",
+     "summary": "Lorenz attractor illustration and a skill-vs-number-of-particles plot against BPF, EnKF and other filters.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "qualitative",
+     "headline": "With the pretrained GenCast denoiser the method assimilates sparse station-like observations of the atmosphere.",
+     "summary": "Grid of atmospheric fields over lead times for ground truth, a baseline and the method.",
+     "devices": [
+      "qualitative_grid",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "recap",
+     "headline": "Diffusion emulators enable optimal-proposal particle filtering without training, with stated limitations.",
+     "summary": "Bulleted key takeaways and limitations.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "closing",
+     "headline": "Paper, code and poster pointers.",
+     "summary": "Thank-you slide with three QR codes and poster number.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2026-oral-71131",
+   "contribution": "theory",
+   "archetype": "theory_first",
+   "hook": "Normative properties are the guardrails of ML, often seen as straightjackets; DPO is a case where the straightjacket turns into freedom.",
+   "takeaway": "DPO's human-choice part can be generalised (KLST*) to match Savage's properness freedom, disentangling the training loss from the choice model and making loss convexity dispensable.",
+   "topics": [
+    "preference optimization",
+    "dpo",
+    "proper losses",
+    "human choice theory",
+    "llm alignment"
+   ],
+   "n_slides": 20,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "DPO Unchained: DPO is secretly disentangled in human choice theory.",
+     "summary": "Title with author photos and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "hook",
+     "headline": "Normative properties are the guardrails of ML loss design, usually disliked as straightjackets.",
+     "summary": "Locomotive-in-lava illustration with bullets defining normative properties.",
+     "devices": [
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 5,
+     "role": "contributions",
+     "headline": "The talk moves from DPO's normative straightjacket on human choice to a normative part wide enough to free ML from constraints like loss convexity.",
+     "summary": "'Summary of the talk' builds a beginning image and bullets, then an end image of an open landscape with the resolution.",
+     "devices": [
+      "progressive_build",
+      "metaphor_figure",
+      "before_after"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 10,
+     "role": "context",
+     "headline": "Preference learning goes from choice probabilities via a reward to a policy, with RLHF having learnable modelling capacity and DPO being purely normative.",
+     "summary": "A cartoon human choosing between options is built into a pipeline from choice probabilities to reward to policy, ending with RLHF vs DPO modelling capability.",
+     "devices": [
+      "progressive_build",
+      "metaphor_figure",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 14,
+     "role": "context",
+     "headline": "DPO's logistic loss composes two normative components: Savage's proper loss and the Bradley-Terry-Luce choice model.",
+     "summary": "Loss and choice-probability formulas are annotated with Savage properness and BTL, ending with the composed logistic loss boxed.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 17,
+     "role": "context",
+     "headline": "Unlike RLHF, DPO is normative end to end, chaining Savage properness and BTL.",
+     "summary": "The formula pipeline is redrawn for RLHF and then for DPO, with a bar marking the fully normative chain.",
+     "devices": [
+      "diagram_morph",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 19,
+     "role": "gap",
+     "headline": "BTL leaves only one choice, unlike Savage's freedom, so the goal is to broaden the human-choice part while staying ML-compatible.",
+     "summary": "BTL is struck through on the pipeline; an objective box appears to broaden human choice.",
+     "devices": [
+      "annotated_image",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "gap",
+     "headline": "An existing generalisation of BTL relies on a solvability axiom that requires infinitely many alternatives, unfit for ML.",
+     "summary": "Text slide on Doignon-Falmagne and KLST theory and its solvability axiom.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 24,
+     "role": "method",
+     "headline": "KLST* replaces solvability with binary lotteries, defining choice probabilities, preferences and an abstention graph.",
+     "summary": "Definitions are added bullet by bullet: lotteries, preference relation, and a graph whose edges mean zero abstention.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "method",
+     "headline": "A local choice structure is defined by three simple axioms on the graph.",
+     "summary": "Three axioms with small graph sketches.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "method",
+     "headline": "Choice probabilities have a KLST* structure when they are expandable, have a local choice structure and are monotone.",
+     "summary": "Bulleted definition of the KLST* structure.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 28,
+     "role": "theory",
+     "headline": "Under a KLST* structure, choice probabilities are a function of a utility difference, giving Savage-wide freedom for the human-choice part.",
+     "summary": "Theorem statement, then dimmed with an annotation linking it to Savage's regularity in the loss pipeline.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "question",
+     "headline": "Do we now need to pick a model of human choice on top of the loss?",
+     "summary": "'Hold on!' cartoon of a person among KLST* boxes asking whether the talk ends here.",
+     "devices": [
+      "metaphor_figure",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "context",
+     "headline": "Reminder: the loss and the function f combine into ML's final loss.",
+     "summary": "The earlier boxed pipeline and logistic-loss derivation are shown again.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 35,
+     "role": "theory",
+     "headline": "Any strictly monotonic loss can embed any KLST* model via a constructive strictly proper loss.",
+     "summary": "Main theorem shown and annotated across clicks (partial losses, constructive proof, KLST* and Savage labels), ending with a boxed conclusion and toy plot.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 36,
+     "role": "theory",
+     "headline": "Convexity of the final loss is not mandatory.",
+     "summary": "Same theorem with the highlight moved to 'any strictly increasing psi' and a boxed conclusion.",
+     "devices": [
+      "moving_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 40,
+     "role": "theory",
+     "headline": "If a separable loss is wanted in the Savage parts, the log-loss is the only choice, even under weakened assumptions.",
+     "summary": "Negative result stated with the lava-train image; conditions under which it still holds are added one per click.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 41,
+     "page_end": 41,
+     "role": "recap",
+     "headline": "A normative straightjacket can become ML's freedom; Savage's properness hides a key analytical assumption.",
+     "summary": "Bulleted conclusion with coloured keywords.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 42,
+     "page_end": 42,
+     "role": "closing",
+     "headline": "Thanks and author affiliations.",
+     "summary": "Thank-you slide listing authors and institutions.",
+     "devices": []
+    },
+    {
+     "page_start": 43,
+     "page_end": 43,
+     "role": "non_content",
+     "headline": "ICML bumper during Q&A.",
+     "summary": "Venue bumper frame with Q&A speech attached.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2026-oral-71133",
+   "contribution": "theory",
+   "contribution_secondary": "method",
+   "archetype": "theory_first",
+   "hook": "Transformers excel at semantics but lack a syntactic inductive bias, shown by circuit-complexity limits and failures such as parity.",
+   "takeaway": "Augmenting Transformers with a weighted-automaton coprocessor gives a model that is parallel in O(log T), strictly more expressive and has length-independent guarantees.",
+   "topics": [
+    "sequence modeling",
+    "weighted automata",
+    "transformers",
+    "expressivity",
+    "learning theory"
+   ],
+   "n_slides": 13,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Rational Transductors.",
+     "summary": "Title slide with author and venue.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "gap",
+     "headline": "Transformers lack a syntactic inductive bias: they cannot learn parity, modular counting or state tracking that generalises in length.",
+     "summary": "Two-column slide with success bullets, a circuit-complexity box, a table of failed tasks and a diagnosis box.",
+     "devices": [
+      "takeaway_line",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Trained at length 40, a Transformer collapses to chance on modulo-5 counting at longer lengths while a rational transductor stays near 100%.",
+     "summary": "Accuracy-vs-sequence-length plot with setup notes and a 'The problem' box.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "question",
+     "headline": "Can Transformers be augmented with a syntactic coprocessor that keeps O(log T) parallelism, with guarantees and empirical validation?",
+     "summary": "Three numbered questions with a roadmap column.",
+     "devices": [
+      "question_slide",
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Weighted finite automata give linear state updates computable by parallel scan.",
+     "summary": "Definition box and linear update formula next to a drawn weighted automaton.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "method",
+     "headline": "The automaton state vector is injected into every Transformer layer through a learned projection.",
+     "summary": "Architecture diagram of a Transformer with a sidecar WFA and key-properties box.",
+     "devices": [
+      "takeaway_line",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "theory",
+     "headline": "Rational transductors recognise parity and mod-k counting, simulate any automaton, and contain NC1.",
+     "summary": "Three theorem boxes, small automata, a task table and a circuit-complexity box.",
+     "devices": [
+      "minimal_table",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "theory",
+     "headline": "A scaled Cayley parameterization preserves or controls gradients structurally, without clipping.",
+     "summary": "Cayley formula, eigenvalue circle, regime table and a gradient-preservation theorem box.",
+     "devices": [
+      "boxed_formula",
+      "takeaway_line",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "theory",
+     "headline": "A time-invariant error bound guarantees length generalisation independent of T.",
+     "summary": "Theorem box with two regime boxes.",
+     "devices": [
+      "takeaway_line",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "theory",
+     "headline": "Generalisation bounds depend on the state dimension, not sequence length.",
+     "summary": "Theorem box on Hankel-matrix Rademacher complexity and a key-point callout.",
+     "devices": [
+      "takeaway_line",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "results",
+     "headline": "Experiments on modular counting, digit addition and latency scaling validate the theory against Transformers.",
+     "summary": "Three small plots with captions and a universal-transductor box.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "recap",
+     "headline": "Rational transductors combine efficiency, expressivity, optimization and generalization guarantees with experimental support.",
+     "summary": "Checklist of key properties, a complexity box and future directions.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "non_content",
+     "headline": "ICML bumper during Q&A.",
+     "summary": "Venue bumper frame with Q&A speech attached.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2026-oral-71134",
+   "contribution": "theory",
+   "archetype": "theory_first",
+   "hook": "Grokking: generalization can arrive long after overfitting, a surprising phenomenon.",
+   "takeaway": "In ridge regression trained with GD and weight decay, grokking provably occurs and the delay between overfitting and generalization grows like 1/lambda.",
+   "topics": [
+    "grokking",
+    "ridge regression",
+    "learning theory",
+    "generalization",
+    "weight decay"
+   ],
+   "n_slides": 10,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "To Grok Grokking: provable grokking in ridge regression.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Grokking is when generalization starts long after overfitting; the goal is to understand it rigorously.",
+     "summary": "Definition banner with a training/test accuracy plot from Power et al.; a motivation box is added.",
+     "devices": [
+      "paper_figure_paste",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "contributions",
+     "headline": "They prove grokking in linear regression with GD and weight decay and give the first quantitative bounds on the delay.",
+     "summary": "Contribution box with the three requirements, then a box on hyperparameter control and first rigorous bounds.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "context",
+     "headline": "Grokking is formalised as a large gap t2(c) - t1(eps) between overfitting and generalization times in teacher-student ridge regression.",
+     "summary": "Setting bullets with formulas; definitions of t1 and t2 and a green goal line are added.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "theory",
+     "headline": "t1 is bounded independently of weight decay while t2 grows like 1/lambda, so the grokking time goes to infinity as lambda goes to 0.",
+     "summary": "Informal theorem box with bounds; a conclusion box is added.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "results",
+     "headline": "A ridge regression simulation shows training loss dropping ~100x earlier than test loss.",
+     "summary": "Single plot of training and test loss over training steps.",
+     "devices": []
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "insight",
+     "headline": "With small weight decay, training first converges to the interpolator nearest the initialization and only later to the min-norm interpolator that generalizes.",
+     "summary": "Bulleted early and late training phases.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "results",
+     "headline": "Empirical t1 and t2 follow the trends of the theoretical bounds across weight decay, sample size, width and initialization scale.",
+     "summary": "Four plots of empirical vs theoretical t1 and t2 versus each hyperparameter.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 14,
+     "role": "recap",
+     "headline": "Rigorous grokking-time bounds in ridge regression, with non-realizable data and nonlinear models as future work.",
+     "summary": "Conclusion bullets; a poster pointer is added.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "non_content",
+     "headline": "ICML bumper during Q&A.",
+     "summary": "Venue bumper frame with Q&A speech attached.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2026-oral-71135",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "How can a foundation model forecast multivariate time series when variables are unordered, varying and unstable in how they interact?",
+   "takeaway": "Sorting variables so related channels are adjacent and then patching them lets a Transformer foundation model keep cross-variate interaction at controlled cost.",
+   "topics": [
+    "time series forecasting",
+    "foundation models",
+    "multivariate",
+    "transformers",
+    "tokenization"
+   ],
+   "n_slides": 19,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "ConFlux: multivariate time series in flux, one unified forecast.",
+     "summary": "Title slide; the speaker states the central question of multivariate foundation forecasting.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "signpost",
+     "headline": "Agenda: preliminaries, related work, motivation, method, experiments, analysis.",
+     "summary": "Agenda slide with preliminaries highlighted.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Multivariate forecasting adds a cross-variable dependency burden on top of temporal modeling, with variable sets that vary across domains.",
+     "summary": "Two-column comparison of univariate and multivariate problem definitions.",
+     "devices": [
+      "parallel_columns",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "signpost",
+     "headline": "Agenda moves to motivation.",
+     "summary": "Agenda slide with motivation highlighted.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Heterogeneous variables meet two blockers: quadratic cross-variate attention and fixed-length decoders.",
+     "summary": "Motivation slide with bullets, a river-confluence illustration and a design-question box (speech here already covers related work).",
+     "devices": [
+      "metaphor_figure",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Channel-mixing, efficiency-oriented and foundation models each fail to remove the cost of cross-variate reasoning.",
+     "summary": "Related-work bullets in three groups with a 'ConFlux's position' box.",
+     "devices": [
+      "text_slide",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "signpost",
+     "headline": "Agenda returns to motivation.",
+     "summary": "Agenda slide with motivation highlighted.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "gap",
+     "headline": "The design question is whether cross-variate interaction can be preserved while keeping Transformer forecasting scalable.",
+     "summary": "The motivation slide is shown again while the speaker states the blockers and design question.",
+     "devices": [
+      "recurring_motif",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "signpost",
+     "headline": "Agenda moves to method.",
+     "summary": "Agenda slide with method highlighted.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "method",
+     "headline": "Variables are sorted so that adjacent channels are related and then patched, reducing tokens from C to C/P.",
+     "summary": "Comparison figure of temporal, inverted and variate patching with bullets.",
+     "devices": [
+      "side_by_side",
+      "paper_figure_paste",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "overview",
+     "headline": "The architecture sorts variables, embeds them, encodes variate patches and decodes with a Fourier basis.",
+     "summary": "Numbered list of four components beside the paper's architecture figure.",
+     "devices": [
+      "paper_figure_paste",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "signpost",
+     "headline": "Agenda moves to experiments.",
+     "summary": "Agenda slide with experiments highlighted.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "setup",
+     "headline": "Evaluation covers zero-shot, fine-tuning and from-scratch settings on 11 public and 14 high-dimensional datasets against foundation and multivariate baselines.",
+     "summary": "Setup bullets with three setting boxes.",
+     "devices": [
+      "text_slide",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "results",
+     "headline": "ConFlux reduces average MSE by 12.5-30% over strong baselines, and removing sorting or patching hurts.",
+     "summary": "Three result callouts with bullet notes on ablations.",
+     "devices": [
+      "assertion_title",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "results",
+     "headline": "ConFlux improves with more data and keeps inference cost controlled as variable count grows.",
+     "summary": "Scaling plot and efficiency plots with bullets.",
+     "devices": [
+      "assertion_title",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "signpost",
+     "headline": "Agenda moves to analysis.",
+     "summary": "Agenda slide with analysis highlighted.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "ablation",
+     "headline": "Moderate patch size and a look-back matching training context work best.",
+     "summary": "Three line plots of MAE vs patch size and look-back length.",
+     "devices": [
+      "small_multiples",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 20,
+     "role": "analysis",
+     "headline": "Fiedler-vector ordering concentrates strong associations near the diagonal, so patching adjacent variables is coherent.",
+     "summary": "Association matrices before and after sorting with explanatory bullets.",
+     "devices": [
+      "before_after",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "closing",
+     "headline": "Thanks to collaborators and a recruiting pointer.",
+     "summary": "Acknowledgement slide with two QR codes.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "non_content",
+     "headline": "ICML bumper during Q&A.",
+     "summary": "Venue bumper frame with Q&A speech attached.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2026-oral-71136",
+   "contribution": "method",
+   "archetype": "diagnosis_then_fix",
+   "hook": "Real-world time series change suddenly because of events that only text can reveal.",
+   "takeaway": "Translating text into structured temporal primitives (TESS) before forecasting bridges the modality gap that direct text-number fusion cannot.",
+   "topics": [
+    "time series forecasting",
+    "multimodal",
+    "large language models",
+    "text conditioning"
+   ],
+   "n_slides": 20,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "From text to forecasts: bridging the modality gap with a temporal evolution semantic space.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Time series forecasting is widely used and unimodal methods work well when patterns are stable.",
+     "summary": "Bullets with three application images.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Numbers-only models miss event-driven shifts that text can reveal.",
+     "summary": "Bullets beside a cartoon plot where a numerical-only prediction diverges from ground truth after news, weather and accident events.",
+     "devices": [
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Existing methods encode text and series separately and fuse them directly, leaving the model to work out which text matters.",
+     "summary": "Pipeline diagram of text and time-series encoders feeding a fusion block.",
+     "devices": []
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Text is vague and indirect while forecasting needs precise quantitative signals: a modality gap.",
+     "summary": "Two panels of what text contains vs what forecasting needs, with a question band about how existing methods behave.",
+     "devices": [
+      "side_by_side",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "motivating_evidence",
+     "headline": "A semi-synthetic dataset with controlled useful and redundant text is built to diagnose existing methods.",
+     "summary": "Why/How bullets and a diagram of how useful and redundant text is generated.",
+     "devices": []
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "motivating_evidence",
+     "headline": "Standard cross-modal attention cannot reliably tell useful text from noise.",
+     "summary": "Attention equations, schematic and two distribution plots with findings bullets.",
+     "devices": []
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "motivating_evidence",
+     "headline": "Even signal-only text yields limited gains because text is hard to map into numerical space.",
+     "summary": "Findings bullets with a bar chart and training-dynamics curves.",
+     "devices": []
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "insight",
+     "headline": "An intermediate temporal evolution semantic space mediates between textual descriptions and numerical series.",
+     "summary": "Key-idea slide with role and requirements and a three-space illustration from text to TESS to numerical series.",
+     "devices": [
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "TESS has four primitives: distribution shift, volatility shift, shape, and lag & decay.",
+     "summary": "Four panels each with a small cartoon plot.",
+     "devices": [
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "overview",
+     "headline": "Instead of fusing raw embeddings, TESS uses an LLM to produce primitives that condition a forecaster.",
+     "summary": "Previous-methods pipeline above the TESS pipeline with matching layout.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "method",
+     "headline": "Stage 1: a frozen LLM reads text and history to extract primitives, with confidence-aware gating.",
+     "summary": "Bullets beside a flow diagram from text to LLM reasoning to semantic space.",
+     "devices": []
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "method",
+     "headline": "Stage 2: gated primitives condition a PatchTST-based forecaster.",
+     "summary": "Bullets beside a diagram from semantic space to numerical forecast.",
+     "devices": []
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "results",
+     "headline": "TESS wins on three of four datasets with up to 29.1% MSE reduction.",
+     "summary": "MSE comparison table with best values coloured and summary bullets.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "results",
+     "headline": "TESS is robust under shape, volatility and distribution shifts, with 21-52% lower MSE on FNSPID and Bitcoin.",
+     "summary": "Grouped bar charts for three datasets and three shift subsets.",
+     "devices": []
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "ablation",
+     "headline": "Removing TESS hurts most, gating helps, and each primitive contributes.",
+     "summary": "Module ablation table and primitive ablation bars with findings.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "qualitative",
+     "headline": "In four cases TESS follows ground truth where the baseline misses shifts.",
+     "summary": "Four forecast plots with annotations and a takeaway column.",
+     "devices": [
+      "annotated_image",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "outlook",
+     "headline": "Future work: learned domain-specific primitives and multivariate multimodal forecasting.",
+     "summary": "Two numbered future directions.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "closing",
+     "headline": "Thanks with paper and code links.",
+     "summary": "Acknowledgement slide with QR codes and contact.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "non_content",
+     "headline": "ICML bumper during Q&A.",
+     "summary": "Venue bumper frame with Q&A speech attached.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2026-oral-71137",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Anna Karenina's opening line recast: MCMC algorithms are alike, but their computational challenges arise each in their own way.",
+   "takeaway": "Auxiliary variables that cheaply estimate the target ratio and its gradient unify existing target-free MCMC methods and yield faster, still asymptotically exact gradient-based samplers.",
+   "topics": [
+    "mcmc",
+    "bayesian inference",
+    "auxiliary variables",
+    "sampling",
+    "intractable likelihood"
+   ],
+   "n_slides": 14,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "MCMC when you do not want to evaluate the target distribution.",
+     "summary": "Title with author photos, a hand-written 'this is me' and a QR code.",
+     "devices": [
+      "qr_link",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "hook",
+     "headline": "MCMC algorithms are alike, but computational challenges arise in their own way.",
+     "summary": "Anna Karenina book cover, then Tolstoy's opening line, then the MCMC paraphrase in a check box.",
+     "devices": [
+      "progressive_build",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 7,
+     "role": "context",
+     "headline": "Every MCMC step proposes, then accepts with a ratio that factors into a target ratio and a proposal ratio.",
+     "summary": "Flowchart of the propose/accept loop, then the formal three-step algorithm with the target and proposal ratios labelled.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 10,
+     "role": "gap",
+     "headline": "Evaluating the target ratio is expensive either from intractable normalizing constants or from tall datasets.",
+     "summary": "Case 1 doubly intractable likelihood with an Ising example, then case 2 tall data, each marking the intractable term, ending with a summary bar.",
+     "devices": [
+      "keyword_color",
+      "takeaway_line",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "context",
+     "headline": "Exchange, PoissonMH and TunaMH each avoid evaluating the full target in different settings.",
+     "summary": "Table comparing the three algorithms by target setting, key idea and reference.",
+     "devices": [
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "insight",
+     "headline": "Although motivated differently, these algorithms are essentially the same.",
+     "summary": "Quick-summary boxes for similarity, differences and the observation.",
+     "devices": [
+      "keyword_color",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "method",
+     "headline": "All are Metropolis-Hastings with the posterior ratio replaced by an auxiliary-variable estimator.",
+     "summary": "MH skeleton with the posterior ratio struck through and replaced by an estimator from an auxiliary variable.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "gap",
+     "headline": "Existing target-free methods use non-gradient proposals because the full gradient is just as expensive; the idea is an auxiliary cheap gradient estimate.",
+     "summary": "Observation box, two panels on why gradients are expensive, and an idea box.",
+     "devices": [
+      "problem_solution_pair",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "overview",
+     "headline": "The framework uses two auxiliary variables, one for gradient-guided proposals and one for the acceptance correction.",
+     "summary": "Five-step pipeline diagram with a core-idea banner.",
+     "devices": [
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "results",
+     "headline": "The framework unifies theory, gradient-based variants mix faster, and correctness is preserved.",
+     "summary": "Three columns: theory notes, efficiency tables and correctness tables.",
+     "devices": [
+      "parallel_columns",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "recap",
+     "headline": "Auxiliary variables give a unified way to design efficient, asymptotically exact MCMC.",
+     "summary": "Three summary cards and a bottom takeaway with QR code.",
+     "devices": [
+      "takeaway_line",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "closing",
+     "headline": "Advertisement for an online Monte Carlo seminar.",
+     "summary": "Seminar information with four QR codes.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2026-oral-71138",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Sampling from an unnormalized distribution is a core bottleneck in Bayesian inference and statistical mechanics.",
+   "takeaway": "Purely Markovian amortized samplers suffer from near partial observability on compositional spaces; lifting them with a latent dynamical system improves expressivity and convergence.",
+   "topics": [
+    "amortized inference",
+    "gflownets",
+    "discrete sampling",
+    "recurrent networks",
+    "probabilistic inference"
+   ],
+   "n_slides": 11,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Path-dependent discrete amortized inference.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "The goal is to sample from an unnormalized distribution, as in Bayesian posteriors or Boltzmann distributions.",
+     "summary": "Bulleted text slide with two examples.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 6,
+     "role": "context",
+     "headline": "Compositional spaces define a state graph and forward policy whose trajectory marginal must match the target; the question is whether a Markovian policy suffices.",
+     "summary": "Background slides alternate between compositional-space examples with a graph and the MDP formulation with a bolded question.",
+     "devices": [
+      "question_slide",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "insight",
+     "headline": "Near partial observability hinders Markov models, and a path-dependent (recurrent) parameterization mitigates it.",
+     "summary": "Claim title with bullets and a lifted-MDP figure from the paper.",
+     "devices": [
+      "assertion_title",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "example",
+     "headline": "In the Lines environment, similar states p2 and p3 need very different optimal actions, making the Markov policy non-smooth.",
+     "summary": "The Lines state graph is introduced, then a sparse reward variant with an MLP policy and the explanation.",
+     "devices": [
+      "toy_example",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "motivating_evidence",
+     "headline": "Empirically a Markov policy fails to separate p2 from p3 and converges slowly, while a path-dependent one does not.",
+     "summary": "Plots of KL divergence between policies and learning convergence, with target and sampler snapshots.",
+     "devices": [
+      "paper_figure_paste",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "method",
+     "headline": "A rotational self-referential weight matrix makes policies distinct across trajectories and improves fit on benchmarks.",
+     "summary": "Update equations with a small grid-world figure and a results table.",
+     "devices": [
+      "paper_figure_paste",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "recap",
+     "headline": "Markovian amortized samplers have theoretical and empirical limits; lifting with a latent dynamical system helps.",
+     "summary": "Two take-home message paragraphs.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "closing",
+     "headline": "Thank you.",
+     "summary": "Plain thank-you slide.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

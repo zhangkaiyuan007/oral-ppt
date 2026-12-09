@@ -1,0 +1,1424 @@
+{
+ "decks": [
+  {
+   "talk_id": "iclr2023-oral-14239",
+   "contribution": "method",
+   "contribution_secondary": "theory",
+   "archetype": "problem_gap_fix",
+   "hook": "A one-line question slide: how to intervene on an unknown structural causal model to maximize a reward?",
+   "takeaway": "MCBO selects interventions optimistically over all unknown causal mechanisms, handles hard and soft interventions in noisy systems, and gives the first regret guarantee for causal Bayesian optimization.",
+   "topics": [
+    "bayesian optimization",
+    "causal inference",
+    "structural causal models",
+    "regret bounds",
+    "gaussian processes"
+   ],
+   "n_slides": 14,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents Model-based Causal Bayesian Optimization from ETH Zurich.",
+     "summary": "Title slide with authors, photos and a QR code to the paper.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "question",
+     "headline": "The problem is how to intervene on an unknown structural causal model to maximize a reward.",
+     "summary": "A single centred question with the key terms coloured.",
+     "devices": [
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Complex noisy systems such as drug discovery or crop yield have internal causal structure.",
+     "summary": "Icons illustrate multi-stage causal systems in biology and agriculture.",
+     "devices": []
+    },
+    {
+     "page_start": 5,
+     "page_end": 11,
+     "role": "context",
+     "headline": "Structural causal models represent each variable as an unknown function of its parents and interventions as action nodes.",
+     "summary": "The SCM diagram is built up click by click: causation, intervention, and the mechanism equation, with gene-network and crop examples below.",
+     "devices": [
+      "progressive_build",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 13,
+     "role": "question",
+     "headline": "The goal is to design a sequence of interventions that maximizes a reward variable when the graph is known but the mechanisms are not.",
+     "summary": "The same diagram gains a reward node and the title becomes the goal statement.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 18,
+     "role": "context",
+     "headline": "At each round an algorithm picks an intervention, observes all variables, and updates a Gaussian process model of each mechanism.",
+     "summary": "The interaction protocol is animated on the graph next to a GP posterior plot, ending with an arrow to the next intervention.",
+     "devices": [
+      "progressive_build",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 26,
+     "role": "context",
+     "headline": "Standard Bayesian optimization models only the intervention-reward map and trades off exploration and exploitation with an optimistic acquisition rule.",
+     "summary": "A black-box primer builds the objective, UCB acquisition and regret definitions, with a cartoon robot choosing between restaurants.",
+     "devices": [
+      "progressive_build",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 30,
+     "role": "gap",
+     "headline": "Existing causal BO algorithms require restrictive assumptions such as noiseless systems, hard interventions only, linear mechanisms or no regret guarantees.",
+     "summary": "Function networks, causal BO and causal bandits are added one column at a time with their limiting assumptions listed under each graph.",
+     "devices": [
+      "progressive_build",
+      "parallel_columns",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 34,
+     "role": "method",
+     "headline": "MCBO propagates uncertainty through the causal graph and selects the intervention that is optimistic jointly over all mechanisms' confidence sets.",
+     "summary": "Properties are listed, then the idea, then the algorithm loop with highlighted optimization variables beside the graph and GP plot.",
+     "devices": [
+      "progressive_build",
+      "assertion_title",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 36,
+     "role": "theory",
+     "headline": "MCBO attains sublinear regret whose bound scales exponentially only in graph depth rather than in the number of actions.",
+     "summary": "A boxed theorem states the regret bound; the next slide contrasts the standard BO and MCBO bounds side by side with a takeaway line.",
+     "devices": [
+      "boxed_formula",
+      "takeaway_line",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 40,
+     "role": "results",
+     "headline": "MCBO achieves higher average reward than baselines on function-network and hard-intervention problems.",
+     "summary": "Problem types are shown on the left and reward curves are revealed one setting at a time, ending with a takeaway box.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 41,
+     "page_end": 44,
+     "role": "recap",
+     "headline": "MCBO delivers causal BO for hard and soft interventions in stochastic systems with a practical algorithm and the first regret bounds.",
+     "summary": "Goal and contributions are listed one at a time next to author photos and a paper QR code.",
+     "devices": [
+      "progressive_build",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 45,
+     "page_end": 45,
+     "role": "non_content",
+     "headline": "ICLR venue bumper.",
+     "summary": "Conference logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2024-oral-19715",
+   "contribution": "method",
+   "archetype": "question_driven",
+   "archetype_secondary": "paper_order",
+   "hook": "States the weather-forecasting problem with a globe visualisation and notes that ML forecasters ignore physics.",
+   "takeaway": "Modelling weather as a neural advection ODE with a Gaussian emission model gives compact, continuous-time, physics-following forecasts on par with the state of the art plus uncertainty.",
+   "topics": [
+    "weather forecasting",
+    "climate modeling",
+    "neural odes",
+    "physics-informed learning",
+    "uncertainty quantification"
+   ],
+   "n_slides": 20,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "ClimODE is climate and weather forecasting using physics-informed neural ODEs.",
+     "summary": "Title slide with author photos and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Weather forecasting means predicting a spatiotemporal state of variables such as temperature and precipitation.",
+     "summary": "The state vector is written beside a globe of wind flow.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Recent ML forecasters beat physics models but are not physically consistent, not compact and discrete in time.",
+     "summary": "FourCastNet, GraphCast and ClimaX are named with two red questions about physics and compactness.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "contributions",
+     "headline": "ClimODE develops neural ODEs/PDEs that follow physics, are continuous in time and are compact.",
+     "summary": "The ClimODE globe points to three ticked properties.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Weather can be described as movement of quantities over time, captured by the advection equation's transport and compression parts.",
+     "summary": "A video clip plays while the speaker introduces advection.",
+     "devices": []
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "question",
+     "headline": "The question is how weather can be modelled with the advection equation.",
+     "summary": "A centred question slide with an emoji.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "method",
+     "headline": "Weather is modelled as a spatiotemporal process whose change is advection driven by a flow velocity.",
+     "summary": "The advection PDE is built and decomposed into transport and compression maps.",
+     "devices": [
+      "progressive_build",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "The flow velocity is parameterised by a neural network of the state, its gradients, the velocity and spatiotemporal embeddings.",
+     "summary": "Velocity equation above a neural velocity field map.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "A hybrid network of a local ResNet and a global attention module captures local and global effects.",
+     "summary": "Equation splitting the velocity network into local and global parts with an architecture diagram.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "question",
+     "headline": "Can the model handle sources and give predictive uncertainty?",
+     "summary": "A question slide with a cartoon; the speaker says advection assumes a closed system.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "method",
+     "headline": "A Gaussian emission model adds value gain/loss bias and predicts uncertainty.",
+     "summary": "Limitation and idea are stated as a pair above the emission equation and a network sketch.",
+     "devices": [
+      "problem_solution_pair"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "method",
+     "headline": "The whole model is trained end to end by maximizing the observation likelihood.",
+     "summary": "Log-posterior equation with colored terms and a three-step list.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "overview",
+     "headline": "The prediction pipeline passes initial velocity through the advection ODE and the emission model.",
+     "summary": "Block diagram of the full pipeline.",
+     "devices": []
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "setup",
+     "headline": "Key meteorological variables from ERA5 are used for benchmarking.",
+     "summary": "Experiments divider slide over which the speaker names the dataset.",
+     "devices": []
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "results",
+     "headline": "ClimODE beats neural baselines on global forecasting RMSE and ACC and is competitive with FourCastNet.",
+     "summary": "Grid of RMSE and ACC curves per variable over lead time.",
+     "devices": [
+      "small_multiples",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "results",
+     "headline": "ClimODE predicts monthly averages more accurately than FourCastNet at longer lead times and reports CRPS.",
+     "summary": "Grid of CRPS and monthly-forecast curves.",
+     "devices": [
+      "small_multiples",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "analysis",
+     "headline": "The emission bias learns the diurnal cycle and the model's uncertainty is highest on land and in the north.",
+     "summary": "Bias and standard deviation maps plus a time series with uncertainty band.",
+     "devices": [
+      "keyword_color",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "recap",
+     "headline": "ClimODE forecasts macro-scale weather via advection on par with SOTA with interpretation and uncertainty; future work adds Earth geometry and higher resolution.",
+     "summary": "Conclusion and future-work bullets with globe sketches.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 21,
+     "role": "closing",
+     "headline": "Visit the poster and project website.",
+     "summary": "A short clip then a poster time, QR code and contact handles.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2024-oral-19717",
+   "contribution": "method",
+   "contribution_secondary": "theory",
+   "archetype": "problem_gap_fix",
+   "hook": "Defines clustering and shows its applications in genomics and imaging.",
+   "takeaway": "A nonnegative low-rank factorization of the strengthened K-means SDP keeps SDP's statistical optimality while scaling like NMF, with local linear convergence.",
+   "topics": [
+    "clustering",
+    "k-means",
+    "semidefinite programming",
+    "nonnegative matrix factorization",
+    "optimization"
+   ],
+   "n_slides": 10,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Statistically optimal K-means clustering via nonnegative low-rank SDP.",
+     "summary": "Title slide with authors, photos and a paper QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Clustering divides data points into K groups by similarity and is used across science and engineering.",
+     "summary": "Task definition with example images from gene expression and other domains.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Existing K-means solvers each trade off scalability, stability and statistical optimality, while the proposal achieves all three.",
+     "summary": "A table rates NMF, Lloyd's, spectral clustering and SDP on three criteria with a highlighted row for the proposal.",
+     "devices": [
+      "field_map",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "contributions",
+     "headline": "The NLR algorithm is as statistically strong as SDP and as scalable as NMF with linear convergence.",
+     "summary": "Contribution bullets beside a scatter of computational cost against error.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "method",
+     "headline": "NLR imposes nonnegativity on a low-rank factor while keeping the SDP's linear constraints.",
+     "summary": "Boxes connect the SDP, NLR and NMF formulations with arrows and a membership matrix heatmap.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "method",
+     "headline": "A primal-dual augmented Lagrangian algorithm uses projected gradient descent for the factor and a one-step dual update.",
+     "summary": "Algorithm equations with dual and primal constraints colour-coded.",
+     "devices": [
+      "equation_annotation",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "theory",
+     "headline": "Initialized in a neighbourhood of the optimum, NLR converges linearly with O(n) time and memory under the Gaussian mixture model.",
+     "summary": "A boxed theorem beside a convergence plot and the GMM separation conditions.",
+     "devices": [
+      "boxed_formula",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "results",
+     "headline": "NLR matches SDP's error while its runtime grows like NMF and K-means as n increases.",
+     "summary": "Statistical performance and CPU time plotted against sample size for all methods.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "results",
+     "headline": "On CyTOF and CIFAR-10 NLR is as accurate and stable as SDP while scaling to tens of thousands of samples.",
+     "summary": "Box plots of misclustering error over 100 trials on two real datasets.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "recap",
+     "headline": "NLR is a scalable algorithm with strong theoretical guarantee; partial recovery, landscape and rounding remain open.",
+     "summary": "Thank-you slide with a one-line summary and three open questions.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2024-oral-19718",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "States that LLM generation is expensive because it is memory-bound.",
+   "takeaway": "FastGen profiles each attention head and keeps only the KV cache entries that head needs, compressing the cache without retraining.",
+   "topics": [
+    "large language models",
+    "kv cache compression",
+    "efficient inference",
+    "attention"
+   ],
+   "n_slides": 3,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Model Tells You What to Discard: adaptive KV cache compression for LLMs.",
+     "summary": "Title slide with authors, affiliations and arXiv link.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "gap",
+     "headline": "The KV cache takes over 30% of GPU memory and offloading it to CPU adds latency.",
+     "summary": "Memory layout figure from the vLLM paper beside bullets on why offloading is suboptimal and a better solution is needed.",
+     "devices": [
+      "paper_figure_paste",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "method",
+     "headline": "FastGen diagnoses each attention head's structure and evicts long-range, non-special or no tokens accordingly.",
+     "summary": "Bullets list the on-the-fly, model-agnostic diagnose-before-compress strategy and the per-head policies.",
+     "devices": [
+      "text_slide"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2024-oral-19719",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Points out that model hubs offer many pretrained models and none fits all setups.",
+   "takeaway": "Quick-Tune jointly selects a pretrained model and its finetuning hyperparameters with cost-aware, meta-learned gray-box optimization and beats separate selection and default finetuning.",
+   "topics": [
+    "hyperparameter optimization",
+    "model selection",
+    "finetuning",
+    "meta-learning",
+    "bayesian optimization"
+   ],
+   "n_slides": 16,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Quick-Tune: quickly learning which pretrained model to finetune and how.",
+     "summary": "Title slide with authors and affiliation.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "gap",
+     "headline": "Model hubs offer many pretrained models but no one model performs well across setups.",
+     "summary": "Hub names and a screenshot of a model list with a bold claim.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "insight",
+     "headline": "Gray-box optimization, cost awareness and transfer HPO make model and hyperparameter selection quick.",
+     "summary": "The title asks how to select quickly; three bolded principles answer it.",
+     "devices": [
+      "question_slide",
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "method",
+     "headline": "The metadataset search space combines finetuning hyperparameters with 24 efficient timm models.",
+     "summary": "Bullets and a tree diagram of the pipeline search space.",
+     "devices": []
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "method",
+     "headline": "Learning curves were generated by finetuning random configurations on 86 Meta-Album datasets under per-version budgets.",
+     "summary": "Bullet slide on metadataset generation.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "overview",
+     "headline": "Quick-Tune combines a meta-learned cost predictor and a meta-learned performance predictor inside gray-box Bayesian optimization.",
+     "summary": "Component diagram with bullets.",
+     "devices": []
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "The algorithm iteratively updates predictors, selects a pipeline and updates the history.",
+     "summary": "Algorithm pseudocode with bracketed annotations for each step.",
+     "devices": [
+      "paper_figure_paste",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "The acquisition function trades expected improvement against the cost of finetuning a pipeline for more epochs.",
+     "summary": "Acquisition equation with labelled numerator and denominator.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "A deep kernel surrogate embeds hyperparameters, model, metafeatures and curve information.",
+     "summary": "Bullets and an encoder diagram.",
+     "devices": []
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "results",
+     "headline": "Quick-Tune outperforms finetuning models of different sizes with default hyperparameters.",
+     "summary": "Normalized regret and rank table with a bold claim sentence.",
+     "devices": [
+      "takeaway_line",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "results",
+     "headline": "Quick-Tune is competitive with other HPO optimizers, especially early and on large datasets.",
+     "summary": "Regret-over-time curves on three Meta-Album versions.",
+     "devices": [
+      "takeaway_line",
+      "small_multiples",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "ablation",
+     "headline": "Using the whole model hub gives the best results, especially on large datasets.",
+     "summary": "Regret curves for hub sizes and single models.",
+     "devices": [
+      "takeaway_line",
+      "small_multiples",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "results",
+     "headline": "Joint selection beats choosing a model with a transferability score and then tuning its hyperparameters.",
+     "summary": "Regret curves against LogME, LEEP and NCE plus HPO.",
+     "devices": [
+      "takeaway_line",
+      "small_multiples",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "results",
+     "headline": "Quick-Tune outperforms LoRA and linear probing on DINOv2 under fixed budgets.",
+     "summary": "Table under a paragraph on parameter-efficient finetuning.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "recap",
+     "headline": "Quick-Tune efficiently finetunes model-hub architectures and is validated on a new metadataset; future work extends it to other modalities and acquisitions.",
+     "summary": "Conclusion and future-work bullets.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "closing",
+     "headline": "Thank you.",
+     "summary": "Plain thank-you slide.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2024-oral-19723",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Shows image diffusion super-resolution and asks how to repurpose it for video.",
+   "takeaway": "Treating noise pixels as integrals of a continuous white-noise field lets Gaussian noise be warped along motion without losing its properties, giving temporally coherent zero-shot video results.",
+   "topics": [
+    "diffusion models",
+    "video editing",
+    "noise warping",
+    "temporal coherence",
+    "generative models"
+   ],
+   "n_slides": 23,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "How I Warped Your Noise: a temporally-correlated noise prior for diffusion models.",
+     "summary": "Title slide with author photos and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Image diffusion models translate images from noise, and stacking frames could extend them to zero-shot video translation.",
+     "summary": "A swan super-resolution pipeline is shown for an image, then for a video stack.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Independent per-frame noise causes flickering and fixed noise causes texture sticking.",
+     "summary": "A diagram of independent noise per frame is followed by video clips of both artifacts.",
+     "devices": []
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "demo",
+     "headline": "Warped noise makes diffusion outputs temporally coherent zero-shot.",
+     "summary": "A video clip of the method's result.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "context",
+     "headline": "Discrete Gaussian noise has unit-variance, spatially uncorrelated pixels.",
+     "summary": "Bullets with the two properties beside a noise image.",
+     "devices": []
+    },
+    {
+     "page_start": 9,
+     "page_end": 12,
+     "role": "gap",
+     "headline": "Standard warping interpolates pixels as points and induces spatial correlation in the noise.",
+     "summary": "A clip and a pixel-grid toy show interpolation between frames, ending with an arrow callout on the induced correlations.",
+     "devices": [
+      "toy_example",
+      "annotated_image",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 16,
+     "role": "insight",
+     "headline": "A noise pixel should be read as the integral of a continuous signal over its area, not a point sample.",
+     "summary": "Pixel grids contrast a pixel as a discrete point with a pixel as an area integral, warped back to the previous frame.",
+     "devices": [
+      "progressive_build",
+      "toy_example",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 20,
+     "role": "method",
+     "headline": "Using the additivity of independent Gaussians, the underlying signal is a white noise field built by recursive subdivision.",
+     "summary": "The desired independence property, the reproductive property of the normal distribution, a subdivision clip and the infinite-resolution noise pyramid.",
+     "devices": [
+      "boxed_formula",
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 25,
+     "role": "method",
+     "headline": "In practice, a high-resolution noise is summed over backward-warped triangulated pixels with a Jacobian variance correction.",
+     "summary": "The continuous form, its discrete implementation and the correction term are added beside warped grids.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "demo",
+     "headline": "The method warps noise with complex vector fields without visible artifacts.",
+     "summary": "Video clip of warped noise.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 28,
+     "role": "qualitative",
+     "headline": "With warped noise SDEdit renders a synthetic bedroom with better temporal coherency than random or fixed noise.",
+     "summary": "Three renders side by side, then a video comparison.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "recap",
+     "headline": "The integral noise representation, a noise transport equation and a practical implementation improve temporal coherency in zero-shot video translation.",
+     "summary": "Conclusion bullets with coloured key phrases.",
+     "devices": [
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "closing",
+     "headline": "Project page and authors.",
+     "summary": "Title slide repeated with the project page link.",
+     "devices": [
+      "bookend"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2024-oral-19725",
+   "contribution": "empirical_study",
+   "contribution_secondary": "method",
+   "archetype": "question_driven",
+   "hook": "Asks where transformer compute goes and shows two thirds is in the feed-forward layers.",
+   "takeaway": "ReLU activation sparsity cuts LLM inference FLOPs at negligible accuracy cost, and non-ReLU pretrained LLMs can be fine-tuned with ReLU to regain it.",
+   "topics": [
+    "large language models",
+    "activation sparsity",
+    "efficient inference",
+    "activation functions"
+   ],
+   "n_slides": 11,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "ReLU strikes back: exploiting activation sparsity in large language models.",
+     "summary": "Title slide with authors and Apple logo.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "About two thirds of a transformer layer's compute is spent in the feed-forward block.",
+     "summary": "A transformer block diagram gains a bar marking the FFN's share of compute.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 10,
+     "role": "insight",
+     "headline": "When an activation is zero, the matching up-projection column and down-projection row can be skipped.",
+     "summary": "The FFN is drawn as up projection, activation and down projection, and a zero activation is highlighted together with the unused weights.",
+     "devices": [
+      "progressive_build",
+      "moving_highlight"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "motivating_evidence",
+     "headline": "ReLU-trained OPT has about 90% activation sparsity while SiLU/GELU models have almost none.",
+     "summary": "The ReLU sparsity sketch is joined by a per-layer sparsity plot for OPT, Llama and Falcon.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 14,
+     "role": "motivating_evidence",
+     "headline": "A sparse kernel's latency falls linearly with activation sparsity.",
+     "summary": "The sparsity sketch is joined by a latency plot on an M2 MacBook.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "question",
+     "headline": "Why aren't LLMs trained with ReLU?",
+     "summary": "A question slide.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 18,
+     "role": "results",
+     "headline": "The choice of activation function has negligible impact on performance while ReLU yields far higher sparsity.",
+     "summary": "Activation shapes, sparsity during training and ARC-Easy accuracy are added panel by panel under the subtitle '...is negligible!'.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "question",
+     "headline": "What about LLMs already pretrained without ReLU?",
+     "summary": "A question slide.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 24,
+     "role": "results",
+     "headline": "Relufying Llama and Falcon raises activation sparsity to about 60% and recovers accuracy within 10-20B tokens.",
+     "summary": "The original and relufied layer diagrams with sparsity heatmaps are built up, ending with an accuracy-recovery curve.",
+     "devices": [
+      "progressive_build",
+      "before_after"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "recap",
+     "headline": "Activation sparsity reduces inference cost, ReLU LLMs are sparse, and non-ReLU LLMs can be fine-tuned with ReLU without significant degradation.",
+     "summary": "Three conclusion bullets.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "closing",
+     "headline": "Contact the authors.",
+     "summary": "Logo with author emails.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2024-oral-19726",
+   "contribution": "method",
+   "contribution_secondary": "benchmark_dataset",
+   "archetype": "paper_order",
+   "hook": "An introduction slide previews programming by example, compositional generalization and ExeDec.",
+   "takeaway": "Decomposing a programming-by-example problem into predicted execution subgoals improves compositional generalization for small transformers and LLMs.",
+   "topics": [
+    "program synthesis",
+    "programming by example",
+    "compositional generalization",
+    "large language models"
+   ],
+   "n_slides": 12,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "ExeDec: execution decomposition for compositional generalization in neural program synthesis.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "contributions",
+     "headline": "ExeDec decomposes a program's execution behaviour to improve compositional generalization in programming by example.",
+     "summary": "Introduction bullets name the task, the challenge and the method.",
+     "devices": [
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Compositional generalization is natural to humans but not to ML models, so the work aims to benchmark it and build generalizing PBE systems.",
+     "summary": "Bullets define compositional generalization and state two goals.",
+     "devices": [
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 9,
+     "role": "method",
+     "headline": "Five forms of compositional generalization are defined as train/test splits over program building blocks.",
+     "summary": "A table of train and test compositions stays fixed while a box moves across the five task columns.",
+     "devices": [
+      "moving_highlight"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "The tasks are generated synthetically for RobustFill string manipulation and DeepCoder list manipulation.",
+     "summary": "Bullets with example programs for both domains.",
+     "devices": [
+      "running_example",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "example",
+     "headline": "A RobustFill program decomposes into subprograms whose execution results are subgoals.",
+     "summary": "The 'TURING, Alan' example is split into subprograms, subtasks and remaining work.",
+     "devices": [
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "method",
+     "headline": "ExeDec predicts execution subgoals, synthesizes a subprogram for each, and updates the specification until solved.",
+     "summary": "Algorithm pseudocode with coloured model calls.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "setup",
+     "headline": "An ablation decomposes without explicit subgoals and a baseline predicts the whole program at once.",
+     "summary": "Pseudocode of the ablation with the subgoal step struck out, plus the baseline.",
+     "devices": [
+      "before_after"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "results",
+     "headline": "With small transformers ExeDec improves compositional generalization by 2-4x over the baseline and beats the ablation in most cases.",
+     "summary": "Bullets beside bar charts for RobustFill and DeepCoder.",
+     "devices": [
+      "keyword_color",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "results",
+     "headline": "With few-shot LLM prompting ExeDec performs best, especially on Pythonic DeepCoder.",
+     "summary": "Bullets above a results table.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "analysis",
+     "headline": "Decomposition and execution subgoals help the model ignore spurious syntactic patterns.",
+     "summary": "Bullet explanation of why ExeDec works.",
+     "devices": [
+      "question_slide",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "recap",
+     "headline": "The work classifies five forms of compositional generalization, benchmarks them, and shows ExeDec outperforms other approaches.",
+     "summary": "Summary bullets.",
+     "devices": [
+      "keyword_color",
+      "text_slide"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2024-oral-19727",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Poses the question of how to design neural networks that take other neural networks as input.",
+   "takeaway": "Representing networks as neural graphs lets permutation-equivariant GNNs and transformers process diverse architectures and outperform prior weight-space methods.",
+   "topics": [
+    "graph neural networks",
+    "weight space learning",
+    "equivariance",
+    "implicit neural representations",
+    "learning to optimize"
+   ],
+   "n_slides": 21,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Graph neural networks for learning equivariant representations of neural networks.",
+     "summary": "Title slide with author photos and institutions.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "question",
+     "headline": "How can we design neural networks that take other networks as inputs?",
+     "summary": "A network feeding into a box with question marks.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Implicit neural representations are the state of the art for representing signals as network parameters.",
+     "summary": "Examples of INRs with generative modelling, inference and classification.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Processing INRs directly rather than discretised signals is a paradigm shift.",
+     "summary": "Neural fields fed to an unknown processor, then a traditional versus modern paradigm table.",
+     "devices": [
+      "parallel_columns",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "context",
+     "headline": "Networks that process networks also predict model properties and generate weights.",
+     "summary": "Figures from prior work on model characteristic prediction and weight generation.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "context",
+     "headline": "With over 600k models on Hugging Face, neural networks become a new kind of data.",
+     "summary": "A growth chart of Hugging Face models, then a paradigm table.",
+     "devices": [
+      "parallel_columns",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "gap",
+     "headline": "Related works ignore permutation symmetry, rely on intricate weight sharing, or are tied to a single architecture.",
+     "summary": "Three bullets.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "method",
+     "headline": "Neural graphs map neurons to nodes with bias features and connections to edges with weight features.",
+     "summary": "Equation of a neuron's activation beside a highlighted neuron in an MLP graph.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "method",
+     "headline": "Neural graphs let one model process heterogeneous architectures.",
+     "summary": "Ticked list of supported architectural variations.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "method",
+     "headline": "NG-GNN extends PNA with edge updates from incident nodes.",
+     "summary": "Message-passing diagram with a short description.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "method",
+     "headline": "NG-T extends the relational transformer with node-edge interactions aligned with the forward pass.",
+     "summary": "Attention equations and diagram.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "method",
+     "headline": "Learned probe inputs passed through the network add activations as node features.",
+     "summary": "Diagram of probe points flowing through a network.",
+     "devices": []
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "results",
+     "headline": "Both neural-graph variants beat equivariant baselines on INR classification and style editing, more so with probe features.",
+     "summary": "Three plots against number of probe features.",
+     "devices": [
+      "small_multiples",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "results",
+     "headline": "NG-T predicts CNN generalization best, with a large margin on the heterogeneous CNN Wild Park dataset.",
+     "summary": "Bullets introduce the task and dataset above a results table.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "setup",
+     "headline": "Learning to optimize trains a network to update another network's weights.",
+     "summary": "Optimizer-optimizee loop figure.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "results",
+     "headline": "The NG-GNN optimizer performs best on the CIFAR-10 test task.",
+     "summary": "Bullets above an optimizer comparison table.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "recap",
+     "headline": "Neural graphs and graph networks process networks across INRs, generalization prediction and learning to optimize.",
+     "summary": "Conclusion bullets.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "closing",
+     "headline": "Source code, arXiv and the oral and poster sessions.",
+     "summary": "Links and QR codes.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2024-oral-19731",
+   "contribution": "empirical_study",
+   "archetype": "problem_gap_fix",
+   "archetype_secondary": "empirical_study",
+   "hook": "Notes that a decade of fairness algorithms has left progress unclear: are newer methods Pareto-dominant?",
+   "takeaway": "To equalize error rates exactly or approximately, postprocessing the most accurate unconstrained model with group-specific thresholds dominates other fairness interventions.",
+   "topics": [
+    "algorithmic fairness",
+    "postprocessing",
+    "benchmarking",
+    "meta-study"
+   ],
+   "n_slides": 9,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Unprocessing seven years of algorithmic fairness.",
+     "summary": "Title slide with authors and institutions.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Despite many pre-, in- and postprocessing fairness methods, it is unclear whether newer methods are Pareto-dominant or which to use.",
+     "summary": "Motivation bullets build up, ending with two italic questions.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 11,
+     "role": "gap",
+     "headline": "Prior comparisons confound results by comparing at different fairness levels and with different unconstrained base models.",
+     "summary": "Two methodological errors are revealed with sketched accuracy-fairness plots, dimming the first when the second appears.",
+     "devices": [
+      "progressive_build",
+      "toy_example",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 14,
+     "role": "contributions",
+     "headline": "A meta-study of 11,000 models with relaxed postprocessing finds postprocessing the most accurate model Pareto-dominant.",
+     "summary": "Contribution bullets accumulate, ending with a scatter of models and the postprocessing frontier.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 16,
+     "role": "recap",
+     "headline": "If your goal is to equalize error rates, take the best unconstrained model and optimize group-specific thresholds.",
+     "summary": "The chart stays while the bullets are replaced by the recommendation.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "results",
+     "headline": "Postprocessing dominates on every dataset tested.",
+     "summary": "Grid of frontier plots across datasets with a box listing scale.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 23,
+     "role": "method",
+     "headline": "Postprocessing solves a linear program over group-specific thresholds on ROC curves, and relaxing the constraint costs little accuracy.",
+     "summary": "Group ROC curves are annotated step by step with the constrained and unconstrained points and their accuracies.",
+     "devices": [
+      "progressive_build",
+      "chart_annotation",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 25,
+     "role": "results",
+     "headline": "On ACSIncome the postprocessed best model dominates 1000 constrained and unconstrained models at every violation level.",
+     "summary": "Scatter of models, then the postprocessing frontier overlaid.",
+     "devices": [
+      "progressive_build",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "closing",
+     "headline": "Code, paper and poster.",
+     "summary": "Thanks with QR codes and poster location.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  }
+ ]
+}

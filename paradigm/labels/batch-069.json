@@ -1,0 +1,1200 @@
+{
+ "decks": [
+  {
+   "talk_id": "rss2022-oral-s5-02",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Starts from image data augmentation in computer vision (rotating a goldfish image without changing its class) and notes no equivalent exists for robotics data.",
+   "takeaway": "Framing augmentation of robot trajectories as an optimization over rigid-body transforms that trades off validity, relevance and diversity improves downstream manipulation in the low-data regime.",
+   "topics": [
+    "robot manipulation",
+    "data augmentation",
+    "deformable object manipulation",
+    "learning dynamics"
+   ],
+   "n_slides": 11,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 2,
+     "role": "title",
+     "headline": "Peter Mitrano and Dmitry Berenson present data augmentation for manipulation from the University of Michigan.",
+     "summary": "Chair introduction over the camera view, then the title slide with author photos and lab logos.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 5,
+     "role": "context",
+     "headline": "In computer vision, label-preserving augmentations like rotations and crops make classifiers generalize better.",
+     "summary": "A goldfish image is built up into a set of augmented copies fed to a CNN; the speaker adds that such augmentations are specific to data type and task and have no robotics analogue.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "context",
+     "headline": "The method targets trajectories of geometric state and action data such as object poses, joint configurations, voxel grids and point clouds.",
+     "summary": "Icons for the four data types appear one by one; the speaker scopes the work to short trajectories with moving objects, for classification and regression.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "context",
+     "headline": "The method relies on a set of assumptions such as known geometry, rigid-body-preserving transforms and preserved class labels.",
+     "summary": "A bullet list of eight assumptions, deferred to the paper.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 10,
+     "role": "method",
+     "headline": "Augmentations are produced by rigid-body transforms of the moved objects while the robot and environment are treated separately.",
+     "summary": "The scene is split into robot, moved objects and environment, shown on a rendered rope-manipulation scene in colour.",
+     "devices": []
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "method",
+     "headline": "Augmentation is posed as an optimization maximising diversity subject to validity and relevance.",
+     "summary": "An abstract optimization problem is shown with its symbol definitions; the speaker defines validity, relevance and diversity.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 13,
+     "role": "method",
+     "headline": "A tractable approximation with six weighted loss terms is solved in two parts, first for the moved objects and then for the robot state.",
+     "summary": "The full objective with term-by-term explanation; the second page greys the robot term to show the split into two subproblems.",
+     "devices": [
+      "equation_annotation",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "signpost",
+     "headline": "Next come two simulated experiments and one real-world experiment.",
+     "summary": "A section divider reading 'Experiments'.",
+     "devices": []
+    },
+    {
+     "page_start": 15,
+     "page_end": 20,
+     "role": "results",
+     "headline": "With augmentation the simulated bimanual rope task reaches 70% success versus 48% without.",
+     "summary": "Side-by-side rollouts with and without augmentation across learning iterations, marked with check and cross icons, ending on a large success-rate number.",
+     "devices": [
+      "side_by_side",
+      "failure_gallery",
+      "big_number"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 25,
+     "role": "qualitative",
+     "headline": "Dynamics models trained with augmentation predict cluttered planar pushing with less drift and penetration.",
+     "summary": "Predicted, ground-truth and robot positions animate in paired panels with and without augmentation.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "results",
+     "headline": "On a real robot placing a rope under a mock engine, augmentation raises success from 7 to 13 of 26 trials.",
+     "summary": "Real-world rollouts with and without augmentation marked with cross icons; the speaker gives the numbers and a spoken summary.",
+     "devices": [
+      "side_by_side"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2022-oral-s5-04",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "A hazardous-material warehouse with a leak, where a robot must cover several information maps at once.",
+   "takeaway": "Warm-started local optimization over adaptively sampled weight vectors approximates the Pareto front of multi-objective ergodic search up to three times faster than baselines.",
+   "topics": [
+    "ergodic search",
+    "multi-objective optimization",
+    "coverage planning",
+    "search and rescue"
+   ],
+   "n_slides": 7,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 3,
+     "role": "title",
+     "headline": "A PhD student from CMU presents a local optimization framework for multi-objective ergodic search.",
+     "summary": "Chair introduction over camera frames, then the title slide with author list and university logos.",
+     "devices": []
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "example",
+     "headline": "In a leaking hazardous-material warehouse a robot must search for leak sources and survivors while staying within communication range.",
+     "summary": "A rendered warehouse with three coloured target regions, each annotated with a task.",
+     "devices": [
+      "annotated_image",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "context",
+     "headline": "The problem is to find a set of Pareto-optimal trajectories that minimise a vector of ergodic metrics, one per information map.",
+     "summary": "Control space, objective space and information maps are diagrammed; the speaker defines ergodicity and Pareto optimality.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "method",
+     "headline": "Sequential local ergodic search samples weight vectors breadth-first and warm-starts each ergodic optimization from cached trajectories.",
+     "summary": "Weight simplex, scalarized information map and objective space are built up on one diagram; the speaker notes the scalarized objective is convex in Fourier coefficients.",
+     "devices": [
+      "progressive_build",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "Adaptive weight sampling transforms the weight space using pairwise ergodicity between maps so fewer weights are spent on similar maps.",
+     "summary": "Original and transformed weight simplices are drawn side by side with the mapping between them.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 11,
+     "role": "demo",
+     "headline": "An animation shows sampled weights, scalarized maps and warm-started coverage trajectories tracing out the Pareto front.",
+     "summary": "Four-panel animation cycling through transformed weight space, scalarized map, ergodic coverage and objective space.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "recap",
+     "headline": "The approach runs up to three times faster than baselines and the code is online.",
+     "summary": "A conclusion slide with key ideas, future work and a summary figure; numerical results are skipped for time.",
+     "devices": [
+      "section_tag",
+      "text_slide"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2022-oral-s5-05",
+   "contribution": "system",
+   "archetype": "paper_order",
+   "hook": "Layouting on construction sites is done by hand from scaffolding, a natural job for drones if they were precise enough.",
+   "takeaway": "A compliant, actuated end-effector lets a drone mark ceilings with state-of-the-art precision, and exploiting contact matters more than compliance.",
+   "topics": [
+    "aerial manipulation",
+    "end-effector design",
+    "construction robotics",
+    "drones"
+   ],
+   "n_slides": 10,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 2,
+     "role": "title",
+     "headline": "Christian Lanegger presents aerial layouting with a compliant actuated end-effector from ETH Zurich.",
+     "summary": "Chair introduction over the audience view, then a title slide with a photo of the drone at the ceiling.",
+     "devices": [
+      "teaser_on_title"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Layouting means manually marking points and lines on ceilings before fabrication, which is slow and repetitive.",
+     "summary": "Photos of workers marking ceilings from scaffolding.",
+     "devices": []
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Drones could automate layouting, but they are not precise enough for it.",
+     "summary": "A drone image placed between scaffolding photos; the speaker names precision as the key challenge.",
+     "devices": []
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "question",
+     "headline": "Can an end-effector give an aerial vehicle millimetre precision without precise modelling or control of the vehicle?",
+     "summary": "A single question centred on the slide with key phrases coloured.",
+     "devices": [
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 11,
+     "role": "method",
+     "headline": "The end-effector combines compliance, multiple contact points, actuation and end-effector tracking.",
+     "summary": "Feature labels are added one by one with dashed lines to the matching hardware part; an energy-landscape plot shows why the optimised passive Stewart platform geometry returns to centre.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 13,
+     "role": "demo",
+     "headline": "The drone presses the end-effector against the ceiling and both track a circular trajectory.",
+     "summary": "Video of the full system marking the ceiling in flight.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 17,
+     "role": "setup",
+     "headline": "Dummy drop-in parts remove each design feature in turn for the ablation.",
+     "summary": "The full end-effector is shown with rigid single-contact, rigid-rod and unactuated variants; each replaced part is circled while the rest is dimmed.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "ablation",
+     "headline": "Contact with the ceiling, not compliance, is what roughly halves the marking error.",
+     "summary": "A table of design-feature combinations with free-flight and marking errors, ending in a bottom-line conclusion.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "recap",
+     "headline": "The end-effector achieves state-of-the-art precision for aerial layouting and shows that exploiting contact improves aerial manipulation.",
+     "summary": "Three conclusion bullets beside a photo of the drone writing 'Hello' on the ceiling.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 21,
+     "role": "non_content",
+     "headline": "Camera frames of the speaker and audience applause.",
+     "summary": "Recording camera views after the talk.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2022-oral-s6-01",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Defines a collision proximity function on a robot next to a box, with its value changing as the arm moves.",
+   "takeaway": "PROXIMA computes collision proximity under a time or accuracy budget with a guaranteed cautious bound, making interactive collision avoidance feasible even on a 66-DoF humanoid.",
+   "topics": [
+    "collision detection",
+    "proximity queries",
+    "motion generation",
+    "inverse kinematics"
+   ],
+   "n_slides": 15,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 2,
+     "role": "title",
+     "headline": "The chair introduces the PROXIMA talk by Daniel Rakita.",
+     "summary": "Camera frames of the chair and stage; no title slide is captured.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 5,
+     "role": "context",
+     "headline": "A collision proximity function sums a loss over signed distances between all pairs of shapes to measure how close a robot is to collision.",
+     "summary": "Animated robot near a box with the scalar value changing, then lines between shape pairs feeding a sum.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "context",
+     "headline": "Trajectory optimization, motion planning, optimal control, MPC and IK all rely on this function and its gradient.",
+     "summary": "A list of application areas next to the robot figure.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "question",
+     "headline": "How should the collision proximity function be computed?",
+     "summary": "A single question on an otherwise empty slide.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "gap",
+     "headline": "Culling approaches like bounding volume hierarchies are exact but give no efficiency guarantee.",
+     "summary": "Naive all-pairs checking next to a bounding-volume hierarchy, with a green check for exactness and a red cross for efficiency.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "gap",
+     "headline": "Learned approximations are efficient but give no accuracy guarantee.",
+     "summary": "A neural network maps the robot configuration to an approximate value, with a check for efficiency and a cross for accuracy.",
+     "devices": []
+    },
+    {
+     "page_start": 10,
+     "page_end": 12,
+     "role": "contributions",
+     "headline": "PROXIMA trades efficiency against accuracy under a time or accuracy budget and guarantees a lower-bounded cautious output.",
+     "summary": "A block diagram where the time-budget and accuracy-budget modes are highlighted in turn with the other dimmed, ending with the guarantee highlighted in yellow.",
+     "devices": [
+      "spotlight_dim",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 17,
+     "role": "overview",
+     "headline": "The algorithm bounds distances for all pairs, prunes, interpolates bounds, sorts by maximum error and refines exact checks until the budget is spent.",
+     "summary": "Each numbered step is shown on the same humanoid figure and list of shape pairs, which change colour and gain bounds as the steps advance.",
+     "devices": [
+      "step_synced_diagram",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "results",
+     "headline": "With an accuracy budget of 0.5, PROXIMA needs about one exact distance check per frame instead of hundreds.",
+     "summary": "Three columns compare naive all-pairs, bounding volume hierarchy and PROXIMA with check counts and query times.",
+     "devices": [
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 22,
+     "role": "demo",
+     "headline": "PROXIMA enables interactive collision-free inverse kinematics on a 66-DoF humanoid, including with a dynamic obstacle.",
+     "summary": "Simulation videos of the humanoid moving to targets and dodging a moving obstacle at around 100 Hz.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "recap",
+     "headline": "PROXIMA formalises and gives control over the efficiency-accuracy trade-off in collision proximity, and the code is open source.",
+     "summary": "Main takeaway, code link, an additional example video and acknowledgments.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2022-oral-s6-02",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "archetype_secondary": "contribution_walkthrough",
+   "hook": "Convex quadratic programming is a core modelling tool across robotics.",
+   "takeaway": "ProxQP, an augmented-Lagrangian QP solver with a new merit function and globalization strategy, is fast, robust, accurate and open source.",
+   "topics": [
+    "quadratic programming",
+    "numerical optimization",
+    "augmented lagrangian",
+    "robot control"
+   ],
+   "n_slides": 9,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 2,
+     "role": "title",
+     "headline": "Antoine Bambade presents ProxQP, a QP solver for robotics and beyond.",
+     "summary": "Audience view during the chair introduction, then the title slide with authors and institution logos.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Convex QP underlies contact modelling, dynamics, inverse kinematics, locomotion and optimal control.",
+     "summary": "The QP formulation next to a list of robotics uses.",
+     "devices": [
+      "section_tag",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Current QP solvers cannot be accurate, fast and numerically robust at the same time.",
+     "summary": "A table of solver families, methods and limitations under a red headline.",
+     "devices": [
+      "keyword_color",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 7,
+     "role": "method",
+     "headline": "Adding a new term to the proximal augmented Lagrangian yields a better-conditioned primal-dual merit function, the first contribution.",
+     "summary": "The augmented Lagrangian and method of multipliers are extended column by column to the proximal version and then the authors' primal-dual merit function, with highlighted terms and a callout box.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "Combining the merit function with a bound-constrained Lagrangian globalization strategy accelerates the solver, the second contribution.",
+     "summary": "The ProxQP algorithm listing with a bracket and callout marking the BCL step.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "ProxQP is implemented in C++ with dense, sparse and matrix-free backends and released under BSD.",
+     "summary": "A bullet list of implementation features with key words coloured and a repository link.",
+     "devices": [
+      "text_slide",
+      "keyword_color",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "results",
+     "headline": "ProxQP is about six to nine times faster than OSQP on inverse kinematics and dynamics tasks.",
+     "summary": "A two-column timing table for the TALOS robot.",
+     "devices": [
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "results",
+     "headline": "On very hard QPs from the Maros-Meszaros set, ProxQP's performance profile is above all other solvers.",
+     "summary": "Performance-profile curves for several solvers.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "recap",
+     "headline": "ProxQP is a fast, robust, accurate open-source solver based on a new augmented Lagrangian algorithm.",
+     "summary": "Summary bullets on the title layout with the repository link.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 14,
+     "role": "non_content",
+     "headline": "Camera frames of the speaker and audience applause.",
+     "summary": "Recording camera views after the talk.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2022-oral-s6-03",
+   "contribution": "system",
+   "archetype": "paper_order",
+   "archetype_secondary": "example_driven",
+   "hook": "SymForce is introduced directly as the open-source library powering tens of thousands of Skydio robots.",
+   "takeaway": "SymForce turns symbolic models into fast, branchless generated code with automatic Lie-group Jacobians, outperforming hand-written and autodiff alternatives several-fold.",
+   "topics": [
+    "symbolic computation",
+    "code generation",
+    "nonlinear optimization",
+    "slam",
+    "robotics software"
+   ],
+   "n_slides": 17,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 2,
+     "role": "title",
+     "headline": "Hayk Martiros presents SymForce from Skydio.",
+     "summary": "Chair introduction over a camera frame, then the SymForce title slide with authors.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "contributions",
+     "headline": "SymForce gives faster runtime, faster development and fewer lines of code for SLAM, MPC, calibration and control.",
+     "summary": "A numbered list of three advantages above images of robots.",
+     "devices": [
+      "text_slide",
+      "keyword_color",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "overview",
+     "headline": "The workflow has three stages: symbolic math, code generation and optimization.",
+     "summary": "A numbered list of the three stages, cross-fading into the example figure.",
+     "devices": []
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "example",
+     "headline": "A robot moving in 2D with noisy distance and bearing measurements serves as the running example.",
+     "summary": "Task statement with a diagram of robot, landmark and bearing angle.",
+     "devices": [
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "method",
+     "headline": "Residuals for each measurement are written as symbolic Python functions.",
+     "summary": "Code for odometry and bearing residuals next to the example diagram.",
+     "devices": [
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 9,
+     "role": "method",
+     "headline": "One call generates a branchless C++ or Python function, and one more generates tangent-space Jacobians or linearizations.",
+     "summary": "Python source and generated code side by side, with the changed argument boxed and a red caption stating each point.",
+     "devices": [
+      "running_example",
+      "annotated_image",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "method",
+     "headline": "Generated residuals form a factor graph that the tangent-space optimizer solves from Python or C++.",
+     "summary": "Factor-graph diagram and optimizer code, then an animation of the example problem being optimized.",
+     "devices": [
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 13,
+     "role": "method",
+     "headline": "SymForce computes tangent-space Jacobians of Lie-group functions automatically, removing hand-written derivatives.",
+     "summary": "Text with bold key claims, then an example Jacobian expression.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "method",
+     "headline": "An infinitesimal epsilon avoids singularities without branching.",
+     "summary": "The sin(x)/x example with code and formulas.",
+     "devices": [
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 17,
+     "role": "method",
+     "headline": "Flattening functions into shared, sparsity-aware instruction chains cuts a sparse matrix product from 417 to 34 operations.",
+     "summary": "Bullets on the performance principles, then two sparse matrices and the generated expressions with the operation counts.",
+     "devices": [
+      "toy_example",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "results",
+     "headline": "SymForce beats the best of Eigen sparse or dense by 4.8x on Intel and 7.1x on Tegra for matrix multiplication.",
+     "summary": "Task bullets with a bar chart of timings across matrices.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 20,
+     "role": "results",
+     "headline": "On robot localization linearization SymForce fixed-size is about 5x faster than GTSAM.",
+     "summary": "Task description and plot, then a timing table with SymForce rows marked.",
+     "devices": [
+      "table_highlight",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "closing",
+     "headline": "SymForce is installable with pip and available on GitHub.",
+     "summary": "Logo, pip command, QR code and repository link.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2022-oral-s6-04",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Even simple systems fail unexpectedly: a vacuum robot stuck, and a car that mistakes the moon for a yellow light.",
+   "takeaway": "Class-conditional PAC-Bayes bounds give failure predictors for black-box vision-based policies with guaranteed error rates that hold in new environments.",
+   "topics": [
+    "failure prediction",
+    "pac-bayes",
+    "safety",
+    "drone navigation",
+    "grasping"
+   ],
+   "n_slides": 11,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The speaker starts the talk on failure prediction with statistical guarantees.",
+     "summary": "Camera frame of the speaker at the podium; no title slide is captured.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "hook",
+     "headline": "Learned black-box policies can fail catastrophically in novel environments, so failures should be predicted provably.",
+     "summary": "Photos of a stuck robotic vacuum and a car mistaking the moon for a yellow light, then a video of an unnecessary traffic swerve.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Environments are drawn i.i.d. from an unknown distribution, the policy is an arbitrary black box with rich sensing, and a predictor must flag failure before it happens.",
+     "summary": "Problem-formulation bullets with environment images and a success/failure example strip; the cost of the online predictor is defined.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "method",
+     "headline": "A PAC-Bayes bound links the true failure-prediction cost to training cost plus a regularizer, which is optimized.",
+     "summary": "The bound is revealed with each term labelled underneath and a red line stating what to optimize.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "A class-conditional PAC-Bayes bound keeps rare failures from being ignored when the policy rarely fails.",
+     "summary": "Bullets on penalising conditional error rates beside a plot of the bound versus true false-positive and false-negative rates.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "qualitative",
+     "headline": "For drone navigation, the predictor is correct or conservatively wrong, with no false negatives at test time.",
+     "summary": "A two-by-two grid of predicted versus true outcomes with images labelled true positive, true negative and false positive.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "results",
+     "headline": "The misclassification bound of about 12% for a policy failing 25% of the time is validated in simulation and on real hardware.",
+     "summary": "A small table of failure rate, bound and true misclassification in simulation and real.",
+     "devices": [
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "qualitative",
+     "headline": "For vision-based grasping in clutter, predictions are again correct or conservative, with no false negatives at test time.",
+     "summary": "The same two-by-two grid layout with grasping images.",
+     "devices": [
+      "annotated_image",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "results",
+     "headline": "For two grasping controllers the bound meaningfully reduces observed failures and holds in simulation and real.",
+     "summary": "A small table of bounds and true misclassification rates for two settings.",
+     "devices": [
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "recap",
+     "headline": "PAC-Bayes failure prediction provably improves safety online with computable, interpretable, policy-agnostic bounds.",
+     "summary": "Summary bullets with a QR code to the paper and a photo of the drone setup.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "non_content",
+     "headline": "Audience camera frame after the talk.",
+     "summary": "Recording camera view.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2022-oral-s6-05",
+   "contribution": "system",
+   "archetype": "contribution_walkthrough",
+   "hook": "A title slide with 128 parallel Franka robots doing nut-and-bolt assembly in real time.",
+   "takeaway": "Factory's SDF collisions, contact reduction and Gauss-Seidel solver make contact-rich assembly simulation about 20,000 times faster, enough to train RL assembly policies.",
+   "topics": [
+    "physics simulation",
+    "contact simulation",
+    "robotic assembly",
+    "reinforcement learning"
+   ],
+   "n_slides": 18,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 2,
+     "role": "title",
+     "headline": "Factory is presented as a collaboration between NVIDIA robotics and simulation teams.",
+     "summary": "Chair introduction over a camera frame, then a title slide filled with a render of 128 parallel Franka nut-and-bolt scenes.",
+     "devices": [
+      "teaser_on_title"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "contributions",
+     "headline": "Factory contributes fast contact simulation, robot learning tools for assembly and proof-of-concept RL policies.",
+     "summary": "A three-bullet list of contributions.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "signpost",
+     "headline": "The first part covers methods for simulating contact-rich interactions.",
+     "summary": "Section divider listing SDF collisions, contact reduction and a Gauss-Seidel solver beside renders of NIST parts.",
+     "devices": []
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "method",
+     "headline": "Colliding meshes against signed distance fields makes nut-and-bolt simulation run in real time.",
+     "summary": "Overlapping figure panels showing SDF voxelization and a nut-and-bolt simulation.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "method",
+     "headline": "Contact reduction cuts 16,000 contacts to 300, making a Gauss-Seidel solver feasible for tens of thousands of nuts and bolts.",
+     "summary": "Contact visualisations before and after reduction with captions on contact counts; the speaker first explains why a Jacobi solver runs out of memory.",
+     "devices": [
+      "before_after"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "demo",
+     "headline": "A thousand nuts and bolts simulate in real time, about 20,000 times faster than the state of the art, along with other demanding scenes.",
+     "summary": "Videos of a field of nut-and-bolt assemblies, falling bowls, a vibratory feeder and a Franka screwing a nut.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "signpost",
+     "headline": "The second part covers the robot learning tools in Isaac Gym.",
+     "summary": "Section divider listing part models, environments and controllers beside a robot render.",
+     "devices": []
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "method",
+     "headline": "Factory provides 60 part models based on international standards and manufacturer designs.",
+     "summary": "A render of the NIST-board parts.",
+     "devices": []
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "method",
+     "headline": "Three manipulation environments cover nut-bolt, insertion and gears tasks.",
+     "summary": "A grid of start and goal renders for each environment.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "method",
+     "headline": "Seven tensorized controllers can serve as action-space targets for RL agents.",
+     "summary": "A bullet list of controllers.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "signpost",
+     "headline": "The third part covers proof-of-concept RL policies for multi-step assembly.",
+     "summary": "Section divider beside a render of parallel robots.",
+     "devices": []
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "method",
+     "headline": "Nut-and-bolt assembly is split into pick, place and screw subpolicies that are trained separately and then chained.",
+     "summary": "Three renders labelled Pick, Place and Screw.",
+     "devices": [
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 17,
+     "role": "gap",
+     "headline": "The screw subpolicy was hardest to train, with jamming, misalignment and gripper precession.",
+     "summary": "A list of pathologies beside a close-up video of the nut on the bolt.",
+     "devices": []
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "results",
+     "headline": "A systematic search over observations, actions, controllers and rewards gives an 85.6% screw success rate.",
+     "summary": "Bullets of the chosen design beside a video of many robots screwing.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 20,
+     "role": "demo",
+     "headline": "Chaining policies by using each output state distribution as the next policy's initial distribution yields pick, place and screw in sequence.",
+     "summary": "Video of parallel robots executing the full sequence.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 22,
+     "role": "results",
+     "headline": "Simulated contact forces during screwing match a real-world human dataset closely.",
+     "summary": "A histogram comparing real and simulated contact forces, faded in over the previous video.",
+     "devices": []
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "closing",
+     "headline": "The Factory code is released today.",
+     "summary": "Camera frame of the speaker with the closing slide partly visible.",
+     "devices": []
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "non_content",
+     "headline": "Audience camera frame during applause.",
+     "summary": "Recording camera view.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2022-oral-s6-07",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Simulation-heavy robotics, such as 13,000 years of simulation for OpenAI's Rubik's cube, needs collision detection to be as fast as possible.",
+   "takeaway": "Viewing GJK as a Frank-Wolfe method lets Nesterov acceleration speed up collision detection by up to two times with a few lines of code.",
+   "topics": [
+    "collision detection",
+    "convex optimization",
+    "physics simulation",
+    "frank-wolfe"
+   ],
+   "n_slides": 3,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 2,
+     "role": "title",
+     "headline": "Louis Montaut presents 'Collision Detection Accelerated: An Optimization Perspective'.",
+     "summary": "Chair introduction over a camera frame, then the title slide with authors and logos.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Collision detection computes the distance between convex shapes and is run millions to billions of times in simulation.",
+     "summary": "Two convex shapes with a distance query beside parallel robot hands from OpenAI's Rubik's cube work, captioned '13000 years in simulation'.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "method",
+     "headline": "GJK is an instance of Frank-Wolfe, so Nesterov acceleration can be added to it with two lines of code, giving up to 2x speedups.",
+     "summary": "The slide shows GJK as a minimum-norm-point problem on the Minkowski difference with the boxed objective; this single keyframe carries the rest of the talk's speech on Frank-Wolfe, Nesterov-accelerated GJK, benchmarks and HPP-FCL integration.",
+     "devices": [
+      "boxed_formula",
+      "annotated_image"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2022-oral-s6-08",
+   "contribution": "theory",
+   "archetype": "theory_first",
+   "hook": "Robotics is mapping pixels to torques, but do Tesla's camera-only and Waymo's multimodal sensing allow the same performance?",
+   "takeaway": "The task-relevant information potential gives a policy-independent upper bound on the reward achievable with a given sensor, and it closely tracks real policy performance.",
+   "topics": [
+    "fundamental limits",
+    "information theory",
+    "pomdp",
+    "sensor-based control",
+    "policy learning"
+   ],
+   "n_slides": 10,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 2,
+     "role": "title",
+     "headline": "Vincent Pacelli presents fundamental performance limits for sensor-based robot control and policy learning.",
+     "summary": "Chair introduction over a camera frame, then the title slide with key words coloured.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Robotics problems reduce to mapping sensor observations to actions.",
+     "summary": "A pixels-to-torques diagram over a dashboard camera view of a self-driving car.",
+     "devices": [
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "question",
+     "headline": "Is there a fundamental limit on the performance or safety achievable with a given sensor, such as cameras only?",
+     "summary": "Waymo multimodal sensing and a Tesla camera-only car with an approximately-equal sign and a boxed question.",
+     "devices": [
+      "question_slide",
+      "side_by_side",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "context",
+     "headline": "For a finite-horizon POMDP, the goal is an upper bound on achievable reward that holds regardless of how the policy is implemented.",
+     "summary": "Dynamics and sensor models with the bound to be found written as an inequality.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "method",
+     "headline": "The task-relevant information potential combines state-observation mutual information and optimal open-loop reward and is monotonic in both.",
+     "summary": "The TRIP expression with its arguments labelled and the monotonicity properties listed.",
+     "devices": [
+      "equation_annotation",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "theory",
+     "headline": "Applying the single-step bound recursively by dynamic programming gives a fundamental limit for multi-step problems.",
+     "summary": "Two text statements on deriving the multi-step bound and the finite-action restriction used only for computation.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "results",
+     "headline": "In the lava gridworld, the bound closely tracks the optimal POMDP solution as sensor accuracy varies.",
+     "summary": "Gridworld diagram with a bar chart of bound versus optimal reward over sensor accuracy.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "results",
+     "headline": "In ball catching with continuous states and an MPC policy, the bound again matches performance across noise levels.",
+     "summary": "Ball-catching diagram with a bar chart of bound versus MPC reward.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "results",
+     "headline": "For lidar-based motion planning with a learned neural policy, the bound matches performance as noise increases.",
+     "summary": "Lidar planning render with a bar chart of bound versus learned-policy reward.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "outlook",
+     "headline": "Next steps are comparing sensors, extending to continuous actions, robust control against adversaries, and limits on memory or computation.",
+     "summary": "A list of four future-work items with key words coloured.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "non_content",
+     "headline": "Audience camera frame after the talk.",
+     "summary": "Recording camera view.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

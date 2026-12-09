@@ -1,0 +1,1666 @@
+{
+ "decks": [
+  {
+   "talk_id": "iclr2026-oral-10010798",
+   "contribution": "method",
+   "contribution_secondary": "empirical_study",
+   "archetype": "diagnosis_then_fix",
+   "hook": "Opens with the promise that MLLMs are moving into 3D and the dominant recipe of feeding RGB pixels only.",
+   "takeaway": "RGB-only spatial MLLMs overfit to their training camera because of focal-depth ambiguity; making the model explicitly camera-aware fixes cross-camera generalisation.",
+   "topics": [
+    "multimodal llm",
+    "spatial reasoning",
+    "3d grounding",
+    "camera intrinsics",
+    "generalization"
+   ],
+   "n_slides": 27,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "This talk examines whether MLLMs generalise for spatial intelligence.",
+     "summary": "Title slide with authors and affiliations; speaker presents on behalf of the authors.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "MLLMs are being trained to localise, navigate and reason in 3D from RGB pixels alone.",
+     "summary": "Three cards list 3D localisation, navigation/VLA and scene reasoning; a bottom band states the dominant RGB-only fine-tuning recipe.",
+     "devices": [
+      "assertion_title",
+      "keyword_color",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Relational spatial questions are easy, while spatially grounded metric questions are the hard case this work targets.",
+     "summary": "Two cards contrast a relational question with a metric, 3D-anchored question and scope the talk to the latter.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Even frontier general-purpose MLLMs cannot produce reliable metric 3D grounding.",
+     "summary": "Frontier models do fine on relational benchmarks but fail at metric 3D detection; three large numbers show the gap to task specialists.",
+     "devices": [
+      "assertion_title",
+      "big_number",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "The RGB-only paradigm uses no camera information and is claimed here to be fundamentally flawed for cross-camera generalisation.",
+     "summary": "Dark slide describes the RGB-only recipe with three stat tiles (0 camera inputs, 0 geometry inputs, 100%) and states the talk's claim.",
+     "devices": [
+      "big_number",
+      "takeaway_line",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "motivating_evidence",
+     "headline": "Trained and tested on ScanNet, RGB-only MLLMs look fine, which the field reads as implicit 3D learning.",
+     "summary": "A single-camera baseline table shows reasonable F1; a callout says the conclusion will be shown superficial.",
+     "devices": [
+      "assertion_title",
+      "takeaway_line",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "motivating_evidence",
+     "headline": "Pooling five more 3D datasets lowers ScanNet performance instead of raising it.",
+     "summary": "The authors' table shows F1 dropping when more datasets are added to training.",
+     "devices": [
+      "assertion_title",
+      "minimal_table",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "motivating_evidence",
+     "headline": "A trivial resize at test time removes about half of the accuracy.",
+     "summary": "Table of ScanNet models evaluated under resize/pad transforms shows large drops in red.",
+     "devices": [
+      "assertion_title",
+      "minimal_table",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "motivating_evidence",
+     "headline": "Predicted 3D boxes drift systematically toward or away from the camera when the image is zoomed.",
+     "summary": "An image grid under zoom factors shows structured box drift; the speaker concludes the model learned the camera, not the world.",
+     "devices": [
+      "assertion_title",
+      "small_multiples",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "insight",
+     "headline": "A single RGB image hides an irresolvable ambiguity: a near small object with a wide lens looks identical to a far tall one with a telephoto lens.",
+     "summary": "Cartoon of two giraffes and two cameras with different focal lengths illustrates the root cause.",
+     "devices": [
+      "assertion_title",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "motivating_evidence",
+     "headline": "Under a pinhole model focal length, size and depth collapse into one pixel measurement, forming an equivalence class of scenes.",
+     "summary": "The projection formula h = fH/Z is shown with each term labelled, then the equivalence class (f,H,Z) ~ (λf,H,λZ) ~ (f,λH,λZ); object priors fix size-depth ambiguity but not focal-depth ambiguity.",
+     "devices": [
+      "boxed_formula",
+      "equation_annotation",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "motivating_evidence",
+     "headline": "Resizing an image is literally rescaling the camera intrinsics, which explains the resize failure.",
+     "summary": "Equations show that a resize factor scales the intrinsics and makes predicted depth inversely proportional to it, matching the observed drift.",
+     "devices": [
+      "assertion_title",
+      "equation_annotation",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "motivating_evidence",
+     "headline": "Pooled datasets have multimodal focal-length distributions, which explains why more data hurts.",
+     "summary": "3D histograms of focal lengths across datasets; a camera-agnostic model must assume one focal length and averages incompatible geometries.",
+     "devices": [
+      "assertion_title",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "signpost",
+     "headline": "Part 2 introduces a camera-aware MLLM with three innovations.",
+     "summary": "Dark section divider 'Camera-Aware MLLM' naming innovations in architecture, data and priors.",
+     "devices": []
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "overview",
+     "headline": "A geometry-aware visual encoder with three branches sits between the image and the LLM.",
+     "summary": "Architecture diagram plus a numbered list of camera ray embedding, camera-aware augmentation and geometric prior distillation.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "method",
+     "headline": "Dense camera ray embeddings tell every visual token which 3D ray it lies on.",
+     "summary": "Normalised ray directions from intrinsics are computed per token and added to the features; a green callout states focal ambiguity is resolved at the input.",
+     "devices": [
+      "assertion_title",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "method",
+     "headline": "Training perturbs the camera by scaling, shifting and cropping while updating intrinsics consistently.",
+     "summary": "Augmentation figure and three listed perturbations synthesise camera diversity missing from 3D datasets.",
+     "devices": [
+      "assertion_title",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "method",
+     "headline": "3D priors are distilled from a frozen UniDepth v2 depth foundation model.",
+     "summary": "Per-image 3D point clouds from UniDepth are embedded and fused into visual tokens, giving rich priors and allowing in-the-wild use without intrinsics.",
+     "devices": [
+      "assertion_title",
+      "big_number"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "signpost",
+     "headline": "Part 3 tests whether the model generalises across cameras.",
+     "summary": "Dark section divider 'Does it generalize?' listing stress tests, benchmarks and an ablation.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "results",
+     "headline": "Under test-time rescaling the camera-aware model stays flat while baselines collapse.",
+     "summary": "Three line plots of accuracy versus rescale factor on three grounding tasks with short readings below each.",
+     "devices": [
+      "assertion_title",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "qualitative",
+     "headline": "On new cameras, the model's boxes snap to objects while baseline boxes drift.",
+     "summary": "Image grid comparing baseline and ours on zoomed ScanNet, unseen TUM-RGBD and in-the-wild photos.",
+     "devices": [
+      "assertion_title",
+      "qualitative_grid",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "results",
+     "headline": "The 4B model is state of the art on SPAR-Bench at every difficulty level.",
+     "summary": "Full benchmark table with a large overall score and a reduced table of low/mid/high subsets.",
+     "devices": [
+      "assertion_title",
+      "big_number",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "results",
+     "headline": "The model is state of the art or comparable even on benchmarks that provide no intrinsics.",
+     "summary": "Two tables on VSI-Bench and CV-Bench/BLINK with the model's row highlighted and a callout that camera awareness lifts reasoning broadly.",
+     "devices": [
+      "assertion_title",
+      "table_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "ablation",
+     "headline": "All three components are needed: any single one gives about +2 F1, together +13.",
+     "summary": "Ablation table over ray embedding, augmentation and prior distillation with a callout on synergy.",
+     "devices": [
+      "assertion_title",
+      "table_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "recap",
+     "headline": "RGB-only spatial MLLMs fail at generalisation because a single image is geometrically ambiguous, and camera awareness across architecture, data and priors fixes it.",
+     "summary": "Five numbered takeaways restate failure, cause, fix, results and a call for a paradigm shift.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "closing",
+     "headline": "Pixels are not enough; know the camera.",
+     "summary": "Thank-you slide with slogan, code link and contact details.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10010814",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "archetype_secondary": "question_driven",
+   "hook": "Opens from the observation that neural networks implement hidden algorithms that sometimes make mistakes, shown on a failed arithmetic chain of thought.",
+   "takeaway": "Structural features of attribution graphs predict whether a chain-of-thought step is correct and can guide causal fixes.",
+   "topics": [
+    "mechanistic interpretability",
+    "chain of thought",
+    "reasoning verification",
+    "attribution graphs",
+    "transcoders"
+   ],
+   "n_slides": 11,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Chain-of-thought reasoning can be verified through its computational graph.",
+     "summary": "Title slide with author photos and Meta logo.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "Evaluation only says that a reasoning step went wrong, not what went wrong, so an execution trace like an attribution graph is needed.",
+     "summary": "Bulleted motivation built up next to an incorrect arithmetic CoT example: networks implement unfamiliar algorithms, they make mistakes, evaluation cannot locate the error; the last bullet proposes attribution graphs as execution traces.",
+     "devices": [
+      "progressive_build",
+      "running_example",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 10,
+     "role": "question",
+     "headline": "The research question is whether attribution graphs can debug CoT steps, under the hypothesis that failures leave structural marks.",
+     "summary": "RQ, hypothesis and task (predict step correctness from the internal computation graph) are added one per click beside an attribution graph figure.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "overview",
+     "headline": "CRV replaces MLPs with transcoders, builds attribution graphs, extracts graph features and classifies step correctness.",
+     "summary": "Four-stage pipeline diagram of Circuit-based Reasoning Verification.",
+     "devices": []
+    },
+    {
+     "page_start": 12,
+     "page_end": 15,
+     "role": "setup",
+     "headline": "CRV is implemented on Llama 3.1 8B with per-layer transcoders, labelled CoT steps and simple classifiers.",
+     "summary": "Implementation bullets built up: transcoders trained on 10B tokens, attribution graphs per step, aggregated graph features, and a gradient-boosted classifier.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "results",
+     "headline": "White-box CRV outperforms black-box and gray-box baselines on all step-correctness datasets.",
+     "summary": "Full results table on Boolean, arithmetic and GSM8K comparing logit, probe and CRV methods.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "analysis",
+     "headline": "Incorrect steps form a dense subset within the distribution of correct steps in graph-feature space.",
+     "summary": "Histograms of graph features and 2D PCA projections per task visualise the structural signature of errors.",
+     "devices": [
+      "paper_figure_paste",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "results",
+     "headline": "Error signatures are task-specific, but a classifier trained on combined data recovers performance.",
+     "summary": "Cross-domain table shows weak transfer between tasks and strong results for the combined classifier.",
+     "devices": [
+      "paper_table_paste",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 23,
+     "role": "extension",
+     "headline": "CRV can guide a causal intervention: clamping one prematurely active multiplication feature fixes an order-of-operations error.",
+     "summary": "Steps of a case study are added one per click above a before/after table of the arithmetic example from the opening.",
+     "devices": [
+      "progressive_build",
+      "before_after",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 28,
+     "role": "recap",
+     "headline": "CRV is a proof of concept for causal understanding of model failures, with code, data and transcoders released.",
+     "summary": "Conclusion bullets built up with future work, open-source release, QR codes and poster location.",
+     "devices": [
+      "progressive_build",
+      "qr_link",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "non_content",
+     "headline": "ICLR venue bumper.",
+     "summary": "Conference logo frame after the talk.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10010834",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Asks why continual learning is needed and builds up vision, LLM and robot examples.",
+   "takeaway": "Reinitialising weights to the nearest orthogonal matrix balances stability and plasticity without tuning.",
+   "topics": [
+    "continual learning",
+    "plasticity loss",
+    "reinitialization",
+    "reinforcement learning",
+    "optimization"
+   ],
+   "n_slides": 22,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "FIRE balances the stability-plasticity tradeoff by Frobenius-isometry reinitialisation.",
+     "summary": "Title slide with author photos and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 5,
+     "role": "hook",
+     "headline": "Autonomous driving, deployed LLMs and robots all need continual learning.",
+     "summary": "Three application images are added one per click under the question 'Why do we need continual learning?'.",
+     "devices": [
+      "progressive_build",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "context",
+     "headline": "Continual learning trades stability (remembering) against plasticity (learning).",
+     "summary": "A cartoon tradeoff curve with the two extremes and a balanced point.",
+     "devices": [
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "context",
+     "headline": "Conventional continual learning assumes limited access to old data, making stability the main challenge.",
+     "summary": "Data-stream diagram with old data cut off and the inequality Stability > Plasticity.",
+     "devices": []
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "context",
+     "headline": "In practice datasets expand and past data stay accessible, so this work assumes access to past data.",
+     "summary": "Expanding-dataset diagram plus RL replay examples; a highlighted box states the assumption.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 12,
+     "role": "context",
+     "headline": "With an expanding dataset plasticity becomes the main challenge and stability means fast adaptation.",
+     "summary": "Bullets and inequalities built up, ending with the tradeoff curve relabelled as convergence speed versus asymptotic performance.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "context",
+     "headline": "Reinitialisation resets weights to an intermediate point before training on new data, giving fast adaptation at low overhead.",
+     "summary": "Timeline diagram contrasts base training with reinitialised training.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 15,
+     "role": "gap",
+     "headline": "Reinitialisation is hard to tune: aggressive resets erase knowledge and conservative ones give little plasticity.",
+     "summary": "A red 'Problem: Hard to tune' label over a timeline with aggressive and conservative reset points; a yellow box asks how to balance without tuning.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "overview",
+     "headline": "FIRE solves a constrained optimisation between a stability measure (SFE) and a plasticity measure (DfI).",
+     "summary": "Solution statement with a schematic of weights between high stability and high plasticity regions.",
+     "devices": []
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "method",
+     "headline": "Squared Frobenius error measures stability as preservation of learned weights.",
+     "summary": "Boxed SFE formula with bullets on why it is used and its link to representational similarity.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 21,
+     "role": "method",
+     "headline": "Deviation from isometry measures plasticity loss and is differentiable, data-independent and tied to dynamical isometry.",
+     "summary": "DfI formula with reasons added one per click: connection to existing plasticity measures, differentiability and data independence, dynamical isometry.",
+     "devices": [
+      "boxed_formula",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 23,
+     "role": "method",
+     "headline": "Minimising SFE subject to orthogonality has a closed-form polar solution, but it is expensive to compute.",
+     "summary": "Constrained problem and closed-form solution; a red box then flags the high computational cost.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 25,
+     "role": "method",
+     "headline": "Newton-Schulz iteration approximates the solution with a few matrix multiplications and 0.06 s overhead on VGG-16.",
+     "summary": "Pseudocode and a timeline placing FIRE between learned and reinitialised weights; followed by a short video-clip keyframe.",
+     "devices": [
+      "problem_solution_pair"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "setup",
+     "headline": "FIRE is compared against no intervention and full parameter reset.",
+     "summary": "Three timelines for Base, Full reset and FIRE in a shared colour scheme.",
+     "devices": [
+      "parallel_columns",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "setup",
+     "headline": "Vision and language experiments use an expanding dataset with reinitialisation between stages.",
+     "summary": "Stage diagram of data arriving per stage with reinitialisation points.",
+     "devices": []
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "results",
+     "headline": "In continual image classification FIRE converges faster and adapts better than base and full reset.",
+     "summary": "Bulleted reading with coloured method names above accuracy curves for three scenarios.",
+     "devices": [
+      "semantic_color",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "results",
+     "headline": "In continual LLM pretraining FIRE achieves lower loss without tuning.",
+     "summary": "Validation-loss curves from different checkpoints with bulleted readings.",
+     "devices": [
+      "semantic_color",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "setup",
+     "headline": "RL experiments use a high replay ratio with one reinitialisation at the midpoint of training.",
+     "summary": "Bullets on the RL protocol with a cartoon of returns after the reinitialisation point.",
+     "devices": [
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 31,
+     "role": "results",
+     "headline": "In high-replay-ratio RL FIRE outperforms base, full reset and other plasticity methods.",
+     "summary": "Return curves on Atari and HumanoidBench with bulleted readings.",
+     "devices": [
+      "semantic_color",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 32,
+     "role": "closing",
+     "headline": "Thank you, with project link and poster session.",
+     "summary": "Thank-you slide with title, authors, project QR code and poster time.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 33,
+     "role": "non_content",
+     "headline": "ICLR venue bumper.",
+     "summary": "Conference logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10010880",
+   "contribution": "benchmark_dataset",
+   "archetype": "artifact_tour",
+   "archetype_secondary": "paper_order",
+   "hook": "Contrasts LLM-as-a-judge success on static text tasks with unexplored reliability on interactive web development.",
+   "takeaway": "Current (M)LLM and agent judges fall short of expert reliability on web development, mainly due to functional-equivalence and feasibility-verification failures.",
+   "topics": [
+    "llm-as-a-judge",
+    "web development",
+    "meta-evaluation",
+    "benchmark",
+    "gui agents"
+   ],
+   "n_slides": 18,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "WebDevJudge evaluates (M)LLMs as critics of web development quality.",
+     "summary": "Title slide with authors and institutional logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "gap",
+     "headline": "LLM-as-a-judge works for static text, but its reliability on dynamic, interactive web tasks is unexplored.",
+     "summary": "Two rows contrast judging two text responses with judging two rendered web apps, which humans evaluate by interaction.",
+     "devices": [
+      "side_by_side",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "contributions",
+     "headline": "WebDevJudge is a meta-evaluation benchmark supporting static and interactive assessment of judges.",
+     "summary": "Bullets define the benchmark and its (query, web A, web B, label) format beside a diagram of evaluator paradigms including a planner-executor agent.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "The raw WebDev Arena preference data has noisy queries, unverified labels and pages that fail to render.",
+     "summary": "Text slide listing the source dataset and its three limitations.",
+     "devices": [
+      "text_slide",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "method",
+     "headline": "A two-stage query- and environment-based filter keeps only valid, functioning web implementations.",
+     "summary": "Filtering steps listed beside a data-collection pipeline figure.",
+     "devices": [
+      "section_tag",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "method",
+     "headline": "A query-grounded rubric tree with binary leaf criteria makes annotation consistent.",
+     "summary": "Explains what the rubric tree is and why it is used, beside a rubric-tree annotation figure.",
+     "devices": [
+      "section_tag",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "analysis",
+     "headline": "LLM-generated rubrics are good for domain-knowledge queries but struggle on intent-centric queries without external grounding.",
+     "summary": "Bullets contrast the two query types beside an example generated rubric.",
+     "devices": [
+      "section_tag",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "The final benchmark has 654 instances across web design, app and specialised categories.",
+     "summary": "Category table and a horizontal bar chart of domain distribution.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "setup",
+     "headline": "Judges are tested across paradigms, evaluation protocols and input observations.",
+     "summary": "Bullets list pairwise vs single grading, Likert vs rubric protocols and code, screenshot or trajectory inputs, beside the evaluation criteria.",
+     "devices": [
+      "section_tag",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "results",
+     "headline": "LLM-as-a-judge falls short of expert reliability, and pairwise comparison beats single-answer grading.",
+     "summary": "Main results table with findings including agentic workflow issues of brittle planning and faulty execution.",
+     "devices": [
+      "section_tag",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "results",
+     "headline": "Evaluation guides matter little for pairwise comparison, but rubrics clearly outperform Likert scores in single-answer grading.",
+     "summary": "Grouped bar chart of agreement per model and protocol with two bulleted findings.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "results",
+     "headline": "Code is the most critical input modality, and visuals add complementary signal in pairwise comparison.",
+     "summary": "Table of image-only, code-only and both inputs with coloured deltas.",
+     "devices": [
+      "section_tag",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "analysis",
+     "headline": "Judges fail to recognise functionally equivalent implementations and are overly strict about terminology and layout.",
+     "summary": "A worked error case shows a rubric, a web page and model rationales marked green or red.",
+     "devices": [
+      "section_tag",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "method",
+     "headline": "WebDevJudge-Unit is an atomic benchmark for fine-grained functional feasibility detection.",
+     "summary": "Data format and processing steps for the unit benchmark with an example task, expected result and label.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "results",
+     "headline": "LLMs are better at saying no and GUI agents at saying yes, so a gated ensemble improves agreement.",
+     "summary": "Precision/recall table for code and trajectory judges and an agreement table for the agent-or-LLM ensemble.",
+     "devices": [
+      "section_tag",
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "recap",
+     "headline": "Judges are bottlenecked by inconsistent scoring, functional equivalence and feasibility analysis; an ideal evaluator needs code-aware reasoning, grounded verification and clear criteria.",
+     "summary": "Bulleted conclusion and takeaway list.",
+     "devices": [
+      "text_slide",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "closing",
+     "headline": "Thanks and Q&A.",
+     "summary": "Thank-you slide; Q&A follows.",
+     "devices": []
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "non_content",
+     "headline": "ICLR venue bumper during Q&A.",
+     "summary": "Conference logo frame with Q&A speech attached.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10010922",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "States the discovery that a pretrained diffusion model is secretly an instance edge detector.",
+   "takeaway": "Self-attention of a pretrained text-to-image diffusion model at the right timestep yields instance boundaries that turn semantic masks into instance masks without instance labels.",
+   "topics": [
+    "instance segmentation",
+    "diffusion models",
+    "edge detection",
+    "weakly supervised learning",
+    "self-attention"
+   ],
+   "n_slides": 17,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Your diffusion model is secretly an instance edge detector.",
+     "summary": "Title slide with the claim as subtitle, authors and logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "gap",
+     "headline": "Semantic grouping by vision encoders merges adjacent instances, and forced clustering shatters single objects.",
+     "summary": "Image row of ground truth, a MaskCut baseline, TRACE edges and baseline with TRACE, with dashed circles on merged regions.",
+     "devices": [
+      "section_tag",
+      "annotated_image",
+      "qualitative_grid"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "contributions",
+     "headline": "TRACE predicts class-agnostic instance boundaries and acts as a plug-in that separates merged masks.",
+     "summary": "The same image row with the TRACE column highlighted, under a 'Solution' tag.",
+     "devices": [
+      "section_tag",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "motivating_evidence",
+     "headline": "Self-attention secretly reveals instance structure at early denoising steps, while cross-attention stays semantic.",
+     "summary": "Generation with different prompts yields different object counts; self- and cross-attention maps across timesteps visualise the hidden instance prior.",
+     "devices": [
+      "section_tag",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "overview",
+     "headline": "TRACE first extracts edges at the instance emergence point and then distils them into a one-step edge decoder.",
+     "summary": "Two-stage pipeline figure with ticked stage labels.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "method",
+     "headline": "Stage 1 locates the instance emergence timestep and converts self-attention into an initial edge map without annotations.",
+     "summary": "Inversion diagram through diffusion timesteps to attention maps and an instance edge map.",
+     "devices": [
+      "section_tag",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "The emergence point maximises temporal KL divergence, and attention boundary divergence scores opposite-neighbour differences.",
+     "summary": "argmax formula for the emergence point and attention maps for a boundary versus interior pixel.",
+     "devices": [
+      "section_tag",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "Stage 2 self-distils the edges into a lightweight decoder, giving connected boundaries at 45 ms per image.",
+     "summary": "LoRA fine-tuning diagram and edge maps improving over training.",
+     "devices": [
+      "section_tag",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "Boundary-guided propagation uses TRACE edges as barriers to recover whole instances from fragmented masks.",
+     "summary": "Pipeline from initial fragmented masks through propagation to merged output.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "results",
+     "headline": "As a plug-in, TRACE outperforms open-vocabulary and point/box-supervised methods without instance labels.",
+     "summary": "Pipeline examples with SAM refinement and a scatter of COCO PQ against labelling cost.",
+     "devices": [
+      "section_tag",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "analysis",
+     "headline": "Only diffusion backbones at the emergence point expose instance structure; even a small diffusion model beats a 72B non-diffusion backbone.",
+     "summary": "Attention visualisations across diffusion and non-diffusion encoders with red boxes, then a table of backbones with diffusion rows highlighted.",
+     "devices": [
+      "section_tag",
+      "small_multiples",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "setup",
+     "headline": "Instance edge ground truth is extracted from COCO panoptic masks to form a fair benchmark.",
+     "summary": "Explains why standard edge benchmarks fail and shows image, panoptic mask and derived instance edges.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "results",
+     "headline": "Traditional edge detectors capture textures, while TRACE focuses on instance geometry and roughly doubles performance.",
+     "summary": "Edge maps and propagated masks for TRACE versus Canny, HED, PiDiNet and DiffusionEdge with a small table.",
+     "devices": [
+      "section_tag",
+      "qualitative_grid",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "limitations",
+     "headline": "TRACE struggles with tiny objects in satellite images and with out-of-distribution domains like medical data.",
+     "summary": "Failure examples on satellite and histopathology images with future directions.",
+     "devices": [
+      "section_tag",
+      "failure_gallery"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "recap",
+     "headline": "Diffusion models encode precise instance structure that enables annotation-free, real-time instance boundary extraction.",
+     "summary": "Four labelled conclusion rows and two QR codes.",
+     "devices": [
+      "qr_link",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "non_content",
+     "headline": "ICLR venue bumper.",
+     "summary": "Conference logo frame; Q&A begins.",
+     "devices": []
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "backup",
+     "headline": "The plug-in comparison slide is revisited to answer a question about supervised segmentation.",
+     "summary": "Application slide shown again during Q&A.",
+     "devices": []
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "non_content",
+     "headline": "ICLR venue bumper during Q&A.",
+     "summary": "Conference logo frame.",
+     "devices": []
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "backup",
+     "headline": "The distillation slide is revisited to explain how the backbone is fine-tuned on edges.",
+     "summary": "Stage 2 slide shown again during Q&A.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10010942",
+   "contribution": "theory",
+   "archetype": "contribution_walkthrough",
+   "archetype_secondary": "theory_first",
+   "hook": "Notes chain of thought can be slow and asks when parallel generation provably helps reasoning, on an arithmetic example.",
+   "takeaway": "Masked diffusion models are equivalent to padded looped transformers and can be strictly more efficient than chain of thought on parallelisable problems.",
+   "topics": [
+    "diffusion language models",
+    "formal language theory",
+    "expressivity",
+    "chain of thought",
+    "looped transformers"
+   ],
+   "n_slides": 12,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "This talk studies problem solving and reasoning with diffusion language models.",
+     "summary": "Title slide with authors and Ai2 logo.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 5,
+     "role": "question",
+     "headline": "When can we provably take advantage of parallel generation for reasoning?",
+     "summary": "A build from 'CoT can be slow' to a pink 'We ask' question and an arithmetic expression asking how much compute CoT versus parallel generation needs.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 9,
+     "role": "context",
+     "headline": "A masked diffusion model reasons by filling masked output tokens over several denoising steps until the answer.",
+     "summary": "The arithmetic prompt is padded with masks and denoised step by step, labelled prompt, diffusion-based reasoning and answer.",
+     "devices": [
+      "progressive_build",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "context",
+     "headline": "MDM[T,P] denotes the problems solvable with T denoising steps and P output tokens.",
+     "summary": "The same denoising trace with T and P marked by braces and colours.",
+     "devices": [
+      "equation_annotation",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 14,
+     "role": "signpost",
+     "headline": "MDMs are analysed by connecting them to looped transformers and to chain of thought.",
+     "summary": "Robot cartoons for MDM reasoning, looped transformers and CoT appear one by one with arrows between them.",
+     "devices": [
+      "progressive_build",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 16,
+     "role": "context",
+     "headline": "Padded looped transformers repeat the same layers T times over a padded input, adding depth and parallel space.",
+     "summary": "A regular transformer block diagram is shown, then a padded looped transformer beside it.",
+     "devices": [
+      "progressive_build",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 20,
+     "role": "insight",
+     "headline": "MDMs process strings like padded looped transformers, except that each iteration is decoded to discrete tokens.",
+     "summary": "Under the title 'Takeaway #1', a looped transformer's residual stream is drawn beside an MDM that decodes between iterations.",
+     "devices": [
+      "progressive_build",
+      "assertion_title",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "theory",
+     "headline": "Theorem 1: whatever padded looped transformers compute with T loops and P padding, MDMs compute with T steps and about P padding, and vice versa.",
+     "summary": "Theorem statement in words; the speaker explains the log padding overhead and consequences such as recognising regular languages in log steps.",
+     "devices": [
+      "assertion_title",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 25,
+     "role": "example",
+     "headline": "An arithmetic expression viewed as a tree can be evaluated level by level in parallel, in logarithmically many steps.",
+     "summary": "Under 'Takeaway #2', the running arithmetic expression is masked and filled level by level up a parse tree.",
+     "devices": [
+      "progressive_build",
+      "running_example",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 28,
+     "role": "theory",
+     "headline": "Theorem 2 (sequentiality bottleneck): CoT with log N steps is strictly weaker than MDMs with log N steps.",
+     "summary": "Strict inclusion CoT[log N] ⊊ MDM[log N, N] is shown, the strictness highlighted, and each side annotated (no state tracking vs all regular languages).",
+     "devices": [
+      "progressive_build",
+      "boxed_formula",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "recap",
+     "headline": "MDMs are equivalent to padded looped transformers and can be more efficient than chain of thought.",
+     "summary": "Summary diagram linking MDMs to CoT and padded looped transformers.",
+     "devices": []
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "non_content",
+     "headline": "ICLR venue bumper.",
+     "summary": "Conference logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10011018",
+   "contribution": "theory",
+   "archetype": "theory_first",
+   "hook": "Contrasts what theory gains from isotropic data with what is lost once inputs are anisotropic.",
+   "takeaway": "Under power-law anisotropic data, gradient flow on phase retrieval escapes mediocrity faster but learns the tail directions slowly.",
+   "topics": [
+    "learning dynamics",
+    "phase retrieval",
+    "anisotropic data",
+    "gradient flow",
+    "deep learning theory"
+   ],
+   "n_slides": 14,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Phase retrieval under power-law data shows fast escape and slow convergence.",
+     "summary": "Plain title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 8,
+     "role": "gap",
+     "headline": "Moving from isotropic to anisotropic inputs breaks symmetry, concentration, low-dimensional dynamics and uniform learning across directions.",
+     "summary": "Two columns are filled one item per click: ticked properties of isotropic inputs, then crossed counterparts for anisotropic inputs.",
+     "devices": [
+      "progressive_build",
+      "parallel_columns",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "gap",
+     "headline": "Anisotropy with non-convexity is the harder road, but it is the world real data live in.",
+     "summary": "Cartoon of a fork between an isotropy castle and a dark anisotropy-plus-non-convexity path.",
+     "devices": [
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "gap",
+     "headline": "Prior work on anisotropy covers linear, kernel or mildly anisotropic models, while this work treats strong anisotropy with non-convexity.",
+     "summary": "Text list of related work grouped by setting, ending with 'Our work'.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "context",
+     "headline": "The model is phase retrieval with power-law covariance Gaussian inputs, a quadratic neuron and population gradient flow, evaluated by MSE.",
+     "summary": "Formal statement of model, estimator, gradient flow and performance metric.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "method",
+     "headline": "The loss depends on two summary statistics, but under anisotropy their dynamics do not close because higher-order overlaps appear.",
+     "summary": "Equations for the loss and the derivative of the overlap with the new term marked by an underbrace.",
+     "devices": [
+      "equation_annotation",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "method",
+     "headline": "Stacking all higher-order overlaps into an infinite-dimensional system yields a Duhamel representation of the solution.",
+     "summary": "Definitions of higher-order overlaps, infinite-dimensional vectors and the Duhamel formula.",
+     "devices": []
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "motivating_evidence",
+     "headline": "Simulations reveal three phases: escape from mediocrity, alignment, and slow tail learning.",
+     "summary": "Curves of u, s and MSE over time with dashed lines marking phase boundaries.",
+     "devices": [
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "method",
+     "headline": "The escape phase takes O(log d) time, shorter for stronger anisotropy, and the alignment phase is short.",
+     "summary": "Formal characterisation of the lengths of phases I and II.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "method",
+     "headline": "In phase III the dynamics decouple and each coordinate converges at a rate set by its eigenvalue, so small-variance directions learn slowly.",
+     "summary": "Decoupled ODE per coordinate with an interpretation.",
+     "devices": []
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "results",
+     "headline": "Simulated MSE curves match the theory for several anisotropy exponents, with larger exponents learning the tail more slowly.",
+     "summary": "Log-log MSE curves for four exponents with the theoretical prediction dotted.",
+     "devices": []
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "recap",
+     "headline": "Anisotropy creates infinite-dimensional coupled dynamics, helps escape but slows learning of hard directions.",
+     "summary": "Three take-home messages including future directions on preconditioned optimisers and multi-index models.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "closing",
+     "headline": "Thanks, with a QR code to more details.",
+     "summary": "Thank-you slide with a large QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "non_content",
+     "headline": "ICLR venue bumper during Q&A.",
+     "summary": "Conference logo frame with Q&A speech attached.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10011023",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Title slide shows generated images and introduces a post-training method between RL and truncated backpropagation.",
+   "takeaway": "A recursive likelihood ratio optimizer mixing first-, half- and zero-order gradient estimates fine-tunes diffusion models without bias at low memory and variance.",
+   "topics": [
+    "diffusion models",
+    "post-training",
+    "gradient estimation",
+    "text-to-image",
+    "reinforcement learning"
+   ],
+   "n_slides": 9,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Half-order fine-tuning post-trains diffusion models with a recursive likelihood ratio optimizer.",
+     "summary": "Title slide with a row of generated images and the presenter's name.",
+     "devices": [
+      "teaser_on_title"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Diffusion post-training maximises a reward through a long recursive denoising chain, so gradients must be estimated through that chain.",
+     "summary": "Diagram of the reverse chain with the recursion formula and reward objective.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Existing methods trade off memory, bias and variance: full BP costs memory, truncated BP is biased and collapses, RL has high variance.",
+     "summary": "Bullets per method, a reward curve showing collapse and a comparison table, with a red verdict line.",
+     "devices": [
+      "takeaway_line",
+      "minimal_table",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "context",
+     "headline": "The goal is the minimum-variance unbiased gradient estimator within a compute budget, choosing first, half or zero order per step.",
+     "summary": "Formal constrained objective and the estimator design space.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "method",
+     "headline": "RLR uses exact differentiation near the reward, a half-order likelihood-ratio term with local backprop in the middle, and zero order elsewhere.",
+     "summary": "Chain diagram with the three estimator types and the estimator formula with underbraced terms; a bottom line summarises the advantage.",
+     "devices": [
+      "equation_annotation",
+      "takeaway_line",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "results",
+     "headline": "RLR achieves the best scores across reward models and base models for image and video generation.",
+     "summary": "Tables for image and video benchmarks with sample images beside them.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "results",
+     "headline": "RLR is more sample-efficient than RL and stays stable where truncated BP collapses.",
+     "summary": "Two training curves with bulleted readings.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "ablation",
+     "headline": "The half-order term drives performance, and a short local backprop chain is sufficient.",
+     "summary": "Ablation tables removing estimator components and varying chain length h, with verdict lines.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "non_content",
+     "headline": "ICLR venue bumper during Q&A.",
+     "summary": "Conference logo frame; Q&A begins.",
+     "devices": []
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "backup",
+     "headline": "The method and dilemma slides are revisited to answer questions on architectures and the memory-variance trade-off.",
+     "summary": "RLR framework and dilemma slides shown again during Q&A.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10011030",
+   "contribution": "theory",
+   "archetype": "question_driven",
+   "archetype_secondary": "theory_first",
+   "hook": "Starts from the pre-training/post-training pipeline and the debate over whether RL post-training only sharpens what the base model can already generate.",
+   "takeaway": "Coverage of good responses, not cross-entropy, is what pre-training must provide for post-training to succeed, and next-token prediction provides it.",
+   "topics": [
+    "language models",
+    "pre-training",
+    "post-training",
+    "learning theory",
+    "best-of-n sampling"
+   ],
+   "n_slides": 14,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The coverage principle explains how pre-training enables post-training.",
+     "summary": "Title slide with author photos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Language models are pre-trained by next-token prediction and then post-trained with RL or inference-time methods.",
+     "summary": "Pipeline diagram of pre-training, RL and inference-time stages.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Recent work disagrees on whether RL post-training can go beyond the base model, leaving open which base-model properties imply its success.",
+     "summary": "Two pass@k plots with opposing quotes ('diminish' vs 'sustained'); a framed question is then added below.",
+     "devices": [
+      "side_by_side",
+      "question_slide",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "signpost",
+     "headline": "The talk covers coverage for post-training, how pre-training yields coverage, and interventions.",
+     "summary": "Pipeline diagram with a coverage profile box and a three-part outline.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "context",
+     "headline": "Post-training methods are too numerous to analyse one by one, so the analysis starts elsewhere.",
+     "summary": "A dense wall of post-training method names under 'Where to begin?'.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "context",
+     "headline": "Best-of-N sampling is a simple, analysable proxy for RL post-training.",
+     "summary": "Diagram of sampling N responses and picking by a verifier, with its definition and a scaling plot from prior work.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "theory",
+     "headline": "The coverage profile, the tail probability of the density ratio, upper and lower bounds Best-of-N performance.",
+     "summary": "Definition of coverage beside the KL definition, then a proposition bounding Best-of-N regret by coverage with an illustrative plot.",
+     "devices": [
+      "boxed_formula",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "motivating_evidence",
+     "headline": "In a synthetic graph task, cross-entropy can be anti-correlated with downstream Best-of-N performance while coverage tracks it.",
+     "summary": "Training curves of KL and coverage and a scatter of pass@N against coverage and KL across checkpoints, with a bold verdict.",
+     "devices": [
+      "assertion_title",
+      "takeaway_line",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "theory",
+     "headline": "Coverage is sufficient for standard RL methods to succeed and necessary in the sense that without it they provably fail.",
+     "summary": "Two takeaways and two framed propositions (sufficient, necessary); a final line announces that next-token prediction learns good coverage.",
+     "devices": [
+      "side_by_side",
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 15,
+     "role": "theory",
+     "headline": "On autoregressive linear models next-token prediction achieves coverage with only logarithmic dependence on sequence length, while KL scales linearly.",
+     "summary": "Next-token prediction and the testbed are set up, then KL vs coverage curves for several lengths, then a theorem with sequence variance and a contrasting KL bound.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "theory",
+     "headline": "For general model classes containing the target, next-token prediction achieves good coverage even under misspecification.",
+     "summary": "Framed theorem with a takeaway box that coverage generalises with fewer samples than distribution learning.",
+     "devices": [
+      "boxed_formula",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 18,
+     "role": "theory",
+     "headline": "A coverage-based tournament selects pre-training checkpoints that are provably competitive with the best in class.",
+     "summary": "Question on improving pre-training and the idea of selecting checkpoints by coverage, then the tournament estimator and a theorem, beside the earlier synthetic plots.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "recap",
+     "headline": "Coverage predicts downstream performance and reinterprets and suggests pre-training interventions.",
+     "summary": "Two-point summary of the coverage principle with 'Thanks!'.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "non_content",
+     "headline": "ICLR venue bumper during Q&A.",
+     "summary": "Conference logo frame.",
+     "devices": []
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "backup",
+     "headline": "The tournament theorem slide is revisited to sketch its proof in Q&A.",
+     "summary": "Interventions slide shown again while the speaker explains transitivity of coverage.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

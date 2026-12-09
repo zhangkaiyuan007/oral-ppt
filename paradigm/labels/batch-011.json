@@ -1,0 +1,1159 @@
+{
+ "decks": [
+  {
+   "talk_id": "iclr2023-oral-12577",
+   "contribution": "empirical_study",
+   "archetype": "question_driven",
+   "hook": "Defines generative modelling and FID step by step, then asks whether Inception features really carry general perceptual relevance.",
+   "takeaway": "FID is highly sensitive to ImageNet classes, so small FID gains can be spurious and should be verified in non-ImageNet feature spaces.",
+   "topics": [
+    "generative models",
+    "evaluation metrics",
+    "fid",
+    "imagenet",
+    "gans"
+   ],
+   "n_slides": 20,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk studies the role of ImageNet classes in Frechet Inception Distance.",
+     "summary": "Title slide with authors and Aalto/NVIDIA logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "context",
+     "headline": "A generative model learns from training data to produce novel samples.",
+     "summary": "A three-step build: training faces, a generator, then novel samples.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 9,
+     "role": "gap",
+     "headline": "FID features sit one affine layer before ImageNet classification, so they may not have general perceptual relevance.",
+     "summary": "The FID computation is built click by click (Inception-V3, Gaussians, Frechet distance), then the features are boxed and shown to feed directly into ImageNet logits, with the line 'Features should have general perceptual relevance, but do they?'.",
+     "devices": [
+      "progressive_build",
+      "annotated_image",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "question",
+     "headline": "The talk asks what FID actually looks at in an image.",
+     "summary": "A thought-bubble slide holding the question 'What does FID look at in an image?'.",
+     "devices": [
+      "question_slide",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 15,
+     "role": "method",
+     "headline": "A Grad-CAM variant visualises FID sensitivity for a single image by updating precomputed generated-set statistics with its feature vector.",
+     "summary": "A diagram is built up showing the new image's features updating the generated statistics, gradients of FID w.r.t. feature maps, and a Grad-CAM heatmap.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 18,
+     "role": "analysis",
+     "headline": "On generated faces, FID's most sensitive regions coincide with ImageNet top-1 class evidence such as a bow tie or seat belt rather than the face.",
+     "summary": "Generated faces next to FID sensitivity heatmaps and their top ImageNet classifications; the top class is boxed and a bottom line states the overlap.",
+     "devices": [
+      "annotated_image",
+      "takeaway_line",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "analysis",
+     "headline": "Averaged over many FFHQ images, FID is relatively insensitive to faces because ImageNet-1K has no person class.",
+     "summary": "Mean image and mean heatmap with a bottom-line verdict.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 21,
+     "role": "analysis",
+     "headline": "For cats FID focuses on the subject, but it can still pick up unrelated class evidence such as a washbasin.",
+     "summary": "Two cat examples with heatmaps and top classes, ending on 'FID might not perfectly focus on the subject'.",
+     "devices": [
+      "takeaway_line",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "question",
+     "headline": "The talk asks to what degree FID measures differences in ImageNet top-1 class distributions.",
+     "summary": "The thought-bubble layout returns with the second question.",
+     "devices": [
+      "question_slide",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 25,
+     "role": "method",
+     "headline": "Generated images are resampled so their top-1 ImageNet class histogram matches the real data.",
+     "summary": "Real vs generated top-1 class histograms, with an arrow prompt asking how FID changes after resampling.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 27,
+     "role": "results",
+     "headline": "Matching top-1 class histograms lowers FID by 11.3% while CLIP-space FID barely changes (-0.7%).",
+     "summary": "Bar charts of Inception FID then CLIP FID for baseline vs matched, with the changes boxed and a line that genuine improvement should show in other feature spaces.",
+     "devices": [
+      "chart_annotation",
+      "takeaway_line",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 30,
+     "role": "method",
+     "headline": "Selecting a subset of candidate images to minimise FID changes only sampling weights, not images or the generator.",
+     "summary": "A grid of candidate dog images with the selected subset framed, plus bullet text describing the resampling.",
+     "devices": [
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 32,
+     "role": "results",
+     "headline": "Resampling Inception features cuts FID by 66.4% while CLIP FID drops only 4.3%, so FID can be artificially improved.",
+     "summary": "Bar charts with boxed resampled bars and a takeaway line.",
+     "devices": [
+      "chart_annotation",
+      "takeaway_line",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 34,
+     "role": "qualitative",
+     "headline": "Random and resampled face sets with a 66% FID gap contain visual artifacts in roughly the same proportions.",
+     "summary": "Two face grids side by side, then artifact images outlined in red in both.",
+     "devices": [
+      "side_by_side",
+      "annotated_image",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 37,
+     "role": "results",
+     "headline": "Projected FastGAN reaches StyleGAN2-level FID but worse CLIP FID because its ImageNet-pretrained discriminator leaks class information.",
+     "summary": "A Projected GAN diagram, then sample grids with boxed FID and CLIP FID values, and a takeaway line about accidental leakage.",
+     "devices": [
+      "progressive_build",
+      "annotated_image",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 40,
+     "role": "recap",
+     "headline": "FID is highly sensitive to ImageNet features, can be unreliable, and improvements should be verified in alternative feature spaces.",
+     "summary": "Three conclusion bullets revealed one by one.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 41,
+     "page_end": 41,
+     "role": "closing",
+     "headline": "Paper and code are linked by a QR code with the poster number.",
+     "summary": "QR code slide.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 42,
+     "page_end": 42,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12580",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Contrasts behaviour cloning and offline RL on an unlabeled dataset, crossing out the missing rewards.",
+   "takeaway": "OTR labels unlabeled offline RL data with rewards from a single expert demonstration via optimal transport, letting any offline RL algorithm learn from it.",
+   "topics": [
+    "offline reinforcement learning",
+    "imitation learning",
+    "optimal transport",
+    "reward labeling"
+   ],
+   "n_slides": 9,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents optimal transport for offline imitation learning.",
+     "summary": "Title slide with authors, photos and links.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Behaviour cloning is suboptimal on mixed-quality data and offline RL needs reward labels, so large unlabeled datasets go unused.",
+     "summary": "An unlabeled RL dataset strip is shown while bullets on BC and offline RL limits are added and rewards are crossed out, ending on the question of how to use unlabeled experience.",
+     "devices": [
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 11,
+     "role": "overview",
+     "headline": "OTR sits between a handful of expert demonstrations and an unlabeled dataset, adding rewards that any offline RL algorithm can consume.",
+     "summary": "The pipeline diagram is assembled stage by stage: unlabeled dataset, expert demonstration, OTR box, reward arrows, then the offline RL block.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 16,
+     "role": "method",
+     "headline": "OTR computes a cost matrix, solves for the optimal coupling, and turns it into per-step imitation rewards.",
+     "summary": "Three numbered steps revealed one at a time with trajectory, cost matrix and coupling plots.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 18,
+     "role": "method",
+     "headline": "Because reward labeling happens once before training, OTR can be combined with any offline RL algorithm.",
+     "summary": "The earlier pipeline returns with the OT step inset and an offline RL block listing TD3+BC, IQL and CQL.",
+     "devices": [
+      "recurring_motif",
+      "zoom_inset"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 20,
+     "role": "results",
+     "headline": "OTR matches offline RL with oracle rewards on D4RL from a single expert episode and labels 1M steps in about 2 minutes.",
+     "summary": "Key-results bullets with bolded phrases next to D4RL environment images, built in two clicks.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 23,
+     "role": "results",
+     "headline": "OTR rewards correlate with true returns with lower variance than ORIL and, unlike UDS, distinguish suboptimal trajectories.",
+     "summary": "Scatter plots of labeled vs environment return added for OTR, ORIL and UDS alongside bullets.",
+     "devices": [
+      "assertion_title",
+      "progressive_build",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 27,
+     "role": "recap",
+     "headline": "OTR adds rewards to unlabeled data, performs well with one demonstration, and mixes with any offline RL algorithm.",
+     "summary": "Conclusion bullets built up beside the pipeline diagram, with paper and code links and the poster number.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12581",
+   "contribution": "empirical_study",
+   "archetype": "paper_order",
+   "hook": "Pictures a reward-free agent that builds a summary of its environment so it can solve any task described later, zero-shot.",
+   "takeaway": "Forward-backward representations and successor features with Laplacian eigenfunctions are viable zero-shot RL methods, reaching about 85% and 75% of supervised performance.",
+   "topics": [
+    "reinforcement learning",
+    "zero-shot rl",
+    "successor features",
+    "representation learning"
+   ],
+   "n_slides": 13,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk asks whether zero-shot reinforcement learning exists.",
+     "summary": "Title slide with speaker photos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Zero-shot RL means learning from reward-free interaction so that any reward specified later can be maximised instantly.",
+     "summary": "A cartoon of reward-free agent-environment interaction is built up into an expert that solves stand-up, head-stand and walk tasks, topped by a coloured definition box.",
+     "devices": [
+      "progressive_build",
+      "metaphor_figure",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 10,
+     "role": "context",
+     "headline": "Existing zero-shot RL methods are universal successor features and forward-backward representations, which decouple dynamics from reward and need no test-time planning.",
+     "summary": "Bullets added one by one.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 14,
+     "role": "context",
+     "headline": "USFs learn successor features of a policy family and recover a task by linear regression of the reward onto the features.",
+     "summary": "Coloured boxes with the USF definition, test-time regression and optimality guarantee appear in sequence.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 17,
+     "role": "context",
+     "headline": "Successor features extend the successor representation, and successor measures extend it to continuous states.",
+     "summary": "Equations for SR and successor measures added in two steps.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 20,
+     "role": "context",
+     "headline": "FB learns forward and backward embeddings whose product approximates the successor measure, giving provably optimal policies if trained perfectly.",
+     "summary": "Coloured boxes for the FB representation, test-time task inference and guarantee are added in turn.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 22,
+     "role": "insight",
+     "headline": "F encodes a state's future and B its past, and training aligns F(s) with B(s') when s' is easy to reach from s.",
+     "summary": "An 'Idea' slide with a cloud cartoon and a dashed trajectory between s and s'.",
+     "devices": [
+      "metaphor_figure",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 26,
+     "role": "method",
+     "headline": "FB is successor features with a specific learned basis, so it avoids an external featurisation criterion and handles any reward in principle.",
+     "summary": "Bullets with an equation linking F to SF features, with contrasts coloured.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 29,
+     "role": "setup",
+     "headline": "Ten basic-feature learners are tested for SFs, including two new low-rank approximations.",
+     "summary": "Tag boxes naming the feature-learning methods appear in two columns, new ones marked.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 32,
+     "role": "setup",
+     "headline": "Experiments are offline on four URLB domains with three replay buffers from task-agnostic exploration.",
+     "summary": "A pipeline from reward-free transitions to representation to tasks, then domain images and buffer list.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 33,
+     "role": "results",
+     "headline": "FB scores highest across tasks while most SF variants depend heavily on their basic features.",
+     "summary": "Bar chart of zero-shot scores as a percentage of supervised TD3 for ten SF variants and FB.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 38,
+     "role": "recap",
+     "headline": "FB reaches 85% and SFs with Laplacian eigenfunctions 75% of supervised performance.",
+     "summary": "Conclusion bullets added one by one, ending with a thank-you line.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 39,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12596",
+   "contribution": "method",
+   "archetype": "question_driven",
+   "hook": "Contrasts deep RL's successes (self-driving, AlphaGo) with a photo of a crash.",
+   "takeaway": "PW-Net wraps any pretrained agent with human-defined prototypes, keeping performance while giving explanations that help calibrate trust.",
+   "topics": [
+    "interpretability",
+    "deep reinforcement learning",
+    "prototypes",
+    "user study"
+   ],
+   "n_slides": 32,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents interpretable deep RL with human-friendly prototypes.",
+     "summary": "Title slide with speaker photos and MIT CSAIL logo.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "hook",
+     "headline": "Deep RL has great potential but its systems fail in ways that matter.",
+     "summary": "'Potential...' with self-driving and AlphaGo images, then '...and problem' with a car crash photo.",
+     "devices": []
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Deep RL is a black box, and people lack appropriately calibrated trust in it.",
+     "summary": "Core challenges stated as bullets with italicised emphasis, built in two clicks.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "Post-hoc saliency explanations show where a network looks but not how it reasons.",
+     "summary": "Prior saliency maps for Atari, then the husky/transverse flute example stamped 'Problem?'.",
+     "devices": [
+      "annotated_image",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 10,
+     "role": "question",
+     "headline": "Can an interpretable-by-design deep RL system generalise across action spaces without losing performance and help calibrate trust?",
+     "summary": "Three research questions RQ1-RQ3 revealed one by one.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "overview",
+     "headline": "PW-Net maps a pretrained encoder's latent through per-prototype transformations and a fixed human weight matrix to actions.",
+     "summary": "The full PW-Net architecture diagram for car racing.",
+     "devices": []
+    },
+    {
+     "page_start": 12,
+     "page_end": 13,
+     "role": "method",
+     "headline": "The black-box policy is split into encoder, weight matrix and bias, and only the encoder is kept.",
+     "summary": "The same diagram with the policy equation, then the encoder boxed with z=f_enc(s).",
+     "devices": [
+      "moving_highlight",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 16,
+     "role": "method",
+     "headline": "Separate transformations map the latent into prototype spaces where similarity to a human-defined prototype is scored.",
+     "summary": "The red box moves to the transformations, prototypes and similarity scores.",
+     "devices": [
+      "moving_highlight"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "method",
+     "headline": "A human-defined weight matrix maps prototype similarities to actions such as steering and acceleration.",
+     "summary": "The weight matrix and action outputs are boxed.",
+     "devices": [
+      "moving_highlight"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "method",
+     "headline": "The transformations are the only trainable parameters.",
+     "summary": "The transformations are boxed with the red callout 'Important: Only Trainable Parameters'.",
+     "devices": [
+      "moving_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 22,
+     "role": "method",
+     "headline": "PW-Net is trained on the black box's state-action data to mimic it while using the human prototypes.",
+     "summary": "Optimisation steps revealed as text lines ending with the objective.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 26,
+     "role": "setup",
+     "headline": "PW-Net is tested on six continuous and discrete domains against VIPER, k-means and the ablation PW-Net*.",
+     "summary": "Text slides listing domains and then baselines added one by one.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "setup",
+     "headline": "Reward against the black box is the main metric, with accuracy/MSE as a sanity check.",
+     "summary": "Text slide of metrics.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 29,
+     "role": "results",
+     "headline": "PW-Net is the only interpretable method that matches black-box reward in continuous and discrete domains.",
+     "summary": "Results tables with PW-Net and black-box rewards boxed, then a second table pasted.",
+     "devices": [
+      "table_highlight",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 34,
+     "role": "setup",
+     "headline": "A user study tests whether prototype explanations calibrate trust on in- and out-of-distribution situations across good, bad and no-prototype groups.",
+     "summary": "RQ3 is recalled with the four prototypes, then ID/OOD materials, the three groups with a moving box, and a sample questionnaire.",
+     "devices": [
+      "checklist_callback",
+      "moving_highlight",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 36,
+     "role": "results",
+     "headline": "Non-human-friendly prototypes make people under-trust the car in in-distribution situations (p<0.001).",
+     "summary": "Scatter plot of ratings shown alone, then a boxed region and red callout.",
+     "devices": [
+      "chart_then_claim",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 38,
+     "role": "results",
+     "headline": "Without prototypes people over-trust the car in out-of-distribution situations (p<0.001).",
+     "summary": "Same plot layout for the black-box comparison, then box and callout.",
+     "devices": [
+      "chart_then_claim",
+      "chart_annotation",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 41,
+     "role": "recap",
+     "headline": "PW-Net answers RQ1-RQ3: it wraps any agent, keeps performance across action spaces, and shows promise for trust calibration.",
+     "summary": "Takeaways listed per research question, revealed one by one.",
+     "devices": [
+      "progressive_build",
+      "checklist_callback",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 42,
+     "page_end": 42,
+     "role": "closing",
+     "headline": "The speaker announces he is looking for work.",
+     "summary": "A full-slide 'Looking for work' graphic.",
+     "devices": []
+    },
+    {
+     "page_start": 43,
+     "page_end": 43,
+     "role": "recap",
+     "headline": "The three takeaways are shown again.",
+     "summary": "The full takeaways slide repeated.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 44,
+     "page_end": 44,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12606",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Defines single-image depth prediction with an image-to-depth example and its applications.",
+   "takeaway": "Modelling depth as the solution of learned first-order variational constraints exploits scene regularity and improves single-image depth prediction.",
+   "topics": [
+    "monocular depth estimation",
+    "variational methods",
+    "3d vision"
+   ],
+   "n_slides": 13,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents VA-DepthNet, a variational approach to single image depth prediction.",
+     "summary": "Title slide with authors and institution logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Single image depth prediction estimates depth at every pixel and serves VR/AR, view synthesis and robotics.",
+     "summary": "Goal line with an image-to-depth example and applications.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Prior SIDP work spans classical MRF/geometry methods and deep CNN/transformer models.",
+     "summary": "Two-column list of classical and deep learning approaches.",
+     "devices": [
+      "text_slide",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "insight",
+     "headline": "SIDP is ill-posed, but depths of neighbouring pixels are strongly correlated through scene regularity.",
+     "summary": "An image with a question mark next to a multi-configuration cartoon, and 'Observation: Scene Regularity' coloured.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "method",
+     "headline": "The variation of depth is the first-order difference between neighbouring pixels, which is not arbitrary.",
+     "summary": "Grid figure of neighbouring depth pixels with the difference equations.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "overview",
+     "headline": "The network predicts depth differences, builds variational constraints, and solves for the unscaled depth map.",
+     "summary": "A three-arrow pipeline with steps 1-3.",
+     "devices": []
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "method",
+     "headline": "Weighted constraints on depth differences at all pixels form an overdetermined linear system solved in closed form.",
+     "summary": "Grid diagrams of weight, depth and difference maps with the constraint equation, then the full matrix form.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "The architecture adds a variational layer, upsampling-and-refine stages and a metric layer to an encoder.",
+     "summary": "Architecture figure from the paper.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "results",
+     "headline": "VA-DepthNet beats DPT-Hybrid, AdaBins and NeWCRFs on NYU Depth V2 on all metrics.",
+     "summary": "A compact results table with the best row bolded.",
+     "devices": [
+      "minimal_table",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "results",
+     "headline": "VA-DepthNet was the top published method on the KITTI benchmark at submission time.",
+     "summary": "KITTI leaderboard screenshot with the method's row boxed in red.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "recap",
+     "headline": "A simple approach exploits scene regularity and outperforms prior SIDP methods.",
+     "summary": "Three conclusion bullets with bold keywords.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12607",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Opens from text-to-image diffusion results and asks whether we can build 3D generative models, over a photo of a child shaping clay.",
+   "takeaway": "Score distillation turns a pretrained 2D text-to-image diffusion model into a loss for optimising a NeRF, enabling text-to-3D without 3D data.",
+   "topics": [
+    "text-to-3d",
+    "diffusion models",
+    "neural radiance fields",
+    "3d generation"
+   ],
+   "n_slides": 18,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents DreamFusion, text-to-3D using 2D diffusion.",
+     "summary": "Title slide with a grid of generated 3D object renders.",
+     "devices": [
+      "teaser_on_title"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "hook",
+     "headline": "Diffusion models now generate photorealistic images and videos, but building 3D objects is still hard.",
+     "summary": "A video clip on image diffusion, then a full-slide question 'Can we build 3D generative models?' next to a photo of a child working clay.",
+     "devices": [
+      "fullscreen_video",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "The usual playbook of a big 3D dataset plus a big model fails because 3D data is scarce and representations are unsettled.",
+     "summary": "The playbook is built up: dataset screenshot, then 3D representations and architectures.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "insight",
+     "headline": "Images cover far more of the visual world than 3D assets, so 2D priors can drive 3D generation.",
+     "summary": "A Venn diagram of visual world and 3D, then an images circle added with 'Use 2D priors for 3D generation!'.",
+     "devices": [
+      "progressive_build",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "context",
+     "headline": "NeRF represents 3D scenes but is trained with per-pixel supervision, so generation needs a loss that scores a render against a text prompt.",
+     "summary": "Video clip explaining NeRF reconstruction and the missing loss for generation.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 12,
+     "role": "context",
+     "headline": "Diffusion models learn to denoise, which also yields the score of the noisy marginals.",
+     "summary": "The noising/denoising strip is shown, then the denoiser and score equations are added.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 15,
+     "role": "gap",
+     "headline": "Diffusion samples in pixel space, whereas the goal is a parameterised image that needs a differentiable loss.",
+     "summary": "Title question with pixel-space sampling, then the parameterised generator g(theta) and a loss box added.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 19,
+     "role": "method",
+     "headline": "Optimising the diffusion training loss over images has a gradient containing an unstable U-Net Jacobian.",
+     "summary": "The diffusion loss, training vs sampling as argmin over phi or x, then the gradient with underbraced terms.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 21,
+     "role": "method",
+     "headline": "Dropping the U-Net Jacobian gives the score distillation gradient, which also follows from probability density distillation.",
+     "summary": "The SDS gradient, then its KL form with a toy density plot.",
+     "devices": [
+      "progressive_build",
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 26,
+     "role": "method",
+     "headline": "SDS renders an image, noises it, denoises with the text-conditioned model, and backpropagates the residual through the generator.",
+     "summary": "The SDS equation stays fixed while each term is highlighted in turn and the matching step of the peacock diagram is added.",
+     "devices": [
+      "step_synced_diagram",
+      "moving_highlight",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "example",
+     "headline": "Optimising a set of images with SDS turns random pixel grids into peacocks on surfboards.",
+     "summary": "Video clip of image optimisation for one caption.",
+     "devices": [
+      "fullscreen_video",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "overview",
+     "headline": "DreamFusion is NeRF plus score distillation: random-camera renders are scored by Imagen.",
+     "summary": "Pipeline diagram from NeRF MLP through a camera render to the score distillation loss with Imagen.",
+     "devices": []
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "ablation",
+     "headline": "View-dependent prompts and random lighting are needed for coherent geometry.",
+     "summary": "Video clip comparing generations without and with view prompts and lighting, then an optimisation run and a 3D-printed result.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "limitations",
+     "headline": "Text-to-3D still faces multi-face artifacts, slow optimisation, oversaturation and text-only control.",
+     "summary": "Video clip of diverse generations and follow-up works, while the speaker lists open problems and invites people to the poster.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 33,
+     "role": "non_content",
+     "headline": "Q&A and venue frames.",
+     "summary": "ICLR bumpers and a Q&A video clip.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12612",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Notes that LLMs, VLMs and RL language models all learn in context, but none reinforcement-learn in context.",
+   "takeaway": "Distilling whole RL learning histories into a causal transformer yields an in-context RL algorithm that self-improves without weight updates and is more data-efficient than its source.",
+   "topics": [
+    "reinforcement learning",
+    "in-context learning",
+    "transformers",
+    "meta-learning"
+   ],
+   "n_slides": 14,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents in-context reinforcement learning with algorithm distillation.",
+     "summary": "DeepMind title slide with the author list.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "After NLL pre-training on offline data, transformers learn in context across language, vision-language and RL models.",
+     "summary": "Logos of LLMs, VLMs and RL language models.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Transformers cannot reinforcement-learn in context, so adapting them still requires prompting, fine-tuning or retraining.",
+     "summary": "The logo grid is boxed beside a list of manual adaptation fixes, with 'reinforcement' in italics.",
+     "devices": [
+      "assertion_title",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Decision Transformer and Gato learn return-conditioned policies, not RL algorithms, so they cannot improve by trial and error.",
+     "summary": "Question title over a Decision Transformer diagram.",
+     "devices": [
+      "question_slide",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "question",
+     "headline": "Can transformers reinforcement-learn in context?",
+     "summary": "A centred question slide.",
+     "devices": [
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "method",
+     "headline": "AD collects learning histories of an RL algorithm across tasks and trains a causal transformer to predict actions from the whole history.",
+     "summary": "Data-generation diagram of stacked histories, then the model-training diagram.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "results",
+     "headline": "With frozen weights AD improves reward in context on new Watermaze tasks while expert distillation does not.",
+     "summary": "Diagram of context, transformer and next action over Watermaze, with learning curves against ED, the source and RL^2.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "results",
+     "headline": "AD reinforcement-learns in context across Dark Room, Key-to-Door and Watermaze, more efficiently than its source algorithm.",
+     "summary": "Four learning-curve panels plus a Watermaze frame.",
+     "devices": [
+      "assertion_title",
+      "small_multiples",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "ablation",
+     "headline": "In-context RL only emerges when the context spans multiple episodes.",
+     "summary": "Learning curves for context sizes from 0.4 to 4 episodes.",
+     "devices": [
+      "assertion_title",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "analysis",
+     "headline": "Prompted with suboptimal policies, AD improves to optimal while ED stays at the input performance.",
+     "summary": "Side-by-side learning curves for AD and ED with contexts from 5% to 95% optimal policies.",
+     "devices": [
+      "assertion_title",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "results",
+     "headline": "Single-stream AD learns more efficiently in context than the A2C agent that generated its data.",
+     "summary": "One learning-curve plot of AD vs source.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "closing",
+     "headline": "Thanks the audience.",
+     "summary": "'Thank you' slide.",
+     "devices": []
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "non_content",
+     "headline": "Q&A over the venue bumper.",
+     "summary": "ICLR logo frame with Q&A speech.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

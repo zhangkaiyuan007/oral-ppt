@@ -1,0 +1,1381 @@
+{
+ "decks": [
+  {
+   "talk_id": "iclr2025-oral-31926",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Contrasts planning trees built from primitive actions with trees built from options that search deeper under the same budget.",
+   "takeaway": "OptionZero integrates self-discovered options into MuZero's learned model and MCTS, letting the planner search deeper and outperform MuZero on 26 Atari games.",
+   "topics": [
+    "reinforcement learning",
+    "model-based planning",
+    "options",
+    "monte-carlo tree search",
+    "atari"
+   ],
+   "n_slides": 28,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "OptionZero plans with learned options inside MuZero.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "insight",
+     "headline": "Planning with options reduces the number of decisions and lets search go deeper under the same simulation budget.",
+     "summary": "A primitive-action search tree is shown first, then a second tree using temporally extended options is added beside it.",
+     "devices": [
+      "progressive_build",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Existing option designs do not generalize across environments and make planning costly in environment transitions.",
+     "summary": "Bullets list repeated-action, handcrafted and demonstration-based options, then the transition cost of planning with options; the last click announces OptionZero, which discovers options through self-play.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "context",
+     "headline": "MuZero plans with a learned representation, prediction and dynamics network.",
+     "summary": "Background on MuZero's network design with an unrolled model diagram.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "context",
+     "headline": "MuZero's MCTS repeats selection, expansion and backup for N simulations.",
+     "summary": "Three-panel diagram of the MCTS phases in MuZero.",
+     "devices": []
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "A dominant option is the longest action sequence whose joint probability exceeds 0.5, so it is unique per state.",
+     "summary": "Defines the dominant option with a probability tree and a worked numerical case.",
+     "devices": [
+      "toy_example",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "The option network predicts cumulative probabilities that identify the dominant option.",
+     "summary": "Shows the option network's output table on the same worked example, with cells highlighted where the option terminates.",
+     "devices": [
+      "running_example",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "method",
+     "headline": "OptionZero adds the option network to prediction and makes dynamics predict the outcome of a whole option.",
+     "summary": "MuZero and OptionZero unrolls are drawn in two mirrored columns.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "method",
+     "headline": "Each option edge stores visit count, reward, Q-value and prior consistent with the primitive path it skips.",
+     "summary": "Edge statistics for an option edge are equated to those of the underlying primitive edges.",
+     "devices": []
+    },
+    {
+     "page_start": 13,
+     "page_end": 15,
+     "role": "method",
+     "headline": "Selection chooses between primitive and option children with adjusted PUCT scores that discount shared statistics.",
+     "summary": "Primitive selection and option selection formulas are shown with MuZero versus OptionZero tree diagrams; the option case is built over two clicks.",
+     "devices": [
+      "side_by_side",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 19,
+     "role": "method",
+     "headline": "Expansion evaluates the new node and adds primitive edges and a new option edge with their priors.",
+     "summary": "A series of expansion slides keeps the MuZero/OptionZero split layout and highlights the primitive and option expansion steps in turn.",
+     "devices": [
+      "side_by_side",
+      "recurring_motif",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 21,
+     "role": "method",
+     "headline": "Backup updates primitive edges and all option edges on paths to the leaf so statistics stay consistent.",
+     "summary": "Update equations for primitive and option edges with the tree diagrams on both sides.",
+     "devices": [
+      "side_by_side",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "overview",
+     "headline": "Planning with options in MCTS combines option-aware selection, expansion and backup repeated N times.",
+     "summary": "The full three-phase MCTS diagram is reassembled with options.",
+     "devices": []
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "method",
+     "headline": "The executed move is sampled by visit counts after removing duplicate statistics shared by option and primitive children.",
+     "summary": "Root visit counts for MuZero and OptionZero are compared with a numerical example.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "method",
+     "headline": "The networks are trained on self-play trajectories with an extra option-policy target.",
+     "summary": "Training targets listed with a model unroll over a trajectory that includes an option step.",
+     "devices": []
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "analysis",
+     "headline": "In GridWorld, OptionZero progresses from primitive actions to long options that trace the shortest path.",
+     "summary": "Four snapshots of a grid maze across training show learned options lengthening.",
+     "devices": [
+      "small_multiples",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "results",
+     "headline": "Max option length 3 performs best on 26 Atari games and both option settings beat the MuZero baseline.",
+     "summary": "Settings and result bullets next to the paper's per-game score table.",
+     "devices": [
+      "paper_table_paste",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "analysis",
+     "headline": "In freeway, the most used options are repeated up moves, with repeated no-ops at specific states.",
+     "summary": "Frame sequences compare primitive actions and an option in freeway.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "analysis",
+     "headline": "In crazy climber, learned options interleave up and down actions to climb.",
+     "summary": "Frame sequences illustrate a non-repeated option.",
+     "devices": []
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "analysis",
+     "headline": "In hero, options encode strategic action combinations such as breaking a wall without getting hurt.",
+     "summary": "Frame sequences illustrate a strategic combo option.",
+     "devices": []
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "analysis",
+     "headline": "Options are used 30-40% of the time and let the search tree go much deeper under the same budget.",
+     "summary": "Two tables on option utilization in the environment and in search, with boxed columns and annotations.",
+     "devices": [
+      "table_highlight",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 31,
+     "role": "recap",
+     "headline": "OptionZero discovers and uses options in planning and outperforms MuZero; two-player games are next.",
+     "summary": "Summary bullets plus future work.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 32,
+     "role": "closing",
+     "headline": "Code and data are available on the project page.",
+     "summary": "Thank-you slide with link and QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31927",
+   "contribution": "theory",
+   "archetype": "theory_first",
+   "hook": "Plato's cave: prisoners see only shadows and must infer the hidden objects and fire that cast them.",
+   "takeaway": "Temporal latent causal processes with instantaneous dependence remain identifiable under mild sparsity assumptions.",
+   "topics": [
+    "causal representation learning",
+    "identifiability",
+    "time series",
+    "latent variable models"
+   ],
+   "n_slides": 14,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk addresses identifying temporal causal representations with instantaneous dependence.",
+     "summary": "Title slide; speaker introduces the work on learning the temporal causal process behind observations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "hook",
+     "headline": "Like prisoners in Plato's cave, we observe only shadows and must infer the hidden causal process behind them.",
+     "summary": "Cave illustration with a quote from The Republic, used as an analogy for latent causal processes.",
+     "devices": [
+      "metaphor_figure",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "The goal is to recover the latent causal process z that generates observations x, i.e. identifiability.",
+     "summary": "Video-clip keyframe; speaker defines the causal graph between latent variables and observations.",
+     "devices": []
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "context",
+     "headline": "A model is identifiable if matching distributions imply matching parameters, at block, component or process level.",
+     "summary": "Boxed definition of identifiability, then three panels illustrate block-wise, component-wise and process-level identification.",
+     "devices": [
+      "boxed_formula",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "context",
+     "headline": "Prior work models a latent causal process with time-delayed transitions and a mixing function.",
+     "summary": "Section title, then the generative equations and graph of the latent causal process.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "gap",
+     "headline": "Prior identifiability results assume no instantaneous dependence between latents, which real data such as human motion violates.",
+     "summary": "Speaker states the restrictive assumption; a human-motion example shows joints affecting each other within one time step.",
+     "devices": [
+      "annotated_image",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "theory",
+     "headline": "Even with instantaneous effects, block-wise identification holds without further assumptions.",
+     "summary": "Theorem slide with truth vs estimation graphs and a crossed-out dependency.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "theory",
+     "headline": "With sparsity on the graph, each latent variable is identified component-wise.",
+     "summary": "Theorem slide reusing the truth vs estimation graph motif.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "theory",
+     "headline": "If variables have distinct temporal ancestors, the whole causal process including instantaneous edges is identifiable.",
+     "summary": "Theorem slide reusing the motif with edges recovered.",
+     "devices": []
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "gap",
+     "headline": "Unlike previous frameworks, this one drops the no-instantaneous-dependence assumption in favor of mild sparsity.",
+     "summary": "Video-clip keyframe; speaker positions the framework against prior methods.",
+     "devices": []
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "results",
+     "headline": "On synthetic data the method recovers the true latent causal graph and achieves the best MCC.",
+     "summary": "Causal graph heatmaps against baselines and an MCC table from the paper.",
+     "devices": [
+      "paper_figure_paste",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "results",
+     "headline": "Adding sparsity on a human-motion task lowers prediction error compared with no sparsity.",
+     "summary": "Video-clip keyframe; speaker reports human motion prediction with and without sparsity.",
+     "devices": []
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "recap",
+     "headline": "Recovering latent causal processes is possible given suitable, technically operational properties such as sparsity.",
+     "summary": "Take-home message bullets.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR bumper frame; Q&A begins.",
+     "devices": []
+    },
+    {
+     "page_start": 18,
+     "page_end": 21,
+     "role": "backup",
+     "headline": "Sparsity helps by preserving graph structure on top of block-wise locality.",
+     "summary": "Theorem and experiment slides revisited to answer a question about why sparsity improves performance.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31928",
+   "contribution": "theory",
+   "contribution_secondary": "method",
+   "archetype": "question_driven",
+   "archetype_secondary": "theory_first",
+   "hook": "Introduces semi-supervised learning with labeled and unlabeled images.",
+   "takeaway": "FixMatch's strong augmentation lets unlabeled data teach the network the semantic features supervised learning misses, and semantic-aware CutOut makes this more efficient.",
+   "topics": [
+    "semi-supervised learning",
+    "feature learning theory",
+    "data augmentation",
+    "deep learning theory"
+   ],
+   "n_slides": 14,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Why FixMatch generalizes better than supervised learning.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Semi-supervised learning uses a few labeled images alongside unlabeled ones.",
+     "summary": "Images of a dog and cats with and without labels.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "context",
+     "headline": "FixMatch combines confidence-thresholded pseudo-labels with consistency between weak and strong augmentations.",
+     "summary": "Two diagrams explain hard-threshold pseudo-labeling and consistency regularization.",
+     "devices": []
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "question",
+     "headline": "Why does FixMatch generalize better than supervised learning, from a feature learning perspective?",
+     "summary": "The research question set alone in colored text.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "context",
+     "headline": "Each class has two semantic features and multi-view data contain both, while supervised learning learns only one.",
+     "summary": "Problem setup with Grad-CAM maps on airplanes, then the multi-view data assumption and the prior result that SL reaches about 50% on single-view images.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "FixMatch's hard threshold splits training into a labeled-data phase and a phase dominated by confident pseudo-labels.",
+     "summary": "Two phases described in bullets, closing with the question whether Phase II helps feature learning.",
+     "devices": [
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "Strong augmentation removes partial features, so Phase II samples force the network to learn the missed feature.",
+     "summary": "Images with CutOut patches and a short derivation of how many samples contain only missed features.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "Semantic-aware CutOut removes semantic regions for better data efficiency.",
+     "summary": "Grad-CAM maps before and after SA-CutOut.",
+     "devices": []
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "analysis",
+     "headline": "Grad-CAM shows FixMatch and SA-FixMatch attend to more semantic features than supervised learning.",
+     "summary": "Groups of Grad-CAM maps for SL, FixMatch and SA-FixMatch on CIFAR-100.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "results",
+     "headline": "SA-FixMatch improves over FixMatch and both far exceed supervised learning on STL-10, CIFAR-100 and ImageNet.",
+     "summary": "Two accuracy tables from the paper.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "results",
+     "headline": "SA-CutOut also improves other FixMatch-like methods on STL-10.",
+     "summary": "Table comparing CutOut and SA-CutOut for FlexMatch, FreeMatch, Dash and SoftMatch.",
+     "devices": [
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "closing",
+     "headline": "Thank you with contact details.",
+     "summary": "Thank-you slide with QR code and email.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31930",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "States the goal of distilling CLIP into small customized models without access to its training data.",
+   "takeaway": "Data-free distillation from CLIP works when model inversion is driven by image-text matching instead of BatchNorm statistics, enabling open-vocabulary customization.",
+   "topics": [
+    "knowledge distillation",
+    "data-free learning",
+    "vision-language models",
+    "clip",
+    "model inversion"
+   ],
+   "n_slides": 12,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Open-vocabulary customization from CLIP via data-free knowledge distillation.",
+     "summary": "Title slide with authors and institution logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Users want lightweight customized CLIP students without the original data, which data-free distillation could provide.",
+     "summary": "Overview diagram of model inversion from CLIP with goal text and a list of challenges.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Existing DFKD methods invert the teacher by optimizing inputs with classification and BatchNorm regularization losses.",
+     "summary": "Preliminary losses and a plot of existing methods using the CLIP ResNet-50 backbone.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "motivating_evidence",
+     "headline": "DFKD only works when the teacher's BatchNorm statistics match the test distribution, and CLIP's encode human faces.",
+     "summary": "Inverted images from CLIP versus ImageNet-pretrained teachers, with a callout on bias from web-crawled data.",
+     "devices": [
+      "paper_figure_paste",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "overview",
+     "headline": "The framework combines inversion via image-text matching with distillation into a student.",
+     "summary": "Overall framework figure from the paper.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "method",
+     "headline": "Image-text matching with a style dictionary diversifies synthetic images while keeping class consistency.",
+     "summary": "Objective, style-dictionary prompts and class-consistency loss next to the highlighted part of the framework.",
+     "devices": [
+      "paper_figure_paste",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "Meta knowledge distillation aligns gradients to learn invariant representations.",
+     "summary": "Objective and gradient-alignment equations with the distillation part of the framework.",
+     "devices": [
+      "paper_figure_paste",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "Image-based customization synthesizes data from few example images.",
+     "summary": "Objective with the image-based branch of the framework.",
+     "devices": [
+      "paper_figure_paste",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "results",
+     "headline": "The method improves text-based customization accuracy across ImageNet splits with a much smaller student.",
+     "summary": "Accuracy and parameter tables from the paper.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "qualitative",
+     "headline": "Synthesized images are diverse and semantically accurate for text- and image-based customization.",
+     "summary": "Two grids of synthetic images from the paper.",
+     "devices": [
+      "paper_figure_paste",
+      "qualitative_grid"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "limitations",
+     "headline": "Misalignment between text prompts and synthesized images can hurt distillation.",
+     "summary": "Paper figure of failure examples with a small table of mitigation strategies.",
+     "devices": [
+      "paper_figure_paste",
+      "failure_gallery"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "closing",
+     "headline": "Thank you for listening.",
+     "summary": "Closing slide.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31931",
+   "contribution": "theory",
+   "archetype": "theory_first",
+   "hook": "Recaps what neural collapse is through its three geometric properties.",
+   "takeaway": "Wide networks trained by gradient descent with weight decay provably reach NC1, and with deep linear heads NC2 and NC3 as well.",
+   "topics": [
+    "deep learning theory",
+    "neural collapse",
+    "gradient descent",
+    "weight decay"
+   ],
+   "n_slides": 13,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Wide neural networks trained with weight decay provably exhibit neural collapse.",
+     "summary": "Title slide.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Neural collapse is last-layer feature structure defined by NC1, NC2 and NC3.",
+     "summary": "Bullets for the three NC properties are added one per click beside a figure of NC formation.",
+     "devices": [
+      "progressive_build",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 9,
+     "role": "contributions",
+     "headline": "This work is the first to prove NC1 under GD end-to-end with few assumptions, and NC2/NC3 at global optima with a deep linear head.",
+     "summary": "Bullets build from prior work's reliance on the unconstrained features model and strong assumptions to the paper's results.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 12,
+     "role": "context",
+     "headline": "The setting is an MLP with nonlinear layers followed by at least two linear layers trained on a regularized MSE loss.",
+     "summary": "Notation for architecture, layer outputs and loss added one item per click.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "theory",
+     "headline": "Approximate interpolation, balancedness and bounded representations suffice for NC1, plus good conditioning for NC2 and NC3.",
+     "summary": "Meta theorem with interpolation and balancedness in distinct colours.",
+     "devices": [
+      "keyword_color",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 17,
+     "role": "theory",
+     "headline": "Under width, activation and initialization assumptions with small learning rate and regularization, the trained network exhibits NC1.",
+     "summary": "Assumptions are listed one by one before the theorem statement appears.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "method",
+     "headline": "Training splits into a short interpolation phase and a longer balancedness phase.",
+     "summary": "Schematic of the parameter trajectory: a red phase 1 inside a ball around initialization and a blue phase 2 toward the final parameters.",
+     "devices": [
+      "toy_example",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 22,
+     "role": "method",
+     "headline": "In phase one, a shifted PL inequality gives exponential loss convergence to approximate interpolation.",
+     "summary": "Proof sketch bullets build from the goal to the PL argument.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 25,
+     "role": "method",
+     "headline": "In phase two, regularization makes the linear layers exponentially balanced.",
+     "summary": "Proof sketch bullets for phase two, ending with balancedness and boundedness.",
+     "devices": [
+      "progressive_build",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "theory",
+     "headline": "Interpolation at a global minimizer or stability under large learning rates, with enough layers, yields NC1-NC3.",
+     "summary": "Theorem stating conditions for NC2 and NC3.",
+     "devices": []
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "results",
+     "headline": "NC1 and NC2 metrics decrease with depth and over training in a 9-layer MLP.",
+     "summary": "Training curves of NC metrics per layer.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "results",
+     "headline": "NC2 improves markedly as the linear head gets deeper, as the theory predicts.",
+     "summary": "Plots of NC1 and NC2 against the number of linear layers.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "non_content",
+     "headline": "References.",
+     "summary": "Bibliography page shown while the speaker thanks the audience.",
+     "devices": []
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR bumper frame during Q&A.",
+     "devices": []
+    },
+    {
+     "page_start": 31,
+     "page_end": 32,
+     "role": "backup",
+     "headline": "The two linear layers and wide first layer are needed for the balancedness and convergence arguments.",
+     "summary": "Notation and assumption slides revisited during Q&A.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31932",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Shows time series as a crucial data modality across energy, traffic, economics, weather and disease.",
+   "takeaway": "TimeMixer++ turns time series into multi-resolution time images and mixes scales and periods to reach state of the art across forecasting, imputation, classification and anomaly detection.",
+   "topics": [
+    "time series",
+    "forecasting",
+    "time series foundation models",
+    "multi-scale modeling"
+   ],
+   "n_slides": 18,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "TimeMixer++ is a general time series pattern machine.",
+     "summary": "Title slide over a city photo.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Time series are a crucial data modality for prediction and warning.",
+     "summary": "Example domain images above a time series curve.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "context",
+     "headline": "General-purpose time series analysis calls for a time series pattern machine across tasks.",
+     "summary": "Task examples with a radar chart over tasks, then a diagram introducing the TSPM concept.",
+     "devices": []
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "question",
+     "headline": "What capabilities must a model possess to function as a time series pattern machine?",
+     "summary": "Question title over plots of multi-scale and multi-periodic structure in the Weather dataset.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "overview",
+     "headline": "TimeMixer++ turns series into time images and captures multi-scale and multi-periodicity dynamics in latent space.",
+     "summary": "Full architecture figure with keyword-coloured summary bullets.",
+     "devices": [
+      "keyword_color",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "Multi-scale series are built by down-sampling, channel-mixed at the coarsest scale and embedded per scale.",
+     "summary": "Equations and diagram with the architecture thumbnail at right boxing the input projection.",
+     "devices": [
+      "moving_highlight",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "Multi-resolution time imaging converts each scale into 2D time images using top-k frequencies.",
+     "summary": "Imaging equations and diagram, highlight moves on the architecture thumbnail.",
+     "devices": [
+      "moving_highlight",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "Column and row attention decompose time images into seasonality within periods and trend across periods.",
+     "summary": "Decomposition diagram with the corresponding module boxed.",
+     "devices": [
+      "moving_highlight",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "Seasonal patterns mix bottom-up and trend patterns mix top-down across scales.",
+     "summary": "Multi-scale mixing equations and diagram.",
+     "devices": [
+      "moving_highlight",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "method",
+     "headline": "At each scale the K periods are mixed adaptively by amplitude weights.",
+     "summary": "Multi-resolution mixing equation and diagram.",
+     "devices": [
+      "moving_highlight"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 13,
+     "role": "results",
+     "headline": "TimeMixer++ achieves the best long- and short-term forecasting results.",
+     "summary": "Long-term, PEMS and M4 forecasting tables with the TimeMixer++ column boxed.",
+     "devices": [
+      "table_highlight",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "qualitative",
+     "headline": "Forecast curves of TimeMixer++ track the ground truth more closely than baselines.",
+     "summary": "Grid of forecast plots on Weather and M4 with ours boxed.",
+     "devices": [
+      "small_multiples",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "results",
+     "headline": "TimeMixer++ also leads in imputation, classification and anomaly detection.",
+     "summary": "Imputation table and classification/anomaly bar charts with ours boxed.",
+     "devices": [
+      "table_highlight",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "analysis",
+     "headline": "Removing components hurts, and TimeMixer++ learns task-appropriate representations as measured by CKA.",
+     "summary": "Ablation table above CKA-similarity scatter plots for four tasks.",
+     "devices": [
+      "paper_figure_paste",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 18,
+     "role": "closing",
+     "headline": "Poster sessions for TimeMixer++ and Time-MoE, then thanks.",
+     "summary": "Poster pointers with thumbnails, then the title image with Thank You.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31934",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Pretraining scaling is about to run out of internet data, 'the fossil fuel of AI'.",
+   "takeaway": "Synthesizing diverse text with an entity graph lets continued pretraining learn niche documents and keep scaling knowledge with synthetic tokens.",
+   "topics": [
+    "language models",
+    "continued pretraining",
+    "synthetic data",
+    "data efficiency",
+    "knowledge acquisition"
+   ],
+   "n_slides": 15,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Synthetic continued pretraining.",
+     "summary": "Title slide with author photos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "hook",
+     "headline": "Pretraining scaling will hit a data-constrained regime as early as 2028.",
+     "summary": "Scaling-law plot, then data-exhaustion forecast, then a quote that pretraining as we know it will end.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Pretraining learns rare facts poorly, including personal and internal low-resource knowledge.",
+     "summary": "Accuracy versus fact popularity from prior work beside icons of low-resource data.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Data inefficiency leaves a performance gap between popular and niche domains as tokens scale.",
+     "summary": "Cartoon plot of knowledge versus tokens for popular and niche domains, ending with whether continued pretraining can bridge the gap.",
+     "devices": [
+      "toy_example",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 11,
+     "role": "setup",
+     "headline": "Synthetic continued pretraining is tested on QuALITY books with closed-book QA, where Llama 3 8B base reaches 39%.",
+     "summary": "The goal and two-step paradigm slide is built up with experiment-setup requirements, then the QuALITY dataset and baseline accuracies, then returns filled in.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 13,
+     "role": "gap",
+     "headline": "Continued pretraining on the raw books does not help and even hurts.",
+     "summary": "The recurring slide asks how to generate synthetic data; a plot shows raw CPT below the base model.",
+     "devices": [
+      "assertion_title",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 16,
+     "role": "gap",
+     "headline": "Rephrasing gives a positive but small slope because repeated rephrases lack diversity.",
+     "summary": "The recurring slide adds the rephrase baseline, its scaling plot, then 'limited diversity'.",
+     "devices": [
+      "assertion_title",
+      "recurring_motif",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 18,
+     "role": "method",
+     "headline": "EntiGraph extracts entities and prompts an LM to describe relations among sampled entities, yielding diverse synthetic text.",
+     "summary": "The recurring slide names EntiGraph, then a two-stage diagram of entity extraction and relation analysis on an example document.",
+     "devices": [
+      "assertion_title",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "results",
+     "headline": "EntiGraph CPT improves closed-book accuracy log-linearly with synthetic tokens, far above rephrasing.",
+     "summary": "Scaling plot of QA accuracy versus synthetic tokens with GPT reference lines.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "setup",
+     "headline": "Closed-book tests parametric knowledge while open-book tests reading comprehension.",
+     "summary": "Two mirrored prompt boxes for closed- and open-book evaluation.",
+     "devices": [
+      "side_by_side",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 23,
+     "role": "results",
+     "headline": "Closed-book EntiGraph recovers about 80% of the open-book gain and combines with open-book access for the best model.",
+     "summary": "A small accuracy table gains a column per click with coloured takeaways.",
+     "devices": [
+      "progressive_build",
+      "minimal_table",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "recap",
+     "headline": "Pretraining scaling is not over: it can continue with synthetic data.",
+     "summary": "Conclusion bullets with the niche-knowledge cartoon now extended by a synthetic CPT segment.",
+     "devices": [
+      "bookend"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "extension",
+     "headline": "An EntiGraph model trained on 1,000 ICLR 2025 papers can answer questions about them.",
+     "summary": "Chat example and QR code for a public demo.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR bumper during Q&A.",
+     "devices": []
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "backup",
+     "headline": "EntiGraph diagram revisited for a question on diversity.",
+     "summary": "Method slide shown again during Q&A.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-32122",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "States the task of audio plus one image to talking-head video and plays generated talking, singing and non-human portrait videos.",
+   "takeaway": "Replacing motion constraints with long-term motion dependency lets an audio-only diffusion model produce natural, dynamic portrait videos.",
+   "topics": [
+    "talking head generation",
+    "video diffusion",
+    "audio-driven animation",
+    "portrait animation"
+   ],
+   "n_slides": 22,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Loopy tames audio-driven portrait avatars with long-term motion dependency.",
+     "summary": "Title slide with QR code to the project page.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "contributions",
+     "headline": "Loopy is an end-to-end audio-only conditioned video diffusion model for talking heads.",
+     "summary": "Task diagram: image and audio feed appearance and motion modules into a generator, then the output video is added.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 8,
+     "role": "demo",
+     "headline": "Loopy generates natural talking, singing and rap videos, including for non-human portraits.",
+     "summary": "Reference images for different styles alternate with video clips of generated results.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 10,
+     "role": "gap",
+     "headline": "Existing diffusion methods produce less dynamic motion than Loopy on the same input.",
+     "summary": "Side-by-side frames of Echomimic, Hallo, VExpress and Loopy followed by a comparison video.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 15,
+     "role": "contributions",
+     "headline": "Loopy's two modules use long-term motion dependency instead of motion constraints to stabilize movement.",
+     "summary": "Bullets build the shortcomings and their causes (motion constraints, weak audio correlation) with a framework figure, state the audio-only goal, then dim all and reveal the contributions.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 19,
+     "role": "context",
+     "headline": "A typical framework has an appearance module, an audio-driven motion module and a denoising generator.",
+     "summary": "Framework figure with a red box moving over reference net, audio encoder and denoising U-Net, mirrored by a small block diagram.",
+     "devices": [
+      "moving_highlight"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 23,
+     "role": "method",
+     "headline": "Inter/intra-clip temporal layers model the current clip and historical clips separately for better motion dependency.",
+     "summary": "The framework is enlarged at the temporal layers; the two layers are highlighted in turn while the contribution line stays at the bottom.",
+     "devices": [
+      "zoom_inset",
+      "moving_highlight",
+      "checklist_callback"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 26,
+     "role": "method",
+     "headline": "The temporal segment module samples recent clips densely and distant clips sparsely, extending motion context from 0.2 to 5 seconds.",
+     "summary": "Zoomed temporal segment module diagram with highlights moving over the sampling branches.",
+     "devices": [
+      "zoom_inset",
+      "moving_highlight",
+      "checklist_callback"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 29,
+     "role": "method",
+     "headline": "The audio-to-latents module projects audio with head-motion and expression coefficients into a shared motion latent.",
+     "summary": "Zoomed module diagram with highlights, then everything dims to the statement that Loopy learns motion from history rather than instructions.",
+     "devices": [
+      "zoom_inset",
+      "spotlight_dim",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 31,
+     "role": "qualitative",
+     "headline": "On public datasets and varied scenarios Loopy is more lifelike and stable than existing methods.",
+     "summary": "The contribution list returns with 'good results' added, followed by a comparison video.",
+     "devices": [
+      "checklist_callback"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 40,
+     "role": "ablation",
+     "headline": "Removing audio-to-latents makes results rigid and removing inter/intra-clip layers causes shaking, unlike the full model.",
+     "summary": "Still frames of ablated and full models are added one by one, alternating with video clips.",
+     "devices": [
+      "progressive_build",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 41,
+     "page_end": 43,
+     "role": "results",
+     "headline": "Loopy outperforms GAN- and diffusion-based methods on objective metrics and wins most user-study comparisons.",
+     "summary": "Dataset description with comparison tables whose Loopy rows are boxed, then user-study bar charts.",
+     "devices": [
+      "paper_table_paste",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 44,
+     "page_end": 45,
+     "role": "results",
+     "headline": "Removing modules lowers metrics, and long motion context helps only with inter/intra-clip temporal layers.",
+     "summary": "Combined comparison and ablation table with boxed rows.",
+     "devices": [
+      "paper_table_paste",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 46,
+     "page_end": 47,
+     "role": "demo",
+     "headline": "Loopy generates subtle facial expressions and movements across diverse portraits.",
+     "summary": "Portrait thumbnails with a QR code, then a long video of results.",
+     "devices": [
+      "qr_link",
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 48,
+     "page_end": 49,
+     "role": "limitations",
+     "headline": "Loopy struggles with hands and severe occlusions in the input image.",
+     "summary": "Two failure examples and a video.",
+     "devices": [
+      "failure_gallery",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 50,
+     "page_end": 52,
+     "role": "limitations",
+     "headline": "Loopy performs poorly on out-of-distribution inputs such as animals or multiple people; more training data is future work.",
+     "summary": "Failure examples with a video and a note on scaling data.",
+     "devices": [
+      "failure_gallery",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 53,
+     "page_end": 53,
+     "role": "closing",
+     "headline": "Thank you; more results on the project page.",
+     "summary": "Thank-you slide with QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 54,
+     "page_end": 54,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR bumper frame with Q&A speech.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

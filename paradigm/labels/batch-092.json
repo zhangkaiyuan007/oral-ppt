@@ -1,0 +1,788 @@
+{
+ "decks": [
+  {
+   "talk_id": "iclr2023-oral-12707",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Opens with a grid of images showing that graph-structured data is ubiquitous (social, knowledge, traffic, biology networks).",
+   "takeaway": "AutoGT is the first neural architecture search framework for graph Transformers, combining a unified search space with encoding-aware supernet training.",
+   "topics": [
+    "graph transformer",
+    "neural architecture search",
+    "graph representation learning",
+    "supernet training"
+   ],
+   "n_slides": 15,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "AutoGT automates the design of graph Transformer architectures.",
+     "summary": "Title slide with paper title, authors, Tsinghua and ICLR logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Graph-structured data appears across many domains.",
+     "summary": "Six images of social, knowledge, traffic, IoT, information and biology networks illustrate where graphs occur.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Graph Transformers are state of the art but rely on manual design that costs labour and introduces bias.",
+     "summary": "Bullets build up: graph Transformers inject graph encodings, win OGB leaderboards, but their design depends on human expertise and may be sub-optimal.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "Applying NAS to graph Transformers faces two challenges: a unified search space and the coupling between architecture and graph encoding.",
+     "summary": "NAS is introduced with a small pipeline diagram as the way to automate design, then two challenges are added in coloured text.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 10,
+     "role": "contributions",
+     "headline": "Each challenge is answered by one contribution: a graph Transformer search space and encoding-aware supernet training.",
+     "summary": "The two coloured challenges are repeated and the two framework figures appear below them under matching coloured labels.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 13,
+     "role": "context",
+     "headline": "Graph Transformers inject structure through node attribute augmentation and attention map augmentation.",
+     "summary": "Transformer inputs across language, vision and graphs are compared, then the two families of graph encoding are described with a Graphormer figure.",
+     "devices": [
+      "keyword_color",
+      "paper_figure_paste",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "method",
+     "headline": "The unified search space covers Transformer dimensions and whether to adopt each graph-specific encoding.",
+     "summary": "A large framework figure shows the Transformer architecture space and the graph-specific encoding space per layer.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 20,
+     "role": "method",
+     "headline": "Encoding-aware supernet training splits the supernet by attention-map encoding to give consistent performance estimates.",
+     "summary": "The supernet training figure stays fixed while numbered steps (train supernet, split, train subnets, evaluate, find best) are revealed with a red box moving over the matching part.",
+     "devices": [
+      "step_synced_diagram",
+      "moving_highlight",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "setup",
+     "headline": "The method is evaluated on nine graph classification datasets.",
+     "summary": "Two dataset statistics tables taken from the paper.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 23,
+     "role": "results",
+     "headline": "AutoGT is best on all datasets and the encoding-aware training improves over one-shot and positional-aware variants.",
+     "summary": "Main result tables with the AutoGT row boxed in red, then an OGB table and a small ablation table on training strategy are added.",
+     "devices": [
+      "table_highlight",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "recap",
+     "headline": "AutoGT is the first NAS framework for graph Transformers and works across datasets.",
+     "summary": "Three-bullet conclusion slide.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 26,
+     "role": "closing",
+     "headline": "The poster is at MH1-2-3-4 #122.",
+     "summary": "Poster time and location with a poster thumbnail, then a thanks slide with contact and poster number.",
+     "devices": []
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "non_content",
+     "headline": "ICLR bumper.",
+     "summary": "Venue logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12708",
+   "contribution": "empirical_study",
+   "contribution_secondary": "method",
+   "archetype": "question_driven",
+   "hook": "Shows scaling-law plots for LLMs and Parti images improving with model size, then contrasts how small RL models are.",
+   "takeaway": "With CQL, large ResNets and capacity-enabling tricks (DR3, C51), offline Q-learning scales with model size and its representations generalize to new Atari games and modes.",
+   "topics": [
+    "offline reinforcement learning",
+    "scaling",
+    "multi-task learning",
+    "q-learning",
+    "atari"
+   ],
+   "n_slides": 24,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Offline Q-learning on diverse multi-task data both scales and generalizes.",
+     "summary": "Title with authors, Berkeley and Google logos and a QR code; 'Scales' and 'Generalizes' in colour.",
+     "devices": [
+      "qr_link",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 5,
+     "role": "context",
+     "headline": "In supervised deep learning, performance improves smoothly as compute, data and model capacity grow.",
+     "summary": "Kaplan et al. scaling-law plots for LLMs and Parti image samples at four sizes, each followed by a yellow verdict box.",
+     "devices": [
+      "takeaway_line",
+      "progressive_build",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "RL uses comparable compute to GPT-3 but models orders of magnitude smaller.",
+     "summary": "A compute-trend chart with AlphaStar/AlphaZero highlighted, then parameter counts annotated on the chart with a verdict box.",
+     "devices": [
+      "chart_annotation",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "question",
+     "headline": "What does it take to make offline RL scale and generalize?",
+     "summary": "The talk's question set large in red under 'Scaling: what if I simply give my agent a bigger brain?'.",
+     "devices": [
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "context",
+     "headline": "Offline RL trains on a fixed dataset of past interactions and deploys the learned policy.",
+     "summary": "Cartoon schematic of offline RL with data, training and deployment.",
+     "devices": [
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 16,
+     "role": "context",
+     "headline": "The testbed is training one policy on 40 Atari games, evaluated on those games and fine-tuned to new games and modes, with 2B suboptimal transitions.",
+     "summary": "A diagram builds the multi-game protocol, then a band asks 'Why Atari? Why is this problem challenging?' and answers with bullets one by one.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 19,
+     "role": "method",
+     "headline": "The first ingredient is CQL, whose regularizer prevents Q-value overestimation and acts like an imitation loss.",
+     "summary": "A transition page announces three ingredients; the CQL objective is shown and its terms underlined and explained.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 22,
+     "role": "method",
+     "headline": "The second ingredient is a large ResNet-101 backbone with learned spatial embeddings and multi-headed Q-functions.",
+     "summary": "The network diagram is annotated part by part: standard vision backbone, learned spatial embeddings, multi-head outputs.",
+     "devices": [
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 24,
+     "role": "method",
+     "headline": "The third ingredient, DR3 feature normalization and a C51 classification loss, lets the network use its capacity.",
+     "summary": "Title page for ingredient 3 followed by a video clip during which the speaker explains DR3 and C51.",
+     "devices": []
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "overview",
+     "headline": "Scaled Q-learning combines CQL, a large network and capacity-enabling normalization and distributional loss.",
+     "summary": "All three ingredients reassembled on one annotated diagram.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 27,
+     "role": "results",
+     "headline": "Scaled Q-learning beats the behavior policy and imitation methods on suboptimal data.",
+     "summary": "Bar chart and performance profile are revealed method group by method group.",
+     "devices": [
+      "progressive_build",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "results",
+     "headline": "With ResNets and C51, performance keeps improving as parameters grow, unlike IMPALA networks or MSE loss.",
+     "summary": "Scaling curves of IQM and median score versus parameters for several variants and DT.",
+     "devices": []
+    },
+    {
+     "page_start": 29,
+     "page_end": 31,
+     "role": "results",
+     "headline": "Pretrained Scaled QL representations improve offline fine-tuning on new games by 82% over alternatives such as MAE.",
+     "summary": "Per-game bar charts for offline fine-tuning with a setting callout, then '82% improvement' and MAE circled.",
+     "devices": [
+      "chart_annotation",
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 34,
+     "role": "results",
+     "headline": "Online fine-tuning to new game modes benefits strongly from the pretrained representation.",
+     "summary": "Title page, then frames of game modes, then bar charts versus scratch, MAE and single-game DQN.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 35,
+     "role": "ablation",
+     "headline": "DR3 feature normalization improves performance consistently as the ResNet grows.",
+     "summary": "Table with and without feature normalization across ResNet sizes, last column boxed, with a verdict line.",
+     "devices": [
+      "assertion_title",
+      "table_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 36,
+     "role": "recap",
+     "headline": "Offline Q-learning can be scaled to large data and models, and its representations generalize.",
+     "summary": "Summary bullets with code link, QR codes, a theory-to-empirical arrow, poster number and thanks.",
+     "devices": [
+      "qr_link",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 37,
+     "role": "non_content",
+     "headline": "ICLR bumper.",
+     "summary": "Venue logo frame during Q&A.",
+     "devices": []
+    },
+    {
+     "page_start": 38,
+     "page_end": 38,
+     "role": "backup",
+     "headline": "The multi-headed network diagram is revisited to answer a Q&A question.",
+     "summary": "The ingredient-2 slide is shown again while the speaker explains one head per game.",
+     "devices": []
+    },
+    {
+     "page_start": 39,
+     "page_end": 39,
+     "role": "non_content",
+     "headline": "ICLR bumper.",
+     "summary": "Venue logo frame during the last Q&A answer.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12709",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Starts from deep learning needing a large bag of data and a new patient with only a few measurements.",
+   "takeaway": "MARS meta-learns the data-generating stochastic process in function space by estimating the prior score directly, avoiding inflexible weight-space priors.",
+   "topics": [
+    "meta-learning",
+    "bayesian deep learning",
+    "score matching",
+    "stochastic processes",
+    "uncertainty estimation"
+   ],
+   "n_slides": 12,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "MARS: meta-learning as score matching in the function space.",
+     "summary": "Title with author photos, ETH logo and a QR code to the paper.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 9,
+     "role": "context",
+     "headline": "When a new patient has little data, Bayesian meta-learning extracts inductive bias from related patients to improve generalization and uncertainty.",
+     "summary": "A bag of data, then a medical example builds up: new patient with few measurements, the issue in red, related patients' curves, and an arrow listing the benefits.",
+     "devices": [
+      "progressive_build",
+      "running_example",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 14,
+     "role": "context",
+     "headline": "Meta-learning approaches learn the prior over neural-network weights from related datasets.",
+     "summary": "Standard versus meta-learning approaches are listed, prior-work boxes appear, and an arrow leads from related datasets to a prior over NN weights.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 20,
+     "role": "context",
+     "headline": "In meta-training a meta-learner turns related datasets into an NN prior, which the base learner combines with the target data at meta-test time.",
+     "summary": "A block diagram of the data-generating process, meta-learner, prior, base learner and posterior is built step by step.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 27,
+     "role": "gap",
+     "headline": "A prior over tens of thousands of weights forces simple factorized distributions that cannot encode complex inductive bias.",
+     "summary": "The meta-training diagram is paired with a challenges list and red questions about 50,000-dimensional PDFs, then a green 'Solution: MARS' box appears.",
+     "devices": [
+      "progressive_build",
+      "problem_solution_pair",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 33,
+     "role": "overview",
+     "headline": "MARS has three parts: function-space inference, learning the data-generating process, and direct prior score estimation.",
+     "summary": "Three circular icons are added one by one with captions.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 40,
+     "role": "method",
+     "headline": "MARS models finite marginals of the stochastic process with an architecture that captures its properties instead of parametrizing the density.",
+     "summary": "With a navigation strip of the three parts at the top left, function samples from related datasets, a two-dimensional marginal and the score architecture are added step by step.",
+     "devices": [
+      "progressive_build",
+      "agenda_progress",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 41,
+     "page_end": 47,
+     "role": "method",
+     "headline": "The functional BNN update only needs the prior score, which a permutation-equivariant network estimates directly.",
+     "summary": "The functional BNN update equation is annotated term by term (fit, prior regularization, repulsive force), then the score-network architecture is added.",
+     "devices": [
+      "equation_annotation",
+      "progressive_build",
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 48,
+     "page_end": 53,
+     "role": "recap",
+     "headline": "Unlike parameter-space methods with simple weight priors, MARS works in function space and learns the prior score.",
+     "summary": "A summary builds a 'previous works' row with red drawbacks, then an 'our approach' row with the three MARS icons.",
+     "devices": [
+      "progressive_build",
+      "side_by_side",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 54,
+     "page_end": 56,
+     "role": "results",
+     "headline": "MARS picks up useful inductive bias with tight uncertainty and is competitive in RMSE and calibration with other meta-learners.",
+     "summary": "Regression plots of vanilla BNN and GP-prior BNN in a red 'no meta-learning' box, then MARS in a green box, then a benchmark table.",
+     "devices": [
+      "progressive_build",
+      "side_by_side",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 57,
+     "page_end": 57,
+     "role": "closing",
+     "headline": "Thank you; the paper is on arXiv.",
+     "summary": "Thank-you slide with a paper thumbnail, link and QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12710",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "States the goal of generating diverse, skilled and reasonable policies for ad-hoc team play.",
+   "takeaway": "ADVERSITY trains on fictitious transitions with off-belief learning to produce diverse Hanabi policies without the sabotage that self-play worst response learns.",
+   "topics": [
+    "multi-agent reinforcement learning",
+    "ad-hoc teamwork",
+    "hanabi",
+    "policy diversity",
+    "cooperative games"
+   ],
+   "n_slides": 14,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Adversarial diversity in Hanabi.",
+     "summary": "Title slide with authors and lab logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "question",
+     "headline": "The goal is to generate diverse, skilled and reasonable policies for ad-hoc team play.",
+     "summary": "A single goal sentence on an otherwise blank slide.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Ad-hoc team play means collaborating with previously unknown teammates at test time.",
+     "summary": "Stone et al. definition with a train-test schematic of robot partners.",
+     "devices": [
+      "section_tag",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "question",
+     "headline": "How can we generate agents with different conventions in Hanabi?",
+     "summary": "Hanabi board feeding a policy that outputs different hints for different robot agents, titled as a question.",
+     "devices": [
+      "question_slide",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 9,
+     "role": "context",
+     "headline": "The naive approach trains an adversary to score high in self-play but low with a fixed repulser.",
+     "summary": "Robot icons build the self-play worst response setup with red minimize and green maximize loops weighted by lambda.",
+     "devices": [
+      "progressive_build",
+      "semantic_color",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "gap",
+     "headline": "Self-play worst response learns to sabotage: it identifies its partner and loses on purpose.",
+     "summary": "A cartoon of the agent recognizing its partner is joined by a cross-play matrix showing high self-play and very low cross-play scores.",
+     "devices": [
+      "semantic_color",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 14,
+     "role": "gap",
+     "headline": "Resampling the partner every step prevents partner identification but radically changes the training distribution.",
+     "summary": "A timestep diagram of partner resampling, then a green benefit and a red drawback appear beside it.",
+     "devices": [
+      "progressive_build",
+      "semantic_color",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 17,
+     "role": "method",
+     "headline": "ADVERSITY unrolls the policy as usual and trains only on fictitious transitions with off-belief learning.",
+     "summary": "The timestep diagram is redrawn and fictitious branches are added in sync with bullets.",
+     "devices": [
+      "step_synced_diagram",
+      "recurring_motif",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "results",
+     "headline": "ADVERSITY agents keep much higher off-diagonal cross-play scores than self-play worst response agents.",
+     "summary": "Two cross-play matrices, SPWR and ADVERSITY, side by side.",
+     "devices": [
+      "side_by_side",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "analysis",
+     "headline": "ADVERSITY agents learn conventions that differ from their repulsers.",
+     "summary": "Conditional action matrices of repulsers next to grids of ADVERSITY agents.",
+     "devices": [
+      "small_multiples",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "results",
+     "headline": "ADVERSITY stays low with the repulser, high in intra-method cross-play, and almost never sabotages.",
+     "summary": "Two tables from the paper: cross-play scores and average sabotages per game.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "recap",
+     "headline": "ADVERSITY trains strong and diverse policies, avoids sabotage and is open-sourced.",
+     "summary": "Conclusion bullets with a GitHub QR code.",
+     "devices": [
+      "qr_link",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "non_content",
+     "headline": "References.",
+     "summary": "Bibliography page.",
+     "devices": []
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "non_content",
+     "headline": "ICLR bumper.",
+     "summary": "Venue logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12711",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "archetype_secondary": "example_driven",
+   "hook": "A self-driving car that learns to predict its location from time of day fails when it starts in the afternoon.",
+   "takeaway": "CIRCE measures conditional independence with kernels and needs its regression only once, so it is a cheap regularizer for learning conditionally invariant deep features.",
+   "topics": [
+    "representation learning",
+    "conditional independence",
+    "kernel methods",
+    "distribution shift",
+    "fairness"
+   ],
+   "n_slides": 10,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Efficient conditionally invariant representation learning.",
+     "summary": "Title with authors, venue, poster number and author photos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "example",
+     "headline": "A car that predicts location from time of day makes many errors under a distribution shift.",
+     "summary": "A cartoon car drives across a city from morning to evening while bullets build, ending with the shifted start time.",
+     "devices": [
+      "progressive_build",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Features should be independent of time given position, but existing conditional dependence measures need regression on every minibatch.",
+     "summary": "Causal graph of time, position and image features with the ideal solution, then a highlighted problem box.",
+     "devices": [
+      "keyword_color",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 10,
+     "role": "example",
+     "headline": "Uncorrelated variables can still be dependent, revealed by correlated nonlinear witness functions.",
+     "summary": "A synthetic example with a zero-correlation scatter, then linear and quadratic witness functions that yield correlation 0.7.",
+     "devices": [
+      "toy_example",
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 16,
+     "role": "insight",
+     "headline": "Conditional independence holds iff all functions f(X) and conditionally centered g(Z) are uncorrelated, so a rich set of nonlinear functions is needed.",
+     "summary": "The same synthetic data is reused for conditional dependence; scatters before and after centering are shown and the Daudin characterization is boxed.",
+     "devices": [
+      "running_example",
+      "toy_example",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "method",
+     "headline": "CIRCE correlates a feature kernel with a conditionally centered kernel computed by kernel ridge regression.",
+     "summary": "Definition of CIRCE with kernel matrices and a box stating that CIRCE is zero iff conditional independence holds.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 19,
+     "role": "method",
+     "headline": "CIRCE regularizes feature learning, and its conditioning kernel can be pre-computed so only the feature kernel is evaluated per step.",
+     "summary": "The regularized objective with an underbrace on the CIRCE term, the car causal graph again, then a 'Key point' box.",
+     "devices": [
+      "equation_annotation",
+      "takeaway_line",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 25,
+     "role": "results",
+     "headline": "On dSprites, CIRCE balances in-domain and out-of-distribution loss better than HSCIC and GCM.",
+     "summary": "The task and causal graph build, then in-domain and OOD curves versus regularization strength appear, then three panels comparing CIRCE, HSCIC and GCM.",
+     "devices": [
+      "progressive_build",
+      "small_multiples",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "recap",
+     "headline": "CIRCE is a conditional independence measure for feature learning that works with continuous variables in deep learning.",
+     "summary": "Discussion bullets with the causal graph, arXiv QR code and poster number.",
+     "devices": [
+      "qr_link",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "non_content",
+     "headline": "ICLR bumper.",
+     "summary": "Venue logo frame.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

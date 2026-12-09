@@ -1,0 +1,1256 @@
+{
+ "decks": [
+  {
+   "talk_id": "icml2024-oral-35552",
+   "contribution": "theory",
+   "archetype": "theory_first",
+   "hook": "Opens with the big picture of learning versus memorization: an overfitted polynomial, membership-inference and training-data extraction examples, ending on three questions about whether memorization is needed.",
+   "takeaway": "In stochastic convex optimization every sample-efficient learner must memorize a constant fraction of its data and has CMI of order n, so CMI cannot characterize learning there.",
+   "topics": [
+    "learning theory",
+    "stochastic convex optimization",
+    "memorization",
+    "information-theoretic generalization",
+    "privacy"
+   ],
+   "n_slides": 15,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "This work characterizes the information complexity of stochastic convex optimization.",
+     "summary": "Title slide with author photos and affiliations; the speaker mentions the best paper award.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 7,
+     "role": "hook",
+     "headline": "Models memorize irrelevant training information, which raises privacy concerns, so we must ask how memorization relates to learning.",
+     "summary": "A build shows an overfitted polynomial, membership inference score histograms and a GPT-2 extraction example, mentions privacy mitigations, and ends on an orange band of three questions about memorization and generalization.",
+     "devices": [
+      "progressive_build",
+      "paper_figure_paste",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 14,
+     "role": "contributions",
+     "headline": "There is an SCO problem where every optimal learner memorizes a constant fraction of its data and has CMI of order n.",
+     "summary": "A build on a 'This Work' slide states SCO as the test-bed and previews the two results, each with an orange verdict tag (memorization is sometimes necessary; CMI can fail to distinguish good and bad overfitting algorithms).",
+     "devices": [
+      "progressive_build",
+      "takeaway_line",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 17,
+     "role": "context",
+     "headline": "SCO minimizes a population loss that is convex in the predictor under an unknown data distribution.",
+     "summary": "Introduces stochastic convex optimization from the COLT 2009 paper with an annotated objective naming each term.",
+     "devices": [
+      "equation_annotation",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 22,
+     "role": "context",
+     "headline": "Accurate learners are those with small excess error relative to nature that knows the distribution.",
+     "summary": "A learning diagram is built step by step and the excess error is defined, ending with the question of the minimum information a learner must retain from its training set.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 28,
+     "role": "context",
+     "headline": "SCO shares deep learning phenomena such as algorithm-dependent learning, so memorization should first be understood in SCO.",
+     "summary": "A zoo picture positions SCO between binary classification and deep learning; bullets note ERM needs dimension-dependent samples while SGD does not, ending in a boxed takeaway.",
+     "devices": [
+      "metaphor_figure",
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 38,
+     "role": "context",
+     "headline": "A learner memorizes m samples if a sound adversary can certify recall of m training points against ghost samples.",
+     "summary": "The memorization game is built up on a diagram: training and ghost samples, an adversary knowing the output and distribution, coin-flip rounds, soundness and recall conditions.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 43,
+     "role": "theory",
+     "headline": "Every sample-efficient SCO learner memorizes a constant fraction of its dataset when the dimension is about n squared.",
+     "summary": "The first theorem is stated in a box, then explained: 1/eps^2 is the minimax sample complexity and below n^2 dimension private learning is possible, each with an orange verdict.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 44,
+     "page_end": 49,
+     "role": "context",
+     "headline": "CMI measures how much the output reveals which half of a supersample was used, and bounded CMI implies generalization.",
+     "summary": "The CMI framework of Steinke and Zakynthinou is built up with a supersample diagram, the CMI definition and its generalization bound.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 50,
+     "page_end": 52,
+     "role": "theory",
+     "headline": "For sample-efficient SCO learners the CMI is of order n.",
+     "summary": "The CMI lower bound theorem is stated informally and its consequence is spelled out in orange callouts.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 53,
+     "page_end": 53,
+     "role": "analysis",
+     "headline": "The CMI framework cannot explain generalization in SCO because generalization does not imply bounded CMI.",
+     "summary": "A decomposition of excess error with the generalization-error term highlighted shows the CMI bound is vacuous for the optimal learner.",
+     "devices": [
+      "equation_annotation",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 54,
+     "page_end": 54,
+     "role": "extension",
+     "headline": "The limitations also hold for strongly convex functions, improper learners and sample compression schemes.",
+     "summary": "A bullet list of extensions of the main results deferred to the poster.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 55,
+     "page_end": 65,
+     "role": "method",
+     "headline": "The CMI lower bound follows from a reverse Fano argument plus a new fingerprinting lemma with a truncated prior.",
+     "summary": "A proof overview built click by click: reverse Fano, an estimator for the supersample selector, the fingerprinting lemma on a hypercube with uniform prior, why it only gives 1/eps, and the truncated prior that yields the optimal bound.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 66,
+     "page_end": 68,
+     "role": "recap",
+     "headline": "Memorization is sometimes necessary for learning, and bounded CMI implies generalization but not conversely.",
+     "summary": "Conclusion bullets with an added open problem on sample-efficiency vs memorization trade-offs for neural networks, then a QR code and poster pointer.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 69,
+     "page_end": 69,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame with Q&A speech attached.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2024-oral-35553",
+   "contribution": "empirical_study",
+   "contribution_secondary": "method",
+   "archetype": "empirical_study",
+   "hook": "LLMs score near 100% on GSM8K yet remain black boxes even for simple arithmetic, so how do they compute '3 + 4'?",
+   "takeaway": "Fewer than 5% of attention heads in middle layers locate operands and operators, later MLPs compute the answer layer by layer, and fine-tuning only those heads improves math with little cost on generic tasks.",
+   "topics": [
+    "mechanistic interpretability",
+    "large language models",
+    "arithmetic reasoning",
+    "path patching",
+    "fine-tuning"
+   ],
+   "n_slides": 20,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "This work interprets and improves LLMs in arithmetic calculation.",
+     "summary": "Title slide with ICML, Alibaba Cloud and USTC logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "gap",
+     "headline": "LLMs reach high math accuracy but remain black boxes with limited reliability even for simple arithmetic.",
+     "summary": "A GSM8K leaderboard plot and a black-box diagram for 'the addition of 3 and 4' raise the question of how LLMs do arithmetic.",
+     "devices": [
+      "question_slide",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Arithmetic tasks have concise descriptions with one right answer, and LLaMA2-7B answers them with high confidence.",
+     "summary": "A table of five data formats and an example prediction for 3+4 with top-5 probabilities, ending on 'How LLMs do 3+4?'.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "overview",
+     "headline": "The study identifies task-related components, analyzes their behavior, then fine-tunes them precisely.",
+     "summary": "Pipeline overview of the mechanistic interpretability approach: identify via path patching, analyze heads and MLPs, improve with precise SFT.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "signpost",
+     "headline": "Next: identifying the task-related components.",
+     "summary": "The pipeline overview returns with all but the identification step dimmed.",
+     "devices": [
+      "agenda_progress",
+      "spotlight_dim",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 8,
+     "role": "method",
+     "headline": "Path patching swaps one component's activation with counterfactual data and measures the drop in the right-answer logit.",
+     "summary": "Three steps are shown on transformer graph diagrams: gather activations on reference and counterfactual data, hard intervention on a target head, compare outputs.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "results",
+     "headline": "Fewer than 5% of heads, located in layers 12-16, matter for calculation, and key MLPs sit after them.",
+     "summary": "A layer-by-head heatmap of logit change for LLaMA2-7B with bullets on key head and MLP locations.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "signpost",
+     "headline": "Next: analyzing the behavior of the key components.",
+     "summary": "The pipeline overview with the analysis step highlighted.",
+     "devices": [
+      "agenda_progress",
+      "spotlight_dim",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "results",
+     "headline": "Some key heads attend to the operand tokens consistently across formats.",
+     "summary": "Attention patterns of key heads for four input formats with the operand tokens marked.",
+     "devices": [
+      "small_multiples",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "results",
+     "headline": "Other key heads attend to the operator token across addition, subtraction, multiplication and division.",
+     "summary": "Attention patterns for four operations with the operator token marked.",
+     "devices": [
+      "small_multiples",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 15,
+     "role": "results",
+     "headline": "MLPs receive operand information only at and after the key-head layers, then process it in later layers.",
+     "summary": "A plot of similarity between MLP inputs and operand embeddings is read in three stages, a red box moving across the curve while the matching bullet is highlighted.",
+     "devices": [
+      "moving_highlight",
+      "spotlight_dim",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "results",
+     "headline": "The answer information is generated by the key MLPs in layers 17-31.",
+     "summary": "Similarity between MLP output-minus-input and the answer embedding, with three stages boxed.",
+     "devices": [
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 19,
+     "role": "results",
+     "headline": "LLMs use attention heads to pinpoint operands, relay them to downstream MLPs, and the MLPs work out the answer layer by layer.",
+     "summary": "The two similarity plots are shown side by side while a summary sentence is revealed clause by clause with the matching region boxed.",
+     "devices": [
+      "moving_highlight",
+      "takeaway_line",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 22,
+     "role": "analysis",
+     "headline": "The answer '7' to '3 + 4' is not produced directly but through intermediate numbers in coarse-to-fine stages.",
+     "summary": "A case study plots which numbers each MLP generates across layers; three stages are highlighted in turn (operands stored, 6 and 1 generated, 7 generated with 6 and 8).",
+     "devices": [
+      "moving_highlight",
+      "chart_annotation",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "results",
+     "headline": "The same trends and key-component locations hold across other LLMs and calculation tasks.",
+     "summary": "Grids of similarity curves for LLaMA2-13B and Mistral-7B and key-head maps for four operations.",
+     "devices": [
+      "small_multiples",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "signpost",
+     "headline": "Next: improving LLMs with precise SFT.",
+     "summary": "The pipeline overview with the 'Improve LLMs' step highlighted.",
+     "devices": [
+      "agenda_progress",
+      "spotlight_dim",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 27,
+     "role": "results",
+     "headline": "Fine-tuning only the 32 key heads improves math with 1% of parameters, 3x faster training and minor impact on generic tasks.",
+     "summary": "Precise SFT is defined against full SFT and a table on math and generic benchmarks is highlighted region by region for each advantage.",
+     "devices": [
+      "table_highlight",
+      "moving_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 29,
+     "role": "recap",
+     "headline": "Sparse key heads attend to operands and operators, MLPs deduce answers, and precise SFT improves math cheaply.",
+     "summary": "Numbered summary of the three findings with a pipeline figure, then a poster pointer, paper link and thanks.",
+     "devices": [
+      "text_slide",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "closing",
+     "headline": "Questions are invited.",
+     "summary": "A 'Q&A' slide with the Q&A speech attached.",
+     "devices": []
+    },
+    {
+     "page_start": 31,
+     "page_end": 31,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICML bumper frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2024-oral-35554",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Points out that today's LLMs are all deep generative models on discrete spaces.",
+   "takeaway": "Modeling ratios of the data distribution (concrete scores) with a score entropy loss gives discrete diffusion models that rival autoregressive models in quality and perplexity while allowing controllable generation.",
+   "topics": [
+    "discrete diffusion",
+    "generative modeling",
+    "language modeling",
+    "score matching"
+   ],
+   "n_slides": 22,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Discrete diffusion can be built by estimating ratios of the data distribution.",
+     "summary": "Title slide with author names and photos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Large language models are all deep generative models on discrete spaces.",
+     "summary": "Screenshots of ChatGPT, Gemini and Llama 3 with a one-line caption.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Discrete probabilistic models are hard because the normalizing constant is intractable.",
+     "summary": "The two probability axioms and an energy-based model with the partition function crossed out, next to a pasted paper header on the complexity of the permanent.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Autoregressive modeling is the best approach so far because it factorizes the joint into scalable conditionals.",
+     "summary": "The chain-rule factorization with the joint marked unscalable and each conditional marked scalable, over a next-word example.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Autoregressive models are hard to control and do not incorporate global information.",
+     "summary": "A checklist of two upsides with green checks and two downsides with red crosses.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "insight",
+     "headline": "Modeling the ratio p(y)/p(x) is easy because the normalizing constant cancels.",
+     "summary": "Problem vs potential solution: the ratio of two energy-based probabilities with the partition functions crossed out, named the concrete score.",
+     "devices": [
+      "problem_solution_pair",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "insight",
+     "headline": "The concrete score is the discrete analogue of the continuous score, the gradient of log density.",
+     "summary": "A vector field of the continuous score is set beside a grid of discrete states with ratio arrows.",
+     "devices": [
+      "side_by_side",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "method",
+     "headline": "The score entropy loss is minimized exactly when the network outputs the true ratios.",
+     "summary": "The goal and score entropy loss are stated, then a short derivation and a convex plot show the minimizer is the ratio.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "method",
+     "headline": "Denoising score entropy replaces the unknown ratio with a computable conditional ratio.",
+     "summary": "A derivation rewrites the hard part of the loss in terms of perturbation kernels, and the final loss is annotated as sampled, computed once and computable.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "context",
+     "headline": "Discrete diffusion evolves the distribution with a continuous-time Markov chain whose rate matrix sets jump rates.",
+     "summary": "The CTMC equation and its transition probability with the rate term boxed and labelled.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "method",
+     "headline": "The reverse Markov chain needs only the ratios, which score entropy learns.",
+     "summary": "The reverse-time equation with the ratio in the reverse rate boxed and labelled 'learned through score entropy'.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "overview",
+     "headline": "Sample data, define a forward diffusion, learn ratios with denoising score entropy, and reverse the process.",
+     "summary": "A four-step numbered list of the full pipeline.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "example",
+     "headline": "Reversing the chain turns a sequence of MASK tokens back into words.",
+     "summary": "A small example of words and their fully masked counterpart illustrating the reverse process.",
+     "devices": []
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "qualitative",
+     "headline": "The model generates long coherent text.",
+     "summary": "A full slide of a generated text sample.",
+     "devices": []
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "results",
+     "headline": "SEDD surpasses autoregressive transformers in generation quality for a given speed.",
+     "summary": "Generative perplexity vs number of network evaluations for SEDD and GPT-2, beside sample snippets, with a one-line verdict.",
+     "devices": [
+      "takeaway_line",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "method",
+     "headline": "Conditional sampling reuses the same score model by leaving filled-in indices unchanged.",
+     "summary": "An infilling example a__d shows conditional ratios reduce to unconditional ones.",
+     "devices": [
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "results",
+     "headline": "Prompt infilling matches the best GPT-2 quality without hacks.",
+     "summary": "Infilled text samples with prompts coloured and a MAUVE table against GPT-2 decoding.",
+     "devices": [
+      "takeaway_line",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "method",
+     "headline": "A weighted score entropy gives an upper bound on negative log-likelihood and thus perplexity.",
+     "summary": "The likelihood bound with the score entropy term boxed and the resulting perplexity bound.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "results",
+     "headline": "SEDD challenges autoregressive models on zero-shot perplexity.",
+     "summary": "A perplexity table across five datasets for GPT-2 and SEDD variants.",
+     "devices": [
+      "paper_table_paste",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "recap",
+     "headline": "Concrete-score models trained with score entropy give fast, controllable discrete diffusion that challenges autoregressive dominance.",
+     "summary": "A bullet summary of problem, model, loss, sampling and likelihood bound.",
+     "devices": [
+      "text_slide"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2024-oral-35555",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Algorithms are vital for problem solving, but designing them needs expert knowledge, trial and error and heavy manpower.",
+   "takeaway": "Evolving both natural-language thoughts and code with an LLM inside an evolutionary search designs competitive heuristics automatically with few queries.",
+   "topics": [
+    "automatic algorithm design",
+    "large language models",
+    "evolutionary computation",
+    "combinatorial optimization",
+    "heuristics"
+   ],
+   "n_slides": 16,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Evolution of Heuristics designs algorithms efficiently using a large language model.",
+     "summary": "Title slide with logos of CityU, SUSTech and Huawei.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "gap",
+     "headline": "Algorithm design needs expert knowledge, trial and error and intensive manpower for every application.",
+     "summary": "Three numbered challenges beside a diagram of designers, programmers and engineers serving real-world applications; automatic design is named a longstanding pursuit.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Hyperparameter tuning only searches near a predefined baseline algorithm rather than designing new ones.",
+     "summary": "A pipeline from baseline algorithm to key hyperparameters to search, with check and cross bullets on its pros and cons.",
+     "devices": [
+      "paper_figure_paste",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Genetic programming is flexible but needs predefined primitives and handcrafted search rules.",
+     "summary": "A tree-crossover illustration and an AutoML-Zero example with check and cross bullets.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "context",
+     "headline": "LLMs show strong reasoning and coding abilities, raising whether they suffice for automatic algorithm design.",
+     "summary": "A video clip plays while the speaker describes LLM capabilities and prompting techniques.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "motivating_evidence",
+     "headline": "LLM plus search with 500 queries beats a standalone LLM queried 10,000 times.",
+     "summary": "Box plots of the best gap for LLM+search vs standalone LLM over increasing trials on three problems, with bullet conclusions that search, especially evolution, is needed.",
+     "devices": [
+      "assertion_title",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "context",
+     "headline": "Evolution of codes lets an LLM generate new code from selected parents inside an evolutionary loop.",
+     "summary": "The evolutionary pipeline of code populations is built, with an example reproduction prompt that asks the LLM for a new algorithm inspired by two parents.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "method",
+     "headline": "EoH evolves both thoughts and code, using prompt strategies that reason over existing heuristics.",
+     "summary": "Evolution of codes and of thoughts are combined into EoH, then one operator is shown with three parent heuristics, the LLM prompt and the generated thought and code.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "results",
+     "headline": "EoH gives the best online bin packing heuristic, beating hand-designed rules and FunSearch with far fewer queries.",
+     "summary": "Problem definition, compared algorithms and a table of excess bins on Weibull instances.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "results",
+     "headline": "On TSP, EoH heuristics reach zero gap on three instances and the lowest gap on the rest.",
+     "summary": "TSP definition, human, tool and neural baselines and a gap table.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "results",
+     "headline": "On flow shop scheduling, EoH heuristics achieve the lowest makespan gaps.",
+     "summary": "FSSP definition with a Gantt illustration and a table of average makespan gaps.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "analysis",
+     "headline": "Performance improves as new ideas emerge over generations, yielding a hybrid heuristic more complex than human ones.",
+     "summary": "A heuristic evolution curve annotated with the ideas found at each step and a comparison of heuristic code.",
+     "devices": [
+      "paper_figure_paste",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "recap",
+     "headline": "EoH is a general paradigm for algorithm design that needs no model training and little manual crafting.",
+     "summary": "Three numbered conclusions with a diagram contrasting human, deep learning and EoH design.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "extension",
+     "headline": "The paradigm has been applied to adversarial attacks, Bayesian optimization and benchmarks.",
+     "summary": "A timeline of follow-up papers applying EoH in other fields.",
+     "devices": []
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "extension",
+     "headline": "The open-source EoH platform designs best-known heuristics in 30 minutes on a personal computer.",
+     "summary": "Platform diagram with a GitHub link and bullets on usage.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "closing",
+     "headline": "Thanks.",
+     "summary": "Thanks with email and QR codes for paper and code.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2024-oral-35556",
+   "contribution": "position",
+   "archetype": "position_argument",
+   "hook": "States the two-part thesis up front: targeted technical research and closer researcher-policymaker collaboration are needed.",
+   "takeaway": "Effective AI governance requires targeted technical research and tools plus technical talent working with policymakers.",
+   "topics": [
+    "ai governance",
+    "ai policy",
+    "regulation",
+    "model evaluation"
+   ],
+   "n_slides": 9,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Technical research and talent are needed for effective AI governance.",
+     "summary": "Position paper title slide with authors and institutional logos.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "contributions",
+     "headline": "Targeted AI/ML research and closer collaboration between technical researchers and policymakers are needed to enact current regulations.",
+     "summary": "Two icon panels state the two halves of the thesis: technical research and tools, and technical expertise and talent.",
+     "devices": [
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Many recent AI regulations will require technical tools and expertise to operationalise them.",
+     "summary": "A timeline of AI policy milestones in China, the US, the EU and G7 from 2022-2023 with a side callout.",
+     "devices": [
+      "assertion_title",
+      "takeaway_line",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "The EU AI Act's evaluation requirements leave open technical questions on thoroughness, contamination and access.",
+     "summary": "A quote from EU AI Act Article 55 beside a list of open technical questions.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "The US Executive Order's compute threshold raises open questions about compute as a risk proxy and how to measure it.",
+     "summary": "A quote from Executive Order 14110 beside a list of open questions, in the same layout as the previous slide.",
+     "devices": [
+      "keyword_color",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "insight",
+     "headline": "Technical AI governance is technical analysis and tools that identify needs, inform actions and enhance options for governance.",
+     "summary": "A definition of technical AI governance with three boxed functions.",
+     "devices": []
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "outlook",
+     "headline": "There are many roles, often part-time, through which technical researchers can contribute to AI governance.",
+     "summary": "Two columns list governance roles and open research areas, with a QR code to a paper with 100+ research questions.",
+     "devices": [
+      "parallel_columns",
+      "qr_link",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "limitations",
+     "headline": "Technical AI governance risks techno-solutionism, regulatory capture and cultural capture by industry.",
+     "summary": "A counterposition panel on two risks beside a bar chart of top-cited AI papers by organisation illustrating cultural capture.",
+     "devices": []
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "closing",
+     "headline": "Thanks.",
+     "summary": "Thanks with author photos, handles, emails and QR codes to two papers.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2024-oral-35557",
+   "contribution": "theory",
+   "archetype": "theory_first",
+   "hook": "A one-line TL;DR on the title: learning with differential privacy is hard, and this talk revisits one relaxed model, private everlasting prediction.",
+   "takeaway": "Private everlasting prediction can be made robust to out-of-distribution queries and support unboundedly many queries with sample complexity independent of the number of queries.",
+   "topics": [
+    "differential privacy",
+    "pac learning",
+    "learning theory",
+    "private prediction"
+   ],
+   "n_slides": 8,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "This work revisits private everlasting prediction and adds robustness.",
+     "summary": "Title slide with a TL;DR line stating that relaxed models of private learning are revisited.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "In the standard private PAC model, privacy can make learning far costlier or even impossible.",
+     "summary": "A learning pipeline diagram is built with utility and privacy requirements and a privacy adversary inspecting the hypothesis, ending on the cost of private learning with a sad face.",
+     "devices": [
+      "progressive_build",
+      "annotated_image",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 12,
+     "role": "gap",
+     "headline": "Private single prediction hides the hypothesis in a black box, but answering t queries needs a sample growing with sqrt(t).",
+     "summary": "The same diagram is redrawn with the hypothesis replaced by a black box answering one query; requirements and cost are added, ending with composition cost growing with t.",
+     "devices": [
+      "diagram_morph",
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 20,
+     "role": "gap",
+     "headline": "Private everlasting prediction supports many queries with an evolving black box but assumes all queries are in-distribution and still pays polylog(t).",
+     "summary": "The diagram evolves into an evolving black box with many queries; privacy over training data and past queries is drawn with loops, and the 'all queries from D' assumption and polylog(t) cost are highlighted.",
+     "devices": [
+      "diagram_morph",
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 25,
+     "role": "theory",
+     "headline": "For every concept class there is a robust private everlasting predictor with sample complexity VC^2/gamma, independent of the number of queries.",
+     "summary": "Our new results list robustness and unlimited queries, then the theorem box and tailored constructions for rectangles and decision stumps; one keyframe of the next slide appears mid-build.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 28,
+     "role": "example",
+     "headline": "For 1D intervals, tracking the points near the switching regions keeps utility forever.",
+     "summary": "A line of red and blue points illustrates an interval class that is impossible in standard private PAC learning, then the left and right switching regions are marked.",
+     "devices": [
+      "toy_example",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "recap",
+     "headline": "The work adds robustness, removes the dependence on the number of queries and gives tailored constructions.",
+     "summary": "A three-item summary.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame with Q&A speech on open problems and intuition.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2024-oral-35558",
+   "contribution": "position",
+   "archetype": "position_argument",
+   "hook": "A TL;DR slide for a sleepy late-conference audience: a formal definition of open-endedness, a path to ASI via open-ended foundation models, and safety as core.",
+   "takeaway": "A system is open-ended when its artifacts are both novel and learnable to an observer, and building open-ended foundation models, with safety at the core, is essential for artificial superhuman intelligence.",
+   "topics": [
+    "open-endedness",
+    "foundation models",
+    "artificial superhuman intelligence",
+    "ai safety",
+    "position paper"
+   ],
+   "n_slides": 23,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Open-endedness is essential for artificial superhuman intelligence.",
+     "summary": "Title slide with a 3D abstract illustration and Google DeepMind authors.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "contributions",
+     "headline": "The paper gives a formal definition of open-endedness, a path to ASI via open-ended foundation models, and argues safety is core.",
+     "summary": "A TL;DR of three bullets with a picture of a sleeping person.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Roughly, open-ended systems endlessly produce new and interesting things.",
+     "summary": "A rough definition with the 'Why Greatness Cannot Be Planned' book cover and a stepping-stones photo.",
+     "devices": []
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Open-ended processes in nature, from autocatalysis to evolution and markets, produced life's complexity.",
+     "summary": "A collage of a tree of life, an autocatalytic cycle and a stock market innovation chart linked by arrows.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "The rough definition is not prescriptive about what counts as new and interesting.",
+     "summary": "The rough definition returns with 'new and interesting' emphasised and an arrow to a cartoon.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Prior formal definitions are either too narrow or too broad to rule out white noise.",
+     "summary": "Soros and Stanley's evolutionary criteria (too narrow) and Sigaud et al.'s definition (too broad) with a TV-noise image.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 10,
+     "role": "method",
+     "headline": "A system is open-ended to an observer iff its artifact sequence is both novel and learnable.",
+     "summary": "The boxed definition is followed by a diagram of a system emitting artifacts and an observer's statistical model with prediction error, then formal novelty and learnability conditions are added.",
+     "devices": [
+      "boxed_formula",
+      "progressive_build",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "example",
+     "headline": "The definition rules out white noise and sequences of unrelated content.",
+     "summary": "A TV with static and a grid of unrelated Netflix shows illustrate cases that fail novelty or learnability.",
+     "devices": [
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "method",
+     "headline": "Open-endedness depends on the choice of observer, which is a free parameter.",
+     "summary": "A system emitting aircraft-like artifacts is judged by three observers with check and cross marks for novelty and learnability.",
+     "devices": [
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 15,
+     "role": "method",
+     "headline": "Equivalently, novelty is information content growing over time and learnability is past artifacts improving compression.",
+     "summary": "A bit-distortion curve with JPEG examples, then a grid of curves becoming fatter to the right (novelty) and flatter downward (learnability), with formal conditions.",
+     "devices": [
+      "small_multiples",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "gap",
+     "headline": "AlphaGo, AdA and POET are open-ended only in narrow domains before they saturate or become incomprehensible.",
+     "summary": "Three panels of classic open-ended AI systems with captions on their observer and limit, ending on how to achieve general-purpose open-ended AI.",
+     "devices": [
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 18,
+     "role": "gap",
+     "headline": "Foundation models trained on fixed data with a fixed objective are not open-ended.",
+     "summary": "Data, objective and architecture of foundation models are shown, then an overlay explains they stay learnable but lose novelty, only appearing open-ended in broad domains.",
+     "devices": [
+      "assertion_title",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "insight",
+     "headline": "Foundation models can be made open-ended through RL, self-improvement, task generation and evolutionary algorithms.",
+     "summary": "Four pasted figures from Voyager, Constitutional AI, Genie and FunSearch as routes to open-ended foundation models.",
+     "devices": [
+      "paper_figure_paste",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "insight",
+     "headline": "Open-endedness with respect to humans requires expanding human options while staying interpretable, making safety a design condition.",
+     "summary": "A loop diagram of self-improvement, human understanding and oversight next to the novelty and learnability conditions.",
+     "devices": []
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "gap",
+     "headline": "Problems of open-ended systems map directly onto open AI safety problems such as oversight and goal misgeneralization.",
+     "summary": "The same loop diagram is surrounded by boxes naming safety problems attached to each part.",
+     "devices": [
+      "recurring_motif",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "limitations",
+     "headline": "One opposing view holds that open-endedness will simply emerge with scale.",
+     "summary": "A scaling-law plot and a table of capabilities as the counterpoint.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "limitations",
+     "headline": "Another opposing view holds that purpose-built datasets could teach open-ended reasoning.",
+     "summary": "Pasted figures of search-trace data and OpenReview critiques.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "limitations",
+     "headline": "A third opposing view holds that humans could supply the open-endedness themselves.",
+     "summary": "Picbreeder images and a zero-shot chain-of-thought prompt as examples of human-driven open-endedness.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "outlook",
+     "headline": "The community should use the definition to evaluate and search for open-ended AI and build open-ended foundation models.",
+     "summary": "A numbered future-work list of four calls to action.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "closing",
+     "headline": "Thanks.",
+     "summary": "The title illustration returns with a request to share the paper and contact emails.",
+     "devices": []
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame with Q&A speech.",
+     "devices": []
+    },
+    {
+     "page_start": 28,
+     "page_end": 29,
+     "role": "backup",
+     "headline": "Foundation models saturate their data like a noisy TV and need external scaffolding to be open-ended.",
+     "summary": "The foundation-model and open-ended foundation-model slides are revisited to answer a Q&A question.",
+     "devices": []
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame with the remaining Q&A.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

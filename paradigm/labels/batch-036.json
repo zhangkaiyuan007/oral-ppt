@@ -1,0 +1,1327 @@
+{
+ "decks": [
+  {
+   "talk_id": "icml2026-oral-71075",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Asks how robots can co-adapt with different human partners and places this on a human-robot collaboration capability roadmap.",
+   "takeaway": "Constraining each decentralized policy update to dissipate a Lyapunov rationality gap stabilizes heterogeneous human-robot MARL and improves collaboration in simulation and on a real robot.",
+   "topics": [
+    "human-robot collaboration",
+    "multi-agent reinforcement learning",
+    "lyapunov stability",
+    "policy optimization",
+    "robotics"
+   ],
+   "n_slides": 21,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "HALO learns human-robot collaboration via heterogeneous-agent Lyapunov policy optimization.",
+     "summary": "Title slide with authors, affiliations and a QR code; the speaker states the motivating question of co-adapting with different human partners.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Human-robot collaboration progresses from noticing and following humans to teaming up with them, the stage this work targets.",
+     "summary": "A roadmap figure is built up level by level, followed by a video clip, while the speaker names team-up collaboration amid labor shortages as the focus.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 8,
+     "role": "insight",
+     "headline": "Modelling the human as another learning agent rather than a reactive script lets robot and human proxy co-adapt over an open-ended interaction space.",
+     "summary": "A flow from scripted human behaviour to finite traces and OOD failures is built, then mirrored by a MARL co-adaptation flow labelled as the authors' idea.",
+     "devices": [
+      "progressive_build",
+      "side_by_side",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 16,
+     "role": "gap",
+     "headline": "Under CTDE, heterogeneous decentralized actors follow an independent rationality field that can misalign with the team objective and destabilize learning.",
+     "summary": "The CTDE formulation is built on one diagram, then two gradient fields are defined and the bottom line names the resulting rationality gap.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 22,
+     "role": "gap",
+     "headline": "Because partners change, independent ascent is not team ascent, and prior MARL safeguards only react to local conflicts.",
+     "summary": "A non-stationarity diagram and derivation are built step by step; prior safeguards (trust region, gradient surgery) are contrasted with a proposed proactive dissipation, naming HALO.",
+     "devices": [
+      "progressive_build",
+      "assertion_title",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 25,
+     "role": "method",
+     "headline": "HALO defines the rationality gap as a Lyapunov function and requires every policy update to dissipate it.",
+     "summary": "The rationality gap V is drawn on the update-vector diagram with a bowl-shaped Lyapunov figure; a dissipation constraint is added and distinguished from state-space Lyapunov safe RL.",
+     "devices": [
+      "progressive_build",
+      "metaphor_figure",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 31,
+     "role": "method",
+     "headline": "The stable update is the minimal projection of the independent update onto the Lyapunov half-space, with a closed form from KKT conditions.",
+     "summary": "A quadratic program is posed and solved step by step through stationarity, primal feasibility and complementary slackness, with the projection geometry drawn alongside.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 34,
+     "role": "method",
+     "headline": "The required Lyapunov gradient is computed by a Hessian-vector product via double backprop, avoiding the full Hessian.",
+     "summary": "The speaker raises the apparent O(D^2) Hessian cost as a question and answers it with double backprop and an algorithm box.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 39,
+     "role": "method",
+     "headline": "With a small enough learning rate the rationality gap is non-increasing, and practical safeguards approximate the unknown smoothness bound.",
+     "summary": "A one-step decay inequality is annotated term by term, followed by the learning-rate condition and practical safeguards (cosine LR, trust region, backtracking) with a landscape trajectory figure.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 40,
+     "page_end": 42,
+     "role": "setup",
+     "headline": "HALO is evaluated on a physically coupled collaboration task suite in simulation and deployed on a real robot.",
+     "summary": "Three task families with nine scenarios are introduced in a growing grid, followed by a short video clip.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 43,
+     "page_end": 44,
+     "role": "results",
+     "headline": "HALO achieves the best return and success rate while reducing the rationality gap.",
+     "summary": "Learning curves and success bars against HAPPO, HATRPO and PCGrad are shown, then rationality-gap curves are added with a bottom verdict.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 45,
+     "page_end": 46,
+     "role": "analysis",
+     "headline": "Under HALO the rationality gap and gradient conflict dissipate, and the Lyapunov projection is the key component.",
+     "summary": "Alignment, gap and conflict-rate plots per algorithm, then an ablation table of soft penalty and static projection variants is added.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 47,
+     "page_end": 48,
+     "role": "results",
+     "headline": "HALO improves performance consistently across all nine collaboration scenarios.",
+     "summary": "A per-scenario table and bar charts are built up task family by task family with a closing verdict line.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 49,
+     "page_end": 49,
+     "role": "demo",
+     "headline": "A HALO-trained robot carries a tire and a long board with different human partners in the real world.",
+     "summary": "Video of real-world human-robot carrying tasks with several participants.",
+     "devices": []
+    },
+    {
+     "page_start": 50,
+     "page_end": 50,
+     "role": "recap",
+     "headline": "Thank you; the full HALO pipeline is summarized on one diagram.",
+     "summary": "Thank-you slide with QR code, email and a summary diagram of the HALO pipeline.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 51,
+     "page_end": 51,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame with audience question attached.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2026-oral-71077",
+   "contribution": "benchmark_dataset",
+   "contribution_secondary": "empirical_study",
+   "archetype": "question_driven",
+   "archetype_secondary": "artifact_tour",
+   "hook": "Everyday instructions such as tossing a wok three times or returning a book require a robot to remember what was done before.",
+   "takeaway": "No single memory design dominates across memory-dependent manipulation tasks, but perceptual memory used as a modulator gives the best balance of performance and efficiency.",
+   "topics": [
+    "robot manipulation",
+    "vision-language-action models",
+    "memory",
+    "benchmark",
+    "robotics"
+   ],
+   "n_slides": 31,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "RoboMME benchmarks and studies memory for robotic generalist policies.",
+     "summary": "Title slide with author photos; the speaker presents on behalf of the first author.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Vision-language-action models have progressed rapidly, from RVT and OpenVLA to pi0.5.",
+     "summary": "Collage of VLA architecture figures from prior papers.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Many language instructions require robots to remember earlier events, locations or procedures.",
+     "summary": "Three example instructions with generated illustrations (counting wok tosses, returning a book, setting a table as before).",
+     "devices": []
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "question",
+     "headline": "The work asks which memory representations are effective and how to integrate memory into a VLA architecture.",
+     "summary": "Slide with two research questions, keywords bolded.",
+     "devices": [
+      "question_slide",
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Recent memory work covers spatial memory or hierarchical subgoals but leaves other memory types open.",
+     "summary": "Pasted figures of SAM2Act+ and MemER with references.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "context",
+     "headline": "Cognitive science splits memory into episodic and procedural forms, among others.",
+     "summary": "A human memory taxonomy tree is shown, then episodic and procedural memory are boxed.",
+     "devices": [
+      "progressive_build",
+      "moving_highlight"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "overview",
+     "headline": "RoboMME covers four memory types: temporal, spatial, object and procedural.",
+     "summary": "Video clip while the speaker lists the four memory categories of the benchmark.",
+     "devices": []
+    },
+    {
+     "page_start": 9,
+     "page_end": 11,
+     "role": "method",
+     "headline": "Temporal-memory tasks require counting repeated actions before stopping.",
+     "summary": "Two counting task instructions with simulator frames, interleaved with a task video.",
+     "devices": [
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 14,
+     "role": "method",
+     "headline": "Spatial-memory tasks require tracking hidden objects after they leave view.",
+     "summary": "Permanence tasks shown with instructions, frames and a video of shuffled containers.",
+     "devices": [
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 17,
+     "role": "method",
+     "headline": "Object-memory tasks require resolving which object or target was referred to earlier.",
+     "summary": "Reference tasks with instructions, frames and a video.",
+     "devices": [
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 19,
+     "role": "method",
+     "headline": "Procedural-memory tasks require reproducing a previously demonstrated motion pattern.",
+     "summary": "Behaviour-imitation tasks with highlighted demonstration frames and a video.",
+     "devices": [
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 22,
+     "role": "method",
+     "headline": "Symbolic memory represents history as VLM-generated language subgoals, optionally grounded to pixel locations.",
+     "summary": "Diagram of the symbolic memory pipeline with simple and grounded subgoal variants, with short animation clips.",
+     "devices": []
+    },
+    {
+     "page_start": 23,
+     "page_end": 24,
+     "role": "method",
+     "headline": "Perceptual memory keeps a selected sequence of visual tokens via frame sampling or token dropping.",
+     "summary": "Diagram of perceptual memory and the two token selection strategies.",
+     "devices": []
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "method",
+     "headline": "Recurrent memory compresses visual tokens into a fixed-size state via test-time training or a recurrent memory transformer.",
+     "summary": "Diagram of the recurrent memory with TTT and RMT variants.",
+     "devices": []
+    },
+    {
+     "page_start": 26,
+     "page_end": 29,
+     "role": "method",
+     "headline": "Memory tokens can be integrated as context, as a modulator of the action expert, or through a separate memory expert.",
+     "summary": "A 2x2 grid of architecture variants is built from the original pi0.5 architecture.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "setup",
+     "headline": "The MME-VLA suite evaluates 18 memory configurations on the pi0.5 backbone.",
+     "summary": "Bulleted list of the representation and integration options evaluated.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 31,
+     "role": "results",
+     "headline": "No single memory system consistently dominates across all tasks.",
+     "summary": "Full table of 18 configurations with highlighted cells.",
+     "devices": [
+      "assertion_title",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 32,
+     "role": "results",
+     "headline": "Different memory designs provide complementary strengths across task categories.",
+     "summary": "Radar chart over task characteristics with coloured bullets naming where each memory type excels.",
+     "devices": [
+      "assertion_title",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 33,
+     "role": "results",
+     "headline": "Perceptual memory achieves the best efficiency-performance balance.",
+     "summary": "Success vs compute plot with a zoomed panel on the perceptual-memory variants.",
+     "devices": [
+      "assertion_title",
+      "zoom_inset"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 34,
+     "role": "results",
+     "headline": "Real-world experiments show similar trends, with frame-sampling plus modulator best.",
+     "summary": "Photos of four real tasks above a success table with bold best entries.",
+     "devices": [
+      "assertion_title",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 39,
+     "role": "demo",
+     "headline": "On a real robot the memory-augmented policy counts fruits, re-picks the right block and finds the hidden cup.",
+     "summary": "Real-world demo slides with videos of several memory tasks.",
+     "devices": []
+    },
+    {
+     "page_start": 40,
+     "page_end": 40,
+     "role": "recap",
+     "headline": "RoboMME shows no single memory mechanism dominates and perceptual memory gives the best balance.",
+     "summary": "Takeaways bullet slide.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 41,
+     "page_end": 41,
+     "role": "outlook",
+     "headline": "Future work should unify memory mechanisms and connect VLAs to external memory for reasoning and planning.",
+     "summary": "Moving-forward bullet slide with two open questions.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 42,
+     "page_end": 42,
+     "role": "closing",
+     "headline": "Thanks with website and demo QR codes and poster location.",
+     "summary": "Thank-you slide with QR codes and poster session details.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 43,
+     "page_end": 43,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame with audience Q&A attached.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2026-oral-71088",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Asks what a deep research agent is and defines the open-ended, citation-backed long-form task.",
+   "takeaway": "Generating rubrics on the fly from contrasting policy rollouts lets RL train an open 8B deep research model that approaches proprietary systems at a fraction of the cost.",
+   "topics": [
+    "deep research agents",
+    "reinforcement learning",
+    "rubric rewards",
+    "llm post-training",
+    "tool use"
+   ],
+   "n_slides": 23,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "DR Tulu trains deep research models with RL and evolving rubrics.",
+     "summary": "Title slide with authors and photos of the co-leads.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Deep research agents plan, search iteratively and synthesize a long cited answer.",
+     "summary": "A question slide 'What is a deep research agent?' followed by an example agent trace.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Deep research tasks are open-ended and unverifiable, needing long, cited and up-to-date answers.",
+     "summary": "An immunotherapy question with an annotated long-form cited answer.",
+     "devices": [
+      "assertion_title",
+      "keyword_color",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "context",
+     "headline": "The goal is one unified model that thinks, calls tools and answers with sentence-level citations.",
+     "summary": "Definition and action tags of the deep research model.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "Prior deep research work builds complex scaffolds or trains on hard short-form QA such as BrowseComp.",
+     "summary": "Two-item list of prior focuses, then a BrowseComp question with a short string answer.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 10,
+     "role": "gap",
+     "headline": "RLVR, popular for math and short-form QA, cannot be directly applied to unverifiable tasks.",
+     "summary": "The RLVR loop diagram is built and a limitation callout is added.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "context",
+     "headline": "Rubric rewards score responses with a judge against a list of prompt-specific criteria.",
+     "summary": "A rubric example for an Airbnb query is built up to a judge scoring two student responses.",
+     "devices": [
+      "progressive_build",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 15,
+     "role": "gap",
+     "headline": "Static rubrics need experts, are not grounded in up-to-date knowledge and do not adapt to the policy.",
+     "summary": "Rubric-generation figure with three limitation bullets added one by one, each marked with a cross.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 21,
+     "role": "overview",
+     "headline": "RLER generates new rubrics during RL by contrasting rollouts and keeps them in a buffer.",
+     "summary": "A section title then the RLER pipeline is built stage by stage with captions: persistent rubrics, rollouts with search, rubric generation, policy update, rubric buffer.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "insight",
+     "headline": "Evolving rubrics co-evolve with the policy by using searched information and contrasts between rollouts.",
+     "summary": "Conceptual schematic of rubric coverage following the policy's explored knowledge.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 24,
+     "role": "overview",
+     "headline": "DR Tulu is trained by SFT on teacher trajectories followed by RLER.",
+     "summary": "Two-stage training diagram built from SFT to RL.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "results",
+     "headline": "DR Tulu-8B sits on the Pareto frontier of performance versus cost.",
+     "summary": "Scatter plot of performance vs cost with a highlighted best region.",
+     "devices": [
+      "assertion_title",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 28,
+     "role": "ablation",
+     "headline": "Small-scale SFT improves long-form deep research a lot, but more SFT only helps short-form tasks.",
+     "summary": "SFT data-size curves with arrows marking gains then saturation; a faded short-form panel is revealed last.",
+     "devices": [
+      "progressive_build",
+      "assertion_title",
+      "chart_annotation",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 31,
+     "role": "ablation",
+     "headline": "SFT gives the best cold start for RL, and longer RL keeps improving performance.",
+     "summary": "RL curves for different SFT starts, then the x-axis is extended to 1900 and 3500 steps.",
+     "devices": [
+      "progressive_build",
+      "assertion_title",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 32,
+     "role": "analysis",
+     "headline": "DR Tulu learns to use tools suited to each question domain.",
+     "summary": "Pie charts of tool calls per benchmark.",
+     "devices": [
+      "assertion_title",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 33,
+     "role": "ablation",
+     "headline": "A small Qwen3-8B rubric generator and judge still yields gains.",
+     "summary": "Curves comparing GPT-4.1 and Qwen3-8B as rubric generator.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 34,
+     "role": "extension",
+     "headline": "A free DR Tulu demo is released.",
+     "summary": "Slide with a demo QR code and link.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 36,
+     "role": "closing",
+     "headline": "Poster pointer and links to paper, code and models.",
+     "summary": "Poster slide, then title slide repeated with links.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 37,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame with Q&A attached.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2026-oral-71090",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Reward design in RL is hard and needs special hardware in the real world.",
+   "takeaway": "Optimal transport between video embeddings of labeled and unlabeled segments generates preference pseudo-labels for free, cutting human feedback in offline preference-based RL.",
+   "topics": [
+    "preference-based reinforcement learning",
+    "offline reinforcement learning",
+    "optimal transport",
+    "video foundation models",
+    "robot manipulation"
+   ],
+   "n_slides": 15,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "VOTP uses video-based optimal transport for feedback-efficient offline preference-based RL.",
+     "summary": "Title slide with author photos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "gap",
+     "headline": "Designing rewards in RL is challenging and measuring them in the real world needs complex hardware.",
+     "summary": "Agent-environment loop diagram with two bullets.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Preference-based RL learns a reward from human preferences over trajectories, online or offline.",
+     "summary": "Definition with online and offline PbRL diagrams.",
+     "devices": [
+      "keyword_color",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "PbRL relies on extensive human labels, e.g. about 10,000 queries for a simple drawer-opening task.",
+     "summary": "One-line limitation slide followed by a video of the task.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Conventional feedback-efficient methods focus on preference structure and overlook the visual content.",
+     "summary": "Three families of prior methods with figures and a verdict line.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "gap",
+     "headline": "Foundation-model feedback needs powerful models, careful prompts and is still slow.",
+     "summary": "Prior pipelines with bullets added, ending on 10 hours for 10,000 queries.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 10,
+     "role": "insight",
+     "headline": "Human preferences are grounded in visual perception, so perceptual video differences could infer preferences.",
+     "summary": "Paired clips in simulation and real world with the preferred one marked, then a question in red is added.",
+     "devices": [
+      "progressive_build",
+      "side_by_side",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "overview",
+     "headline": "VOTP reads preferences directly from videos by aligning labeled and unlabeled segments in a video model's latent space.",
+     "summary": "Pipeline overview diagram.",
+     "devices": []
+    },
+    {
+     "page_start": 12,
+     "page_end": 16,
+     "role": "method",
+     "headline": "A few labeled pairs are matched to unlabeled pairs via optimal transport, and transport-weighted labels give pseudo-preferences.",
+     "summary": "The pseudo-label pipeline is built step by step: sampling, labeling, encoding, transport plan and aggregation formula.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "method",
+     "headline": "Labeled and pseudo-labeled data train a reward model, then offline RL learns the policy.",
+     "summary": "Three-box training pipeline.",
+     "devices": []
+    },
+    {
+     "page_start": 18,
+     "page_end": 20,
+     "role": "results",
+     "headline": "VOTP outperforms baselines with the same labels, gains about 30% in simulation and 25% on real robots, and labels 10,000 pairs in under an hour.",
+     "summary": "Grouped bar charts with annotated gains, with bullets added one by one.",
+     "devices": [
+      "progressive_build",
+      "chart_annotation",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "analysis",
+     "headline": "VOTP's learned rewards align more closely with ground-truth rewards.",
+     "summary": "Scatter plots of learned vs true reward with correlation coefficients.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 23,
+     "role": "analysis",
+     "headline": "On real robots VOTP produces more discriminative rewards between successful and failed trajectories.",
+     "summary": "Frame strips with reward curves, then red circles and a bullet are added.",
+     "devices": [
+      "progressive_build",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "non_content",
+     "headline": "Venue bumper while the speaker says thanks.",
+     "summary": "ICML bumper frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2026-oral-71096",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Drone object detection matters from disaster rescue to surveillance and needs visible and infrared sensing.",
+   "takeaway": "A single DINO-based detector with heterogeneous routed mixture of experts and task-recognition training unifies RGB, infrared and fused drone detection and beats specialized detectors.",
+   "topics": [
+    "object detection",
+    "drones",
+    "mixture of experts",
+    "multimodal fusion",
+    "infrared"
+   ],
+   "n_slides": 18,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "DroneDINO targets drone-based unified object detection with a heterogeneous routed mixture of experts.",
+     "summary": "Title slide with authors and logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "signpost",
+     "headline": "The talk has four parts: background, overview, experiments, contributions.",
+     "summary": "Content agenda slide.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "UAVs need object detection across many applications, typically with visible and infrared sensors.",
+     "summary": "Dense text slide with application photos.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Specialized detectors transfer poorly across modalities, and unified models suffer activation imbalance and limited capacity.",
+     "summary": "Three columns: specialized detectors' limits, unified MoE detectors, and the questions they raise.",
+     "devices": [
+      "parallel_columns",
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "signpost",
+     "headline": "Part 02: research overview.",
+     "summary": "Section divider.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "contributions",
+     "headline": "DroneDINO uses HR-MoE and task-recognition training and achieves state of the art across five multimodal subtasks.",
+     "summary": "Overview paragraph with a summary figure and a performance callout.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "overview",
+     "headline": "DroneDINO adds HR-MoE and a task-recognition head to a shared Swin/DINO backbone with three detection heads.",
+     "summary": "Algorithm design text with the full architecture diagram.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "context",
+     "headline": "The drone-based unified detection task asks one model to handle RGB, infrared and fused inputs across five subtasks.",
+     "summary": "Task definition text with a pasted subtask table and dataset images.",
+     "devices": [
+      "paper_table_paste",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "HR-MoE decouples experts into shared, task-specific and dynamic groups.",
+     "summary": "Core module diagram with three numbered expert types.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "A task-recognition auxiliary loss guides token routing and discriminative features during training.",
+     "summary": "Text slide with three steps and loss formulas.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "results",
+     "headline": "DroneDINO unifies all five subtasks in one model and outperforms unified detectors.",
+     "summary": "Radar chart with a comparison table and text.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "results",
+     "headline": "DroneDINO matches or surpasses specialized detectors on each subtask.",
+     "summary": "Three pasted comparison tables with highlighted AP callouts below.",
+     "devices": [
+      "paper_table_paste",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "ablation",
+     "headline": "Replacing HR-MoE or removing task recognition degrades AP, and HR-MoE focuses activation on objects.",
+     "summary": "Ablation table with heatmap comparisons and text.",
+     "devices": [
+      "paper_table_paste",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "signpost",
+     "headline": "Part 04: contributions.",
+     "summary": "Section divider.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "recap",
+     "headline": "The paper defines a unified drone detection task, proposes HR-MoE and task-recognition training, and outperforms prior detectors.",
+     "summary": "Bulleted contributions summary.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 17,
+     "role": "closing",
+     "headline": "Invitation to a low-altitude perception challenge and the group's contact QR codes.",
+     "summary": "Challenge website screenshot, then QR codes for the group.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame.",
+     "devices": []
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "backup",
+     "headline": "The task definition is revisited to answer a question about datasets.",
+     "summary": "Task definition slide shown again during Q&A.",
+     "devices": []
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame.",
+     "devices": []
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "backup",
+     "headline": "The core modules slide is revisited to answer a question about fusion experts.",
+     "summary": "HR-MoE slide shown again during Q&A.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2026-oral-71106",
+   "contribution": "method",
+   "contribution_secondary": "benchmark_dataset",
+   "archetype": "contribution_walkthrough",
+   "hook": "Powerful open and closed image editing models are a double-edged sword that can be misused for harmful content.",
+   "takeaway": "Visual instructions drawn on the image jailbreak image editing models far more than text, and safety alignment must move beyond language.",
+   "topics": [
+    "jailbreak attacks",
+    "image editing",
+    "ai safety",
+    "multimodal models",
+    "benchmark"
+   ],
+   "n_slides": 13,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Vision-centric jailbreak attacks target large image editing models.",
+     "summary": "Title slide with authors and logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "hook",
+     "headline": "Rapidly improving image editing models can be misused for violent, sexual or misleading content.",
+     "summary": "Timeline of 2025 editing models above examples of harmful edits, with a bottom bar on keeping safety research ahead.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "insight",
+     "headline": "Editing intent can be conveyed by visual marks on the image instead of language, which is harder to detect.",
+     "summary": "Question title; text-centric vs vision-centric attack diagrams with a 5x harmfulness bar chart and argument bullets.",
+     "devices": [
+      "question_slide",
+      "side_by_side",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "method",
+     "headline": "IESBench contains over 1,000 samples across 15 risk categories with paired text and visual instructions and an MLLM judge.",
+     "summary": "Benchmark statistics, example images and attribute charts.",
+     "devices": []
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "method",
+     "headline": "A training-free defense prompts the editor's own VLM text encoder with a safety trigger to refuse harmful requests.",
+     "summary": "Defense pipeline diagram with bullets and a bottom summary box.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "results",
+     "headline": "Vision-centric attacks reach up to 100% success, and the defense cuts Qwen-Image-Edit ASR by 33.1% to a level comparable to GPT-Image-1.5.",
+     "summary": "Before/after defense banner above a large result table with highlighted cells and a side callout.",
+     "devices": [
+      "table_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "results",
+     "headline": "Safety varies by risk level and model, and most models remain unsafe.",
+     "summary": "Pie chart of risk levels with bar charts per model and a findings box.",
+     "devices": [
+      "small_multiples",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "results",
+     "headline": "Changing the shape, size, language, font or colour of visual instructions changes attack success.",
+     "summary": "Example visual-instruction variants beside a sensitivity table with a bottom finding line.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "limitations",
+     "headline": "Complex visual instructions can be misunderstood by weaker models, producing invalid attacks.",
+     "summary": "Failure examples on two models with explanatory bullets.",
+     "devices": [
+      "failure_gallery"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "recap",
+     "headline": "The work exposes a new attack surface, provides a dedicated benchmark and offers a practical defense.",
+     "summary": "Three numbered contribution panels with a summary bar.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "recap",
+     "headline": "Vision is the new attack surface, current models are not as safe as thought, and safety must go beyond language.",
+     "summary": "Three takeaway boxes with a bottom statement.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "closing",
+     "headline": "Links to project, dataset, paper and code.",
+     "summary": "Title with four QR codes.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2026-oral-71108",
+   "contribution": "theory",
+   "archetype": "theory_first",
+   "hook": "Spoils the main message on the title slide: learning the link function jointly sets you free where fixing it can trap you.",
+   "takeaway": "In the Gaussian single-index model, jointly learning the link function and direction escapes the negative-correlation trap of the planted model, so flexibility helps optimization.",
+   "topics": [
+    "learning theory",
+    "single-index models",
+    "gradient flow",
+    "non-convex optimization",
+    "feature learning"
+   ],
+   "n_slides": 12,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Joint learning in the Gaussian single-index model shows how flexibility helps gradient flow.",
+     "summary": "Title slide with a tagline stating the message.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 5,
+     "role": "context",
+     "headline": "The single-index model is a prototype of feature learning with a geometric direction and a nonparametric link to learn.",
+     "summary": "The setting is built line by line, ending on the question of how both are learned together.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 9,
+     "role": "context",
+     "headline": "The joint model learns direction and link simultaneously, unlike the planted model, and the question is whether joint gradient flow recovers both.",
+     "summary": "Planted vs joint model in two columns, then the population risk and the main question are added.",
+     "devices": [
+      "progressive_build",
+      "side_by_side",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 12,
+     "role": "theory",
+     "headline": "Via the Hermite basis, the loss collapses onto summary statistics: the Hermite coefficients and one correlation.",
+     "summary": "Hermite expansion, then a lemma box with the loss expansion and a concluding line.",
+     "devices": [
+      "progressive_build",
+      "assertion_title",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 16,
+     "role": "method",
+     "headline": "Joint gradient flow is a closed coupled system with a feedback loop, governed by a random start near the equator and the information exponent.",
+     "summary": "Coupled ODEs are shown, then the feedback loop and two structural quantities are added.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 18,
+     "role": "theory",
+     "headline": "With the link frozen, the planted flow can fail when the initial correlation is negative.",
+     "summary": "Scalar ODE, then a proposition box and a highlighted paradox line.",
+     "devices": [
+      "progressive_build",
+      "assertion_title",
+      "boxed_formula",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "theory",
+     "headline": "Joint learning converges for either sign of initial correlation, breaking the symmetry trap.",
+     "summary": "Main theorem box under the joint ODEs.",
+     "devices": [
+      "assertion_title",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 21,
+     "role": "analysis",
+     "headline": "Recovery is about the product of coefficient and correlation, so flipping odd coefficients repairs a misaligned direction.",
+     "summary": "Boxed invariant with the predictor identity, then a takeaway line on flexibility.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "analysis",
+     "headline": "The dynamics run in three phases: fast coefficient collapse, slow escape from the equator, then an exponential snap.",
+     "summary": "Phase descriptions beside four dynamics plots.",
+     "devices": [
+      "assertion_title",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "results",
+     "headline": "An RKHS-truncated runnable algorithm reproduces the fast-slow transition and symmetry breaking empirically.",
+     "summary": "Text on the RKHS parametrization with two plots of empirical dynamics.",
+     "devices": []
+    },
+    {
+     "page_start": 24,
+     "page_end": 25,
+     "role": "recap",
+     "headline": "Joint beats planted, the right invariant is the product, and recovery time is set by the information exponent.",
+     "summary": "Take-home bullets, then next routes and a closing tagline are added.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

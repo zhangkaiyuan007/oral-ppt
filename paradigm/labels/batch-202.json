@@ -1,0 +1,983 @@
+{
+ "decks": [
+  {
+   "talk_id": "icml2025-oral-47264",
+   "contribution": "theory",
+   "contribution_secondary": "empirical_study",
+   "archetype": "theory_first",
+   "hook": "Opens with neural networks generalizing beyond their training data (in-context learning example) and asks how gradient descent can produce discrete algorithms.",
+   "takeaway": "RNNs trained on streaming parity first fit a tree of sequences and then merge representations through a local continuity interaction, yielding a finite automaton and infinite generalization.",
+   "topics": [
+    "learning dynamics",
+    "recurrent neural networks",
+    "algorithmic generalization",
+    "finite automata",
+    "interpretability"
+   ],
+   "n_slides": 19,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk studies how neural networks develop algorithms, using the streaming parity task.",
+     "summary": "Title slide with affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "It is unclear how continuous gradient descent dynamics give rise to discrete computational algorithms.",
+     "summary": "Bullets build up: networks generalize beyond training data (in-context learning example), which smooth interpolation cannot explain, ending with the open question.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 11,
+     "role": "setup",
+     "headline": "An RNN with 100 ReLU units is trained with plain SGD on streaming parity with short sequences and validated on long ones.",
+     "summary": "The streaming parity task is defined with training and validation examples, then the RNN architecture and training settings are added.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "motivating_evidence",
+     "headline": "Trained on sequences up to length 10, the RNN suddenly predicts sequences a thousand times longer correctly.",
+     "summary": "Video of the validation loss dropping at once for all sequence lengths, presented as infinite generalization from finite data.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 15,
+     "role": "signpost",
+     "headline": "The approach: represent the RNN as an algorithm, model representational dynamics, study the induced dynamics on the algorithm.",
+     "summary": "Outline built bullet by bullet.",
+     "devices": [
+      "progressive_build",
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 22,
+     "role": "context",
+     "headline": "A finite automaton can be extracted from an RNN by taking representations as states, the recurrent map as transitions and the output map as outputs.",
+     "summary": "Background slide builds an automaton next to an RNN diagram, adding states, transitions and outputs in sync with the bullets.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "motivating_evidence",
+     "headline": "Training proceeds in two phases: the RNN first fits a tree of all sequences, then representations merge and the automaton becomes finite.",
+     "summary": "Video of the extracted automaton evolving during training alongside train and validation loss.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 27,
+     "role": "insight",
+     "headline": "Continuity of the output map creates a local interaction that pulls nearby representations with agreeing targets together.",
+     "summary": "Two representations and their outputs are drawn; arrows show the two ways gradient descent can reduce loss, ending in the claim that local interaction can cause merging.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 32,
+     "role": "method",
+     "headline": "Linearizing output maps around two nearby representations yields a 3-scalar ODE system whose fixed point gives a merger condition.",
+     "summary": "The local interaction model is built step by step with equations next to a representation/output diagram.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 34,
+     "role": "method",
+     "headline": "Representations merge when data size exceeds a threshold set by initial weight scale and sequence length and their future target outputs always agree.",
+     "summary": "The merger condition is shown as two centered formulas, with a closing statement that representations with agreeing outputs merge.",
+     "devices": [
+      "boxed_formula",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 37,
+     "role": "analysis",
+     "headline": "Once enough states merge the automaton becomes finite, so long-sequence behaviour is fixed by the training data and generalization happens for all lengths at once.",
+     "summary": "A large tree automaton collapses to a compact one, followed by a video of the training dynamics.",
+     "devices": [
+      "before_after",
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 39,
+     "role": "results",
+     "headline": "Varying data size and initial weight scale reveals a phase transition between algorithm learning and overfitting.",
+     "summary": "Heatmaps of number of states and validation accuracy over training fraction and initial weight scale appear under the merger condition.",
+     "devices": [
+      "chart_annotation",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 40,
+     "page_end": 44,
+     "role": "analysis",
+     "headline": "Only long-enough sequences merge, so learned automata keep redundant states and different runs give different representations of the same algorithm.",
+     "summary": "Heatmap of possible mergers by sequence length, then learned automata compared with the minimal two-state automaton and with a second run.",
+     "devices": [
+      "side_by_side",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 45,
+     "page_end": 46,
+     "role": "results",
+     "headline": "Similar merging dynamics appear in tanh RNNs, and transformers show an analogous effect in attention patterns.",
+     "summary": "Loss and state-count curves for a tanh RNN and a transformer.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 47,
+     "page_end": 51,
+     "role": "recap",
+     "headline": "RNNs can generalize infinitely via a tree-fitting phase followed by continuity-driven merging, with limits to regular tasks and RNNs.",
+     "summary": "Conclusion bullets build next to the two-phase training curve, ending with implications and limitations; poster location in the footer.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 52,
+     "page_end": 52,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame; the attached speech is audience Q&A.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2025-oral-47265",
+   "contribution": "empirical_study",
+   "contribution_secondary": "method",
+   "archetype": "question_driven",
+   "hook": "Opens with a training curve where early stopping looks right, then shows the grokking curve where test accuracy jumps late.",
+   "takeaway": "Kernel Recursive Feature Machines grok modular arithmetic through gradual AGOP feature learning, so grokking is not specific to neural networks or gradient descent and is tracked by feature measures rather than loss.",
+   "topics": [
+    "grokking",
+    "feature learning",
+    "kernel methods",
+    "modular arithmetic",
+    "emergence"
+   ],
+   "n_slides": 19,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Non-neural models also show emergence: grokking modular arithmetic via the average gradient outer product.",
+     "summary": "Title slide with authors and logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Classically, progress is tracked by test accuracy and training is stopped early when test accuracy peaks.",
+     "summary": "A train/test accuracy plot is drawn step by step and annotated with the early-stopping point.",
+     "devices": [
+      "progressive_build",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 9,
+     "role": "gap",
+     "headline": "In grokking, test accuracy stays flat long after training accuracy saturates, so it does not track progress.",
+     "summary": "The emergent train/test curves build up with a citation to the original grokking paper, ending with three key questions about neural specificity, a unified view and an alternative to test accuracy.",
+     "devices": [
+      "assertion_title",
+      "progressive_build",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 12,
+     "role": "context",
+     "headline": "Modular addition is learned from one-hot encodings of a and b with a one-hot label over p classes.",
+     "summary": "The task a+b mod p is defined with a worked p=3 example, its Cayley table and the input/output encoding.",
+     "devices": [
+      "progressive_build",
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "gap",
+     "headline": "Neural networks grok modular addition while standard kernels, which do not learn features, fail to generalize.",
+     "summary": "Bullet slide with a neural network grokking curve.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 16,
+     "role": "context",
+     "headline": "The average gradient outer product captures which input directions most change the predictor, acting like supervised PCA.",
+     "summary": "AGOP is defined from prior work, linked to neural network features, and given intuition bullets.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 20,
+     "role": "method",
+     "headline": "Recursive Feature Machines alternate fitting an estimator on transformed data and updating features with the AGOP.",
+     "summary": "The RFM algorithm box is shown, then each of its two steps is highlighted in turn.",
+     "devices": [
+      "progressive_build",
+      "moving_highlight"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 27,
+     "role": "results",
+     "headline": "Kernel RFM groks modular addition: test accuracy jumps after many iterations while the AGOP features gradually form.",
+     "summary": "Accuracy and loss curves advance over RFM iterations with the iteration equations and snapshots of the AGOP matrix, ending with the full curve and feature sequence.",
+     "devices": [
+      "assertion_title",
+      "progressive_build",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 29,
+     "role": "analysis",
+     "headline": "The learned AGOP for addition is a circulant matrix that implements the Fourier multiplication algorithm.",
+     "summary": "The final AGOP is shown with a circled circulant block, then the Fourier multiplication formula is added.",
+     "devices": [
+      "annotated_image",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "results",
+     "headline": "Kernel RFM also groks multiplication mod p.",
+     "summary": "Accuracy and loss curves for modular multiplication beside the final AGOP.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 32,
+     "role": "analysis",
+     "headline": "Reordering the multiplication AGOP by the discrete logarithm reveals block-circulant structure.",
+     "summary": "Original and reordered AGOP matrices are shown with an arrow, after bullets on logarithms turning multiplication into addition.",
+     "devices": [
+      "before_after",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 33,
+     "role": "analysis",
+     "headline": "Neural networks learn the same block-circulant features, visible in both first-layer covariance and AGOP.",
+     "summary": "Two matrices from a neural network side by side.",
+     "devices": [
+      "assertion_title",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 35,
+     "role": "analysis",
+     "headline": "Random circulant features alone are enough for kernels and networks to generalize.",
+     "summary": "Test accuracy versus training fraction for RFM and random circulant features, then NN training curves with and without random circulant features.",
+     "devices": [
+      "assertion_title",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 37,
+     "role": "results",
+     "headline": "AGOP alignment and circulant deviation change steadily before accuracy jumps, unlike a priori measures.",
+     "summary": "Returning to the opening question, a priori measures (accuracy, test loss) are shown, then a posteriori feature measures are added beside them.",
+     "devices": [
+      "question_slide",
+      "side_by_side",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 40,
+     "role": "recap",
+     "headline": "Non-neural models grok modular arithmetic; AGOP explains the feature learning; grokking is not tied to gradient descent nor predicted by loss.",
+     "summary": "Numbered summary list built in three clicks.",
+     "devices": [
+      "assertion_title",
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 41,
+     "page_end": 42,
+     "role": "closing",
+     "headline": "Collaborators, poster time, paper and website links.",
+     "summary": "Collaborator photos, then a thank-you slide with QR codes and contact.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2025-oral-47266",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Introduces normalizing flows, shows their historically poor ImageNet samples, then states the catch that they can work much better than believed.",
+   "takeaway": "TarFlow, a transformer autoregressive flow with noise-augmented training, score-based self-denoising and guidance, reaches state-of-the-art likelihood and diffusion-competitive sample quality.",
+   "topics": [
+    "normalizing flows",
+    "generative models",
+    "transformers",
+    "image generation",
+    "likelihood estimation"
+   ],
+   "n_slides": 20,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Normalizing flows are capable generative models.",
+     "summary": "Title slide.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Normalizing flows learn an invertible map to a simple distribution with an exact likelihood loss and sample by inverting it.",
+     "summary": "Primer with the training objective, then the sampling rule added.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Normalizing flows work but do not produce presentable sample quality.",
+     "summary": "A grid of barely recognizable Flow++ ImageNet samples.",
+     "devices": []
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "contributions",
+     "headline": "Normalizing flows can work much better than you might believe.",
+     "summary": "A single-statement slide announcing the claim of the talk.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 10,
+     "role": "method",
+     "headline": "TarFlow stacks causal transformer blocks with alternating autoregression directions, giving an invertible model with trivial Jacobian.",
+     "summary": "The architecture diagram is shown, then one block is expanded and its permutation and affine output parts highlighted, ending with the training loss.",
+     "devices": [
+      "progressive_build",
+      "zoom_inset",
+      "moving_highlight"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "method",
+     "headline": "Adding a small fixed amount of Gaussian noise to inputs densifies the training distribution and improves generalization.",
+     "summary": "Bullet and formula for noise augmentation, then a clean versus noised image.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 15,
+     "role": "method",
+     "headline": "Because the model knows the density, its score denoises its own noisy samples in one step without a second model.",
+     "summary": "The noisy-sample problem is stated, then the Tweedie-style denoising idea and the sampling-then-denoising pipeline are added.",
+     "devices": [
+      "progressive_build",
+      "problem_solution_pair"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 17,
+     "role": "method",
+     "headline": "Classifier-free guidance carries over to flows, and unconditional models can be guided by changing attention temperature.",
+     "summary": "Guidance formulas for conditional models, then the attention-temperature variant for unconditional models.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 20,
+     "role": "results",
+     "headline": "TarFlow breaks 3.0 bits per dim on ImageNet 64x64, the first model to do so.",
+     "summary": "A bar chart of progress on the likelihood benchmark builds with a trend line and then TarFlow's bar.",
+     "devices": [
+      "progressive_build",
+      "chart_annotation",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "qualitative",
+     "headline": "TarFlow samples at several resolutions are diverse and high-fidelity.",
+     "summary": "A mosaic of generated images at 256, 128 and 64 resolution.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 25,
+     "role": "results",
+     "headline": "Smaller patches and larger models bring TarFlow's FID to 2.66, comparable to early diffusion models.",
+     "summary": "The paper's FID table builds row by row with patch-size and model-size markers, then the best numbers boxed.",
+     "devices": [
+      "progressive_build",
+      "table_highlight",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 31,
+     "role": "ablation",
+     "headline": "Raw-sample FID worsens with more noise, but denoised FID is U-shaped with a sweet spot at a small noise level.",
+     "summary": "FID versus input noise for raw and denoised samples, with points marked in turn.",
+     "devices": [
+      "moving_highlight",
+      "chart_annotation",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 32,
+     "role": "ablation",
+     "headline": "Guidance weight gives a U-shaped FID curve for both conditional and unconditional models.",
+     "summary": "FID versus guidance weight plot from the paper.",
+     "devices": [
+      "paper_figure_paste",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 35,
+     "role": "qualitative",
+     "headline": "From the same seeds, guidance makes objects recognizable and denoising removes the remaining noise.",
+     "summary": "Sample grids shown unguided-noisy, guided-noisy and guided-denoised.",
+     "devices": [
+      "before_after"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 36,
+     "role": "qualitative",
+     "headline": "TarFlow also produces higher-resolution samples.",
+     "summary": "A grid of higher-resolution generated images.",
+     "devices": []
+    },
+    {
+     "page_start": 37,
+     "page_end": 37,
+     "role": "recap",
+     "headline": "TarFlow achieves state-of-the-art likelihood and competitive generation through its architecture, noise augmentation, self-denoising and guidance.",
+     "summary": "Conclusion bullets.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 38,
+     "role": "closing",
+     "headline": "Paper, code and poster session.",
+     "summary": "Resource links with a QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 39,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICML bumper frame during Q&A.",
+     "devices": []
+    },
+    {
+     "page_start": 40,
+     "page_end": 40,
+     "role": "backup",
+     "headline": "The noise ablation is revisited during Q&A.",
+     "summary": "The noise-augmentation ablation slide shown again in answer to a question.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2025-oral-47268",
+   "contribution": "theory",
+   "archetype": "theory_first",
+   "hook": "Opens with the learning-theory mystery of why gradient descent from small random initialization finds generalizing optima.",
+   "takeaway": "Gradient descent with small random initialization on an overparameterized tubal tensor factorization provably recovers low tubal-rank tensors without explicit regularization.",
+   "topics": [
+    "implicit regularization",
+    "tensor factorization",
+    "gradient descent",
+    "learning theory",
+    "low-rank recovery"
+   ],
+   "n_slides": 13,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 2,
+     "role": "title",
+     "headline": "Implicit regularization for tubal tensor factorizations via gradient descent, joint work with three collaborators.",
+     "summary": "Title slide followed by a collaborator photo slide.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 7,
+     "role": "question",
+     "headline": "The goal is to understand how and why gradient descent implicitly regularizes in a tensor setting, focusing on tubal factorization.",
+     "summary": "Motivation slide builds from the mystery of gradient descent through known matrix-setting implicit biases to the goal and focus of the work.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "context",
+     "headline": "Tensor factorizations relate to nonlinear neural networks and are used for signal reconstruction such as video.",
+     "summary": "Bullet slide on two reasons to study tensor factorization.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "gap",
+     "headline": "Implicit regularization toward low tensor rank has been shown only for gradient flow and for specific factorizations, not for gradient descent.",
+     "summary": "Bullets on generalizing the matrix paradigm: factorization must match the rank notion, and no gradient descent results exist.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "context",
+     "headline": "The tubal product and tubal SVD define low tubal rank, and data are linear measurements of a tubal-symmetric tensor.",
+     "summary": "Definitions with formulas and a tensor diagram, then the linear measurement model added.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "context",
+     "headline": "The measurement operator is assumed to satisfy a restricted isometry property on low tubal-rank tensors.",
+     "summary": "Definition of RIP for tubal tensors.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 15,
+     "role": "context",
+     "headline": "The tensor is fit by gradient descent on an overparameterized tubal factorization from small random initialization.",
+     "summary": "Aim and ansatz, then the loss and the gradient descent algorithm are added.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 19,
+     "role": "theory",
+     "headline": "Theorem 1: with RIP, overparameterization at least 3r, small initialization and enough iterations, gradient descent converges to the low tubal-rank ground truth.",
+     "summary": "The theorem is built clause by clause, ending with the error bound and a highlighted conclusion that gradient descent implicitly regularizes toward low tubal rank.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "results",
+     "headline": "Train and test error decrease as the initialization scale shrinks, following the theoretical bound.",
+     "summary": "Log-log plot of errors versus initialization scale with the theoretical rate for rank 3 and R=200.",
+     "devices": [
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "recap",
+     "headline": "Low tubal-rank tensors can be recovered by gradient descent without explicit regularization.",
+     "summary": "Boxed main message with two implications.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "closing",
+     "headline": "Thank you for your attention.",
+     "summary": "Thank-you slide.",
+     "devices": []
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICML bumper frame during Q&A.",
+     "devices": []
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "backup",
+     "headline": "The tubal factorization definition is revisited during Q&A.",
+     "summary": "Definition slide shown again to answer a question on tensor rank notions.",
+     "devices": []
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICML bumper frame during Q&A.",
+     "devices": []
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "backup",
+     "headline": "The initialization-scale experiment is revisited during Q&A.",
+     "summary": "Numerical result slide shown again during Q&A.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2025-oral-47269",
+   "contribution": "theory",
+   "contribution_secondary": "empirical_study",
+   "archetype": "question_driven",
+   "hook": "Opens with public agencies under pressure using ML to decide who gets screened or supported.",
+   "takeaway": "Better prediction pays off most at the first and last mile; when capacity is limited and predictors are imperfect, expanding capacity is usually worth more.",
+   "topics": [
+    "algorithmic decision making",
+    "resource allocation",
+    "prediction",
+    "public policy",
+    "fairness"
+   ],
+   "n_slides": 22,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The value of prediction in identifying the worst-off.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Public agencies increasingly use algorithmic systems to decide who gets screened, followed up or supported.",
+     "summary": "Two bullets over an illustration of a digital gavel.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 7,
+     "role": "example",
+     "headline": "An employment office predicts unemployment duration to find job seekers who will become long-term unemployed.",
+     "summary": "The running example builds from an icon to a histogram of unemployment durations with the long-term cutoff and the target tail circled.",
+     "devices": [
+      "progressive_build",
+      "running_example",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 10,
+     "role": "context",
+     "headline": "Reaching those in need depends on prediction quality and administrative capacity, which trade off against each other.",
+     "summary": "Two factors are added with icons and colours, then linked by a tradeoff arrow under the title asking when prediction improvements are worth it.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "question",
+     "headline": "When do improvements in predictive accuracy yield greater welfare benefits than expanding capacities?",
+     "summary": "The research question set large as a social planner's quote.",
+     "devices": [
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 13,
+     "role": "contributions",
+     "headline": "Prediction is a first- and last-mile effort, and when capacities are very limited its relative value is small.",
+     "summary": "Numbered findings revealed one by one.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 15,
+     "role": "signpost",
+     "headline": "The approach combines a theoretical investigation with an empirical study on German job-seeker data.",
+     "summary": "Two-part approach list built in two clicks.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 20,
+     "role": "context",
+     "headline": "The prediction-access ratio compares the marginal value of expanded capacity with that of better prediction and indicates which to pay for.",
+     "summary": "The ratio is defined with colour-boxed terms, restated in job-seeker terms and as value differences, then read as a willingness-to-pay rule.",
+     "devices": [
+      "equation_annotation",
+      "semantic_color",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 29,
+     "role": "context",
+     "headline": "A planner targets the beta-fraction most in need using a predictor and can screen only the top alpha fraction of predictions.",
+     "summary": "The formal framework builds variables, the predictive model and the threshold policy next to a prediction-outcome scatter plot with both thresholds.",
+     "devices": [
+      "progressive_build",
+      "running_example",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 31,
+     "role": "context",
+     "headline": "The value of a targeting system is the share of truly at-risk people who are actually screened.",
+     "summary": "Value formula beside the scatter plot with the relevant quadrant circled.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 34,
+     "role": "context",
+     "headline": "In the model, the ratio trades a small capacity increase against a small increase in explained variance.",
+     "summary": "Two scatter plots show capacity expansion and prediction improvement side by side, then the ratio formula is added.",
+     "devices": [
+      "side_by_side",
+      "progressive_build",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 37,
+     "role": "theory",
+     "headline": "The marginal value of better prediction is highest near-perfect allocation or when baseline predictions are barely informative.",
+     "summary": "Informal statement with crystal-ball and dice icons, then a boxed formal statement that the marginal value diverges as R squared goes to 0 or to 1.",
+     "devices": [
+      "question_slide",
+      "metaphor_figure",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 40,
+     "role": "theory",
+     "headline": "With partial explained variance and limited capacity, the prediction-access ratio is lower-bounded and grows as capacity shrinks.",
+     "summary": "Informal statement then a boxed lower bound on the ratio.",
+     "devices": [
+      "question_slide",
+      "boxed_formula",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 41,
+     "page_end": 45,
+     "role": "setup",
+     "headline": "A 2% sample of German unemployment spells (about 62M rows) with non-iid, non-Gaussian outcomes; long-term unemployment beta about 0.15; CatBoost with R squared about 0.15.",
+     "summary": "Dataset description with a warning that theoretical assumptions fail, then the target and predictor are specified.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 46,
+     "page_end": 47,
+     "role": "results",
+     "headline": "On real data the prediction-access ratio is large, especially when screening capacity is small.",
+     "summary": "Ratio versus screening capacity curve with the low-capacity region circled.",
+     "devices": [
+      "chart_annotation",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 48,
+     "page_end": 49,
+     "role": "results",
+     "headline": "With almost no predictive signal the ratio drops below one, so prediction is a first-mile effort.",
+     "summary": "Ratio curve for R squared near zero with the region below one circled.",
+     "devices": [
+      "chart_annotation",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 50,
+     "page_end": 54,
+     "role": "recap",
+     "headline": "When allocating social goods, prediction is only one part of the puzzle and must be weighed against capacity and other design decisions.",
+     "summary": "Takeaway built as a puzzle adding prediction, capacity, interventions and caseworkers, ending with a call for more work.",
+     "devices": [
+      "metaphor_figure",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 55,
+     "page_end": 55,
+     "role": "closing",
+     "headline": "Collaborators credited.",
+     "summary": "Photos of the two collaborators.",
+     "devices": []
+    },
+    {
+     "page_start": 56,
+     "page_end": 56,
+     "role": "recap",
+     "headline": "Summary of takeaways and the two findings, with a QR code.",
+     "summary": "Takeaways and findings slide with QR code and collaborator photos shown during the final remarks.",
+     "devices": [
+      "qr_link",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 57,
+     "page_end": 57,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICML bumper frame during Q&A.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

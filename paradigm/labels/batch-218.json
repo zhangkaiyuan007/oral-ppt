@@ -1,0 +1,999 @@
+{
+ "decks": [
+  {
+   "talk_id": "icml2026-oral-71182",
+   "contribution": "system",
+   "contribution_secondary": "method",
+   "archetype": "paper_order",
+   "hook": "A differentiable-rendering example (does a pixel lie in a triangle, which triangle is closest) shows that common operators are inherently discrete.",
+   "takeaway": "SoftJAX and SoftTorch give drop-in soft versions of discrete operators with adjustable softness, plus a correct straight-through wrapper, so gradient-based optimisation can pass through them.",
+   "topics": [
+    "differentiable programming",
+    "automatic differentiation",
+    "soft sorting",
+    "straight-through estimator",
+    "software library"
+   ],
+   "n_slides": 11,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "SoftJAX and SoftTorch are libraries for soft differentiable programming.",
+     "summary": "Title slide with library names, subtitle and authors; the speaker introduces the two libraries.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 6,
+     "role": "example",
+     "headline": "Differentiable rendering needs min, argmax, sort and top-k, which are discrete and give no useful gradients.",
+     "summary": "A triangle is projected onto a camera plane and pixel coverage is checked via a min over distances (with a video clip); a second scene asks for the closest triangle via argmax/sort/top-k, motivating soft approximations.",
+     "devices": [
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 11,
+     "role": "method",
+     "headline": "Element-wise operators are softened by replacing the Heaviside step with a sigmoid whose softness tau controls closeness to the hard function.",
+     "summary": "The Heaviside function and its sigmoid relaxation are shown with a softness slider (and an animation); sign, round and abs are derived from it, and C0, C1, C2 continuous variants are overlaid.",
+     "devices": [
+      "progressive_build",
+      "small_multiples",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 17,
+     "role": "method",
+     "headline": "Soft comparisons act as probabilities, from which all, not, any, and, or, xor and selection-by-expectation follow.",
+     "summary": "Fuzzy-logic plots of greater, less_equal and isclose are swept in softness; the CDF interpretation is stated and logical operators and selection as expectation are added as formulas.",
+     "devices": [
+      "progressive_build",
+      "small_multiples",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 23,
+     "role": "method",
+     "headline": "Axis-wise operators return a one-hot (hard) or probability (soft) index vector, and values are selected by a dot product.",
+     "summary": "Standard argmax indexing is rewritten in SoftJAX code: hard mode gives a one-hot vector and value 0.5, soft mode gives a distribution and an expected value of 0.48.",
+     "devices": [
+      "progressive_build",
+      "running_example",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 28,
+     "role": "method",
+     "headline": "SoftSort computes the soft permutation matrix P from pairwise distances to the sorted anchor followed by a row-wise simplex projection.",
+     "summary": "A four-step diagram is built: compute the sorted anchor, pairwise distances, row-wise unit-simplex projection, and the expectation that yields soft-sorted values; the probability matrix is named the soft argsort P.",
+     "devices": [
+      "step_synced_diagram",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 32,
+     "role": "overview",
+     "headline": "The library covers element-wise, axis-wise, logical and selection operators with several smoothness modes and soft-sorting methods.",
+     "summary": "A table of all supported operators, modes and methods is shown; arrows then point to appendix results on smoothness of p-norm regularised projections, element-wise ops as special cases, and benchmarks.",
+     "devices": [
+      "progressive_build",
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 38,
+     "role": "method",
+     "headline": "Applying the straight-through trick to each factor of a product gives wrong gradients, so SoftJAX applies it once around the whole soft function.",
+     "summary": "The straight-through estimator formula and a hard vs soft ReLU are shown; a 2D gradient field for y*st(relu(x)) reveals zero gradients in y, the product rule explains it as the straight-through pitfall, and a decorator wrapping the whole function is the fix.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula",
+      "problem_solution_pair"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 42,
+     "role": "method",
+     "headline": "Axis-wise soft sorting has the same probability-times-input structure as gated ReLU, and autodiff only needs its Jacobian P.",
+     "summary": "ReLU is written by gating and by integration of the Heaviside function; soft sort is shown to mirror the gated form, and a stop-gradient code line gives the Jacobian without integrating P.",
+     "devices": [
+      "progressive_build",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 43,
+     "page_end": 43,
+     "role": "closing",
+     "headline": "The libraries are available and contributions are welcome.",
+     "summary": "QR codes for SoftTorch and SoftJAX and photos of co-authors; the speaker thanks co-authors.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 44,
+     "page_end": 44,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A about choosing the default softness.",
+     "summary": "ICML bumper frame; Q&A asks how the default tau was chosen.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2026-oral-71183",
+   "contribution": "position",
+   "archetype": "position_argument",
+   "hook": "Democracies face a representation crisis and social media's promise to democratise discourse failed, so the question is what AI should optimise for.",
+   "takeaway": "AI should scale democratic deliberation by augmenting human reflection, exchange and aggregation under four principles, never by substituting human judgment.",
+   "topics": [
+    "ai and democracy",
+    "deliberation",
+    "llm applications",
+    "ai governance",
+    "social computing"
+   ],
+   "n_slides": 13,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "AI should facilitate democratic deliberation at scale.",
+     "summary": "Title slide stating the position; the speaker introduces himself and co-authors.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Trust in democracy is declining and engagement-optimised social media made public discussion harder.",
+     "summary": "Bullets on declining trust and polarisation, then a box on social media optimising for engagement and spreading misinformation, ending with the line that AI will shape discourse and the question is what it optimises for.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 8,
+     "role": "contributions",
+     "headline": "AI should complement rather than substitute human judgment, targeting frictions that undermine civic engagement.",
+     "summary": "The position statement box is followed by what the authors argue for and against, then four acknowledged challenges.",
+     "devices": [
+      "progressive_build",
+      "parallel_columns",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 12,
+     "role": "gap",
+     "headline": "Deliberation works but traditional formats cannot scale, forcing a trade-off between depth for the few and breadth for the many.",
+     "summary": "Deliberation is contrasted with preference aggregation and its individual, community and system benefits are listed, then the costs of traditional formats and a boxed trade-off.",
+     "devices": [
+      "progressive_build",
+      "parallel_columns",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 15,
+     "role": "method",
+     "headline": "AI can scale deliberation only under four principles, with capabilities chosen to relieve specific frictions.",
+     "summary": "Four cross-cutting principles (agency, respect, equality, augmentation) appear, then a diagram mapping frictions to AI capabilities and to high-quality scaled deliberation.",
+     "devices": [
+      "progressive_build",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 17,
+     "role": "method",
+     "headline": "AI should target reflection, synthesis and moderation, where marginal cost is computational rather than human.",
+     "summary": "Three coloured cards for reflection, synthesis and moderation, then bullets on human labour scaling linearly while compute cost falls.",
+     "devices": [
+      "parallel_columns",
+      "progressive_build",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 19,
+     "role": "results",
+     "headline": "Existing experiments show each mechanism works and the principles hold.",
+     "summary": "A table lists experimental evidence and production deployments for each mechanism, then a callout that attitudes and agency remain intact.",
+     "devices": [
+      "takeaway_line",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "limitations",
+     "headline": "The real choice is not AI versus no AI, because alternatives such as liquid democracy or in-person-only deliberation fall short.",
+     "summary": "A two-column table of alternative views and the authors' responses.",
+     "devices": [
+      "assertion_title",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 24,
+     "role": "outlook",
+     "headline": "Sycophancy, over-reliance, training bias and misalignment are open ML problems that must be solved first.",
+     "summary": "Four challenge cards are added one by one, each with a remedy for the ML community.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "outlook",
+     "headline": "Researchers should build benchmarks for deliberative quality, platforms should adopt the principles, and policymakers should fund public infrastructure.",
+     "summary": "Three columns of calls to action for researchers, platform developers and policymakers.",
+     "devices": [
+      "parallel_columns",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "recap",
+     "headline": "The technology to scale deliberation exists; whether AI strengthens collective self-governance is a design choice.",
+     "summary": "Summary box restating the position, potential solution, vision and challenges.",
+     "devices": [
+      "assertion_title",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "closing",
+     "headline": "Questions are welcome at the poster.",
+     "summary": "Q&A slide with authors, contacts, QR code and appendix links.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame during audience questions.",
+     "devices": []
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "backup",
+     "headline": "The four principles were chosen as minimal conditions for AI-facilitated deliberation.",
+     "summary": "The principles slide is revisited while answering a question on how the four principles were chosen.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2026-oral-71184",
+   "contribution": "theory",
+   "archetype": "theory_first",
+   "archetype_secondary": "problem_gap_fix",
+   "hook": "Training data has become a priced asset, shown through news of large licensing deals.",
+   "takeaway": "Because data is non-rival, linear pricing games in data markets can have no Nash equilibrium, while piecewise linear convex pricing restores a 2-approximate equilibrium.",
+   "topics": [
+    "data markets",
+    "algorithmic game theory",
+    "equilibrium pricing",
+    "nash equilibrium"
+   ],
+   "n_slides": 17,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 2,
+     "role": "title",
+     "headline": "The talk is on equilibrium pricing in data markets by a UIUC team.",
+     "summary": "Title slide followed by a collaborators slide with photos.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "hook",
+     "headline": "Datasets have become priced assets traded in large deals.",
+     "summary": "Screenshots of news articles about data licensing deals between publishers and AI firms.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "contributions",
+     "headline": "Pricing games with data need a new equilibrium theory.",
+     "summary": "A single large sentence states the main takeaway of the talk.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 12,
+     "role": "context",
+     "headline": "Sellers set per-record prices, buyers demand utility-maximising bundles under budgets, and stable prices are pure Nash equilibria.",
+     "summary": "The model of buyers, sellers and allocations is built bullet by bullet, then the oligopoly pricing game with demand, revenue and the definition of stability.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "question",
+     "headline": "The paper asks whether stable prices exist and how stability compares with classical markets.",
+     "summary": "A single bullet states the focus of the paper.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 15,
+     "role": "context",
+     "headline": "Data differs from classical goods because it is non-rival.",
+     "summary": "An assumption slide on linear utilities, then an apple vs chart illustration of rival and non-rival goods.",
+     "devices": [
+      "metaphor_figure",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 22,
+     "role": "context",
+     "headline": "In rival markets competitive equilibrium exists and implies Nash equilibrium.",
+     "summary": "Competitive equilibrium is defined on a bipartite buyer-good diagram, prior existence and computation results are listed, and a proof sketch on the diagram shows no seller gains by lowering or raising price.",
+     "devices": [
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 27,
+     "role": "gap",
+     "headline": "In data markets competitive equilibrium has no natural definition and a simple example has no Nash equilibrium.",
+     "summary": "Supply of a dataset is infinite once available; a toy market with 100 identical buyers and two near-identical datasets shows endless undercutting and price raising.",
+     "devices": [
+      "toy_example",
+      "progressive_build",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "question",
+     "headline": "Why restrict sellers to linear pricing?",
+     "summary": "Core question slide asking about more general pricing functions.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "method",
+     "headline": "Sellers can use piecewise linear convex pricing where marginal price increases with quantity.",
+     "summary": "Definition of PLC pricing with breakpoints and non-decreasing slopes and a plot of the price function.",
+     "devices": []
+    },
+    {
+     "page_start": 30,
+     "page_end": 31,
+     "role": "theory",
+     "headline": "Under PLC pricing no seller can double revenue by deviating to linear pricing, and this holds for broad utility classes.",
+     "summary": "A challenge note that exact equilibrium may not exist, the theorem giving a 2-approximate guarantee, then the generalisation to concave ridge utilities.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 34,
+     "role": "recap",
+     "headline": "Non-rivalry alone breaks Nash equilibrium, and going beyond linear pricing recovers a notion of stability.",
+     "summary": "Summary bullets are added one by one.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 38,
+     "role": "outlook",
+     "headline": "Open questions are exact equilibria under richer pricing, the right stability notion, and the effect of market size.",
+     "summary": "Three open questions are added; the last notes empirical convergence improves with more sellers.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 39,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame during questions on exclusive buyers and empirical price stability.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2026-oral-71185",
+   "contribution": "theory",
+   "archetype": "theory_first",
+   "hook": "Multi-agent settings such as cars keeping distance, devices sharing bandwidth and GAN training have players coupled through joint constraints.",
+   "takeaway": "Games with playerwise concave utilities and coupling constraints always have a constrained Nash equilibrium, and in potential games an independent log-barrier gradient method finds an approximate one in finite time.",
+   "topics": [
+    "game theory",
+    "nash equilibrium",
+    "coupling constraints",
+    "multi-agent learning",
+    "interior point methods"
+   ],
+   "n_slides": 14,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk covers existence and computation of Nash equilibria under playerwise concave coupling constraints.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Multi-agent problems with coupling constraints raise questions of existence and computation of equilibria.",
+     "summary": "Images of autonomous cars, a network and a GAN illustrate coupled settings; the two questions are then added.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 7,
+     "role": "context",
+     "headline": "Players have playerwise concave utilities and a joint feasible set defined by playerwise concave constraints, with a constrained Nash equilibrium as the solution concept.",
+     "summary": "The formal game setting is built up bullet by bullet with annotated constraint definition and the equilibrium condition.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 11,
+     "role": "example",
+     "headline": "Even a simple bilinear two-player game yields a non-convex feasible set.",
+     "summary": "A 2x2 identical-interest game is plotted: constraint surface, feasible region, utility landscape and a marked constrained Nash equilibrium.",
+     "devices": [
+      "progressive_build",
+      "toy_example",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 13,
+     "role": "gap",
+     "headline": "Prior existence results need a convex feasible set or a feasible-response assumption, both violated here.",
+     "summary": "Two prior results are listed with small figures marking how the example violates each assumption.",
+     "devices": [
+      "progressive_build",
+      "failure_gallery"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 19,
+     "role": "theory",
+     "headline": "Under a playerwise MFCQ assumption a constrained Nash equilibrium exists, but the standard fixed-point proof needs a convex domain.",
+     "summary": "The theorem is boxed; the Kakutani best-response proof is recalled and cartoons of deformed and holed sets raise whether the feasible set has enough structure for a fixed point.",
+     "devices": [
+      "progressive_build",
+      "metaphor_figure",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 24,
+     "role": "theory",
+     "headline": "Each connected component of the feasible set is contractible, so a fixed-point theorem for contractible domains gives existence.",
+     "summary": "A fixed-point theorem for contractible domains is cited, the key lemma is corrected from the whole set to each connected component, and a figure shows contraction along players.",
+     "devices": [
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "signpost",
+     "headline": "The talk moves from existence to computation.",
+     "summary": "Section divider with existence greyed and computation highlighted.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "context",
+     "headline": "Players learn independently from local gradients of utilities and constraints.",
+     "summary": "Diagram of players interacting with the game and receiving gradient and constraint feedback.",
+     "devices": []
+    },
+    {
+     "page_start": 27,
+     "page_end": 29,
+     "role": "method",
+     "headline": "Log-barrier regularised simultaneous projected gradient ascent keeps play feasible.",
+     "summary": "An interior-point trajectory inside the feasible set, the log-barrier regularised utility, and the simultaneous update rule are added.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 34,
+     "role": "theory",
+     "headline": "In potential games the method reaches an epsilon-approximate constrained Nash equilibrium in finitely many iterations.",
+     "summary": "PPAD-hardness motivates a potential-game assumption; the regularised potential is introduced, stationary points are linked to approximate equilibria, and an informal convergence theorem is boxed.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 37,
+     "role": "results",
+     "headline": "On the illustrative game the dynamics converge to the constrained Nash equilibrium while constraints stay satisfied.",
+     "summary": "The example game from earlier is simulated: a trajectory on the utility landscape and a plot of Nash gap going to zero with the constraint above threshold.",
+     "devices": [
+      "running_example",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 41,
+     "role": "recap",
+     "headline": "Existence holds for this general class and an independent algorithm converges in finite time under potential structure.",
+     "summary": "Summary bullets followed by outlook items on constrained Markov games, zero-sum structure and the learning setting, with a poster QR code.",
+     "devices": [
+      "progressive_build",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 42,
+     "page_end": 42,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame during an audience question.",
+     "devices": []
+    },
+    {
+     "page_start": 43,
+     "page_end": 43,
+     "role": "backup",
+     "headline": "The coupling constraints are playerwise, not globally, concave.",
+     "summary": "The game-setting slide is revisited to answer a question about the constraints.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2026-oral-71186",
+   "contribution": "theory",
+   "archetype": "question_driven",
+   "archetype_secondary": "theory_first",
+   "hook": "Multi-agent online learning is introduced and the question is asked how player preferences relate to emerging patterns of play.",
+   "takeaway": "Dynamic stability implies preferential stability but not conversely; a cardinal condition, leaklessness, restores dynamic stability.",
+   "topics": [
+    "game theory",
+    "online learning",
+    "learning in games",
+    "replicator dynamics",
+    "stability"
+   ],
+   "n_slides": 21,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "What preferences can and cannot predict in multi-agent online learning.",
+     "summary": "Title slide with authors, affiliations and logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "In learning in games each player repeatedly plays, receives payoffs and adapts.",
+     "summary": "A box describes the learning loop; a coloured question on the relation between preferences and patterns of play is added.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 7,
+     "role": "example",
+     "headline": "In a discoordination game the preference graph is a cycle and learning dynamics cycle.",
+     "summary": "Two robots choosing left or right are described, the preference graph of four outcomes is drawn and the corresponding cycling dynamics are plotted.",
+     "devices": [
+      "progressive_build",
+      "toy_example",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "example",
+     "headline": "In a coordination game the preferentially stable outcomes are where dynamics converge.",
+     "summary": "Preference graph with red stable vertices beside the converging dynamics.",
+     "devices": [
+      "side_by_side",
+      "toy_example",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "question",
+     "headline": "Can long-run patterns of play be predicted from preferences alone?",
+     "summary": "The two dynamics plots are shown with the question as the caption.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 12,
+     "role": "contributions",
+     "headline": "Dynamic stability implies preferential stability, the converse fails, and a cardinal strengthening recovers it.",
+     "summary": "Three main-result bullets are revealed one by one with coloured key terms.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 14,
+     "role": "context",
+     "headline": "The preference graph records better replies, and a set closed under better replies has no outgoing edge.",
+     "summary": "Finite games are defined, then the preference graph and closedness under better replies with two small graphs.",
+     "devices": [
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "example",
+     "headline": "In Shapley's game a hexagon of outcomes is closed under better replies.",
+     "summary": "Preference graph of the 3x3 Shapley game with the closed hexagon in red beside its payoff table.",
+     "devices": [
+      "annotated_image",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 19,
+     "role": "context",
+     "headline": "Spans map sets of pure profiles to mixed profiles and skeletons map back.",
+     "summary": "Mixed strategies and expected payoff are defined; cube graphs of 2x2x2 games illustrate spans and skeletons.",
+     "devices": [
+      "progressive_build",
+      "small_multiples",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 22,
+     "role": "context",
+     "headline": "Exponential weights dynamics, equivalent to replicator dynamics, are analysed with standard stability notions.",
+     "summary": "The score-update chain is boxed with a verbal reading, the replicator form is added, then definitions of stable, attracting and asymptotically stable sets.",
+     "devices": [
+      "boxed_formula",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "theory",
+     "headline": "If a set is asymptotically stable its skeleton is closed under better replies.",
+     "summary": "Theorem 1 with a preferentially stable cube graph beside a dynamically stable phase portrait.",
+     "devices": [
+      "side_by_side",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "theory",
+     "headline": "A set closed under better replies need not have an asymptotically stable span.",
+     "summary": "Theorem 2 with a preferentially stable set beside a dynamically unstable phase portrait.",
+     "devices": [
+      "side_by_side",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "question",
+     "headline": "Can cardinal payoff information guarantee dynamic stability where ordinal preferences cannot?",
+     "summary": "A slide containing only the coloured question.",
+     "devices": [
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 28,
+     "role": "method",
+     "headline": "Payoff flux aggregates players' unilateral gains, and a leakless set has no positive flux leaving it.",
+     "summary": "Payoff flux is defined, then leakless and strictly leakless sets, and properties linking strict leaklessness to closedness and to strict Nash equilibria.",
+     "devices": [
+      "boxed_formula",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "theory",
+     "headline": "Strictly leakless sets, or leakless sets closed under better replies, have asymptotically stable spans.",
+     "summary": "Theorem 3 with a cube graph labelled with flux values implying a stable phase portrait.",
+     "devices": [
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "outlook",
+     "headline": "Fully characterising stable spans and limit sets remains open.",
+     "summary": "Two open problems with a row of phase portraits.",
+     "devices": [
+      "question_slide",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 31,
+     "role": "closing",
+     "headline": "Come see the poster.",
+     "summary": "Thank-you slide with the full poster image.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2026-oral-71188",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "The title slide pairs the paper with a Sun Tzu quote that attack is the secret of defense.",
+   "takeaway": "Turning backdoors into a protection mechanism with learnable sample-specific signatures lets diffusion bridge models refuse unauthorized inputs even under white-box theft while keeping authorized quality.",
+   "topics": [
+    "diffusion models",
+    "diffusion bridge models",
+    "copyright protection",
+    "backdoor attacks",
+    "model security"
+   ],
+   "n_slides": 18,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Proactive copyright protection for diffusion bridge models via learnable sample-specific signatures.",
+     "summary": "Title with authors, the Sun Tzu quote and QR codes for WeChat and code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Diffusion bridge models build a generation path between arbitrary distributions.",
+     "summary": "Diffusion as a path from noise to data, then diffusion bridges from low to high resolution, with image strips.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Backdoor attacks exploit path controllability to steer generation toward a malicious target.",
+     "summary": "A path diagram bent toward a backdoor target, then three panels of clean vs triggered pipelines for unconditional, text-to-image and image-to-image diffusion.",
+     "devices": [
+      "parallel_columns",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "insight",
+     "headline": "The attacker's path manipulation can be turned into the defender's shield.",
+     "summary": "Spear vs shield illustration pairs attack mechanisms with protection mechanisms, with copyright protection as the concrete case.",
+     "devices": [
+      "metaphor_figure",
+      "side_by_side",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "context",
+     "headline": "Diffusion models are valuable assets whose theft bypasses data, compute and engineering investment.",
+     "summary": "Cards for commercial diffusion models and a data-compute-engineering pipeline.",
+     "devices": []
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "gap",
+     "headline": "Watermarks only detect misuse after generation instead of preventing it.",
+     "summary": "An embed-spread-detect watermark workflow ends with a question band; passive detection and proactive prevention are then contrasted.",
+     "devices": [
+      "question_slide",
+      "side_by_side",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "context",
+     "headline": "The model must be protected even when the thief has full white-box access.",
+     "summary": "Threat model diagram with owner, authorized server and thief, and two protection goals.",
+     "devices": []
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "method",
+     "headline": "An authorized bridge and a warning bridge are trained jointly so only signed inputs yield target images.",
+     "summary": "A path schematic routes signed inputs to target images and unsigned ones to a warning; the joint loss and the two input-output pairs are added.",
+     "devices": [
+      "progressive_build",
+      "assertion_title",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "gap",
+     "headline": "A static signature is white-box fragile because one recovered key unlocks everything.",
+     "summary": "Diagram of an attacker optimising a surrogate signature beside a boxed informal theorem.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "method",
+     "headline": "A learnable signature network assigns each input its own signature, so no universal surrogate exists.",
+     "summary": "LSN diagram with per-sample signatures, the mapping and authorized-input formula, and a security intuition box.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "results",
+     "headline": "GoodDiffusion drives abuse rate close to zero across models and tasks while preserving authorized quality.",
+     "summary": "Table of super-resolution and deblurring results for several bridge models, unprotected vs GoodDiffusion.",
+     "devices": [
+      "paper_table_paste",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "qualitative",
+     "headline": "Unauthorized inputs produce the warning image while authorized inputs recover high-quality targets.",
+     "summary": "Image grid across super-resolution, inpainting and deblurring with unauthorized, signed and baseline outputs.",
+     "devices": [
+      "qualitative_grid",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "ablation",
+     "headline": "Static signatures can be recovered and reused, but sample-specific signatures yield no universal bypass.",
+     "summary": "Signature and output images for static vs sample-specific signatures and their surrogates, with a table.",
+     "devices": [
+      "side_by_side",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "recap",
+     "headline": "GoodDiffusion moves copyright protection from post-hoc detection to proactive model-level control.",
+     "summary": "Three summary bullets on proactive control, sample-specific signatures and experimental validation.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    }
+   ]
+  }
+ ]
+}

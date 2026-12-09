@@ -1,0 +1,1221 @@
+{
+ "decks": [
+  {
+   "talk_id": "neurips2025-oral-118595",
+   "contribution": "empirical_study",
+   "contribution_secondary": "method",
+   "archetype": "problem_gap_fix",
+   "archetype_secondary": "question_driven",
+   "hook": "A dark slide asks whether two independently trained Transformers converge to the same solution.",
+   "takeaway": "Transformers have symmetries beyond permutations, and aligning with these broader (orthogonal) symmetries reveals that independently trained Transformers are (nearly) linearly mode connected.",
+   "topics": [
+    "linear mode connectivity",
+    "loss landscape",
+    "network symmetries",
+    "transformers",
+    "model merging"
+   ],
+   "n_slides": 24,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents Generalized Linear Mode Connectivity for Transformers.",
+     "summary": "Title slide with authors, affiliations, a loss-landscape image and QR codes to paper and code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "question",
+     "headline": "The talk asks whether two independently trained Transformers converge to the same solution.",
+     "summary": "A dark slide poses the research question in one sentence with bolded keywords.",
+     "devices": [
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 11,
+     "role": "context",
+     "headline": "MLPs and CNNs end up in the same loss basin once permutation symmetry is accounted for.",
+     "summary": "Git Re-Basin is introduced with its loss-landscape figure; a neuron-permutation animation explains permutation invariance; a build adds permuted copies of theta_B and an interpolation curve showing the loss barrier vanishing after matching.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 15,
+     "role": "context",
+     "headline": "Transformers also exhibit permutation symmetries over FFN units, attention heads and the embedding dimension.",
+     "summary": "A dark 'But what about Transformers?' slide leads into diagrams of permuting attention heads and a full Transformer block listing the permutable dimensions.",
+     "devices": [
+      "question_slide",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 18,
+     "role": "gap",
+     "headline": "Permutation-based alignment does not find linear mode connectivity for Transformers.",
+     "summary": "The parameter-space cartoon returns with an interpolation plot where the matched curve still has a barrier; an overlay quotes Verma and Elbayad (2023) on the open problem.",
+     "devices": [
+      "recurring_motif",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "question",
+     "headline": "Is the barrier due to genuinely different minima or to bad alignment?",
+     "summary": "A dark slide states the two hypotheses beside the cloud of permuted copies; the speaker posits that Transformers are connected but existing alignments miss it.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 23,
+     "role": "context",
+     "headline": "Removing or replacing the nonlinearity enlarges a layer's symmetry from permutations to invertible or orthogonal matrices.",
+     "summary": "Three numbered slides revisit symmetries of a two-matrix layer with ReLU (permutation), no activation (invertible) and RMSNorm (orthogonal, citing SliceGPT), with the transforming matrices highlighted.",
+     "devices": [
+      "equation_annotation",
+      "progressive_build",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 27,
+     "role": "insight",
+     "headline": "Transformer symmetries go beyond permutations: the residual embedding dimension admits orthogonal alignment.",
+     "summary": "An arrow on the Transformer diagram points out that only the FFN has an activation; paired diagrams contrast 'permutation align' with 'orthogonally align' along the embedding dimension.",
+     "devices": [
+      "side_by_side",
+      "keyword_color",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 30,
+     "role": "results",
+     "headline": "Aligning along the continuous symmetry manifold makes independently trained Transformers nearly linearly connected.",
+     "summary": "The parameter-space cartoon morphs from discrete permuted points to a continuous circle, and the interpolation plot for a ViT on CIFAR-10 shows a flat matched curve.",
+     "devices": [
+      "recurring_motif",
+      "diagram_morph",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 32,
+     "role": "method",
+     "headline": "Two alignment algorithms exploit these symmetries: data-free weight matching and supervised learned matching.",
+     "summary": "Text bullets contrast fast unsupervised weight matching with slow supervised learned matching; an algorithm box for learned matching is added.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 33,
+     "role": "results",
+     "headline": "Learned matching removes the loss barrier for ViT and nearly removes it for GPT-2.",
+     "summary": "Two interpolation plots (GPT-2 on WikiText-103, ViT on Tiny-ImageNet) compare vanilla averaging, weight matching and learned matching.",
+     "devices": [
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 34,
+     "role": "results",
+     "headline": "Transformers of different widths can be aligned along near-linearly connected paths.",
+     "summary": "An interpolation plot aligns a GPT-2 model with versions whose embedding dimension is reduced by factors of 2 to 16.",
+     "devices": []
+    },
+    {
+     "page_start": 35,
+     "page_end": 35,
+     "role": "results",
+     "headline": "Learned matching finds a connected low-loss region joining three Transformers.",
+     "summary": "Three loss-landscape panels for a ViT on CIFAR-10 compare vanilla averaging, weight matching and learned matching for three-way alignment.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 36,
+     "role": "recap",
+     "headline": "Transformers have broader-than-permutation symmetries, and exploiting them reveals linear mode connectivity.",
+     "summary": "A numbered summary of four points with a plant illustration listing downstream uses such as model merging and federated learning.",
+     "devices": [
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 37,
+     "role": "closing",
+     "headline": "Thanks, with poster number and QR codes.",
+     "summary": "Thank-you slide with poster number, paper and code QR codes and institution logos; Q&A follows.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 38,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "NeurIPS bumper frame; Q&A speech is attached to it.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2025-oral-118609",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "archetype_secondary": "question_driven",
+   "hook": "A colour-coded chat sample shows LLaDA generating text by diffusion, before the speaker asks whether autoregression is the only path to generative AI.",
+   "takeaway": "An 8B masked diffusion language model trained from scratch scales comparably to an autoregressive baseline and matches LLaMA3 8B, so LLM capabilities stem from generative modeling rather than autoregression.",
+   "topics": [
+    "language models",
+    "diffusion models",
+    "masked diffusion",
+    "large-scale pretraining"
+   ],
+   "n_slides": 28,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 2,
+     "role": "title",
+     "headline": "The talk presents Large Language Diffusion Models.",
+     "summary": "Title slide with authors and affiliations, followed by a camera keyframe as the speaker introduces himself.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "hook",
+     "headline": "LLaDA breaks the autoregressive paradigm and generates fluent language through a diffusion process.",
+     "summary": "A chat sample where token shading shows the order in which tokens were unmasked during sampling.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "signpost",
+     "headline": "The talk has four parts: motivation, diffusion background, LLaDA, conclusion and outlook.",
+     "summary": "Outline slide listing four sections, the first posed as a question.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 9,
+     "role": "context",
+     "headline": "Generative models rest on three elements: architecture and scaling are converging, but the modeling paradigm is not unified.",
+     "summary": "A slide defines generative modeling as learning a high-dimensional distribution; a three-axis diagram is then built for architecture, scaling and modeling paradigm.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "insight",
+     "headline": "LLM properties such as instruction following, compression and scalability come from maximum-likelihood generative modeling, not exclusively from autoregression.",
+     "summary": "Text slide stating the maximum-likelihood principle and the claim that alternative pathways to LLM properties are possible.",
+     "devices": [
+      "text_slide",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "gap",
+     "headline": "Autoregressive models generate one token per pass and lack bidirectional modeling, which diffusion could address.",
+     "summary": "Video keyframe while the speaker lists efficiency and reasoning limits of autoregression and asks how to model text with diffusion.",
+     "devices": []
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "signpost",
+     "headline": "Section 2: diffusion background.",
+     "summary": "Outline slide with the second item highlighted.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 14,
+     "role": "context",
+     "headline": "Masked diffusion masks tokens with a random ratio and trains a Transformer with a cross-entropy loss that bounds the likelihood.",
+     "summary": "A video walks through the forward masking and reverse unmasking process; the next slide gives the model, the masked cross-entropy objective and a boxed statement that it upper-bounds the negative log-likelihood.",
+     "devices": [
+      "boxed_formula",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "context",
+     "headline": "Masked diffusion differs from BERT by its random mask ratio, which makes it a principled generative model.",
+     "summary": "Video keyframe while the speaker explains the relationship between masked diffusion models and BERT and the prior work that simplified the objective.",
+     "devices": []
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "signpost",
+     "headline": "Section 3: the new paradigm LLaDA.",
+     "summary": "Outline slide with the third item highlighted.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "overview",
+     "headline": "LLaDA follows the standard LLM pipeline of pretraining, supervised fine-tuning and sampling, all with masking.",
+     "summary": "Three-panel figure for random-mask pretraining, response-mask SFT and remasking-based generation with flexible order.",
+     "devices": [
+      "paper_figure_paste",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "results",
+     "headline": "LLaDA scales comparably to an autoregressive baseline trained on the same data.",
+     "summary": "Six scaling plots of benchmark scores against FLOPs for LLaDA and the autoregressive baseline.",
+     "devices": [
+      "small_multiples",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "results",
+     "headline": "Across about 20 benchmarks LLaDA 8B achieves overall performance comparable to LLaMA3 8B.",
+     "summary": "Two radar charts for base and instruct models with a coloured bottom caption.",
+     "devices": [
+      "takeaway_line",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "qualitative",
+     "headline": "LLaDA handles multi-turn dialogue, translation and complex instruction following.",
+     "summary": "A multi-round chat transcript with side labels for common-sense memory, multilinguality and complex instructions; one answer is boxed.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 24,
+     "role": "analysis",
+     "headline": "During sampling LLaDA obtains the final answer after 5 steps and the reasoning steps by step 10.",
+     "summary": "A grid of tokens shows a math answer being unmasked over generation steps 1, 5, 10 and 11, with the answer cells boxed and a fixed caption.",
+     "devices": [
+      "progressive_build",
+      "moving_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "results",
+     "headline": "LLaDA breaks the reversal curse, outperforming GPT-4o and Qwen on reversed poem completion.",
+     "summary": "Text plus a small table of forward and reversal accuracy on a Chinese poem dataset.",
+     "devices": [
+      "minimal_table",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "signpost",
+     "headline": "Section 4: conclusion and outlook.",
+     "summary": "Outline slide with the fourth item highlighted.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "recap",
+     "headline": "Autoregression is not the only path: to machines, language is a distribution.",
+     "summary": "The opening question returns with a one-line answer.",
+     "devices": [
+      "bookend",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "limitations",
+     "headline": "Diffusion language models face sparse supervision, an independence assumption, no KV cache and limited scale.",
+     "summary": "Bulleted list of challenges with a closing quotation.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "outlook",
+     "headline": "Removing the left-to-right inductive bias may lead to a more scalable training paradigm, as in the bitter lesson.",
+     "summary": "A timeline of computer vision removing human-designed inductive biases, a cartoon, a Rich Sutton quote and a closing question.",
+     "devices": [
+      "metaphor_figure",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "closing",
+     "headline": "Thanks, with homepage, code links and poster location.",
+     "summary": "Thank-you slide with poster location, links and a QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 31,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "NeurIPS bumper frame while Q&A begins.",
+     "devices": []
+    },
+    {
+     "page_start": 32,
+     "page_end": 34,
+     "role": "backup",
+     "headline": "Earlier scalability and benchmark slides are revisited to answer a question about in-context learning.",
+     "summary": "The scaling plots and radar charts are shown again during Q&A.",
+     "devices": [
+      "small_multiples"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2025-oral-118768",
+   "contribution": "theory",
+   "archetype": "question_driven",
+   "archetype_secondary": "theory_first",
+   "hook": "Benign overfitting and feature learning are named the two most fundamental phenomena of deep learning, each explained by a separate theory.",
+   "takeaway": "Large two-layer networks first learn features with no generalization gap on an O(1) timescale and only later overfit and unlearn features on a timescale proportional to width, driven by slow growth of second-layer weights.",
+   "topics": [
+    "deep learning theory",
+    "training dynamics",
+    "feature learning",
+    "benign overfitting",
+    "dynamical mean field theory"
+   ],
+   "n_slides": 26,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 2,
+     "role": "title",
+     "headline": "The talk presents Dynamical Decoupling of Generalization and Overfitting in Large Two-Layer Networks.",
+     "summary": "Title slide followed by a slide with the photo of the absent co-author.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Benign overfitting and feature learning are two foundational observations of modern deep learning.",
+     "summary": "Slide with a double-descent style train/test loss plot and a diagram of a model factored into a learned representation and a low-dimensional readout.",
+     "devices": []
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Neural tangent theory explains overfitting without feature learning, and multi-index theory explains feature learning without overfitting.",
+     "summary": "Two bulleted theory blocks each name what they cannot capture; a band then asks whether large networks overfit or feature-learn.",
+     "devices": [
+      "progressive_build",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "contributions",
+     "headline": "Networks do both on different timescales: early feature learning, late overfitting and unlearning.",
+     "summary": "A one-figure summary of train/test loss and second-layer norm over time with phase labels and a bottom summary band.",
+     "devices": [
+      "takeaway_line",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "signpost",
+     "headline": "The talk covers setting and puzzles, the mathematical approach, and quick dives into pure noise and a single-index model.",
+     "summary": "Numbered outline slide.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "context",
+     "headline": "The setting is a two-layer network with m neurons trained with square loss on a single-index model in the proportional limit.",
+     "summary": "Equations for the network, loss and data model, followed by a highlighted band defining the scaling limit and alpha.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "context",
+     "headline": "The NTK and mean-field theories predict different train/test behaviour and weight movement.",
+     "summary": "Two loss-versus-time plots contrast the kernel regime (train loss to zero, test at kernel error) with the mean-field regime (train close to test, toward Bayes).",
+     "devices": [
+      "side_by_side",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "question",
+     "headline": "Both behaviours occur in overparametrized networks, which raises three puzzles about interpolation, generalization and lazy networks.",
+     "summary": "The two regimes are attributed to initialization scale; a list of three puzzles is then revealed below the plots.",
+     "devices": [
+      "progressive_build",
+      "side_by_side",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 14,
+     "role": "insight",
+     "headline": "Dynamical decoupling: learning happens on an O(1) timescale and overfitting with feature unlearning on a timescale of order m.",
+     "summary": "A title-only 'Solution' page leads to the summary figure with two columns describing the early and late phases.",
+     "devices": [
+      "recurring_motif",
+      "parallel_columns",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 16,
+     "role": "analysis",
+     "headline": "Slow growth of the second-layer weight norm, which bounds the generalization gap, drives the transition.",
+     "summary": "The summary figure with the second-layer norm in red is paired with a Rademacher-complexity bound and the norm's scaling at the two timescales.",
+     "devices": [
+      "chart_annotation",
+      "recurring_motif",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "context",
+     "headline": "With second-layer weights fixed, gradient flow is a system of d coupled ODEs for d particles in R^m.",
+     "summary": "Equations writing the weight matrix by rows and the resulting gradient-flow system, with a trajectory sketch.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "method",
+     "headline": "Dynamical mean-field theory replaces the d particles with one particle subject to noise and memory, giving integral equations solved numerically.",
+     "summary": "Diagram equating d particle trajectories with one particle plus noise and memory, with bullets on the Gaussian approximation.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 20,
+     "role": "setup",
+     "headline": "Pure-noise case: Gaussian labels independent of inputs, so there is only optimization.",
+     "summary": "Section-divider band 'Quick dive: Pure noise' followed by the data model and the line 'No learning, just optimization!'.",
+     "devices": []
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "results",
+     "headline": "Theory matches simulations, and the time to interpolate grows with network width.",
+     "summary": "Train error over time for several widths with simulation dots and theory curves.",
+     "devices": [
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "results",
+     "headline": "Train-error curves collapse when time is rescaled by m, so interpolation happens on a timescale of order m.",
+     "summary": "Side-by-side plots of train error against t and against t/m.",
+     "devices": [
+      "before_after"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "analysis",
+     "headline": "The second-layer norm stays below sqrt(m) until t is of order m, marking the transition to overfitting.",
+     "summary": "Collapsed plot of rescaled second-layer norm against t/m with equations for complexity in the two regimes.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 25,
+     "role": "setup",
+     "headline": "Single-index case: labels depend on a one-dimensional projection plus noise.",
+     "summary": "Section-divider band 'Quick dive: Single index model' followed by the data model.",
+     "devices": []
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "insight",
+     "headline": "The same dynamical decoupling picture applies to the single-index model.",
+     "summary": "The summary figure and two-column description are shown again as a reminder.",
+     "devices": [
+      "recurring_motif",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "results",
+     "headline": "Theory predictions agree quantitatively with numerical experiments.",
+     "summary": "Train/test curves for several widths with simulation dots and theory lines.",
+     "devices": []
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "analysis",
+     "headline": "Second-layer weights grow later as width increases, explaining the delayed overfitting.",
+     "summary": "Paired plots of train/test error and second-layer weight growth with scaling equations.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 30,
+     "role": "recap",
+     "headline": "LeCun initialization skips feature learning, while mean-field initialization with early stopping avoids overfitting robustly.",
+     "summary": "The summary figure with practical consequences per initialization, ending in a 'Thank you!' band.",
+     "devices": [
+      "recurring_motif",
+      "bookend"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2025-oral-118784",
+   "contribution": "method",
+   "archetype": "question_driven",
+   "hook": "The title slide lists what the audience will get, ticking off headline wins over Transformers at 10B parameters and 1T tokens.",
+   "takeaway": "Memory Mosaics v2, built from simple associative memories under quick-learning pressure, beats Transformers by over 10% on new-knowledge and in-context learning at scale, even against Transformers trained on 8x more data.",
+   "topics": [
+    "language models",
+    "associative memory",
+    "compositionality",
+    "in-context learning",
+    "architecture"
+   ],
+   "n_slides": 32,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents Memory Mosaics at scale.",
+     "summary": "Title slide over a mosaic image with authors' photos and the full list of promised takeaways.",
+     "devices": [
+      "teaser_on_title"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 5,
+     "role": "contributions",
+     "headline": "Memory Mosaics give understanding of compositionality and outperform Transformers by over 10% at 10B scale, even with 8x more data.",
+     "summary": "The title-slide list is rebuilt item by item with green check marks for each headline result.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "signpost",
+     "headline": "The motivation of this work is to study compositionality.",
+     "summary": "Section divider with a mosaic image.",
+     "devices": []
+    },
+    {
+     "page_start": 7,
+     "page_end": 13,
+     "role": "gap",
+     "headline": "The space of environment combinations grows exponentially, so data cannot cover it and intelligence requires compositionality.",
+     "summary": "A hypercube of environment aspects (language, topic, tense) is built up from training cells to the unseen region, with bullets ending in 'Intelligence is here!'.",
+     "devices": [
+      "progressive_build",
+      "metaphor_figure",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 15,
+     "role": "gap",
+     "headline": "Decades of statistical and causal compositional models have failed, while Transformer-like models compose impressively but are not understood.",
+     "summary": "Bullets on failed approaches beside a chat showing a model changing tense, topic and language; the phrase about compositional abilities is underlined.",
+     "devices": [
+      "annotated_image",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 17,
+     "role": "question",
+     "headline": "How can a model be pushed to learn compositionality?",
+     "summary": "A centred question slide, then a note that Transformers are too inscrutable and a simpler model is needed.",
+     "devices": [
+      "question_slide",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "insight",
+     "headline": "Build the network as a stack of little prediction machines, each a simple associative memory.",
+     "summary": "Title 'The Detour: build a simple model' with two bullets.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 22,
+     "role": "method",
+     "headline": "Associative memory retrieves values by Gaussian kernel regression, which with normalized keys resembles a simpler attention.",
+     "summary": "Bullets and formulas are added step by step, ending with a callout comparing the formula to attention.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 27,
+     "role": "method",
+     "headline": "An associative memory unit stores pairs of past-key and near-future value and retrieves on the current key.",
+     "summary": "A unit diagram is annotated step by step with key and value time series and numbered compute/store steps at times T and T+1, ending with a callout on what keys and values define.",
+     "devices": [
+      "step_synced_diagram",
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 31,
+     "role": "insight",
+     "headline": "Training time-unrolled memories creates a quick-learning pressure because tail losses are low anyway.",
+     "summary": "A loss-per-position curve with a steamroller cartoon is annotated with three numbered callouts.",
+     "devices": [
+      "metaphor_figure",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 37,
+     "role": "insight",
+     "headline": "Learning to make memories learn quickly means learning what to predict, which is predictive disentanglement and enables compositionality.",
+     "summary": "The memory formula is annotated with bandwidth, kernel and 'learn what to predict' callouts, then arrows lead to disentanglement and compositionality.",
+     "devices": [
+      "equation_annotation",
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 38,
+     "role": "signpost",
+     "headline": "Practical approach: the Memory Mosaics v2 architecture.",
+     "summary": "Section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 39,
+     "page_end": 44,
+     "role": "overview",
+     "headline": "Memory Mosaics v2 replaces attention and position encoding with parallel long-term and short-term associative memories.",
+     "summary": "Transformer and Memory Mosaics v2 block diagrams side by side, with attention masks, highlighted differences and callouts added per click.",
+     "devices": [
+      "side_by_side",
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 45,
+     "page_end": 48,
+     "role": "method",
+     "headline": "Keys come from an RNN of the past, values from a convolution of the future, and bandwidth scales polynomially with position.",
+     "summary": "Formulas and small diagrams for value, key and bandwidth are added one per click, with trainable parameters in red.",
+     "devices": [
+      "progressive_build",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 49,
+     "page_end": 50,
+     "role": "setup",
+     "headline": "Memory Mosaics v2 and Transformers are compared at about 1.5B/200B-token and 8B/1T-token scale without SFT or RL.",
+     "summary": "Bullets on model sizes, pretraining at 4k context and fine-tuning at 32k, with a callout that the relevant properties come from pretraining.",
+     "devices": [
+      "text_slide",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 51,
+     "page_end": 52,
+     "role": "setup",
+     "headline": "Evaluation covers persistent knowledge, new knowledge and in-context learning, and only the latter two measure intelligence.",
+     "summary": "Three evaluation dimensions are listed next to the hypercube from the motivation, with a callout that the blue dimensions matter.",
+     "devices": [
+      "recurring_motif",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 53,
+     "page_end": 55,
+     "role": "results",
+     "headline": "On 19 persistent-knowledge benchmarks Transformers and Memory Mosaics perform closely.",
+     "summary": "Task description with an example question and a note that it does not measure intelligence, then a results table with averages highlighted.",
+     "devices": [
+      "progressive_build",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 56,
+     "page_end": 56,
+     "role": "ablation",
+     "headline": "Removing long-term memory after training barely hurts many common tasks while saving compute.",
+     "summary": "A table compares Memory Mosaics large with and without long-term memory, with a lobotomy illustration.",
+     "devices": [
+      "table_highlight",
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 57,
+     "page_end": 58,
+     "role": "setup",
+     "headline": "New-knowledge storing and retrieval uses RULER multi-document question answering.",
+     "summary": "Task description and example prompt, noting that memory-compression methods fail this task by construction.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 59,
+     "page_end": 63,
+     "role": "results",
+     "headline": "Memory Mosaics extrapolate 4-8x in context length and outperform fine-tuned Transformers by 12.3% absolute.",
+     "summary": "A results table is built click by click with callouts on Transformer failure beyond 4k, the effect of fine-tuning and Memory Mosaics' margin.",
+     "devices": [
+      "progressive_build",
+      "table_highlight",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 64,
+     "page_end": 65,
+     "role": "setup",
+     "headline": "In-context learning is tested as multi-class classification with semantic or anonymous labels.",
+     "summary": "Task description with example input and labels, plus a callout that anonymous labels are harder.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 66,
+     "page_end": 72,
+     "role": "results",
+     "headline": "Transformers degrade with more shots while Memory Mosaics improve, a 10-20% gap.",
+     "summary": "A 2x3 grid of accuracy-versus-shots plots is annotated click by click with axis explanations and callouts on each curve.",
+     "devices": [
+      "small_multiples",
+      "chart_annotation",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 73,
+     "page_end": 73,
+     "role": "results",
+     "headline": "The same conclusion holds for the larger 8B-scale models.",
+     "summary": "The same 2x3 grid for the large models.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 74,
+     "page_end": 75,
+     "role": "results",
+     "headline": "At the same parameter budget Memory Mosaics outperform Transformers by over 10%.",
+     "summary": "A scaling curve of new-knowledge accuracy against parameters, then a callout with the margin.",
+     "devices": [
+      "chart_then_claim",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 76,
+     "page_end": 76,
+     "role": "signpost",
+     "headline": "Foundational model: Transformer or Memory Mosaics?",
+     "summary": "Section divider phrased as a question.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 77,
+     "page_end": 78,
+     "role": "question",
+     "headline": "How much additional data does a Transformer need to match Memory Mosaics on out-of-distribution performance?",
+     "summary": "Bullets on investing in data versus new techniques, ending with a boxed question.",
+     "devices": [
+      "progressive_build",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 79,
+     "page_end": 79,
+     "role": "setup",
+     "headline": "Memory Mosaics are trained on 1T tokens and Transformers on 200B, 1T and 8T tokens.",
+     "summary": "Bullets with highlighted token counts and the evaluation dimensions, beside the hypercube.",
+     "devices": [
+      "recurring_motif",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 80,
+     "page_end": 83,
+     "role": "results",
+     "headline": "A Transformer trained on 8x more data still lags Memory Mosaics by 6.5% on new-knowledge retrieval.",
+     "summary": "A results table is annotated with callouts on the 12.3% and 6.5% gaps, ending with a box answering the opening question.",
+     "devices": [
+      "table_highlight",
+      "progressive_build",
+      "bookend"
+     ]
+    },
+    {
+     "page_start": 84,
+     "page_end": 86,
+     "role": "results",
+     "headline": "On anonymous-label in-context learning, 8x more data does not close the Transformer's gap.",
+     "summary": "Accuracy-versus-shots plots for semantic then anonymous labels with callouts.",
+     "devices": [
+      "chart_annotation",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 87,
+     "page_end": 88,
+     "role": "recap",
+     "headline": "Memory Mosaics split tasks into disentangled components and beat Transformers by over 10% even against 8x more data.",
+     "summary": "A bulleted conclusion slide, then a thank-you/Q&A slide repeating the TL;DR with a QR code and poster number.",
+     "devices": [
+      "text_slide",
+      "qr_link",
+      "bookend"
+     ]
+    },
+    {
+     "page_start": 89,
+     "page_end": 89,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "NeurIPS bumper frame during Q&A.",
+     "devices": []
+    },
+    {
+     "page_start": 90,
+     "page_end": 90,
+     "role": "backup",
+     "headline": "The associative memory unit slide is revisited to answer a Q&A question.",
+     "summary": "The annotated associative memory unit diagram is shown again.",
+     "devices": [
+      "annotated_image"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2025-oral-118938",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "archetype_secondary": "paper_order",
+   "hook": "The talk opens by reviewing video-based and 3D-based world models and their limits.",
+   "takeaway": "PlayerOne drives an egocentric world simulator with the user's full-body motion and keeps long-range consistency by reconstructing the scene while generating.",
+   "topics": [
+    "world models",
+    "video generation",
+    "egocentric video",
+    "human motion",
+    "3d consistency"
+   ],
+   "n_slides": 19,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents PlayerOne, an egocentric world simulator.",
+     "summary": "Title slide with authors, presenter and affiliation.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "gap",
+     "headline": "Video-based world models have limited interaction and weak 3D consistency, while 3D-based ones restrict interaction.",
+     "summary": "Video keyframe while the speaker reviews Genie, Matrix-Game, Cosmos and 3D world generators and their limitations.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Existing world models face two challenges: interaction and long-term consistency.",
+     "summary": "Bulleted slide listing the two challenges, each phrased as a question.",
+     "devices": [
+      "text_slide",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "insight",
+     "headline": "The most expressive interaction signal is the user's own full-body motion, not directional keys.",
+     "summary": "Video keyframe while the speaker argues for natural body motion as the interaction modality.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "insight",
+     "headline": "Reconstruct the scene while generating so the 3D reconstruction guides later frames.",
+     "summary": "'Key Insight' slide with a world-model icon branching into video frames and a point map.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "question",
+     "headline": "The goal is an immersive world model driven by a user's real actions from a single starting image.",
+     "summary": "Video keyframe while the speaker describes the goal with an example of a user reaching toward a character.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "overview",
+     "headline": "PlayerOne combines part-disentangled motion injection with scene-frame reconstruction in a diffusion transformer.",
+     "summary": "Overall pipeline figure with bullets naming the two components.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "Head motion is encoded as camera parameters and hand/body motion by a motion encoder, injected separately.",
+     "summary": "Part-disentangled motion injection figure with the rotation formula.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "Predicting point maps alongside video provides 3D structure that keeps generation consistent.",
+     "summary": "Generation-reconstruction loop figure.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "Training data come from text-conditioned egocentric pretraining and motion extracted from paired ego-exo videos.",
+     "summary": "Data construction pipeline figure with a dataset statistics table.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "qualitative",
+     "headline": "Generated egocentric videos follow the input motion and keep scenes consistent across diverse and stylized domains.",
+     "summary": "Long video keyframe while the speaker narrates applications (virtual petting, shopping, driving) and generated results.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 13,
+     "role": "ablation",
+     "headline": "Each PlayerOne component steadily improves the quantitative metrics.",
+     "summary": "An ablation table adding components one by one, followed by a short video of qualitative ablations.",
+     "devices": [
+      "paper_table_paste",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 15,
+     "role": "results",
+     "headline": "PlayerOne outperforms other world models on automatic metrics and user study scores.",
+     "summary": "Two comparison tables against Aether and Cosmos, then a short comparison video.",
+     "devices": [
+      "paper_table_paste",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "recap",
+     "headline": "Full-body interaction and reconstruct-while-generate enable immersive, consistent experiences.",
+     "summary": "Bulleted takeaway notes on interaction, consistency and applications.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "outlook",
+     "headline": "Future work includes event reasoning, streaming generation, multimodal and multiplayer interaction.",
+     "summary": "Four future-direction themes listed.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "closing",
+     "headline": "Q&A with links to the project.",
+     "summary": "Q&A slide with three QR codes.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "NeurIPS bumper frame during Q&A.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

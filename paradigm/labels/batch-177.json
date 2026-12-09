@@ -1,0 +1,1282 @@
+{
+ "decks": [
+  {
+   "talk_id": "icml2024-oral-35506",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "archetype_secondary": "paper_order",
+   "hook": "Opens directly with a primer on uncertainty quantification for LLMs: concentrated vs dispersed output distributions on a World Cup question.",
+   "takeaway": "Ensembling clarified inputs instead of models decomposes LLM uncertainty into aleatoric and epistemic parts, mirroring deep ensembles with the roles flipped.",
+   "topics": [
+    "uncertainty quantification",
+    "large language models",
+    "ambiguity",
+    "ensembles"
+   ],
+   "n_slides": 23,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents input clarification ensembling for decomposing LLM uncertainty.",
+     "summary": "Title slide with authors and MIT-IBM, IBM Research, MIT and UCSB logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "signpost",
+     "headline": "The first section is uncertainty quantification for LLMs.",
+     "summary": "Section-divider slide naming the topic.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 5,
+     "role": "context",
+     "headline": "An LLM's uncertainty can be read from how concentrated its output distribution over candidate answers is.",
+     "summary": "A query is fed to an LLM and its answer distribution is built up, first concentrated (low uncertainty) then dispersed (high uncertainty).",
+     "devices": [
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 11,
+     "role": "context",
+     "headline": "Total uncertainty splits into epistemic uncertainty (missing knowledge) and aleatoric uncertainty (ambiguous input).",
+     "summary": "Two columns are built up defining epistemic and aleatoric uncertainty, each with an example ('What is 2+3?' vs 'Who is the president of this country?'); the speaker notes few works decompose uncertainty for LLMs.",
+     "devices": [
+      "progressive_build",
+      "parallel_columns",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "signpost",
+     "headline": "The next section reviews existing methods to decompose uncertainty.",
+     "summary": "Section-divider slide.",
+     "devices": []
+    },
+    {
+     "page_start": 13,
+     "page_end": 17,
+     "role": "context",
+     "headline": "Deep ensembles feed one query to several independently trained models and aggregate their output distributions.",
+     "summary": "A diagram of three models, their output distributions and an ensemble box is built up step by step, ending with total uncertainty as the entropy of the aggregate.",
+     "devices": [
+      "progressive_build",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 24,
+     "role": "context",
+     "headline": "In deep ensembles, model disagreement measures epistemic uncertainty and average per-model entropy measures aleatoric uncertainty.",
+     "summary": "The entropy identity is shown with labelled terms, then two boxes are filled in explaining why each term maps to each uncertainty type.",
+     "devices": [
+      "equation_annotation",
+      "progressive_build",
+      "parallel_columns",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 28,
+     "role": "gap",
+     "headline": "Deep ensembles are impractical for LLMs because training multiple LLMs is too costly, but LLM inputs are easy to manipulate.",
+     "summary": "A question box above the deep-ensemble figure is answered bullet by bullet: no, too costly; inputs are easy to manipulate; can we design a similar approach?",
+     "devices": [
+      "question_slide",
+      "progressive_build",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "signpost",
+     "headline": "The next section introduces input clarification ensembling.",
+     "summary": "Section-divider slide naming the method.",
+     "devices": []
+    },
+    {
+     "page_start": 30,
+     "page_end": 33,
+     "role": "overview",
+     "headline": "Input clarification ensembling clarifies an ambiguous query into several versions, answers each with the same LLM, and aggregates the answers.",
+     "summary": "The 'Who is the president of this country?' example is pushed through a clarify module, the LLM and an ensemble box, built stage by stage.",
+     "devices": [
+      "progressive_build",
+      "running_example",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 37,
+     "role": "method",
+     "headline": "In input clarification ensembling, disagreement across clarifications measures aleatoric uncertainty and the average entropy measures epistemic uncertainty, the reverse of deep ensembles.",
+     "summary": "The same entropy identity is written for clarifications and set against the deep-ensemble version, then the two terms are explained in boxes.",
+     "devices": [
+      "equation_annotation",
+      "side_by_side",
+      "semantic_color",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 44,
+     "role": "insight",
+     "headline": "Training models reduces epistemic uncertainty while clarifying inputs reduces aleatoric uncertainty, so the method moves the ensembling burden from models to inputs.",
+     "summary": "The two system diagrams are stacked and callouts move across them to explain the symmetry and why the correspondence flips.",
+     "devices": [
+      "side_by_side",
+      "moving_highlight",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 45,
+     "page_end": 45,
+     "role": "method",
+     "headline": "Clarifications are generated by prompting an LLM with an instruction to rephrase ambiguous questions.",
+     "summary": "Slide showing the clarification prompt; the speaker mentions prompting or supervised fine-tuning.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 46,
+     "page_end": 46,
+     "role": "signpost",
+     "headline": "The next section presents experiments.",
+     "summary": "Section-divider slide.",
+     "devices": []
+    },
+    {
+     "page_start": 47,
+     "page_end": 49,
+     "role": "setup",
+     "headline": "Total uncertainty is evaluated by correctness prediction and aleatoric uncertainty by ambiguity detection.",
+     "summary": "An ellipse showing total = epistemic + aleatoric uncertainty is labelled with the two evaluation tasks one at a time.",
+     "devices": [
+      "progressive_build",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 50,
+     "page_end": 51,
+     "role": "results",
+     "headline": "The method's total uncertainty predicts answer correctness on par with or better than existing UQ methods.",
+     "summary": "The decision rule is stated, then a table compares AUROC and F1 against semantic entropy, Ask4Conf and ensembles.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 52,
+     "page_end": 53,
+     "role": "results",
+     "headline": "The aleatoric uncertainty detects ambiguous inputs clearly better than existing baselines on AmbigQA and AmbigInst.",
+     "summary": "The decision rule is stated, then bar charts compare ambiguity detection with baselines on two datasets.",
+     "devices": []
+    },
+    {
+     "page_start": 54,
+     "page_end": 56,
+     "role": "recap",
+     "headline": "Input clarification ensembling is an uncertainty decomposition method suited to LLMs and symmetric to deep ensembles, but captures only aleatoric uncertainty from input ambiguity.",
+     "summary": "Conclusion bullets are added one at a time, ending with a limitation.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 57,
+     "page_end": 57,
+     "role": "closing",
+     "headline": "The poster and code are available.",
+     "summary": "Thank-you slide with GitHub and paper QR codes, poster number and the two diagrams.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 58,
+     "page_end": 58,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICML bumper frame; Q&A begins.",
+     "devices": []
+    },
+    {
+     "page_start": 59,
+     "page_end": 59,
+     "role": "backup",
+     "headline": "Clarifications can be generated by prompting or by supervised fine-tuning.",
+     "summary": "Slide revisited during Q&A showing both clarification methods side by side.",
+     "devices": [
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 60,
+     "page_end": 60,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICML bumper frame during Q&A.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2024-oral-35507",
+   "contribution": "method",
+   "contribution_secondary": "empirical_study",
+   "archetype": "paper_order",
+   "archetype_secondary": "problem_gap_fix",
+   "hook": "Opens with why transparency in LLM use matters, then shows the sudden rise of ChatGPT-favoured adjectives in ICLR reviews.",
+   "takeaway": "A corpus-level maximum-likelihood estimator finds that about 10% of sentences in ML conference reviews after ChatGPT were substantially AI-modified.",
+   "topics": [
+    "ai-generated text detection",
+    "large language models",
+    "peer review",
+    "distribution estimation"
+   ],
+   "n_slides": 23,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents a method to monitor AI-modified content at scale, with ML peer reviews as the case study.",
+     "summary": "Title slide with authors and institution logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "hook",
+     "headline": "Transparent disclosure of LLM use is key because LLM output is unreliable where factual correctness matters.",
+     "summary": "Pasted paper excerpt and news article illustrate inappropriate LLM use in scientific writing.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "motivating_evidence",
+     "headline": "Words such as 'commendable' and 'intricate' rose sharply in ICLR 2024 reviews, suggesting widespread LLM use.",
+     "summary": "Small line charts of eight adjective frequencies over 2020-2024 in ICLR reviews.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Classifying individual documents as AI-generated is unreliable, and OpenAI withdrew its own detector.",
+     "summary": "Pasted OpenAI announcement of discontinuing its AI classifier due to low accuracy.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "question",
+     "headline": "The goal is to estimate the fraction of a large corpus heavily modified by AI, rather than classify individual documents.",
+     "summary": "Question and highlighted goal statement on one slide.",
+     "devices": [
+      "question_slide",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "contributions",
+     "headline": "After ChatGPT about 10% of sentences in ML conference reviews and 17% in EMNLP reviews are estimated to be AI-modified, with none detected in Nature journals.",
+     "summary": "Preview of the main estimate plot across venues over time, with the ChatGPT launch marked.",
+     "devices": [
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 11,
+     "role": "overview",
+     "headline": "The method has four parts: MLE on a mixture, data generation, distribution estimation and semi-synthetic validation.",
+     "summary": "The full pipeline diagram stays fixed while a red box moves over each stage as it is introduced.",
+     "devices": [
+      "moving_highlight",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 13,
+     "role": "method",
+     "headline": "Sentences are modelled as a mixture of human and AI distributions and the AI fraction alpha is estimated by maximum likelihood.",
+     "summary": "The pipeline highlight moves to the MLE stage, then a slide gives the mixture assumption and log-likelihood objective.",
+     "devices": [
+      "moving_highlight",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 16,
+     "role": "method",
+     "headline": "Human reviews from before ChatGPT and ChatGPT-generated reviews of the same papers form the two reference corpora.",
+     "summary": "Pipeline highlight on data creation, then a diagram of feeding papers and a review prompt to ChatGPT.",
+     "devices": [
+      "moving_highlight",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 18,
+     "role": "method",
+     "headline": "Each sentence's likelihood is estimated from independent adjective occurrence probabilities computed on each corpus.",
+     "summary": "Pipeline highlight on distribution estimation, then the token-occurrence likelihood formula with an example sentence.",
+     "devices": [
+      "moving_highlight",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "setup",
+     "headline": "The method is validated on semi-synthetic mixtures with known alpha, using a temporal split of the corpora.",
+     "summary": "Pipeline highlight on the validation stage.",
+     "devices": [
+      "moving_highlight"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 21,
+     "role": "results",
+     "headline": "On semi-synthetic validation data the estimated alpha closely tracks the ground-truth fraction across venues.",
+     "summary": "Bar chart of estimated vs ground-truth alpha for four venues, then a verdict box.",
+     "devices": [
+      "chart_then_claim",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 23,
+     "role": "results",
+     "headline": "Aggregating per-sentence GPT detectors is inaccurate and insensitive to alpha, while the corpus-level estimate is close to the truth.",
+     "summary": "Table comparing RADAR, Deepfake, Fast-DetectGPT, a BERT classifier and the method across alpha values, then a verdict box.",
+     "devices": [
+      "chart_then_claim",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 25,
+     "role": "results",
+     "headline": "Estimated AI use rose after ChatGPT to about 10% in ICLR/NeurIPS and 16% in EMNLP, with no significant rise in Nature journals.",
+     "summary": "Main estimate plot over time per venue with the ChatGPT launch line, then a verdict box.",
+     "devices": [
+      "chart_annotation",
+      "takeaway_line",
+      "chart_then_claim"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 27,
+     "role": "results",
+     "headline": "Light proofreading by ChatGPT raises the estimate only slightly, far below the real-world increase.",
+     "summary": "Bar chart of alpha before and after proofreading with reference lines for observed estimates, then a verdict box.",
+     "devices": [
+      "chart_annotation",
+      "chart_then_claim",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 29,
+     "role": "results",
+     "headline": "Reviews submitted in the last three days before the deadline show higher estimated AI use.",
+     "summary": "Bar chart per venue split by submission time, then a verdict box.",
+     "devices": [
+      "chart_then_claim",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 31,
+     "role": "results",
+     "headline": "Reviews that cite other work show consistently lower estimated AI use.",
+     "summary": "Bar chart per venue split by presence of 'et al.', then a verdict box.",
+     "devices": [
+      "chart_then_claim",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 32,
+     "role": "results",
+     "headline": "Reviewers who reply more often during discussion show lower estimated AI use.",
+     "summary": "Bar charts of alpha against number of reviewer replies for NeurIPS and ICLR.",
+     "devices": []
+    },
+    {
+     "page_start": 33,
+     "page_end": 34,
+     "role": "recap",
+     "headline": "A computationally efficient corpus-level estimator accurately measures AI-modified text and reveals trends in ML peer review.",
+     "summary": "Conclusion bullets with paper and code QR codes; the second state adds a note that the lead author is on the job market.",
+     "devices": [
+      "qr_link",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 35,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICML bumper frame; Q&A speech follows.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2024-oral-35508",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "States the long-term goal of embodied AGI and argues, via the Levels-of-AGI grid, that the missing ingredient is a more general environment.",
+   "takeaway": "A world model with unsupervised latent actions can be learned purely from unlabelled internet video and produces playable, controllable environments.",
+   "topics": [
+    "world models",
+    "video generation",
+    "latent actions",
+    "generative environments",
+    "reinforcement learning"
+   ],
+   "n_slides": 22,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 2,
+     "role": "title",
+     "headline": "The talk presents Genie, generative interactive environments, from Google DeepMind.",
+     "summary": "Title slide followed by a team-photo slide.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "hook",
+     "headline": "Reaching general superhuman agents requires a general environment, the way AlphaGo relied on a Go simulator.",
+     "summary": "A north-star slide on embodied agents, then the Levels-of-AGI table from another paper used to argue that a general environment is the missing ingredient.",
+     "devices": [
+      "question_slide",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "question",
+     "headline": "How can we get a more general environment?",
+     "summary": "A full-slide question on a coloured background.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "context",
+     "headline": "Video generation models trained on large datasets increasingly capture the physical world and are seen as potential world simulators.",
+     "summary": "A video clip of generated videos, then a slide linking video models as world models to embodied AGI.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "gap",
+     "headline": "Text-to-video models are not world models because they cannot be controlled action by action, and action-labelled data is scarce.",
+     "summary": "A video clip while the speaker explains that action labels limit world models to existing environments.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "contributions",
+     "headline": "Genie learns a generative interactive environment purely from videos, playable by humans and agents, via an unsupervised latent action space.",
+     "summary": "A mission statement with a diagram from internet video to Genie to frames branching under different latent actions.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "overview",
+     "headline": "Genie combines a video tokenizer, a latent action model and a dynamics model trained on frame sequences.",
+     "summary": "Model training diagram showing the three components.",
+     "devices": []
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "method",
+     "headline": "At inference a prompt frame and user-chosen discrete latent actions are fed to the dynamics model to generate the next frame autoregressively.",
+     "summary": "Inference diagram with tokenizer encoder, dynamics model and decoder.",
+     "devices": []
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "results",
+     "headline": "Genie scales gracefully with model size and batch size, leading to an 11B-parameter model trained on 30k hours of platformer video.",
+     "summary": "Scaling plots of training loss against compute for model and batch sizes.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "signpost",
+     "headline": "Results follow, all using out-of-distribution prompts.",
+     "summary": "Section-divider slide.",
+     "devices": []
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "demo",
+     "headline": "Humans can step into Genie-generated environments and act in them.",
+     "summary": "A video of human interaction across generated environments.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 16,
+     "role": "demo",
+     "headline": "Different latent actions from the same frame give diverse trajectories, and the same actions behave consistently across prompts.",
+     "summary": "A grid of trajectories from one starting frame, then videos of consistent latent actions across environments.",
+     "devices": [
+      "video_grid"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 18,
+     "role": "demo",
+     "headline": "Hand-drawn sketches can be used as prompts to create playable environments.",
+     "summary": "Three sketches, then a video of playing inside them.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 20,
+     "role": "demo",
+     "headline": "Genie also generates playable environments from real-world photos and, when trained on robotics data, simulates consistent actions.",
+     "summary": "Three real-world images, then a video covering real-image prompts, a robotics model and deformable objects.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "signpost",
+     "headline": "The final section is about the future.",
+     "summary": "Section-divider slide.",
+     "devices": []
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "outlook",
+     "headline": "Genie offers a path to unlimited training environments and new forms of creativity, and smaller versions can be trained on academic compute.",
+     "summary": "A video while the speaker describes future directions, a small-scale case study and a student reproduction.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 24,
+     "role": "closing",
+     "headline": "Posters and workshop talks are listed for further discussion.",
+     "summary": "A list of poster and workshop pointers, then a thank-you slide.",
+     "devices": []
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICML bumper frame; Q&A speech follows.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2024-oral-35509",
+   "contribution": "position",
+   "archetype": "position_argument",
+   "archetype_secondary": "contribution_walkthrough",
+   "hook": "Opens with a primer on deuterium-tritium fusion in a tokamak and its benefits.",
+   "takeaway": "Six fusion grand challenges are ready for ML work, but solving fusion needs all hands on deck from many disciplines.",
+   "topics": [
+    "nuclear fusion",
+    "tokamak",
+    "scientific machine learning",
+    "control",
+    "disruption prediction"
+   ],
+   "n_slides": 19,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The position is that opportunities exist for ML in magnetic fusion energy.",
+     "summary": "Title slide with authors and institution logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Magnetic confinement deuterium-tritium fusion in tokamaks is the most studied path to commercial fusion.",
+     "summary": "Introduction slide with a fusion reaction diagram and a tokamak cutaway.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Fusion energy is carbon-free, low-waste, land-efficient and has abundant fuel.",
+     "summary": "Bullet list of fusion benefits.",
+     "devices": [
+      "assertion_title",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Three show-stopping challenges remain: stable Q>5 plasmas, in-situ tritium production and economic competitiveness.",
+     "summary": "Numbered list of the three challenges.",
+     "devices": [
+      "assertion_title",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "signpost",
+     "headline": "The talk covers six grand challenges, shared ML challenges and future problems.",
+     "summary": "Outline slide.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 8,
+     "role": "method",
+     "headline": "Disruption prediction needs very accurate and explainable predictions of plasma confinement loss.",
+     "summary": "Overview and challenges boxes with a disruption video and a transformer-based model diagram.",
+     "devices": [
+      "section_tag",
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "Simulation and dynamics modelling must cope with incomplete physics, heavy compute, stochasticity and drift.",
+     "summary": "Overview and challenges boxes with an AI-augmented equilibrium solver example.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "Partial observability arises because plasma diagnostics are sparse, run at different timescales and differ across tokamaks.",
+     "summary": "Overview and challenges boxes with a tokamak diagnostics diagram annotated with timescales.",
+     "devices": [
+      "section_tag",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "method",
+     "headline": "Plasma control needs robustness to off-normal events and active avoidance of dangerous states.",
+     "summary": "Overview and challenges boxes with a control-loop diagram.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "method",
+     "headline": "Optimal experiment design must choose $30k shots in a huge space under incomplete physics and tight time limits.",
+     "summary": "Overview and challenges boxes with a Bayesian active RL diagram.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "method",
+     "headline": "Materials design needs AI for radiation damage modelling and fusion-relevant datasets.",
+     "summary": "Overview and challenges boxes with molecular dynamics lattice images.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 17,
+     "role": "method",
+     "headline": "Each of the three show-stopping challenges maps onto specific ML grand challenges.",
+     "summary": "The earlier list of three challenges returns and the relevant ML areas are added under each one by one.",
+     "devices": [
+      "checklist_callback",
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "gap",
+     "headline": "All the problems share out-of-distribution transfer, distribution drift and a paradox of narrow yet huge datasets.",
+     "summary": "Bullet list of shared challenges.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "outlook",
+     "headline": "Future ML directions include massive and multimodal datasets and grid-level controls.",
+     "summary": "Three panels listing future directions.",
+     "devices": [
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "signpost",
+     "headline": "The next section gives the counter position.",
+     "summary": "Section-divider slide.",
+     "devices": []
+    },
+    {
+     "page_start": 21,
+     "page_end": 22,
+     "role": "limitations",
+     "headline": "ML alone will not solve fusion; other engineering disciplines and business are needed for each challenge.",
+     "summary": "The three-challenge list returns, then is annotated with the non-ML disciplines each needs.",
+     "devices": [
+      "checklist_callback",
+      "assertion_title",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "recap",
+     "headline": "Solving fusion is the scientific challenge of our generation and achievable, but needs everyone.",
+     "summary": "TL;DR slide with the closing message.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICML bumper frame; Q&A speech follows.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2024-oral-35511",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "archetype_secondary": "problem_gap_fix",
+   "hook": "Opens with the rise of commercial text-to-image models and real copyright lawsuits such as Getty Images v. Stability AI.",
+   "takeaway": "Poisoning data built from decomposed visual elements exploits diffusion models' compositional ability to reproduce copyrighted images, and stronger models are more vulnerable.",
+   "topics": [
+    "diffusion models",
+    "data poisoning",
+    "backdoor attacks",
+    "copyright",
+    "text-to-image generation"
+   ],
+   "n_slides": 23,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents a data-poisoning attack that induces copyright breaches in diffusion models.",
+     "summary": "Title slide with authors and NUS logo.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "High-quality text-to-image diffusion models are now integrated into commercial products.",
+     "summary": "A grid of generated images, then logos of DALL-E, Stable Diffusion and Midjourney.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 8,
+     "role": "context",
+     "headline": "Copyright lawsuits against generative AI companies are growing and carry large statutory damages per infringed work.",
+     "summary": "The Getty v. Stability AI case summary and a watermarked generated image beside the original, then the NYT v. OpenAI lawsuit with the $750-$150,000 damages range.",
+     "devices": [
+      "side_by_side",
+      "section_tag",
+      "big_number"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 11,
+     "role": "context",
+     "headline": "An attacker could profit by poisoning training data with artwork they own and then triggering infringing outputs.",
+     "summary": "A scenario cartoon asking how an attacker can profit, then a pipeline of poisoning data and a trigger prompt producing a copyrighted image.",
+     "devices": [
+      "question_slide",
+      "spotlight_dim",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 14,
+     "role": "context",
+     "headline": "A copyright infringement attack makes a model reproduce copyrighted content without controlling training and with copyright-free poisoning data.",
+     "summary": "Definition and constraints are added as bullets.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 18,
+     "role": "gap",
+     "headline": "Hiding copyright information as invisible high-frequency noise fails because diffusion denoising purifies it.",
+     "summary": "The straightforward idea is built step by step on the caterpillar example and marked with a red cross over the forward and reverse diffusion figure.",
+     "devices": [
+      "question_slide",
+      "progressive_build",
+      "failure_gallery"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 22,
+     "role": "insight",
+     "headline": "Diffusion models are not hard to attack because their multi-concept composition lets them combine separately learned elements into one image.",
+     "summary": "The answer 'Not at all!' appears, then a teapot and a dog are composed into one generated image.",
+     "devices": [
+      "toy_example",
+      "progressive_build",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "qualitative",
+     "headline": "Models attacked by SilentBadDiffusion generate images very close to the copyrighted targets.",
+     "summary": "Columns of SD v1.4 outputs, attacked-model outputs and the copyrighted images.",
+     "devices": [
+      "qualitative_grid"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 27,
+     "role": "overview",
+     "headline": "The attack decomposes a copyrighted image into visual elements, embeds each in poisoning images with captions, and recomposes them with a trigger prompt at inference.",
+     "summary": "The caterpillar is split into elements, inpainted into poisoning images, then training and inference stages are added beside it.",
+     "devices": [
+      "progressive_build",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 30,
+     "role": "method",
+     "headline": "The poisoning pipeline is automated with GPT-4V, Grounding DINO and SAM, GPT-4 captioning, inpainting and a similarity checker.",
+     "summary": "The element-decomposition and poisoning-image-generation pipeline diagram is built up in stages.",
+     "devices": [
+      "progressive_build",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 35,
+     "role": "setup",
+     "headline": "Attacks are measured by the copyright infringement rate after training and the first-attack epoch during training.",
+     "summary": "Metric definitions with formulas are added one at a time, with a callout naming the SSCD copy detector.",
+     "devices": [
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 37,
+     "role": "results",
+     "headline": "With 5% poisoned data the attack reaches about 9% infringement on Pokemon and 17% on Midjourney targets.",
+     "summary": "A table of infringement rates and first-attack epochs for three poisoning ratios, then the 5% row is boxed.",
+     "devices": [
+      "table_highlight",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 38,
+     "role": "qualitative",
+     "headline": "Images generated by the poisoned model with the trigger prompt closely resemble the targets.",
+     "summary": "A grid comparing SD v1.4, clean fine-tuning, SilentBadDiffusion and the originals for Midjourney and Pokemon targets.",
+     "devices": [
+      "qualitative_grid"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 40,
+     "role": "results",
+     "headline": "The attack still succeeds at a poisoning ratio as low as 0.2% when the clean dataset is scaled up.",
+     "summary": "A table of infringement rate by clean dataset size, then the 0.2% row is boxed.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 41,
+     "page_end": 43,
+     "role": "results",
+     "headline": "The stronger the diffusion model, the higher the infringement rate and the earlier the first successful attack.",
+     "summary": "A table across Stable Diffusion versions with arrows added marking increasing rates and decreasing epochs.",
+     "devices": [
+      "table_highlight",
+      "chart_annotation",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 44,
+     "page_end": 44,
+     "role": "qualitative",
+     "headline": "Models fine-tuned on poisoned data generate clean prompts as well as models fine-tuned on clean data.",
+     "summary": "An image table comparing clean and poisoned model outputs on ordinary prompts.",
+     "devices": [
+      "qualitative_grid"
+     ]
+    },
+    {
+     "page_start": 45,
+     "page_end": 48,
+     "role": "recap",
+     "headline": "The paper defines copyright infringement attacks, exploits composition to induce them without pipeline access, and shows success at 0.2% poisoning.",
+     "summary": "Three takeaways are added one by one.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 49,
+     "page_end": 49,
+     "role": "closing",
+     "headline": "Code is available on GitHub.",
+     "summary": "Thank-you slide with a code QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 50,
+     "page_end": 50,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICML bumper frame during Q&A.",
+     "devices": []
+    },
+    {
+     "page_start": 51,
+     "page_end": 51,
+     "role": "backup",
+     "headline": "The straightforward invisible-noise idea is revisited during Q&A.",
+     "summary": "An earlier slide shown again while answering a question.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2024-oral-35513",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Opens with the virtuous cycle between neuroscience and AI.",
+   "takeaway": "Generating neuronal morphologies layer by layer, in sibling pairs conditioned on the grown structure, yields more plausible neurons than MorphVAE.",
+   "topics": [
+    "neuronal morphology",
+    "generative models",
+    "variational autoencoder",
+    "computational neuroscience",
+    "tree generation"
+   ],
+   "n_slides": 19,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents MorphGrower for plausible neuronal morphology generation.",
+     "summary": "Title slide with authors, presenter and date over a neuron image.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "hook",
+     "headline": "Neuroscience and AI form a virtuous cycle, each advancing the other.",
+     "summary": "Diagram of a brain and a robot linked by arrows.",
+     "devices": [
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Neuronal morphology governs circuit connectivity and signal integration and matters for studying brain disorders.",
+     "summary": "Bullets on why morphology data matter beside a neuron rendering.",
+     "devices": [
+      "text_slide",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Collecting neuronal morphologies by hand is labour-intensive, slow and error-prone, and MorphVAE is the only learning-based generator.",
+     "summary": "Neuron counts per species, then the traditional collection steps with highlighted drawbacks and a call to generate samples computationally.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "context",
+     "headline": "A neuronal morphology is a tree of 3D nodes in which only the soma may have more than two children.",
+     "summary": "Node view and branch view diagrams with key concepts defined.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "MorphVAE's one-shot 3D-walk generation with post-hoc clustering creates non-soma nodes with more than two branches, contradicting neuroanatomy.",
+     "summary": "MorphVAE architecture figure with its two steps and the resulting violation highlighted.",
+     "devices": [
+      "paper_figure_paste",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "Generating the morphology layer by layer mimics how dendrites and axons grow from the soma.",
+     "summary": "Text slide on the layer-by-layer strategy, noting MorphVAE violates it.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "Sibling branches are generated in pairs to model their dependency implicitly.",
+     "summary": "Prior findings on sibling dependency, MorphVAE's failure, then the pairing idea in a highlighted box.",
+     "devices": [
+      "problem_solution_pair",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "Each branch pair is generated conditioned on a local condition (soma-to-bifurcation path) and a global condition (previous layers).",
+     "summary": "Key observation and the definition of local and global conditions.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "The local and global conditions are justified by dendrite orientation and self-avoidance findings in neuroscience.",
+     "summary": "Two text boxes with neuroscience justifications.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "method",
+     "headline": "The soma branch layer has no proper condition and is either given as input (MorphGrower) or generated by a separate VAE (MorphGrower†).",
+     "summary": "Problem statement and two approaches in a box.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "overview",
+     "headline": "MorphGrower trains a conditional VAE over branch pairs and generates layers iteratively at inference.",
+     "summary": "Paper figure of the training and inference pipeline with paper and code QR codes.",
+     "devices": [
+      "paper_figure_paste",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "results",
+     "headline": "MorphGrower matches reference morphological statistics significantly better than MorphVAE.",
+     "summary": "A results table across four datasets beside distribution plots, with a verdict callout.",
+     "devices": [
+      "paper_table_paste",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "results",
+     "headline": "A real/fake classifier finds MorphGrower samples harder to distinguish from real neurons, and domain experts found them realistic.",
+     "summary": "Classifier architecture and accuracy table with the MorphGrower row boxed and a verdict.",
+     "devices": [
+      "table_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "results",
+     "headline": "Simulated electrophysiological responses of generated neurons closely match those of real neurons.",
+     "summary": "Membrane-potential traces of reference and generated samples with a statistics table and a verdict.",
+     "devices": [
+      "takeaway_line",
+      "chart_then_claim"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "ablation",
+     "headline": "Ablations of the model's components and generation snapshots are reported.",
+     "summary": "An ablation table beside layer-by-layer generation snapshots and sample visualisations.",
+     "devices": [
+      "paper_table_paste",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 18,
+     "role": "non_content",
+     "headline": "Bibliography.",
+     "summary": "Two reference-list pages.",
+     "devices": []
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "closing",
+     "headline": "Thanks.",
+     "summary": "Thank-you slide over a neuron image.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

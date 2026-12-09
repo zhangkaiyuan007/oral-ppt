@@ -1,0 +1,1124 @@
+{
+ "decks": [
+  {
+   "talk_id": "iclr2026-oral-10006994",
+   "contribution": "benchmark_dataset",
+   "contribution_secondary": "system",
+   "archetype": "artifact_tour",
+   "hook": "Asks why we should care about scaling agent SFT and why it is not yet common despite many agent datasets.",
+   "takeaway": "A simple shared protocol for agent trajectories turns heterogeneous datasets into one training resource, cutting conversion effort from quadratic to linear and improving fine-tuned agents.",
+   "topics": [
+    "llm agents",
+    "supervised fine-tuning",
+    "data standardization",
+    "agent datasets"
+   ],
+   "n_slides": 19,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Agent Data Protocol is joint work from CMU, OSU, HKU, Duke, Fujitsu and All Hands AI.",
+     "summary": "Title slide with authors and institution logos; the speaker introduces herself and the collaborators.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Agent SFT has been shown to be powerful, with many existing agent datasets available.",
+     "summary": "Built slide listing agent datasets and stating that agent supervised fine-tuning can be powerful, ending with the question why it is not common.",
+     "devices": [
+      "progressive_build",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Existing agent datasets differ in prompts, toolkits and action spaces, so they cannot simply be pooled.",
+     "summary": "The dataset list is shown next to question boxes for prompts, toolkits and action spaces; the speaker contrasts AX-tree vs HTML logging in two web datasets.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "Agent SFT is held back by costly data curation, heterogeneous formats and hard cross-dataset analysis.",
+     "summary": "A tree diagram of three challenges and limitations, closing with the line 'We need to bridge the gap'.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 10,
+     "role": "question",
+     "headline": "A bridging format must be simple, standardized and expressive.",
+     "summary": "Each challenge is crossed out in red as a matching design principle (simplicity, standardization, expressiveness) is ticked in.",
+     "devices": [
+      "progressive_build",
+      "problem_solution_pair"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 14,
+     "role": "method",
+     "headline": "An ADP trajectory consists of an ID, a content sequence of typed actions and observations, and a details field with source and license.",
+     "summary": "The schema boxes are expanded one by one: content into API/code/message actions and text/web observations, then details into source, license, count and note.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 21,
+     "role": "example",
+     "headline": "Raw web, code and message steps map one-to-one onto ADP action and observation objects that together form a trajectory.",
+     "summary": "A conversion example builds raw-data steps on the left and their ADP objects on the right, ending with the assembled trajectory object.",
+     "devices": [
+      "progressive_build",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 26,
+     "role": "overview",
+     "headline": "ADP sits between raw datasets and framework-specific SFT formats as a single bridge.",
+     "summary": "The three-stage pipeline (raw data, ADP, OpenHands/SWE-Agent/AgentLab SFT) is built up, then a question asks why not train one model directly on ADP, answered by framing ADP as a bridge.",
+     "devices": [
+      "progressive_build",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 28,
+     "role": "method",
+     "headline": "With ADP the number of converters grows linearly (D+A) instead of quadratically (DxA).",
+     "summary": "Side-by-side converter graphs without and with ADP, the latter routing all datasets through one standardized hub.",
+     "devices": [
+      "progressive_build",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "method",
+     "headline": "A shared format makes cross-dataset statistics such as rounds, action mix and function-thought rate directly comparable.",
+     "summary": "A table of per-dataset statistics computed over the ADP-converted corpus.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "setup",
+     "headline": "Qwen2.5-Coder-Instruct 7B/14B/32B are trained in three agent harnesses and evaluated on SWE-Bench, WebArena, AgentBench and GAIA.",
+     "summary": "Two-column training vs evaluation boxes with references.",
+     "devices": [
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 33,
+     "role": "results",
+     "headline": "Fine-tuning on ADP data consistently improves performance across model sizes, benchmarks and harnesses, reaching SOTA or near-SOTA.",
+     "summary": "Line plots of performance vs model size for ADP-tuned and base models with a callout and a red 'SOTA or near-SOTA!' line.",
+     "devices": [
+      "progressive_build",
+      "assertion_title",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 34,
+     "role": "results",
+     "headline": "Training on the diverse ADP mixture beats single-source data targeted at each benchmark.",
+     "summary": "Dumbbell chart of single-source vs ADP data accuracy on four benchmarks with gains labelled.",
+     "devices": [
+      "chart_annotation",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 35,
+     "role": "method",
+     "headline": "ADP makes adapting to a new agent harness a linear rather than quadratic effort.",
+     "summary": "An illustrative curve of lines of code vs number of datasets for quadratic vs linear effort.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 38,
+     "role": "recap",
+     "headline": "ADP is an interlingua that reduces community effort to linear and improves agent performance.",
+     "summary": "Conclusion bullets revealed one at a time.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 41,
+     "role": "outlook",
+     "headline": "Next steps are multimodal ADP, standardizing environments and evaluation, and stronger validated conversion.",
+     "summary": "Future-work bullets revealed one at a time.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 42,
+     "page_end": 42,
+     "role": "closing",
+     "headline": "The website hosts the demo, code and paper, and dataset developers are invited to contribute.",
+     "summary": "Resources slide with URL and QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10007014",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Walks through a scenario where an adversary downloads a shared model and serves it under their own name, asking how the provider can tell.",
+   "takeaway": "Distilling a red-green watermark that fires only in a chosen semantic domain gives LLM fingerprints that are stealthy and robust to common model modifications.",
+   "topics": [
+    "llm fingerprinting",
+    "watermarking",
+    "model ownership",
+    "llm security"
+   ],
+   "n_slides": 21,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents LLM fingerprinting via semantically conditioned watermarks from SRI Lab at ETH Zurich.",
+     "summary": "Title slide with author photos and lab logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Fingerprinting asks whether an adversary's API is serving a model the provider released.",
+     "summary": "An icon diagram is built up: provider trains and shares a model, an adversary downloads and serves it, ending with the provider's question bubble.",
+     "devices": [
+      "progressive_build",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 8,
+     "role": "context",
+     "headline": "Fingerprinting matters for enforcing licenses and for business analytics.",
+     "summary": "The provider's question bubble is joined by two motivation boxes.",
+     "devices": [
+      "progressive_build",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 12,
+     "role": "gap",
+     "headline": "The adversary can fine-tune, quantize or prune the model, control sampling, add active defenses, and the provider only has black-box access.",
+     "summary": "The adversary pipeline diagram gains callouts for each modification and the black-box constraint.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 16,
+     "role": "context",
+     "headline": "Existing fingerprints use a query-key paradigm: a predefined query should elicit a trained-in key.",
+     "summary": "A chat window shows a decrypt query and the fingerprint key being returned, with callouts explaining each part.",
+     "devices": [
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 20,
+     "role": "gap",
+     "headline": "Query-key fingerprints are not stealthy, since queries can be blocked, and not robust, since modifications erase the key.",
+     "summary": "The same chat now returns 'I can't help you' with red crosses for 'Stealthy' and 'Robust' and callouts giving each reason.",
+     "devices": [
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 23,
+     "role": "insight",
+     "headline": "Use many normal queries from a semantic domain for stealth and a statistical signal accumulated over tokens for robustness.",
+     "summary": "The chat example is reworked with a French prompt and colored tokens, with paired 'instead of' callouts for stealth and robustness.",
+     "devices": [
+      "progressive_build",
+      "problem_solution_pair",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 27,
+     "role": "question",
+     "headline": "Three challenges remain: a token-accumulating statistical signal, preserving model quality, and embedding the paradigm in the model.",
+     "summary": "Three challenge boxes are revealed, then two are greyed out to focus on the first.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim",
+      "checklist_callback"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 35,
+     "role": "context",
+     "headline": "Red-green watermarks boost green-listed tokens at generation and detect them with a binomial test whose power grows with length.",
+     "summary": "Background on the Kirchenbauer watermark built step by step on the sentence 'ETH is a great research institution', from vocabulary split to p-value.",
+     "devices": [
+      "progressive_build",
+      "running_example",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 42,
+     "role": "method",
+     "headline": "Semantically conditioned watermarks distill the watermark into the model on a target domain while regularizing it away elsewhere.",
+     "summary": "The challenge list returns with the first ticked; the method diagram then builds base model, target and regularization data, two losses, and outputs that are watermarked in French but not in English.",
+     "devices": [
+      "checklist_callback",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 43,
+     "page_end": 45,
+     "role": "results",
+     "headline": "A random French query is enough to detect the fingerprint, with no false positives and 100% detection across three models.",
+     "summary": "A chat answer is colored, passed to a binomial test and flagged as detected, with a callout box of the aggregate result.",
+     "devices": [
+      "progressive_build",
+      "assertion_title",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 46,
+     "page_end": 47,
+     "role": "results",
+     "headline": "Benchmark accuracy is almost unchanged outside the domain with a minor drop inside it.",
+     "summary": "Bar chart of benchmark accuracies with and without the fingerprint, with a bracket moving from out-of-domain to in-domain bars.",
+     "devices": [
+      "moving_highlight",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 48,
+     "page_end": 59,
+     "role": "results",
+     "headline": "Unlike the IF and SF baselines, the fingerprint is detected in every tested deployment scenario across three models.",
+     "summary": "The two query-key baselines are introduced, then a table is built row group by row group (sampling, quantization, pruning, fine-tuning, active defenses) and filled with green/red detection cells, with takeaway boxes added.",
+     "devices": [
+      "progressive_build",
+      "table_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 60,
+     "page_end": 64,
+     "role": "results",
+     "headline": "Against paraphrasing and adversarial paraphrasing, detection is recovered by scaling the number of queries.",
+     "summary": "Detectability vs number of queries is plotted one curve at a time, ending with a takeaway box.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 65,
+     "page_end": 65,
+     "role": "recap",
+     "headline": "The semantic-domain statistical-signal paradigm yields fingerprints robust to modifications and strong adversaries.",
+     "summary": "A summary slide of four thumbnails of earlier key slides.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 66,
+     "page_end": 66,
+     "role": "closing",
+     "headline": "Paper and code are available via QR code and the poster is in pavilion 4.",
+     "summary": "QR code over a faded summary with a poster pointer.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 67,
+     "page_end": 67,
+     "role": "non_content",
+     "headline": "Venue bumper frame.",
+     "summary": "ICLR bumper; the attached speech is audience Q&A.",
+     "devices": []
+    },
+    {
+     "page_start": 68,
+     "page_end": 68,
+     "role": "backup",
+     "headline": "Under the null hypothesis token colors are random, so the green count follows a binomial distribution.",
+     "summary": "The watermark-detection slide is revisited to answer a Q&A question about the null hypothesis.",
+     "devices": [
+      "annotated_image"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10007021",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Title asks whether MARL is really needed for order dispatch on ride-sharing platforms.",
+   "takeaway": "A centralized single-agent RL framework with a BERT backbone, action decomposition and MARL pre-training outperforms MARL dispatchers by about 14% reward.",
+   "topics": [
+    "reinforcement learning",
+    "order dispatch",
+    "ride-sharing",
+    "multi-agent rl",
+    "transformers"
+   ],
+   "n_slides": 20,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Triple-BERT asks whether MARL is needed for ride-sharing order dispatch.",
+     "summary": "Title slide with authors and affiliation.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "signpost",
+     "headline": "The talk covers introduction, methodology, experiments and conclusion.",
+     "summary": "Outline slide with the first section highlighted.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Ride-sharing dispatch assigns arriving trips to vehicles that can serve several trips concurrently.",
+     "summary": "Bullet slide defining large-scale trip-vehicle dispatch, the ride-sharing task and its key spatial factors.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "The observation and action spaces explode, with about 10^30 actions for 1,000 vehicles and 10 trips.",
+     "summary": "Bullets with formulas bounding observation and action space size as a curse of dimensionality.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Independent and CTDE MARL suffer from instability, poor cooperation, sample scarcity, credit assignment and dimensionality.",
+     "summary": "Bullet list of MARL challenges above a table comparing prior dispatch methods with Triple-BERT by type, algorithm and backbone.",
+     "devices": [
+      "field_map",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "signpost",
+     "headline": "Section two presents the centralized SARL framework.",
+     "summary": "Outline slide with methodology highlighted.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "contributions",
+     "headline": "A BERT encoder, action decomposition with a multiplicative network, and MARL pre-training address state CoD, action CoD and data scarcity.",
+     "summary": "Bullet list mapping each single-agent RL challenge to the proposed remedy.",
+     "devices": [
+      "text_slide",
+      "problem_solution_pair"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "overview",
+     "headline": "The network combines worker and order encoders, actor and critic BERTs, and QK-attention for assignment.",
+     "summary": "The full architecture figure from the paper.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "Normalized QK-attention turns pairwise vehicle-trip scoring from multiplicative into additive complexity.",
+     "summary": "Equations defining QK-attention and its normalized variant with notation bullets.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "Stage 1 pre-trains the encoder with independent double DQN by minimizing TD error.",
+     "summary": "TD-error equations with the stage-1 network figure.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "method",
+     "headline": "Stage 2 fine-tunes with TD3, factorizing the joint action probability into per-pair selection probabilities.",
+     "summary": "Critic loss and actor action-decomposition equations with notation bullets.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 13,
+     "role": "method",
+     "headline": "Treating the elasticity term as a positive constant reduces the policy gradient to a sum of log pair probabilities, and actions are chosen greedily.",
+     "summary": "Derivation of the actor policy gradient, then the simplified form and the action-choice rule.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "signpost",
+     "headline": "Section three presents experiments on real-world ride sharing.",
+     "summary": "Outline slide with experiments highlighted.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "setup",
+     "headline": "Training uses Manhattan yellow-taxi data, testing uses Queens, with a composite reward function.",
+     "summary": "Bullet slide describing datasets and the reward formula.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "results",
+     "headline": "Triple-BERT's training curves reach higher reward than the MARL baselines.",
+     "summary": "Grid of training-process curves from the paper.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "results",
+     "headline": "Triple-BERT achieves the highest reward and service rate mainly by cutting pickup time, at the cost of longer detours.",
+     "summary": "Bullets interpreting a full comparison table against five baselines.",
+     "devices": [
+      "paper_table_paste",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "signpost",
+     "headline": "Section four concludes.",
+     "summary": "Outline slide with conclusion highlighted.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "recap",
+     "headline": "Triple-BERT is the first centralized SARL dispatch framework and improves reward by about 14% over MARL.",
+     "summary": "Three conclusion bullets.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "closing",
+     "headline": "Thanks for your attention.",
+     "summary": "Q&A / thank-you slide.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10007035",
+   "contribution": "method",
+   "archetype": "diagnosis_then_fix",
+   "hook": "Introduces explainability methods for large vision-language models.",
+   "takeaway": "Hallucinated tokens are preceded by a collapse in output-to-output saliency, and gating and reinforcing saliency at decoding time reduces hallucination without retraining.",
+   "topics": [
+    "vision-language models",
+    "hallucination",
+    "saliency",
+    "interpretability",
+    "decoding"
+   ],
+   "n_slides": 16,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Hallucination begins where saliency drops.",
+     "summary": "Title slide with authors and institution logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "LVLM explainability spans modeling representations and attribution methods.",
+     "summary": "An overview figure of explainability approaches for LVLMs.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Attention maps show no pattern that separates hallucinated from veridical tokens.",
+     "summary": "An image description with hallucinated words highlighted and two attention maps labelled 'no pattern'.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "motivating_evidence",
+     "headline": "Contextual saliency collapse precedes hallucination.",
+     "summary": "Finding 1: attention and saliency maps for correct vs wrong tokens on the same image description.",
+     "devices": [
+      "annotated_image",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "motivating_evidence",
+     "headline": "Output-to-output saliency is the primary driver: hallucinated tokens lose saliency toward prior outputs.",
+     "summary": "Finding 3: saliency map patterns for a correct and a hallucinated token in Qwen2-VL-7B with an explanatory caption.",
+     "devices": [
+      "annotated_image",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "motivating_evidence",
+     "headline": "The saliency pattern is consistent across models.",
+     "summary": "Attention and saliency maps for two further images and models.",
+     "devices": [
+      "small_multiples",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "motivating_evidence",
+     "headline": "Hallucination rate exceeds 70% when saliency falls below 0.1.",
+     "summary": "Finding 2: bar chart of mean saliency for correct vs hallucinated tokens and hallucination probability vs saliency bin.",
+     "devices": [
+      "takeaway_line",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "motivating_evidence",
+     "headline": "The saliency drop persists in long sequences.",
+     "summary": "A long-sequence example with saliency maps before and after hallucinated tokens.",
+     "devices": [
+      "annotated_image",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "gap",
+     "headline": "Prior work penalizes anchor tokens or attention sinks rather than output-token saliency.",
+     "summary": "Information-flow figures of OPERA, TAME, EAH, VisSink and FarSight with a 'Difference' paragraph.",
+     "devices": [
+      "paper_figure_paste",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "SGRS rejects candidate tokens whose saliency falls below a context-adaptive threshold.",
+     "summary": "Diagram of saliency-guided rejection sampling with its algorithm box and description.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "method",
+     "headline": "LocoRE boosts attention from the current token to recent outputs with a distance-aware gain.",
+     "summary": "Local coherence reinforcement diagram, algorithm box and description.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "overview",
+     "headline": "SGRS gates low-saliency tokens and LocoRE stabilizes accepted ones in a closed loop with no retraining.",
+     "summary": "Synergistic workflow figure with example images and bullets on proactive/reactive roles and efficiency.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "results",
+     "headline": "SGRS and LocoRE improve on POPE, CHAIR and MME over other decoding methods across LVLMs.",
+     "summary": "Several full paper tables and an ablation plot pasted together.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "results",
+     "headline": "LocoRE improves video LVLM benchmarks and is a training-free plug-in.",
+     "summary": "A video benchmark table and a bar chart with bullets on generality and efficiency.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 16,
+     "role": "closing",
+     "headline": "Contact via WeChat and thank you.",
+     "summary": "A WeChat QR code slide followed by a thank-you slide.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10007057",
+   "contribution": "empirical_study",
+   "contribution_secondary": "theory",
+   "archetype": "theory_first",
+   "hook": "Contrasts transformers' quadratic cost with SSMs' limited memory, then states up front that tool use lets SSMs outperform transformers on length extrapolation.",
+   "takeaway": "SSMs cannot solve long-form generation alone, but with interactive tool use they learn it and length-generalize better than transformers.",
+   "topics": [
+    "state space models",
+    "length generalization",
+    "tool use",
+    "llm agents",
+    "theory"
+   ],
+   "n_slides": 12,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Tool use unlocks length generalization in state space models.",
+     "summary": "Title slide with authors from Apple.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 5,
+     "role": "contributions",
+     "headline": "Without tool use SSMs fail on long-form generation, but with interactive tool use they outperform transformers on length extrapolation.",
+     "summary": "Compute-vs-length chart with bullets on transformer cost and SSM memory limits, then a red-cross claim and a green-check claim.",
+     "devices": [
+      "progressive_build",
+      "problem_solution_pair",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "context",
+     "headline": "SSMs have fixed-size memory, and long-form generation tasks have outputs that grow with complexity.",
+     "summary": "Definitions of state space models and long-form generation with small diagrams of a recurrent model and multi-digit addition.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "context",
+     "headline": "Agents generate thoughts, commands, observations and outputs, in thinking-only or multi-turn tool-use settings.",
+     "summary": "Bullet definitions of generation types and the two agent settings.",
+     "devices": [
+      "progressive_build",
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "theory",
+     "headline": "Thinking-only SSMs cannot solve long-form generation, while SSMs with multi-turn tool use can learn any such task.",
+     "summary": "Theorem 1 (lower bound) and Theorem 2 (upper bound) stated informally.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 13,
+     "role": "results",
+     "headline": "With a pointer-based memory tool, SSMs trained on 5-digit addition generalize to 1,000 digits while transformers do not.",
+     "summary": "A tool-use trace for addition, then an accuracy-vs-length plot and a highlighted takeaway line.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "results",
+     "headline": "Mamba length-generalizes far beyond Pythia on multiplication, logical graphs and Tower of Hanoi.",
+     "summary": "Task icons and a compact table of train-to-test lengths for Mamba vs Pythia.",
+     "devices": [
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 17,
+     "role": "setup",
+     "headline": "Code-fixing agents are trained in single-turn, multi-turn hard-coded and distilled real-agent settings.",
+     "summary": "The three agent settings are revealed with example trajectories.",
+     "devices": [
+      "progressive_build",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 19,
+     "role": "results",
+     "headline": "SSMs extrapolate to larger codebases than transformers when trained in interactive settings.",
+     "summary": "Pass-rate vs number of functions plot with labelled SSM and transformer curves and a takeaway line.",
+     "devices": [
+      "chart_annotation",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 24,
+     "role": "recap",
+     "headline": "SSMs need interactive tool use for long-form generation, where they extrapolate better than transformers; next is training coding and reasoning SSM agents.",
+     "summary": "Summary lines for theory, experiments, conclusion and next step revealed in color.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "closing",
+     "headline": "Thank you; the poster session is in the afternoon.",
+     "summary": "Thank-you slide with poster pointer.",
+     "devices": []
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "non_content",
+     "headline": "Venue bumper frame.",
+     "summary": "ICLR bumper; the attached speech is audience Q&A.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10007082",
+   "contribution": "method",
+   "contribution_secondary": "empirical_study",
+   "archetype": "problem_gap_fix",
+   "hook": "Notes that human feedback is widely used in training but we do not know what preferences it encodes, with verbosity and sycophancy as examples.",
+   "takeaway": "Sparse autoencoders on response-embedding differences automatically describe which preferences a dataset can measure and which annotators realize, exposing conflicting and harmful preferences that can be acted on.",
+   "topics": [
+    "human feedback",
+    "preference data",
+    "sparse autoencoders",
+    "interpretability",
+    "reward models"
+   ],
+   "n_slides": 18,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "WIMHF learns interpretable descriptions of preference data.",
+     "summary": "Title slide with author photos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Human feedback data consists of a prompt, candidate responses and an annotator's label.",
+     "summary": "A small diagram of a prompt, two responses and a label.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "We do not understand what preferences feedback data encodes, and issues like verbosity and sycophancy surface only after deployment.",
+     "summary": "Bullets on unexpected effects with citations are added, ending with a news headline about GPT-4o sycophancy.",
+     "devices": [
+      "progressive_build",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "gap",
+     "headline": "Studying pre-specified attributes is helpful but insufficient because prompts, responses and labels can all shift.",
+     "summary": "Bullets on prior attribute-correlation work, then why it falls short.",
+     "devices": [
+      "progressive_build",
+      "assertion_title",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 12,
+     "role": "contributions",
+     "headline": "WIMHF uses SAEs to interpret both measurable and realized preferences directly from data, without pre-specified attributes.",
+     "summary": "Bullets revealed under a claim title, with 'measurable' and 'realized' colored.",
+     "devices": [
+      "progressive_build",
+      "assertion_title",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 14,
+     "role": "insight",
+     "headline": "Which preferences are measurable depends only on how paired responses differ, so it can be assessed before labeling.",
+     "summary": "Bullets with an emoji toy example beside the recurring prompt-response diagram.",
+     "devices": [
+      "progressive_build",
+      "toy_example",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 17,
+     "role": "insight",
+     "headline": "Realized preferences are the measurable features that correlate with labels, a subset of measurable ones.",
+     "summary": "The diagram now includes the label; bullets define realized preferences.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 20,
+     "role": "method",
+     "headline": "SAEs fit because response pairs differ along only a few of many possible features.",
+     "summary": "SAE diagram with k-of-M active features and bullets revealed one by one.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 23,
+     "role": "overview",
+     "headline": "WIMHF trains an SAE on embedding differences, labels features in language, then regresses labels on them.",
+     "summary": "The pipeline is built stage by stage: measurable preference input, SAE feature descriptions, then regression effects, with numbered steps.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 25,
+     "role": "results",
+     "headline": "Few dimensions vary in each dataset, and which ones vary differs widely between datasets.",
+     "summary": "A transition title leads into tables of top preferred and dispreferred features for HH-RLHF and Community Alignment with a demo QR code.",
+     "devices": [
+      "table_highlight",
+      "qr_link",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "results",
+     "headline": "Features shared across datasets carry conflicting preferences.",
+     "summary": "Dot plot of win-rate shifts per feature across datasets.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 31,
+     "role": "results",
+     "headline": "LMArena shows a strong dispreference for refusals even of toxic requests, which the SAE feature ranks clearly.",
+     "summary": "Bullets on LMArena revealed one by one under a claim title.",
+     "devices": [
+      "progressive_build",
+      "assertion_title",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 32,
+     "role": "extension",
+     "headline": "Flipping labels on examples flagged by the harmful feature raises reward-model safety scores while overall accuracy stays.",
+     "summary": "Text on the intervention beside bar charts of safety and overall RewardBench 2 accuracy by number flipped.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 33,
+     "role": "extension",
+     "headline": "The features support interpretable personalization across individuals and groups.",
+     "summary": "Line plot of personalized AUC gain vs training conversations.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 34,
+     "role": "recap",
+     "headline": "WIMHF describes measurable and realized preferences and helps people curate data and personalize.",
+     "summary": "Conclusion bullets with a GitHub QR code.",
+     "devices": [
+      "qr_link",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 35,
+     "role": "non_content",
+     "headline": "Venue bumper frame.",
+     "summary": "ICLR bumper; the attached speech is audience Q&A.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

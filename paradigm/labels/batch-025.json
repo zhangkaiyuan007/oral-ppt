@@ -1,0 +1,1619 @@
+{
+ "decks": [
+  {
+   "talk_id": "iclr2026-oral-10010192",
+   "contribution": "method",
+   "archetype": "question_driven",
+   "hook": "States that ultra-long text generation is still hard: current LLMs stop around 2,000 tokens when asked to write long.",
+   "takeaway": "Reinforcement learning from scratch, with length, writing-quality and format rewards, thinking prompts and continual pretraining, beats synthetic-data SFT for ultra-long writing.",
+   "topics": [
+    "large language models",
+    "long-form generation",
+    "reinforcement learning",
+    "reward modeling",
+    "test-time scaling"
+   ],
+   "n_slides": 19,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 2,
+     "role": "title",
+     "headline": "LongWriter-Zero masters ultra-long text generation via reinforcement learning.",
+     "summary": "A yellow title card followed by the paper title page with SFT vs RL cartoon; speaker introduces the work and institutions.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Synthetic-data SFT for long writing is capped by the generating LLM and gives misaligned token-level signals.",
+     "summary": "Motivation bullets on why long-form writing is hard, the LongWriter agent pipeline for synthetic data, then the limitations of synthetic SFT and the call for a new paradigm.",
+     "devices": [
+      "text_slide",
+      "keyword_color",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "insight",
+     "headline": "RL from scratch can raise the ceiling for long-form writing as R1 did for math reasoning.",
+     "summary": "Core-idea slide bridging to R1-style RL-from-scratch and asking whether it raises the writing performance limit.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "context",
+     "headline": "Test-time scaling spends more inference compute on thinking to get better outputs.",
+     "summary": "Primer on test-time scaling with the DeepSeek-R1-Zero response-length curve.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "question",
+     "headline": "Applying RL to long writing requires answering three research questions: reward design, explicit thinking, and continual pretraining.",
+     "summary": "Slide listing RQ1-RQ3 as the organising questions.",
+     "devices": [
+      "question_slide",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "The reward combines a length RM, a preference-trained writing RM and a format RM.",
+     "summary": "RQ1 slide with icons and diagram for the three reward models; speaker explains each reward.",
+     "devices": [
+      "question_slide",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "method",
+     "headline": "Two prompt templates compare an explicit think step against direct answering.",
+     "summary": "RQ2 slides show the think prompt and the direct-answer prompt in turn.",
+     "devices": [
+      "question_slide",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "method",
+     "headline": "Continual pretraining on writing data gives a stronger base before RL.",
+     "summary": "RQ3 slide with a two-step schematic: continual pretrain on book data, then RL with writing, length and format RMs.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "results",
+     "headline": "Writing, length and format rewards all increase steadily during RL training.",
+     "summary": "Three training-curve panels for continual-pretrain-think, base-think and base-nothink variants.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "ablation",
+     "headline": "Thinking raises the ceiling for long-form writing and a stronger base model amplifies RL gains.",
+     "summary": "ArenaWrite score over steps for the three variants plus think-length curve, with a red takeaway line.",
+     "devices": [
+      "takeaway_line",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "results",
+     "headline": "LongWriter-Zero tops WritingBench against proprietary and open models.",
+     "summary": "Full WritingBench table pasted from the paper.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "results",
+     "headline": "LongWriter-Zero wins over 60% of pairwise comparisons against strong models.",
+     "summary": "Grid of donut charts with win/loss/tie rates against eight baselines, judged by humans and GPT-4.1.",
+     "devices": [
+      "small_multiples",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "results",
+     "headline": "RL consistently beats SFT for long-form writing and scales with a better base model.",
+     "summary": "Arena-Write curves for RL vs SFT from base and continual-pretrain initialisations, with bullet conclusions returning to the motivation.",
+     "devices": [
+      "keyword_color",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "qualitative",
+     "headline": "A sample writing query illustrates the model's case outputs.",
+     "summary": "A case slide with one query box; the speaker skips it for time.",
+     "devices": []
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "closing",
+     "headline": "Thanks and contact.",
+     "summary": "Thank-you slide with presenter email and institution logos; Q&A begins.",
+     "devices": []
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICLR bumper frame during audience questions.",
+     "devices": []
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "backup",
+     "headline": "The thinking length stays around 1,000 tokens because writing needs planning, not drafting, in the think stage.",
+     "summary": "The thinking-curve slide is shown again to answer a Q&A question on test-time scaling.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICLR bumper frame while a question on hallucination is answered.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10010220",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Title slide plays a teaser video of reconstructions and token masks.",
+   "takeaway": "Allocating video tokens in proportion to negative log-likelihood, estimated with the ELBO, gives an adaptive tokenizer that saves 20-44% of tokens.",
+   "topics": [
+    "video tokenization",
+    "information theory",
+    "video generation",
+    "compression"
+   ],
+   "n_slides": 14,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 2,
+     "role": "title",
+     "headline": "InfoTok is an adaptive discrete video tokenizer based on information-theoretic compression.",
+     "summary": "Title with affiliations and a strip of original, reconstruction and token-mask frames, followed by a video clip.",
+     "devices": [
+      "teaser_on_title"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Tokenization compresses raw data into compact latents and underpins most AI tasks.",
+     "summary": "Background slide with application icons (driving, embodied AI, video generation, multimodal models).",
+     "devices": []
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Existing tokenizers spend the same number of tokens on a static landscape as on a busy street.",
+     "summary": "Fixed-length tokenizer diagram, then a static vs dynamic video comparison asking whether they should use the same number of tokens.",
+     "devices": [
+      "question_slide",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "insight",
+     "headline": "A visual tokenizer should be adaptive: more complex content gets more tokens.",
+     "summary": "Schematic of a still landscape getting fewer tokens and a crowded street getting more.",
+     "devices": [
+      "assertion_title",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "insight",
+     "headline": "Shannon theory says high-likelihood content should be encoded with fewer bits.",
+     "summary": "Huffman-coding tree with the English-letter example.",
+     "devices": [
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "theory",
+     "headline": "Optimal token length for each video and frame is proportional to its negative log-likelihood.",
+     "summary": "Informal theorem from source coding with a predictable static frame vs an unpredictable street frame.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "The ELBO from any standard VAE tokenizer approximates the likelihood and sets the token count.",
+     "summary": "Slide with the ELBO equation and the token-length allocation formula.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "overview",
+     "headline": "InfoTok adds a router and an adaptive compressor on top of an existing tokenizer.",
+     "summary": "Architecture diagram: encoder, router using ELBO, adaptive compressor/decompressor, decoder.",
+     "devices": []
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "qualitative",
+     "headline": "InfoTok masks predictable regions and degrades gracefully as the token budget shrinks.",
+     "summary": "Video of originals, reconstructions and token masks, then reconstructions at decreasing token budgets.",
+     "devices": [
+      "video_grid"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "results",
+     "headline": "InfoTok saves 20% of tokens with no quality loss and 44% with negligible loss.",
+     "summary": "Table comparing compression rate, PSNR, SSIM, LPIPS and FVD against fixed-rate and adaptive tokenizers.",
+     "devices": [
+      "assertion_title",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "results",
+     "headline": "InfoTok preserves more detail than heuristic adaptive tokenizers and encodes 10x faster.",
+     "summary": "Rate-distortion panels and an NFE overhead bar chart.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "recap",
+     "headline": "An optimal visual tokenizer is adaptive following Shannon theory, and InfoTok implements it.",
+     "summary": "Takeaways with three future directions illustrated.",
+     "devices": []
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "closing",
+     "headline": "Thanks and poster pointer.",
+     "summary": "Thanks slide with author list, poster number and QR codes for webpage and paper.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICLR bumper frame while audience questions are answered.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10010292",
+   "contribution": "method",
+   "archetype": "example_driven",
+   "hook": "Asks whether robot actions, unlike images, text and point clouds, deserve a specialised network.",
+   "takeaway": "Making Rodrigues' rotation formula learnable gives an architecture with kinematic inductive bias that helps action learning.",
+   "topics": [
+    "robot learning",
+    "network architecture",
+    "inductive bias",
+    "kinematics",
+    "imitation learning"
+   ],
+   "n_slides": 22,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Rodrigues Network for learning robot actions.",
+     "summary": "Title slide with authors and institution logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "question",
+     "headline": "Should robot actions have a specialised network like images and point clouds do?",
+     "summary": "Robot arm with action theta, ghosted modality-network pairs in the background and a red question.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "insight",
+     "headline": "Inductive bias is embedded by understanding the modality's structure, identifying its fundamental operator and making it learnable, as CNNs did with filters.",
+     "summary": "Hand-crafted image filters vs learned convolution kernels, then a three-step recipe overlaid on the dimmed comparison.",
+     "devices": [
+      "side_by_side",
+      "progressive_build",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 7,
+     "role": "insight",
+     "headline": "Actions are structured by articulated kinematics, whose key operator is Rodrigues' rotation formula.",
+     "summary": "Robot arm diagrams map action to 3D world via kinematics, then to stacked Rodrigues formulas, ending with a thinking icon asking for the network's inductive bias.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 14,
+     "role": "context",
+     "headline": "Rodrigues' formula maps a joint angle and axis to a rotation, with action-independent and action-dependent terms.",
+     "summary": "The formula is walked through term by term, each term coloured while the rest is greyed, with the robot arm showing axis, angle and joint-to-world mapping.",
+     "devices": [
+      "spotlight_dim",
+      "running_example",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 20,
+     "role": "method",
+     "headline": "Re-ordering the formula factorises it into A + B sin theta + C cos theta, a linear map of sin/cos features.",
+     "summary": "Terms are re-ordered with arrows into the A, B, C form, then coloured action-dependent vs independent and shown as a linear map from joint space to world space.",
+     "devices": [
+      "equation_annotation",
+      "progressive_build",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 25,
+     "role": "method",
+     "headline": "Replacing the fixed matrices with learnable kernels gives the Neural Rodrigues Operator.",
+     "summary": "Build turning fixed parameters into learnable W_bias, W_sin, W_cos, ending with the three-step recipe recalled and ticked against the CNN analogy.",
+     "devices": [
+      "progressive_build",
+      "checklist_callback",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 28,
+     "role": "method",
+     "headline": "Rodrigues layers, joint layers and self-attention stack into the Rodrigues Network.",
+     "summary": "Architecture diagram built from the Rodrigues layer, adding joint and attention layers, then collapsed into a repeated block.",
+     "devices": [
+      "progressive_build",
+      "diagram_morph"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "signpost",
+     "headline": "Experiments: is it useful in applications?",
+     "summary": "Section divider with a question and a thinking emoji.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 34,
+     "role": "setup",
+     "headline": "RodriNet replaces the CNN/Transformer backbone of Diffusion Policy on ManiSkill tasks that require reasoning across action and world spaces.",
+     "summary": "ManiSkill task images, PickCube with action and world spaces, then the Diffusion Policy diagram with the backbone replaced by RodriNet.",
+     "devices": [
+      "diagram_morph",
+      "before_after",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 35,
+     "role": "results",
+     "headline": "RodriNet learns better from the same demonstrations, reaching 0.94 success vs 0.85 for CNN and 0.63 for Transformer.",
+     "summary": "Bar chart of PickCube success with the RodriNet bar in red and a takeaway line.",
+     "devices": [
+      "takeaway_line",
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 37,
+     "role": "results",
+     "headline": "Replacing HaMeR's hand-pose decoder with a Rodrigues-based one improves 3D hand reconstruction.",
+     "summary": "HaMeR vs ours schematic, then a small table with our row boxed and a red takeaway.",
+     "devices": [
+      "table_highlight",
+      "takeaway_line",
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 38,
+     "role": "recap",
+     "headline": "The Neural Rodrigues Operator and Rodrigues Network bring kinematic inductive bias to diverse action-learning tasks.",
+     "summary": "Summary bullets.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 39,
+     "role": "limitations",
+     "headline": "Current VLAs use end-effector control, so joint-space control and RL applications remain open.",
+     "summary": "Limitations and future work bullets.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 40,
+     "page_end": 40,
+     "role": "closing",
+     "headline": "Thanks for listening.",
+     "summary": "Title page repeated with thanks and a GitHub QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10010431",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Opens with headline achievements: 99.1% relative performance with 10% of tokens and 10x more frames at the same budget.",
+   "takeaway": "Training-free tree-based spatiotemporal token merging keeps video LLM accuracy while cutting most visual tokens.",
+   "topics": [
+    "video large language models",
+    "token compression",
+    "efficient inference",
+    "token merging"
+   ],
+   "n_slides": 11,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "FlashVID makes video LLMs efficient through training-free tree-based spatiotemporal token merging.",
+     "summary": "Title slide with authors and QR codes for paper and code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "contributions",
+     "headline": "FlashVID keeps 99.1% performance with 10% of tokens and lets Qwen2.5-VL process 10x more frames.",
+     "summary": "Radar chart and frame-scaling plot with bullet achievements.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Video LLM acceleration methods compress before the LLM, prune inside it, or combine both.",
+     "summary": "Bullets for three paradigms with diagrams of before-LLM compression and inner-LLM pruning.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Rigid fixed-position temporal redundancy fails to capture video dynamics where similar elements move and change.",
+     "summary": "Bullets with 'However' and a plot comparing tree-based vs fixed temporal merging.",
+     "devices": [
+      "keyword_color",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "overview",
+     "headline": "FlashVID combines attention- and diversity-based token selection with tree-based spatiotemporal token merging.",
+     "summary": "Method slide with the two-module pipeline figure.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "results",
+     "headline": "FlashVID outperforms prior methods on LLaVA-OneVision and LLaVA-Video, even exceeding the full model at 15% retention.",
+     "summary": "Two pasted tables with red boxes around key cells.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "results",
+     "headline": "At a fixed compute budget FlashVID lets Qwen2.5-VL see 10x more frames for an 8.6% relative gain.",
+     "summary": "Bullets and pasted tables for Qwen2.5-VL.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "results",
+     "headline": "FlashVID gives 6.3x prefilling and 2.1x time-to-first-token speedups.",
+     "summary": "Efficiency bullets with two pasted tables.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "analysis",
+     "headline": "Tokens in the same redundancy tree track the same content across frames.",
+     "summary": "Visualisations of TSTM trees coloured by tree membership on video frames.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "recap",
+     "headline": "Spatiotemporal redundancy trees give a plug-and-play, efficient video LLM that unlocks longer context.",
+     "summary": "Takeaways bullets with QR codes.",
+     "devices": [
+      "text_slide",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "closing",
+     "headline": "Thank you.",
+     "summary": "Thank-you slide with title, authors and QR codes.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICLR bumper frame while questions are answered.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10010608",
+   "contribution": "empirical_study",
+   "archetype": "empirical_study",
+   "contribution_secondary": "method",
+   "hook": "RL is becoming the new scaling frontier for LLMs, unlocking test-time thinking and agentic capabilities.",
+   "takeaway": "RL performance follows a predictable sigmoidal compute curve, so recipes can be compared by their asymptote and efficiency from small runs.",
+   "topics": [
+    "reinforcement learning",
+    "large language models",
+    "scaling laws",
+    "compute"
+   ],
+   "n_slides": 10,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The art of scaling reinforcement learning compute for LLMs.",
+     "summary": "Dark title slide with author list and Meta logo.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "RL is the new scaling frontier and unlocks new capabilities such as test-time thinking.",
+     "summary": "Motivation bullets with external plots of AIME progress and RL compute scaling.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "question",
+     "headline": "Which RL design choices actually work best at scale, and can RL scale as smoothly as pre-training?",
+     "summary": "Motivation slide listing many design choices with four boxes on infrastructure issues and a question bullet.",
+     "devices": [
+      "question_slide",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 7,
+     "role": "method",
+     "headline": "RL reward follows a sigmoid in compute whose asymptote, steepness and midpoint can be fitted from training runs.",
+     "summary": "Fitted-curve formula with an annotated example chart, then labelled parameters A, B and C_mid and a grid of panels varying each parameter.",
+     "devices": [
+      "boxed_formula",
+      "chart_annotation",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "results",
+     "headline": "Different recipes have different ceilings, and a low-ceiling recipe cannot be fixed by training longer.",
+     "summary": "ScaleRL vs prevalent recipes with fitted curves, then a red callout added.",
+     "devices": [
+      "assertion_title",
+      "takeaway_line",
+      "chart_then_claim"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "results",
+     "headline": "Curves fitted early predict performance at O(100k) GPU-hours.",
+     "summary": "Validation and AIME-24 curves with extrapolated fits for dense and MoE models.",
+     "devices": []
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "results",
+     "headline": "Loss and numerics raise the asymptote, off-policy and curriculum improve efficiency, and length, batch and model size scale.",
+     "summary": "Bulleted granular findings with small charts.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "closing",
+     "headline": "Thank you.",
+     "summary": "Thanks slide with arXiv link and QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10010749",
+   "contribution": "empirical_study",
+   "contribution_secondary": "method",
+   "archetype": "question_driven",
+   "hook": "States the study's aim: understanding why RL-trained reasoning IQA models generalize so well.",
+   "takeaway": "Reasoning in IQA works as a compact, domain-bridging text representation of quality, which can be reused for mixed-dataset training and for reasoning-free inference.",
+   "topics": [
+    "image quality assessment",
+    "visual reinforcement learning",
+    "multimodal llms",
+    "representation learning",
+    "domain generalization"
+   ],
+   "n_slides": 12,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Reasoning as representation: rethinking visual RL in image quality assessment.",
+     "summary": "Title slide with authors and affiliations; speaker states the question studied.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "IQA predicts perceptual image quality and supports reward models, monitoring and photo selection.",
+     "summary": "Pipeline from image to IQA model to score with three applications.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "SFT IQA models generalize poorly while RL reasoning models generalize better but cost more, raising how generalization relates to reasoning.",
+     "summary": "SFT vs visual-RL pipelines with coloured verdicts and a bold question at the bottom.",
+     "devices": [
+      "side_by_side",
+      "keyword_color",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "motivating_evidence",
+     "headline": "About 95% of score-token attention goes to under 100 reasoning tokens, so text is a compact quality representation.",
+     "summary": "Attention heatmap on an image with reasoning text and bullets.",
+     "devices": [
+      "assertion_title",
+      "annotated_image",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "motivating_evidence",
+     "headline": "RL makes the reasoning text more concise and more quality-focused.",
+     "summary": "Before/after RL reasoning texts for the same image with t-SNE of reasoning features.",
+     "devices": [
+      "assertion_title",
+      "before_after",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "motivating_evidence",
+     "headline": "Text features reduce the cross-dataset domain gap and the reasoning process transfers across datasets.",
+     "summary": "t-SNE of visual vs reasoning-text features and a table of encoders trained on different datasets.",
+     "devices": [
+      "assertion_title",
+      "side_by_side",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "insight",
+     "headline": "RL reasoning improves IQA because it performs a highly generalizable compression from visual tokens to text tokens.",
+     "summary": "Pipeline diagram with visual and text representations, a recap of the observations and a red conclusion.",
+     "devices": [
+      "takeaway_line",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "RACT uses aligned reasoning text as a cross-domain label for mixed-dataset training.",
+     "summary": "Three-stage RACT pipeline figure with a results table.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "RALI aligns a CLIP-style encoder to quality text, keeping generalization without reasoning at inference.",
+     "summary": "Answer 'Yes and No' to whether reasoning is essential, with the four-step RALI pipeline figure.",
+     "devices": [
+      "assertion_title",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "results",
+     "headline": "RALI matches the reasoning model with about 4% of its parameters, and RACT is best out of domain.",
+     "summary": "Scatter of accuracy vs parameters and a comparison table.",
+     "devices": [
+      "paper_figure_paste",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "ablation",
+     "headline": "Each RALI component matters and RALI needs about 3% of the time and 14-40% of the memory of a reasoning model.",
+     "summary": "Ablation table over component cases and an efficiency chart.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "recap",
+     "headline": "Reasoning is a representation as well as a process, valuable when labels are limited and reusable without reasoning.",
+     "summary": "Three numbered summary statements.",
+     "devices": [
+      "text_slide"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10010918",
+   "contribution": "theory",
+   "archetype": "theory_first",
+   "hook": "Title slide shows a contrastive pipeline producing Gaussian behaviour.",
+   "takeaway": "InfoNCE training drives representations toward uniformity on the sphere, so their projections are approximately Gaussian.",
+   "topics": [
+    "contrastive learning",
+    "representation learning",
+    "learning theory",
+    "infonce"
+   ],
+   "n_slides": 14,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "InfoNCE induces Gaussian distribution.",
+     "summary": "Title slide with a small pipeline-to-Gaussian figure, author photos and a paper QR code.",
+     "devices": [
+      "teaser_on_title",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Contrastive learning pulls augmented views together and pushes other samples apart.",
+     "summary": "Bullets with image, two views, encoder and representation-space sketch.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "If embeddings had simple, e.g. Gaussian, structure, likelihood, entropy and mutual information would become tractable.",
+     "summary": "Random vs uniform-hypersphere structure images with bullets.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "context",
+     "headline": "The InfoNCE population objective splits into an alignment term and a uniformity term.",
+     "summary": "InfoNCE loss and population objective with labelled alignment and uniformity parts and a pull/push diagram.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Uniform points on a high-dimensional sphere project to Gaussians along any direction.",
+     "summary": "Maxwell-Poincare lemma with a sphere projecting to bell curves.",
+     "devices": [
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "theory",
+     "headline": "Augmentation strength bounds the attainable alignment between positive pairs.",
+     "summary": "HGR maximal correlation and the alignment bound with augmented-view illustration.",
+     "devices": []
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "Once alignment saturates, uniformity is the remaining objective, which yields Gaussian projections.",
+     "summary": "Two-phase description with points on a sphere.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 10,
+     "role": "method",
+     "headline": "Adding a vanishing entropy-and-norm regularizer makes the analysis well posed.",
+     "summary": "Regularized objective with labelled terms, toy point clouds for low/high entropy and low/high norms, then the best attainable alignment definition.",
+     "devices": [
+      "equation_annotation",
+      "toy_example",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "theory",
+     "headline": "If the alignment bound is attainable at the uniform distribution, it is the global minimizer and the needed regularization vanishes as dimension grows.",
+     "summary": "Conditions and regularization-strength bound with a sphere-to-Gaussian figure.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "results",
+     "headline": "Gaussianity tests pass for contrastive features but not for supervised ones.",
+     "summary": "Table of Anderson-Darling and D'Agostino-Pearson statistics on synthetic and CIFAR-10 features.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "results",
+     "headline": "Features become more Gaussian over training.",
+     "summary": "Three curves of Gaussianity measures across epochs.",
+     "devices": [
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "recap",
+     "headline": "Contrastive learning naturally induces Gaussian structure in learned representations.",
+     "summary": "Main takeaways bullets.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "closing",
+     "headline": "Thank you; questions.",
+     "summary": "Thanks slide with project-page QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10011187",
+   "contribution": "system",
+   "contribution_secondary": "method",
+   "archetype": "contribution_walkthrough",
+   "hook": "Defines image registration as dense correspondence between fixed and moving images.",
+   "takeaway": "Fused kernels and grid-parallel distribution with a ring sampler make gigavoxel multimodal registration fit in memory and run fast across GPUs.",
+   "topics": [
+    "medical image registration",
+    "gpu kernels",
+    "distributed computing",
+    "neuroimaging"
+   ],
+   "n_slides": 26,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "A scalable distributed framework for multimodal gigavoxel image registration.",
+     "summary": "Title slide with authors and logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Registration finds a warp aligning a moving image to a fixed image.",
+     "summary": "Brain images, warp field and the optimization objective.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "motivating_evidence",
+     "headline": "Intermediate tensors of losses, interpolation and warp composition dominate runtime and memory.",
+     "summary": "Memory breakdown bars for CC and MI registration with a GPU memory hierarchy.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "signpost",
+     "headline": "Grid sampler/interpolator.",
+     "summary": "Section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "context",
+     "headline": "The standard grid sampler composes init_grid, affine, add and sample as separate operations.",
+     "summary": "Operator chain diagram with code line.",
+     "devices": []
+    },
+    {
+     "page_start": 6,
+     "page_end": 8,
+     "role": "method",
+     "headline": "A fused implicit grid sampler computes the affine-plus-warp grid in registers and reads the image from HBM once.",
+     "summary": "The operator chain collapses into one fused block, which is then opened to show its internals.",
+     "devices": [
+      "diagram_morph",
+      "zoom_inset",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "signpost",
+     "headline": "Similarity functions.",
+     "summary": "Section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "gap",
+     "headline": "Vanilla LNCC stores about 16N intermediates in the forward pass and as many again in the backward pass.",
+     "summary": "Vanilla LNCC state list and its large computational graph.",
+     "devices": [
+      "zoom_inset"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "method",
+     "headline": "Analytical reformulation and kernel fusion cut LNCC to about 5N intermediates with no extra backward memory.",
+     "summary": "Vanilla vs fused LNCC panels.",
+     "devices": [
+      "side_by_side",
+      "problem_solution_pair"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "results",
+     "headline": "Fused CC kernels are faster and use less memory than other backends across volume sizes.",
+     "summary": "Forward time, backward time and memory curves across voxel sizes.",
+     "devices": []
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "results",
+     "headline": "With fused CC, iterative registration becomes real-time at lower memory and equal accuracy.",
+     "summary": "Runtime, memory and Dice bar charts vs baseline.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "method",
+     "headline": "Fused MI accumulates kernel contributions in shared memory, removing the O(N) histogram overhead.",
+     "summary": "Vanilla vs fused MI panels with bullets.",
+     "devices": [
+      "side_by_side",
+      "problem_solution_pair"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "results",
+     "headline": "Fused MI kernels are faster and leaner than PyTorch and torch.compile.",
+     "summary": "Forward time, backward time and memory curves.",
+     "devices": []
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "results",
+     "headline": "With fused MI, iterative registration becomes real-time.",
+     "summary": "Runtime, memory and Dice bars for PyTorch, torch.compile and ours.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 19,
+     "role": "gap",
+     "headline": "Imaging resolution has grown so that a single 100-micron brain needs about 44 GB of VRAM.",
+     "summary": "Bubble chart of dataset sizes, then a question about too-large images with a memory callout.",
+     "devices": [
+      "assertion_title",
+      "question_slide",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "signpost",
+     "headline": "Extending image registration to multiple GPUs.",
+     "summary": "Section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 21,
+     "page_end": 22,
+     "role": "gap",
+     "headline": "Tiling and tensor parallelism fail for registration because of random access and boundary synchronisation.",
+     "summary": "Existing-work logos and diagrams, then crosses on tiling and tensor parallelism with the reasons.",
+     "devices": [
+      "progressive_build",
+      "failure_gallery"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 24,
+     "role": "method",
+     "headline": "Grid parallel shards the image and warp grid across GPUs.",
+     "summary": "Divider followed by a sharding diagram across GPUs.",
+     "devices": []
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "ablation",
+     "headline": "Without grid parallelism, Dice falls as the number of GPUs grows.",
+     "summary": "Registered brain images and a Dice-vs-GPU plot for gp on and off.",
+     "devices": [
+      "question_slide",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 28,
+     "role": "method",
+     "headline": "A distributed ring sampler passes shards around a ring and sums partial interpolation contributions.",
+     "summary": "Divider, ring-communication diagram, then cross-shard dependency and partial-sum schedule added.",
+     "devices": [
+      "progressive_build",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "results",
+     "headline": "The ring sampler keeps weak-scaling efficiency and memory per GPU flat.",
+     "summary": "Weak-scaling efficiency bars and memory-per-GPU curves with and without the ring sampler.",
+     "devices": []
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "results",
+     "headline": "Deep learning registration training speeds up by 6x.",
+     "summary": "TransMorph training time, memory and Dice bars.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 32,
+     "role": "qualitative",
+     "headline": "An 11.8-billion-voxel multimodal brain registration runs on 8 GPUs in about a minute with accurate alignment.",
+     "summary": "Divider-style slide with the data sizes and timing, then fixed, moved and moving brain slices with zoomed insets.",
+     "devices": [
+      "qualitative_grid",
+      "zoom_inset"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 33,
+     "role": "closing",
+     "headline": "Thank you; Q&A and poster pointer.",
+     "summary": "Thanks slide with poster session time.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10011189",
+   "contribution": "empirical_study",
+   "archetype": "empirical_study",
+   "hook": "Introduces the hippocampus and its spatially tuned neurons in a rat brain.",
+   "takeaway": "Developmental changes in locomotion statistics drive the staged emergence of place and head-direction tuning in a predictive RNN model of the hippocampus.",
+   "topics": [
+    "computational neuroscience",
+    "hippocampus",
+    "recurrent neural networks",
+    "spatial representation",
+    "development"
+   ],
+   "n_slides": 9,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "RNNs reveal how locomotor development shapes hippocampal spatial coding.",
+     "summary": "Title slide; the speaker starts introducing the hippocampus.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Head-direction, place and grid cells form a cognitive map and mature at specific developmental ages.",
+     "summary": "Hippocampus with example cell types, then a maturity timeline per cell type is added.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "question",
+     "headline": "Hypothesis: changes in locomotion statistics during development shape the maturation of the neural code for space.",
+     "summary": "Text slide with the hypothesis in orange.",
+     "devices": [
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "motivating_evidence",
+     "headline": "Real rat trajectories fall into three locomotion stages: crawl, walk and run.",
+     "summary": "Embedding of trajectories coloured by age, then a BIC curve confirming three clusters.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "Simulated stage-specific trajectories train a predictive RNN on visual and vestibular input.",
+     "summary": "Video clip of simulated agents, first-person views and RNN unit tuning maps; adult-trained units resemble place and head-direction cells.",
+     "devices": []
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "results",
+     "headline": "Networks trained on successive locomotion stages mirror the developmental emergence of spatial tuning.",
+     "summary": "Four panels of place and head-direction cell percentages and tuning metrics across stages vs experimental data.",
+     "devices": [
+      "assertion_title",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "recap",
+     "headline": "Locomotor statistics are a critical, previously unexamined factor in the development of spatial representations.",
+     "summary": "Conclusion text with future work list.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "closing",
+     "headline": "Acknowledgements and poster pointer.",
+     "summary": "Thanks with poster location and QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR bumper frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10011228",
+   "contribution": "method",
+   "contribution_secondary": "empirical_study",
+   "archetype": "paper_order",
+   "hook": "Asks whether we can recover what someone sees directly from their brain, with brain-computer interface applications.",
+   "takeaway": "fMRI signals align more closely with language-model text space, so mapping fMRI to structured text and generating object by object improves reconstruction.",
+   "topics": [
+    "fmri decoding",
+    "brain-to-image reconstruction",
+    "diffusion models",
+    "language models",
+    "neuroscience"
+   ],
+   "n_slides": 21,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Seeing through the brain: new insights from decoding visual stimuli with fMRI.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "hook",
+     "headline": "Recovering what someone sees from brain signals would enable brain-computer interfaces and dream visualisation.",
+     "summary": "Question with perception-to-brain-to-question-mark diagram and application list.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "context",
+     "headline": "fMRI-to-image reconstruction maps fMRI to a latent space and then generates an image from it.",
+     "summary": "Data collection and reconstruction, then the two-stage pipeline.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Existing work focuses on generation, and reconstructions fail to get objects and attributes right because the representation is not object-centric.",
+     "summary": "Pipeline with stage 1 dimmed, then the cat-to-tiger failure.",
+     "devices": [
+      "spotlight_dim",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "insight",
+     "headline": "Model the representation as object-centric with relational and compositional structure.",
+     "summary": "High-level solution slide with the generation stage highlighted.",
+     "devices": [
+      "spotlight_dim",
+      "problem_solution_pair"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "gap",
+     "headline": "Most methods map fMRI to vision latents without asking which latent space aligns with brain signals.",
+     "summary": "Pipeline with the mapping stage highlighted and a question mark under the latent space.",
+     "devices": [
+      "spotlight_dim",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "setup",
+     "headline": "Latent spaces are compared with CKA, CCA and generalization gap.",
+     "summary": "High-level second solution naming the alignment metrics.",
+     "devices": [
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 15,
+     "role": "motivating_evidence",
+     "headline": "fMRI signals align more closely with the text space of language models than with vision spaces.",
+     "summary": "Table built up with callouts explaining each metric and grouping text vs image spaces, ending with the filled table and red best values.",
+     "devices": [
+      "progressive_build",
+      "table_highlight",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "overview",
+     "headline": "Use language as a bridge: map fMRI to a structured description of objects and relations, then generate.",
+     "summary": "Pipeline with text space and a structured description example.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 18,
+     "role": "method",
+     "headline": "An attribute and relationship search selects description keywords that optimise reconstruction under an fMRI alignment constraint.",
+     "summary": "Training diagram with the search module zoomed and the constrained objective.",
+     "devices": [
+      "spotlight_dim",
+      "zoom_inset",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "method",
+     "headline": "An encoder and language model are trained to map fMRI to the structured description.",
+     "summary": "Training diagram with the fMRI projection part highlighted.",
+     "devices": [
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "method",
+     "headline": "At inference, objects are generated from the predicted description and composed by spatial layout.",
+     "summary": "Inference diagram with the compositional generation part highlighted.",
+     "devices": [
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "question",
+     "headline": "Experiments answer how well the framework reconstructs images and how effective the attribute search is.",
+     "summary": "Two experiment questions on a text slide.",
+     "devices": [
+      "question_slide",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "results",
+     "headline": "PRISM outperforms prior methods across datasets.",
+     "summary": "Question 1 with a large comparison table.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "qualitative",
+     "headline": "PRISM reconstructions better preserve objects and structure.",
+     "summary": "Grid of ground truth vs PRISM and baseline reconstructions on NSD.",
+     "devices": [
+      "qualitative_grid"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "analysis",
+     "headline": "The keyword search converges on spatial and positional relations.",
+     "summary": "Table of top keywords across search rounds with a one-line conclusion.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 26,
+     "role": "analysis",
+     "headline": "Spatial words relate to presubiculum activity and fMRI emphasises spatial regions, explaining the preference.",
+     "summary": "Gradient-based interpretation approach and findings as text.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "recap",
+     "headline": "Text is a brain-aligned latent space and compositional modelling improves reconstruction by up to 6% in perceptual loss.",
+     "summary": "Conclusion bullets with QR code.",
+     "devices": [
+      "text_slide",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR bumper frame.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

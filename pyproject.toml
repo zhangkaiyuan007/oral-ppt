@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "oral-ppt"
+version = "0.1.0"
+description = "Paradigm capture, segment matching against ~1,760 real top-venue oral decks, and human-envelope PPTX generation for research talks."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "Kaiyuan Zhang" }
+]
+dependencies = [
+  "lxml>=5.0",
+  "model2vec>=0.3.0",
+  "numpy>=1.26",
+  "pillow>=10.0",
+  "python-pptx>=1.0.0",
+  "qrcode>=7.4",
+  "yt-dlp>=2024.8.0",
+]
+
+[project.scripts]
+otk = "otk.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["otk*"]

@@ -1,0 +1,1345 @@
+{
+ "decks": [
+  {
+   "talk_id": "icml2025-oral-47183",
+   "contribution": "method",
+   "archetype": "contribution_walkthrough",
+   "archetype_secondary": "diagnosis_then_fix",
+   "hook": "Two observations on a distractor-augmented video needle-in-a-haystack benchmark showing that M-RoPE is misled by periodic distractors and misfocuses attention.",
+   "takeaway": "A video RoPE needs 3D structure, low-frequency temporal allocation, diagonal spatial layout and adjustable temporal spacing; VideoRoPE covers all four and beats prior RoPE variants on retrieval, understanding and hallucination.",
+   "topics": [
+    "video understanding",
+    "position embedding",
+    "rope",
+    "multimodal llm",
+    "long context"
+   ],
+   "n_slides": 15,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "VideoRoPE asks what makes for a good video rotary position embedding.",
+     "summary": "Title slide with logos and author list.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "motivating_evidence",
+     "headline": "M-RoPE is still susceptible to periodic distractor interference on the authors' V-NIAH-D benchmark.",
+     "summary": "Shows V-NIAH vs the distractor-augmented V-NIAH-D construction and heat maps comparing M-RoPE and VideoRoPE retrieval.",
+     "devices": [
+      "side_by_side",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "motivating_evidence",
+     "headline": "Suboptimal frequency allocation makes M-RoPE's attention focus on vertical cues and answer wrongly, while VideoRoPE localizes in time.",
+     "summary": "Attention maps per t/x/y dimension for M-RoPE and VideoRoPE on a needle question, with bullets explaining the misfocused attention sink.",
+     "devices": [
+      "annotated_image",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Prior RoPE variants each cover only part of four key properties, while VideoRoPE covers all four.",
+     "summary": "A check/cross table of 2D/3D structure, frequency allocation, spatial symmetry and temporal index scaling across RoPE variants with VideoRoPE in the last row.",
+     "devices": [
+      "field_map",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "In M-RoPE, high-frequency temporal oscillations give temporally distant positions similar encodings.",
+     "summary": "3D plot of M-RoPE's temporal frequency allocation with red planes marking oscillations.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "method",
+     "headline": "VideoRoPE assigns low frequencies to the temporal dimension, giving monotonic long-range behaviour without oscillations.",
+     "summary": "Side-by-side 3D frequency plots of M-RoPE and VideoRoPE, then the rotation matrix annotated with which dimensions use low vs high frequency.",
+     "devices": [
+      "side_by_side",
+      "equation_annotation",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "A diagonal layout keeps spatial structure while keeping index growth consistent across frames.",
+     "summary": "3D visualisations of position indices for vanilla RoPE, M-RoPE and VideoRoPE with annotations on spacing problems.",
+     "devices": [
+      "annotated_image",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 11,
+     "role": "method",
+     "headline": "A scaling factor delta adjusts temporal index spacing to align visual and textual tokens.",
+     "summary": "The piecewise position-index formula is shown three times with a box moving over the text, visual and trailing-text cases.",
+     "devices": [
+      "moving_highlight",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "results",
+     "headline": "VideoRoPE gains +2.91/+4.46/+1.66 over M-RoPE on LongVideoBench, MLVU and VideoMME at 64k context.",
+     "summary": "Results table across context lengths with highlighted cells and bullet takeaways.",
+     "devices": [
+      "table_highlight",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "results",
+     "headline": "VideoRoPE improves long-video retrieval by 12.44% over M-RoPE on V-NIAH-D.",
+     "summary": "Retrieval heat maps for four methods plus an accuracy table and bullets.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "results",
+     "headline": "VideoRoPE improves temporal hallucination by 29.5% and spatial-relation hallucination by 18.0%.",
+     "summary": "Hallucination benchmark table with ours highlighted and bullet takeaways.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "ablation",
+     "headline": "Adding DL, LTA and ATS to M-RoPE progressively improves LongVideoBench and MLVU scores.",
+     "summary": "Cumulative component ablation table with highlighted 64k column and bullets.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "recap",
+     "headline": "Four criteria define good video positional encoding and VideoRoPE satisfies them with superior results.",
+     "summary": "Bullet summary of the four criteria, the components and the tasks improved.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "closing",
+     "headline": "Thanks, with links to code, paper, homepage and social accounts.",
+     "summary": "Thank-you slide with five QR codes and contact email.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2025-oral-47184",
+   "contribution": "method",
+   "contribution_secondary": "benchmark_dataset",
+   "archetype": "paper_order",
+   "hook": "Background on 3D Gaussian Splatting and open-vocabulary 3DGS segmentation, then the observation that free-form language interaction with 3D scenes is underexplored.",
+   "takeaway": "ReferSplat introduces referring 3DGS segmentation with the Ref-LERF dataset and a spatially aware framework that outperforms 2D and 3D baselines.",
+   "topics": [
+    "3d gaussian splatting",
+    "referring segmentation",
+    "vision-language",
+    "3d scene understanding"
+   ],
+   "n_slides": 18,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "ReferSplat addresses referring segmentation in 3D Gaussian Splatting.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "3DGS enables fast rendering and text-driven 3DGS work so far segments with fixed class names.",
+     "summary": "Diagrams of the 3DGS pipeline and of open-vocabulary 3DGS segmentation with a text query.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Free-form natural-language interaction with 3D scenes remains largely unexplored despite AR/VR needs.",
+     "summary": "A video clip keyframe while the speaker motivates language-driven 3D interaction.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "contributions",
+     "headline": "The paper introduces a new task, referring 3DGS segmentation, that requires localizing described objects even when occluded in the novel view.",
+     "summary": "Training/testing diagram of the R3DGS task with example expressions and a mask of an invisible object.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "method",
+     "headline": "Ref-LERF contains spatially rich expressions about eight times longer than LERF-OVS queries.",
+     "summary": "Word cloud of the dataset and a histogram of expression lengths.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Adapting open-vocabulary 3DGS methods lacks text-Gaussian interaction and ignores spatial relations.",
+     "summary": "Comparison diagram of a straightforward baseline vs ours with listed drawbacks and a closing question in a red band.",
+     "devices": [
+      "side_by_side",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "overview",
+     "headline": "ReferSplat models 3D Gaussians with language in a spatially aware, end-to-end framework.",
+     "summary": "Full architecture diagram with three coloured modules.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "Each Gaussian carries a referring feature matched to the text query and supervised by confidence-weighted pseudo masks.",
+     "summary": "Architecture with only the 3D Gaussian referring fields part highlighted.",
+     "devices": [
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "Position-aware cross-modal interaction aligns Gaussian positions with spatial language.",
+     "summary": "Architecture with only the PCMI module highlighted.",
+     "devices": [
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "Gaussian-text contrastive learning separates semantically similar expressions for different targets.",
+     "summary": "Architecture with only the contrastive module highlighted.",
+     "devices": [
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "results",
+     "headline": "ReferSplat beats 2D and 3D baselines on Ref-LERF by up to 9.3 mIoU.",
+     "summary": "Main results table with ours highlighted and bullets.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "ablation",
+     "headline": "PCMI and GTCL each add several mIoU points over the baseline.",
+     "summary": "Component ablation table.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "ablation",
+     "headline": "Multiplying Gaussian and text features works better than alternative matching choices.",
+     "summary": "Ablation table on the baseline configuration.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "ablation",
+     "headline": "The IoU-with-confidence pseudo-mask strategy reaches about 50% mIoU against ground truth.",
+     "summary": "Ablation table on pseudo-mask generation.",
+     "devices": [
+      "table_highlight",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "ablation",
+     "headline": "Removing or simplifying the position-aware interaction design lowers performance.",
+     "summary": "Ablation table on cross-modal interaction design.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "results",
+     "headline": "Though not tailored for open-vocabulary segmentation, ReferSplat is state of the art on LERF-OVS and 3D-OVS.",
+     "summary": "Two results tables on open-vocabulary benchmarks.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "limitations",
+     "headline": "ReferSplat struggles under large viewpoint and perspective shifts.",
+     "summary": "Failure-case image grid comparing methods with captions, with future work stated orally.",
+     "devices": [
+      "failure_gallery",
+      "qualitative_grid"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "closing",
+     "headline": "Code and dataset are released on GitHub.",
+     "summary": "Thank-you slide with GitHub link and QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2025-oral-47186",
+   "contribution": "theory",
+   "archetype": "question_driven",
+   "archetype_secondary": "theory_first",
+   "hook": "A provocative claim that 1-D mean estimation is not as simple as it sounds.",
+   "takeaway": "The Lee-Valiant estimator is all-purpose: beyond sharp sub-Gaussian error it is robust to corruption, handles infinite variance, adapts to instances and is asymptotically efficient, without knowing the parameters.",
+   "topics": [
+    "mean estimation",
+    "robust statistics",
+    "heavy-tailed distributions",
+    "learning theory"
+   ],
+   "n_slides": 18,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "All-purpose mean estimation over R.",
+     "summary": "Title slide with speaker and coauthors.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "hook",
+     "headline": "Mean estimation is not as simple as it sounds, even in one dimension.",
+     "summary": "The problem statement box, then a red callout claiming the problem is tricky.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 8,
+     "role": "gap",
+     "headline": "The sample mean's CLT guarantee is only asymptotic and it is provably bad in finite samples.",
+     "summary": "Builds the sample mean, its Gaussian limit, the infinite-sample caveat and a 'bad news' list including ad-hoc outlier removal.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 11,
+     "role": "gap",
+     "headline": "Median-of-means is optimal only up to constants, which makes its numerics bad in practice.",
+     "summary": "Builds median-of-means' guarantee and a small experiment showing a wider error density than the sample mean on Gaussian data.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "context",
+     "headline": "The authors' earlier estimator centres the data and trims samples fractionally with a quadratic function.",
+     "summary": "Informal visual of the LV21 trimming estimator with bars and a parabola.",
+     "devices": [
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 16,
+     "role": "context",
+     "headline": "The LV21 estimator achieves finite-sample sub-Gaussian error with sharp constants, and the numerics work.",
+     "summary": "Builds the LV21 claims and error densities on Gaussian and Student-t data where it has the narrowest bump.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 21,
+     "role": "context",
+     "headline": "LV21's error bound has the optimal sqrt(2) constant with distribution-independent convergence, unlike sample mean, MoM or Catoni.",
+     "summary": "Setup and theorem boxes of the prior result, annotated click by click with comparisons to prior estimators.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 28,
+     "role": "contributions",
+     "headline": "This paper shows that the LV21 estimator also has robustness, infinite-variance, instance-optimality and asymptotic-efficiency guarantees.",
+     "summary": "Four boxes of properties known for median-of-means appear one by one, then a dimmed overlay asks whether one estimator can get all of them and answers yes.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "signpost",
+     "headline": "The talk will state the corruption and infinite-variance results.",
+     "summary": "The four-property slide with two boxes highlighted and the others dimmed.",
+     "devices": [
+      "checklist_callback",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 31,
+     "role": "theory",
+     "headline": "Under eta-corruption the estimator adds only an optimal O(sigma sqrt(eta)) term without knowing eta.",
+     "summary": "Setup and theorem boxes with annotations on the corruption parameter.",
+     "devices": [
+      "boxed_formula",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 32,
+     "role": "signpost",
+     "headline": "Next: infinite-variance distributions.",
+     "summary": "The four-property slide with only the infinite-variance box highlighted.",
+     "devices": [
+      "checklist_callback",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 35,
+     "role": "theory",
+     "headline": "With only a finite z-th moment the estimator is optimal up to constants, better than MoM, without knowing z.",
+     "summary": "Theorem box annotated click by click with the z-moment, MoM's constant and that z need not be known.",
+     "devices": [
+      "boxed_formula",
+      "equation_annotation",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 36,
+     "role": "recap",
+     "headline": "The LV estimator is all-purpose across four settings plus 1+o(1)-tightness.",
+     "summary": "Four property boxes around a central ellipse naming the original sharp guarantee.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 37,
+     "role": "outlook",
+     "headline": "Optimal mean estimation in arbitrary dimension remains open, even in 2-D.",
+     "summary": "Numbered list of open problems.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 38,
+     "role": "recap",
+     "headline": "The LV estimator is all-purpose.",
+     "summary": "The summary slide again with the speaker's email.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 39,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame.",
+     "devices": []
+    },
+    {
+     "page_start": 40,
+     "page_end": 40,
+     "role": "backup",
+     "headline": "The robustness theorem is revisited to answer a question about the corruption rate.",
+     "summary": "Robustness theorem slide shown again during Q&A.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 41,
+     "page_end": 41,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2025-oral-47189",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "The neuroscience question of how brain regions communicate, with directions and speeds that change over time.",
+   "takeaway": "A universal state-space approximation of stationary multi-output GPs lets an adaptive delay model recover time-varying inter-region brain communication efficiently.",
+   "topics": [
+    "computational neuroscience",
+    "gaussian processes",
+    "state space models",
+    "latent variable models"
+   ],
+   "n_slides": 19,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Learning time-varying multi-region brain communications via scalable Markovian Gaussian processes.",
+     "summary": "Title slide with author photos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Brain communication is captured by latent variables shared across regions, separate from region-specific activity.",
+     "summary": "Defines brain communication and the key question, then builds a two-region example with shared and within-region latents.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "context",
+     "headline": "The model infers latent communication and local components from noisy high-dimensional neural data.",
+     "summary": "Latent vector x split into colour-coded communication and within-region parts beside the two-brain figure.",
+     "devices": [
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "context",
+     "headline": "Prior work models communication as a multi-output GP whose kernel delay encodes direction.",
+     "summary": "GP prior and delay kernel, then annotated parameter meanings and a figure of positive vs negative delay.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "gap",
+     "headline": "GP communication models have a static delay and cubic cost; the fix is approximating the GP by a state-space model.",
+     "summary": "Bullets listing the two limitations followed by the solution.",
+     "devices": [
+      "problem_solution_pair",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 14,
+     "role": "method",
+     "headline": "A universal SSM approximation handles any stationary temporal kernel, giving a delay-dependent p-th order transition rewritten in first order.",
+     "summary": "Builds the definition of a Markovian GP, prior approaches' restriction, the proposed universal approximation and colour-coded SSM equations.",
+     "devices": [
+      "progressive_build",
+      "semantic_color",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 16,
+     "role": "method",
+     "headline": "The adaptive delay model makes the transition time-varying, and parallel-scan Kalman filtering gives O(log T) inference.",
+     "summary": "Time-varying SSM equation followed by the inference speed-up bullet.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "recap",
+     "headline": "The method gives a universal GP-SSM connection and captures dynamic communication.",
+     "summary": "Method summary box with two takeaway messages.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 22,
+     "role": "analysis",
+     "headline": "On V1-V2 recordings the model reveals slow-then-fast feedback, synchronisation and stimulus-driven forward signals.",
+     "summary": "Builds the learned delay curves for two channels with neuroscience-discovery callouts.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 25,
+     "role": "analysis",
+     "headline": "Across five visual regions, VISp acts as sender and VISam as receiver, matching the visual hierarchy.",
+     "summary": "Grid of pairwise delay curves with a box moving to the sender row and then the receiver panels.",
+     "devices": [
+      "small_multiples",
+      "moving_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "analysis",
+     "headline": "Learned delays animate a dynamic brain network that synchronises after stimulus onset.",
+     "summary": "Video of a network whose edge lengths follow the estimated delays.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "recap",
+     "headline": "The method bridges GPs and SSMs and reveals dynamic brain communication.",
+     "summary": "Bullet conclusions split into method and neuroscience contributions.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "closing",
+     "headline": "Thanks, with poster location and links.",
+     "summary": "Thank-you slide with QR codes and acknowledgement.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2025-oral-47191",
+   "contribution": "method",
+   "archetype": "diagnosis_then_fix",
+   "hook": "A primer on RL and constrained RL with an autonomous-driving example of choosing a short but safe path.",
+   "takeaway": "Constraint violations in constrained RL come from underestimated cost values; MICE's memory-driven intrinsic cost corrects this bias and reduces violations without hurting reward.",
+   "topics": [
+    "safe reinforcement learning",
+    "constrained rl",
+    "value estimation",
+    "exploration"
+   ],
+   "n_slides": 21,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Controlling underestimation bias in constrained RL for safe exploration.",
+     "summary": "Title slide with authors and code link.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "RL learns a policy that maximizes expected reward.",
+     "summary": "Agent-environment loop with the reward-maximisation goal.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Constrained RL adds a cost signal and a constraint on expected cumulative cost.",
+     "summary": "Agent-environment loop with cost added and the constrained objective.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 7,
+     "role": "example",
+     "headline": "In a driving task a good agent should pick the short and safe path B among three options.",
+     "summary": "Builds a car-roadblock map with reward and constraint terms highlighted, then three candidate paths.",
+     "devices": [
+      "running_example",
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "gap",
+     "headline": "Existing CRL methods frequently violate constraints during training and explore risky regions.",
+     "summary": "Constraint training curves above the threshold beside the map with a risky path.",
+     "devices": [
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 11,
+     "role": "gap",
+     "headline": "Underestimated cost values mask risky states as safe and lead the agent into them.",
+     "summary": "Builds the map with high-cost regions turning green under underestimation.",
+     "devices": [
+      "progressive_build",
+      "running_example",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 15,
+     "role": "gap",
+     "headline": "Minimising cost in high-cost regions breaks the zero-mean noise and causes underestimation.",
+     "summary": "Builds a causal chain from the constraint objective to the distorted noise histogram.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "motivating_evidence",
+     "headline": "Underestimation is prevalent: measured cost-estimation bias is almost always negative across methods and environments.",
+     "summary": "Two curves of estimation bias for CPO and PID-Lag.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "question",
+     "headline": "Cost estimation must mitigate underestimation without becoming overly conservative.",
+     "summary": "Two challenges illustrated on the driving map.",
+     "devices": [
+      "running_example",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "insight",
+     "headline": "Like human flashbulb memory, remembering dangerous events makes an agent act cautiously.",
+     "summary": "Cartoon of fire, a memory head and a candle illustrating 'once bitten, twice shy'.",
+     "devices": [
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "method",
+     "headline": "A cost memory of unsafe states yields an intrinsic cost from state similarity.",
+     "summary": "Diagram of flashbulb memory, random projection and k-nearest neighbours producing intrinsic cost.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 22,
+     "role": "method",
+     "headline": "Combining intrinsic and extrinsic cost with an adaptive factor corrects underestimation without excess bias.",
+     "summary": "Builds the combined cost update formula and actor-critic diagram, then the balancing factor.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 24,
+     "role": "method",
+     "headline": "MICE optimizes reward within a trust region under the extrinsic-intrinsic constraint.",
+     "summary": "Optimization objective with the constraint highlighted.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "theory",
+     "headline": "MICE has a tighter worst-case constraint-violation bound than other CRL methods.",
+     "summary": "Theorem box with the extra positive term annotated.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "theory",
+     "headline": "MICE's value function converges to the optimal value under standard assumptions.",
+     "summary": "Convergence theorem with listed conditions.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "setup",
+     "headline": "Evaluation uses Safety Gymnasium navigation and Safety MuJoCo velocity tasks.",
+     "summary": "Thumbnails of the eight environments.",
+     "devices": []
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "results",
+     "headline": "MICE drives cost-estimation bias toward zero.",
+     "summary": "Bias curves with MICE annotated against baselines.",
+     "devices": [
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "results",
+     "headline": "MICE reduces constraint violations while maintaining or improving reward.",
+     "summary": "Grid of reward and cost training curves with 'ours' arrows and threshold lines.",
+     "devices": [
+      "small_multiples",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "ablation",
+     "headline": "Replacing the intrinsic cost with a constant lowers reward, so MICE is not merely conservative.",
+     "summary": "Ablation curves on reward and cost.",
+     "devices": []
+    },
+    {
+     "page_start": 31,
+     "page_end": 31,
+     "role": "closing",
+     "headline": "Thanks with email and QR codes.",
+     "summary": "Thank-you slide with QR codes.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2025-oral-47193",
+   "contribution": "empirical_study",
+   "archetype": "question_driven",
+   "archetype_secondary": "empirical_study",
+   "hook": "Neural scaling laws drive deep learning, but scaling vanilla MLPs in deep RL degrades performance.",
+   "takeaway": "Static network sparsity is a simple tool that lets larger deep RL networks keep improving by mitigating network pathologies.",
+   "topics": [
+    "deep reinforcement learning",
+    "scaling",
+    "network sparsity",
+    "plasticity"
+   ],
+   "n_slides": 21,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Network sparsity unlocks the scaling potential of deep RL.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "signpost",
+     "headline": "Section: neural scaling law.",
+     "summary": "Purple divider slide.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Performance improves as compute, data and model size scale up.",
+     "summary": "Three scaling-law plots from prior work.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Scaling vanilla MLPs in deep RL degrades performance, attributed to network pathologies.",
+     "summary": "Builds the claim and a list of pathologies with references.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "context",
+     "headline": "SimBa and BRO scale RL networks with layer normalization and residual connections.",
+     "summary": "Architecture diagrams of SimBa and BRO.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "context",
+     "headline": "Dynamic sparse training and soft MoE also scale RL models.",
+     "summary": "Plots from two prior works on dynamic sparsity.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "signpost",
+     "headline": "Section: scaling up models with static sparsity.",
+     "summary": "Purple divider slide, with the speaker noting static sparsity is underexplored.",
+     "devices": []
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "question",
+     "headline": "Can static sparsity alone unlock further DRL scaling beyond current architectures while preventing pathologies?",
+     "summary": "The research question alone on the slide.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 12,
+     "role": "results",
+     "headline": "Yes: sparse networks keep improving as width, depth or both grow while dense networks degrade.",
+     "summary": "Builds the setting, a large 'Yes!' and four scaling plots with dashed dense vs solid sparse curves.",
+     "devices": [
+      "progressive_build",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "results",
+     "headline": "Scaling width with fixed learnable parameters improves sparse networks and hurts dense ones.",
+     "summary": "Two plots of return vs width scale for dense and sparse networks.",
+     "devices": [
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "results",
+     "headline": "Scaling depth shows the same pattern.",
+     "summary": "Two plots of return vs depth scale.",
+     "devices": [
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "results",
+     "headline": "Large networks benefit even at 90% sparsity while default-size networks suffer.",
+     "summary": "Grid of plots of return vs sparsity ratio for default and large networks.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "signpost",
+     "headline": "Section: understanding the barrier of scaling.",
+     "summary": "Purple divider slide.",
+     "devices": []
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "analysis",
+     "headline": "Large sparse networks keep the highest effective rank while large dense networks lose it.",
+     "summary": "srank formula, boxplot over sparsity and srank curves during training.",
+     "devices": []
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "analysis",
+     "headline": "Resetting helps large dense networks but not large sparse ones, so sparse networks avoid severe plasticity loss.",
+     "summary": "Training curves with and without reset.",
+     "devices": []
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "analysis",
+     "headline": "Sparse networks keep weaker gradient correlations after training.",
+     "summary": "Gradient covariance matrices at initialisation and after training for sparse and dense critics.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "signpost",
+     "headline": "Section: extending to visual and streaming RL.",
+     "summary": "Purple divider slide.",
+     "devices": []
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "results",
+     "headline": "In visual RL the largest critic with highest sparsity performs best.",
+     "summary": "Setting bullets and two heat maps of return over width and sparsity.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "setup",
+     "headline": "Streaming RL is hard: no replay buffer or batch updates.",
+     "summary": "Batch vs streaming RL diagram with bullets.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "results",
+     "headline": "In streaming RL the largest, sparsest critic also performs best.",
+     "summary": "Setting bullets and two heat maps for MuJoCo tasks.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 28,
+     "role": "recap",
+     "headline": "Static network sparsity is a simple yet powerful tool for scaling in deep RL.",
+     "summary": "Conclusion bullets revealed one per click, ending with QR codes for paper and code.",
+     "devices": [
+      "progressive_build",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame.",
+     "devices": []
+    },
+    {
+     "page_start": 30,
+     "page_end": 33,
+     "role": "backup",
+     "headline": "Earlier slides are revisited to answer questions on network size, dynamic sparsity and why sparsity helps.",
+     "summary": "The finding, sparse-network prior work and pathology slides shown again during Q&A.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2025-oral-47242",
+   "contribution": "method",
+   "archetype": "diagnosis_then_fix",
+   "hook": "AI-generated image detection looks like a simple cat-vs-dog binary task, so why is it so hard?",
+   "takeaway": "Naive detectors shortcut to seen fake patterns and collapse to a low-rank feature space; decomposing VFM features into frozen principal and trainable residual subspaces preserves semantics and generalizes.",
+   "topics": [
+    "ai-generated image detection",
+    "deepfake detection",
+    "generalization",
+    "vision foundation models",
+    "parameter-efficient fine-tuning"
+   ],
+   "n_slides": 18,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Orthogonal subspace decomposition for generalizable AI-generated image detection.",
+     "summary": "Title slide with authors and presenter note.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "AIGI detection looks like simple binary classification, yet it is hard and cat-vs-dog methods may not transfer.",
+     "summary": "Bullets build from the task definition to 'But wait' and the question of why the task is challenging.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "motivating_evidence",
+     "headline": "AIGI detection is asymmetric: naive detectors overfit fakes quickly while real loss stays about 100x larger.",
+     "summary": "Loss and AUC curves over iterations annotated with the shortcut and the gap.",
+     "devices": [
+      "assertion_title",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 10,
+     "role": "motivating_evidence",
+     "headline": "Overfitting to fakes makes the feature space dominated by the seen forgery patterns.",
+     "summary": "t-SNE of Xception and fine-tuned CLIP features with seen fakes as one cluster and everything else in another.",
+     "devices": [
+      "assertion_title",
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "motivating_evidence",
+     "headline": "Naive detectors' features are low-rank, with two principal components capturing all information.",
+     "summary": "PCA explained-variance plots for the vanilla detector vs ours with annotations.",
+     "devices": [
+      "side_by_side",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "context",
+     "headline": "Effective rank measures the effective dimensionality of a feature space.",
+     "summary": "Paper header of the effective-rank work and full vs low-rank matrix examples.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "gap",
+     "headline": "Naively fine-tuning VFMs, even with LoRA, drops the number of principal components and distorts pretrained knowledge.",
+     "summary": "Bar chart of principal components for CLIP, SVD, LoRA and full fine-tuning.",
+     "devices": [
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 18,
+     "role": "method",
+     "headline": "SVD splits VFM weights into frozen principal components for semantics and trainable residual components for forgery.",
+     "summary": "Method diagram with the core idea, followed by bullets revealed one per click.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "results",
+     "headline": "The method achieves the best results on deepfake and synthetic image detection benchmarks.",
+     "summary": "Three dense results tables.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "results",
+     "headline": "The method also leads on GenImage and deepfake cross-manipulation and in-domain benchmarks.",
+     "summary": "Several dense results tables.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "analysis",
+     "headline": "Higher effective rank goes with better generalization, and SVD retains the most components.",
+     "summary": "Small table of effective rank vs accuracy for fine-tuning methods.",
+     "devices": [
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "analysis",
+     "headline": "Fake images derive from real ones, so preserving semantics lets the detector discriminate within a semantic subspace.",
+     "summary": "Key-insight slide with t-SNE plots of vanilla vs ours colour-coded by semantic class.",
+     "devices": [
+      "assertion_title",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 27,
+     "role": "recap",
+     "headline": "The asymmetry phenomenon explains poor generalization, and orthogonal subspace decomposition addresses it.",
+     "summary": "Conclusion bullets revealed one per click.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "closing",
+     "headline": "Thanks, with paper, code and contact links.",
+     "summary": "Thank-you slide with links and a visa note.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

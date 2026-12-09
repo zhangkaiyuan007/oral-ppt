@@ -1,0 +1,1257 @@
+{
+ "decks": [
+  {
+   "talk_id": "iclr2023-oral-12635",
+   "contribution": "system",
+   "archetype": "problem_gap_fix",
+   "hook": "Defines multilevel optimization and lists its many applications before asking why it cannot yet be done at scale.",
+   "takeaway": "Betty treats multilevel optimization as a dataflow graph with backprop-like gradient computation and adds systems support so MLO can run at scale with a unified interface.",
+   "topics": [
+    "multilevel optimization",
+    "meta learning",
+    "automatic differentiation",
+    "software library",
+    "bilevel optimization"
+   ],
+   "n_slides": 14,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Betty is an automatic differentiation library for scalable multilevel optimization.",
+     "summary": "Title slide with paper title, subtitle 'Towards Scalable Multilevel Optimization', authors and logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Multilevel optimization nests optimization problems where each level is constrained by the solutions of the others.",
+     "summary": "Bulleted definition of MLO with the nested formulation, then the bilevel special case with hyperparameter optimization as an example.",
+     "devices": [
+      "equation_annotation",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Many learning problems are multilevel optimization, and comparable model families have become important because they scale.",
+     "summary": "A box of MLO applications (few-shot learning, NAS, HPO, data optimization, RL) is set next to a ChatGPT box of components with the note 'They Scale!'.",
+     "devices": [
+      "parallel_columns",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Scalable MLO is blocked by missing systems support, compute and memory bottlenecks and algorithmic instability.",
+     "summary": "Three bullets name the obstacles, with the first highlighted, over a software stack diagram showing DeepSpeed, Accelerate, Lightning, PyTorch and JAX with no MLO layer.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "insight",
+     "headline": "Gradient-based multilevel optimization can be viewed as a dataflow graph whose gradient computation looks very similar to backpropagation.",
+     "summary": "The MLO dependency chain is drawn as a dataflow graph with its generalized hypergradient formula; the next click adds a callout listing the three differences from backprop.",
+     "devices": [
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "Betty exposes MLO through two classes: Problem for each node and Engine for the dependencies between them.",
+     "summary": "Code snippets show how a user defines a Problem with its training step and an Engine with a dependency dictionary, then calls engine.run().",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "Betty's problem abstraction lets it plug in existing systems features such as distributed and mixed-precision training.",
+     "summary": "Bullets note that DeepSpeed, PyTorch Lightning and similar trainer libraries become usable, beside an architecture diagram of Betty's engine, problem and systems-support modules.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "setup",
+     "headline": "Noisy-label learning is cast as a bilevel data-optimization problem with label correction and data reweighting.",
+     "summary": "The application is introduced with the reweighting and correction objectives, with the weighting and correction terms boxed in red.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "results",
+     "headline": "Data reweighting and correction implemented with Betty improve accuracy on Clothing-1M and on the Wrench benchmark with BERT.",
+     "summary": "Two tables compare baseline, +Reweight and +Correct on a large dataset and a large model, with the best numbers in green.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "recap",
+     "headline": "Betty provides a systems foundation for MLO based on the dataflow-graph view and opens modular research toward large-scale MLO.",
+     "summary": "Conclusion bullets, a GitHub link callout and a roadmap from systems foundations to large-scale MLO applications with status markers.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "recap",
+     "headline": "MLO can work at scale out of the box because Betty takes care of it.",
+     "summary": "A photo of a dog at a laptop with a speech bubble stating the takeaway.",
+     "devices": [
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "non_content",
+     "headline": "The venue bumper ends the recording.",
+     "summary": "ICLR logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12636",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Opens with neutral background on graph-structured data, node classification and message-passing GNNs.",
+   "takeaway": "Adding repulsive forces and an Allen-Cahn double-well potential to message passing, viewed as a particle system, keeps node features bounded and separated, avoiding oversmoothing.",
+   "topics": [
+    "graph neural networks",
+    "oversmoothing",
+    "message passing",
+    "particle systems",
+    "neural ode"
+   ],
+   "n_slides": 22,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "ACMP is Allen-Cahn message passing with attractive and repulsive forces for GNNs.",
+     "summary": "Title slide with authors and institution logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Graph data is non-Euclidean and GNNs classify nodes in one graph using labelled neighbours.",
+     "summary": "Molecule versus image grid comparison, then node classification bullets with application images.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 6,
+     "role": "context",
+     "headline": "Message-passing GNNs such as GCN and GAT update each node by aggregating neighbour features.",
+     "summary": "GNN layer equation, the general MPNN formulation, and the GCN and GAT update rules with diagrams.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "GNN node features collapse as depth grows, so GNNs are usually very shallow.",
+     "summary": "A row of node-feature scatter plots at increasing depth shows all points merging, with a caption on shallow GNNs.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "context",
+     "headline": "Oversmoothing is defined as exponential decay of the Dirichlet energy of node features with depth.",
+     "summary": "Dirichlet energy definition, then a formal definition of oversmoothing with an energy-versus-layer plot.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "theory",
+     "headline": "Under the GRAND diffusion model the Dirichlet energy provably decays exponentially, the consensus phenomenon of particle systems with only attractive forces.",
+     "summary": "A proposition on exponential energy decay is pasted from the paper, with a coloured note linking it to consensus under attractive force.",
+     "devices": [
+      "keyword_color",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 13,
+     "role": "method",
+     "headline": "ACMP adds a repulsive force and a double-well Allen-Cahn potential to the message-passing dynamics so features separate yet stay bounded.",
+     "summary": "The pseudo-Ginzburg-Landau energy and resulting dynamics are shown, interleaved with an 'Our approach' slide listing the two additions and their particle cartoon.",
+     "devices": [
+      "keyword_color",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "method",
+     "headline": "ACMP can be instantiated with GCN or GAT coefficients as the neighbour interaction.",
+     "summary": "Equations for ACMP-GCN and ACMP-GAT with a small schematic of attraction and repulsion.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "theory",
+     "headline": "With the double-well potential, node features and Dirichlet energy stay bounded for all time.",
+     "summary": "A proposition on boundedness with node-feature trajectories without and with the potential term.",
+     "devices": [
+      "before_after"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "analysis",
+     "headline": "GCN features collapse to a point while ACMP features group into clusters over time.",
+     "summary": "Two rows of feature snapshots over time for GCN and ACMP with a callout on at most 2^d clusters.",
+     "devices": [
+      "side_by_side",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "theory",
+     "headline": "Under stated conditions the ACMP system has bi-cluster flocking, so the Dirichlet energy is lower bounded by a positive constant.",
+     "summary": "Propositions on bi-cluster flocking and a positive energy lower bound.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "method",
+     "headline": "ACMP is integrated with a stable neural ODE solver, Dormand-Prince5 in experiments.",
+     "summary": "Bullets on solving the ODE with a numerical integrator, with stable explicit schemes highlighted.",
+     "devices": [
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "method",
+     "headline": "One ACMP step costs O(NEdn), lower than graph rewiring and multi-hop methods.",
+     "summary": "Text slide on computational complexity with key terms coloured.",
+     "devices": [
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "analysis",
+     "headline": "ACMP's Dirichlet energy stabilises at a positive level while GCN and GAT energies decay toward zero.",
+     "summary": "Energy-versus-layer plot for GCN, GAT, GRAND and ACMP with notes on the setup and reading.",
+     "devices": [
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "results",
+     "headline": "ACMP-GCN and ACMP-GAT match or beat baselines on both homophilic and heterophilic node classification datasets.",
+     "summary": "Two result tables with first, second and third places coloured, plus notes on the gain over GCN on Texas.",
+     "devices": [
+      "table_highlight",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "results",
+     "headline": "ACMP keeps its accuracy as depth grows to 128 layers while other models degrade.",
+     "summary": "Table of test accuracy at different depths for GRAND, GCN, GAT, GraphSage and ACMP.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "recap",
+     "headline": "Interacting-particle message passing with repulsion and an Allen-Cahn potential avoids oversmoothing with proven energy bounds and strong results.",
+     "summary": "Conclusion bullets with key terms coloured, plus pointers to related approaches.",
+     "devices": [
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "non_content",
+     "headline": "The venue bumper ends the recording.",
+     "summary": "ICLR logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12637",
+   "contribution": "empirical_study",
+   "archetype": "question_driven",
+   "archetype_secondary": "empirical_study",
+   "hook": "Shows GPT-2 regurgitating a real person's contact details from its training data.",
+   "takeaway": "Extractable memorization in language models grows log-linearly with model size, duplication and prompt context, so training data should be deduplicated.",
+   "topics": [
+    "language models",
+    "memorization",
+    "privacy",
+    "training data extraction",
+    "scaling"
+   ],
+   "n_slides": 24,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk quantifies memorization across neural language models.",
+     "summary": "White-on-black title slide with authors.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "hook",
+     "headline": "Language models can leak training data, such as a person's name, address and phone number from GPT-2.",
+     "summary": "A title slide builds in the prior extraction paper, then the GPT-2 prefix-to-memorized-text figure with personal data redacted.",
+     "devices": [
+      "progressive_build",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Prior extraction work only showed memorization exists: 604 examples from 40 GB is about 0.00002 percent, a loose lower bound.",
+     "summary": "A pasted results paragraph from the prior paper, then the counts and implied rate set in large text.",
+     "devices": [
+      "big_number",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "question",
+     "headline": "Can we get a better bound on how much models memorize?",
+     "summary": "A single centred line states the paper's question.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "insight",
+     "headline": "Instead of a practical attack, the paper runs a measurement study with access to the training data.",
+     "summary": "Two lines contrast 'Prior work: practical attack' with 'Our paper: measurement study'.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 17,
+     "role": "method",
+     "headline": "A training sequence counts as memorized if the model, prompted with its prefix, emits the 50-token suffix exactly, averaged over many sampled sequences.",
+     "summary": "Raw training text fades in, a prefix and suffix are coloured, the test is reduced to F(PREFIX) = SUFFIX with the equals sign boxed, repeated over many pairs, then a numbered four-step recipe.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "results",
+     "headline": "About 1 percent of training examples are perfectly memorized.",
+     "summary": "A single large-type statement of the headline rate.",
+     "devices": [
+      "big_number",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "question",
+     "headline": "How does memorization scale with model size, context and repetition?",
+     "summary": "A text slide raises the scaling questions that organise the rest of the talk.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 22,
+     "role": "results",
+     "headline": "Memorization grows log-linearly with model size, far above a GPT-2 baseline not trained on the same data.",
+     "summary": "Fraction extractable versus GPT-Neo size against the GPT-2 baseline, then F(PREFIX) approx SUFFIX and the same plot with approximate and exact memorization.",
+     "devices": [
+      "recurring_motif",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 26,
+     "role": "results",
+     "headline": "Longer prompt prefixes reveal much more memorization, so memorization can be hard to discover without the right context.",
+     "summary": "The prefix/suffix visual returns with the prefix growing, then fraction extractable versus prefix length for each model size and the baseline.",
+     "devices": [
+      "recurring_motif",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 28,
+     "role": "context",
+     "headline": "Duplicate sequences are common in the training data, some occurring thousands of times.",
+     "summary": "Four text samples, then overlays of how many times each occurs in the dataset.",
+     "devices": [
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "results",
+     "headline": "Sequences repeated more often are orders of magnitude easier to extract, across model sizes.",
+     "summary": "Fraction extractable versus number of repetitions for each model size and the baseline.",
+     "devices": []
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "results",
+     "headline": "Deduplicating training data gives about a 10x drop in memorized tokens.",
+     "summary": "Bar chart of memorized tokens for original, approximately and exactly deduplicated models with a '10X drop' label.",
+     "devices": [
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 31,
+     "role": "results",
+     "headline": "The paper also contains qualitative analysis, cross-model comparisons and other model families.",
+     "summary": "A collage of further plots and tables from the paper under 'Also in our paper'.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 32,
+     "role": "recap",
+     "headline": "Memorization scales log-linearly, can be hard to discover, and deduplication is recommended.",
+     "summary": "Three scaling plots side by side with two takeaway lines.",
+     "devices": [
+      "small_multiples",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 33,
+     "role": "non_content",
+     "headline": "The venue bumper ends the recording.",
+     "summary": "ICLR logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12638",
+   "contribution": "method",
+   "archetype": "theory_first",
+   "hook": "Opens with the standard federated learning setup built up on a server-and-clients diagram.",
+   "takeaway": "Viewing FedAvg as approximate projections onto convex sets lets the server step size be set adaptively by extrapolation, giving faster convergence at no extra client cost.",
+   "topics": [
+    "federated learning",
+    "optimization",
+    "server step size",
+    "projection onto convex sets"
+   ],
+   "n_slides": 14,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 2,
+     "role": "title",
+     "headline": "FedExP speeds up federated averaging via extrapolation.",
+     "summary": "Title slide followed by a slide with photos of the two co-authors.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 6,
+     "role": "context",
+     "headline": "Federated learning minimises the average of client objectives without moving client data to the server.",
+     "summary": "A server-and-clients diagram is built up with the FL objective and local objective definitions, then a note that FedAvg is the most popular algorithm.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 10,
+     "role": "context",
+     "headline": "Each FedAvg round sends the global model, runs local steps on clients, and averages the returned updates at the server.",
+     "summary": "The same diagram gains numbered steps one click at a time: broadcast, local training, client updates, global update.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "question",
+     "headline": "How should the server step size be set for faster convergence?",
+     "summary": "The FedAvg global-update step is boxed and the question appears beside the diagram.",
+     "devices": [
+      "question_slide",
+      "zoom_inset"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 15,
+     "role": "contributions",
+     "headline": "Prior grid search found plain averaging best, but adapting the server step size each round via a FedAvg-POCS connection does better.",
+     "summary": "A pasted table from prior work shows eta_g = 1 winning; a question is added, then a coloured answer announcing the approach.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 20,
+     "role": "context",
+     "headline": "In the overparameterized convex regime, the FL objective is equivalent to finding a point in the intersection of client solution sets.",
+     "summary": "Assumptions are added one bullet at a time next to a drawing of two intersecting convex sets.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 24,
+     "role": "context",
+     "headline": "Projection onto convex sets finds such a point by averaging projections onto each set with a relaxation coefficient.",
+     "summary": "The POCS goal and update steps are built up while projections are drawn onto the same convex-set figure.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 28,
+     "role": "context",
+     "headline": "The extrapolated parallel projection method adapts the relaxation coefficient, always above 1, to guarantee a decrease in distance to the optimum.",
+     "summary": "The convex-set figure returns with the projection property, the adaptive lambda formula and the guarantee added step by step.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 32,
+     "role": "method",
+     "headline": "FedAvg matches the POCS update with client local models acting as approximate projections, so the server step size plays the role of lambda.",
+     "summary": "POCS and FedAvg updates are set one above the other with matching terms boxed, then the approximate projection condition and a lemma on when it holds.",
+     "devices": [
+      "progressive_build",
+      "side_by_side",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 37,
+     "role": "method",
+     "headline": "FedExP sets the server step size by extrapolation, converges at O(1/sqrt(T)) and adds no client communication or computation.",
+     "summary": "The FedExP step-size formula, then bullets on convergence, no extra cost and compatibility with secure aggregation and partial participation.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 39,
+     "role": "results",
+     "headline": "FedExP reaches target accuracy in the fewest rounds, up to about 2x faster than FedAvg.",
+     "summary": "Accuracy-versus-rounds curves on EMNIST, CIFAR-10, CIFAR-100 and CINIC-10, then a table of rounds to target accuracy.",
+     "devices": [
+      "progressive_build",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 40,
+     "page_end": 42,
+     "role": "recap",
+     "headline": "FedExP adapts the server step size from the FedAvg-POCS connection and outperforms baselines at virtually no extra cost.",
+     "summary": "Three takeaway bullets appear one per click.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 43,
+     "page_end": 43,
+     "role": "non_content",
+     "headline": "The venue bumper ends the recording.",
+     "summary": "ICLR logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12639",
+   "contribution": "method",
+   "contribution_secondary": "theory",
+   "archetype": "problem_gap_fix",
+   "hook": "Opens with the question 'What is multi-objective optimization?' and its definition.",
+   "takeaway": "MoCo corrects the bias of stochastic multi-gradients with tracking variables and a regularized subproblem, giving the first convergence guarantees for stochastic non-convex multi-objective learning.",
+   "topics": [
+    "multi-objective optimization",
+    "multi-task learning",
+    "stochastic optimization",
+    "convergence analysis"
+   ],
+   "n_slides": 16,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents a provably convergent stochastic approach to mitigating gradient bias in multi-objective learning.",
+     "summary": "Title slide with IBM and Rensselaer logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Multi-objective optimization minimises a vector of objectives and captures trade-offs between them.",
+     "summary": "A question title, then the MOO formulation in a box, then a benefit bullet.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 8,
+     "role": "context",
+     "headline": "Multi-task learning and multi-reward reinforcement learning can be formulated as MOO problems.",
+     "summary": "A diagram of single- and multi-task models, classification and an RL example, with each example highlighted in turn.",
+     "devices": [
+      "moving_highlight"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 14,
+     "role": "context",
+     "headline": "MOO needs a notion of optimality, the Pareto front, and a common descent direction toward Pareto stationary points.",
+     "summary": "A Pareto-front plot and a two-objective curve plot are annotated click by click, highlighting the two questions in turn.",
+     "devices": [
+      "moving_highlight",
+      "annotated_image",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 23,
+     "role": "context",
+     "headline": "MGDA finds a common descent direction as the min-norm convex combination of the objective gradients and stops at a Pareto stationary point.",
+     "summary": "The MGDA goal, direction and subproblem are built up with callouts, then a two-gradient geometric picture and the stopping condition.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 26,
+     "role": "gap",
+     "headline": "Gradient-based MOO is well analysed in deterministic settings but not in the stochastic non-convex setting, which is the paper's focus.",
+     "summary": "A map of MOO algorithm families with a question mark added in the stochastic non-convex box and then the focus line.",
+     "devices": [
+      "field_map",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 29,
+     "role": "gap",
+     "headline": "With stochastic gradients the multi-gradient direction is biased even though each objective gradient is unbiased.",
+     "summary": "A vector diagram from prior work is annotated to point to the unbiased gradient estimates and then the biased stochastic multi-gradient.",
+     "devices": [
+      "annotated_image",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "gap",
+     "headline": "Convergence also needs control over the subproblem's weights, which are not strongly convex and change every iteration.",
+     "summary": "The subproblem is recalled with a note that control over its solution is needed, beside a contour sketch.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 38,
+     "role": "method",
+     "headline": "MoCo tracks each objective's gradient with a weighted temporal average and regularizes the weight subproblem, updating both in one simple loop.",
+     "summary": "Two numbered fixes mirroring the two challenges are built up with callouts on the tracking variable and regularization parameter, then the algorithm box.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "checklist_callback"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 41,
+     "role": "theory",
+     "headline": "Under standard assumptions the MoCo descent direction converges to the true MGDA direction even in the non-convex setting.",
+     "summary": "Assumptions are listed, then Lemma 1 in a box with a coloured takeaway line.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 42,
+     "page_end": 43,
+     "role": "theory",
+     "headline": "MoCo converges in convex and non-convex stochastic MOO under standard assumptions, for the first time in the non-convex case.",
+     "summary": "Theorem 1 for the convex case, then Theorem 2 for the non-convex case with a takeaway line.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 44,
+     "page_end": 45,
+     "role": "results",
+     "headline": "MoCo performs comparably or better than prior gradient-based MOO methods on Cityscapes and NYU-v2 multi-task learning.",
+     "summary": "Two result tables from the paper with MoCo in the last row.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 46,
+     "page_end": 46,
+     "role": "results",
+     "headline": "On the MT10 multi-task RL benchmark MoCo is competitive and adding it to CAGrad improves success.",
+     "summary": "Success-rate table of multi-task SAC variants, PCGrad, CAGrad and MoCo.",
+     "devices": [
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 47,
+     "page_end": 47,
+     "role": "recap",
+     "headline": "There is a gap in understanding stochastic MOO, and MoCo is a provably convergent algorithm that also covers bilevel problems like multi-task RL.",
+     "summary": "Summary bullets with a thank-you line and a QR code.",
+     "devices": [
+      "qr_link",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 48,
+     "page_end": 48,
+     "role": "non_content",
+     "headline": "The venue bumper ends the recording.",
+     "summary": "ICLR logo frame.",
+     "devices": []
+    },
+    {
+     "page_start": 49,
+     "page_end": 49,
+     "role": "backup",
+     "headline": "The descent-direction lemma is shown again during Q&A.",
+     "summary": "Lemma 1 slide revisited after the closing.",
+     "devices": []
+    },
+    {
+     "page_start": 50,
+     "page_end": 50,
+     "role": "non_content",
+     "headline": "The venue bumper appears again.",
+     "summary": "ICLR logo frame.",
+     "devices": []
+    },
+    {
+     "page_start": 51,
+     "page_end": 51,
+     "role": "backup",
+     "headline": "The MoCo algorithm slide is shown again during Q&A.",
+     "summary": "The MoCo method slide revisited after the closing.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12640",
+   "contribution": "method",
+   "archetype": "diagnosis_then_fix",
+   "archetype_secondary": "problem_gap_fix",
+   "hook": "Opens with a motivation slide that previews the whole story: negative transfer in MAE pre-training, MoCE as the fix, and SOTA results.",
+   "takeaway": "More pre-training data does not always help MAE because of negative transfer, and clustering-conditioned experts give each downstream task a semantically matched pre-trained model.",
+   "topics": [
+    "self-supervised learning",
+    "masked autoencoder",
+    "mixture of experts",
+    "transfer learning",
+    "clustering"
+   ],
+   "n_slides": 17,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Task-customized MAE uses a mixture of cluster-conditional experts.",
+     "summary": "Title slide with HKUST and Huawei logos and authors.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "contributions",
+     "headline": "Negative transfer hurts MAE scaling, and MoCE, an MoE with a clustering module, customizes pre-training to reach SOTA on 11 downstream tasks.",
+     "summary": "Bullets preview the problem, method and results with key terms in red.",
+     "devices": [
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "question",
+     "headline": "Does MAE really scale well for various downstream tasks?",
+     "summary": "Introduction bullets pose the question and answer that negative transfer exists.",
+     "devices": [
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "motivating_evidence",
+     "headline": "MAE pre-trained on a semantically matched half of ImageNet often beats the full set, so appropriate data matters more than more data.",
+     "summary": "Image splits of inanimate objects and organisms with a bar chart of transfer accuracy on 11 datasets; the second click boxes the datasets where the full set wins.",
+     "devices": [
+      "chart_annotation",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "context",
+     "headline": "Vision TokenMoE duplicates MLP experts and routes each token with a top-k gate.",
+     "summary": "Diagram of the TokenMoE gate and experts with its gating equation.",
+     "devices": []
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "motivating_evidence",
+     "headline": "TokenMoE experts specialise on low-level pixels rather than semantic labels, so it cannot customize transfer.",
+     "summary": "An expert-versus-label heatmap shows low correlation, with image examples where same semantics go to different experts and different semantics share one.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "overview",
+     "headline": "MoCE uses a clustering module to simulate label partitions, builds an MoE on top and deploys efficiently.",
+     "summary": "Three bullets list the components of the method.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 10,
+     "role": "method",
+     "headline": "ImageNet is clustered on pretrained MAE features with learnable centroids solved by Sinkhorn-Knopp and SGD.",
+     "summary": "The feature pipeline is shown, then the clustering objective and alternating solution are added.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "method",
+     "headline": "MoCE gates each token by the centroid of its image's cluster, so each expert trains on semantically similar images.",
+     "summary": "The TokenMoE diagram is redrawn with tokens of the same image grouped by centroid, then the centroid term in the gate equation is boxed.",
+     "devices": [
+      "diagram_morph",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "method",
+     "headline": "At deployment the nearest cluster to the downstream data selects one expert that is extracted as a vanilla ViT.",
+     "summary": "Bullets on deployment and the benefits of train-once, customize-many.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "results",
+     "headline": "MoCE achieves the best average transfer accuracy across 11 downstream classification datasets.",
+     "summary": "Full transfer accuracy table comparing supervised and self-supervised CNN and ViT models.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "results",
+     "headline": "MoCE beats TokenMoE, which transfers poorly, and SDR, which lacks routing.",
+     "summary": "Table comparing MAE, TokenMoE, SDR and MoCE, with bullets on why the alternatives fall short.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "analysis",
+     "headline": "Each MoCE expert is trained on a coherent semantic cluster, unlike TokenMoE experts.",
+     "summary": "Image rows per expert next to expert-versus-label heatmaps for TokenMoE and MoCE.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "results",
+     "headline": "MoCE's expert selection matches the best per-task model at a fraction of the search cost.",
+     "summary": "Table of accuracy and GPU hours for best, worst, early stop, KNN, LogME and MoCE.",
+     "devices": [
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "recap",
+     "headline": "Negative transfer exists in MAE, TokenMoE cannot fix it, and MoCE reaches SOTA on classification, detection and segmentation.",
+     "summary": "Four conclusion bullets.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "closing",
+     "headline": "Thanks the audience.",
+     "summary": "A 'Thank you!' slide.",
+     "devices": []
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "non_content",
+     "headline": "The venue bumper ends the recording.",
+     "summary": "ICLR logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12641",
+   "contribution": "empirical_study",
+   "archetype": "question_driven",
+   "hook": "Asks whether models learn something meaningful and causal about the world or just memorize and regurgitate data.",
+   "takeaway": "A GPT trained only on Othello move sequences develops an internal board-state representation that probes can read and interventions can edit to change its predictions.",
+   "topics": [
+    "interpretability",
+    "world models",
+    "probing",
+    "sequence models",
+    "othello"
+   ],
+   "n_slides": 24,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk explores emergent world representations in a sequence model trained on a synthetic task.",
+     "summary": "Title slide with author photos and institution logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "question",
+     "headline": "Are models learning something meaningful and causal about the world, or just memorizing and regurgitating data?",
+     "summary": "A single line appears, then its counter-question is added.",
+     "devices": [
+      "progressive_build",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Finding meaningful representations in large models is like looking for a needle in a haystack, so the study uses a tiny pile of hay.",
+     "summary": "A haystack photo with the analogy in italic text.",
+     "devices": [
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 7,
+     "role": "context",
+     "headline": "Othello is a toy model where legality is a nonlinear function of the board, and the board a nonlinear function of the moves.",
+     "summary": "The Othello board and a move sequence are built up, then two lines explain why it captures the general case.",
+     "devices": [
+      "progressive_build",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "setup",
+     "headline": "GPT-Othello is trained from scratch on move transcripts with no knowledge of rules or board.",
+     "summary": "A move sequence is mapped to tokens and embeddings, then a diagram contrasts fine-tuned GPT with a gameplay transformer trained on transcripts.",
+     "devices": [
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "question",
+     "headline": "Can GPT-Othello trained on championship or synthetic games predict a legal next move?",
+     "summary": "Two models trained on a championship and a synthetic dataset, then the question added below.",
+     "devices": [
+      "progressive_build",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "results",
+     "headline": "GPT-Othello's top predictions are illegal only 0.01 percent of the time on synthetic data and 5.17 percent on championship data, versus 93 percent untrained.",
+     "summary": "A three-row table of illegal-move error rates.",
+     "devices": [
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 14,
+     "role": "question",
+     "headline": "Do the model's internal activations play the role of the game engine's board state?",
+     "summary": "A diagram compares the game-engine pipeline with the GPT pipeline, then highlights the internal activations against the board state.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 17,
+     "role": "setup",
+     "headline": "Probes classify each board square as black, white or empty from layer activations, using linear and two-layer variants.",
+     "summary": "Probing is introduced as prior practice, defined per square on the board, then the linear and two-layer probe formulas.",
+     "devices": [
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "results",
+     "headline": "Nonlinear probes recover the board state with low error, best in middle layers, while linear probes barely beat random.",
+     "summary": "Error-rate tables of linear and nonlinear probes across layers with the best layer circled.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "analysis",
+     "headline": "The probes provide evidence that the model holds a board-state world model in its activations.",
+     "summary": "The engine-versus-GPT diagram returns with the board state and activations linked.",
+     "devices": [
+      "assertion_title",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "insight",
+     "headline": "If the representation is a world model, editing it should change the model's predictions.",
+     "summary": "A triangle linking world model, internal representation and prediction next to boards before and after an intervention.",
+     "devices": [
+      "before_after"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 23,
+     "role": "method",
+     "headline": "The intervention probes a layer, edits the board representation with gradient descent, writes it back and repeats in later layers.",
+     "summary": "A layer-by-timestep grid marks the probed layer, a one-line slide names it 'pause, hack, put-back', then the full procedure with the edited board.",
+     "devices": [
+      "annotated_image",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 25,
+     "role": "method",
+     "headline": "Latent saliency maps attribute a prediction to each tile by the change in logits when that tile's representation is flipped.",
+     "summary": "Logit maps before and after flipping a tile are subtracted, then a coloured board shows positive and negative contributions.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 27,
+     "role": "analysis",
+     "headline": "Saliency maps of the synthetic-data model focus on legality-relevant tiles while the championship model's spread across the board.",
+     "summary": "Two rows of saliency maps posed as a guessing question, then labelled 'Legal' and 'Strategic' with circled regions.",
+     "devices": [
+      "question_slide",
+      "small_multiples",
+      "chart_then_claim"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "recap",
+     "headline": "The paper contributes GPT-Othello, a comparison of linear and nonlinear probing, a novel intervention technique and latent saliency maps.",
+     "summary": "Four numbered contributions with coloured bars.",
+     "devices": []
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "results",
+     "headline": "Follow-up work by others found that Othello-GPT also has a linear world representation.",
+     "summary": "A screenshot of a follow-up blog post title.",
+     "devices": []
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "non_content",
+     "headline": "The venue bumper is shown during Q&A.",
+     "summary": "ICLR logo frame; the attached speech is the Q&A.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

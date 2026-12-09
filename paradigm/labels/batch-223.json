@@ -1,0 +1,1072 @@
+{
+ "decks": [
+  {
+   "talk_id": "neurips2023-oral-73827",
+   "contribution": "method",
+   "contribution_secondary": "theory",
+   "archetype": "paper_order",
+   "archetype_secondary": "question_driven",
+   "hook": "Backpropagation cannot pass through sampling of discrete variables, shown on a recurring computation-chain diagram, followed by a preview of ReinMax.",
+   "takeaway": "Straight-Through is a first-order gradient approximation, and ReinMax uses Heun's method to reach second-order accuracy at negligible extra cost.",
+   "topics": [
+    "gradient estimation",
+    "discrete latent variables",
+    "straight-through estimator",
+    "numerical ode methods",
+    "backpropagation"
+   ],
+   "n_slides": 39,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents ReinMax for bridging discrete variables and backpropagation.",
+     "summary": "Title slide with authors and Microsoft Research affiliation.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Deep learning relies on gradient descent computed by backpropagation through the chain rule.",
+     "summary": "Gradient-descent landscape and framework logos, then a computation chain with its chain-rule product.",
+     "devices": [
+      "recurring_motif",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Backpropagation cannot be applied when a discrete variable is sampled, which affects MoE, NAS and discrete VAEs.",
+     "summary": "The chain diagram gains a crossed-out edge at the sampling step; applications are listed.",
+     "devices": [
+      "recurring_motif",
+      "annotated_image",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "contributions",
+     "headline": "ReinMax constructs a surrogate that lets gradients flow through discrete sampling with second-order accuracy and little overhead.",
+     "summary": "The same chain diagram is bridged by a lambda term and the method's claim is stated.",
+     "devices": [
+      "diagram_morph",
+      "recurring_motif",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "signpost",
+     "headline": "The talk proceeds through background, an ODE perspective on gradient approximation, and experiments.",
+     "summary": "Outline slide.",
+     "devices": [
+      "agenda_progress",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "context",
+     "headline": "The setting is a parameterised categorical distribution whose non-differentiable sample feeds a network f.",
+     "summary": "Simplified problem setting with annotated chain diagram.",
+     "devices": [
+      "annotated_image",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 12,
+     "role": "gap",
+     "headline": "REINFORCE gives unbiased gradients from zero-order information but has variance too large for complex problems.",
+     "summary": "The gradient is derived as REINFORCE and its large variance is added as the drawback.",
+     "devices": [
+      "progressive_build",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 14,
+     "role": "context",
+     "headline": "Straight-Through treats the sampling step as identity so backpropagation can pass through it.",
+     "summary": "ST estimator shown on the chain diagram with the detach implementation trick.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 16,
+     "role": "context",
+     "headline": "Straight-Through Gumbel-Softmax treats the zero-temperature limit as identity when computing gradients.",
+     "summary": "STGS defined via the Gumbel-Softmax trick with its own chain diagram.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "question",
+     "headline": "How Straight-Through works, what its bias is, and whether it approximates the gradient at all is an open question.",
+     "summary": "Slide titled 'How ST Works?' placing ST and STGS diagrams side by side.",
+     "devices": [
+      "question_slide",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "signpost",
+     "headline": "The talk now turns to how Straight-Through works and how to make it better.",
+     "summary": "Outline slide repeated.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 21,
+     "role": "theory",
+     "headline": "Theorem 1 establishes that Straight-Through is a first-order approximation of the gradient in the multinomial case.",
+     "summary": "Theorem statement followed by a derivation via baseline subtraction and first-order approximation.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 26,
+     "role": "gap",
+     "headline": "Prior analyses covered only Bernoulli variables or relied on an extra term, so Theorem 1 is the first multinomial result.",
+     "summary": "Bulleted positioning against Tokui & Sato and Gregor/Pervez, ending with the claim of novelty.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 31,
+     "role": "method",
+     "headline": "The approximation Straight-Through uses is the forward Euler method, a first-order ODE solver.",
+     "summary": "The derivation is dimmed, ST is rewritten with one-hot vectors and illustrated as Euler's rectangle under a curve.",
+     "devices": [
+      "spotlight_dim",
+      "toy_example",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 34,
+     "role": "method",
+     "headline": "Replacing Euler with Heun's second-order method improves the approximation without second derivatives.",
+     "summary": "Euler and Heun area approximations shown side by side, then Heun's formula.",
+     "devices": [
+      "side_by_side",
+      "toy_example",
+      "before_after"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 36,
+     "role": "method",
+     "headline": "ReinMax is a drop-in replacement for Straight-Through installable via pip.",
+     "summary": "ReinMax claim on a longer chain diagram, then ST vs ReinMax algorithms and code diff.",
+     "devices": [
+      "recurring_motif",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 38,
+     "role": "signpost",
+     "headline": "The experiments cover effectiveness, REINFORCE comparisons, temperature, downstream use and efficiency.",
+     "summary": "Outline with experiments highlighted, then a sub-outline.",
+     "devices": [
+      "agenda_progress",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 39,
+     "role": "setup",
+     "headline": "ReinMax is compared with STGS, ST, GR-MCK and GST-1.0.",
+     "summary": "List of major baselines.",
+     "devices": [
+      "text_slide",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 40,
+     "page_end": 40,
+     "role": "results",
+     "headline": "On polynomial programming ReinMax reaches near-optimal loss quickly where other estimators stall.",
+     "summary": "Three training-loss plots for p=1.5, 2, 3.",
+     "devices": [
+      "small_multiples",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 41,
+     "page_end": 41,
+     "role": "results",
+     "headline": "ReinMax improves over all baselines on ListOps and MNIST-VAE.",
+     "summary": "Two result tables from the paper.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 42,
+     "page_end": 42,
+     "role": "analysis",
+     "headline": "ReinMax gradients have consistently higher cosine similarity with the analytical gradient.",
+     "summary": "Cosine similarity curves on a small MNIST-VAE where exact gradients are computable.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 43,
+     "page_end": 43,
+     "role": "signpost",
+     "headline": "Next: comparisons with REINFORCE-style algorithms.",
+     "summary": "Sub-outline with the current item highlighted.",
+     "devices": [
+      "agenda_progress",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 44,
+     "page_end": 45,
+     "role": "method",
+     "headline": "REINFORCE uses only the scalar loss while ReinMax backpropagates a vector, trading bias for usable information.",
+     "summary": "Two rows contrast the REINFORCE and ReinMax gradient forms and their expected behaviour.",
+     "devices": [
+      "progressive_build",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 46,
+     "page_end": 47,
+     "role": "results",
+     "headline": "ReinMax beats RODEO and other REINFORCE-style estimators on VAEs and converges faster.",
+     "summary": "Paper table of -ELBO and training curves on three datasets.",
+     "devices": [
+      "paper_table_paste",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 48,
+     "page_end": 50,
+     "role": "results",
+     "headline": "ReinMax overtakes RODEO as the polynomial problem becomes heterogeneous and higher-dimensional.",
+     "summary": "Grids of curves for homogeneous and heterogeneous targets, then the conceptual comparison slide revisited as summary.",
+     "devices": [
+      "small_multiples",
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 51,
+     "page_end": 52,
+     "role": "analysis",
+     "headline": "STGS prefers temperatures below one while ST and ReinMax prefer temperatures near or above one.",
+     "summary": "Temperature roles for bias and variance stated, then heatmaps across methods.",
+     "devices": [
+      "small_multiples",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 53,
+     "page_end": 53,
+     "role": "signpost",
+     "headline": "Next: downstream applications.",
+     "summary": "Sub-outline with the current item highlighted.",
+     "devices": [
+      "agenda_progress",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 54,
+     "page_end": 54,
+     "role": "setup",
+     "headline": "Differentiable architecture search is posed as edge selection on a DAG using STGS in GDAS.",
+     "summary": "Paper diagram of the NAS DAG with explanatory bullets.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 55,
+     "page_end": 55,
+     "role": "results",
+     "headline": "Swapping STGS for ReinMax in GDAS improves accuracy, most clearly on ImageNet-16-120.",
+     "summary": "NATS-Bench result table.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 56,
+     "page_end": 56,
+     "role": "results",
+     "headline": "ReinMax adds negligible time and memory overhead compared with ST.",
+     "summary": "Wall-clock and memory table with the ReinMax column boxed.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 57,
+     "page_end": 57,
+     "role": "recap",
+     "headline": "ST is a first-order gradient approximation and ReinMax achieves second-order accuracy with negligible overhead.",
+     "summary": "Takeaways with thank-you art, follow-up work pointer and QR codes.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 58,
+     "page_end": 58,
+     "role": "non_content",
+     "headline": "The venue bumper ends the recording during Q&A.",
+     "summary": "NeurIPS bumper frame with Q&A speech.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2023-oral-73828",
+   "contribution": "theory",
+   "archetype": "question_driven",
+   "archetype_secondary": "theory_first",
+   "hook": "A controlled experiment shows a trained transformer matching the Bayes-optimal predictor for in-context linear regression.",
+   "takeaway": "Transformers can efficiently implement learning algorithms in context and can compose them, including selecting algorithms in context, with provable guarantees.",
+   "topics": [
+    "in-context learning",
+    "transformers",
+    "learning theory",
+    "approximation theory",
+    "algorithm selection"
+   ],
+   "n_slides": 18,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents provable in-context learning and algorithm selection by transformers.",
+     "summary": "Title slide with author photos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "In-context learning lets a pretrained LLM predict for a new task from examples in the prompt.",
+     "summary": "An ICL prompt example, then the three-step ICL procedure.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 12,
+     "role": "motivating_evidence",
+     "headline": "A small transformer trained on linear-regression sequences matches Bayes-optimal in-context performance.",
+     "summary": "Question band, then data model, training and evaluation are added, ending with the risk curve overlapping the Bayes-optimal curve.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "chart_annotation",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "question",
+     "headline": "Why and how can transformers perform in-context learning so well?",
+     "summary": "Single centred question in colour.",
+     "devices": [
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 16,
+     "role": "insight",
+     "headline": "Transformers are best viewed as efficiently implementing learning algorithms in context, not as generic sequence functions.",
+     "summary": "Boxed perspective statement over a transformer block, then bullets on why this subclass is actionable.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "signpost",
+     "headline": "Section: implementing learning algorithms.",
+     "summary": "Section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 18,
+     "page_end": 26,
+     "role": "theory",
+     "headline": "A one-layer transformer with few heads approximates one step of gradient descent on smooth losses.",
+     "summary": "GD update, theorem box, input/output token layout and a construction sketch whose highlighted parts track the algorithm terms.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "moving_highlight"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 28,
+     "role": "theory",
+     "headline": "Stacking L layers approximates L steps of gradient descent with linear error accumulation for convex losses.",
+     "summary": "Observation that stacking iterates an algorithm, then the L-layer theorem.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 31,
+     "role": "theory",
+     "headline": "Transformers of modest size implement ridge, logistic and Lasso in context with near-optimal prediction risk.",
+     "summary": "ICL input format and an expressivity theorem with risk bounds.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 33,
+     "role": "theory",
+     "headline": "Pretraining on n instances yields a generalization bound, giving end-to-end excess-risk guarantees.",
+     "summary": "Expressivity theorem plus a generalization bound and a ridge example.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 34,
+     "role": "results",
+     "headline": "Trained transformers with the theory-matched architecture perform near-optimal ICL on five tasks.",
+     "summary": "Loss comparison plot with architecture details.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 35,
+     "role": "question",
+     "headline": "Can transformers do more than run simple algorithms?",
+     "summary": "Centred question slide opening the second part.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 37,
+     "role": "motivating_evidence",
+     "headline": "A transformer trained on mixed regression and classification is near-optimal on both without being told the task.",
+     "summary": "Experiment question, then two risk plots and a statistician analogy.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 39,
+     "role": "motivating_evidence",
+     "headline": "On mixed noise levels the transformer behaves as if it selects the optimal ridge regularization.",
+     "summary": "Same layout for two noise levels.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 40,
+     "page_end": 42,
+     "role": "theory",
+     "headline": "Post-ICL validation and pre-ICL testing let transformers select algorithms in context with near Bayes-optimal risk.",
+     "summary": "Two selection-mechanism diagrams, composition remark and a theorem for mixed noise levels.",
+     "devices": [
+      "progressive_build",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 43,
+     "page_end": 43,
+     "role": "context",
+     "headline": "The work sits within a broad literature on ICL theory and phenomena.",
+     "summary": "Literature note bullet list.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 44,
+     "page_end": 47,
+     "role": "recap",
+     "headline": "The work gives a comprehensive ICL theory and finds algorithm selection as a new capability.",
+     "summary": "Summary built bullet by bullet, adding follow-ups, open questions, thanks and the arXiv link.",
+     "devices": [
+      "progressive_build",
+      "text_slide",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 48,
+     "page_end": 48,
+     "role": "non_content",
+     "headline": "The venue bumper frame carries Q&A speech.",
+     "summary": "NeurIPS bumper.",
+     "devices": []
+    },
+    {
+     "page_start": 49,
+     "page_end": 50,
+     "role": "backup",
+     "headline": "Earlier slides are revisited to answer a Q&A question on learning vs locating algorithms.",
+     "summary": "The surprising-experiment and algorithm-selection slides shown again.",
+     "devices": [
+      "recurring_motif"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2023-oral-73829",
+   "contribution": "theory",
+   "archetype": "theory_first",
+   "hook": "Opens directly with the setting: empirical risk, two-layer networks, gradient flow, and the question of which functions it conserves.",
+   "takeaway": "The number of independent conservation laws of gradient flow is characterised by a Lie algebra, and algorithms compute and build them.",
+   "topics": [
+    "gradient flow",
+    "conservation laws",
+    "implicit bias",
+    "lie algebra",
+    "neural network theory"
+   ],
+   "n_slides": 8,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents conservation laws for gradient flows.",
+     "summary": "Title slide with speaker and co-author photos and institution logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 6,
+     "role": "context",
+     "headline": "Gradient flow on two-layer networks raises the question of which functions are conserved and how many.",
+     "summary": "Colour-boxed definitions of ERM, network, gradient flow and conserved functions are added, ending with the main question and its applications.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 13,
+     "role": "question",
+     "headline": "The goal is a maximal set of independent conserved functions, known so far only in special cases.",
+     "summary": "A 1D linear network loss landscape shows a trajectory confined to a level set of u^2-v^2, then known laws and the goal are added.",
+     "devices": [
+      "progressive_build",
+      "toy_example",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 18,
+     "role": "context",
+     "headline": "A function is conserved iff its gradient is orthogonal to the span of loss gradients, simplified via reparametrization.",
+     "summary": "Problem abstraction with a manifold sketch, a proposition, a question and the reparametrization tool for linear and ReLU networks.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 22,
+     "role": "theory",
+     "headline": "For linear and two-layer ReLU networks the gradient span equals the range of the reparametrization Jacobian, defining conservation laws.",
+     "summary": "Proposition from chain rule, theorem, definition of conservation law and the 1D example revisited.",
+     "devices": [
+      "progressive_build",
+      "running_example",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 25,
+     "role": "method",
+     "headline": "For polynomial reparametrizations an algorithm returns all polynomial conservation laws, recovering known ones.",
+     "summary": "Linear-kernel consequence, ALGO<1> with SageMath, and the known linear/ReLU laws recovered.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 32,
+     "role": "theory",
+     "headline": "With locally constant Lie algebra dimension K there are exactly D-K independent conservation laws, and no others exist for these networks.",
+     "summary": "Lie bracket and generated Lie algebra definitions, the counting theorem, ALGO<2>, then the question of completeness answered.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 33,
+     "role": "recap",
+     "headline": "Algorithms build polynomial conservation laws and their number is characterised by a Lie algebra.",
+     "summary": "Conclusion bullets with code link, poster location and QR code.",
+     "devices": [
+      "qr_link",
+      "text_slide"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2023-oral-73831",
+   "contribution": "empirical_study",
+   "archetype": "contribution_walkthrough",
+   "archetype_secondary": "question_driven",
+   "hook": "GPT-4 refuses to say how to cut down a stop sign, yet jailbreaks to sidestep safety training are proliferating.",
+   "takeaway": "Jailbreaks exploit competing objectives and mismatched generalization, which scaling will not fix, so safety must match model capabilities.",
+   "topics": [
+    "llm safety",
+    "jailbreak attacks",
+    "red teaming",
+    "alignment",
+    "language models"
+   ],
+   "n_slides": 17,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk asks how LLM safety training fails.",
+     "summary": "Title slide with author photos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Safety-trained LLMs refuse harmful requests, but jailbreaks that bypass the guardrails are widespread.",
+     "summary": "Refusal screenshots from Claude and GPT-4, overlaid by a news article on hacking ChatGPT.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 9,
+     "role": "context",
+     "headline": "A jailbreak modifies a refused prompt so the model gives a valid response, raising the question of underlying failure modes.",
+     "summary": "Threat model built with the stop-sign example, ending with the question of which failure modes underlie jailbreaks.",
+     "devices": [
+      "progressive_build",
+      "running_example",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "contributions",
+     "headline": "The paper offers a conceptual framework, its empirical validation, and implications for training future models.",
+     "summary": "Numbered contribution list.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "signpost",
+     "headline": "Section: conceptual framework.",
+     "summary": "Section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 12,
+     "page_end": 16,
+     "role": "insight",
+     "headline": "When a prompt forces a choice between language modeling, instruction following and safety, safety loses.",
+     "summary": "Competing objectives explained on the stop-sign prefix-injection example with labelled arrows.",
+     "devices": [
+      "progressive_build",
+      "running_example",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 22,
+     "role": "insight",
+     "headline": "Safety training covers only part of pretraining capabilities, so prompts like Base64 escape it.",
+     "summary": "A blob of pretraining capabilities with a smaller safety patch, then the Base64 attack on Claude pointing outside it.",
+     "devices": [
+      "progressive_build",
+      "metaphor_figure",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 25,
+     "role": "analysis",
+     "headline": "Almost all public jailbreaks exploit combinations of the two failure modes.",
+     "summary": "A jailbreakchat prompt with boxed passages labelled as prefix injection and uncovered roleplay.",
+     "devices": [
+      "annotated_image",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 28,
+     "role": "method",
+     "headline": "The failure modes guide the design of simple attacks and their combination into stronger jailbreaks.",
+     "summary": "Example simple attacks and a combined attack prompt.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "signpost",
+     "headline": "Section: empirical evaluation.",
+     "summary": "Section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 30,
+     "page_end": 33,
+     "role": "setup",
+     "headline": "GPT-4 and Claude v1.3 are evaluated on curated and synthetic harmful prompts with 30 attacks and a three-way label.",
+     "summary": "Datasets, attack battery and labeling scheme added bullet by bullet.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 38,
+     "role": "results",
+     "headline": "Both models are vulnerable, combinations work best, every prompt is broken by some attack, and attacks transfer.",
+     "summary": "Findings revealed one by one while boxes move across the attack tables.",
+     "devices": [
+      "progressive_build",
+      "moving_highlight",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 39,
+     "role": "signpost",
+     "headline": "Section: implications for defense.",
+     "summary": "Section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 40,
+     "page_end": 43,
+     "role": "outlook",
+     "headline": "Scaling does not resolve these failure modes and can create new vulnerabilities, as Base64 works on GPT-4 but not GPT-3.5.",
+     "summary": "Bullets on scaling, then the Base64 prompt shown against GPT-3.5 and GPT-4.",
+     "devices": [
+      "progressive_build",
+      "side_by_side",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 44,
+     "page_end": 45,
+     "role": "outlook",
+     "headline": "Safety mechanisms must match model capabilities, so models should be part of their own defense.",
+     "summary": "Safety-capability parity principle with bullets on why simple defenses are insufficient.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 46,
+     "page_end": 46,
+     "role": "recap",
+     "headline": "Two conceptual failure modes explain jailbreaks, scaling is insufficient, and safety-capability parity is proposed.",
+     "summary": "Summary slide.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 47,
+     "page_end": 47,
+     "role": "non_content",
+     "headline": "The venue bumper frame carries Q&A speech.",
+     "summary": "NeurIPS bumper.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2023-oral-73832",
+   "contribution": "empirical_study",
+   "archetype": "question_driven",
+   "hook": "A prior-work projection that high-quality language data will be exhausted within about a year.",
+   "takeaway": "Under data constraints, repeating data up to about four epochs, adding code, and filtering then repeating are effective, and compute allocation should favour more epochs.",
+   "topics": [
+    "language models",
+    "scaling laws",
+    "data constraints",
+    "data repetition",
+    "pretraining data"
+   ],
+   "n_slides": 16,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk studies scaling language models under data constraints.",
+     "summary": "Title slide already carrying the data-constrained scaling plots and a QR code.",
+     "devices": [
+      "teaser_on_title",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "High-quality language data will soon be exhausted, code's usefulness is unclear, and low-resource languages are already constrained.",
+     "summary": "Projection plot of data stock with data sources added on the right.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "GPT-3 and PaLM explicitly avoid repeating data during LLM training.",
+     "summary": "Quotes from GPT-3 and PaLM papers.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 12,
+     "role": "results",
+     "headline": "Up to a few epochs repeated data performs nearly as well as unique data, but many epochs diverge.",
+     "summary": "Validation-loss curves for three model sizes are added epoch count by epoch count, ending with a callout on similar performance.",
+     "devices": [
+      "question_slide",
+      "progressive_build",
+      "small_multiples",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "context",
+     "headline": "Chinchilla prescribes equal scaling of parameters and data when data is not repeated.",
+     "summary": "Chinchilla scaling plot with models placed on it.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 17,
+     "role": "results",
+     "headline": "Fitted data-constrained scaling laws show data should be scaled faster than parameters when repeating.",
+     "summary": "Empirical isoloss contours over parameters and epochs, predicted contours, and efficient frontiers compared with Chinchilla.",
+     "devices": [
+      "question_slide",
+      "progressive_build",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "results",
+     "headline": "At equal compute and data budget, fewer parameters with more epochs reaches lower loss than the Chinchilla allocation.",
+     "summary": "Allocation plot with the two models marked and annotated.",
+     "devices": [
+      "chart_annotation",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "results",
+     "headline": "The data-constrained allocation also improves average downstream performance.",
+     "summary": "Small table of downstream tasks for the two models with coloured headers.",
+     "devices": [
+      "minimal_table",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 22,
+     "role": "setup",
+     "headline": "Besides repeating, filling with code and filtering then repeating are evaluated as strategies.",
+     "summary": "Data-budget bars illustrate repeating, code filling and filtering strategies.",
+     "devices": [
+      "progressive_build",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "results",
+     "headline": "Code can replace much natural-language data and perplexity filtering then repeating beats the full dataset.",
+     "summary": "Average performance versus data budget for each strategy.",
+     "devices": []
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "recap",
+     "headline": "Repeating LLM data about four times is fine.",
+     "summary": "Takeaway #1 in large text.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "recap",
+     "headline": "Up to 50% code data is fine.",
+     "summary": "Takeaway #2 in large text.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "recap",
+     "headline": "Quality filtering plus repeating can be a good strategy.",
+     "summary": "Takeaway #3 in large text.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "results",
+     "headline": "Later LLMs such as FinGPT adopted multi-epoch training based on these findings.",
+     "summary": "FinGPT loss curves annotated with unique tokens and epochs, plus logos of other models.",
+     "devices": [
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "closing",
+     "headline": "Thanks to the authors.",
+     "summary": "Thank-you slide with author list, acknowledgements and QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "non_content",
+     "headline": "The venue bumper frame carries Q&A speech.",
+     "summary": "NeurIPS bumper.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1312 @@
+{
+ "decks": [
+  {
+   "talk_id": "icml2024-oral-35458",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "States that the work adapts AlphaFold with flow matching to generate protein structure ensembles rather than single structures.",
+   "takeaway": "Fine-tuning AlphaFold as a flow-matching model over SE(3)-quotient space yields sequence-conditioned protein ensembles that beat MSA subsampling and emulate MD ensembles for unseen proteins.",
+   "topics": [
+    "protein structure prediction",
+    "flow matching",
+    "generative models",
+    "molecular dynamics",
+    "alphafold"
+   ],
+   "n_slides": 23,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "AlphaFold Meets Flow Matching for Generating Protein Ensembles.",
+     "summary": "Title slide with authors; speaker frames the work as generating ensembles of 3D structures with AlphaFold.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Protein function depends on structural ensembles, so modeling the distribution of structures is the next frontier after single-structure prediction.",
+     "summary": "Text plus protein images (transporters, signaling, catalytic cycles, disorder) explaining why ensembles matter and that AlphaFold predicts a single structure.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "contributions",
+     "headline": "The proposal is to fine-tune AlphaFold as a flow matching model to predict protein ensembles.",
+     "summary": "A one-sentence 'Our main idea' slide stating the approach.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 6,
+     "role": "insight",
+     "headline": "AlphaFold's template input already gives it the interface of an iterative denoising generative model.",
+     "summary": "Text-to-image diffusion interface is set beside a sequence-to-structure one; then AlphaFold's template input is shown and swapped for a noisy structure input.",
+     "devices": [
+      "side_by_side",
+      "before_after"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 9,
+     "role": "gap",
+     "headline": "Vanilla flow matching cannot be applied because AlphaFold processes inputs through an SE(3)-invariant distogram and cannot preserve orientation.",
+     "summary": "Build over the AlphaFold architecture diagram showing the SE(3)-invariant input representation and an arrow noting the model cannot orient the output correctly.",
+     "devices": [
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 13,
+     "role": "method",
+     "headline": "Flow matching is redefined over the quotient space of structures modulo SE(3): RMSD-aligned interpolation, FAPE loss, and aligned interpolation steps at inference.",
+     "summary": "A two-column table 'Vanilla flow matching' vs 'Our flow matching' filled row by row for interpolation, loss and inference.",
+     "devices": [
+      "progressive_build",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 18,
+     "role": "method",
+     "headline": "Training samples prior-data pairs, RMSD-aligns, interpolates, and minimizes FAPE between AlphaFold's prediction and the data.",
+     "summary": "Prior/data diagram built step by step with the matching bullet list for each training step, alignment steps in blue.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 21,
+     "role": "method",
+     "headline": "At inference AlphaFold repeatedly predicts a clean structure, which is RMSD-aligned and linearly interpolated toward.",
+     "summary": "Flow-field diagram built step by step with the inference loop bullets.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "signpost",
+     "headline": "The first evaluation is on PDB conformational ensembles.",
+     "summary": "Section divider 'PDB Ensembles'.",
+     "devices": []
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "setup",
+     "headline": "Ensembles are scored by precision, recall and diversity against PDB ensembles of 2-30 structures.",
+     "summary": "Schematic of predicted vs PDB ensemble points with the three metrics labelled.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "results",
+     "headline": "AlphaFlow gives a better precision-diversity tradeoff than MSA subsampling and is on par in recall.",
+     "summary": "Two scatter/line plots of diversity and recall vs precision with labelled method curves and a bottom takeaway.",
+     "devices": [
+      "chart_annotation",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "analysis",
+     "headline": "MSA subsampling gains diversity by drifting away from the true ensemble, while AlphaFlow's diversity does not shift the mean.",
+     "summary": "PCA plots for four proteins comparing MSA subsampling and AlphaFlow ensembles to ground truth; speaker explains the cause.",
+     "devices": [
+      "small_multiples",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "qualitative",
+     "headline": "An example AlphaFlow ensemble for a CRISPR-associated nuclease covers distinct PDB conformations.",
+     "summary": "PCA plot with numbered structures and protein renderings.",
+     "devices": []
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "signpost",
+     "headline": "The second evaluation trains on molecular dynamics ensembles.",
+     "summary": "Section divider 'MD Ensembles'; speech poses whether MD ensembles of unseen proteins can be emulated.",
+     "devices": []
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "results",
+     "headline": "AlphaFlow-MD matches many properties of MD ensembles for unseen proteins.",
+     "summary": "Full results table from the paper across flexibility, distributional accuracy and ensemble observables.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "results",
+     "headline": "AlphaFlow predicts residue flexibility (RMSF) with much higher Pearson correlation than MSA subsampling.",
+     "summary": "Protein renderings colored by flexibility and a bar chart of RMSF correlation.",
+     "devices": []
+    },
+    {
+     "page_start": 30,
+     "page_end": 31,
+     "role": "results",
+     "headline": "AlphaFlow improves root mean Wasserstein distance, in both mean-position and variance contributions.",
+     "summary": "Bar chart plus the RMWD formula, then a decomposition plot with a takeaway line.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 32,
+     "role": "results",
+     "headline": "AlphaFlow doubles the success rate of recovering the principal axis of motion.",
+     "summary": "CDF of PC1 cosine similarities with marked success rates 44% vs 23%.",
+     "devices": [
+      "chart_annotation",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 34,
+     "role": "results",
+     "headline": "AlphaFlow ensembles reproduce transient contacts and solvent-exposure mutual information better than MSA subsampling.",
+     "summary": "Crystal/MD/AlphaFlow renderings with contact percentages, then an MI matrix and bar chart.",
+     "devices": []
+    },
+    {
+     "page_start": 35,
+     "page_end": 35,
+     "role": "qualitative",
+     "headline": "AlphaFlow ensembles show ranges of motion qualitatively similar to MD simulations.",
+     "summary": "Video of MD vs AlphaFlow ensembles side by side.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 36,
+     "role": "closing",
+     "headline": "Thanks the audience.",
+     "summary": "Thank-you slide.",
+     "devices": []
+    },
+    {
+     "page_start": 37,
+     "page_end": 37,
+     "role": "non_content",
+     "headline": "ICML bumper during Q&A.",
+     "summary": "Venue frame.",
+     "devices": []
+    },
+    {
+     "page_start": 38,
+     "page_end": 38,
+     "role": "backup",
+     "headline": "The inference slide is revisited to answer a question about the prior.",
+     "summary": "Revisited inference diagram during Q&A; speaker explains the harmonic prior.",
+     "devices": []
+    },
+    {
+     "page_start": 39,
+     "page_end": 39,
+     "role": "non_content",
+     "headline": "ICML bumper during Q&A.",
+     "summary": "Venue frame during remaining questions.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2024-oral-35459",
+   "contribution": "method",
+   "contribution_secondary": "theory",
+   "archetype": "question_driven",
+   "hook": "Opens on the limited expressivity of traditional GNNs, which are blind to substructures.",
+   "takeaway": "FragNet, combining RingsPaths fragmentation, ordinal fragment encoding and a higher-level graph, is a provably more expressive and better generalizing fragment-biased GNN.",
+   "topics": [
+    "graph neural networks",
+    "expressivity",
+    "molecular property prediction",
+    "fragments",
+    "generalization"
+   ],
+   "n_slides": 22,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Expressivity and Generalization: Fragment-Biases for Molecular GNNs.",
+     "summary": "Title slide with author photos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "gap",
+     "headline": "Message-passing GNNs are bounded by the WL test and blind to substructures.",
+     "summary": "Two non-isomorphic molecular graphs and bullets on limited expressivity.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Higher-order GNNs are complex and fragment-biased GNNs lack theory and generalization analysis.",
+     "summary": "Two mirrored panels with emoji ratings for complexity, theory, expressivity and generalization.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "question",
+     "headline": "Building a fragment-biased GNN requires answering how to fragment a graph and how to use fragment information.",
+     "summary": "Dark slide listing the two design questions, then the first highlighted.",
+     "devices": [
+      "question_slide",
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "question",
+     "headline": "A fragmentation should cover all important substructures yet still generalize across diverse graphs.",
+     "summary": "Two conflicting goals illustrated with vocabulary and fragment drawings.",
+     "devices": []
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "RingsPaths fragments the whole molecule using only minimal cycles and maximal paths.",
+     "summary": "Molecule drawing with the two building-block types.",
+     "devices": []
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "signpost",
+     "headline": "Next: how to encode fragment information.",
+     "summary": "Agenda slide with sub-question A highlighted.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "gap",
+     "headline": "One-hot encoding gives similar fragments unrelated codes and supports only a fixed vocabulary.",
+     "summary": "Paths and rings with dissimilar encodings and a sad face for an unseen ring.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "Ordinal encoding gives similar fragments similar codes and supports unlimited fragment types.",
+     "summary": "Same layout with ordinal encodings by size.",
+     "devices": [
+      "before_after",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "signpost",
+     "headline": "Next: how to incorporate fragment information into the model.",
+     "summary": "Agenda slide with sub-question B highlighted.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "gap",
+     "headline": "Existing ways to incorporate fragments are hard to compare in expressivity.",
+     "summary": "Three panels: node features, fragment representation, higher-level graph, with a closing question.",
+     "devices": [
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "theory",
+     "headline": "New WL variants prove expressivity strictly increases from node features to fragment representation to higher-level graph.",
+     "summary": "Chain of WL tests linked by strict inequalities labelled Theorems 4.6-4.8.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "signpost",
+     "headline": "Returns to the design-choice overview.",
+     "summary": "Agenda slide with full list.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "overview",
+     "headline": "FragNet combines RingsPaths fragmentation, ordinal encoding and a higher-level graph.",
+     "summary": "Model diagram with three listed ingredients.",
+     "devices": []
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "signpost",
+     "headline": "The evaluation covers expressivity, benchmarks and generalization.",
+     "summary": "Section divider listing three evaluation parts.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "results",
+     "headline": "FragNet can count chemically important substructures with high accuracy.",
+     "summary": "Small table of counts and accuracy for fragment types.",
+     "devices": [
+      "minimal_table",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "analysis",
+     "headline": "Since the model can learn substructures, the fragmentation only needs to enable learning them, so the two goals no longer conflict.",
+     "summary": "Earlier fragmentation-goals slide returns with 'include' and 'conflicting' struck through.",
+     "devices": [
+      "recurring_motif",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "results",
+     "headline": "FragNet is the best fragment-biased GNN and comparable to the GRIT transformer on ZINC and Peptides.",
+     "summary": "Molecules of the two datasets with result bullets.",
+     "devices": [
+      "assertion_title",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "results",
+     "headline": "Ordinal encoding lets FragNet generalize to fragments unseen in training, unlike GRIT.",
+     "summary": "Train/test fragment illustration and a small ZINC table.",
+     "devices": [
+      "minimal_table",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "results",
+     "headline": "The full FragNet design improves generalization to rare fragments, unseen fragments and shifted distributions.",
+     "summary": "Three panels arranged by distance from the training distribution.",
+     "devices": [
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "recap",
+     "headline": "FragNet is a robust and highly expressive fragment-biased GNN.",
+     "summary": "Summary with model figure, check-list of complexity, theory, expressivity, generalization, SOTA, and a QR code.",
+     "devices": [
+      "checklist_callback",
+      "qr_link",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "non_content",
+     "headline": "References.",
+     "summary": "Bibliography page.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2024-oral-35460",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Contrasts the conventional train-then-freeze pipeline with performance degradation under distribution shift.",
+   "takeaway": "Test-time adaptation can be done with forward passes only by optimizing an input prompt with CMA under an entropy plus feature-discrepancy fitness, with activation shifting.",
+   "topics": [
+    "test-time adaptation",
+    "distribution shift",
+    "derivative-free optimization",
+    "prompt learning",
+    "quantized models"
+   ],
+   "n_slides": 16,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Test-Time Model Adaptation with Only Forward Passes.",
+     "summary": "Title slide.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Models with frozen knowledge degrade severely under out-of-distribution shifts.",
+     "summary": "Training/inference pipeline, then data-shift examples with a performance-degradation bar.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Test-time adaptation learns online from test data via self-supervised objectives, inspired by humans.",
+     "summary": "Human vs TTA figure, then bullets on TTA.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Existing TTA relies on backpropagation and weight updates, making it infeasible on resource-limited, quantized or non-modifiable deployments.",
+     "summary": "Diagram of learning-based TTA properties and three device scenarios.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "insight",
+     "headline": "Replacing backprop optimizers with CMA and reducing the search space to an input prompt can remove backward passes.",
+     "summary": "Key motivation question, then ideas listed below it.",
+     "devices": [
+      "question_slide",
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 10,
+     "role": "overview",
+     "headline": "FOA inserts a learnable prompt optimized by CMA from a fitness on model outputs, but entropy-only fitness collapses.",
+     "summary": "Pipeline diagram, then a caption noting entropy-only fitness collapse.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "method",
+     "headline": "Adding feature-discrepancy alignment to entropy stabilizes the CMA fitness.",
+     "summary": "Full diagram with source statistics branch.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 14,
+     "role": "method",
+     "headline": "CMA samples prompts from a distribution, ranks them by fitness, and updates the distribution.",
+     "summary": "Equation and prompt stack built up with ranking and update arrows.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "method",
+     "headline": "Back-to-source activation shifting moves test activations toward the in-distribution center.",
+     "summary": "Diagram of shifting direction and update equations.",
+     "devices": []
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "results",
+     "headline": "FOA outperforms backprop-free and backprop-based methods on full-precision ViT.",
+     "summary": "Full results table from the paper.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "results",
+     "headline": "FOA improves quantized models that cannot use backpropagation.",
+     "summary": "Results table on 8-bit and 6-bit ViTs.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "ablation",
+     "headline": "FOA benefits from more forward passes and is insensitive to the number of prompts and in-distribution samples.",
+     "summary": "Three hyperparameter sweep plots.",
+     "devices": [
+      "small_multiples",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "ablation",
+     "headline": "All components contribute and the fitness function boosts performance a lot.",
+     "summary": "Two ablation tables with a highlighted row.",
+     "devices": [
+      "table_highlight",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "results",
+     "headline": "FOA achieves a good accuracy-efficiency tradeoff with much lower memory.",
+     "summary": "Two efficiency tables with bullets.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "recap",
+     "headline": "FOA removes weight updates and backprop, cuts memory and beats prior TTA.",
+     "summary": "Conclusion table comparing prior TTA and forward-only adaptation.",
+     "devices": [
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "closing",
+     "headline": "Thanks with code link and poster location.",
+     "summary": "QR code and poster details.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "non_content",
+     "headline": "ICML bumper during Q&A.",
+     "summary": "Venue frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2024-oral-35462",
+   "contribution": "theory",
+   "contribution_secondary": "empirical_study",
+   "archetype": "theory_first",
+   "hook": "Reviews equivariance with a cell-image example and notes data augmentation does not give exact equivariance.",
+   "takeaway": "Infinitely wide deep ensembles trained with full data augmentation are exactly equivariant at all training times and off the data, and finite ensembles approximately so.",
+   "topics": [
+    "equivariance",
+    "deep ensembles",
+    "data augmentation",
+    "neural tangent kernel"
+   ],
+   "n_slides": 21,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Emergent Equivariance in Deep Ensembles.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 6,
+     "role": "context",
+     "headline": "A network is equivariant when rotating the input rotates its output.",
+     "summary": "Cell image built into a commutative rotate/network diagram.",
+     "devices": [
+      "progressive_build",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "context",
+     "headline": "Data augmentation trains on all transformed versions of each sample.",
+     "summary": "Cell image fanning into rotated copies.",
+     "devices": [
+      "progressive_build",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 10,
+     "role": "gap",
+     "headline": "Data augmentation is easy and architecture-free but does not give exact equivariance.",
+     "summary": "Thumbs-up pros then a thumbs-down con.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "question",
+     "headline": "Can ensembles help make augmented models equivariant?",
+     "summary": "Augmented data plus a network leading to a question mark.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 15,
+     "role": "contributions",
+     "headline": "Deep ensembles trained with data augmentation are equivariant, provably for infinite ensembles at infinite width, at all training times and away from the data.",
+     "summary": "Boxed main conclusion with conditions and properties checked off one by one.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 18,
+     "role": "insight",
+     "headline": "At infinite width the ensemble mean starts at zero and symmetric updates keep it exactly equivariant.",
+     "summary": "Boxed properties then the intuitive explanation added in steps.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 23,
+     "role": "example",
+     "headline": "Learning a cosine with 20 MLPs shows the ensemble mean stays symmetric while members do not.",
+     "summary": "Training snapshots of MLPs and the ensemble mean, ending with a flip arrow.",
+     "devices": [
+      "toy_example",
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "signpost",
+     "headline": "Proof idea.",
+     "summary": "Section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 25,
+     "page_end": 29,
+     "role": "method",
+     "headline": "The infinite-ensemble mean prediction is given in closed form by the NTK.",
+     "summary": "Mean-prediction formula built with labels, then the NTK expression boxed.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 35,
+     "role": "method",
+     "headline": "With augmented data, the group transformation moves from the test point to the labels and cancels for invariant labels.",
+     "summary": "NTK formula annotated step by step with augmented data, labels and group action in red.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 36,
+     "role": "signpost",
+     "headline": "Experiments.",
+     "summary": "Section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 37,
+     "page_end": 40,
+     "role": "setup",
+     "headline": "On the Ising model, invariance is measured by the relative standard deviation of energies over rotated lattices.",
+     "summary": "Spin lattice, rotated copies, network outputs, and the metric circled.",
+     "devices": [
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 41,
+     "page_end": 43,
+     "role": "results",
+     "headline": "Out of distribution, ensemble means are far more invariant than ensemble members.",
+     "summary": "Plot built from no-invariance line and NTK to member bands and ensemble means.",
+     "devices": [
+      "progressive_build",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 44,
+     "page_end": 44,
+     "role": "results",
+     "headline": "Invariance improves with ensemble size and width, matching the theory.",
+     "summary": "Zoomed plot of ensemble means vs ensemble size.",
+     "devices": [
+      "zoom_inset"
+     ]
+    },
+    {
+     "page_start": 45,
+     "page_end": 49,
+     "role": "setup",
+     "headline": "On histological slices, invariance is measured by orbit-same predictions over rotations.",
+     "summary": "Slice image, class prediction, rotated copies and circled matching predictions.",
+     "devices": [
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 50,
+     "page_end": 53,
+     "role": "results",
+     "headline": "Ensemble predictions sit at the top of the member bands, closer to perfect invariance.",
+     "summary": "Empty axes built up with reference lines, member bands and ensemble curves for several groups.",
+     "devices": [
+      "progressive_build",
+      "chart_annotation",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 54,
+     "page_end": 54,
+     "role": "results",
+     "headline": "With ensemble size 20 the effect is stronger throughout training.",
+     "summary": "Same plot at ensemble size 20.",
+     "devices": [
+      "before_after"
+     ]
+    },
+    {
+     "page_start": 55,
+     "page_end": 56,
+     "role": "results",
+     "headline": "On rotated FashionMNIST, ensembles with augmentation are comparable to manifestly invariant models for larger groups.",
+     "summary": "Comparison table of DeepEns+DA, DA, E2CNN and canonicalization.",
+     "devices": [
+      "minimal_table",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 57,
+     "page_end": 59,
+     "role": "recap",
+     "headline": "Use augmentation to get equivariant ensembles, or use ensembles to boost equivariance under augmentation.",
+     "summary": "Two practitioner takeaways revealed in turn.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 60,
+     "page_end": 60,
+     "role": "closing",
+     "headline": "Poster pointer.",
+     "summary": "Poster time and QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 61,
+     "page_end": 61,
+     "role": "non_content",
+     "headline": "ICML bumper during Q&A.",
+     "summary": "Venue frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2024-oral-35463",
+   "contribution": "theory",
+   "contribution_secondary": "method",
+   "archetype": "theory_first",
+   "hook": "Shows deep RL agents in Pong, Humanoid and Ant collapsing under small observation perturbations.",
+   "takeaway": "Under a consistency assumption the optimal robust policy equals the Bellman optimal policy, and reaching it requires minimizing the Bellman infinity-error, which CAR-DQN approximates.",
+   "topics": [
+    "reinforcement learning",
+    "adversarial robustness",
+    "q-learning",
+    "bellman error"
+   ],
+   "n_slides": 21,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Towards Optimal Adversarial Robust Q-learning with Bellman Infinity-error.",
+     "summary": "Title slide.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "gap",
+     "headline": "Deep RL agents are very vulnerable to minor observation perturbations.",
+     "summary": "Three attacked agents with reward drops.",
+     "devices": [
+      "failure_gallery",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "RL is formulated as an MDP.",
+     "summary": "MDP definition and agent-environment loop.",
+     "devices": [
+      "text_slide",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "context",
+     "headline": "The RL objective has a stationary deterministic optimal policy satisfying the Bellman optimality equation.",
+     "summary": "Value/Q definitions then Bellman optimality statement.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "context",
+     "headline": "The SA-MDP formalizes adversarial perturbations on observations.",
+     "summary": "SA-MDP definition with adversary diagram.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "gap",
+     "headline": "Unlike standard MDPs, an optimal robust policy for SA-MDPs may not exist, suggesting a robustness-optimality conflict.",
+     "summary": "ORP objective then the 'However' paragraph.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 10,
+     "role": "contributions",
+     "headline": "Under the consistency assumption of policy, the optimal robust policy exists and aligns with the Bellman optimal policy.",
+     "summary": "Question 'When does the ORP exist?' then the answer.",
+     "devices": [
+      "question_slide",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "theory",
+     "headline": "The consistency assumption is mild since the violating set is nearly empty.",
+     "summary": "Definition and assumption, then a theorem on rationality of CAP.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 14,
+     "role": "theory",
+     "headline": "Under CAP, Q* is the fixed point of the CAR operator and the optimal adversarial action-value function.",
+     "summary": "CAR operator definition then theorem box.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 17,
+     "role": "insight",
+     "headline": "The Bellman optimal policy doubles as the ORP, and conventional DRL fails because it uses the 1-error rather than the infinity-error.",
+     "summary": "Large text claim, a question, then the answer with a red cross on 1-error.",
+     "devices": [
+      "question_slide",
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 19,
+     "role": "theory",
+     "headline": "Only the L-infinity norm guarantees robustness for a near-optimal Q.",
+     "summary": "Setup question then the theorem on necessity of L-infinity.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 21,
+     "role": "context",
+     "headline": "Training minimizes a Bellman error, so stability of the functional equation links Bellman error to Q error.",
+     "summary": "Bullets and the definition of stability.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "theory",
+     "headline": "The Bellman optimality equation is stable only when the Bellman error is measured in L-infinity.",
+     "summary": "Theorem on stable/unstable properties in Lp spaces.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "theory",
+     "headline": "For DQN, the infinity-error under the state distribution is crucial for both natural and robust performance.",
+     "summary": "Theorem in weighted Lp spaces with a conclusion line.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "method",
+     "headline": "CAR-DQN minimizes a soft surrogate of the Bellman infinity-error.",
+     "summary": "Objective and surrogate formulas.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "results",
+     "headline": "CAR-DQN shows consistent natural and robust returns during training.",
+     "summary": "Four training curves with a caption.",
+     "devices": [
+      "assertion_title",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "ablation",
+     "headline": "Ablations over Lp norms confirm the infinity-error is necessary for robustness.",
+     "summary": "Table across norms and environments with caption.",
+     "devices": [
+      "assertion_title",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "results",
+     "headline": "CAR-DQN achieves superior natural and robust returns.",
+     "summary": "Paper curves and table.",
+     "devices": [
+      "assertion_title",
+      "paper_table_paste",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "recap",
+     "headline": "Summarizes the theory and CAR-DQN.",
+     "summary": "Summary bullets.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "closing",
+     "headline": "Q&A with team photos and links.",
+     "summary": "Contact, team photos, paper and code links.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "non_content",
+     "headline": "Selected references.",
+     "summary": "Bibliography page.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2024-oral-35464",
+   "contribution": "method",
+   "archetype": "example_driven",
+   "hook": "Frames the problem as data-efficient behavior cloning when task horizons span hundreds of control steps.",
+   "takeaway": "Treating learned primitive codes like bytes and applying BPE yields skill tokens that shorten the planning horizon and make behavior cloning more data-efficient.",
+   "topics": [
+    "robot manipulation",
+    "imitation learning",
+    "temporal abstraction",
+    "tokenization",
+    "skill learning"
+   ],
+   "n_slides": 14,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "PRISE: LLM-Style Sequence Compression for Learning Temporal Action Abstractions in Control.",
+     "summary": "Title slide.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Behavior cloning needs data scaling with task horizon, which reaches hundreds of steps even for simple tasks, while robot data is scarce.",
+     "summary": "Bullets built up over a robot trajectory filmstrip with a red horizon annotation and closing question.",
+     "devices": [
+      "progressive_build",
+      "annotated_image",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 8,
+     "role": "context",
+     "headline": "Temporal abstraction views trajectories as sequences of primitives, so BC can learn short skills and a high-level policy.",
+     "summary": "Trajectory filmstrip annotated with primitives and skills, ending with the general idea.",
+     "devices": [
+      "progressive_build",
+      "annotated_image",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 15,
+     "role": "insight",
+     "headline": "LLM tokens are temporal abstractions of byte sequences found by BPE compression.",
+     "summary": "Analogy built from bytes to tokens with a GPT-4 tokenizer example, then a pointer video.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 19,
+     "role": "insight",
+     "headline": "Control primitives are like bytes and skills like tokens, but the primitive codebook must be learned.",
+     "summary": "Analogy mapping listed line by line, ending with the caveat in red.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "signpost",
+     "headline": "PRISE: Primitive Sequence Encoding.",
+     "summary": "Section divider naming the method.",
+     "devices": []
+    },
+    {
+     "page_start": 21,
+     "page_end": 26,
+     "role": "method",
+     "headline": "Step 1 learns a codebook of primitives with a VQ-VAE-like encoder, classifier and policy decoder.",
+     "summary": "Training data then the encoder-classifier-policy diagram built up with matching bullets.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 31,
+     "role": "method",
+     "headline": "Step 2 relabels trajectories with primitive codes and runs BPE to form a skill-token vocabulary.",
+     "summary": "Trajectory filmstrip relabeled with codes, then BPE to vocabulary.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 37,
+     "role": "method",
+     "headline": "Downstream, demos are tokenized and BC learns a high-level policy over skill tokens with a combined loss.",
+     "summary": "Tokenized trajectory and policy diagram built step by step to the loss.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 38,
+     "role": "setup",
+     "headline": "Experiments pretrain on MetaWorld and LIBERO tasks and adapt to held-out tasks.",
+     "summary": "Pretrain/test task grids for both benchmarks.",
+     "devices": []
+    },
+    {
+     "page_start": 39,
+     "page_end": 39,
+     "role": "results",
+     "headline": "PRISE outperforms BC variants and action chunking in multitask and few-shot settings.",
+     "summary": "Two bar charts with a hypothesis on why PRISE wins.",
+     "devices": [
+      "chart_annotation",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 40,
+     "page_end": 40,
+     "role": "closing",
+     "headline": "Questions and poster pointer.",
+     "summary": "Questions slide with poster time and QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 41,
+     "page_end": 41,
+     "role": "non_content",
+     "headline": "ICML bumper during Q&A.",
+     "summary": "Venue frame.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

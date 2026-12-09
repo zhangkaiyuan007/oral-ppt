@@ -1,0 +1,1003 @@
+{
+ "decks": [
+  {
+   "talk_id": "iclr2023-oral-12755",
+   "contribution": "theory",
+   "archetype": "question_driven",
+   "hook": "A neuroscience puzzle: entorhinal neurons usually code single interpretable factors (grid, object-vector, border cells) but sometimes mix them, e.g. grid cells warping towards rewards.",
+   "takeaway": "Non-negativity plus minimal activity and weight energy make neurons disentangle independent factors, which explains separate cell types and why cells mix when task factors become entangled.",
+   "topics": [
+    "disentanglement",
+    "computational neuroscience",
+    "representation learning",
+    "biological constraints",
+    "grid cells"
+   ],
+   "n_slides": 14,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents a theory of functional cell types via disentanglement with biological constraints.",
+     "summary": "Title slide with paper title and author photos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 13,
+     "role": "hook",
+     "headline": "Neurons often encode human-interpretable factors, but not always, and why is a puzzle.",
+     "summary": "A diagram of entorhinal cortex is built up with grid, object-vector and border cells, then 'but not always' and grid cells that warp towards rewards are added with a magenta 'Why?!'.",
+     "devices": [
+      "progressive_build",
+      "assertion_title",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 19,
+     "role": "context",
+     "headline": "Machine learning studies the same question as disentangled representation learning, and such models also predict neural data.",
+     "summary": "Independent latent factors generating observed data and a deep net with constraints on the latent layer are drawn step by step, with beta-VAE latent traversals; the build ends with the band 'Why do neurons sometimes disentangle, sometimes not?'.",
+     "devices": [
+      "progressive_build",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 24,
+     "role": "insight",
+     "headline": "Biological neurons face two constraints: they must be functional and their activity must be non-negative and as small as possible.",
+     "summary": "A bullet build lists the functional constraint (represent external variables) and the biological constraints, with small sketches of a reconstruction network and a signal being rectified and shrunk.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 27,
+     "role": "method",
+     "headline": "Shifting and shrinking a non-negative code to minimise energy aligns each neuron with a single independent factor.",
+     "summary": "A two-neuron toy: a rotated square distribution is moved into the positive quadrant at an energy cost and then fit snugly, ending axis-aligned; the speaker says the paper proves this.",
+     "devices": [
+      "toy_example",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 34,
+     "role": "results",
+     "headline": "A shallow network trained with non-negativity, small activity and small weights learns disentangled hidden units, while without the constraints units stay mixed.",
+     "summary": "A dataset of mixed inputs and outputs and a one-hidden-layer network are built up with the three constraints, then latent-versus-factor matrices without and with constraints are shown side by side.",
+     "devices": [
+      "progressive_build",
+      "side_by_side",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 37,
+     "role": "results",
+     "headline": "With only the biological constraints on the latent layer, a model disentangles a standard image dataset as well as or better than bespoke methods.",
+     "summary": "Shapes3D images and an encoder-decoder with 'no special constraints, just biological constraints' are shown, followed by a video clip covering latent traversals and a disentanglement-versus-reconstruction scatter.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 40,
+     "role": "signpost",
+     "headline": "The talk returns to neuroscience to ask why cells are sometimes disentangled and sometimes entangled.",
+     "summary": "Section divider 'Let's go back to Neuroscience' that adds the two questions with grid/object-vector cells and warped grid cells.",
+     "devices": [
+      "question_slide",
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 41,
+     "page_end": 50,
+     "role": "results",
+     "headline": "When space and objects are independent, an RNN with biological constraints splits into grid-like and object-vector-like populations, unlike the unconstrained network.",
+     "summary": "The spatial task with varying object arrangements and the RNN predicting space and objects are built up, then rate maps without constraints (amorphous grid-like) and with constraints (two sub-populations) are compared, next to the biological cell types.",
+     "devices": [
+      "progressive_build",
+      "side_by_side",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 51,
+     "page_end": 55,
+     "role": "results",
+     "headline": "When objects always sit in the same place, space and objects are entangled and the learned grid fields warp towards objects, as in over-trained animals.",
+     "summary": "Same RNN setup with a fixed object configuration; learned rate maps show fields warped to objects next to recorded warped grid cells, plus a short video clip.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 56,
+     "page_end": 56,
+     "role": "recap",
+     "headline": "Biological constraints make neurons prefer to code single independent variables, explaining separate cell types and warping under entangled tasks.",
+     "summary": "Poster-session slide during which the speaker summarises the findings and thanks collaborators.",
+     "devices": []
+    },
+    {
+     "page_start": 57,
+     "page_end": 57,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12756",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Human priors help deep RL agents learn quickly, and large collections of in-the-wild demonstrations implicitly define a monotonically increasing notion of progress.",
+   "takeaway": "A progress model trained to predict elapsed time between frames of action-free expert NetHack games gives an exploration reward that lifts performance most on the sparsest tasks.",
+   "topics": [
+    "reinforcement learning",
+    "exploration",
+    "learning from demonstrations",
+    "nethack",
+    "intrinsic reward"
+   ],
+   "n_slides": 17,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents learning about progress from experts.",
+     "summary": "DeepMind-styled title slide with author photos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "hook",
+     "headline": "Augmenting agents with human priors has been important for learning quickly in deep RL.",
+     "summary": "Video clip shown while the speaker motivates human priors and demonstrations as a bias for exploration.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "insight",
+     "headline": "Any large collection of human behaviour implicitly defines a monotonically increasing progress function over a task.",
+     "summary": "A single rising 'Progress' curve, then a video of a human gradually ordering a farm game as an illustration of progress.",
+     "devices": [
+      "metaphor_figure",
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "The NAO server offers millions of recorded NetHack games, but they are terminal recordings without actions.",
+     "summary": "Screenshot of the alt.org NetHack server page and its statistics, with a red caveat line added: terminal recordings only, no actions.",
+     "devices": [
+      "takeaway_line",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 9,
+     "role": "example",
+     "headline": "On a NetHack episode the learned cumulative progress rises as the player reveals more of the dungeon.",
+     "summary": "A cumulative-progress plot over 300 timesteps is shown, then selected terminal frames from early and late in the episode are added.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 12,
+     "role": "method",
+     "headline": "A ResNet learns temporal progress by predicting the signed time difference j-i between two states, with no actions required.",
+     "summary": "Boxed formula f(s_i, s_j) -> j - i, then the two-frame ResNet regressor, then a red 'No actions required' line.",
+     "devices": [
+      "boxed_formula",
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "method",
+     "headline": "Explore Like Experts adds the progress between the frame k steps ago and the current frame to the extrinsic reward.",
+     "summary": "Equation r_t = r_t^env + f(s_{t-k}, s_t) with coloured boxes labelling extrinsic and progress reward.",
+     "devices": [
+      "equation_annotation",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 15,
+     "role": "setup",
+     "headline": "Tasks range from dense (score, scout) to sparse (depth, experience level, oracle), compared against Muesli, FORM, BCO, GAIfO and RND.",
+     "summary": "A dense-to-sparse list of tasks with an arrow, then a baselines list with references noting all are built on Muesli and add the task reward.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "results",
+     "headline": "ELE matches baselines on dense tasks and stays strong as tasks become sparse while other methods drop off, reaching near-human success on Oracle.",
+     "summary": "Grouped bar chart of normalised return per task ordered dense to sparse with a dense-sparse arrow under the axis.",
+     "devices": [
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "analysis",
+     "headline": "The progress model attends to semantically meaningful features such as dungeon level, gold, armour class and score.",
+     "summary": "Gradient saliency over a NetHack terminal frame, hotter regions marking features the model uses.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 19,
+     "role": "limitations",
+     "headline": "An explicit in-game timer dominates the progress prediction and must be masked, and state-maintenance tasks have no visible progress.",
+     "summary": "Terminal frame with the in-game timer boxed in red, followed by a video clip as the speaker discusses cartpole-like tasks and future progress functions.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "extension",
+     "headline": "The NAO Top 10 dataset used in this work is released on GitHub.",
+     "summary": "Screenshot of the GitHub repository README for the dataset.",
+     "devices": []
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "closing",
+     "headline": "Thanks and poster pointer.",
+     "summary": "Thank-you slide with poster number and author photos.",
+     "devices": []
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12758",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "The goal is to solve problems that need advanced reasoning, tested on proving inequalities, Sokoban and Rubik's cube.",
+   "takeaway": "Searching over subgoals proposed by generators at several distances, preferring the longest and falling back to shorter ones when stuck, solves hard reasoning problems with less compute and robustness to distribution shift.",
+   "topics": [
+    "planning",
+    "subgoal search",
+    "reinforcement learning",
+    "theorem proving",
+    "combinatorial puzzles"
+   ],
+   "n_slides": 16,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 2,
+     "role": "title",
+     "headline": "The talk presents adaptive subgoal search for adjusting planning horizon.",
+     "summary": "Title slide with puzzle icons, then a 'Meet the authors' slide with photos and institution logos.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "The method is evaluated on three reasoning domains: INT inequality proving, Sokoban and Rubik's cube.",
+     "summary": "Three images of the environments with labels.",
+     "devices": []
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Naive graph search over atomic actions becomes computationally infeasible as problem difficulty grows.",
+     "summary": "A robot-to-diamond search tree is drawn and then expanded with many highlighted branches.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "insight",
+     "headline": "Searching over high-level subgoals reachable in a few actions advances the search much faster.",
+     "summary": "The same tree with long blue jumps between distant nodes instead of atomic steps.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "insight",
+     "headline": "Like driving carefully at a busy crossing but quickly on an empty road, planning should use short subgoals at bottlenecks and long ones in easy parts.",
+     "summary": "Photo of a crowded intersection, then an empty straight road beside it.",
+     "devices": [
+      "metaphor_figure",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 12,
+     "role": "overview",
+     "headline": "Subgoal generators, a low-level policy, a value function and a planner together build the search tree.",
+     "summary": "The subgoal tree is annotated one component per click: generators, low-level policy, value function, and a planner box around everything.",
+     "devices": [
+      "step_synced_diagram",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "method",
+     "headline": "Adaptivity comes from a set of subgoal generators at different distances, one chosen by the planner at each step.",
+     "summary": "Bullets and a diagram of 1-, 3- and 5-step generators reaching subgoals at increasing distance.",
+     "devices": []
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "ablation",
+     "headline": "Among adaptive scheduling strategies, strongly prioritising the longest subgoals works best and every adaptive variant beats non-adaptive subgoal search.",
+     "summary": "Two bullet conclusions next to a speed/precision signpost drawing.",
+     "devices": [
+      "text_slide",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "results",
+     "headline": "AdaSubS reaches higher success rates than kSubS and BestFS on Sokoban, Rubik's cube and INT with smaller search graphs.",
+     "summary": "Three success-rate versus graph-size curves, one per domain.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "results",
+     "headline": "On longer INT proofs than seen in training, AdaSubS keeps high success while the non-adaptive variant degrades.",
+     "summary": "Bar chart of success rate by proof length for kSubS and AdaSubS.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 21,
+     "role": "method",
+     "headline": "AdaSubS works because it decomposes problems, adapts to local complexity, lets components correct each other and uses only supervised training.",
+     "summary": "Question title with a 'PROBLEM' tile graphic; four property bullets appear one per click.",
+     "devices": [
+      "question_slide",
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 26,
+     "role": "outlook",
+     "headline": "Remaining directions are latent-space planning, model dynamics, stochastic environments, solution optimality and real-world applications.",
+     "summary": "Light-bulb slide with future-work bullets added one per click.",
+     "devices": [
+      "progressive_build",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "recap",
+     "headline": "Adaptive subgoal search solves complex problems by decomposition, adapts to local complexity and generalises out of distribution.",
+     "summary": "Three icons with one-line summaries.",
+     "devices": []
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "closing",
+     "headline": "Poster pointer.",
+     "summary": "Thumbnail of the poster with QR code and the poster number.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12759",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Machine learning and neuroscience share open questions: how to make ML more widely applicable and how the brain learns, given that backprop is incompatible with brain wiring.",
+   "takeaway": "Stacking SoftHebb layers, a local Hebbian soft winner-take-all rule, with width scaling and anti-Hebbian terms achieves deep learning without feedback and the best accuracy among biologically plausible methods.",
+   "topics": [
+    "hebbian learning",
+    "biologically plausible learning",
+    "unsupervised learning",
+    "neuromorphic computing",
+    "winner-take-all"
+   ],
+   "n_slides": 14,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents Hebbian deep learning without feedback as a radical, biologically plausible approach.",
+     "summary": "Title slide with a brain-robot image and Huawei/ICLR logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "Current ML has many limitations, and the standard fix of adjusting backprop keeps its non-locality, weight transport, time-locking and heavy feedback.",
+     "summary": "Bulleted questions from AI and neuroscience are built up: ML limitations, backprop issues in the brain, and so-far approaches that use and adjust backprop.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 12,
+     "role": "insight",
+     "headline": "Starting from physiology, Hebbian plasticity combined with winner-take-all connectivity yields feedforward, non-backprop deep learning through stacked layers with a normative rule.",
+     "summary": "The 'so-far approaches' box is greyed and replaced by 'Our approach'; Hebbian plasticity and WTA microcircuit figures and a numbered approach list are added step by step.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim",
+      "diagram_morph"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "method",
+     "headline": "SoftHebb uses a weight-dependent Hebbian-like plasticity rule with a softmax implementing soft winner-take-all.",
+     "summary": "Two equations: the SoftHebb weight update and the softmax.",
+     "devices": [
+      "boxed_formula",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 15,
+     "role": "method",
+     "headline": "Single-layer SoftHebb is fully local, optimises a Bayesian generative model and minimises cross-entropy without labels, as shown in prior work.",
+     "summary": "Table of probabilistic, mathematical and neuronal interpretations with the earlier journal cover, then an adversarial-robustness plot is added.",
+     "devices": [
+      "paper_figure_paste",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 17,
+     "role": "method",
+     "headline": "Naive stacking of Hebbian WTA layers fails, so convolutions, width scaling, anti-Hebbian plasticity and other additions are introduced to enable depth-wise learning.",
+     "summary": "Bullets state that stacking never worked, then the key additions and what they provide, next to a layered network sketch.",
+     "devices": [
+      "problem_solution_pair",
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 21,
+     "role": "results",
+     "headline": "SoftHebb reaches state of the art among non-backprop methods on CIFAR-10, STL-10 and ImageNet while being unsupervised and most bio-plausible.",
+     "summary": "A table of prior BP approximations with their limits and a note on Hinton's forward-forward algorithm, then SoftHebb's properties are added and the table is replaced by one including SoftHebb results.",
+     "devices": [
+      "progressive_build",
+      "field_map",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "results",
+     "headline": "SoftHebb's CIFAR-10 accuracy increases with depth, unlike prior Hebbian work.",
+     "summary": "Paper figure of accuracy versus number of hidden layers.",
+     "devices": [
+      "paper_figure_paste",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 24,
+     "role": "analysis",
+     "headline": "Deeper SoftHebb layers learn more semantic representations and more complex receptive fields.",
+     "summary": "UMAP plots and image clusters per layer, then receptive-field grids for layers 1 to 4.",
+     "devices": [
+      "paper_figure_paste",
+      "small_multiples",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "limitations",
+     "headline": "SoftHebb has few layers, a specific convolutional architecture, vision-only tasks, low accuracy versus SOTA and missing biological detail.",
+     "summary": "Bullet list of limitations.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "recap",
+     "headline": "Deep learning in the brain is theoretically possible without backprop, and SoftHebb already brings benefits on GPUs.",
+     "summary": "Bullet list of conclusions.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "closing",
+     "headline": "Thanks and poster pointer.",
+     "summary": "Thank-you slide with poster number.",
+     "devices": []
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12760",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Unsupervised representation learning matters for interpretability and downstream tasks, and disentanglement is a key feature of good representations.",
+   "takeaway": "Accumulating the relational structure of data in a self-organizing spike-and-slab mixture prior lets a VAE reuse shared factors and disentangle new ones in continual learning.",
+   "topics": [
+    "continual learning",
+    "disentanglement",
+    "variational autoencoder",
+    "self-organizing map",
+    "representation learning"
+   ],
+   "n_slides": 31,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents continual unsupervised disentangling of self-organizing representations.",
+     "summary": "Title slide with authors and RIT/ICLR/lab logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Unsupervised representation learning is important, and disentanglement means a one-to-one map between semantic factors and latent dimensions.",
+     "summary": "Bullets built in two clicks under an agenda strip.",
+     "devices": [
+      "progressive_build",
+      "text_slide",
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 6,
+     "role": "context",
+     "headline": "VAEs are used for disentanglement in static settings, while continual representation learning of sequentially arriving factors is less explored.",
+     "summary": "A VAE plate diagram with bullets added; the title switches to the continual setting on the last page.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 10,
+     "role": "gap",
+     "headline": "Continual disentanglement faces catastrophic forgetting and the problem of reusing, expanding and disentangling representations.",
+     "summary": "Challenge bullets with the current one highlighted and the other dimmed; a bicycle-to-car picture illustrates reusing shared concepts like wheels.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "gap",
+     "headline": "Existing ways to reuse representations rely on heuristically defined masks fixed before training on new data.",
+     "summary": "Related works on reuse are listed, then dimmed as the gap is added.",
+     "devices": [
+      "spotlight_dim",
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 14,
+     "role": "gap",
+     "headline": "Existing ways to expand representations do not consider reusing shared factors among data clusters.",
+     "summary": "Related works on expansion, then the gap bullet.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 16,
+     "role": "gap",
+     "headline": "Existing continual disentanglement does nothing to stop new factors being entangled with reused ones.",
+     "summary": "Related works on continual disentangling, dimmed when the gap is added.",
+     "devices": [
+      "spotlight_dim",
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 18,
+     "role": "insight",
+     "headline": "The fundamental bottleneck is treating arriving data independently, so the model must model active factors per environment and learn relations between environments.",
+     "summary": "A 'fundamental bottleneck' bullet, then dimmed while the two-part solution appears.",
+     "devices": [
+      "spotlight_dim",
+      "problem_solution_pair",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 23,
+     "role": "overview",
+     "headline": "The model identifies active semantic factors per environment and accumulates their relational structure in a SOM, through a foundation VAE and continual-learning methods.",
+     "summary": "A pipeline figure of the data stream and topologically connected spike-and-slab mixture is shown with the two parts boxed in turn, then a two-component text outline.",
+     "devices": [
+      "moving_highlight",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 28,
+     "role": "method",
+     "headline": "A Bayesian self-organizing map models the latent marginal as a mixture over SOM nodes, accumulating the relational structure of data.",
+     "summary": "The generative-model equation with the categorical node variable boxed, then a SOM illustration and Bayesian SOM bullets with benefits added.",
+     "devices": [
+      "progressive_build",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 31,
+     "role": "method",
+     "headline": "Each mixture component is a spike-and-slab distribution whose spike variable identifies the active semantic factors.",
+     "summary": "The spike-and-slab term is boxed in the generative model, then explained with a spike/slab sketch and listed benefits.",
+     "devices": [
+      "moving_highlight",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 34,
+     "role": "method",
+     "headline": "The foundation model is trained with inference networks for z and w and a modified ELBO.",
+     "summary": "Generative model, inference model and the modified ELBO with terms labelled underneath.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 36,
+     "role": "method",
+     "headline": "The spike variable is assigned per environment when boundaries are known and inferred per mini-batch when unknown.",
+     "summary": "Two cases with the selection rule equation added.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 39,
+     "role": "method",
+     "headline": "Generative replay samples from the old SOM so important components are reused, with latent and data-space consistency losses.",
+     "summary": "A replay diagram with the generative equations, then a takeaway line and the replay loss.",
+     "devices": [
+      "takeaway_line",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 40,
+     "page_end": 44,
+     "role": "method",
+     "headline": "The SOM best-matching unit supplies a shared-dimension mask used to keep shared factors consistent and to penalise new factors entangled into them.",
+     "summary": "An encoder-decoder diagram with old and new paths; red boxes move across parts as the mask, reuse loss and new-factor loss equations are added.",
+     "devices": [
+      "moving_highlight",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 45,
+     "page_end": 46,
+     "role": "overview",
+     "headline": "The full model combines the ELBO with replay, reuse and new-factor losses.",
+     "summary": "The pipeline figure returns with the total loss, followed by a short video clip.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 47,
+     "page_end": 47,
+     "role": "setup",
+     "headline": "Experiments use a split 3DShapes where the first environment has only red floors and other floor colours arrive later.",
+     "summary": "Two image grids of the two data environments.",
+     "devices": []
+    },
+    {
+     "page_start": 48,
+     "page_end": 51,
+     "role": "qualitative",
+     "headline": "Baselines learn the new floor-colour factor in already active dimensions, while CUDOS places it in previously inactive ones.",
+     "summary": "Latent-traversal grids for naive VAE, a constrained variant and CUDOS; green boxes move to the rows that matter.",
+     "devices": [
+      "qualitative_grid",
+      "moving_highlight",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 52,
+     "page_end": 52,
+     "role": "results",
+     "headline": "CUDOS achieves the best MIG and MIG-sup for continual disentanglement with small reconstruction change.",
+     "summary": "Table of disentanglement metrics against continual-learning baselines.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 53,
+     "page_end": 53,
+     "role": "results",
+     "headline": "CUDOS representations transfer better to downstream regression on 3DShapes and Moving-MNIST.",
+     "summary": "Table of R^2 against baselines.",
+     "devices": [
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 54,
+     "page_end": 54,
+     "role": "analysis",
+     "headline": "The learned SOM prototypes are topologically organised.",
+     "summary": "Image of decoded SOM prototypes.",
+     "devices": []
+    },
+    {
+     "page_start": 55,
+     "page_end": 56,
+     "role": "recap",
+     "headline": "The relational structure of data is key for continual representation learning, realised by a VAE with self-organizing spike-and-slab mixtures.",
+     "summary": "Two summary bullets built in two clicks.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 57,
+     "page_end": 57,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12762",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Self-supervised pre-training with self-distillation such as DINO learns transferable representations.",
+   "takeaway": "Reading DINO as a von Mises-Fisher mixture shows L2-normalised prototypes force equal cluster precision; adding the vMF normalisation constant allows unnormalised prototypes stably and improves the representations.",
+   "topics": [
+    "self-supervised learning",
+    "vision transformers",
+    "mixture models",
+    "von mises-fisher",
+    "self-distillation"
+   ],
+   "n_slides": 11,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents DINO as a von Mises-Fisher mixture model.",
+     "summary": "Qualcomm-branded title slide with authors and speaker.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Self-supervised learning pre-trains models on unlabelled data so they transfer to downstream tasks.",
+     "summary": "Diagram from self-supervised pre-training to task-specific fine-tuning with a one-sentence definition.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "DINO self-distils probability distributions over K pseudo-classes and avoids collapse with centering and sharpening.",
+     "summary": "Bullets beside the DINO student-teacher diagram.",
+     "devices": [
+      "text_slide",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "DINO fixes prototype norms to one for stability in larger ViTs although leaving them free helps small models, raising whether prototypes should be L2-normalised.",
+     "summary": "Zoom into the prediction head, then the prototype weight matrix and its magnitude/direction parameterisation are added, ending with the question in bold.",
+     "devices": [
+      "zoom_inset",
+      "progressive_build",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 11,
+     "role": "method",
+     "headline": "DINO's output probabilities match vMF mixture responsibilities, with an implicit uniform prior and equal precision across clusters when prototypes are normalised.",
+     "summary": "A hypersphere with clusters is added to the DINO diagram, then vMF responsibilities and DINO student probabilities are written and the matching terms coloured.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 14,
+     "role": "method",
+     "headline": "DINO-vMF adds the vMF log-normalisation constant to the logits and computes centering in probability space.",
+     "summary": "DINO equations on top and DINO-vMF equations below, with the two numbered modifications and the added terms highlighted.",
+     "devices": [
+      "side_by_side",
+      "equation_annotation",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 16,
+     "role": "results",
+     "headline": "vMF variants of DINO and iBOT improve kNN, linear and few-shot ImageNet accuracy, with larger gains for ViT-Base.",
+     "summary": "kNN/linear table with gains in red, then a few-shot table added.",
+     "devices": [
+      "table_highlight",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "analysis",
+     "headline": "Learned cluster precisions indicate difficulty: higher-precision clusters contain images that are easier to classify.",
+     "summary": "Bar chart of kNN accuracy by prototype-precision percentile for DINO and vMF variants, with two bullets.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "recap",
+     "headline": "DINO-derived methods are vMF mixtures, and the vMF modification trains stably with unnormalised prototypes and improves representations, especially for ViT-Base and larger.",
+     "summary": "Takeaways bullet slide.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "closing",
+     "headline": "Thanks and poster pointer.",
+     "summary": "Qualcomm thank-you slide with poster session number.",
+     "devices": []
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR logo frame.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

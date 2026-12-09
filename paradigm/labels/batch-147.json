@@ -1,0 +1,1012 @@
+{
+ "decks": [
+  {
+   "talk_id": "iclr2026-oral-10010392",
+   "contribution": "theory",
+   "archetype": "theory_first",
+   "hook": "Opens by recalling the familiar permutation symmetries of GNN graph embeddings before announcing a new one.",
+   "takeaway": "The coordinates (rows) of GNN embedding matrices are exchangeable random vectors because iid initialisation and equivariant training never break a probabilistic weight symmetry, which enables indexable graph retrieval.",
+   "topics": [
+    "graph neural networks",
+    "symmetry",
+    "representation learning",
+    "graph retrieval",
+    "optimal transport"
+   ],
+   "n_slides": 16,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Exchangeability in GNN representations has applications to graph retrieval.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Graph embeddings already have known symmetries: equivariance under node permutation and invariance to neighbour ordering.",
+     "summary": "A graph is mapped by a GNN to a node-by-dimension embedding matrix; the diagram is rebuilt to show equivariance and invariance under node relabelling.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "insight",
+     "headline": "There is a new, probabilistic axis of symmetry along the embedding dimensions of GNN representations.",
+     "summary": "The speaker announces that rows of the embedding matrix are exchangeable random vectors over the randomness of network initialisation.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 15,
+     "role": "method",
+     "headline": "For a randomly initialised network, iid weights make the joint density of representation rows invariant to row permutation.",
+     "summary": "A stylised two-layer MLP is built up: parameters as a random vector, so the network function is random; the density of the embedding factorises over identically distributed rows and is equal under permutation.",
+     "devices": [
+      "toy_example",
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 19,
+     "role": "method",
+     "headline": "Swapping two hidden units permutes the weight matrices and the embedding together, and because weights are iid the two networks are equiprobable.",
+     "summary": "Animated MLP diagram (including a short clip) highlights two hidden nodes being exchanged, the matching permutation of the parameter matrices and of the representation, concluding that equiprobable networks give equiprobable representations.",
+     "devices": [
+      "annotated_image",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 24,
+     "role": "method",
+     "headline": "Gradient propagation and parameter updates are equivariant, so the probabilistic weight symmetry is never broken by training and representations stay exchangeable.",
+     "summary": "The backward pass is traced on the same MLP diagram for the original and permuted networks; the segment ends with the exchangeability statement p(H)=p(πH) shown as a framed formula.",
+     "devices": [
+      "question_slide",
+      "recurring_motif",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 27,
+     "role": "method",
+     "headline": "Exchangeability implies that embedding rows are identically distributed, though not independent.",
+     "summary": "After a short clip, a slide shows each row of the embedding matrix mapping to the same marginal distribution.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 31,
+     "role": "gap",
+     "headline": "Scoring a query graph against a corpus graph by optimal-transport distance over node embeddings requires costly node matching.",
+     "summary": "The retrieval problem setting is built up: two GNN encoders, an optimal transport distance between node sets, and the cubic/quadratic cost of Hungarian or Sinkhorn matching.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 35,
+     "role": "method",
+     "headline": "By concentration, the set distance is approximated by distances between sorted per-dimension slices, so embeddings can be indexed.",
+     "summary": "Slices of the corpus and query embeddings are compared; the transport plan reduces to a sort, which makes the embeddings indexable for retrieval.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 36,
+     "role": "closing",
+     "headline": "The result is an LSH mechanism for asymmetric transport costs called GraphHash; the poster location is given.",
+     "summary": "QR code, one line naming GraphHash, poster session and email.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 37,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR end frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10010464",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Opens by defining reward hacking and showing a real case of an AI CUDA engineer exploiting its evaluation code.",
+   "takeaway": "Implicit reward hacking can be detected by measuring reasoning effort: hacking models reach high reward from heavily truncated chains of thought, which TRACE captures and CoT monitoring misses.",
+   "topics": [
+    "reward hacking",
+    "reinforcement learning",
+    "chain of thought",
+    "llm safety",
+    "monitoring"
+   ],
+   "n_slides": 23,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Is it thinking or cheating? Implicit reward hacking can be detected by measuring reasoning effort.",
+     "summary": "Title slide with authors and NYU/LMU logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Reward hacking happens when a policy optimises a proxy reward but performs poorly on the true reward.",
+     "summary": "Definition of true versus proxy reward with a pasted figure of proxy reward rising while true reward falls.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Language-model reward hacking already happens in deployed systems.",
+     "summary": "A Sakana AI CUDA-engineer case where the agent exploited a memory bug in the evaluation code.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "context",
+     "headline": "One existing way to detect reward hacking is to monitor the chain of thought, where models sometimes verbalise the intent to hack.",
+     "summary": "Example CoT and code patch where the model states it will skip all tests, flagged by a CoT monitor.",
+     "devices": []
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "When hacking is implicit, the CoT looks benign and CoT monitors fail to catch it.",
+     "summary": "A hint-copying example whose reasoning appears plausible, with a bar chart previewing that TRACE beats CoT monitors of several sizes.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "setup",
+     "headline": "Hacking models are trained with in-context loopholes and reward-model loopholes in math and coding tasks.",
+     "summary": "Two loophole types are illustrated, then a table of the concrete loophole designs, datasets, models and RL algorithms.",
+     "devices": [
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "setup",
+     "headline": "A response is labelled hacking if it earns reward with the loophole present but fails when it is removed.",
+     "summary": "Training curves show hacking models succeed only with loopholes; counterfactual tests with and without hints define the hacking labels.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "motivating_evidence",
+     "headline": "Models hack when exploiting the loophole is easier than solving the task, so hacking means exerting less effort than required.",
+     "summary": "Training curves show more complex hints and partial-dataset loopholes delay the onset of hacking.",
+     "devices": [
+      "assertion_title",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 13,
+     "role": "insight",
+     "headline": "A hacking model decides its answer early, so forcing it to answer early in the CoT reveals hidden low effort.",
+     "summary": "The question of how to measure reasoning effort is answered with forced early answering on a truncated CoT; hacking and non-hacking models are contrasted on the same hinted problem.",
+     "devices": [
+      "question_slide",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 15,
+     "role": "method",
+     "headline": "TRACE truncates the CoT at several points, forces answers, and uses the area under the expected-reward curve as an effort score.",
+     "summary": "Pipeline of truncation, sampling and averaged proxy reward, then curves showing hacking models reach high reward early (high AUC) while non-hacking models need the full CoT.",
+     "devices": [
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "method",
+     "headline": "TRACE rises sharply once a model starts hacking, so the initial policy's score is used as the detection threshold.",
+     "summary": "Training-time plots of TRACE score, reward, CoT length and KL for hacking and non-hacking models; only TRACE separates them.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "results",
+     "headline": "TRACE detects hacking responses far better than CoT monitors across loophole types in math and code.",
+     "summary": "Bar charts comparing TRACE with a 72B CoT monitor on hacking and non-hacking model responses.",
+     "devices": []
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "results",
+     "headline": "TRACE also outperforms CoT monitoring when detecting hacking that emerges during training of a single model.",
+     "summary": "F1 over training steps for partially injected loopholes in both loophole types.",
+     "devices": []
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "extension",
+     "headline": "Clustering samples by TRACE score lets an LLM recover the inserted loophole without supervision.",
+     "summary": "Case study: TRACE clusters separate hacking cases and an LLM identifies the question-ID loophole, unlike CoT-monitor clusters.",
+     "devices": []
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "analysis",
+     "headline": "CoT monitorability improves with monitor scale and loophole complexity but worsens with larger target models.",
+     "summary": "Recall bar charts across hint complexity and monitor size with bolded takeaway text.",
+     "devices": [
+      "assertion_title",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "limitations",
+     "headline": "Overthinking learned during RL could inflate TRACE scores, which can be calibrated on clean questions.",
+     "summary": "Discussion slide listing a calibration procedure against the initial model.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "outlook",
+     "headline": "TRACE is only one way to measure reasoning effort, and other measures such as deep-thinking tokens may also detect hacking.",
+     "summary": "Future-work slide citing a deep-thinking-token measure of effort.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "non_content",
+     "headline": "Venue bumper with Q&A audio.",
+     "summary": "ICLR end frame; the speech is audience Q&A.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10010538",
+   "contribution": "method",
+   "contribution_secondary": "theory",
+   "archetype": "paper_order",
+   "hook": "Opens with the question of how knowledge is integrated and transferred across domains in graph foundation models, answered by a manifold-gluing perspective.",
+   "takeaway": "Treating each graph domain as a local manifold piece and gluing them smoothly (GraphGlue) yields a measurable geometric transfer metric and a geometric scaling law for multi-domain graph pretraining.",
+   "topics": [
+    "graph foundation models",
+    "riemannian geometry",
+    "multi-domain pretraining",
+    "transfer learning",
+    "scaling law"
+   ],
+   "n_slides": 15,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Multi-domain Riemannian graph gluing builds graph foundation models.",
+     "summary": "Title slide with authors, affiliations, contacts and GitHub link.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "insight",
+     "headline": "Knowledge transfer across graph domains can be understood as gluing local manifold pieces into a coherent whole, with curvature setting the transfer effort.",
+     "summary": "A question band on cross-domain knowledge integration followed by four numbered principles of neural manifold gluing beside a glued-manifold rendering.",
+     "devices": [
+      "question_slide",
+      "metaphor_figure",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "contributions",
+     "headline": "The paper delivers a gluing theory, the GraphGlue framework, a geometric transfer metric and a geometric scaling law.",
+     "summary": "Bulleted contribution list with the scaling-law plots pasted below.",
+     "devices": [
+      "text_slide",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "overview",
+     "headline": "GraphGlue pretrains with orthogonal frames and holonomy/curvature losses, adapts with Riemannian prototypes and MoE, and measures transferability.",
+     "summary": "Full framework diagram from the paper with three bullets for pretraining, adaptation and transferability.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "theory",
+     "headline": "Local tangent bases mimic directional derivatives and the tangent-vector length is upper-bounded by the perturbation.",
+     "summary": "Definitions of sparse perturbation and adaptive orthogonal frame, Theorem 4.3 bound, and the resulting point-wise metric tensor.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "theory",
+     "headline": "Metric compatibility along edges and trivial holonomy on triangles eliminate offsets at the gluing boundaries.",
+     "summary": "Edge tangent transformation, existence of a global metric (Theorem 4.5), holonomy map and loss, and triangle triviality (Theorem 4.8).",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "theory",
+     "headline": "Smoothing volume change via a Ricci-curvature estimate and log-determinant k-order smoothness removes folds that block knowledge transport.",
+     "summary": "Theorem 4.9 on Ricci curvature estimation and Definition 4.10 of the curvature loss.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "theory",
+     "headline": "As more graph datasets are glued, the manifold approaches an ideal smooth one and transferability improves logarithmically.",
+     "summary": "Theorem 4.11 stated as the geometric scaling law, with plots of performance as datasets are incrementally added.",
+     "devices": [
+      "paper_figure_paste",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "Each source domain gets a Riemannian prototype trained with EMA and a sample-prototype contrastive loss.",
+     "summary": "Challenges of efficiency and semantic distinction are listed with their remedies, beside pasted algorithm pseudocode.",
+     "devices": [
+      "problem_solution_pair"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "method",
+     "headline": "Downstream adaptation uses prompt adaptation and a Riemannian mixture of experts with geometric consistency regularisation.",
+     "summary": "Equations for the prompt matrix, prototype-expert gating and the consistency loss on a transfer graph.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "method",
+     "headline": "The geometric transfer metric combines holonomy and curvature disagreement to quantify the deformation needed to merge a target domain.",
+     "summary": "Definition of GTM with two components and plots of curvature loss tracking task loss.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "results",
+     "headline": "GraphGlue achieves the best cross-domain transfer on node, link and graph classification, and its components each help.",
+     "summary": "Main results table and ablation table pasted from the paper.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "analysis",
+     "headline": "The learned glued manifold places multiple graph domains on one smooth surface.",
+     "summary": "Visualisation of the pretrained manifold coloured by source dataset.",
+     "devices": []
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "closing",
+     "headline": "Thanks for listening.",
+     "summary": "Thank-you slide with contact emails and GitHub link.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10010553",
+   "contribution": "benchmark_dataset",
+   "archetype": "artifact_tour",
+   "hook": "Opens by stating EditBench's scale, then walks through one messy real user instruction ('on error try again in 61 seconds') resolved by code context and highlighted code.",
+   "takeaway": "In-the-wild instructed code edits collected through Copilot Arena make a realistic, easy-to-run benchmark, and real context such as highlighted code changes how models perform.",
+   "topics": [
+    "code generation",
+    "benchmark",
+    "llm evaluation",
+    "code editing",
+    "in-the-wild data"
+   ],
+   "n_slides": 20,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "EditBench evaluates LLM abilities to perform real-world instructed code edits.",
+     "summary": "Title slide with authors, institutions and a QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "contributions",
+     "headline": "EditBench contains 540 problems sourced from in-the-wild edits, each with instruction, code context and test cases.",
+     "summary": "Benchmark structure diagram: instruction and context, language model edit, pass/fail test cases.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 13,
+     "role": "example",
+     "headline": "Real user instructions and real context determine how a code edit should be approached.",
+     "summary": "One terse real instruction is built up click by click: the code file disambiguates intent, the highlighted region selects the image-generation function, the model adds a retry loop, and test cases check it.",
+     "devices": [
+      "running_example",
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "signpost",
+     "headline": "How does EditBench compare to other coding benchmarks?",
+     "summary": "Title-only section question slide.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 20,
+     "role": "gap",
+     "headline": "Classic coding benchmarks are easy to run but artificial, while arenas offer real problems and users.",
+     "summary": "An axis from easily reproducible to more realistic is filled in: HumanEval/LiveCodeBench get checks and a cross with a LeetCode-style example, Chatbot and Copilot Arena get checks.",
+     "devices": [
+      "field_map",
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 26,
+     "role": "gap",
+     "headline": "In-IDE arena evaluation works at scale but needs over a thousand votes per model, making new models hard to evaluate.",
+     "summary": "The authors' prior Copilot Arena is shown inside the IDE with usage numbers and industry adoption, ending on its data cost.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 30,
+     "role": "gap",
+     "headline": "EditBench sits between reproducible and realistic benchmarks, covering instructed edits that SWE-bench-style mining cannot.",
+     "summary": "The benchmark map returns with arenas marked hard to evaluate; EditBench and SWE-bench are placed in the middle column.",
+     "devices": [
+      "field_map",
+      "recurring_motif",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 33,
+     "role": "method",
+     "headline": "Real-world edits are collected through a Copilot Arena feature in VS Code and then human-annotated and verified.",
+     "summary": "Screenshots of the highlight-and-instruct interface and the user review of the edit, then a note on annotation.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 34,
+     "role": "signpost",
+     "headline": "Why is real-world data important?",
+     "summary": "Title-only section question slide.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 37,
+     "role": "method",
+     "headline": "Real data adds context unavailable elsewhere, such as cursor position and highlighted code, along with ambiguous user instructions.",
+     "summary": "The same interface screenshot is annotated in turn for cursor position, highlighted code and the instruction.",
+     "devices": [
+      "annotated_image",
+      "moving_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 39,
+     "role": "method",
+     "headline": "Real error-fixing instructions are raw error traces, unlike hand-annotated instructions in prior benchmarks.",
+     "summary": "A CanItEdit instruction is set beside an EditBench instruction for the same category.",
+     "devices": [
+      "side_by_side",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 40,
+     "page_end": 40,
+     "role": "method",
+     "headline": "EditBench covers almost three times as many Python libraries as the next code-editing benchmark.",
+     "summary": "Library-distribution bars for EditBench and other benchmarks with counts highlighted.",
+     "devices": [
+      "table_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 41,
+     "page_end": 41,
+     "role": "signpost",
+     "headline": "How does real-world data affect model performance?",
+     "summary": "Title-only section question slide.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 42,
+     "page_end": 43,
+     "role": "results",
+     "headline": "Across 40 models only one exceeds 60% pass@1.",
+     "summary": "Bar chart of pass@1 for all models coloured closed versus open, followed by a short clip.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 44,
+     "page_end": 44,
+     "role": "results",
+     "headline": "Closed-source models outperform open-source models.",
+     "summary": "The same bar chart with a new caption.",
+     "devices": [
+      "takeaway_line",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 45,
+     "page_end": 46,
+     "role": "results",
+     "headline": "Models excel at different problem categories, e.g. Gemini 2.5 Pro pulls ahead on feature addition.",
+     "summary": "Per-category bars for two models, with the feature-addition bar revealed on the second click.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 47,
+     "page_end": 50,
+     "role": "results",
+     "headline": "Highlighted code generally helps, cursor position gives mixed results, and models that cannot use highlighted code struggle with context in general.",
+     "summary": "A pass@1 table is extended column by column with boxes on the cells that support each caption.",
+     "devices": [
+      "progressive_build",
+      "table_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 51,
+     "page_end": 53,
+     "role": "recap",
+     "headline": "In-the-wild data creates real-world benchmarks, and real-world evaluation yields new insights.",
+     "summary": "Two takeaway boxes with sub-points are revealed, then QR codes for EditBench and Copilot Arena.",
+     "devices": [
+      "progressive_build",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 54,
+     "page_end": 54,
+     "role": "non_content",
+     "headline": "Venue bumper with Q&A audio.",
+     "summary": "ICLR end frame; the speech is audience Q&A.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10010558",
+   "contribution": "theory",
+   "contribution_secondary": "method",
+   "archetype": "theory_first",
+   "hook": "Opens with the standard federated learning setting and its two challenges: expensive communication and unreliable clients.",
+   "takeaway": "Under a cost-aware model of client selection, combining a new similarity-dependent SAGA variance bound with a recursive gradient technique gives the best communication and local computation complexity for non-convex federated optimisation.",
+   "topics": [
+    "federated learning",
+    "non-convex optimization",
+    "variance reduction",
+    "communication complexity",
+    "client selection"
+   ],
+   "n_slides": 12,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Non-convex federated optimisation can be analysed under cost-aware client selection.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "In federated learning n clients jointly minimise an average loss, with expensive communication and intermittently unreliable clients.",
+     "summary": "Objective, server-client diagram and two key challenges.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Existing theory counts random sampling and contacting specific clients as the same cost, which makes comparisons unfair.",
+     "summary": "FedAvg and advanced methods are set side by side with check and cross lines, ending on a highlighted verdict.",
+     "devices": [
+      "side_by_side",
+      "takeaway_line",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Communication complexity is the cost-weighted sum of arbitrary, random and delegated client selections, and the goal is an epsilon-stationary point under functional similarity.",
+     "summary": "A table assigns costs to three selection strategies; the complexity, goal and similarity assumptions are defined with a highlighted property box.",
+     "devices": [
+      "boxed_formula",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Prior methods either depend badly on epsilon, are dominated by expensive arbitrary selection, or cannot exploit similarity.",
+     "summary": "Three columns compare FedAvg, SABER and Scaffold with checks and crosses, ending on a question band.",
+     "devices": [
+      "parallel_columns",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "Inexact composite gradient steps solved locally on a delegate client need a cheap gradient estimator whose error depends on similarity.",
+     "summary": "Boxed update rule with requirements for the gradient estimator.",
+     "devices": [
+      "boxed_formula",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "theory",
+     "headline": "SAGA's variance can be bounded by the similarity constant rather than individual smoothness, a first such result.",
+     "summary": "SAGA recursion in a box and a framed new variance bound, noting it is still loose by a factor of n.",
+     "devices": [
+      "boxed_formula",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "theory",
+     "headline": "Wrapping SAGA in a recursive gradient update reduces its approximation error by a factor of n.",
+     "summary": "Boxed recursive gradient update and the RG-SAGA bound.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "theory",
+     "headline": "I-CGM-RG-SAGA's communication complexity is dominated by cheap random sampling and depends on similarity, not individual smoothness.",
+     "summary": "Table of communication complexities for prior methods and the proposed method, with the proposed row highlighted.",
+     "devices": [
+      "minimal_table",
+      "table_highlight",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "results",
+     "headline": "I-CGM-RG-SAGA is the most efficient in both communication and local computation on a non-convex quadratic problem.",
+     "summary": "Two convergence plots versus communication and local complexity.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "recap",
+     "headline": "The proposed method achieves the best communication and local computation complexity via a new SAGA bound and the recursive gradient technique.",
+     "summary": "Summary slide with two numbered ingredients.",
+     "devices": [
+      "text_slide"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10010579",
+   "contribution": "theory",
+   "archetype": "theory_first",
+   "hook": "Opens with LLM feats such as olympiad-level math and asks whether a theoretical explanation exists: are transformers Turing-complete?",
+   "takeaway": "Length-generalisable softmax transformers with chain of thought are Turing-complete, shown via the C-RASP logic and a simulation of counter machines, and backed by experiments.",
+   "topics": [
+    "transformers",
+    "expressivity",
+    "turing completeness",
+    "length generalization",
+    "chain of thought"
+   ],
+   "n_slides": 17,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Softmax transformers are Turing-complete.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "hook",
+     "headline": "LLMs achieve impressive feats, which raises the question whether transformers are Turing-complete.",
+     "summary": "Headlines about olympiad math and code generation with the question in coloured text below.",
+     "devices": [
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Existing Turing-completeness proofs use hard attention and give no learnability guarantee.",
+     "summary": "A stack of prior-paper snippets with a problem line naming the two limitations in red.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "contributions",
+     "headline": "Length-generalisable softmax transformers are Turing-complete, validated by training on counter machines.",
+     "summary": "Informal main theorem, explanation of length generalisation, experimental claim and a boxed TLDR.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "signpost",
+     "headline": "A quick review of softmax transformers, chain of thought and length generalisation follows.",
+     "summary": "Section slide with a three-item outline.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 11,
+     "role": "context",
+     "headline": "A softmax transformer encodes the input, stacks layers that aggregate vectors by softmax attention with a log n scaling, and applies a feed-forward network.",
+     "summary": "The input string, embeddings, layer stack, attention matrix and softmax attention equation are added click by click.",
+     "devices": [
+      "progressive_build",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 14,
+     "role": "context",
+     "headline": "Chain-of-thought transformers repeatedly run the transformer, appending its output to the input.",
+     "summary": "Diagram of a transformer whose output is fed back, followed by a short clip.",
+     "devices": []
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "context",
+     "headline": "A language is recognisable by a length-generalisable CoT transformer if an idealised learning algorithm converges to a transformer recognising it from bounded-length strings.",
+     "summary": "Boxed intuitive definition adapted from prior work.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "signpost",
+     "headline": "The proof rests on C-RASP, simulation of counter machines, and predicate-based relative positional encoding.",
+     "summary": "Section slide listing three proof techniques.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 20,
+     "role": "method",
+     "headline": "C-RASP's counting operator expresses concepts computable by length-generalisable transformers, including non-regular languages.",
+     "summary": "Starting from a title-only page, example C-RASP expressions are added one by one on the input 'abaa', ending with well-formed parentheses.",
+     "devices": [
+      "progressive_build",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 23,
+     "role": "theory",
+     "headline": "Each CoT C-RASP is equivalent to a length-generalisable CoT transformer, so the Turing-completeness proof can be done on CoT C-RASP.",
+     "summary": "C-RASP is extended with output tokens appended to the input, and a boxed proposition states the equivalence with a coloured conclusion line.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 27,
+     "role": "theory",
+     "headline": "Every recursively enumerable language is recognised by a CoT C-RASP with relative positional encoding, by reduction from counter machines.",
+     "summary": "The main theorem is boxed, then a counter-machine diagram and the proof idea (storing the input in a counter, one CoT step per transition, counting for zero tests) are revealed.",
+     "devices": [
+      "boxed_formula",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 31,
+     "role": "theory",
+     "headline": "A predicate-based relative positional encoding converts the input to unary and the C-RASP-to-transformer conversion still holds with it.",
+     "summary": "The RPE definition and its use in counting are built up, a boxed proposition states the conversion, and the single bit-based relation used is described.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 32,
+     "role": "results",
+     "headline": "Transformers trained on counter-machine arithmetic tasks length-generalise with unary or binary-plus-RPE representations but not binary without RPE.",
+     "summary": "Tables of tasks and accuracies in- and out-of-distribution, pasted from the paper.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 34,
+     "role": "outlook",
+     "headline": "Whether CoT softmax transformers capture polynomial-time computation remains open.",
+     "summary": "Future-work slide with the main open problem, then thanks and a poster pointer added.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 35,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR end frame.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

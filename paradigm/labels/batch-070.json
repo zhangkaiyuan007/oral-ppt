@@ -1,0 +1,890 @@
+{
+ "decks": [
+  {
+   "talk_id": "rss2022-oral-s6-09",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Asks what computational design aids roboticists have, by analogy to the CAD/CFD and PCB tools of mechanical and electrical engineers.",
+   "takeaway": "Modelling the full robot stack as a differentiable simulator lets designers optimize parameters by gradient and statistically certify worst-case performance, with designs that transfer to hardware without tuning.",
+   "topics": [
+    "robot design optimization",
+    "differentiable programming",
+    "automatic differentiation",
+    "verification",
+    "multi-robot manipulation"
+   ],
+   "n_slides": 5,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "non_content",
+     "headline": "The session chair introduces the speaker over a camera-only frame.",
+     "summary": "Camera view of the stage while the chair introduces the talk; no slide is visible.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "title",
+     "headline": "Certifiable robot design optimization using differentiable programming.",
+     "summary": "Title and authors; the speaker frames the talk as using programming-language advances such as automatic differentiation for design and verification.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "insight",
+     "headline": "If the whole robot, software and hardware, is modelled as a simulator program, program analysis such as automatic differentiation can drive its design and verification.",
+     "summary": "Three images (CFD of a turbine, a circuit board, a robot with a question mark) motivate computational design aids for robotics; the speaker states the key insight and its full-stack novelty.",
+     "devices": []
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "overview",
+     "headline": "The robot design process runs from problem definition and architecture selection to gradient-based optimization and statistical verification.",
+     "summary": "A four-stage cycle diagram is walked through with a two-robot box-pushing example; the second state greys the high-level stages and adds optimization results and an extreme-value verification plot.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "demo",
+     "headline": "The optimized multi-robot pushing design transfers to hardware without tuning or system identification.",
+     "summary": "Overhead hardware video of two robots collaboratively pushing a box to its target, answering the sim-to-real question.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "recap",
+     "headline": "The paper contributes a flexible AutoDiff design optimization framework, a statistical certification method, up to 20x speedups and easy sim-to-real transfer.",
+     "summary": "Contributions list with the software name, a QR code to the paper and an invitation to bring design problems to the poster.",
+     "devices": [
+      "qr_link",
+      "text_slide"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2022-oral-s7-01",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Humans can watch one demonstration and generalize to new object instances; can robots learn like human apprentices?",
+   "takeaway": "From a single visual demonstration, a category-level canonical representation plus dynamic attention anchoring and a model-free tracker lets a robot perform precise, contact-rich tasks on unseen instances.",
+   "topics": [
+    "robot manipulation",
+    "imitation learning",
+    "category-level pose",
+    "one-shot learning",
+    "6d tracking"
+   ],
+   "n_slides": 29,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "You Only Demonstrate Once: category-level manipulation from a single visual demonstration.",
+     "summary": "Title slide with author photos and a robot image; the speaker introduces the work done at Intrinsic.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "question",
+     "headline": "Can we teach robots, like human apprenticeship, to manipulate a whole category from a single visual demonstration?",
+     "summary": "A human demonstration on the left is generalized to novel instances on the right; a yellow box states the question and the problem name.",
+     "devices": [
+      "progressive_build",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "The task demands data-efficient generalization from one demo and handling tight tolerances, critical action sequences and rich contacts.",
+     "summary": "Two challenge bullets are built up with task videos of battery assembly and gear insertion.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "Category-level manipulation (kPAM) and visual imitation learning (GTI) each leave limits that block human-like apprenticeship.",
+     "summary": "Two related-work columns with green strengths and orange limitations; the speaker says this work reduces demonstrations to one, tackles high precision and removes keypoint annotation.",
+     "devices": [
+      "parallel_columns",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 10,
+     "role": "context",
+     "headline": "Training uses category CAD models and one RGB-D demonstration video; testing executes the task on an unseen instance, framed as category-level behavior cloning.",
+     "summary": "Problem setup built up as training phase, testing phase and the category-level behavior cloning formulation.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "overview",
+     "headline": "The approach has three parts: offline NUNOCS learning, demonstration video parsing, and online closed-loop execution.",
+     "summary": "A full pipeline diagram with three columns is explained.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 16,
+     "role": "method",
+     "headline": "NUNOCS, a network trained only on synthetic data, maps partial point clouds to a category canonical space giving 9D pose and dense correspondence.",
+     "summary": "Starting from the overview with the NUNOCS parts highlighted, slides show synthetic training, the per-point canonical prediction with cross-entropy loss, the two test-time by-products and how they enable trajectory transfer.",
+     "devices": [
+      "spotlight_dim",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 20,
+     "role": "method",
+     "headline": "Dynamic coordinate anchoring with an attention heat map, transferred via dense correspondence, adjusts the trajectory to novel instances without annotation.",
+     "summary": "The overview is dimmed to the anchoring module; a three-way comparison (NUNOCS only, kPAM 2.0, ours) shows collisions avoided; then the signed-distance heat map from the demonstration and its transfer to test instances are explained.",
+     "devices": [
+      "spotlight_dim",
+      "side_by_side",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 22,
+     "role": "method",
+     "headline": "A model-free 6-DoF tracker (BundleTrack) parses the demonstration and provides closed-loop visual feedback online.",
+     "summary": "Transition over the dimmed overview, then the tracker's two roles shown as highlighted boxes on the pipeline.",
+     "devices": [
+      "spotlight_dim",
+      "zoom_inset"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "setup",
+     "headline": "Experiments cover two categories, gears and batteries, with retail test objects and three tasks.",
+     "summary": "Photo of the object sets and thumbnails of battery standing, battery assembly and gear insertion tasks.",
+     "devices": []
+    },
+    {
+     "page_start": 24,
+     "page_end": 28,
+     "role": "demo",
+     "headline": "The robot imitates battery assembly from one demonstration and generalizes it zero-shot to unseen batteries.",
+     "summary": "Demonstration and execution videos with tracker and NUNOCS overlays, then a grid of executions on different batteries; a camera-only frame follows a playback glitch.",
+     "devices": [
+      "video_grid",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 31,
+     "role": "demo",
+     "headline": "Gear insertion with 0.1 mm tolerance is transferred to unseen gears from the same canonical trajectory.",
+     "summary": "After the camera frame, gear insertion demo and execution videos, then a grid of executions on various gears.",
+     "devices": [
+      "video_grid"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 33,
+     "role": "setup",
+     "headline": "Baselines kPAM, kPAM 2.0 and others are compared; only ours trains on synthetic data without human annotation.",
+     "summary": "A comparison table of representation, training data, policy and feedback for each method, then thumbnails of training data per method.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 34,
+     "role": "results",
+     "headline": "Over 1,560 trials the method outperforms baselines by a large margin and succeeds at tight tolerances where baselines score zero.",
+     "summary": "Success-rate tables for battery standing, battery assembly and gear insertion with our rows boxed and a green callout on the number of trials.",
+     "devices": [
+      "table_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 35,
+     "role": "signpost",
+     "headline": "Additional study.",
+     "summary": "Section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 36,
+     "page_end": 36,
+     "role": "demo",
+     "headline": "Thanks to closed-loop tracking and imitation, the robot resists disturbances and learns a new anchor-and-pivot insertion strategy from one demonstration.",
+     "summary": "Videos of disturbance recovery and of the anchor-and-pivot strategy generalized across gear instances.",
+     "devices": [
+      "video_grid"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 37,
+     "role": "limitations",
+     "headline": "Failures arise from missing IK solutions and from the battery slipping off under spring force without tactile sensing.",
+     "summary": "Two failure photos with captions and a red line pointing to in-hand manipulation and tactile sensing as future work.",
+     "devices": [
+      "failure_gallery",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 40,
+     "role": "recap",
+     "headline": "One demonstration suffices to generalize across instances, robustly in closed loop, trained solely in simulation, unlocking tasks where baselines get zero.",
+     "summary": "Conclusion bullets built up one by one next to the teaser images.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 41,
+     "page_end": 41,
+     "role": "closing",
+     "headline": "Code for the tracking and grasping modules is released.",
+     "summary": "Q&A slide with two QR codes and links; the speaker thanks the audience.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 42,
+     "page_end": 43,
+     "role": "non_content",
+     "headline": "Camera frames during applause and the start of Q&A.",
+     "summary": "Camera-only frames of the speaker and audience.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2022-oral-s7-02",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Service robots already deliver in some buildings, but robots navigating dense crowds remain rare.",
+   "takeaway": "Distilling privileged pedestrian information into a low-dimensional embedding that a policy is trained on, then regressing that embedding from depth or detections, gives crowd navigation close to the privileged oracle and transfers to a real robot without adaptation.",
+   "topics": [
+    "crowd navigation",
+    "reinforcement learning",
+    "privileged information",
+    "sim-to-real",
+    "social navigation"
+   ],
+   "n_slides": 15,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "non_content",
+     "headline": "The chair introduces the speaker over a camera-only frame.",
+     "summary": "Camera view of the chair and speaker at the podium; the speaker begins the motivation.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "hook",
+     "headline": "Robots have to navigate in dynamic crowds to deliver services to humans.",
+     "summary": "Four photos of service robots operating among people, including in the company headquarters.",
+     "devices": [
+      "assertion_title",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Decoupled prediction-planning causes freezing robots, and learned joint methods assume accurate pedestrian tracking that is hard to obtain on a real robot.",
+     "summary": "Background bullets built up with key phrases in colour; the first point dims as the second, with a trajectory plot, is added.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "insight",
+     "headline": "Instead of tracking pedestrians precisely, learn a low-dimensional embedding of crowd dynamics holding only what the policy needs, in two steps.",
+     "summary": "Key idea bullet, then the two-step approach (project privileged information to an embedding, then reconstruct it from non-privileged images) with earlier text dimmed.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "setup",
+     "headline": "The task is point-goal navigation with a LoCoBot using RGB-D and odometry, trained in an iGibson simulator with randomized pedestrian behaviours.",
+     "summary": "Task and robot platform, then the procedurally generated simulator with motion types, cooperation levels and densities.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 11,
+     "role": "method",
+     "headline": "Step 1 jointly trains a policy and an encoder of privileged pedestrian positions with PPO, so the embedding holds only policy-relevant information.",
+     "summary": "The step title, then the architecture diagram, then the encoder and policy coloured with bullets on PPO and density curriculum.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "method",
+     "headline": "Step 2 freezes the policy and trains an adaptation network to regress the embedding from depth images or people detections.",
+     "summary": "The same diagram with the adaptation network added in green; two variants, DiPCAN-D and DiPCAN-Y, use modalities with a smaller sim-to-real gap.",
+     "devices": [
+      "diagram_morph",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "method",
+     "headline": "At deployment only the policy and adaptation network run on non-privileged images and odometry.",
+     "summary": "The diagram reduced to the deployment path with a real camera image as input.",
+     "devices": [
+      "diagram_morph"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 15,
+     "role": "demo",
+     "headline": "In simulation the robot nudges its way through crowds of 20-30 pedestrians to the goal.",
+     "summary": "A simulated rollout with about 30 pedestrians, then a grid of rollouts with static, random and ORCA crowds.",
+     "devices": [
+      "fullscreen_video",
+      "video_grid"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "demo",
+     "headline": "The same policy transfers to a real robot in a dense crowd with no adaptation.",
+     "summary": "Real-robot video from the robot's viewpoint walking among people towards a goal marker.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "signpost",
+     "headline": "Quantitative results.",
+     "summary": "Section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "setup",
+     "headline": "Baselines are a privileged oracle, DWA, a reconstruct-the-privileged-state variant and an end-to-end PPO model.",
+     "summary": "Four small architecture diagrams of the compared methods.",
+     "devices": [
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 21,
+     "role": "results",
+     "headline": "DiPCAN performs strongly across crowd densities with little degradation from the oracle, while reconstruction and end-to-end baselines are significantly worse.",
+     "summary": "A results table over 10/20/30 pedestrians; successive states dim the other baselines and box the rows under discussion with a coloured verdict line beneath.",
+     "devices": [
+      "spotlight_dim",
+      "table_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 23,
+     "role": "recap",
+     "headline": "A new model bridges crowd trajectory prediction and robot control, with encouraging results in simulation and on a robot; next is integration into a full navigation system.",
+     "summary": "Summary bullets, then perspectives added with a photo of delivery robots at the company headquarters.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "closing",
+     "headline": "Thank you; poster 15, contact and website.",
+     "summary": "Thanks slide with poster number, email and project website.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "non_content",
+     "headline": "Camera view of the hall at the end of the talk.",
+     "summary": "Audience camera frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2022-oral-s7-03",
+   "contribution": "method",
+   "contribution_secondary": "theory",
+   "archetype": "paper_order",
+   "hook": "Urban air mobility vehicles, a projected $28.3B industry, have three flight phases and need an autonomous planner that meets a list of demanding requirements.",
+   "takeaway": "Parameterizing the optimal control problem lets a DDP-style second-order algorithm co-optimize controls and parameters with convergence guarantees, enabling adaptive MPC and switching-time optimization for multimodal vehicles.",
+   "topics": [
+    "trajectory optimization",
+    "differential dynamic programming",
+    "optimal control",
+    "adaptive mpc",
+    "urban air mobility"
+   ],
+   "n_slides": 18,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 3,
+     "role": "non_content",
+     "headline": "The chair introduces the speaker over camera-only frames.",
+     "summary": "Camera views of the speaker at the podium while the chair announces the talk.",
+     "devices": []
+    },
+    {
+     "page_start": 4,
+     "page_end": 6,
+     "role": "title",
+     "headline": "Parameterized Differential Dynamic Programming.",
+     "summary": "Title slide with authors, Georgia Tech and NASA logos; one keyframe is a black transition frame.",
+     "devices": []
+    },
+    {
+     "page_start": 7,
+     "page_end": 9,
+     "role": "question",
+     "headline": "An autonomous UAM planner must give principled guarantees, dynamically accurate trajectories, handle epistemic uncertainty and multiple flight modes, and transfer across vehicles.",
+     "summary": "UAM impact bullets with vehicle images, then a list of planner challenges is added; the speaker frames them as requirements for the planner.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 13,
+     "role": "context",
+     "headline": "DDP iterates backward and forward passes, converging quadratically and producing trajectories that respect the full nonlinear dynamics.",
+     "summary": "A cycle diagram of trajectory, backward pass, optimal controls and forward pass is built up, with red callouts for quadratic convergence and full nonlinear dynamics while other parts dim.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 18,
+     "role": "gap",
+     "headline": "Past DDP extensions are problem-specific, need specific parameters or offline learning, so a general method that co-optimizes controls and parameters is needed.",
+     "summary": "A list of prior DDP extensions gets red arrows to their drawbacks, then a list of what the proposed method does (generalizes, co-optimizes, handles multimodal dynamics) is added.",
+     "devices": [
+      "progressive_build",
+      "problem_solution_pair"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "context",
+     "headline": "Standard DDP solves a finite-horizon optimal control problem over controls subject to dynamics.",
+     "summary": "The DDP problem formulation as a boxed equation.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 24,
+     "role": "method",
+     "headline": "PDDP parameterizes the problem by theta and uses dynamic programming with a second-order approximation to derive backward-pass equations with extra parameter terms.",
+     "summary": "The formulation is redrawn with theta in red feeding optimal controls and parameters; the parameterized value function recursion, then the backward-pass equations with the PDDP-specific terms in red.",
+     "devices": [
+      "diagram_morph",
+      "equation_annotation",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "theory",
+     "headline": "Proposition 1: the optimal parameter update is a Newton step on the initial value function.",
+     "summary": "Control and parameter update equations with a red Proposition 1 callout circling the parameter update.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 28,
+     "role": "theory",
+     "headline": "Theorem 1: iterating the updates converges independently of the initialization of controls or parameters.",
+     "summary": "The update boxes feed an iterate-converge diagram with a red Theorem 1 banner.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 32,
+     "role": "contributions",
+     "headline": "PDDP's general parameterization covers many problem classes; this work focuses on adaptive and time-optimal control of multimodal systems.",
+     "summary": "A bubble map of problem classes around PDDP grows, then everything except multimodal, UAM, adaptive and time-optimal control is dimmed with a 'This work!' label.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim",
+      "field_map"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 34,
+     "role": "method",
+     "headline": "Adaptive MPC with PDDP minimizes a combined moving-horizon-estimation and MPC cost.",
+     "summary": "Two application boxes, then the adaptive MPC branch expanded with its cost function and the three test systems as icons.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 37,
+     "role": "results",
+     "headline": "Adaptive MPC converges to the true cartpole pole mass and quadrotor mass and inertia within a few iterations while solving the task.",
+     "summary": "Animations of the cartpole and quadrotor with parameter-estimate plots, the current system's tab highlighted.",
+     "devices": [
+      "moving_highlight"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 43,
+     "role": "results",
+     "headline": "With wrong leg lengths DDP's plan tips the ant over, while PDDP adaptive MPC recovers the true lengths in two steps and succeeds.",
+     "summary": "Ant animations: DDP plan on the wrong model and its failure on the true model, then PDDP with adaptive control and convergence plots, labelled Failure in red and Success in green.",
+     "devices": [
+      "before_after",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 44,
+     "page_end": 49,
+     "role": "method",
+     "headline": "Switching-time optimization makes each mode's terminal time a parameter theta_i of an augmented, discretized system.",
+     "summary": "The applications slide returns with switching-time optimization now highlighted and its multimodal and switching-time formulations built up, ending with the three test systems.",
+     "devices": [
+      "checklist_callback",
+      "spotlight_dim",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 50,
+     "page_end": 53,
+     "role": "results",
+     "headline": "PDDP finds time-optimal sequential-target trajectories for cartpole and quadrotor, avoiding manual tuning of terminal times.",
+     "summary": "Trajectory animations and state plots for each system, then green circles on the mode switch points with a callout on avoided manual tuning.",
+     "devices": [
+      "moving_highlight",
+      "chart_annotation",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 54,
+     "page_end": 54,
+     "role": "demo",
+     "headline": "On NASA's lift-plus-cruise UAM vehicle PDDP finds the transition point itself, taking off to 200 ft before forward flight.",
+     "summary": "A video keyframe (captured black) while the speaker narrates the vertical takeoff and transition result.",
+     "devices": []
+    },
+    {
+     "page_start": 55,
+     "page_end": 55,
+     "role": "recap",
+     "headline": "PDDP is a second-order algorithm extending classical optimal control with convergence guarantees independent of initialization.",
+     "summary": "Conclusion bullets with a paper link at the bottom.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 56,
+     "page_end": 57,
+     "role": "non_content",
+     "headline": "Camera frames while the speaker finishes and thanks the audience.",
+     "summary": "Camera-only frames of speaker and hall.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2022-oral-s7-04",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "A montage of robots gathering mapping, localization and dynamics information, and of tasks where information gathering is the goal itself.",
+   "takeaway": "Robotic information gathering needs a model whose uncertainty tracks complexity; the attentive kernel's similarity and visibility attention give non-stationary GP uncertainty that steers a boat to sample the interesting areas.",
+   "topics": [
+    "informative path planning",
+    "gaussian processes",
+    "non-stationary kernels",
+    "active sensing",
+    "environmental monitoring"
+   ],
+   "n_slides": 28,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 3,
+     "role": "non_content",
+     "headline": "The chair introduces the speaker over camera-only frames.",
+     "summary": "Hall and podium camera frames during the introduction.",
+     "devices": []
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "title",
+     "headline": "AK: Attentive Kernel for Information Gathering.",
+     "summary": "Title over a photo of the survey boat on a lake, with author photos.",
+     "devices": []
+    },
+    {
+     "page_start": 5,
+     "page_end": 12,
+     "role": "context",
+     "headline": "Information gathering is a necessary auxiliary task in many robot applications and the main goal in active learning and sensing, the focus here.",
+     "summary": "Application images (mapping, localization, dynamics; 3D reconstruction, elevation mapping, environmental monitoring) are added one by one into two boxed groups.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 16,
+     "role": "context",
+     "headline": "In robotic information gathering a probabilistic model's prediction and uncertainty drive the planner's objective, so uncertainty quantification matters.",
+     "summary": "A question title, then a perception-model-objective-planner loop with an elevation map, prediction-uncertainty surface and the planner's path built up with the current block highlighted.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "moving_highlight"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 18,
+     "role": "context",
+     "headline": "Gaussian process regression predicts with uncertainty from correlations among data points.",
+     "summary": "A title card over lake video, then an animated 1D GP with a 'Correlation' annotation.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 21,
+     "role": "context",
+     "headline": "The kernel's lengthscale sets smoothness: small gives a wiggly function, large a smooth one.",
+     "summary": "RBF kernel formula with animated GP samples and kernel matrix for small and large lengthscales, labelled with arrows.",
+     "devices": [
+      "progressive_build",
+      "chart_annotation",
+      "before_after"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 28,
+     "role": "gap",
+     "headline": "Stationary kernels assume the same variability everywhere and put high uncertainty on unexplored rather than high-error areas, unlike a non-stationary kernel.",
+     "summary": "After a 'kernels are stationary!' card, the two problems are built up on a volcano example with prediction, error and uncertainty maps circled, then the same row for a non-stationary kernel is added below.",
+     "devices": [
+      "progressive_build",
+      "side_by_side",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 31,
+     "role": "gap",
+     "headline": "In information gathering a stationary kernel explores uniformly while a non-stationary kernel concentrates samples where error is high.",
+     "summary": "Two mirrored panels of ground truth, prediction, uncertainty and error animate during sampling for stationary versus non-stationary kernels.",
+     "devices": [
+      "side_by_side",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 34,
+     "role": "example",
+     "headline": "A 1D toy function shows two non-stationarities, variable lengthscale and sharp changes, that any single lengthscale fails on.",
+     "summary": "A 'let's design a nonstationary kernel' card, then the toy function with labelled regions, then wiggly and oversmoothed GP fits with numbered failure points.",
+     "devices": [
+      "toy_example",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 37,
+     "role": "method",
+     "headline": "Similarity attention learns input-dependent weights over base kernels with fixed primitive lengthscales, handling variable lengthscale.",
+     "summary": "A question card, then the similarity attention formula and network diagram, then the learned weight vector over the toy function showing small lengthscale selected in the wiggly part.",
+     "devices": [
+      "running_example",
+      "question_slide",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 39,
+     "role": "method",
+     "headline": "Visibility attention learns membership vectors whose inner product masks correlation across sharp transitions.",
+     "summary": "The formula gains the visibility term, then the learned memberships on the toy function separate the two sides of the transition.",
+     "devices": [
+      "running_example",
+      "diagram_morph"
+     ]
+    },
+    {
+     "page_start": 40,
+     "page_end": 42,
+     "role": "method",
+     "headline": "The kernel comes from the AKGPR generative model, which assigns high uncertainty to complex areas and plugs into the information-gathering loop.",
+     "summary": "The AKGPR graphical model, its uncertainty versus a stationary GP on the toy function, then the system loop returns with the probabilistic model ticked.",
+     "devices": [
+      "running_example",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 43,
+     "page_end": 43,
+     "role": "setup",
+     "headline": "Benchmarks use four elevation environments with different characteristics.",
+     "summary": "Four 3D terrain renderings.",
+     "devices": []
+    },
+    {
+     "page_start": 44,
+     "page_end": 47,
+     "role": "results",
+     "headline": "The attentive kernel consistently outperforms leading non-stationary kernels and a stationary baseline, is robust to its hyperparameters, and similarity attention contributes most.",
+     "summary": "Stacked result tables with a coloured verdict, then layered panels of sensitivity, ablation and overfitting curves, each with a short take-away.",
+     "devices": [
+      "takeaway_line",
+      "keyword_color",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 48,
+     "page_end": 50,
+     "role": "setup",
+     "headline": "The field test on a quarry lake should sample more in interesting rocky and platform areas, using a sonar boat with GPS and IMU.",
+     "summary": "A title card over video, an aerial map with the workspace boxed, then the annotated boat platform.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 51,
+     "page_end": 55,
+     "role": "demo",
+     "headline": "The boat first circles, then concentrates on the complex lower-left area and later finds a second feature, capturing both autonomously.",
+     "summary": "Sped-up videos of the sampling path, onboard views, and the evolving prediction and uncertainty maps, ending with circles linking map features to the aerial photo.",
+     "devices": [
+      "video_grid",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 56,
+     "page_end": 56,
+     "role": "recap",
+     "headline": "Uncertainty quantification matters for information gathering; the attentive kernel delivers it and the field test confirms it, with code and the PyPolo library released.",
+     "summary": "Conclusion bullets for emphasis, algorithm, field experiment, reproducibility, videos and software with a link and logo.",
+     "devices": [
+      "text_slide",
+      "qr_link",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 57,
+     "page_end": 57,
+     "role": "closing",
+     "headline": "Thank you; questions.",
+     "summary": "The title slide is shown again while the speaker invites questions.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

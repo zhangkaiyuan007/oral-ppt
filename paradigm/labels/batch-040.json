@@ -1,0 +1,1025 @@
+{
+ "decks": [
+  {
+   "talk_id": "neurips2023-oral-73830",
+   "contribution": "method",
+   "contribution_secondary": "empirical_study",
+   "archetype": "contribution_walkthrough",
+   "hook": "A dark divider slide asks whether diffusion models are a generic alternative to specialized computer vision models.",
+   "takeaway": "A generic image-to-image diffusion model, with fixes for noisy labels and limited real data, beats task-specific architectures on optical flow and monocular depth.",
+   "topics": [
+    "diffusion models",
+    "optical flow",
+    "monocular depth estimation",
+    "dense prediction",
+    "synthetic data"
+   ],
+   "n_slides": 24,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents findings on how effective diffusion models are for optical flow and depth.",
+     "summary": "Title slide with authors and Google DeepMind / Google Research logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "question",
+     "headline": "The talk asks whether diffusion models can be a generic alternative to specialized vision models.",
+     "summary": "A dark slide carrying only the research question.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Monocular depth predicts per-pixel distance from one image while optical flow finds dense correspondences between two frames.",
+     "summary": "Task definitions illustrated with input images, a network icon and output maps.",
+     "devices": []
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "State-of-the-art flow and depth models rely on task-specific designs such as cost volumes and depth binning.",
+     "summary": "RAFT and LocalBins architecture figures pasted side by side; the speaker stresses they are task specific.",
+     "devices": [
+      "paper_figure_paste",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 8,
+     "role": "contributions",
+     "headline": "The paper formulates both tasks as image-to-image diffusion, adds self-supervised pre-training and fixes for dense data, and reaches SOTA without task-specific design.",
+     "summary": "An 'Our Approach' bullet list revealed one item per click with the rest greyed and key words coloured.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "signpost",
+     "headline": "Challenge 1 is noisy and incomplete training data.",
+     "summary": "Dark section divider naming the first challenge.",
+     "devices": []
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "context",
+     "headline": "A diffusion model iteratively denoises at inference and trains each step independently by noising the ground truth.",
+     "summary": "Diagrams of inference by iterative denoising and of the decoupled training step.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 14,
+     "role": "gap",
+     "headline": "Noising sparse ground truth creates a train/inference distribution mismatch, and interpolation-based infilling only partly fixes it.",
+     "summary": "The same training diagram is redrawn with a sparse LiDAR-style flow map, a 'distribution mismatch' label, and then an interpolation branch.",
+     "devices": [
+      "diagram_morph",
+      "assertion_title",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "method",
+     "headline": "Infilling followed by one step of noising and denoising (step unrolling) yields a usable source for the noisy latent.",
+     "summary": "Final version of the training diagram with an extra add-noise-and-denoise branch and the modified formula.",
+     "devices": [
+      "diagram_morph"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "signpost",
+     "headline": "Challenge 2 is limited real dense vision data.",
+     "summary": "Dark section divider naming the second challenge.",
+     "devices": []
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "method",
+     "headline": "The model is trained on large-scale synthetic datasets.",
+     "summary": "A video clip of the synthetic datasets used for training.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 19,
+     "role": "ablation",
+     "headline": "Adding larger and more diverse synthetic data improves zero-shot flow error by about 37% over AutoFlow alone.",
+     "summary": "A table of dataset mixtures with the improvement highlighted, then a row of flow outputs as more datasets are added.",
+     "devices": [
+      "assertion_title",
+      "small_multiples",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "signpost",
+     "headline": "Challenge 3 is handling high resolution images.",
+     "summary": "Dark section divider naming the third challenge.",
+     "devices": []
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "method",
+     "headline": "Coarse-to-fine inference refines overlapping crops from a down-sampled estimate without extra training.",
+     "summary": "Input, coarse and refined flow images with arrows on recovered details plus a two-step text description.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "results",
+     "headline": "On KITTI optical flow the model cuts Fl-all error by up to 25% over the previous state of the art.",
+     "summary": "A small Fl-all table beside qualitative flow from RAFT and the model with arrows on details.",
+     "devices": [
+      "annotated_image",
+      "qualitative_grid"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "results",
+     "headline": "The model sets a new state of the art on NYUv2 depth, with better coarse and fine detail than DPT.",
+     "summary": "Image / ground truth / DPT / ours grid with arrows and a one-line verdict.",
+     "devices": [
+      "qualitative_grid",
+      "annotated_image",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "analysis",
+     "headline": "Multiple diffusion samples capture ambiguity in flow such as shadows, glass and fog.",
+     "summary": "Rows of input, variance heat map and multimodal flow samples for three ambiguous cases.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 26,
+     "role": "extension",
+     "headline": "Zero-shot depth completion lets the model build consistent 3D scenes from text prompts.",
+     "summary": "A pipeline figure for iterative text-to-3D generation followed by a video fly-through of generated scenes.",
+     "devices": [
+      "assertion_title",
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 30,
+     "role": "recap",
+     "headline": "Generic diffusion models set new SOTA on flow and depth, helped by fixes for noisy data, synthetic data and useful zero-shot properties.",
+     "summary": "A summary list revealed one bullet per click with the others greyed.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 32,
+     "role": "non_content",
+     "headline": "Q&A follows the talk.",
+     "summary": "A video placeholder covering thanks and Q&A, then the NeurIPS bumper.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2023-oral-73833",
+   "contribution": "method",
+   "archetype": "question_driven",
+   "hook": "A video introduces the brain as a remarkable organ, why brain decoding matters, and the fMRI-to-video reconstruction task.",
+   "takeaway": "Sliding-window fMRI encoding, multi-stage representation learning and an inflated stable diffusion model reconstruct semantically accurate videos from brain activity.",
+   "topics": [
+    "brain decoding",
+    "fmri",
+    "video generation",
+    "diffusion",
+    "contrastive learning"
+   ],
+   "n_slides": 21,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Cinematic Mindscapes reconstructs high-quality video from brain activity.",
+     "summary": "Title slide with author photos, poster time and a QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Brain decoding reconstructs what people see from brain recordings, here videos from non-invasive fMRI.",
+     "summary": "A video clip during which the speaker motivates brain decoding and defines the fMRI-to-video task.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Prior brain decoding work covers images, audio and text, but video reconstruction remains low in fidelity and semantic accuracy.",
+     "summary": "A timeline of brain decoding work with example outputs and earlier fMRI-video attempts.",
+     "devices": [
+      "field_map",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "contributions",
+     "headline": "Four research gaps (dynamic fMRI, representations, video generation, interpretation) are each matched to a strategy.",
+     "summary": "A list of four questions, then each gains a red arrow naming the corresponding solution.",
+     "devices": [
+      "progressive_build",
+      "problem_solution_pair"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Hemodynamic delay makes fMRI frames lag the video frames they encode.",
+     "summary": "A video clip while the speaker explains the alignment challenge.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "method",
+     "headline": "A sliding window of fMRI frames per video frame captures enough information despite hemodynamic lag.",
+     "summary": "Naive one-to-one alignment with its mismatch, then the sliding-window solution on the same timeline diagram.",
+     "devices": [
+      "progressive_build",
+      "problem_solution_pair",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "Masked autoencoding pre-trains the fMRI encoder on large-scale data to learn coarse-grained features.",
+     "summary": "Bullets with brain renderings and masked/reconstructed fMRI signals.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "method",
+     "headline": "Temporal attention and CLIP-style contrastive alignment give fine-grained fMRI features.",
+     "summary": "The fMRI encoder diagram with the current part highlighted and the rest dimmed, across two clicks.",
+     "devices": [
+      "spotlight_dim",
+      "question_slide",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "method",
+     "headline": "An inflated stable diffusion model with spatio-temporal attention is tuned on target videos.",
+     "summary": "Bullets beside the video-generation architecture.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 14,
+     "role": "method",
+     "headline": "The fMRI encoder and stable diffusion are co-tuned on fMRI-video pairs via cross-attention.",
+     "summary": "The full pipeline diagram with the encoder and diffusion halves highlighted in turn.",
+     "devices": [
+      "spotlight_dim",
+      "recurring_motif",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "method",
+     "headline": "Adversarial guidance with the average fMRI as negative condition strengthens conditioning at inference.",
+     "summary": "Bullets, the guidance formula and the dimmed pipeline diagram.",
+     "devices": [
+      "spotlight_dim",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "qualitative",
+     "headline": "Generated videos match the semantics of the ground-truth clips.",
+     "summary": "A video clip of ground-truth vs generated videos, after a brief note on the dataset.",
+     "devices": [
+      "fullscreen_video",
+      "video_grid"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "qualitative",
+     "headline": "Compared with three baselines, the method's reconstructions are more semantically meaningful and of higher quality.",
+     "summary": "Rows of GT, ours and three baseline frame sequences.",
+     "devices": [
+      "qualitative_grid"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 19,
+     "role": "results",
+     "headline": "The method reaches about 85% semantic accuracy and higher SSIM, and ablations show each component contributes.",
+     "summary": "A bar chart against baselines, then an ablation table with coloured cells added beside bullets.",
+     "devices": [
+      "progressive_build",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "limitations",
+     "headline": "Underrepresented categories and frame down-sampling cause failure cases.",
+     "summary": "A video clip of failure cases.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 23,
+     "role": "analysis",
+     "headline": "Encoder attention maps show visual-cortex dominance, a shift from structural to abstract features with depth, and growing higher-order network attention over training.",
+     "summary": "Cortical flat maps and bar charts revealed panel by panel with the rest dimmed.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "limitations",
+     "headline": "The method lacks pixel-level accuracy and does not yet transfer to portable BCI devices or across subjects.",
+     "summary": "A short bullet list of limitations and future work.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "recap",
+     "headline": "The work advances fMRI-based video reconstruction toward future multimodal and portable brain decoding.",
+     "summary": "A video clip during which the speaker summarises and looks ahead.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 27,
+     "role": "closing",
+     "headline": "The authors thank collaborators and invite visitors to the poster.",
+     "summary": "Acknowledgements with lab photo, then a thank-you slide with QR codes and author photos.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 32,
+     "role": "non_content",
+     "headline": "Q&A follows the talk.",
+     "summary": "NeurIPS bumpers and video placeholders covering Q&A.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2023-oral-73846",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "A brief recap of Gaussian process regression, built up equation by equation.",
+   "takeaway": "Solving the pathwise-conditioning linear system with stochastic gradient descent gives scalable, ill-conditioning-robust GP posterior samples.",
+   "topics": [
+    "gaussian processes",
+    "stochastic gradient descent",
+    "bayesian inference",
+    "bayesian optimization"
+   ],
+   "n_slides": 12,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents sampling from GP posteriors with stochastic gradient descent.",
+     "summary": "Title slide with author photos and institution logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 8,
+     "role": "gap",
+     "headline": "Exact GP posteriors cost cubic time and cannot be sampled efficiently at arbitrary test locations.",
+     "summary": "GP regression is set up line by line; the matrix inverses are then boxed and the two costs added as the last lines.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 19,
+     "role": "method",
+     "headline": "Pathwise conditioning reduces posterior sampling to one linear solve for alpha*, which the authors compute with SGD instead of conjugate gradients.",
+     "summary": "The pathwise conditioning formula with terms boxed in turn, then lines added step by step, ending with 'conjugate gradients' struck out and replaced by 'stochastic gradient descent'.",
+     "devices": [
+      "progressive_build",
+      "moving_highlight",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 24,
+     "role": "method",
+     "headline": "Minibatch and random-feature estimates make each SGD step on the alpha* objective cost roughly linear in data size.",
+     "summary": "The quadratic objective with each term colour-coded and annotated with its unbiased estimator and cost.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 27,
+     "role": "results",
+     "headline": "SGD beats conjugate gradients on large datasets and degrades gracefully when stopped early.",
+     "summary": "Optimization traces on four datasets, with the small and then the large datasets highlighted in turn.",
+     "devices": [
+      "spotlight_dim",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "results",
+     "headline": "With artificially low noise, CG diverges while SGD behaves almost identically.",
+     "summary": "Optimization traces with optimal vs low noise for SGD and CG.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 32,
+     "role": "analysis",
+     "headline": "SGD converges fast along large-eigenvalue directions on the data and slowly on the boundaries, where it differs from the exact GP.",
+     "summary": "A 1D toy example with SGD posterior, Wasserstein distance, eigenvalue spectrum and basis functions revealed panel by panel.",
+     "devices": [
+      "toy_example",
+      "spotlight_dim",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 36,
+     "role": "results",
+     "headline": "SGD does well on both clumped and spread-out data, while CG and variational inference each fail in one regime.",
+     "summary": "A grid of SGD / CG / VI posteriors on two toy settings, with each row highlighted in turn.",
+     "devices": [
+      "toy_example",
+      "spotlight_dim",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 39,
+     "role": "results",
+     "headline": "In large-scale parallel Thompson sampling, SGD beats random search, CG and SVGP, by a wide margin at small compute.",
+     "summary": "Max-value curves for small and large compute budgets, each highlighted in turn.",
+     "devices": [
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 40,
+     "page_end": 40,
+     "role": "recap",
+     "headline": "Posterior samples come from pathwise conditioning with alpha* found by SGD using stochastic gradient estimates.",
+     "summary": "A title-plus-equations summary slide, skipped quickly by the speaker.",
+     "devices": [
+      "equation_annotation",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 41,
+     "page_end": 41,
+     "role": "closing",
+     "headline": "More results are available at the poster.",
+     "summary": "An image of the poster.",
+     "devices": []
+    },
+    {
+     "page_start": 42,
+     "page_end": 42,
+     "role": "non_content",
+     "headline": "Q&A follows the talk.",
+     "summary": "NeurIPS bumper during Q&A.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2023-oral-73871",
+   "contribution": "empirical_study",
+   "contribution_secondary": "method",
+   "archetype": "empirical_study",
+   "hook": "CLIP dominates large-scale vision pre-training, so is contrastive training the end game?",
+   "takeaway": "Under matched compute, data and capacity, image captioning pre-training yields vision encoders competitive with CLIP and better on vision-language and fine-grained tasks.",
+   "topics": [
+    "vision-language pretraining",
+    "image captioning",
+    "contrastive learning",
+    "representation learning",
+    "scaling"
+   ],
+   "n_slides": 12,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Image captioners are scalable vision learners too.",
+     "summary": "Title slide with authors and Google DeepMind logo.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "CLIP is the dominant vision pre-training recipe because image-text data is scalable, fine-grained and diverse.",
+     "summary": "Bullets and a CLIP diagram, then a thought bubble from a mascot asking whether visual pre-training is done.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 7,
+     "role": "contributions",
+     "headline": "In a fair comparison matched on data, compute and capacity, captioning pre-training gives competitive vision encoders.",
+     "summary": "CLIP's figure dismissing captioning, then bullets on the fair comparison and a matching table, ending with a 'Finding 1' callout.",
+     "devices": [
+      "progressive_build",
+      "paper_figure_paste",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 10,
+     "role": "method",
+     "headline": "CapPa replaces the decoder input with mask tokens for a fraction of examples, removing autoregressive bias toward early tokens.",
+     "summary": "Diagrams of CLIP, Cap and CapPa, then the CapPa bullets and an intuition line.",
+     "devices": [
+      "progressive_build",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "results",
+     "headline": "In 10-shot linear probing, CapPa beats Cap and matches or beats CLIP*.",
+     "summary": "A probing table, then boxed CapPa/CLIP* rows and a verdict bullet.",
+     "devices": [
+      "progressive_build",
+      "table_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 14,
+     "role": "results",
+     "headline": "With LiT text-encoder tuning, CapPa reaches zero-shot performance competitive with CLIP*.",
+     "summary": "The LiT table added beside the probing table, then highlighted rows.",
+     "devices": [
+      "progressive_build",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 17,
+     "role": "results",
+     "headline": "With a multi-task decoder, CapPa beats CLIP* on captioning and VQA, notably OCR-VQA.",
+     "summary": "A multi-task decoder table with captioning and VQA cells boxed, plus bullets.",
+     "devices": [
+      "progressive_build",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 19,
+     "role": "results",
+     "headline": "CapPa scales at least as well as CLIP* with encoder size and examples seen, more steeply on vision-language tasks.",
+     "summary": "Scaling plots vs encoder FLOPs, then vs examples seen, with a one-line verdict.",
+     "devices": [
+      "progressive_build",
+      "small_multiples",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 25,
+     "role": "results",
+     "headline": "Scoring with the captioner decoder beats contrastive models by a wide margin on word-order and attribute benchmarks.",
+     "summary": "A question, the bag-of-words explanation, ARO and SugarCrepe tables, and a 'Finding 2' callout, with rows boxed in turn.",
+     "devices": [
+      "question_slide",
+      "progressive_build",
+      "table_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 27,
+     "role": "qualitative",
+     "headline": "CapPa scores the correct caption higher than a word-swapped negative, while CLIP gives both similar scores.",
+     "summary": "Two image examples with positive and swapped negative captions and the scores of each model.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "recap",
+     "headline": "Image captioners are scalable vision learners too; code and paper are online.",
+     "summary": "A summary line with poster number, link, QR code and a thank-you bubble.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "non_content",
+     "headline": "Q&A follows the talk.",
+     "summary": "NeurIPS bumper during Q&A.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2023-oral-73872",
+   "contribution": "method",
+   "contribution_secondary": "empirical_study",
+   "archetype": "problem_gap_fix",
+   "hook": "The talk opens on the human visual cortex and its hierarchy of feature selectivity.",
+   "takeaway": "Guiding a pretrained diffusion model with a brain encoder synthesizes natural images that reveal and sharpen the semantic selectivity of higher visual cortex regions.",
+   "topics": [
+    "computational neuroscience",
+    "visual cortex",
+    "diffusion models",
+    "fmri",
+    "image synthesis"
+   ],
+   "n_slides": 33,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "BrainDiVE uses large generative models for cortical discovery.",
+     "summary": "Title slide with author photos, website and institution logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "context",
+     "headline": "The visual cortex encodes a hierarchy from textures in early areas to semantic categories in higher areas.",
+     "summary": "An image grid and brain sketch with region bullets added click by click.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Functional localizers depend on experimenter-chosen, non-naturalistic stimuli.",
+     "summary": "The localizer recipe as a numbered list with a 'Problem' line, then example grey-scale face and house stimuli.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 9,
+     "role": "context",
+     "headline": "Unlike decoding, the MEI task generates novel images predicted to activate a chosen brain region.",
+     "summary": "The question title, then decoding and MEI described and diagrammed side by side.",
+     "devices": [
+      "question_slide",
+      "progressive_build",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 15,
+     "role": "gap",
+     "headline": "Earlier MEI methods based on gradients or GANs produce unnatural images or stay limited to ImageNet classes.",
+     "summary": "A sequence of prior-work slides with pasted figures and outputs, labelled 'Not quite natural output' and 'Still not naturalistic!', plus a short video.",
+     "devices": [
+      "paper_figure_paste",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 17,
+     "role": "context",
+     "headline": "Latent diffusion trained on two billion images can generate complex compositional images, unlike class-limited BigGAN.",
+     "summary": "Bullets contrasting BigGAN and latent diffusion, then the LDM figure and sample images.",
+     "devices": [
+      "progressive_build",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 21,
+     "role": "overview",
+     "headline": "BrainDiVE needs only a frozen diffusion model and an image-to-brain encoder whose gradients guide generation.",
+     "summary": "Bullets naming the two components appear click by click, then the pipeline diagram.",
+     "devices": [
+      "progressive_build",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "qualitative",
+     "headline": "BrainDiVE generates diverse, realistic images for five semantic categories.",
+     "summary": "A teaser grid of generated images per region above the pipeline diagram.",
+     "devices": [
+      "qualitative_grid"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 24,
+     "role": "setup",
+     "headline": "BrainDiVE is validated in three ways, with CLIP classification and human studies.",
+     "summary": "A numbered list of three experiments, then the first highlighted.",
+     "devices": [
+      "checklist_callback",
+      "spotlight_dim",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 27,
+     "role": "qualitative",
+     "headline": "Generated images for place, word, face, body and food voxels are diverse, realistic and semantically coherent.",
+     "summary": "Top natural images per region, then BrainDiVE images added below, then the food region.",
+     "devices": [
+      "qualitative_grid",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 30,
+     "role": "results",
+     "headline": "CLIP five-way classification shows the generated images have very high semantic specificity across subjects.",
+     "summary": "A quantitative table with conclusion bullets added click by click.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 31,
+     "role": "signpost",
+     "headline": "The second experiment targets two face-selective regions.",
+     "summary": "The three-experiment list returns with the second highlighted.",
+     "devices": [
+      "checklist_callback",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 32,
+     "role": "context",
+     "headline": "FFA is believed to code whole faces and OFA face parts, based on hand-built stimuli.",
+     "summary": "Bullets with a pasted figure of face and scrambled-face responses.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 34,
+     "role": "qualitative",
+     "headline": "For subject 2, FFA images are photographic faces while OFA images are abstract face parts.",
+     "summary": "NSD top images for FFA and OFA, then BrainDiVE rows added.",
+     "devices": [
+      "qualitative_grid",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 36,
+     "role": "qualitative",
+     "headline": "For subject 5 the OFA images become animal-like or toy-like faces.",
+     "summary": "The same layout for another subject.",
+     "devices": [
+      "qualitative_grid",
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 38,
+     "role": "results",
+     "headline": "A human study shows BrainDiVE distills the FFA/OFA part-whole difference more clearly than natural images.",
+     "summary": "A human-study table, then conclusion bullets.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 39,
+     "role": "signpost",
+     "headline": "The third experiment examines selectivity within a single ROI.",
+     "summary": "The three-experiment list with the third highlighted.",
+     "devices": [
+      "checklist_callback",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 40,
+     "page_end": 41,
+     "role": "setup",
+     "headline": "Encoder weights are clustered within OPA and the food region, and BrainDiVE targets each cluster.",
+     "summary": "Bullets then cortical maps of the clusters per subject.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 42,
+     "page_end": 43,
+     "role": "qualitative",
+     "headline": "BrainDiVE makes OPA cluster 1 all indoor and cluster 2 all outdoor.",
+     "summary": "NSD images per cluster, then BrainDiVE images added beside them.",
+     "devices": [
+      "side_by_side",
+      "progressive_build",
+      "qualitative_grid"
+     ]
+    },
+    {
+     "page_start": 44,
+     "page_end": 45,
+     "role": "qualitative",
+     "headline": "BrainDiVE sharpens the colorful vs non-colorful split between two food clusters.",
+     "summary": "The same layout for the food clusters.",
+     "devices": [
+      "side_by_side",
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 46,
+     "page_end": 46,
+     "role": "results",
+     "headline": "Human studies confirm BrainDiVE highlights semantic differences within a single ROI.",
+     "summary": "Two human-study tables with one-line captions.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 47,
+     "page_end": 47,
+     "role": "analysis",
+     "headline": "During the diffusion steps, the brain gradient adds region-specific features such as angular structures for places and face outlines for faces.",
+     "summary": "A video of the denoising trajectory and gradient magnitudes for several regions.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 48,
+     "page_end": 48,
+     "role": "recap",
+     "headline": "BrainDiVE needs only a brain encoder, uses diffusion priors, and was validated at three levels of the cortex.",
+     "summary": "Conclusion bullets.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 49,
+     "page_end": 49,
+     "role": "closing",
+     "headline": "The authors invite questions at the poster and point to the project site.",
+     "summary": "Thank-you slide with a QR code, poster time and contact info.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 50,
+     "page_end": 52,
+     "role": "non_content",
+     "headline": "Q&A follows the talk.",
+     "summary": "NeurIPS bumpers and a video placeholder during Q&A.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

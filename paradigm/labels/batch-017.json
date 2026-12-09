@@ -1,0 +1,1204 @@
+{
+ "decks": [
+  {
+   "talk_id": "iclr2025-oral-31768",
+   "contribution": "system",
+   "contribution_secondary": "method",
+   "archetype": "paper_order",
+   "archetype_secondary": "problem_gap_fix",
+   "hook": "Opens on a 4K reconstruction video of a large construction site trained with 40M Gaussians across 16 GPUs.",
+   "takeaway": "Grendel shards Gaussians and pixels across GPUs so 3DGS can scale to large, high-resolution scenes with more Gaussians, faster training and stable quality.",
+   "topics": [
+    "3d gaussian splatting",
+    "distributed training",
+    "3d reconstruction",
+    "systems for ml"
+   ],
+   "n_slides": 20,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Grendel scales up 3D Gaussian Splatting training.",
+     "summary": "Title slide with authors and affiliations; speaker introduces the work and the student leads.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "hook",
+     "headline": "Grendel reconstructs a large 4K construction site with 40M Gaussians on 16 GPUs using a standard 3DGS algorithm.",
+     "summary": "The system name next to a large aerial reconstruction, then a fly-through video; the speaker stresses that nothing algorithmic is fancy, only scale.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "3DGS needs city-scale, 4K reconstruction, but existing training runs on a single GPU and runs out of memory and compute.",
+     "summary": "Goal bullets (large scale, high resolution) are followed by the status quo: no multi-GPU support, insufficient memory and compute.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "context",
+     "headline": "A 3DGS scene is millions of Gaussians with 59 parameters each, optimized by SGD like a network.",
+     "summary": "Primer on 3D Gaussian Splatting with a train scene, a zoom crop of Gaussians and the per-Gaussian parameter list.",
+     "devices": [
+      "zoom_inset"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "motivating_evidence",
+     "headline": "90% of Gaussians cover under 2% of the image width, so each pixel depends on a small subset of Gaussians, which suits distributed training.",
+     "summary": "A cumulative curve of Gaussian footprint radius is shown, then a callout states the locality finding and calls it a perfect setup for distribution.",
+     "devices": [
+      "chart_then_claim",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 14,
+     "role": "insight",
+     "headline": "Projection is per-Gaussian and rasterization is per-pixel, so both stages can be parallelized independently.",
+     "summary": "The rendering pipeline is built up step by step (Gaussians, camera projection, pixel rasterization), then braces mark per-Gaussian and per-pixel computation.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 25,
+     "role": "method",
+     "headline": "Grendel shards Gaussians and image regions across GPUs and exchanges the needed Gaussians with sparse all-to-all communication.",
+     "summary": "The pipeline diagram is split into GPU 0 and GPU 1 lanes; each GPU projects its local Gaussians, renders half the image, discovers missing Gaussians (crosses) and fetches them via communication.",
+     "devices": [
+      "progressive_build",
+      "annotated_image",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 27,
+     "role": "gap",
+     "headline": "Pixel rendering cost varies with the number of intersecting Gaussians, so a uniform image split leaves GPUs 30%/70% imbalanced.",
+     "summary": "A heat map of Gaussians per pixel on the train scene shows fast sky and slow foreground, then the two-GPU diagram is annotated with 30% vs 70% rendering load.",
+     "devices": [
+      "section_tag",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 29,
+     "role": "method",
+     "headline": "An iterative rebalancing algorithm moves pixel rasterization from the overloaded GPU to the underused one until load is 50/50.",
+     "summary": "The same two-GPU diagram gains an arrow moving a pixel block between GPUs and the percentages change to 50%/50%.",
+     "devices": [
+      "diagram_morph",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 31,
+     "role": "gap",
+     "headline": "Splitting one image across many GPUs drops GPU utilization (MFU).",
+     "summary": "Burning GPU icon for single-GPU high MFU next to frozen blue GPUs for multi-GPU low MFU.",
+     "devices": [
+      "metaphor_figure",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 34,
+     "role": "method",
+     "headline": "Rendering a batch of images per step restores high MFU, but raises the question of how to adjust learning rate and momentum.",
+     "summary": "The frozen GPUs turn into burning GPUs fed by a batch of images; a red question asks how to set lr and Adam momentum.",
+     "devices": [
+      "metaphor_figure",
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 36,
+     "role": "method",
+     "headline": "Under the independent-gradients hypothesis, square-root learning-rate scaling and exponential momentum scaling keep PSNR stable up to batch size 32.",
+     "summary": "Text states the hypothesis and the two scaling rules as formulas, then a PSNR-vs-batch chart shows flat quality.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 37,
+     "role": "question",
+     "headline": "Evaluation asks whether more Gaussians help, how much speedup parallelism gives, and whether scaling hurts quality.",
+     "summary": "Bullet slide listing the three evaluation questions.",
+     "devices": [
+      "question_slide",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 40,
+     "role": "results",
+     "headline": "Beyond the single-GPU memory limit of about 12M Gaussians, Grendel trains up to 40M Gaussians and PSNR keeps rising.",
+     "summary": "A PSNR vs number-of-Gaussians plot is built up: OOM marker at the one-GPU limit, then the curve extended by multi-GPU training, beside crops of the Rubble scene.",
+     "devices": [
+      "progressive_build",
+      "chart_annotation",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 41,
+     "page_end": 41,
+     "role": "results",
+     "headline": "Grendel with 4 GPUs and batch size 4 trains 3.4-3.7x faster than one GPU on Mip-NeRF 360 scenes.",
+     "summary": "Bar chart of training throughput per scene with speedup labels and a bracket reading 'Grendel trains faster'.",
+     "devices": [
+      "chart_annotation",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 42,
+     "page_end": 42,
+     "role": "results",
+     "headline": "PSNR stays stable with more GPUs and larger batch sizes.",
+     "summary": "Two bar charts of PSNR vs GPU count and vs batch size, each with a coloured one-line verdict.",
+     "devices": [
+      "assertion_title",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 43,
+     "page_end": 43,
+     "role": "recap",
+     "headline": "Large high-resolution 3DGS needs more memory and compute, Grendel provides it via multi-GPU training, and system-level scaling complements algorithmic work.",
+     "summary": "Takeaway bullets with QR codes for blog and code and a note that it is merged into gsplat.",
+     "devices": [
+      "qr_link",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 44,
+     "page_end": 45,
+     "role": "closing",
+     "headline": "Thank you and enjoy burning your GPUs.",
+     "summary": "Thank-you slide over the reconstruction with QR codes; the following speech is Q&A.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 46,
+     "page_end": 46,
+     "role": "non_content",
+     "headline": "ICLR bumper frame.",
+     "summary": "Venue logo frame; Q&A speech attached.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31769",
+   "contribution": "empirical_study",
+   "archetype": "question_driven",
+   "archetype_secondary": "empirical_study",
+   "hook": "Opens with a vision question (can data scaling give policies that work on any object in any environment?) and a video of a robot serving drinks in an unseen restaurant.",
+   "takeaway": "Policy generalization follows a power law in the number of environments and objects, not demonstrations, so collect diverse environment-object pairs with about 50 demos each.",
+   "topics": [
+    "robot manipulation",
+    "imitation learning",
+    "scaling laws",
+    "data collection",
+    "generalization"
+   ],
+   "n_slides": 22,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Data scaling laws in imitation learning for robotic manipulation.",
+     "summary": "Title slide; speaker introduces himself and the work.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "hook",
+     "headline": "The goal is a robot policy that works zero-shot on nearly any object in any environment.",
+     "summary": "A one-line vision question, then a video of a robot pouring drinks in a hotpot restaurant and other unseen places.",
+     "devices": [
+      "question_slide",
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 7,
+     "role": "context",
+     "headline": "Generalization is split into environment generalization and object generalization.",
+     "summary": "Two-column slide built up with photos of varied environments and a grid of bottle and cup objects.",
+     "devices": [
+      "progressive_build",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 10,
+     "role": "question",
+     "headline": "The study asks how generalization depends on the number of environments, objects and demos, and what data collection strategy reaches a target level.",
+     "summary": "A 'Two Goals' slide reveals the two goals one per click.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "contributions",
+     "headline": "The study collects over 40,000 UMI demonstrations and runs over 15,000 real-world evaluation rollouts.",
+     "summary": "A video and a mosaic of fisheye frames overlaid with the data and evaluation scale.",
+     "devices": [
+      "big_number"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 14,
+     "role": "setup",
+     "headline": "Policies are diffusion policies with a DINOv2 encoder on fisheye images.",
+     "summary": "Image inputs feed a diagram of DINOv2 encoder and action diffusion model, built in two clicks.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 17,
+     "role": "setup",
+     "headline": "Two case-study tasks build the laws and two new tasks validate the strategy, scored by normalized tester-assigned scores.",
+     "summary": "Four task photos with the main metric line; a video of the tasks plays in between.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "signpost",
+     "headline": "Back to goal 1: how generalization depends on environments, objects and demos.",
+     "summary": "The two-goals slide returns as a section divider.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 20,
+     "role": "results",
+     "headline": "Performance on unseen objects rises with more training objects, and fewer demos per object are needed as objects increase.",
+     "summary": "Line charts of score vs number of training objects per demo fraction for two tasks, first with the data setup line, then with key observations.",
+     "devices": [
+      "chart_then_claim",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 22,
+     "role": "results",
+     "headline": "More training environments improve generalization to unseen environments, while more demos per environment plateau quickly.",
+     "summary": "Same chart layout for environment generalization, followed by key observations.",
+     "devices": [
+      "chart_then_claim",
+      "small_multiples",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 24,
+     "role": "results",
+     "headline": "More environment-object pairs strongly improve generalization, and extra demos saturate even sooner.",
+     "summary": "Same chart layout for joint environment-object generalization, then key observations.",
+     "devices": [
+      "chart_then_claim",
+      "small_multiples",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 26,
+     "role": "results",
+     "headline": "Generalization follows a power law in the number of objects, environments or pairs, but not in the number of demonstrations.",
+     "summary": "The power-law formula and its log form, then log-log plots of optimality gap vs training instances with a caption stating the law.",
+     "devices": [
+      "takeaway_line",
+      "keyword_color",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "signpost",
+     "headline": "Goal 2: an efficient data collection strategy.",
+     "summary": "The two-goals slide returns as a divider.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "results",
+     "headline": "Multiple objects per environment help only with few environments, so collect in as many environments as possible with one object each.",
+     "summary": "Heat maps of score over environments and objects per environment with a recommendation line.",
+     "devices": [
+      "question_slide",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "results",
+     "headline": "Performance plateaus around 50 demonstrations per environment-object pair.",
+     "summary": "Curves of score vs number of demonstrations for several pair counts with a recommendation line.",
+     "devices": [
+      "question_slide",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 32,
+     "role": "results",
+     "headline": "Following the recipe, policies reach about 90% success on four tasks, and new tasks need one afternoon of collection by four people.",
+     "summary": "Score and success table across four tasks; the two new tasks are boxed, then icons of four collectors and a clock and a closing line are added.",
+     "devices": [
+      "table_highlight",
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 33,
+     "role": "results",
+     "headline": "Pre-training and full fine-tuning matter, scaling the visual encoder helps, and scaling the diffusion model does not.",
+     "summary": "Three small tables on training strategy, encoder size and diffusion model size with bullets; the speaker skips it for time.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 34,
+     "role": "closing",
+     "headline": "Code, data and models are released.",
+     "summary": "Closing frame while the speaker thanks the audience; Q&A begins.",
+     "devices": []
+    },
+    {
+     "page_start": 35,
+     "page_end": 35,
+     "role": "non_content",
+     "headline": "ICLR bumper frame.",
+     "summary": "Venue logo frame with Q&A speech attached.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31780",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "archetype_secondary": "demo_first",
+   "hook": "Opens by splitting prior robot learning into action-centric and vision-centric camps and asking how to integrate them.",
+   "takeaway": "An end-to-end predictive inverse dynamics model (Seer) that predicts future frames and infers actions from them scales with pre-training data and model size and beats baselines in sim and real.",
+   "topics": [
+    "robot manipulation",
+    "inverse dynamics",
+    "visual foresight",
+    "pre-training",
+    "transformers"
+   ],
+   "n_slides": 17,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Predictive inverse dynamics models are scalable learners for robotic manipulation.",
+     "summary": "Title slide; speaker introduces himself.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Action-centric and vision-centric methods stay isolated, raising the question of how to integrate action and vision.",
+     "summary": "Motivation slide listing the two paradigms with a figure, then the content is dimmed behind a highlighted question.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "contributions",
+     "headline": "Seer is an end-to-end PIDM that predicts actions with inverse dynamics conditioned on forecast visual states, pre-trained on DROID and fine-tuned downstream.",
+     "summary": "A figure contrasts end-to-end BC, two-stage PIDM and end-to-end PIDM with result bars; bullets name the proposal.",
+     "devices": [
+      "keyword_color",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "demo",
+     "headline": "Seer wipes boards, stacks cups and flips bowls robustly under distractors, flashing lights and dynamic backgrounds.",
+     "summary": "A long video section with several real-robot task panels, narrated by the speaker.",
+     "devices": [
+      "video_grid"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 11,
+     "role": "overview",
+     "headline": "Seer uses foresight and action tokens with a unidirectional attention mask so actions are inferred from predicted future frames end-to-end.",
+     "summary": "The architecture is revealed piece by piece over a faded full diagram: inputs and tokens, multimodal encoder with highlighted attention block, then foresight and inverse dynamics heads.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 13,
+     "role": "results",
+     "headline": "Pre-training gives steady gains at every fine-tuning data scale, up to 187% with only 10% of data.",
+     "summary": "Line charts on LIBERO-LONG and CALVIN ABC-D vs data proportion with a previous-SOTA dashed line and red numbers in the caption.",
+     "devices": [
+      "chart_annotation",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "results",
+     "headline": "Pre-training improves performance at every model size from 44M to 316M parameters.",
+     "summary": "Paired bars with and without pre-training across model sizes.",
+     "devices": []
+    },
+    {
+     "page_start": 15,
+     "page_end": 16,
+     "role": "results",
+     "headline": "Pre-trained Seer improves four real tasks by 18.4% on average and handles fine-grained button pressing and camera insertion.",
+     "summary": "Task photos each paired with a small bar chart comparing with and without pre-training.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "results",
+     "headline": "Seer outperforms all baselines on LIBERO-Long and CALVIN ABC-D and leads the CALVIN leaderboard.",
+     "summary": "Pasted results tables with key numbers circled in red.",
+     "devices": [
+      "paper_table_paste",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 19,
+     "role": "analysis",
+     "headline": "A proper pre-training dataset matters: noisy OXE gives little gain while consistent DROID helps.",
+     "summary": "Discussion slide with a one-line claim and a pasted cross-embodiment table.",
+     "devices": [
+      "paper_table_paste",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 21,
+     "role": "outlook",
+     "headline": "Photorealistic synthetic data could be a cheaper, controllable and smoother source of pre-training data.",
+     "summary": "Real vs synthetic data photos with pros and cons, then a video of a randomized synthetic data engine.",
+     "devices": [
+      "side_by_side",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 24,
+     "role": "outlook",
+     "headline": "End-to-end PIDM works but needs refinement, e.g. a compact interface token predicting flow or keypoints instead of full images.",
+     "summary": "Claim line, then the token diagram, then the diagram redrawn with an interface token.",
+     "devices": [
+      "progressive_build",
+      "diagram_morph",
+      "before_after"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 27,
+     "role": "demo",
+     "headline": "Seer trained on synthetic data executes a long-horizon microwave task.",
+     "summary": "'A small surprise' slide poses a question about task complexity, then a video of the robot loading and closing a microwave; the talk ends after it.",
+     "devices": [
+      "question_slide",
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "non_content",
+     "headline": "ICLR bumper frame.",
+     "summary": "Venue logo frame with Q&A speech attached.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31783",
+   "contribution": "method",
+   "archetype": "question_driven",
+   "archetype_secondary": "paper_order",
+   "hook": "Opens with the neuroscience question of how neurons support robust vision, via selectivity and invariance, illustrated with simple and complex cells.",
+   "takeaway": "LAMINR learns each neuron's invariance manifold with an INR, aligns manifolds across neurons by affine transforms, and clusters them, recovering simple and complex cells plus new invariance types in macaque V1.",
+   "topics": [
+    "computational neuroscience",
+    "visual cortex",
+    "invariance",
+    "implicit neural representations",
+    "clustering"
+   ],
+   "n_slides": 22,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Learning and aligning single-neuron invariance manifolds in visual cortex.",
+     "summary": "Title slide; speaker states the fundamental question the work addresses.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Visual neurons rely on selectivity and invariance, e.g. complex cells stay active across Gabor phase.",
+     "summary": "Primer slide on the two coding principles with a monkey cartoon, then an animation of phase-invariant complex cells.",
+     "devices": [
+      "question_slide",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "question",
+     "headline": "How can single-neuron invariances be characterized from data, and how are they organized across a population?",
+     "summary": "The two research questions set side by side.",
+     "devices": [
+      "question_slide",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Invariances are whole manifolds of images, and neurons with shared invariances differ in receptive-field location, size and orientation.",
+     "summary": "The two questions stay on top while a manifold sketch and an animation illustrate the two challenges.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 10,
+     "role": "overview",
+     "headline": "The approach has three steps: learn each neuron's invariance manifold, align manifolds across neurons, and cluster the population.",
+     "summary": "Numbered columns 1-3 under the two questions fill in with schematics one step per click.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "method",
+     "headline": "An implicit neural representation with an extra latent input generates a continuous image manifold for a frozen response-predicting model.",
+     "summary": "Step 1: a response-predicting model of the neuron is introduced, then the INR generator with sample images.",
+     "devices": [
+      "progressive_build",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 15,
+     "role": "method",
+     "headline": "The INR is trained with a response-maximizing term plus a contrastive term that spreads images along the latent input.",
+     "summary": "Two criteria are listed, then replaced by the objective with underbraces, then cosine similarity and near/far latent points are added.",
+     "devices": [
+      "equation_annotation",
+      "progressive_build",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 17,
+     "role": "method",
+     "headline": "Learning an affine transform of pixel coordinates aligns one neuron's manifold to another neuron's receptive field while keeping the invariance.",
+     "summary": "Step 2: a second neuron is added; the template manifold fails to activate it until an affine transform of coordinates is optimized.",
+     "devices": [
+      "progressive_build",
+      "section_tag",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 21,
+     "role": "overview",
+     "headline": "Learning and alignment give a template-matching procedure that sets up the question of clustering neurons by shared invariance.",
+     "summary": "A summary of steps 1 and 2 in coloured boxes, then the three-step strip returns with step 3 posed as a question.",
+     "devices": [
+      "recurring_motif",
+      "checklist_callback",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 26,
+     "role": "method",
+     "headline": "Applying learn-and-align to all neuron pairs yields an activation matrix whose hierarchical clustering groups neurons by invariance.",
+     "summary": "Step 3 built up: text, activation matrix with one row highlighted, full matrix, then the clustered and reordered matrix.",
+     "devices": [
+      "progressive_build",
+      "semantic_color",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 28,
+     "role": "results",
+     "headline": "On simulated neurons with known invariances, learned manifolds match ground truth and clustering recovers all six groups.",
+     "summary": "Title slide for the validation followed by a long animated sequence comparing learned and ground-truth manifolds and clusters.",
+     "devices": []
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "setup",
+     "headline": "The method is applied to a response model of the top 100 predicted macaque V1 neurons.",
+     "summary": "Diagram of the data-driven model with references.",
+     "devices": []
+    },
+    {
+     "page_start": 30,
+     "page_end": 31,
+     "role": "analysis",
+     "headline": "Clustering macaque V1 finds simple and complex cells plus three clusters with previously undescribed invariances, robust across models and monkeys.",
+     "summary": "Clustered activation matrix with cluster markers, then an animated walk through the clusters' invariance manifolds and evidence for generalization.",
+     "devices": []
+    },
+    {
+     "page_start": 32,
+     "page_end": 37,
+     "role": "recap",
+     "headline": "LAMINR learns and aligns invariance manifolds with INRs, clusters neurons by shared invariance, and finds new invariance types in V1.",
+     "summary": "Summary bullets accumulate one per click next to the method figure, ending with the GitHub link.",
+     "devices": [
+      "progressive_build",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 38,
+     "role": "closing",
+     "headline": "Thanks to supervisors and funders and an invitation to the poster.",
+     "summary": "Acknowledgement slide with logos and supervisor photos.",
+     "devices": []
+    },
+    {
+     "page_start": 39,
+     "page_end": 39,
+     "role": "non_content",
+     "headline": "ICLR bumper frame.",
+     "summary": "Venue logo frame with Q&A speech attached.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31784",
+   "contribution": "empirical_study",
+   "contribution_secondary": "theory",
+   "archetype": "diagnosis_then_fix",
+   "archetype_secondary": "question_driven",
+   "hook": "Opens with a Bayesian optimization primer and the common belief that standard GP-based BO fails beyond about 20 dimensions.",
+   "takeaway": "Standard GP BO with a Matern kernel works in high dimensions; SE-kernel failures come from vanishing lengthscale gradients, fixed by initializing the lengthscale at c*sqrt(d).",
+   "topics": [
+    "bayesian optimization",
+    "gaussian processes",
+    "high-dimensional optimization",
+    "kernel methods"
+   ],
+   "n_slides": 22,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Standard Gaussian process is all you need for high-dimensional Bayesian optimization.",
+     "summary": "Title slide with authors and affiliation.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Bayesian optimization fits a GP surrogate and optimizes an acquisition function to optimize black-box functions.",
+     "summary": "Bullets and a surrogate/acquisition figure; a progress strip (Overview, Experiments, Failure Mode) runs along the bottom.",
+     "devices": [
+      "agenda_progress",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "The common belief, repeated in many papers, is that standard BO is limited to d <= 20.",
+     "summary": "Red 'Common belief' statement followed by a list of citations.",
+     "devices": [
+      "keyword_color",
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Current high-dimensional BO methods impose structural assumptions that are hard to learn or may miss the optimum.",
+     "summary": "Bullets on functional-space decompositions and input-space embeddings, each with its challenge.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "question",
+     "headline": "How does standard BO actually perform in high dimensions, and why would it fail?",
+     "summary": "'Something is missing' slide with two numbered questions pointing to BO with a standard GP.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "There is little empirical evidence that standard BO fails, and none for ARD Matern kernels.",
+     "summary": "Question as title, with a list of prior evaluations and the missing case underlined.",
+     "devices": [
+      "question_slide",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "No prior work analyses why standard BO fails in high dimensions beyond citing the curse of dimensionality.",
+     "summary": "Question as title with one-line answer and a citation.",
+     "devices": [
+      "question_slide",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "results",
+     "headline": "Standard BO is competitive with specialized high-dimensional methods across benchmarks, including those with additive or low-dimensional structure.",
+     "summary": "Grids of violin plots of final values per benchmark, with structured benchmarks circled in blue and red, then Matern vs SE panels.",
+     "devices": [
+      "small_multiples",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "motivating_evidence",
+     "headline": "The Matern kernel works on nearly all benchmarks, but the squared exponential kernel fails hard for d > 150.",
+     "summary": "Two observations with the SE failure boxed and an arrow to 'Why?'.",
+     "devices": [
+      "question_slide",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "analysis",
+     "headline": "SE-kernel failure is caused by vanishing lengthscale gradients during GP training under constant initialization.",
+     "summary": "The lengthscale gradient expression with the derivative term circled, then SE and Matern derivatives compared with circled terms and callouts.",
+     "devices": [
+      "assertion_title",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "theory",
+     "headline": "Below a machine-epsilon threshold the gradient vanishes, at about 6.58 for SE and 21.98 for Matern.",
+     "summary": "Propositions 4.1 and 4.3 with circled terms and the numeric thresholds.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 15,
+     "role": "theory",
+     "headline": "With constant initialization, the probability of gradient vanishing approaches one as dimension grows.",
+     "summary": "Lemma 4.2 with a callout, then a table of dimensions at which the lower bound reaches high probability for SE and Matern.",
+     "devices": [
+      "equation_annotation",
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "method",
+     "headline": "Initializing the lengthscale as c*sqrt(d) breaks the prerequisite of the lower bound.",
+     "summary": "Basic idea line and the proposed initialization set large.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "theory",
+     "headline": "With sqrt(d)-scaled initialization, the probability of gradient vanishing decays exponentially in d.",
+     "summary": "Lemma 5.1 with circled term and callout for the SE constant.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 20,
+     "role": "analysis",
+     "headline": "As d grows, constant initializations drive GP MSE to 1 and gradients toward zero, while sqrt(d) initialization keeps training working.",
+     "summary": "Grid of GP-fitting MSE and gradient-norm plots across benchmarks; callouts mark training failure, then observations, then gradient vanishing vs curse of dimensionality.",
+     "devices": [
+      "small_multiples",
+      "chart_annotation",
+      "moving_highlight"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 22,
+     "role": "results",
+     "headline": "With the sqrt(d) initialization, standard BO with both SE and Matern kernels performs well on high-dimensional benchmarks.",
+     "summary": "Violin plot grids of BO performance with the new initialization, with SE results circled against the old initialization.",
+     "devices": [
+      "small_multiples",
+      "chart_annotation",
+      "before_after"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "recap",
+     "headline": "Standard GP-based BO deserves attention; other failure modes and improvements remain open.",
+     "summary": "Conclusion bullets with open questions.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "closing",
+     "headline": "Thank you and welcome to our poster.",
+     "summary": "Q&A slide with a red thank-you line.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2025-oral-31786",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Opens with a primer on autoregressive visual generation and how classifier-free guidance fixes poor image-condition alignment.",
+   "takeaway": "Condition Contrastive Alignment fine-tunes an AR visual model so it samples the guided distribution directly, matching CFG quality without guidance and its inconsistency or 2x cost.",
+   "topics": [
+    "autoregressive models",
+    "image generation",
+    "classifier-free guidance",
+    "alignment",
+    "fine-tuning"
+   ],
+   "n_slides": 21,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Toward guidance-free AR visual generation via Condition Contrastive Alignment.",
+     "summary": "Title slide with authors and logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "AR models generate images by next-token prediction just as language models generate text.",
+     "summary": "Figure contrasting next-token text generation and next-image-token generation.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Classifier-free guidance turns poor image-condition alignment of vanilla decoding into high-quality samples.",
+     "summary": "Vanilla vs CFG sampling formulas, then LlamaGen samples without guidance (IS 64.7) and with CFG (IS 404).",
+     "devices": [
+      "progressive_build",
+      "side_by_side",
+      "before_after"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "question",
+     "headline": "Is classifier-free guidance good enough?",
+     "summary": "A single question centred on a 'Problems' slide.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "gap",
+     "headline": "CFG breaks unified mixed-modal modeling: it needs masked text conditions in training and an inconsistent decoding system with 2x inference.",
+     "summary": "Goal of unified representation, algorithm and decoding with the last two in red beside a mixed-modal LM figure, then the CFG drawbacks are added.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 10,
+     "role": "insight",
+     "headline": "Instead of guided sampling, fine-tune the model so it directly samples the guided distribution.",
+     "summary": "The CFG arrow from unguided to guided samples is greyed out and replaced by a CCA fine-tuning arrow reaching similar samples.",
+     "devices": [
+      "diagram_morph",
+      "spotlight_dim",
+      "before_after"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "overview",
+     "headline": "CCA trains with positive image-condition pairs and negative mismatched pairs through a contrastive alignment loss against a frozen reference.",
+     "summary": "Training batch, likelihood-ratio model and alignment loss figure with the full loss equation underneath.",
+     "devices": [
+      "paper_figure_paste",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "qualitative",
+     "headline": "CCA without guidance produces samples comparable to CFG for LlamaGen and VAR.",
+     "summary": "Image grids for without guidance, CCA and CFG with IS scores, for two models.",
+     "devices": [
+      "qualitative_grid"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 14,
+     "role": "method",
+     "headline": "The guided target cannot be learned directly for lack of data, but its conditional residual log p(x|c)/p(x) is learnable.",
+     "summary": "The target distribution is boxed and labelled unlearnable, then rewritten into what we have and the learnable residual, with the theorem pasted below.",
+     "devices": [
+      "equation_annotation",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 16,
+     "role": "method",
+     "headline": "CCA parameterizes the residual with the model relative to its pre-trained copy and trains it with an alignment loss on matched and shuffled pairs.",
+     "summary": "New parameterization and alignment loss equations, then labels mapping terms to pre-training data and shuffled data.",
+     "devices": [
+      "equation_annotation",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "overview",
+     "headline": "CCA is a contrastive fine-tuning loss on positive and negative condition pairs.",
+     "summary": "The implementation figure and loss equation return.",
+     "devices": [
+      "recurring_motif",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 19,
+     "role": "results",
+     "headline": "CCA without guidance cuts FID and raises IS sharply and matches guided models on ImageNet.",
+     "summary": "FID and IS curves over training for LlamaGen and VAR, then the full ImageNet comparison table.",
+     "devices": [
+      "question_slide",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "results",
+     "headline": "Tuning CCA's training parameter traces an FID-IS trade-off similar to CFG's guidance scale.",
+     "summary": "FID vs IS curves for CCA and CFG on two models with the loss equation below.",
+     "devices": [
+      "question_slide",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "results",
+     "headline": "Combining CCA with CFG further improves performance over CFG alone.",
+     "summary": "Pasted figures on the impact of the training parameter on CCA+CFG and on integration with CFG.",
+     "devices": [
+      "question_slide",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "recap",
+     "headline": "Like LLMs, visual AR models can be improved through fine-tuning, and guided sampling and RL alignment are connected.",
+     "summary": "Two summary bullets.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "closing",
+     "headline": "Thank you.",
+     "summary": "Thank-you slide with logos.",
+     "devices": []
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "backup",
+     "headline": "DPO collapses through likelihood drop and classifier guidance is too expensive.",
+     "summary": "Backup answering why not DPO or classifier guidance, with equations and plots.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "backup",
+     "headline": "CCA outperforms DPO and unlearning in visual generation.",
+     "summary": "Backup ablation table comparing alignment algorithms.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "backup",
+     "headline": "Diffusion and AR guidance share the same sampling target.",
+     "summary": "Backup slide with guidance formulas and a toy density figure as guidance scale grows.",
+     "devices": [
+      "toy_example"
+     ]
+    }
+   ]
+  }
+ ]
+}

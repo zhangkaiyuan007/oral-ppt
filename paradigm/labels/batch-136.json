@@ -1,0 +1,1430 @@
+{
+ "decks": [
+  {
+   "talk_id": "iclr2026-oral-10007399",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "archetype_secondary": "paper_order",
+   "hook": "Background on medical time series (ECG, EEG) and how they are classified with Transformers.",
+   "takeaway": "Medical signals are driven by a centralized physiological source, so replacing decentralized attention with core-token aggregation-redistribution (CoTAR) gives better accuracy at lower cost.",
+   "topics": [
+    "medical time series",
+    "transformers",
+    "attention",
+    "time series classification"
+   ],
+   "n_slides": 15,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Decentralized attention fails centralized signals in medical time series.",
+     "summary": "Title page with authors, affiliations and QR codes to paper and code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Medical time series such as ECG and EEG are classified into clinical labels by models such as Transformers.",
+     "summary": "Introduces ECG/EEG analysis tasks and the MedTS classification formulation; a left sidebar tracks the talk's five sections.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Transformers are applied to MedTS the same way as to language and images, by embedding patches as tokens.",
+     "summary": "Shows NLP, CV and MedTS tokens all fed into a standard Transformer encoder.",
+     "devices": [
+      "agenda_progress",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "Attention's decentralized all-to-all structure mismatches medical signals that originate from one centralized physiological source.",
+     "summary": "Attention is drawn as a fully connected token graph, then EEG/ECG channels are shown as observations of one brain or heart; the two graph icons are set against each other as a mismatch.",
+     "devices": [
+      "side_by_side",
+      "metaphor_figure",
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "CoTAR replaces pairwise attention with a core token that aggregates and redistributes information in linear cost.",
+     "summary": "Attention and the proposed Core Token Aggregation-Redistribution module are drawn one above the other with their graph icons and complexity.",
+     "devices": [
+      "side_by_side",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "overview",
+     "headline": "The full model applies CoTAR along both temporal and channel embeddings before projection.",
+     "summary": "Architecture diagram of the complete model with temporal and channel branches.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "setup",
+     "headline": "Evaluation covers EEG, ECG and human-activity-recognition datasets.",
+     "summary": "Dataset statistics table from the paper with dataset groups boxed.",
+     "devices": [
+      "paper_table_paste",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "results",
+     "headline": "The model beats the previous SOTA Medformer by 5.27, 2.39 and 4.28 points on EEG, ECG and HAR.",
+     "summary": "Bar chart of ours vs Medformer per modality with gains labelled in boxes.",
+     "devices": [
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "results",
+     "headline": "The model improves accuracy by 10.3% while using 33% of the memory and 20% of the inference time.",
+     "summary": "Bubble chart of accuracy vs inference time and memory across baselines, with the efficiency gains listed on the left.",
+     "devices": [
+      "chart_annotation",
+      "big_number"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "ablation",
+     "headline": "Swapping attention for CoTAR on both channel and temporal branches makes the model more robust to noise.",
+     "summary": "Line plot of F1 vs noise level comparing CoTAR and attention variants, with a 'Higher Robustness' callout.",
+     "devices": [
+      "takeaway_line",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "analysis",
+     "headline": "Learned features cluster around a centralized representation corresponding to a global physiological state.",
+     "summary": "Scatter plots of temporal and channel features on three datasets with a central point marked.",
+     "devices": [
+      "small_multiples",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "recap",
+     "headline": "Inductive bias aligned with signal structure beats brute-force complexity and suggests structure-aligned MedTS foundation models.",
+     "summary": "Text slide of three 'inspirations': inductive bias over complexity, foundation models, and other centrally governed modalities.",
+     "devices": [
+      "text_slide"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10007429",
+   "contribution": "empirical_study",
+   "archetype": "empirical_study",
+   "archetype_secondary": "question_driven",
+   "hook": "Prior claims that MoE beats dense LLMs let MoE use more total parameters, a 'parameter subsidy' blind spot.",
+   "takeaway": "At equal total parameters, compute and unique data, MoE with an activation ratio around 20% matches or beats dense LLMs, at the price of more token consumption that data reuse can cover.",
+   "topics": [
+    "mixture of experts",
+    "large language models",
+    "scaling laws",
+    "pretraining",
+    "data reuse"
+   ],
+   "n_slides": 13,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Mixture-of-Experts can surpass dense LLMs under strictly equal resources.",
+     "summary": "Title page with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "gap",
+     "headline": "Prior MoE-vs-dense comparisons let MoE use more total parameters, so they cannot tell whether sparsity itself loses capacity.",
+     "summary": "Two prior perspectives (data-centric, compute-centric) are listed with a callout on why total parameters N must be controlled.",
+     "devices": [
+      "keyword_color",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "question",
+     "headline": "Can MoE surpass dense LLMs under equal total parameters, equal compute and equal unique data?",
+     "summary": "The core research question in a banner, with the experiment scale (250+ LLMs, 50T tokens, thousands of GPUs) as large numbers.",
+     "devices": [
+      "question_slide",
+      "big_number"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "motivating_evidence",
+     "headline": "At equal N and compute, a sparser MoE needs proportionally more training tokens, so MoE trades data for per-token FLOPs.",
+     "summary": "Two analytic plots of token ratio and FLOPs ratio vs activation ratio with derivation and a key-insight box.",
+     "devices": [
+      "paper_figure_paste",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "setup",
+     "headline": "The study proceeds in three steps: architecture search, activation-ratio sweep, data-reuse study.",
+     "summary": "Three-column pipeline of the experimental methodology with controlled hyperparameters.",
+     "devices": [
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "results",
+     "headline": "The optimal 2B MoE uses one dense layer, a shared expert and mid-sized top-k routing.",
+     "summary": "Architecture-search conclusion table and paper tables of experiment results.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "results",
+     "headline": "At fixed total size and compute, loss is minimized at an activation ratio around 20%, not at maximal sparsity.",
+     "summary": "BPC vs compute and BPC vs activation ratio plots at 2B with the optimal region marked.",
+     "devices": [
+      "chart_annotation",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "results",
+     "headline": "At 3B, MoE at the optimal activation ratio matches or beats dense with the same unique tokens.",
+     "summary": "Plot and table at 3B with the optimal region shaded and a findings box.",
+     "devices": [
+      "chart_annotation",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "results",
+     "headline": "At 7B, the ~20% optimum persists and MoE beats a dense model trained with twice the compute.",
+     "summary": "7B BPC vs activation-ratio plot with baselines and a takeaways box.",
+     "devices": [
+      "chart_annotation",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "results",
+     "headline": "Reusing data for two epochs preserves the MoE advantage, while more than three epochs degrades it.",
+     "summary": "Data-reuse plot of BPC vs epochs with the sweet-spot row highlighted in the table and line explanations.",
+     "devices": [
+      "table_highlight",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "results",
+     "headline": "On downstream tasks MoE matches or beats dense; data reuse lowers knowledge but strengthens reasoning.",
+     "summary": "Four small plots of downstream averages and categories vs activation ratio with a key findings list.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "recap",
+     "headline": "MoE matches dense at equal N, C and data; optimal sparsity is ~20% across scales; data reuse covers the extra token demand.",
+     "summary": "Four numbered takeaways and a worked guidance example for training a 1T MoE.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "closing",
+     "headline": "Thank you; checkpoints are released.",
+     "summary": "Thank-you and Q&A page with release link, contact and QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10007487",
+   "contribution": "benchmark_dataset",
+   "archetype": "artifact_tour",
+   "hook": "Everyday applications rest on a hidden data infrastructure, drawn as an iceberg, whose operations need SQL.",
+   "takeaway": "BIRD-Interact evaluates LLMs on dynamic multi-turn text-to-SQL with a user simulator, and even frontier models struggle, mainly at resolving ambiguity through interaction.",
+   "topics": [
+    "text-to-sql",
+    "llm agents",
+    "benchmark",
+    "interactive evaluation",
+    "user simulation"
+   ],
+   "n_slides": 27,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "BIRD-INTERACT re-imagines text-to-SQL evaluation through dynamic interactions.",
+     "summary": "Title page with author photos and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "signpost",
+     "headline": "The talk answers four questions: why text-to-SQL matters, its evolution, how to evaluate it, and findings.",
+     "summary": "Overview listing the four questions, then a divider page with the first question.",
+     "devices": [
+      "agenda_progress",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 7,
+     "role": "hook",
+     "headline": "Every click in everyday applications triggers data operations hidden beneath the surface.",
+     "summary": "Application logos lead into an iceberg metaphor separating the visible application layer from the hidden data layer.",
+     "devices": [
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "context",
+     "headline": "Text-to-SQL removes the need for experts to write SQL to access data.",
+     "summary": "SQL and text-to-SQL shown as the interface to data.",
+     "devices": []
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "gap",
+     "headline": "Single-turn text-to-SQL assumes queries are crystal clear, while real queries are ambiguous.",
+     "summary": "Assumed clear queries are crossed out next to real ambiguous queries.",
+     "devices": [
+      "side_by_side",
+      "annotated_image",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "gap",
+     "headline": "Static multi-turn benchmarks replay annotated histories, whereas real use needs dynamic human-agent-data interaction.",
+     "summary": "Static multi-turn is drawn, then single-turn and static multi-turn are greyed beside the new dynamic interaction setting.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "contributions",
+     "headline": "BIRD-Interact is a benchmark for dynamic human-centric interaction in text-to-SQL.",
+     "summary": "Name and one-line description with the user-LLM-DB interaction loop.",
+     "devices": []
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "gap",
+     "headline": "Unlike other benchmarks, BIRD-Interact offers dynamic multi-turn, a robust user simulator and full CRUD questions.",
+     "summary": "Feature table with checks for ours and crosses for other benchmarks.",
+     "devices": [
+      "field_map"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 18,
+     "role": "overview",
+     "headline": "Each task combines a database environment, an LLM-driven two-stage user simulator and tasks that require interaction.",
+     "summary": "The benchmark scenario is built up component by component on one diagram with matching bullets.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "method",
+     "headline": "User queries carry ambiguity drawn from a taxonomy built from real-world records.",
+     "summary": "Ambiguity taxonomy table with a knowledge-chain-breaking figure.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "method",
+     "headline": "Follow-up queries are typed by a follow-up taxonomy.",
+     "summary": "Follow-up query taxonomy table.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "signpost",
+     "headline": "How to evaluate dynamic interactive text-to-SQL?",
+     "summary": "Section divider phrased as a question.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "method",
+     "headline": "LLMs are evaluated both as conversational assistants and as autonomous agents.",
+     "summary": "Screenshots of a chat window and a coding agent side by side as the two usage modes.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "method",
+     "headline": "In c-Interact the model follows a fixed ask-then-debug workflow with staged rewards.",
+     "summary": "Workflow diagram of conversational mode with the reward formula and an interaction log.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 25,
+     "role": "method",
+     "headline": "In a-Interact the agent acts freely on the environment and is rewarded per passed sub-task.",
+     "summary": "Agent-mode diagram and reward formula appear beside an interaction log.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 27,
+     "role": "method",
+     "headline": "A budget on actions stress-tests agent planning under limited user patience and compute.",
+     "summary": "Action cost table with budget-constrained awareness testing bullets.",
+     "devices": [
+      "progressive_build",
+      "paper_table_paste",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "results",
+     "headline": "Interactive text-to-SQL remains hard for SOTA models, mostly due to failed ambiguity resolution.",
+     "summary": "Results table with top rows boxed and three finding bars.",
+     "devices": [
+      "question_slide",
+      "table_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "analysis",
+     "headline": "GPT-5 fails in c-Interact because it is reluctant to interact; grafting better interaction history lifts it to the top.",
+     "summary": "Memory-grafting diagram and bar chart.",
+     "devices": [
+      "question_slide",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "results",
+     "headline": "Performance follows an interaction-scaling law: more interaction turns approach idealized single-turn performance.",
+     "summary": "Per-model plots of success rate vs user patience with the law stated below.",
+     "devices": [
+      "question_slide",
+      "small_multiples",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 31,
+     "role": "results",
+     "headline": "Budget stress testing differentiates agent interaction patterns.",
+     "summary": "Grid of success curves under decreasing budgets with a takeaway bar.",
+     "devices": [
+      "small_multiples",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 32,
+     "role": "results",
+     "headline": "The proposed user simulator is the most robust and best aligned with real humans.",
+     "summary": "Two panels: robustness bar chart on UserSim-Guard and human-alignment correlation table.",
+     "devices": [
+      "parallel_columns",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 33,
+     "role": "recap",
+     "headline": "Interaction, not SQL generation alone, is the key bottleneck for text-to-SQL.",
+     "summary": "Three summary bullets.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 34,
+     "role": "closing",
+     "headline": "Thank you.",
+     "summary": "Thank-you page with QR code and links.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 35,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR bumper frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10007498",
+   "contribution": "method",
+   "contribution_secondary": "theory",
+   "archetype": "paper_order",
+   "hook": "Top-k approximate nearest neighbour search in high-dimensional spaces and its efficiency-accuracy trade-off.",
+   "takeaway": "Two probabilistic kernel functions built on reference-point projections give guaranteed angle comparison and thresholding, and plugging the thresholding test into graph search speeds up ANNS.",
+   "topics": [
+    "approximate nearest neighbor search",
+    "similarity graphs",
+    "random projection",
+    "locality sensitive hashing"
+   ],
+   "n_slides": 21,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Probabilistic kernel functions for fast angle testing.",
+     "summary": "Title page with authors, affiliations and presenter.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "signpost",
+     "headline": "Outline: introduction, techniques, applications, recent progress and conclusion.",
+     "summary": "Outline with the current section in red.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Top-k ANNS on high-dimensional vectors underlies recommendation, image retrieval and RAG.",
+     "summary": "Pipeline from images to vectors, index and search, with the efficiency-accuracy challenge in a box.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Graph search compares approximate distances against a threshold, which needs a dedicated function for asymmetric comparison.",
+     "summary": "Diagram of exact vs approximate sorted distances and thresholding with two bottom bullets.",
+     "devices": [
+      "annotated_image",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "signpost",
+     "headline": "Section: techniques.",
+     "summary": "Outline with techniques highlighted.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "question",
+     "headline": "The kernel functions must preserve angle order or threshold with high probability in o(d) time and parallel-friendly form.",
+     "summary": "Design goals and requirements listed as text.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "Both kernels project onto the nearest reference point of a randomly rotated set, so most terms are precomputed offline.",
+     "summary": "Notation, definitions of K_S1 and K_S2, and why they are efficient, with the reference angle annotated.",
+     "devices": [
+      "text_slide",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "theory",
+     "headline": "K_S2 is angle-sensitive with a closed-form distribution, and accuracy depends on the reference angle.",
+     "summary": "Angle-sensitivity definition, main results and key observation.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "Projecting onto the best sphere covering minimizes the reference angle, unlike Gaussian projections.",
+     "summary": "Key insights bullets above three sphere diagrams: cross-polytope LSH, Gaussian projection, ours.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "Reference points are built from multiple randomly rotated cross-polytopes over L subspaces; more projections raise accuracy.",
+     "summary": "Bullets with a success-probability plot for small and large L.",
+     "devices": [
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "gap",
+     "headline": "PKF differs from LSH and vector quantization and is more accurate under the same space budget.",
+     "summary": "Text comparison against SimHash, cross-polytope LSH and VQ.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "signpost",
+     "headline": "Section: applications.",
+     "summary": "Outline with applications highlighted.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "method",
+     "headline": "The vectorizable K_S2 test fits graph traversal for pruning neighbours.",
+     "summary": "Bullets and a diagram of the K_S2 test inside graph search.",
+     "devices": []
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "results",
+     "headline": "Graph search with the K_S2 test achieves higher QPS at the same recall on six datasets.",
+     "summary": "QPS vs recall plots on six datasets.",
+     "devices": [
+      "small_multiples",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "ablation",
+     "headline": "Larger L improves search performance across datasets.",
+     "summary": "QPS vs recall plots for different L on six datasets.",
+     "devices": [
+      "small_multiples",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "signpost",
+     "headline": "Section: recent progress and conclusion.",
+     "summary": "Outline with the last section highlighted.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "extension",
+     "headline": "A follow-up Projection-Augmented Graph builds probabilistic routing tests into the index.",
+     "summary": "Architecture diagram of PAG.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "results",
+     "headline": "PAG improves ANNS performance over graph baselines.",
+     "summary": "Grid of QPS vs recall plots.",
+     "devices": [
+      "small_multiples",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "results",
+     "headline": "PAG keeps indexing time and memory competitive.",
+     "summary": "Bar charts of indexing time and peak memory.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "recap",
+     "headline": "Two kernel functions with probabilistic guarantees significantly improve graph search; extensions to inner product are next.",
+     "summary": "Methodological contribution, practical utility and future work bullets.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "closing",
+     "headline": "Thank you.",
+     "summary": "Thank-you page.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10007564",
+   "contribution": "method",
+   "archetype": "question_driven",
+   "archetype_secondary": "problem_gap_fix",
+   "hook": "Why care about RNNs at all when attention serves us so well?",
+   "takeaway": "Casting the RNN recurrence as a nonlinear system solved in parallel by Newton iterations makes nonlinear RNNs trainable at scale, competitive with Mamba and Transformers.",
+   "topics": [
+    "recurrent neural networks",
+    "parallel training",
+    "state space models",
+    "language modeling"
+   ],
+   "n_slides": 10,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "ParaRNN unlocks parallel training of nonlinear RNNs for LLMs.",
+     "summary": "Title page with author photos and a GitHub link.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "RNNs are ideal for inference but must process training sequences sequentially; Mamba avoids this only with a simplified recurrence.",
+     "summary": "RNN and attention are drawn side by side, then inference and training properties are added in green and red, ending with a 'really?' tag and the Mamba logo.",
+     "devices": [
+      "progressive_build",
+      "side_by_side",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 9,
+     "role": "gap",
+     "headline": "Mamba parallelizes training via linearity and prefix sums, but linearity limits expressivity.",
+     "summary": "The linear recurrence is unrolled and its redundant terms are circled, ending with an expressivity vs parallel-training trade-off.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "question",
+     "headline": "Can we parallelize nonlinear RNNs for large-scale training?",
+     "summary": "A single framed question.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 16,
+     "role": "method",
+     "headline": "Writing all steps as one nonlinear system and solving it with Newton turns each iteration into a Mamba-like linear scan.",
+     "summary": "The recurrence is stacked into a system, linearized with Jacobians, solved by prefix sum and iterated, then the challenges are tagged in red.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 20,
+     "role": "method",
+     "headline": "The ParaRNN codebase assembles and solves the Newton systems automatically, with structured Jacobians and fused CUDA kernels.",
+     "summary": "A tree grows from the repo logo into Simple, Modular and Fast boxes with code snippets.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 23,
+     "role": "results",
+     "headline": "Parallel application gives a 665x training speedup and constant inference throughput, on par with Mamba.",
+     "summary": "Timing plot of sequential vs parallel, then Mamba2 added, then an inference throughput plot.",
+     "devices": [
+      "progressive_build",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 25,
+     "role": "results",
+     "headline": "ParaGRU and ParaLSTM beat Transformers in perplexity and outperform Mamba2 on synthetic tasks.",
+     "summary": "Perplexity bars over model sizes, then a synthetic-task accuracy table.",
+     "devices": [
+      "progressive_build",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "closing",
+     "headline": "Further details are presented at the Apple Expo talk.",
+     "summary": "Pointer from open topics (Jacobian structure, Newton stability, code interface) to an expo session.",
+     "devices": []
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "recap",
+     "headline": "RNNs are back on the menu.",
+     "summary": "One-line verdict in a frame with the GitHub link.",
+     "devices": [
+      "takeaway_line",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICLR bumper frame with Q&A speech.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10007574",
+   "contribution": "theory",
+   "archetype": "theory_first",
+   "hook": "Background on unsupervised restoration and cross-domain compression as optimal transport.",
+   "takeaway": "Adding rate and classification constraints to optimal transport yields closed-form distortion-rate-classification trade-offs and a practical task-oriented compression scheme.",
+   "topics": [
+    "lossy compression",
+    "optimal transport",
+    "information theory",
+    "image restoration"
+   ],
+   "n_slides": 17,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Cross-domain lossy compression via rate- and classification-constrained optimal transport.",
+     "summary": "Title page with authors and affiliation.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Unsupervised restoration and cross-domain lossy compression have been cast as (entropy-constrained) optimal transport.",
+     "summary": "Two prior lines of work added bullet by bullet with references.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 6,
+     "role": "question",
+     "headline": "The goal is to add rate and classification constraints to OT so compression preserves classification across domains.",
+     "summary": "Motivation bullets build up to R(D) to R(D,C) and the stated goal.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "context",
+     "headline": "Unsupervised restoration is optimal transport between noisy and clean distributions.",
+     "summary": "Encoder-decoder schematic with the OT definition in a box.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "context",
+     "headline": "One-shot compression is formulated as OT constrained by rate and classification loss.",
+     "summary": "Schematic with a classification branch and the constrained OT definition.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "theory",
+     "headline": "The constrained OT admits an equivalent representation without the intermediate code.",
+     "summary": "Two schematics and the theorem box.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "theory",
+     "headline": "For Bernoulli sources the constrained OT distortion has a closed form, matching Monte Carlo estimates.",
+     "summary": "Theorem with piecewise closed form, then a plot of closed form vs Monte Carlo.",
+     "devices": []
+    },
+    {
+     "page_start": 12,
+     "page_end": 13,
+     "role": "theory",
+     "headline": "In the asymptotic regime the trade-off admits a single-letter characterization.",
+     "summary": "Definition of asymptotic constrained OT, then the theorem added below.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 15,
+     "role": "theory",
+     "headline": "For Gaussian sources the asymptotic trade-off has a closed form, matching Monte Carlo estimates.",
+     "summary": "Theorem with the Gaussian closed form, then a plot.",
+     "devices": []
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "method",
+     "headline": "In practice an encoder-quantizer-decoder with a classifier and WGAN critic optimizes a relaxed distortion-Wasserstein-cross-entropy loss.",
+     "summary": "Architecture schematic and the relaxed loss with labelled terms.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "results",
+     "headline": "On MNIST super-resolution, accuracy rises and MSE falls as rate increases.",
+     "summary": "Accuracy and MSE vs rate plots and reconstructions.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "results",
+     "headline": "On SVHN denoising, accuracy rises and MSE falls as rate increases.",
+     "summary": "Accuracy and MSE vs rate plots and reconstructions.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "qualitative",
+     "headline": "Supervised in-painting reconstructions improve with rate.",
+     "summary": "Grid of clean, masked and reconstructions at several rates.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "qualitative",
+     "headline": "Unsupervised in-painting without paired data also improves with rate.",
+     "summary": "Same grid layout for the unsupervised setting.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "closing",
+     "headline": "Thank you; questions.",
+     "summary": "Thank-you page.",
+     "devices": []
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "non_content",
+     "headline": "References.",
+     "summary": "Bibliography page.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10007608",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "archetype_secondary": "problem_gap_fix",
+   "hook": "Many real-world systems are event sequences in continuous time: neurons, social networks, telecom alarms.",
+   "takeaway": "Discretizing Hawkes processes into a linear autoregression and reading rank signatures lets an iterative two-phase algorithm recover both observed causal edges and latent confounders.",
+   "topics": [
+    "causal discovery",
+    "hawkes processes",
+    "latent confounders",
+    "event sequences"
+   ],
+   "n_slides": 13,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Causal structure learning in Hawkes processes with complex latent confounder networks.",
+     "summary": "Title page with an event-sequence illustration.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "signpost",
+     "headline": "The talk covers background, key insights, the algorithm and experiments.",
+     "summary": "Agenda list.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Many systems are event sequences in continuous time where events trigger later events.",
+     "summary": "Examples from neuroscience, social networks and telecom, then the common structure of event streams.",
+     "devices": [
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Multivariate Hawkes processes model mutual triggering through intensities driven by past events.",
+     "summary": "Event rows and intensity curves with the intensity formula.",
+     "devices": [
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 8,
+     "role": "gap",
+     "headline": "Hawkes structure learning assumes all subprocesses are observed, but latent subprocesses create spurious edges.",
+     "summary": "The same event figure gains a highlighted latent row, the graph gains a latent node, and the core question is added in red.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 11,
+     "role": "method",
+     "headline": "Binning time turns a Hawkes process into a linear autoregression over counts, giving a window causal graph.",
+     "summary": "Bullets, counts formula and window graph appear step by step.",
+     "devices": [
+      "progressive_build",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 14,
+     "role": "method",
+     "headline": "Observed parents are found as the minimal lagged set satisfying a rank condition on cross-covariances.",
+     "summary": "A three-process toy graph is lifted to lagged variables, then the rank fact is stated with the relevant nodes coloured.",
+     "devices": [
+      "progressive_build",
+      "toy_example",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 16,
+     "role": "method",
+     "headline": "A latent confounder leaves a rank-one signature in the cross-covariance of its children.",
+     "summary": "Latent-confounder toy graph and window graph, then the rank-deficiency fact.",
+     "devices": [
+      "progressive_build",
+      "toy_example",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 21,
+     "role": "method",
+     "headline": "A two-phase algorithm alternates finding observed parents and adding latent nodes until the graph stops changing.",
+     "summary": "The algorithm box stays fixed while a toy graph is recovered phase by phase below it.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram",
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "results",
+     "headline": "The method is competitive when fully observed and clearly better when latent subprocesses exist.",
+     "summary": "Setup, metric and key observations with F1 plots across six graph families.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "recap",
+     "headline": "A continuous-to-discrete reduction plus rank-based identifiability recovers latent structure in Hawkes processes.",
+     "summary": "Summary bullets of the three ingredients.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "closing",
+     "headline": "Thanks for listening.",
+     "summary": "Thank-you page.",
+     "devices": []
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICLR bumper frame.",
+     "devices": []
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "backup",
+     "headline": "Bin width matters; the approximation holds below a threshold.",
+     "summary": "The discretization slide is revisited during Q&A.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2026-oral-10007612",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Quality diversity optimization: find a collection of diverse, high-performing solutions.",
+   "takeaway": "Replacing CMA-MAE's histogram discount with a smooth learned discount model reduces distortion and improves exploration in high-dimensional measure spaces, even when measures are images.",
+   "topics": [
+    "quality diversity",
+    "evolutionary optimization",
+    "black-box optimization",
+    "image generation"
+   ],
+   "n_slides": 17,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Discount Model Search for quality diversity in high-dimensional measure spaces.",
+     "summary": "Title page with the smooth discount figure and a QR code.",
+     "devices": [
+      "teaser_on_title",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Quality diversity seeks a collection of diverse, high-performing solutions.",
+     "summary": "One-line definition.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Each solution has an objective and measures, e.g., a face prompt with age and hair length.",
+     "summary": "A solution node gains objective and measure branches, then a concrete prompt example.",
+     "devices": [
+      "progressive_build",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "context",
+     "headline": "QD fills an archive grid indexed by the measures.",
+     "summary": "Face grid arranged by age and hair length.",
+     "devices": [
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "context",
+     "headline": "The archive is a grid over the measure space.",
+     "summary": "Empty archive axes m1, m2.",
+     "devices": []
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "question",
+     "headline": "The goal is to improve measure-space exploration, especially in high-dimensional measure spaces.",
+     "summary": "Goal stated over three columns going from 2 measures to images as measures.",
+     "devices": [
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 10,
+     "role": "gap",
+     "headline": "In high dimensions many solutions map to similar measures, causing distortion.",
+     "summary": "Low-dimensional cells are drawn, then a higher-dimensional cube with solutions crowding together.",
+     "devices": [
+      "progressive_build",
+      "before_after"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "context",
+     "headline": "CMA-MAE handles exploration with a histogram discount function over archive cells.",
+     "summary": "Archive and a 3D histogram of discount values.",
+     "devices": []
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "insight",
+     "headline": "A smooth discount replaces CMA-MAE's histogram discount.",
+     "summary": "Histogram discount and the proposed smooth discount drawn with the same grammar.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "overview",
+     "headline": "Discount Model Search samples, evaluates, computes improvement against a smooth discount model, and adapts.",
+     "summary": "Loop diagram of the algorithm with the key insight line.",
+     "devices": []
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "method",
+     "headline": "The discount model is a neural network trained on archive measures and discount values.",
+     "summary": "Network sketch and a heatmap of the training dataset.",
+     "devices": []
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "results",
+     "headline": "Discount Model Search attains higher QD score across benchmark domains.",
+     "summary": "Grid of QD score curves from the paper.",
+     "devices": [
+      "small_multiples",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "qualitative",
+     "headline": "Archive heatmaps compare CMA-MAE and Discount Model Search coverage.",
+     "summary": "Two rows of archive panels, CMA-MAE above DMS.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 18,
+     "role": "setup",
+     "headline": "In QDDM the measures are specified by a dataset of images, e.g., where a hiker is located.",
+     "summary": "Axes with unknown labels, then image-space measures from a dataset.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "qualitative",
+     "headline": "DMS produces hiker faces matching the scene images.",
+     "summary": "Grid of generated faces paired with landscape measure images.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "qualitative",
+     "headline": "DMS also arranges MNIST-like triangle outputs matching target digits.",
+     "summary": "Rows of triangle arrangements and digits.",
+     "devices": []
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "closing",
+     "headline": "Project page link.",
+     "summary": "Title repeated with summary figures and QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  }
+ ]
+}

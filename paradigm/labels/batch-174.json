@@ -1,0 +1,839 @@
+{
+ "decks": [
+  {
+   "talk_id": "icml2024-oral-35487",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "An astronomy story: Ptolemy's epicycles needed special rules for five retrograde planets until Copernicus' model explained everything at once.",
+   "takeaway": "Cross-risk minimization (two models trained on random halves and evaluated on each other's half) discovers environment annotations automatically, enabling robust training without any group labels.",
+   "topics": [
+    "out-of-distribution generalization",
+    "spurious correlations",
+    "group robustness",
+    "environment discovery"
+   ],
+   "n_slides": 18,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "XRM discovers environments for robust learning.",
+     "summary": "Title slide over a starry night photo with the author list.",
+     "devices": [
+      "teaser_on_title"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 11,
+     "role": "hook",
+     "headline": "A geocentric model explained most celestial bodies but needed epicycles for the few planets that did not fit, until a heliocentric model unified them.",
+     "summary": "Videos of Mars retrograde motion and Ptolemy vs Copernicus posters set up the analogy that a simple rule fits the majority while exceptions require special explanations.",
+     "devices": [
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 16,
+     "role": "gap",
+     "headline": "Networks first learn the majority's spurious background feature and then memorize the minority examples, so test error stalls.",
+     "summary": "On Waterbirds (3% and 2% minority groups), a cartoon learning curve is annotated step by step: background learned, minorities memorized, test error plateaus.",
+     "devices": [
+      "progressive_build",
+      "chart_annotation",
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 20,
+     "role": "gap",
+     "headline": "The majority-versus-minority bias appears across satellite, molecular and medical data, where it can make published models clinically useless.",
+     "summary": "Further domains are added beside Waterbirds, ending with a Nature review of COVID X-ray models whose key sentence is highlighted.",
+     "devices": [
+      "progressive_build",
+      "zoom_inset",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "context",
+     "headline": "Existing robust methods such as GroupDRO, subsampling and reweighting rebalance majority and minority groups.",
+     "summary": "Four columns describe ERM, GroupDRO, SUBG and RWG objectives.",
+     "devices": [
+      "parallel_columns",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 25,
+     "role": "gap",
+     "headline": "Robust methods gain about 10 points of worst-group accuracy only if environment annotations are known, and they usually are not.",
+     "summary": "A worst-group accuracy table across seven datasets compares no annotation with human annotation; the average row is highlighted and a bottom line adds 'but we often don't'.",
+     "devices": [
+      "progressive_build",
+      "table_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 28,
+     "role": "gap",
+     "headline": "Early stopping before memorization is unreliable because generalization and memorization are conflated in training.",
+     "summary": "The learning-curve figure returns, first with a clean early-stop boundary, then with blended phases; the goal of finding minority examples automatically is stated at the bottom.",
+     "devices": [
+      "recurring_motif",
+      "chart_annotation",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 35,
+     "role": "overview",
+     "headline": "XRM splits the data in two, trains a model on each half, and labels each example by whether the other model mistakes it, then feeds these groups to GroupDRO.",
+     "summary": "A single flow diagram is built click by click: data split, two trained models, cross-evaluation surfacing mistakes on train and validation, then GroupDRO.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 37,
+     "role": "analysis",
+     "headline": "Cross-model mistakes on Waterbirds capture most of the minority examples.",
+     "summary": "A scatter of cross-prediction logits colored by true group, with the mistake region shaded on the second click.",
+     "devices": [
+      "chart_annotation",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 40,
+     "role": "results",
+     "headline": "GroupDRO with XRM-discovered environments matches or exceeds GroupDRO with human annotations, without any annotation.",
+     "summary": "The earlier table returns with an XRM column per method; the average cells are highlighted and a bottom-line sentence is added.",
+     "devices": [
+      "recurring_motif",
+      "table_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 41,
+     "page_end": 42,
+     "role": "qualitative",
+     "headline": "On CIFAR-10, XRM's cross-mistakes reveal minority images such as planes on grass or deer on snow.",
+     "summary": "Image grids of well-classified vs cross-mistake planes and deer.",
+     "devices": [
+      "side_by_side",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 43,
+     "page_end": 43,
+     "role": "recap",
+     "headline": "Group annotations enable OOD generalization but are costly; XRM finds the groups automatically and reaches oracle-level performance.",
+     "summary": "A structured text conclusion: premise, challenge, limitation, solution, results.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 44,
+     "page_end": 44,
+     "role": "closing",
+     "headline": "Code is available on GitHub.",
+     "summary": "Thanks slide with a QR code and repository link.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 45,
+     "page_end": 45,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame; speech is audience Q&A.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2024-oral-35489",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Starts from the basic generative-model picture (train on symbolic music, sample) and adds conditioning on a rule such as 'A minor'.",
+   "takeaway": "Stochastic control guidance lets a pretrained music diffusion model follow non-differentiable symbolic rules without extra training by sampling candidates at each step and keeping the lowest rule cost.",
+   "topics": [
+    "symbolic music generation",
+    "diffusion",
+    "guidance",
+    "stochastic optimal control"
+   ],
+   "n_slides": 16,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Symbolic music generation with non-differentiable rule-guided diffusion.",
+     "summary": "Title slide with author photos and institution logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 6,
+     "role": "context",
+     "headline": "A generative model trained on symbolic music can be asked for conditional samples such as music in A minor.",
+     "summary": "A diagram is built from training data to P(x), sampling, and conditioning on y = 'A minor'.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "context",
+     "headline": "Experts want music that follows precise rules such as chord progressions, which requires high quality and exact rule adherence.",
+     "summary": "A Für Elise score annotated with chords, followed by a requirements and challenges box.",
+     "devices": [
+      "annotated_image",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 10,
+     "role": "contributions",
+     "headline": "The approach has two ingredients: a diffusion architecture for piano rolls and stochastic control guidance.",
+     "summary": "Two panels added in turn, the architecture and the guidance diagram, with the talk focusing on the second.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "context",
+     "headline": "Music is represented as a three-channel piano roll of pitch over time.",
+     "summary": "Piano-roll schematic with pitch and time axes.",
+     "devices": []
+    },
+    {
+     "page_start": 12,
+     "page_end": 21,
+     "role": "context",
+     "headline": "Diffusion sampling turns Gaussian noise into data by following an SDE driven by a learned score.",
+     "summary": "A noise-to-piano-roll chain is built up, the reverse SDE is shown with colored, labelled terms, and an intuition box summarises it.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 24,
+     "role": "context",
+     "headline": "Rules can be extracted deterministically from symbolic music with simple scripts, giving labels y to condition on.",
+     "summary": "The annotated score returns with a chord-extractor code snippet and an arrow to labels y and p(x|y).",
+     "devices": [
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 27,
+     "role": "gap",
+     "headline": "Standard guidance needs the gradient of log p(y|x), but precise music rules are non-differentiable.",
+     "summary": "The guided SDE with prior and guidance terms labelled, a gradient computation graph, and an 'Issue' box.",
+     "devices": [
+      "equation_annotation",
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 31,
+     "role": "question",
+     "headline": "The goal is guidance for non-differentiable symbolic rules that is lightweight and needs no additional training.",
+     "summary": "Goal statements are added, then a pretrained diffusion chain and a rule program plugged into it.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 35,
+     "role": "method",
+     "headline": "Viewed as stochastic control, rule guidance has an optimal controller from the HJB equation, but it is expensive to compute.",
+     "summary": "The controlled SDE, cost with terminal rule satisfaction, and the path-integral optimal control are added, ending with an 'Expensive!' mark.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 42,
+     "role": "method",
+     "headline": "SCG approximates optimal control by sampling several next states, estimating the clean output, scoring rules, and keeping the lowest-cost sample.",
+     "summary": "A zoom from the pipeline into one denoising step is built click by click: branch samples, predicted x0, rule cost bars, selection; a note says it resembles beam search.",
+     "devices": [
+      "progressive_build",
+      "zoom_inset",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 43,
+     "page_end": 43,
+     "role": "results",
+     "headline": "SCG performs best on individual rules and is the only applicable option for non-differentiable chord progression in some baselines.",
+     "summary": "Bar chart of rule error for pitch histogram, note density and chord progression against classifier and DPS baselines.",
+     "devices": [
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 44,
+     "page_end": 46,
+     "role": "results",
+     "headline": "Combining SCG with conventional guidance follows three rules at once almost as well as following one rule alone.",
+     "summary": "Composite-rule bar chart adds hybrid methods, ending with a 'Hybrid approach is best' line.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 47,
+     "page_end": 49,
+     "role": "demo",
+     "headline": "A generated piece follows composite rules on pitch histogram, density and chords.",
+     "summary": "Piano-roll animation playing beside the target statistics.",
+     "devices": []
+    },
+    {
+     "page_start": 50,
+     "page_end": 50,
+     "role": "demo",
+     "headline": "A professional musician plays alongside the generated accompaniment.",
+     "summary": "Video of a co-author playing with the system.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 51,
+     "page_end": 53,
+     "role": "recap",
+     "headline": "Precise diffusion guidance motivates new algorithms and reveals connections to optimal control.",
+     "summary": "Lessons-learned panels are added, ending with thanks and a QR code.",
+     "devices": [
+      "progressive_build",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 54,
+     "page_end": 54,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame; speech is audience Q&A.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2024-oral-35490",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "archetype_secondary": "contribution_walkthrough",
+   "hook": "An agenda framing fine-tuning and controlled generation as probabilistic inference, then twisted SMC for sampling and evaluation.",
+   "takeaway": "Twisted SMC with learned twist functions improves sampling from LM target distributions and its log-partition bounds give quantitative ways to evaluate inference.",
+   "topics": [
+    "language models",
+    "sequential monte carlo",
+    "probabilistic inference",
+    "controlled generation"
+   ],
+   "n_slides": 26,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Probabilistic inference in language models via twisted SMC.",
+     "summary": "Title slide with authors and a QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "signpost",
+     "headline": "The talk covers inference in LMs, twisted SMC, and evaluating inference.",
+     "summary": "Agenda items added one per click.",
+     "devices": [
+      "progressive_build",
+      "agenda_progress",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 9,
+     "role": "context",
+     "headline": "A target distribution is the base LM times a potential function, normalized by an intractable partition function.",
+     "summary": "Formulas for the base model, potential, unnormalized target and normalized target are added in turn.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "context",
+     "headline": "RLHF's KL-regularized objective has the target distribution as its optimum.",
+     "summary": "The RLHF objective linked to the target distribution with labelled terms.",
+     "devices": [
+      "equation_annotation",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 14,
+     "role": "gap",
+     "headline": "The reward evaluates full sequences while the LM samples token by token; RL is one fix but the talk offers a fully probabilistic perspective.",
+     "summary": "A token graph with challenge boxes, then a box contrasting reinforcement learning with the authors' probabilistic perspective.",
+     "devices": [
+      "progressive_build",
+      "problem_solution_pair"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 18,
+     "role": "context",
+     "headline": "Infilling, classifier conditioning and attribute indicators are also target distributions of the same form.",
+     "summary": "A list of target-distribution examples with formulas grows click by click.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 20,
+     "role": "question",
+     "headline": "The goals are better approximate sampling from the target and evaluation of a given sampling scheme, both via log Z estimation.",
+     "summary": "Two goal lines linked by twisted SMC, then a box on log Z estimation.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 22,
+     "role": "insight",
+     "headline": "Sampling and estimating log Z are two sides of one problem: samplers give bounds, and bound tightness measures sample quality.",
+     "summary": "A two-arrow cycle diagram between sampling and evaluating log Z.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "contributions",
+     "headline": "Twisted SMC improves sampling with K samples and learned twists and enables bounds and KL evaluation.",
+     "summary": "A structured outline of the method parts that recurs later as a navigation slide.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 27,
+     "role": "context",
+     "headline": "Simple importance sampling reweights K full sequences and yields the IWAE lower bound, exact as K grows.",
+     "summary": "Diagram of K sampled sequences with importance weights, sampling an index, and the IWAE bound.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "signpost",
+     "headline": "Next: the sampling part of twisted SMC.",
+     "summary": "The outline returns with the evaluating part dimmed.",
+     "devices": [
+      "agenda_progress",
+      "spotlight_dim",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 31,
+     "role": "insight",
+     "headline": "Partial sequences unlikely under the target (e.g. 'This book was bad' for positive sentiment) should be filtered early, which ideally needs intractable marginals.",
+     "summary": "The sequence-weight diagram is reused to resample partial sequences, followed by the challenge of marginalizing future tokens.",
+     "devices": [
+      "running_example",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 34,
+     "role": "method",
+     "headline": "Twist functions parameterize the intermediate target marginals; the optimal twist is the expected future potential and is learned approximately.",
+     "summary": "Definitions of twist functions with boxes on optimal and learned twists.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 38,
+     "role": "method",
+     "headline": "Twisted SMC resamples partial sequences by twisted weights, resets weights and continues; its quality depends on the learned twists.",
+     "summary": "Animated resampling over sequences followed by a summary slide noting dependence on twist quality.",
+     "devices": [
+      "running_example",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 39,
+     "role": "method",
+     "headline": "Twists can be learned with RL methods or probabilistic methods, including the new contrastive twist learning.",
+     "summary": "A tree of RL and probabilistic methods with contrastive twist learning highlighted under a question title.",
+     "devices": [
+      "field_map",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 40,
+     "page_end": 42,
+     "role": "method",
+     "headline": "Optimal twists satisfy a Bellman recursion and correspond to soft Q-values in the soft RL case.",
+     "summary": "Bellman recursion for twists, then log of both sides giving soft Q-values and values.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 43,
+     "page_end": 44,
+     "role": "method",
+     "headline": "Contrastive twist learning minimizes a mass-covering KL to target marginals at each step.",
+     "summary": "The method tree narrows to the probabilistic branch and the contrastive objective.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 45,
+     "page_end": 45,
+     "role": "recap",
+     "headline": "Twisted SMC samples from the target with a proposal and learned twists and gives lower and new upper bounds on log Z.",
+     "summary": "Summary slide with the sampling diagram and bullets on bounds.",
+     "devices": []
+    },
+    {
+     "page_start": 46,
+     "page_end": 49,
+     "role": "method",
+     "headline": "Twisted SMC gives lower and upper log Z bounds whose tightness measures sampling quality, but the upper bound needs one exact target sample, obtainable in some settings.",
+     "summary": "The sandwich bound is shown, then the exact-sample requirement, the 'original problem' objection, and ways to obtain exact samples.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 50,
+     "page_end": 53,
+     "role": "results",
+     "headline": "On a rare toxic-output task, twists are necessary for tight log Z bounds, reaching them with an order of magnitude fewer samples.",
+     "summary": "Bounds vs number of samples for SIS and SMC with different proposals, with a callout added on the plot.",
+     "devices": [
+      "progressive_build",
+      "chart_annotation",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 54,
+     "page_end": 54,
+     "role": "signpost",
+     "headline": "Next: evaluating inference with KL divergences.",
+     "summary": "The outline returns with the KL item highlighted and others dimmed.",
+     "devices": [
+      "agenda_progress",
+      "spotlight_dim",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 55,
+     "page_end": 57,
+     "role": "method",
+     "headline": "Both KL directions to the target can be estimated from log Z bounds, the reverse one requiring costly exact samples.",
+     "summary": "Two KL expressions with log Z terms boxed and a callout on exact samples.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 58,
+     "page_end": 59,
+     "role": "results",
+     "headline": "Contrastive twist learning performs well in both KL directions on toxicity and sentiment tasks.",
+     "summary": "Tables comparing twist learning methods and PPO in KL divergences.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 60,
+     "page_end": 60,
+     "role": "recap",
+     "headline": "Probabilistic inference gives LMs new learning methods and new evaluation via KL and log Z bounds.",
+     "summary": "Conclusion bullets with a poster pointer.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 61,
+     "page_end": 61,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame; speech is audience Q&A.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2024-oral-35493",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Background on speech SSL, whose success assumes over a thousand hours of unannotated speech.",
+   "takeaway": "Augmenting a small pretraining corpus with diffusion-generated speech at several variation levels, even nonsensical babble, improves speech SSL across tasks and languages.",
+   "topics": [
+    "speech",
+    "self-supervised learning",
+    "diffusion",
+    "data augmentation",
+    "low-resource languages"
+   ],
+   "n_slides": 16,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Speech SSL using diffusion model synthetic data.",
+     "summary": "Title slide with authors and institution logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "signpost",
+     "headline": "Section: speech self-supervised learning.",
+     "summary": "Section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 6,
+     "role": "context",
+     "headline": "Speech SSL pretrains on a large unannotated corpus, typically over 1,000 hours, then fine-tunes on a small annotated one.",
+     "summary": "Pipeline from corpus to representation to downstream task built click by click with a '>1k hours' callout.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "gap",
+     "headline": "Most of the world's languages have far less than 1,000 hours of speech, so large pretraining corpora are infeasible.",
+     "summary": "A borrowed chart of hours per language is added below the pipeline, then the large corpus is crossed out.",
+     "devices": [
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 10,
+     "role": "question",
+     "headline": "Do existing SSL techniques extract enough information from limited data, and can overlooked information be extracted?",
+     "summary": "Two research questions added in a box under the crossed-out pipeline.",
+     "devices": [
+      "progressive_build",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "signpost",
+     "headline": "DiffS4L: speech SSL augmented by a diffusion model.",
+     "summary": "Section divider naming the method.",
+     "devices": []
+    },
+    {
+     "page_start": 12,
+     "page_end": 14,
+     "role": "overview",
+     "headline": "DiffS4L augments a corpus of under 100 hours into a large synthetic corpus used for standard pretraining.",
+     "summary": "Diagram from small corpus to augmented large corpus to representation network.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 21,
+     "role": "overview",
+     "headline": "An initial SSL model and a diffusion model trained on the small corpus synthesize modified speech varying content, speaker and prosody.",
+     "summary": "The three-step pipeline is built on one diagram with a numbered step box growing in sync.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 27,
+     "role": "method",
+     "headline": "Four levels of synthetic speech vary prosody, speaker, and finally content, the last producing babble.",
+     "summary": "A four-quadrant layout filled one level at a time, playing variants of the same utterance.",
+     "devices": [
+      "progressive_build",
+      "running_example",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 32,
+     "role": "setup",
+     "headline": "Pretraining uses LibriSpeech-960 in low- and high-resource settings with wav2vec 2.0 and HuBERT, against no augmentation, wav2vec-Aug and WavLM.",
+     "summary": "Experiment settings added as text and a small table.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 36,
+     "role": "results",
+     "headline": "DiffS4L lowers English ASR error for both wav2vec 2.0 and HuBERT, adds to WavLM, and nearly closes the gap to real 960-hour data.",
+     "summary": "The ASR table appears and coloured boxes move across rows being compared.",
+     "devices": [
+      "progressive_build",
+      "table_highlight",
+      "moving_highlight"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 38,
+     "role": "results",
+     "headline": "DiffS4L achieves the best performance on almost all eight SUPERB tasks.",
+     "summary": "SUPERB task list then the results table with best values coloured.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 40,
+     "role": "results",
+     "headline": "DiffS4L reduces error consistently across 13 more languages.",
+     "summary": "Language list followed by a multilingual results table.",
+     "devices": [
+      "progressive_build",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 41,
+     "page_end": 47,
+     "role": "ablation",
+     "headline": "Pretraining is best when all four variation levels are present, so even level-4 babble helps.",
+     "summary": "Composition table then a CER/WER curve over mixing proportion with callouts added for the endpoints and the minimum.",
+     "devices": [
+      "question_slide",
+      "progressive_build",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 48,
+     "page_end": 50,
+     "role": "recap",
+     "headline": "Diffusion models capture information complementary to SSL, DiffS4L improves SSL, and all variation levels help.",
+     "summary": "Conclusion bullets added one at a time.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 51,
+     "page_end": 51,
+     "role": "closing",
+     "headline": "Code and paper links.",
+     "summary": "Thank-you slide with QR codes and the pipeline figure.",
+     "devices": [
+      "qr_link",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 52,
+     "page_end": 52,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame; speech is audience Q&A.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

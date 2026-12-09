@@ -1,0 +1,1295 @@
+{
+ "decks": [
+  {
+   "talk_id": "neurips2024-oral-97970",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "archetype_secondary": "problem_gap_fix",
+   "hook": "Opens from the trend that LLMs get more capable but larger, making extreme compression necessary.",
+   "takeaway": "Optimizing the discrete code assignments with subspace-restricted straight-through updates (PV-Tuning) makes 1-2 bit LLMs Pareto-optimal.",
+   "topics": [
+    "llm compression",
+    "quantization",
+    "vector quantization",
+    "fine-tuning",
+    "optimization"
+   ],
+   "n_slides": 25,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "PV-Tuning goes beyond straight-through estimation for extreme LLM compression.",
+     "summary": "Title slide with authors, affiliations and speaker photo.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "signpost",
+     "headline": "The talk covers introduction, PV-Tuning, experiments and conclusion.",
+     "summary": "Four-item outline slide.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Larger LLMs are more capable but need multiple high-end GPUs to run in full precision.",
+     "summary": "MMLU trend chart, then a slide showing a Llama-scale model needing two A100s.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Floating-point weights are redundant and can be stored in lower precision.",
+     "summary": "Quantization illustration from FP32 to INT4 with a callout on redundancy.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "Below about three bits, quantized LLMs lose quality dramatically.",
+     "summary": "Perplexity versus average bits plot, then a quantized model answering a question with nonsense.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "question",
+     "headline": "The goal is the most powerful model under a memory constraint: the Pareto-optimal balance of size and precision.",
+     "summary": "Pareto-optimality question with network and weight-precision icons, built over two clicks.",
+     "devices": [
+      "question_slide",
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "gap",
+     "headline": "Fitting Llama-3-70B on a 24GB GPU needs 2-bit compression, where state-of-the-art methods are not Pareto-optimal.",
+     "summary": "Model and GPU icons with the required bit width, then the verdict that 2-bit SOTA drops too much.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "insight",
+     "headline": "Lost performance can be recovered by post-compression fine-tuning.",
+     "summary": "Callout with a guitar-tuning photo as visual pun.",
+     "devices": [
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 16,
+     "role": "gap",
+     "headline": "Most quantized parameters are discrete and prior fine-tuning only optimizes the continuous ones.",
+     "summary": "Iceberg figure of continuous vs discrete parameter counts with callouts added one by one, ending with the claim that optimizing discrete parameters could help.",
+     "devices": [
+      "progressive_build",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "overview",
+     "headline": "PV-Tuning alternates a P step over discrete assignments and a V step over continuous values.",
+     "summary": "Algorithm box of the general PV framework with callouts defining P and V.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "method",
+     "headline": "Continuous parameters are optimized with any gradient descent algorithm.",
+     "summary": "Question of how to optimize both parameter types, with a gradient descent cartoon for the continuous part.",
+     "devices": []
+    },
+    {
+     "page_start": 19,
+     "page_end": 20,
+     "role": "method",
+     "headline": "The intractable discrete step is linearized with a Taylor approximation.",
+     "summary": "Linearized PV slide with the approximation formula, then a note that it is theoretically justified.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 22,
+     "role": "method",
+     "headline": "Gradients pass through the non-differentiable quantizer via the straight-through estimator.",
+     "summary": "Block diagram showing blocked gradient, then STE copying the gradient around the quantizer.",
+     "devices": [
+      "progressive_build",
+      "before_after"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 24,
+     "role": "gap",
+     "headline": "Naive STE is unstable: small updates get stuck and large updates diverge.",
+     "summary": "Tree diagram with cartoon images for small and large updates.",
+     "devices": [
+      "progressive_build",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 26,
+     "role": "method",
+     "headline": "Updating only the subspace of codes with the largest gradient magnitude gives stable, steady convergence.",
+     "summary": "Idea callout next to the full algorithm, then a callout on stable convergence.",
+     "devices": [
+      "progressive_build",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "ablation",
+     "headline": "Plain STE perplexity blows up after about 60 steps while subspace STE stays stable.",
+     "summary": "Perplexity-versus-step curves of PV-Tuning with subspace updates against plain STE.",
+     "devices": [
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "method",
+     "headline": "PV-Tuning is representation-agnostic and applies to scalar and vector quantization.",
+     "summary": "Callout with scalar and vector quantization illustrations.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 30,
+     "role": "setup",
+     "headline": "The paper focuses on vector quantization because it gives lower error at low bit width.",
+     "summary": "Callout on the VQ focus, then an L2-error-versus-bits plot comparing scalar and vector quantizers.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 31,
+     "role": "results",
+     "headline": "PV noticeably improves on prior state of the art at 2-bit compression across model sizes.",
+     "summary": "Perplexity and accuracy versus model size against QuIP# and AQLM.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 32,
+     "role": "results",
+     "headline": "PV with STE gives the best performance among fine-tuning variants on three quantizers.",
+     "summary": "Table of fine-tuning methods across GPTQ, VQ and AQLM representations.",
+     "devices": [
+      "takeaway_line",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 34,
+     "role": "results",
+     "headline": "2-bit Llama-2-13B matches uncompressed Llama-2-7B, reaching 2-bit Pareto optimality.",
+     "summary": "Llama-2 1-2 bit table, then the matching rows boxed with a callout.",
+     "devices": [
+      "table_highlight",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 35,
+     "role": "results",
+     "headline": "PV-Tuning performs strongly across Llama-3, Mistral and Phi-3 models.",
+     "summary": "Two tables of 1-2 bit compression on other model families.",
+     "devices": [
+      "paper_table_paste",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 38,
+     "role": "recap",
+     "headline": "Each obstacle maps to a fix: intractable step to linearized PV, non-differentiable quantizer to STE, unstable STE to subspace PV.",
+     "summary": "Problem-to-fix lines added one per click.",
+     "devices": [
+      "progressive_build",
+      "problem_solution_pair"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 40,
+     "role": "recap",
+     "headline": "PV-Tuning is a representation-agnostic framework for optimizing discrete and continuous parameters of quantized models.",
+     "summary": "Two summary callouts added in sequence.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 41,
+     "page_end": 41,
+     "role": "closing",
+     "headline": "Paper, code and models are available via links.",
+     "summary": "QR codes for arXiv, GitHub and Hugging Face collection.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 42,
+     "page_end": 44,
+     "role": "backup",
+     "headline": "Results slides are revisited to answer questions.",
+     "summary": "Model-family and fine-tuning-method tables shown again during Q&A.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2024-oral-97972",
+   "contribution": "empirical_study",
+   "contribution_secondary": "benchmark_dataset",
+   "archetype": "contribution_walkthrough",
+   "archetype_secondary": "question_driven",
+   "hook": "The Cambrian explosion, when animals evolved vision, as an analogy for a vision-centric push in multimodal LLMs, followed by MLLM perception failures.",
+   "takeaway": "Studying MLLM design axis by axis from a vision-centric view yields better evaluation, connectors, data and the open Cambrian-1 models, and shows there is still no perfect visual representation.",
+   "topics": [
+    "multimodal llm",
+    "visual representation",
+    "benchmark",
+    "instruction tuning",
+    "vision-language"
+   ],
+   "n_slides": 43,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Cambrian-1 is a fully open, vision-centric exploration of multimodal LLMs.",
+     "summary": "Title slide with author photos and affiliation.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "hook",
+     "headline": "Like vision in the Cambrian explosion, the vision component of MLLMs deserves focused research.",
+     "summary": "Full-bleed Cambrian artwork with captions added over two clicks.",
+     "devices": [
+      "metaphor_figure",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Strong MLLMs still make basic perceptual mistakes like left/right and counting.",
+     "summary": "Benchmark table of a recent model, then chat screenshots of visual mistakes.",
+     "devices": [
+      "failure_gallery"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 10,
+     "role": "context",
+     "headline": "An MLLM has six core components; the study leaves the LLM aside and examines the other five.",
+     "summary": "Component list built up with colored icons, the LLM icon greyed in the final state.",
+     "devices": [
+      "progressive_build",
+      "semantic_color",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "signpost",
+     "headline": "The talk walks through visual representations, evaluation, recipe, connector and data.",
+     "summary": "Component icons laid on a timeline as roadmap.",
+     "devices": [
+      "agenda_progress",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 14,
+     "role": "setup",
+     "headline": "The study tests 23 visual encoders spanning many objectives and architectures.",
+     "summary": "Encoder-type gallery, then the full model table with '23 models!' and a question box on how to evaluate them.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 16,
+     "role": "question",
+     "headline": "How can evaluation results be systematically interpreted to understand model performance?",
+     "summary": "Video transition, then a slide with the question alone.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "signpost",
+     "headline": "Benchmark analysis has two steps: assess multimodality and group benchmarks.",
+     "summary": "Two-item text slide.",
+     "devices": [
+      "text_slide",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 21,
+     "role": "motivating_evidence",
+     "headline": "Some benchmarks barely change when vision is disabled, so they do not truly test vision.",
+     "summary": "Empty axes filled with vision-enabled and vision-disabled scores, then gap arrows and a sorted difference line.",
+     "devices": [
+      "progressive_build",
+      "chart_annotation",
+      "chart_then_claim"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 25,
+     "role": "motivating_evidence",
+     "headline": "Benchmarks cluster into general, knowledge, OCR & chart and vision-centric groups, and the vision-centric group is tiny.",
+     "summary": "Title transition, then PCA bubble plot with clusters labelled and the vision-centric cluster boxed while others dim.",
+     "devices": [
+      "progressive_build",
+      "chart_annotation",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "question",
+     "headline": "How can vision-centric MLLM evaluations be generated at scale?",
+     "summary": "Slide with a single Q: question.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "method",
+     "headline": "CV-Bench repurposes existing vision datasets into 2D and 3D VQA questions.",
+     "summary": "Four task columns with example images and source benchmarks.",
+     "devices": [
+      "parallel_columns",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 30,
+     "role": "method",
+     "headline": "Programmatically generated questions are manually filtered into 2,638 examples released as CV-Bench.",
+     "summary": "Numbered construction steps, then the task table with sample counts boxed and a Hugging Face handle.",
+     "devices": [
+      "progressive_build",
+      "table_highlight",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 32,
+     "role": "method",
+     "headline": "Adding CV-Bench gives 3.5x more vision-centric examples to the evaluation suite.",
+     "summary": "Video transition, then the cluster plot again with CV-Bench added and a callout.",
+     "devices": [
+      "recurring_motif",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 33,
+     "role": "question",
+     "headline": "Should tuning use one or two stages, and should the vision backbone be unfrozen?",
+     "summary": "Two icons with the two recipe questions.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 37,
+     "role": "results",
+     "headline": "Two-stage training with more alignment data is best.",
+     "summary": "Box plots per encoder group and benchmark group, data amounts added, ending with a verdict callout.",
+     "devices": [
+      "small_multiples",
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 39,
+     "role": "results",
+     "headline": "Unfreezing the vision backbone is generally beneficial.",
+     "summary": "Same box-plot grid with frozen and unfrozen conditions.",
+     "devices": [
+      "small_multiples",
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 40,
+     "page_end": 47,
+     "role": "results",
+     "headline": "Language-supervised encoders are better overall, with the largest gap on OCR & chart, ConvNets good at OCR, and the best SSL model competitive on vision-centric tasks.",
+     "summary": "Video transition, then a line chart of all encoders over benchmark groups with four findings revealed and boxed in turn while earlier ones dim.",
+     "devices": [
+      "progressive_build",
+      "moving_highlight",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 48,
+     "page_end": 51,
+     "role": "gap",
+     "headline": "Concatenating multiple encoders improves performance but interpolates features to one size and weights all encoders equally.",
+     "summary": "Concatenation diagram, then a results table with two bottlenecks added.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 52,
+     "page_end": 52,
+     "role": "signpost",
+     "headline": "The talk moves on to connector design.",
+     "summary": "Roadmap timeline with the connector icon highlighted.",
+     "devices": [
+      "agenda_progress",
+      "recurring_motif",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 53,
+     "page_end": 55,
+     "role": "method",
+     "headline": "The Spatial Vision Aggregator queries each encoder's matching region with spatially arranged latent tokens and is repeated inside the LLM.",
+     "summary": "Architecture diagram with a red box moving from latent tokens to the aggregator to the repeated LLM blocks.",
+     "devices": [
+      "moving_highlight",
+      "zoom_inset"
+     ]
+    },
+    {
+     "page_start": 56,
+     "page_end": 57,
+     "role": "results",
+     "headline": "Spatial inductive bias matters most for OCR & chart and vision-centric tasks, and multi-layer aggregation adds further gains.",
+     "summary": "Connector comparison table with boxed columns then boxed rows, bullets dimmed in turn.",
+     "devices": [
+      "table_highlight",
+      "moving_highlight",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 58,
+     "page_end": 61,
+     "role": "method",
+     "headline": "All available instruction data is collected and a targeted data engine raises scarce science data by 4.7x.",
+     "summary": "Colored source list with the 0.4% science share marked, a data engine pipeline, then the list with the 4.7x increase.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 62,
+     "page_end": 62,
+     "role": "signpost",
+     "headline": "Curation studies data balancing, data ratio and preprocessing.",
+     "summary": "Three icons naming the curation strategies.",
+     "devices": []
+    },
+    {
+     "page_start": 63,
+     "page_end": 65,
+     "role": "results",
+     "headline": "Capping each source at an intermediate threshold around 250k works best for data balancing.",
+     "summary": "Cumulative-count plot, then an elbow table with highlighted best cells.",
+     "devices": [
+      "table_highlight",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 66,
+     "page_end": 66,
+     "role": "results",
+     "headline": "Category ratios matter, and one mixture works best.",
+     "summary": "Stacked bars of five mixtures with average score line.",
+     "devices": []
+    },
+    {
+     "page_start": 67,
+     "page_end": 67,
+     "role": "results",
+     "headline": "The curated Cambrian-7M subset beats the full 10M collection.",
+     "summary": "Donut chart of categories and a small comparison table with highlighted row.",
+     "devices": [
+      "table_highlight",
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 68,
+     "page_end": 68,
+     "role": "motivating_evidence",
+     "headline": "Benchmark-trained models answer like answer machines with very short responses.",
+     "summary": "Four image-question pairs with short model answers.",
+     "devices": []
+    },
+    {
+     "page_start": 69,
+     "page_end": 69,
+     "role": "method",
+     "headline": "Adding response-formatting system prompts during instruction tuning addresses the problem.",
+     "summary": "Table of system prompts.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 70,
+     "page_end": 70,
+     "role": "qualitative",
+     "headline": "With system prompts, the model gives longer, more helpful answers.",
+     "summary": "Same examples with and without system prompt side by side.",
+     "devices": [
+      "before_after",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 71,
+     "page_end": 72,
+     "role": "setup",
+     "headline": "Cambrian-1 is trained at 8B, 13B and 34B on different LLMs.",
+     "summary": "Artwork with the model family listed.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 73,
+     "page_end": 73,
+     "role": "results",
+     "headline": "Cambrian-1 is competitive with open and proprietary models across benchmark groups.",
+     "summary": "Bar charts per benchmark group with GPT-4V reference lines.",
+     "devices": [
+      "chart_annotation",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 74,
+     "page_end": 77,
+     "role": "recap",
+     "headline": "Better visual representations, evaluation, high-resolution token trade-offs and data remain key takeaways and next steps.",
+     "summary": "Takeaway bullets revealed one at a time, earlier ones dimmed.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 78,
+     "page_end": 78,
+     "role": "closing",
+     "headline": "The project page and poster session are announced.",
+     "summary": "Thank-you slide with URL and poster location.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 79,
+     "page_end": 79,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "NeurIPS bumper frame; attached speech is Q&A.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2024-oral-97974",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "archetype_secondary": "problem_gap_fix",
+   "hook": "Opens with background on unsupervised environment design and its teacher-student framework.",
+   "takeaway": "Adding a coverage-based novelty score (CENIE) to regret-based level selection broadens state-action coverage and improves zero-shot generalization in UED.",
+   "topics": [
+    "reinforcement learning",
+    "unsupervised environment design",
+    "curriculum learning",
+    "novelty",
+    "generalization"
+   ],
+   "n_slides": 34,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Improving environment novelty quantification makes unsupervised environment design more effective.",
+     "summary": "Title slide with authors and affiliation.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "context",
+     "headline": "UED automates choosing parameters of an underspecified environment to train generalizing agents.",
+     "summary": "Citation of the original paper, then underspecified environment to levels diagram with agent added.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "context",
+     "headline": "UED is modelled as an underspecified POMDP whose free parameters select levels.",
+     "summary": "UPOMDP tuple then the parameter-to-level diagram.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 9,
+     "role": "context",
+     "headline": "A teacher generates levels, a student trains on them and sends feedback.",
+     "summary": "Teacher-student loop diagram built one element per click alongside matching bullets.",
+     "devices": [
+      "step_synced_diagram",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "context",
+     "headline": "Recent methods use minimax regret, whose equilibrium is a minimax regret policy.",
+     "summary": "Bullets on regret strategy, then the minimax-regret policy formula.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "gap",
+     "headline": "Regret alone can halt learning through regret stagnation.",
+     "summary": "Bullets and a cited illustration of regret stagnation.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 14,
+     "role": "gap",
+     "headline": "Regret does not promote diversity, raising the question of how to quantify novelty in UED.",
+     "summary": "Bullets on diversity, then a coloured question line.",
+     "devices": [
+      "progressive_build",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "insight",
+     "headline": "Novelty can be measured by the agent's state-action coverage over past training levels.",
+     "summary": "Bullets introducing CENIE and its motivation.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 17,
+     "role": "overview",
+     "headline": "CENIE adds a coverage tracker to the teacher-student loop that feeds level novelty to the teacher.",
+     "summary": "Teacher-student diagram redrawn with a highlighted CENIE module added.",
+     "devices": [
+      "diagram_morph",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 19,
+     "role": "method",
+     "headline": "A GMM fit on past state-action pairs scores new levels as novel when their pairs have low likelihood.",
+     "summary": "GMM illustration, then intuition schematic of past trajectories and candidate level.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 23,
+     "role": "method",
+     "headline": "GMM parameters are fit with EM and novelty is the mean negative log-likelihood of a new level's pairs.",
+     "summary": "Equations added step by step, ending with the coloured novelty formula.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 27,
+     "role": "gap",
+     "headline": "Prior novelty metrics are domain-specific, curriculum-agnostic or not scalable.",
+     "summary": "POET, Enhanced POET and DIPLR each shown with their encodings and drawbacks, then a summary list.",
+     "devices": [
+      "keyword_color",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 30,
+     "role": "method",
+     "headline": "CENIE is domain-agnostic, scalable and curriculum-aware.",
+     "summary": "Advantages added one bullet at a time.",
+     "devices": [
+      "progressive_build",
+      "checklist_callback",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 32,
+     "role": "method",
+     "headline": "CENIE novelty is added to the level-replay prioritization of PLR and ACCEL.",
+     "summary": "Replay-guided UED diagram, then the selection box changed to regret plus novelty.",
+     "devices": [
+      "diagram_morph",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 33,
+     "role": "method",
+     "headline": "Replay probability linearly interpolates rank-prioritized novelty and regret probabilities.",
+     "summary": "Rank prioritization function and the interpolated replay probability with coloured terms.",
+     "devices": [
+      "keyword_color",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 35,
+     "role": "setup",
+     "headline": "CENIE variants are compared with six baselines in Minigrid, BipedalWalker and CarRacing.",
+     "summary": "Baseline list, then domain list with environment images.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 37,
+     "role": "results",
+     "headline": "PLR-CENIE and ACCEL-CENIE outperform their predecessors on held-out Minigrid mazes.",
+     "summary": "Bar chart over eight test mazes, then boxes around the CENIE bars.",
+     "devices": [
+      "progressive_build",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 38,
+     "role": "results",
+     "headline": "On a much larger out-of-distribution maze CENIE raises PLR's success to ACCEL's level.",
+     "summary": "Video clip keyframe; the speaker reports out-of-distribution maze success.",
+     "devices": []
+    },
+    {
+     "page_start": 39,
+     "page_end": 39,
+     "role": "analysis",
+     "headline": "High-novelty replayed levels are more complex and diverse than low-novelty ones.",
+     "summary": "Two rows of replay-buffer levels over training, high versus low novelty.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 40,
+     "page_end": 40,
+     "role": "results",
+     "headline": "ACCEL-CENIE significantly outperforms ACCEL in BipedalWalker.",
+     "summary": "Aggregate normalized score intervals with the relevant rows boxed.",
+     "devices": [
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 41,
+     "page_end": 41,
+     "role": "analysis",
+     "headline": "CENIE variants achieve broader state-action coverage than their predecessors.",
+     "summary": "Video clip keyframe; the speaker describes coverage plots.",
+     "devices": []
+    },
+    {
+     "page_start": 42,
+     "page_end": 43,
+     "role": "analysis",
+     "headline": "ACCEL-CENIE progressively replays more challenging levels instead of staying in a comfort zone.",
+     "summary": "Difficulty thresholds and level ladder, then difficulty composition bars over training.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 44,
+     "page_end": 45,
+     "role": "results",
+     "headline": "PLR-CENIE leads on 20 held-out F1 tracks in CarRacing.",
+     "summary": "Track images and results table, then the CENIE column boxed.",
+     "devices": [
+      "table_highlight",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 46,
+     "page_end": 46,
+     "role": "analysis",
+     "headline": "Prioritizing novelty also finds levels with comparable or higher regret.",
+     "summary": "Regret-over-training curve of PLR versus PLR-CENIE.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 47,
+     "page_end": 47,
+     "role": "recap",
+     "headline": "CENIE quantifies novelty via state-action coverage and achieves state-of-the-art results in three domains.",
+     "summary": "Three-part bullet conclusion.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 48,
+     "page_end": 49,
+     "role": "closing",
+     "headline": "Related NeurIPS works are listed and questions invited.",
+     "summary": "List of related works, then Thank you / Q&A slide.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 50,
+     "page_end": 50,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "NeurIPS bumper frame with Q&A speech.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2024-oral-97977",
+   "contribution": "theory",
+   "archetype": "theory_first",
+   "hook": "Opens with background on Mendelian randomization and the instrumental variable assumptions.",
+   "takeaway": "Under three assumptions, the bi-directional MR model with some invalid instruments is fully identifiable, and a pseudo-residual-based algorithm estimates both causal effects.",
+   "topics": [
+    "causal inference",
+    "mendelian randomization",
+    "instrumental variables",
+    "identifiability"
+   ],
+   "n_slides": 15,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Bi-directional MR with some invalid instruments can be identified and estimated.",
+     "summary": "Title slide with authors, school and date.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Mendelian randomization estimates causal effects with genetic variants as instruments satisfying three assumptions, mostly in one direction.",
+     "summary": "Bullets on MR and IV assumptions with two causal graphs, ending with the note that bi-directional relations are common.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "question",
+     "headline": "How can valid IV sets for bi-directional MR be identified from observational data?",
+     "summary": "Large coloured question with a cartoon of question marks.",
+     "devices": [
+      "question_slide",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "context",
+     "headline": "The bi-directional MR model is defined by two structural equations with goals of finding valid IVs and estimating both effects.",
+     "summary": "Causal graph, TSLS estimator, boxed model definition and goals.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "example",
+     "headline": "In a five-variant example, correlations of pseudo-residuals with held-out variants separate valid from invalid IVs.",
+     "summary": "Graph and equations of a concrete model with zero and non-zero correlation conditions.",
+     "devices": []
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "theory",
+     "headline": "A non-zero correlation between a variant and the pseudo-residual of the rest marks the set as invalid.",
+     "summary": "Definition of pseudo-residual, Assumption 1, and the proposition in coloured boxes.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "Assumption 1 alone cannot detect all invalid IV sets, as a counterexample shows.",
+     "summary": "Question line, two graphs and correlation formulas of a counterexample.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "theory",
+     "headline": "Under generic identifiability, zero pseudo-residual correlations for every member certify a valid IV set.",
+     "summary": "Assumption 2 and the proposition in boxes.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "theory",
+     "headline": "A correlation-ratio test assigns each valid IV set to its causal direction.",
+     "summary": "Causal graph with coloured variant groups, Assumption 3 and the direction proposition.",
+     "devices": [
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "theory",
+     "headline": "Under Assumptions 1-3 the bi-directional MR model is fully identifiable.",
+     "summary": "Single boxed identifiability statement.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "overview",
+     "headline": "The PReBiM algorithm finds valid IV sets, then infers directions and estimates effects.",
+     "summary": "Two-step bullets, a graph with clustered IV sets and the algorithm box.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "results",
+     "headline": "PReBiM beats five baselines in correct selection rate and MSE across sample sizes and scenarios.",
+     "summary": "Full synthetic-data comparison table.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "results",
+     "headline": "On obesity and vitamin D data, PReBiM selects known valid IVs for each direction.",
+     "summary": "List of known valid IVs per direction and the selected genes.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "recap",
+     "headline": "The work gives identifiability conditions, a practical estimation algorithm and empirical validation.",
+     "summary": "Three conclusion bullets.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "closing",
+     "headline": "Thank you.",
+     "summary": "Thank-you slide with venue logo.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2024-oral-97978",
+   "contribution": "theory",
+   "archetype": "contribution_walkthrough",
+   "archetype_secondary": "theory_first",
+   "hook": "Opens with a primer on hippocampal place cells and the surprise that global remapping is independent of environment correlations.",
+   "takeaway": "Place-cell codes can store exponentially many contexts, but wide fields favour contextual capacity while narrow fields favour spatial resolution, and fields should be biased toward boundaries.",
+   "topics": [
+    "computational neuroscience",
+    "hippocampus",
+    "place cells",
+    "neural coding",
+    "fisher information"
+   ],
+   "n_slides": 14,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Increasing location resolution reduces contextual capacity in hippocampal codes.",
+     "summary": "Title slide with authors and university.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Place cells fire in single localized fields as a rodent moves through space.",
+     "summary": "Figure of a rodent track with coloured spike locations.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "contributions",
+     "headline": "The work characterizes how many contexts remapping can store, a capacity-resolution trade-off and optimal boundary bias.",
+     "summary": "Tuning curves and rate maps with bullets on remapping, ending with the three questions characterized.",
+     "devices": [
+      "progressive_build",
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "insight",
+     "headline": "Each environment is a low-dimensional manifold in firing-rate space, and contexts are separable if noise cannot push one onto another.",
+     "summary": "Rate maps next to manifold sketches, noise added as a blob in the second click.",
+     "devices": [
+      "progressive_build",
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "Two noise models are used: constant Gaussian and Poisson-like Gaussian noise.",
+     "summary": "Noise equations with their geometric effect on the manifold.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 11,
+     "role": "method",
+     "headline": "Two rooms are distinguishable when the minimum manifold distance exceeds a noise scale, whose distribution is asymptotically Gaussian.",
+     "summary": "Criterion, Gamma-Poisson room statistics and probability expression added step by step with a probability-versus-neurons plot.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 14,
+     "role": "method",
+     "headline": "A union-bound product ansatz gives a number of storable contexts that grows roughly exponentially with neurons.",
+     "summary": "Union bound, the M(N) approximation, then heatmaps of the exponent's dependence.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "results",
+     "headline": "Maximizing contextual capacity drives firing fields to be wide.",
+     "summary": "Grid of heatmaps of the capacity exponent over width and noise for two noise models and dimensions.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 18,
+     "role": "method",
+     "headline": "Spatial resolution is measured with the Cramér-Rao bound via the Fisher information of the rate code.",
+     "summary": "Bullets introducing a second objective, adding the bound and Fisher information formulas.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 22,
+     "role": "results",
+     "headline": "Weighting capacity against resolution moves the optimal field width from wide to narrow, matching ventral-dorsal stratification in rodents.",
+     "summary": "Tug-of-war bullets, objective functions, then optimal width plots and experimental evidence bullets.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 24,
+     "role": "method",
+     "headline": "Confusion peaks near boundaries, so place-field centers are drawn from a boundary-biased beta distribution.",
+     "summary": "Rate-distance surface with bullets, then a plot of beta distributions as the remedy.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 27,
+     "role": "results",
+     "headline": "Increasing bias moves the minimum distance from boundary to bulk, giving an optimal bias that depends on noise and width.",
+     "summary": "Three averaged distance surfaces at increasing bias, then an optimal-bias plot and a note on 2-D.",
+     "devices": [
+      "small_multiples",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "recap",
+     "headline": "Place codes store exponentially many contexts, optimal width depends on objective priority, and clustering near boundaries helps.",
+     "summary": "Main points and future directions with acknowledgements and funder logos.",
+     "devices": []
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "NeurIPS bumper frame with Q&A speech.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

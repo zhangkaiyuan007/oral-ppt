@@ -1,0 +1,967 @@
+{
+ "decks": [
+  {
+   "talk_id": "icml2025-oral-47203",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Recent frontier reasoning models are shown to report almost only math and code-generation benchmarks, so LLM reasoning is biased.",
+   "takeaway": "Training LLMs to predict code inputs and outputs in natural-language chain of thought, built from real-world code, condenses reasoning patterns that transfer across many reasoning domains.",
+   "topics": [
+    "large language models",
+    "reasoning",
+    "data synthesis",
+    "code",
+    "supervised fine-tuning"
+   ],
+   "n_slides": 27,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "CodeI/O condenses reasoning patterns via code input-output prediction.",
+     "summary": "Title page with authors and affiliations; the presenter explains he presents on behalf of the authors.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Even the most recent reasoning models focus mainly on math and code-generation reasoning.",
+     "summary": "Benchmark charts of Grok 4, DeepSeek R1 and Gemini 2.5 Pro are shown, then labels mark that nearly all reported benchmarks are math or code generation.",
+     "devices": [
+      "progressive_build",
+      "chart_annotation",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Reasoning is biased because well-prepared data exists only for math and code, while other reasoning domains have sparse data.",
+     "summary": "Logos of math and coding data sources are followed by a build listing logical, symbolic, science and language reasoning as data-sparse domains a good model should also learn.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 9,
+     "role": "insight",
+     "headline": "Code in the wild is a gold mine because it reflects diverse real needs and encodes universal reasoning primitives.",
+     "summary": "A build gives two reasons: real-world code covers contexts beyond algorithm and math problems, and programming keywords map to logic flow, state-space search, decision-tree traversal and modular decomposition.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 14,
+     "role": "gap",
+     "headline": "Raw code pretraining carries noisy reasoning signals and code-generation tasks constrain outputs to code syntax.",
+     "summary": "Past attempts are listed with star ratings and their pros and cons are revealed one by one in green and red.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 18,
+     "role": "insight",
+     "headline": "Predicting code inputs and outputs in natural-language chain of thought keeps reasoning condensed while making it transferable.",
+     "summary": "CodeI/O is introduced as predicting inputs and outputs in natural-language CoT at scale, its two advantages are added, and a cartoon contrasts constructing outputs with thinking through the program.",
+     "devices": [
+      "progressive_build",
+      "metaphor_figure",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "overview",
+     "headline": "The data construction pipeline turns raw code into input/output prediction training data with verification and revision.",
+     "summary": "The full pipeline diagram from raw code through transformation, sampling, prediction and revision is shown before the steps.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 21,
+     "role": "method",
+     "headline": "Step 1 collects raw code from sources such as GitHub and Python education corpora.",
+     "summary": "A dashed box highlights the raw-code sources on the pipeline diagram.",
+     "devices": [
+      "moving_highlight",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 24,
+     "role": "method",
+     "headline": "Step 2 transforms raw code into a unified format of reference code, input generator and natural-language query.",
+     "summary": "The highlight moves to the transformation stage while the three components and their purposes are added one by one.",
+     "devices": [
+      "moving_highlight",
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 28,
+     "role": "example",
+     "headline": "A messy raw code file becomes a clean query, input/output description and input generator.",
+     "summary": "One concrete raw code file is shown, then its transformed query, input/output description and input generator are added column by column.",
+     "devices": [
+      "progressive_build",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 30,
+     "role": "method",
+     "headline": "Step 3 samples input/output pairs by executing the code, so outputs are guaranteed correct.",
+     "summary": "The highlight moves to sampling and the speaker stresses that execution-derived outputs are 100% accurate.",
+     "devices": [
+      "moving_highlight",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 34,
+     "role": "method",
+     "headline": "Step 4 assembles supervised fine-tuning data whose prompts ask for the input or the output and whose responses are DeepSeek-V2.5 chain of thought.",
+     "summary": "The prompt and response composition for input and output prediction is built up under the highlighted assembly stage.",
+     "devices": [
+      "moving_highlight",
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 36,
+     "role": "example",
+     "headline": "Given a query and reference code, the model predicts the missing input or output with chain-of-thought reasoning.",
+     "summary": "A coin-change example shows the prompt, then the two CoT responses predicting the output and the input.",
+     "devices": [
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 41,
+     "role": "method",
+     "headline": "Step 5 verifies responses by re-execution and feeds the roughly 50% wrong ones back with feedback to produce CodeI/O++.",
+     "summary": "The revision stage is highlighted and the verification rules for output and input prediction and the re-generation step are added line by line.",
+     "devices": [
+      "moving_highlight",
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 42,
+     "page_end": 43,
+     "role": "example",
+     "headline": "A wrong first prediction plus negative verifier feedback is followed by a revised CoT that passes, concatenated into one response.",
+     "summary": "A full revised response is annotated with callouts for the wrong prediction, negative feedback, retry and positive feedback.",
+     "devices": [
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 44,
+     "page_end": 46,
+     "role": "method",
+     "headline": "The final 3.5M instances from 454.9K code files are used in a two-stage training before general SFT.",
+     "summary": "Data size and the two-stage training scheme are added line by line.",
+     "devices": [
+      "progressive_build",
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 47,
+     "page_end": 50,
+     "role": "setup",
+     "headline": "Four base models are evaluated on 14 reasoning tasks against stage-2-only and alternative stage-1 baselines.",
+     "summary": "Models, evaluation and baselines (other instruction data or raw-code pretraining in stage 1) are listed in a build.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 51,
+     "page_end": 51,
+     "role": "results",
+     "headline": "CodeI/O beats all baselines on most benchmarks and CodeI/O++ is consistently better still.",
+     "summary": "A bar chart of gains over the stage-2-only baseline across benchmarks with a box around the best other baselines.",
+     "devices": [
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 52,
+     "page_end": 53,
+     "role": "ablation",
+     "headline": "Removing wrong predictions does not help, and predicting both input and output beats predicting either alone.",
+     "summary": "A table of ablations on prediction direction and rejection sampling is shown, then two numbered conclusions are added.",
+     "devices": [
+      "table_highlight",
+      "takeaway_line",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 54,
+     "page_end": 55,
+     "role": "analysis",
+     "headline": "Regenerating WebInstruct with the same synthesizer still underperforms CodeI/O, so the gain is not just from a better synthesizer.",
+     "summary": "A controlled comparison of CodeI/O, vanilla WebInstruct and WebInstruct regenerated by DeepSeek-V2.5 on two models.",
+     "devices": [
+      "assertion_title",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 56,
+     "page_end": 58,
+     "role": "results",
+     "headline": "CodeI/O scales well with both data size and the number of input/output pairs per code sample.",
+     "summary": "Radar charts for random subsets of the data and for reduced test cases per sample are added side by side.",
+     "devices": [
+      "assertion_title",
+      "progressive_build",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 59,
+     "page_end": 59,
+     "role": "results",
+     "headline": "On the same raw code files, CodeI/O outperforms code-generation supervision and raw-code continued pretraining.",
+     "summary": "A bar chart of data formats with dashed boxes grouping CodeI/O, code generation and raw-code pretraining against a baseline line.",
+     "devices": [
+      "chart_annotation",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 60,
+     "page_end": 60,
+     "role": "ablation",
+     "headline": "Revising for a second turn gives no consistent gain, so CodeI/O++ keeps only one revision.",
+     "summary": "A line plot of average score across zero, one and two revision turns for two models.",
+     "devices": [
+      "question_slide",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 61,
+     "page_end": 61,
+     "role": "ablation",
+     "headline": "Two-stage training always beats one-stage training with CodeI/O data.",
+     "summary": "A table of first- and second-stage combinations with boxes grouping one-stage and two-stage rows and a side verdict.",
+     "devices": [
+      "table_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 62,
+     "page_end": 62,
+     "role": "extension",
+     "headline": "CodeI/O-style simulation data also brings cross-domain gains in RL with verifiable rewards.",
+     "summary": "A heatmap borrowed from another paper shows that RLVR on simulation data improves code, math, science, logic and table reasoning.",
+     "devices": [
+      "table_highlight",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 63,
+     "page_end": 63,
+     "role": "closing",
+     "headline": "Thanks for listening; the paper is linked by QR code.",
+     "summary": "Thank-you slide with a QR code to the paper.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2025-oral-47204",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "archetype_secondary": "problem_gap_fix",
+   "hook": "Graph foundation models are introduced as pre-training on graphs from diverse domains and tasks, unlike single-task GNNs.",
+   "takeaway": "Because different graph domains and tasks need different GNN architectures, AutoGFM customizes the architecture per dataset from invariant graph patterns instead of using one fixed hand-designed GNN.",
+   "topics": [
+    "graph foundation models",
+    "graph neural networks",
+    "neural architecture search",
+    "disentangled representation learning"
+   ],
+   "n_slides": 15,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "AutoGFM is an automated graph foundation model with adaptive architecture customization.",
+     "summary": "Title page with authors and Tsinghua University.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Graph foundation models pre-train on graphs from diverse domains and tasks so they adapt to many downstream graph tasks.",
+     "summary": "A figure contrasts traditional single-domain, single-task GNNs with cross-domain pretrained graph foundation models.",
+     "devices": [
+      "side_by_side",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Existing GNN-based graph foundation models rely on one hand-designed fixed architecture although different tasks and domains may need different ones.",
+     "summary": "The OFA-style unified pipeline is shown, then a red 'Cons' line states the reliance on fixed hand-designed GNNs.",
+     "devices": [
+      "progressive_build",
+      "paper_figure_paste",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 8,
+     "role": "motivating_evidence",
+     "headline": "Testing many GNN architectures across datasets shows the best architecture differs per dataset, which the authors call architecture inconsistency.",
+     "summary": "A heatmap of architecture performance per dataset with red blocks on the best architecture is added, followed by the paper's aim to move GFM architectures from hand-designed and fixed to automated and adaptive.",
+     "devices": [
+      "progressive_build",
+      "annotated_image",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "theory",
+     "headline": "Under architecture inconsistency, mainstream graph NAS methods suffer optimization conflicts and find suboptimal architectures.",
+     "summary": "Assumption 3.1 and Proposition 3.2 are stated with red side notes and a conclusion line about existing GNAS methods.",
+     "devices": [
+      "takeaway_line",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 12,
+     "role": "method",
+     "headline": "The key idea is to learn a mapping from graph data to architecture that depends only on invariant patterns, formalized as a mutual-information objective.",
+     "summary": "The key idea, an assumption decomposing graph data into invariant and variant parts, and the overall mutual-information objective are added in turn.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "overview",
+     "headline": "AutoGFM combines a disentangled contrastive graph encoder, invariant-guided architecture customization and a curriculum mechanism.",
+     "summary": "The full architecture diagram of AutoGFM is shown with a one-sentence description.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 16,
+     "role": "method",
+     "headline": "A disentangled contrastive graph encoder separates invariant and variant patterns with graph-level instance discrimination.",
+     "summary": "The encoder module is highlighted on the overview while its equations fill a panel over the rest of the diagram step by step.",
+     "devices": [
+      "moving_highlight",
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 20,
+     "role": "method",
+     "headline": "Invariant-guided architecture customization predicts per-layer operation choices from invariant patterns via prototypes and an auxiliary predictor.",
+     "summary": "The customization module is highlighted while the weight-sharing super-network, the prototype-based architecture predictor and the invariant-guided loss with Proposition 4.1 are added.",
+     "devices": [
+      "moving_highlight",
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 22,
+     "role": "method",
+     "headline": "A curriculum constraint on operation diversity keeps any single dataset from dominating the early architecture search.",
+     "summary": "The curriculum module is highlighted while the task loss and the coefficient-of-variation constraint are added.",
+     "devices": [
+      "moving_highlight",
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "results",
+     "headline": "AutoGFM outperforms vanilla GNNs, self-supervised methods and GFMs with manual or searched GNNs in pre-training and fine-tuning.",
+     "summary": "The paper's results table with grouped baseline labels and a bold takeaway line.",
+     "devices": [
+      "paper_table_paste",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "results",
+     "headline": "AutoGFM achieves the best few-shot performance on almost all datasets, showing fast adaptability.",
+     "summary": "The few-shot results table with baseline group labels and a takeaway line.",
+     "devices": [
+      "paper_table_paste",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "analysis",
+     "headline": "Customized architectures differ across datasets and often mix different operations across layers.",
+     "summary": "A heatmap of the operations chosen per layer for each dataset with two bullet observations.",
+     "devices": [
+      "paper_figure_paste",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "recap",
+     "headline": "The talk identified architecture inconsistency, showed it breaks mainstream GNAS, and proposed AutoGFM.",
+     "summary": "Summary bullets plus a future-work note and a banner calling it the first automated graph foundation model.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "closing",
+     "headline": "Thanks for listening; questions are welcome and the poster location is given.",
+     "summary": "Thank-you and Q&A slide with poster time and place.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2025-oral-47205",
+   "contribution": "theory",
+   "archetype": "theory_first",
+   "hook": "Learning-rate schedules are essential for training neural networks and LLMs but need manual tuning and a pre-specified budget.",
+   "takeaway": "A generalized online-to-nonconvex conversion shows schedule-free SGD is optimal for nonconvex nonsmooth optimization and explains why its interpolation parameter should be close to one.",
+   "topics": [
+    "optimization theory",
+    "nonconvex optimization",
+    "online learning",
+    "learning rate schedules"
+   ],
+   "n_slides": 10,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Schedule-free SGD is also effective for nonconvex optimization through a general online-to-nonconvex conversion.",
+     "summary": "Title page with the presenter and coauthors.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 8,
+     "role": "gap",
+     "headline": "Learning-rate schedules are essential but require manual tuning and a pre-specified optimization budget, even in LLM training.",
+     "summary": "The SGD-style update with a learning rate is written, then pros, cons and examples of LLaMA and DeepSeek schedules are added line by line.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 15,
+     "role": "gap",
+     "headline": "Schedule-free methods perform impressively in practice, but their theory covers only convex problems and does not match practical hyperparameters.",
+     "summary": "Schedule-free methods, their AlgoPerf win and training curves against tuned schedules are shown, then two theory limitations are added.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 22,
+     "role": "contributions",
+     "headline": "This work proves schedule-free SGD optimal for nonconvex nonsmooth problems via a generalized online-to-nonconvex conversion that also explains the practical hyperparameter choice.",
+     "summary": "The scope bullets are revealed one by one: the nonconvex analysis, optimality, the generalized conversion and the hyperparameter explanation.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 24,
+     "role": "context",
+     "headline": "Schedule-free SGD keeps an average of the iterates and queries gradients at an interpolation with parameter kappa, with no schedule.",
+     "summary": "The update equations are shown with a geometric diagram of the iterates; the speaker notes that kappa near one works in practice but convex theory cannot explain it.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 30,
+     "role": "context",
+     "headline": "The setting is Lipschitz, bounded-below, well-behaved functions with convergence measured by an approximate Goldstein stationarity.",
+     "summary": "Function-class assumptions and the lambda-epsilon stationarity notion are added step by step, ending with the claim that schedule-free SGD attains the optimal rate.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 34,
+     "role": "context",
+     "headline": "Online-to-nonconvex conversion lets an online learner choose the update so that low regret yields optimal convergence.",
+     "summary": "The framework and a small diagram of the iterate update are introduced, then the correspondence OMD to SGDM, FTRL to Adam and regret to convergence is added.",
+     "devices": [
+      "progressive_build",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 38,
+     "role": "theory",
+     "headline": "The generalized conversion lets the algorithm choose where the gradient is sampled and bounds stationarity by regret plus a function-difference term.",
+     "summary": "The generalized update with an arbitrary point x_t is drawn, a bold takeaway is added, then an informal theorem is stated.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 42,
+     "role": "method",
+     "headline": "With a smart choice of x_t and optimistic mirror descent as the learner, the conversion yields schedule-free SGD, proven optimal with kappa close to one.",
+     "summary": "The OMD-to-schedule-free-SGD correspondence is highlighted in red, then the optimality claim and the kappa-close-to-one explanation are added.",
+     "devices": [
+      "progressive_build",
+      "assertion_title",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 43,
+     "page_end": 45,
+     "role": "non_content",
+     "headline": "The reference list and a venue bumper appear while the speaker thanks the audience and takes questions.",
+     "summary": "Bibliography page, an ICML bumper and the bibliography again during Q&A.",
+     "devices": []
+    },
+    {
+     "page_start": 46,
+     "page_end": 46,
+     "role": "backup",
+     "headline": "The generalized conversion slide is revisited to answer a question about choosing x_t.",
+     "summary": "During Q&A the generalized conversion and informal theorem are shown again while the speaker explains how the sum term is bounded.",
+     "devices": []
+    },
+    {
+     "page_start": 47,
+     "page_end": 47,
+     "role": "non_content",
+     "headline": "The venue bumper ends the recording.",
+     "summary": "ICML bumper frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2025-oral-47206",
+   "contribution": "empirical_study",
+   "archetype": "question_driven",
+   "archetype_secondary": "empirical_study",
+   "hook": "In-context learning is known to emerge from data properties but also to be transient, raising why it emerges only to fade later in training.",
+   "takeaway": "ICL is transient because it competes with a slower hybrid context-constrained in-weights strategy, yet it emerges because that strategy shares and builds the circuitry ICL needs: strategy coopetition.",
+   "topics": [
+    "in-context learning",
+    "training dynamics",
+    "mechanistic interpretability",
+    "transformers"
+   ],
+   "n_slides": 14,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Strategy coopetition explains the emergence and transience of in-context learning.",
+     "summary": "Title page with authors and Gatsby and Google DeepMind logos.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "gap",
+     "headline": "Data properties drive ICL emergence, but emergent ICL may be transient, so it is unclear why it emerges only to fade away.",
+     "summary": "Bullets define ICL versus in-weights learning, cite burstiness as a driver and transience as a puzzle, ending with a bold question.",
+     "devices": [
+      "question_slide",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "contributions",
+     "headline": "The asymptotic strategy is a mix of ICL and IWL that shares subcircuits with ICL and both competes and cooperates with it.",
+     "summary": "A numbered list of three surprising findings, ending with the term strategy coopetition.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 9,
+     "role": "motivating_evidence",
+     "headline": "Two-layer attention-only transformers trained on Omniglot sequences reproduce transient ICL while IWL stays near zero.",
+     "summary": "The training sequence format and ICL/IWL evaluation sequences are built up beside accuracy curves where ICL rises then decays, ending with the question why IWL stays near zero.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 12,
+     "role": "results",
+     "headline": "The asymptotic strategy is context-constrained in-weights learning, a hybrid that uses only label information from context.",
+     "summary": "A CIWL evaluation sequence is added to the setup and its curve rises as ICL fades.",
+     "devices": [
+      "progressive_build",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "setup",
+     "headline": "A flip evaluator identifies which strategy dominates at each point in training.",
+     "summary": "The full set of train, IWL, ICL, CIWL and flip evaluation sequences beside their accuracy curves.",
+     "devices": [
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 15,
+     "role": "analysis",
+     "headline": "Patching end-of-training Layer 2 weights leaves ICL emergence largely unchanged, so Layer 2 is shared between ICL and CIWL.",
+     "summary": "The baseline curves are shown faded, then the patched-run curves are overlaid.",
+     "devices": [
+      "assertion_title",
+      "before_after",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 19,
+     "role": "analysis",
+     "headline": "Patching earlier Layer 1 weights into later checkpoints makes them behave like the earlier point, so Layer 1 dynamics drive the switch to CIWL.",
+     "summary": "Patched curves from successively later patch points are overlaid on the faded baseline with vertical lines marking patch times.",
+     "devices": [
+      "assertion_title",
+      "progressive_build",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 22,
+     "role": "analysis",
+     "headline": "ICL uses the induction circuit while CIWL keeps the same Layer 2 induction head but has Layer 1 attend to itself.",
+     "summary": "A two-layer attention diagram is drawn for the ICL circuit, then the CIWL circuit is overlaid in green, ending with the question why ICL emerges at all.",
+     "devices": [
+      "progressive_build",
+      "semantic_color",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 27,
+     "role": "analysis",
+     "headline": "ICL does not emerge quickly on ICL-only data, but clamping Layer 2 weights from a CIWL-only run makes it emerge.",
+     "summary": "An ICL-only loss curve stays near chance, then curves with clamped Layer 2 weights from various CIWL checkpoints drop sharply, with a box marking the fast-emerging runs.",
+     "devices": [
+      "assertion_title",
+      "progressive_build",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "insight",
+     "headline": "ICL appears because it is useful, lies on the path to the CIWL strategy, and is faster than the slowly emerging CIWL.",
+     "summary": "Three numbered bullets (useful, on the way, fast) state the coopetition explanation.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 30,
+     "role": "analysis",
+     "headline": "A toy model of four vectors trained by gradient descent reproduces the transient rise and fall of one mechanism.",
+     "summary": "An underbraced loss with ICL, CIWL and competition terms is shown with loss curves, then circles mark the crossover point.",
+     "devices": [
+      "toy_example",
+      "equation_annotation",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 31,
+     "role": "recap",
+     "headline": "Models are highly dynamical, later strategies can shape earlier ones, and strategies can cooperate as well as compete.",
+     "summary": "A numbered list of four general takeaways with key words in bold.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 32,
+     "role": "closing",
+     "headline": "The talk is dedicated to the memory of coauthor Felix Hill.",
+     "summary": "A dedication slide with a photo and a quotation.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2025-oral-47207",
+   "contribution": "empirical_study",
+   "contribution_secondary": "benchmark_dataset",
+   "archetype": "question_driven",
+   "archetype_secondary": "empirical_study",
+   "hook": "The speakers pose one simple question: does causal representation learning work on real-world data?",
+   "takeaway": "On a simple real optical system with known ground truth, all tested causal representation learning methods fail, and for one of them the cause is ordinary sensor measurement noise that synthetic benchmarks omit.",
+   "topics": [
+    "causal representation learning",
+    "causal inference",
+    "real-world benchmarks",
+    "representation learning"
+   ],
+   "n_slides": 18,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "This talk sanity-checks causal representation learning on a simple real-world system.",
+     "summary": "Title over a photo of an aircraft model in a wind tunnel, with the two presenters and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 13,
+     "role": "context",
+     "headline": "Causal representation learning aims to recover causally related latent factors from high-dimensional data, with uses such as gene regulation and climate modes.",
+     "summary": "A pipeline diagram is built from observed data to latent factors, mixing function, CRL algorithm and recovered causal model, then the data-generating part is mapped to biology and climate examples.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "gap",
+     "headline": "CRL is validated on a thriving ecosystem of synthetic benchmarks but on no real dataset with a ground truth.",
+     "summary": "Four synthetic benchmark images (Interventional Pong, Causal3DIdent, CausalCircuit, CausalWorld) under a claim title.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 21,
+     "role": "method",
+     "headline": "A light tunnel with controllable light colour and polarizer angles produces camera images through a simple, physically known mixing.",
+     "summary": "The Causal Chamber light tunnel is shown, its components are labelled on an exploded view, and the inputs, output images, linear colour response and Malus' law are revealed.",
+     "devices": [
+      "progressive_build",
+      "annotated_image",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 25,
+     "role": "setup",
+     "headline": "The tunnel's inputs serve as causal factors, the tunnel as the real mixing transformation and its images as data, so recovered factors can be compared with ground truth.",
+     "summary": "The CRL pipeline diagram returns and is filled with the light-tunnel inputs, the tunnel and its images.",
+     "devices": [
+      "recurring_motif",
+      "progressive_build",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 27,
+     "role": "limitations",
+     "headline": "Only the assumptions about the mixing transformation are tested, since latent factors are sampled exactly as each method assumes.",
+     "summary": "A disclaimer banner over the wind-tunnel photo.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 29,
+     "role": "results",
+     "headline": "Despite replicating original results with author guidance, all three CRL methods fail on the real data.",
+     "summary": "Thumbnails of three tested methods' papers, then a green verdict line beneath them.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 34,
+     "role": "results",
+     "headline": "Contrastive CRL's estimated causal graph on real images does not match the ground truth.",
+     "summary": "The other methods are dimmed, then the CCRL pipeline from sampled ground truth through the light tunnel and images to the estimated graph is built and compared.",
+     "devices": [
+      "spotlight_dim",
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 37,
+     "role": "setup",
+     "headline": "A synthetic ablation replaces the real tunnel with a simulator whose fidelity is raised until real and simulated images look alike.",
+     "summary": "A question title asks what real phenomena made the algorithms fail, the simulator is placed in the pipeline, and real and simulated images are shown side by side.",
+     "devices": [
+      "question_slide",
+      "side_by_side",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 39,
+     "role": "analysis",
+     "headline": "Two methods still fail on synthetic data, but Contrastive CRL recovers the ground-truth graph from simulated images.",
+     "summary": "The two failing methods get a cross mark, then CCRL's estimates on real and on simulated images are compared with the ground truth.",
+     "devices": [
+      "side_by_side",
+      "failure_gallery"
+     ]
+    },
+    {
+     "page_start": 40,
+     "page_end": 41,
+     "role": "analysis",
+     "headline": "The missing ingredient is measurement noise from the real camera sensor, which breaks the bijective-mixing assumption.",
+     "summary": "A camera with an enlarged sensor inset illustrates the noise that synthetic benchmarks lack.",
+     "devices": [
+      "assertion_title",
+      "zoom_inset"
+     ]
+    },
+    {
+     "page_start": 42,
+     "page_end": 42,
+     "role": "limitations",
+     "headline": "This is a sanity check, not a benchmark to overfit to: passing it does not mean a method works elsewhere.",
+     "summary": "A second disclaimer banner over the wind-tunnel photo.",
+     "devices": [
+      "takeaway_line",
+      "bookend"
+     ]
+    },
+    {
+     "page_start": 43,
+     "page_end": 43,
+     "role": "closing",
+     "headline": "The paper, datasets and simulators are linked and the poster session is announced.",
+     "summary": "Links to paper, datasets and simulators, a poster pointer and institution logos.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 44,
+     "page_end": 44,
+     "role": "non_content",
+     "headline": "The venue bumper is shown while questions are answered.",
+     "summary": "ICML bumper frame with Q&A speech attached.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

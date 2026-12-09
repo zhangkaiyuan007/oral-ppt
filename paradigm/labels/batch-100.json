@@ -1,0 +1,913 @@
+{
+ "decks": [
+  {
+   "talk_id": "iclr2023-oral-12769",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Opens on PDEs as continuous vector fields and the intractable cost of solving them on finely discretized meshes.",
+   "takeaway": "Building the reduced-order manifold on the continuous field with an implicit neural representation, and evolving its latent code with the PDE itself, gives discretization-agnostic, memory-light and orders-of-magnitude faster simulation.",
+   "topics": [
+    "pde simulation",
+    "reduced-order modeling",
+    "implicit neural representations",
+    "physics-based simulation"
+   ],
+   "n_slides": 31,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "CROM builds continuous reduced-order models of PDEs with implicit neural representations.",
+     "summary": "Title slide with authors, affiliations and a QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Many science problems are PDEs over spatiotemporal continuous vector fields.",
+     "summary": "The general PDE form is shown with diffusion, Navier-Stokes and elastodynamics as examples.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Discretizing the field with a large number of spatial samples makes simulation intractable for time-critical use.",
+     "summary": "A video clip and a high-resolution mesh (66,608 vertices) illustrate spatial discretization; red text then states the computational cost problem.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 8,
+     "role": "method",
+     "headline": "An implicit neural representation maps a low-dimensional latent vector and a position to the continuous field.",
+     "summary": "The INR architecture g(x, q) is drawn with the latent dimension r much smaller than the full degrees of freedom highlighted; training details are deferred to the paper.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 10,
+     "role": "gap",
+     "headline": "Prior ROMs are tied to the discretization while CROM represents the continuous field and removes those limits.",
+     "summary": "Prior ROMs (PCA, POD, autoencoders) are listed with discretization-dependent architecture, memory and no adaptive resolution; CROM is then revealed below with the matching advantages in green.",
+     "devices": [
+      "side_by_side",
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 13,
+     "role": "overview",
+     "headline": "Latent dynamics run as a loop of network inference, PDE time-stepping and network inversion.",
+     "summary": "The three-step latent-space dynamics loop is shown, with the note that networks only serve as spatial representations and do not learn the PDE, and listed benefits.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 16,
+     "role": "method",
+     "headline": "Network inference recovers the field and its spatial gradients at any point by differentiating the INR.",
+     "summary": "The loop dims all but step 1; the INR is shown outputting the field and its derivatives via autodiff or finite differences.",
+     "devices": [
+      "spotlight_dim",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 20,
+     "role": "method",
+     "headline": "Time-stepping uses the original PDE with its boundary conditions, so no neural network enters the dynamics and physics is conserved.",
+     "summary": "The loop highlights step 2; the per-sample explicit update is written out with callouts on the PDE term and a boxed takeaway.",
+     "devices": [
+      "spotlight_dim",
+      "equation_annotation",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 24,
+     "role": "method",
+     "headline": "Network inversion finds a single latent vector whose INR outputs match the updated field at all samples.",
+     "summary": "Copies of the INR at each sample point are built up with the least-squares goal of fitting all updated values.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 31,
+     "role": "method",
+     "headline": "Because the least-squares system is overdetermined, inversion needs only a small subset of sample points.",
+     "summary": "The boxed least-squares formula first carries the issue of needing all 3 million points; the sum is then restricted to a subset of 50 points chosen by stochastic or greedy sampling.",
+     "devices": [
+      "boxed_formula",
+      "problem_solution_pair",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 33,
+     "role": "results",
+     "headline": "On a thermodynamics PDE CROM with 22 samples keeps error near the full 501-sample solve.",
+     "summary": "A video and a plot compare ground truth, full sampling, CROM's optimal sampling and naive uniform sampling with their errors.",
+     "devices": []
+    },
+    {
+     "page_start": 34,
+     "page_end": 35,
+     "role": "analysis",
+     "headline": "CROM's reduced solver conserves energy because its latent dynamics are completely PDE-based.",
+     "summary": "An energy plot shows total energy constant while stored and escaped energy exchange; a line notes the physics respect.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 37,
+     "role": "results",
+     "headline": "CROM outperforms traditional and convolutional-autoencoder ROMs on transport-dominated advection.",
+     "summary": "A video then an advection plot with zoomed insets compares ground truth, POD, a convolutional autoencoder and ours, with a bottom verdict.",
+     "devices": [
+      "zoom_inset",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 41,
+     "role": "results",
+     "headline": "On Navier-Stokes the latent dynamics track ground truth through bifurcation and beyond the training time range.",
+     "summary": "Video clips are followed by a ground-truth vs ours strip across steady state, bifurcation and vortex shedding, marking the training range and the extrapolation.",
+     "devices": [
+      "side_by_side",
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 42,
+     "page_end": 42,
+     "role": "results",
+     "headline": "CROM beats both autoencoder and POD ROMs on Navier-Stokes reconstruction at the same latent dimension.",
+     "summary": "Flow snapshots of ours, autoencoder and POD sit beside bar charts of reconstruction error, with a verdict line.",
+     "devices": [
+      "side_by_side",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 43,
+     "page_end": 44,
+     "role": "results",
+     "headline": "On solid mechanics CROM runs 41-109 times faster than the full-order model.",
+     "summary": "A video of the reduced simulation with few sample points is followed by a bar chart of wall-clock speedups on CPU and GPUs.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 45,
+     "page_end": 47,
+     "role": "results",
+     "headline": "CROM uses less memory and reaches lower error than POD and autoencoder ROMs across latent dimensions.",
+     "summary": "A video of deformation across material properties is followed by memory and accuracy plots against latent dimension.",
+     "devices": []
+    },
+    {
+     "page_start": 48,
+     "page_end": 50,
+     "role": "extension",
+     "headline": "The discretization-agnostic formulation enables model reduction for point-cloud MPM and adaptive meshing.",
+     "summary": "A video of material-point-method reduction, then prior fixed-mesh ROMs shown facing an accuracy/efficiency dilemma, then a video of adaptive meshing.",
+     "devices": [
+      "side_by_side",
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 51,
+     "page_end": 51,
+     "role": "extension",
+     "headline": "A model trained on low-resolution simulation runs zero-shot at higher resolution.",
+     "summary": "Training data, ours and test data point clouds are shown side by side.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 52,
+     "page_end": 54,
+     "role": "outlook",
+     "headline": "CROM points toward a unified kitchen-sink reduced-order model for arbitrary geometries, materials and deformations.",
+     "summary": "Future opportunities build from a unified ML framework for discretized data to a kitchen-sink photo labelled with the vision.",
+     "devices": [
+      "progressive_build",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 55,
+     "page_end": 55,
+     "role": "closing",
+     "headline": "The team thanks the audience and links the project page.",
+     "summary": "Thanks slide with team photos, names, logos and a QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 56,
+     "page_end": 56,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR logo frame.",
+     "devices": []
+    },
+    {
+     "page_start": 57,
+     "page_end": 59,
+     "role": "backup",
+     "headline": "Slides are revisited during Q&A.",
+     "summary": "The accuracy plot, latent dynamics loop and network inference slides are shown again during questions.",
+     "devices": []
+    },
+    {
+     "page_start": 60,
+     "page_end": 60,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR logo frame.",
+     "devices": []
+    },
+    {
+     "page_start": 61,
+     "page_end": 62,
+     "role": "backup",
+     "headline": "Slides are revisited during Q&A.",
+     "summary": "The latent dynamics loop and PDE time-stepping slides are shown again.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12771",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Opens with physical dynamics in weather forecasting and heart electrical activity, and deep learning as a tool to model them.",
+   "takeaway": "DINo combines implicit neural representations with a neural ODE to forecast PDEs continuously in space and time, generalizing to new grids, geometries and time horizons.",
+   "topics": [
+    "pde forecasting",
+    "implicit neural representations",
+    "neural ode",
+    "physical dynamics"
+   ],
+   "n_slides": 14,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "DINo forecasts PDE dynamics continuously with implicit neural representations.",
+     "summary": "Title slide with authors, affiliations and a QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Deep learning is increasingly used to extract and predict physical dynamics from data.",
+     "summary": "Weather and heart images are followed by a box stating the goal of learning dynamics in space and time.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 9,
+     "role": "context",
+     "headline": "Recent models each offer one capability: time-continuous forecasts, point-cloud input, discretization-invariant maps or coordinate queries.",
+     "summary": "Neural ODE, GNN, FNO and coordinate-based models are introduced one at a time with a callout naming each capability, then shown together.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 17,
+     "role": "question",
+     "headline": "The goal is one model with both spatial and temporal flexibility.",
+     "summary": "A list of desirable properties is built item by item with small figures: free-form inputs and domains, new grids, arbitrary query points, new initial conditions and extrapolation beyond the training horizon.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "signpost",
+     "headline": "The talk now introduces DINo.",
+     "summary": "Full-slide divider 'We introduce DINo'.",
+     "devices": []
+    },
+    {
+     "page_start": 19,
+     "page_end": 23,
+     "role": "overview",
+     "headline": "DINo encodes free-form observations to a latent, unrolls it with a neural ODE, and decodes with a space-continuous INR.",
+     "summary": "The encode / dynamics / decode pipeline is described step by step as bullets beside a fixed diagram, ending with INRs used for both encoding and decoding.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 25,
+     "role": "context",
+     "headline": "INRs represent continuous data with coordinate-based networks fitted by gradient descent.",
+     "summary": "A primer on INRs with periodic activations and an MSE fitting objective.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 28,
+     "role": "method",
+     "headline": "A hypernetwork decodes the latent into INR parameters, and auto-decoding inverts it to encode observations.",
+     "summary": "The hypernetwork modulation and auto-decoding objective are introduced on a diagram, noting multiple samples share one decoder.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 31,
+     "role": "overview",
+     "headline": "At inference DINo auto-decodes the initial condition, integrates the ODE, and decodes at any time and point.",
+     "summary": "The full inference diagram is reassembled stage by stage with the matching equations on top.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 33,
+     "role": "method",
+     "headline": "DINo is trained in two stages: auto-decoding latents for all frames, then fitting the ODE on those latents.",
+     "summary": "Two diagrams show the decoder training stage and the dynamics fitting stage.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 36,
+     "role": "method",
+     "headline": "Shift-modulated multiplicative filter networks give a space-time separation of variables.",
+     "summary": "MFNs as combinations of spatial basis functions are introduced, then latent shift modulation, then the separation formula with annotated terms.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 39,
+     "role": "setup",
+     "headline": "DINo is evaluated on varied scenarios, PDEs and baselines matching the flexibility requirements.",
+     "summary": "Evaluation scenarios reuse the requirement figures, followed by 2D, spherical and real sea-surface data, and discretized, neural-operator and temporal-INR baselines.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 40,
+     "page_end": 40,
+     "role": "results",
+     "headline": "DINo reaches state-of-the-art forecasting with better extrapolation, grid adaptation and spatial interpolation.",
+     "summary": "A video clip shows results on Navier-Stokes and shallow water while the speaker summarizes the comparisons.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 41,
+     "page_end": 43,
+     "role": "recap",
+     "headline": "DINo is a space- and time-continuous PDE forecaster combining INRs and ODEs for spatiotemporal generalization.",
+     "summary": "Take-home messages build up, then paper and code QR codes with contact emails.",
+     "devices": [
+      "progressive_build",
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12772",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Opens with a TL;DR: if you train a model on 3D molecular structures, pre-train it by denoising.",
+   "takeaway": "Denoising 3D structures is equivalent to learning an approximate force field and is an effective pre-training objective that sets state of the art on molecular property prediction.",
+   "topics": [
+    "molecular property prediction",
+    "pre-training",
+    "denoising",
+    "graph neural networks"
+   ],
+   "n_slides": 22,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Pre-training via denoising improves molecular property prediction.",
+     "summary": "Title slide with author list and QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "contributions",
+     "headline": "Models taking 3D structures should be pre-trained by denoising.",
+     "summary": "A TL;DR sentence beside the pre-train/fine-tune diagram and a learning curve where the pre-trained model beats prior methods.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "context",
+     "headline": "The task maps a 3D molecule, represented as a graph of atoms, to a scalar property such as energy.",
+     "summary": "The property-prediction goal is shown, then a water molecule as raw point input and as a graph.",
+     "devices": []
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "overview",
+     "headline": "Pre-training predicts noise added to atom coordinates and fine-tuning swaps in an energy head.",
+     "summary": "Pipeline diagram of denoising pre-training on dataset A and energy fine-tuning on dataset B.",
+     "devices": []
+    },
+    {
+     "page_start": 6,
+     "page_end": 9,
+     "role": "method",
+     "headline": "Denoising is self-supervised, fills the absence of 3D pre-training methods, and scales to large datasets.",
+     "summary": "The question 'why pre-train via denoising?' is answered with three bullets revealed one at a time.",
+     "devices": [
+      "question_slide",
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 14,
+     "role": "method",
+     "headline": "Under a Gaussian-mixture approximation of the Boltzmann distribution, denoising equals learning the force field.",
+     "summary": "Forces are cast as the score of the Boltzmann distribution, a toy density with equilibrium points is approximated by Gaussians, and the resulting denoising objective is boxed and labelled.",
+     "devices": [
+      "assertion_title",
+      "toy_example",
+      "equation_annotation",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 16,
+     "role": "setup",
+     "headline": "PCQM4Mv2 is a large equilibrium dataset suited to pre-training, overlapping QM9 in composition.",
+     "summary": "A table compares QM9 and PCQM4Mv2 with red annotations, then a histogram and Venn diagram of composition overlap.",
+     "devices": [
+      "table_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "results",
+     "headline": "The pre-trained model reaches state of the art on 10 of 12 QM9 targets.",
+     "summary": "QM9 results table with the best entries and the pre-trained column marked.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "results",
+     "headline": "Pre-training significantly improves DES15K and beats 2D graph pre-training.",
+     "summary": "DES15K dimer example, atom-type overlap bars and a bar chart of test error per method.",
+     "devices": []
+    },
+    {
+     "page_start": 19,
+     "page_end": 20,
+     "role": "results",
+     "headline": "On OC20 pre-training helps, with in-domain pre-training speeding convergence.",
+     "summary": "A video clip then OC20 validation curves for no pre-training and pre-training on PCQM4Mv2 or OC20.",
+     "devices": []
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "analysis",
+     "headline": "Frozen denoising representations are useful out of the box.",
+     "summary": "Curves compare decoder training on random features, frozen pre-trained features and full fine-tuning.",
+     "devices": [
+      "assertion_title",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "results",
+     "headline": "The benefit of pre-training grows as downstream data shrinks.",
+     "summary": "Data scaling curves on QM9 with and without pre-training.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "results",
+     "headline": "More pre-training data improves downstream performance.",
+     "summary": "Test MAE falls as PCQM4Mv2 pre-training size grows for two models.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "results",
+     "headline": "Pre-training keeps helping up to 1-billion-parameter GNNs.",
+     "summary": "Model scaling curves on OC20 across model sizes.",
+     "devices": []
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "extension",
+     "headline": "GNS-TAT, a tailored activation transform, gives GNNs better initialization.",
+     "summary": "GNS and GNS-TAT block diagrams side by side with the changes in red.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12773",
+   "contribution": "empirical_study",
+   "contribution_secondary": "method",
+   "archetype": "diagnosis_then_fix",
+   "hook": "Opens with a chest X-ray classifier that relies on a hospital-specific token and fails at new hospitals.",
+   "takeaway": "ERM-trained networks already learn the core features, so simply re-training the last layer on group-balanced data gives state-of-the-art robustness to spurious correlations.",
+   "topics": [
+    "spurious correlations",
+    "group robustness",
+    "distribution shift",
+    "representation learning"
+   ],
+   "n_slides": 19,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Last-layer re-training is sufficient for robustness to spurious correlations.",
+     "summary": "Title slide topped by the DFR schematic of a network with a re-trained linear layer.",
+     "devices": [
+      "teaser_on_title"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Models with high average accuracy can rely on spurious features that break at test time.",
+     "summary": "An X-ray classifier is shown predicting correctly from a hospital token, then failing when the token is absent.",
+     "devices": [
+      "progressive_build",
+      "annotated_image",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 7,
+     "role": "context",
+     "headline": "Group robustness defines groups by label and spurious attribute, and ERM does poorly on rare minority groups.",
+     "summary": "Waterbirds 2x2 grid with group fractions annotated, then average vs worst-group error bars under ERM.",
+     "devices": [
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 11,
+     "role": "gap",
+     "headline": "Prior group-robustness methods use or estimate group labels but are unstable and hyperparameter-dependent.",
+     "summary": "Group DRO and label-estimation methods are introduced with their objectives, ending with a table of group-information requirements and accuracies.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "contributions",
+     "headline": "ERM networks learn core features well, so re-training only the last layer removes reliance on spurious ones.",
+     "summary": "Contribution statement with a network diagram separating background and bird features.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 14,
+     "role": "motivating_evidence",
+     "headline": "An ERM model on Waterbirds classifies foreground-only images nearly as well as a balanced-data model.",
+     "summary": "Original, foreground-only and background-only images above a table of worst-group accuracy; the key entry is then boxed.",
+     "devices": [
+      "table_highlight",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "method",
+     "headline": "DFR trains with ERM, then re-trains a new last layer on reweighted group-balanced data.",
+     "summary": "Two-stage description with a diagram from biased training data to re-trained linear head.",
+     "devices": []
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "setup",
+     "headline": "DFR is tested on CelebA, MultiNLI and CivilComments as well as Waterbirds.",
+     "summary": "Dataset description tables pasted from the paper.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 18,
+     "role": "results",
+     "headline": "DFR matches Group DRO worst-group accuracy without group labels during feature learning.",
+     "summary": "Worst-group accuracy table with Group DRO and ERM rows highlighted, then the DFR row highlighted.",
+     "devices": [
+      "table_highlight",
+      "moving_highlight"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 20,
+     "role": "results",
+     "headline": "DFR on ImageNet-pretrained models greatly improves background robustness.",
+     "summary": "Pretrained models' background reliance is introduced with ImageNet-9 examples, then accuracy curves across test splits for DFR and the baseline.",
+     "devices": []
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "analysis",
+     "headline": "GradCAM shows DFR attends to the foreground object rather than the background.",
+     "summary": "Pairs of GradCAM maps for the baseline and DFR.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "results",
+     "headline": "DFR performs strongly on the WILDS leaderboard for subpopulation shift.",
+     "summary": "FMoW and CivilComments leaderboard tables with the DFR rows boxed.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "results",
+     "headline": "An independent study found DFR a strong baseline, best on average across tasks.",
+     "summary": "Bar chart and table from another group's study with the DFR row highlighted.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "recap",
+     "headline": "ERM representations suffice; re-training the last layer is simple and fixes biases of large pretrained models.",
+     "summary": "Summary bullets on representation learning, DFR and practical advantages, with a poster pointer.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-13383",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Opens with real-time uses such as live broadcasting and conferences that need simultaneous translation.",
+   "takeaway": "Treating the moments of starting translation as hidden events of a hidden Markov model lets HMT learn when to translate and reach state-of-the-art simultaneous translation.",
+   "topics": [
+    "simultaneous machine translation",
+    "hidden markov model",
+    "transformer",
+    "natural language processing"
+   ],
+   "n_slides": 12,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Hidden Markov Transformer for simultaneous machine translation.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "A SiMT model must decide when to start translating each target token while reading the source.",
+     "summary": "Task definition with a read/write example table; the question of when to start translating is added in a callout.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Translation moments are hidden inside the model while supervision only covers the observed target sequence.",
+     "summary": "A diagram builds from 'moments of starting translating' to hidden vs observed, a red cross marking the lack of correspondence, and HMT linking the two as hidden and observed events.",
+     "devices": [
+      "progressive_build",
+      "problem_solution_pair",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "overview",
+     "headline": "HMT produces K states per target token, selects one, and emits the token from it.",
+     "summary": "Pipeline bullets and the paper's illustration of the hidden Markov decoder.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 10,
+     "role": "method",
+     "headline": "States attend to increasing source prefixes, a confidence selects one, and the token is emitted from it.",
+     "summary": "The three steps are added one per click with their equations alongside a states/select/emit diagram.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 14,
+     "role": "method",
+     "headline": "HMT trains with marginal likelihood, a latency loss and a state loss combined into one objective.",
+     "summary": "Loss terms are added one at a time with callouts, ending with the total objective whose terms are labelled.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "results",
+     "headline": "HMT matches full-sentence translation quality while lagging about 8 tokens.",
+     "summary": "BLEU vs average-lagging curves on three settings with the HMT region boxed and a verdict bar.",
+     "devices": [
+      "chart_annotation",
+      "takeaway_line",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "analysis",
+     "headline": "HMT starts translating at moments where it can generate tokens accurately.",
+     "summary": "Bar charts of token accuracy by confidence and BLEU by selection probability.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "analysis",
+     "headline": "A German-English case shows HMT selecting among its states for each target token.",
+     "summary": "A case-study grid with selected, unselected and unconsidered states coloured.",
+     "devices": [
+      "paper_figure_paste",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "recap",
+     "headline": "HMT is a hidden-Markov SiMT model that reaches state of the art and models hidden uncertainty.",
+     "summary": "Take-away bullets with QR codes for paper, code and homepage.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "closing",
+     "headline": "Thanks and links.",
+     "summary": "Thanks slide with contact and QR codes.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR logo frame.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

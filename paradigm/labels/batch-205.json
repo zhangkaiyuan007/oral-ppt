@@ -1,0 +1,1466 @@
+{
+ "decks": [
+  {
+   "talk_id": "icml2026-oral-71045",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "archetype_secondary": "contribution_walkthrough",
+   "hook": "Asks what, where and how AI models store their memories, then turns to neuroscience's century-old search for the engram.",
+   "takeaway": "Neuroscience engram criteria, written as linear-algebraic constraints, yield a closed-form single-forward-pass estimator that isolates and controls specific concept memories in neural network weights.",
+   "topics": [
+    "interpretability",
+    "machine unlearning",
+    "memory localization",
+    "neuroscience-inspired ai",
+    "natural gradient"
+   ],
+   "n_slides": 20,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "AI Engram searches for memory traces in artificial intelligence.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "hook",
+     "headline": "We do not know what, where and how AI models store memories such as hallucinations, private information and dangerous knowledge.",
+     "summary": "A black-box LLM cube with hallucination, private info and dangerous knowledge callouts; second click adds the neuroscience inspiration of locating brain memories.",
+     "devices": [
+      "question_slide",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "contributions",
+     "headline": "A closed-form single-pass estimator isolates and controls specific concept memories within a neural network.",
+     "summary": "A video clip placeholder over which the speaker gives the one-sentence summary of the work.",
+     "devices": []
+    },
+    {
+     "page_start": 5,
+     "page_end": 8,
+     "role": "context",
+     "headline": "An engram is the physical substrate of a memory in the brain.",
+     "summary": "A head cartoon accumulates sun, moon, water and leaf memories that become entangled; a quote defines the engram.",
+     "devices": [
+      "progressive_build",
+      "metaphor_figure",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 14,
+     "role": "gap",
+     "headline": "Lashley failed to locate engrams by crude lesions, concluding memories are distributed, so precise isolation is the hard part.",
+     "summary": "Karl Lashley's lesion experiments; the brain cartoon shows the desired precise extraction of the sun trace versus crude cutting, ending with a quote that memory is distributed.",
+     "devices": [
+      "progressive_build",
+      "running_example",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 17,
+     "role": "insight",
+     "headline": "A memory is an isolatable engram: a concept-specific connectivity pattern of neuronal and synaptic ensembles.",
+     "summary": "Network diagrams show a sun input forming a sun-specific subnetwork and a moon input forming another, each extracted as an engram.",
+     "devices": [
+      "progressive_build",
+      "semantic_color",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 19,
+     "role": "context",
+     "headline": "Cajal held that adult neurons do not regenerate, so memory is stored in changing synaptic connections.",
+     "summary": "Historical drawings of nerve paths and Cajal's portrait with the 'fixed and immutable' quote.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "gap",
+     "headline": "Memories live in parameter space as entangled, overlapping representations, which makes them hard to separate.",
+     "summary": "A diagram of retrieval, unlearning, learning and editing transitions between memory states A and B with overlapping representations.",
+     "devices": []
+    },
+    {
+     "page_start": 21,
+     "page_end": 23,
+     "role": "method",
+     "headline": "Four neuroscience criteria (specificity, reactivation, sufficiency, necessity) define an engram and are turned into linear-algebraic constraints.",
+     "summary": "Four panels are added one by one, each with an icon and short definition; a bottom callout states the formal constraints.",
+     "devices": [
+      "progressive_build",
+      "parallel_columns",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 25,
+     "role": "method",
+     "headline": "Translating the engram criteria into algebraic constraints gives a closed-form solution with no iterative optimization.",
+     "summary": "The criteria figure feeds an engram objective and a closed-form solution W+ = W Σ+(Σ+ + Σ-)^-1; a green check states no iterative optimization is required.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 30,
+     "role": "method",
+     "headline": "A single forward pass is enough: positive and negative activation covariances form a projection applied to each layer's weights.",
+     "summary": "A layer diagram builds the covariance accumulation, the projection product and the layer-wise engram set; a check line states single forward parallel computation.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 37,
+     "role": "results",
+     "headline": "Subtracting the estimated engram selectively ablates its concept on CIFAR-10 and is comparable to SOTA unlearning methods.",
+     "summary": "A class-by-class accuracy heatmap with highlights moving across off-diagonal cells showing semantic overlaps, then an unlearning benchmark table and check-line conclusions.",
+     "devices": [
+      "moving_highlight",
+      "table_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 39,
+     "role": "results",
+     "headline": "The estimator scales from 10 to 1,000 classes across MLP, ResNet and ViT.",
+     "summary": "Diagonal ablation heatmaps for MNIST MLP, CIFAR-100 ResNet-18 and ImageNet ViT added side by side.",
+     "devices": [
+      "progressive_build",
+      "small_multiples",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 40,
+     "page_end": 42,
+     "role": "results",
+     "headline": "Engrams also isolate concepts in generative models and LLMs, so the method is robust to modality and task.",
+     "summary": "ConvAE and WAE generation grids with isolated attributes and a TOFU LLM result, closing with check lines.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 43,
+     "page_end": 47,
+     "role": "theory",
+     "headline": "The engram solution derived from neuroscience axioms is provably equivalent to a K-FAC natural gradient step.",
+     "summary": "Two derivation chains (neuroscience axioms to KKT solution; Fisher on the trained manifold to K-FAC natural gradient) are built side by side and then stated as an equivalence.",
+     "devices": [
+      "progressive_build",
+      "side_by_side",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 48,
+     "page_end": 52,
+     "role": "method",
+     "headline": "Covariances for many concepts are extracted concurrently, so any combination of concepts can be unlearned with linear precompute and constant compose cost.",
+     "summary": "A diagram builds layer inputs to per-concept covariances to combinatorial engram compositions, contrasting O(2^n) iterative methods with the engram method.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 53,
+     "page_end": 55,
+     "role": "outlook",
+     "headline": "AI Engram can serve as a parameter-level interpretability tool supporting trustworthy AI.",
+     "summary": "Boxes for what/where/how of machine memory lead via neuro-inspired memory tracing to interpretability, steerability and alignment.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 56,
+     "page_end": 56,
+     "role": "recap",
+     "headline": "The work offers neuroscience-derived, causally validated, scalable, efficient and theoretically supported memory isolation.",
+     "summary": "A video clip placeholder over which the speaker lists the contributions and points to the poster; Q&A follows.",
+     "devices": []
+    },
+    {
+     "page_start": 57,
+     "page_end": 57,
+     "role": "non_content",
+     "headline": "ICML venue bumper.",
+     "summary": "Conference bumper frame shown during Q&A.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2026-oral-71046",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Defines compositional explanations of neurons as logical concept combinations matching neuron activation regions.",
+   "takeaway": "Decomposing IoU into fundamental quantities yields admissible heuristics that let a guided search find provably optimal compositional explanations, revealing that 10-40% of beam-search explanations are suboptimal.",
+   "topics": [
+    "interpretability",
+    "compositional explanations",
+    "neuron explanations",
+    "heuristic search"
+   ],
+   "n_slides": 18,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Guaranteed optimal compositional explanations for neurons.",
+     "summary": "Title slide with authors, affiliation, job-market note and QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Compositional explanations find the logical combination of concepts that best overlaps a neuron's activation regions.",
+     "summary": "Definition bullet with human annotations versus activation regions, then a figure pasted from Mu and Andreas (2020).",
+     "devices": [
+      "paper_figure_paste",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Exhaustive search over concept combinations is infeasible and the beam search used by prior work does not guarantee optimality.",
+     "summary": "Bullets give the state-space size (~400 million hours), the beam-search workaround and its lack of optimality, with a search-tree sketch.",
+     "devices": [
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "contributions",
+     "headline": "The paper decomposes IoU, builds heuristics that bound reachable IoU, and uses them in an algorithm that finds the optimal solution.",
+     "summary": "Three contribution bullets.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "method",
+     "headline": "IoU decomposes into unique and common extras and intersections.",
+     "summary": "A Venn diagram of neuron, Dog and White regions with color-coded elements and the decomposed IoU formula.",
+     "devices": [
+      "semantic_color",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "Heuristics estimate the label IoU and the maximum IoU reachable along a path, with aggregated or sample-based strategies.",
+     "summary": "Bullet slide defining label and path IoU estimation and the two estimation strategies.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 11,
+     "role": "example",
+     "headline": "For the OR operator, unique quantities add exactly while common quantities get max/min bounds, which extend to path bounds.",
+     "summary": "A Dog-OR-White Venn example is carried across slides computing each quantity, its bounds and path max/min improvements.",
+     "devices": [
+      "running_example",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "method",
+     "headline": "The frontier is initialized with single concepts, each scored with max/min reachable IoU, and the best minimum prunes the rest.",
+     "summary": "Diagram of heuristic information feeding concept nodes annotated with max/min IoU and a caption box.",
+     "devices": []
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "method",
+     "headline": "Node expansion estimates reachable IoU per operator path and visits or refines the most promising node.",
+     "summary": "Tree diagram from a label to OR, AND, AND-NOT and mixed paths with IoU estimates.",
+     "devices": []
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "method",
+     "headline": "Leaf nodes compute exact IoU and update the threshold, sub-label quantities propagate, and nodes below the threshold are pruned.",
+     "summary": "Three small tree diagrams with a legend for estimate, visited, pruned and leaf nodes.",
+     "devices": [
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "results",
+     "headline": "The optimal search makes the problem tractable, cutting runtime from 400 million hours to 1.5 hours.",
+     "summary": "Table of visited, expanded and estimated nodes and seconds per unit for optimal and beam variants, with key cells highlighted.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "analysis",
+     "headline": "10-40% of prior compositional explanations found by beam search are suboptimal.",
+     "summary": "Example images of optimal versus beam explanations and a table of non-optimal percentages per model and category.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "outlook",
+     "headline": "Future work targets faster algorithms, relaxed assumptions and non-traditional settings, with optimal explanations as ground truth.",
+     "summary": "Bullet list of future research directions.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "recap",
+     "headline": "The contribution is a decomposed IoU, alignment heuristics and an algorithm that guarantees optimality.",
+     "summary": "Thank-you slide with summary bullets, contact details, job-market note and QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2026-oral-71051",
+   "contribution": "theory",
+   "contribution_secondary": "method",
+   "archetype": "problem_gap_fix",
+   "archetype_secondary": "theory_first",
+   "hook": "Introduces bilinear saddle-point optimization as two-player zero-sum games solved by online learning.",
+   "takeaway": "Perturbing only one player's payoff keeps the perturbed equilibrium equal to the original one for small enough mu, giving linear last-iterate convergence without driving mu to zero.",
+   "topics": [
+    "saddle-point optimization",
+    "learning in games",
+    "nash equilibrium",
+    "last-iterate convergence"
+   ],
+   "n_slides": 15,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Asymmetric perturbation in solving bilinear saddle-point optimization.",
+     "summary": "Title slide with authors and lab logo.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Two-player zero-sum bilinear games are solved by computing Nash equilibria via online learning.",
+     "summary": "Problem formulation, examples and solution concept, then the online learning loop between two players and the game.",
+     "devices": [
+      "section_tag",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Gradient descent-ascent may fail to converge, so the goal is a learning algorithm whose strategies converge directly to equilibrium.",
+     "summary": "GDA update equations with a simplex plot of cycling trajectories, a problem box and a goal box.",
+     "devices": [
+      "section_tag",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Payoff perturbation makes the game strongly-convex-strongly-concave, giving linear convergence to the perturbed equilibrium.",
+     "summary": "Perturbed update equations, equivalent perturbed game and a key property box.",
+     "devices": [
+      "section_tag",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Symmetric perturbation only approximates the equilibrium with O(mu) error, so mu must vanish and rates are no faster than O(1/t).",
+     "summary": "Error bound, consequence box and a question band, with a simplex trajectory plot.",
+     "devices": [
+      "question_slide",
+      "section_tag",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "The idea is to perturb only player x's payoff and leave player y unperturbed.",
+     "summary": "Asymmetric perturbation objective with player y's penalty struck out, next to a simplex plot.",
+     "devices": [
+      "equation_annotation",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "theory",
+     "headline": "Under asymmetric perturbation, a mu below a game-dependent threshold leaves the perturbed minimax strategy exactly on the original equilibrium set.",
+     "summary": "Informal theorem box, consequence box and a plot of distance to equilibrium versus mu with the invariance regime shaded.",
+     "devices": [
+      "chart_annotation",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "insight",
+     "headline": "The max-over-y function grows near-linearly away from the solution, so a small quadratic does not move its minimizer.",
+     "summary": "Cartoon plots add a piecewise-linear function and a quadratic to show the minimizer staying put.",
+     "devices": [
+      "toy_example",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "AsymP-GDA runs projected gradient steps on the asymmetrically perturbed game.",
+     "summary": "Update equations with the perturbation term on x and the y term struck out.",
+     "devices": [
+      "equation_annotation",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "theory",
+     "headline": "For small mu, AsymP-GDA converges linearly for the perturbed player, provably faster than the O(1/t) rate of symmetric perturbation.",
+     "summary": "Informal theorem box and three simplex trajectory plots for GDA, SymP-GDA and AsymP-GDA.",
+     "devices": [
+      "small_multiples",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 14,
+     "role": "method",
+     "headline": "A halving procedure on mu removes the need to know the threshold while keeping the linear rate.",
+     "summary": "Flowchart of solving, checking equilibrium and halving mu, with a marker moving along the distance-versus-mu plot.",
+     "devices": [
+      "moving_highlight",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "results",
+     "headline": "Asymmetric perturbation beats symmetric perturbation in extensive-form games.",
+     "summary": "Exploitability curves on Kuhn poker, Liar's Dice and Goofspiel with a bottom verdict.",
+     "devices": [
+      "small_multiples",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "recap",
+     "headline": "Equilibrium invariance, a linear rate and a parameter-free variant are the takeaways.",
+     "summary": "Three takeaway cards with poster details, code link and QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "non_content",
+     "headline": "References.",
+     "summary": "Bibliography page.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2026-oral-71052",
+   "contribution": "method",
+   "contribution_secondary": "theory",
+   "archetype": "theory_first",
+   "hook": "Poses the main question: among all admissible mixtures from a parametric family, which one is closest to a target measure?",
+   "takeaway": "When component moments are polynomial in the parameters, the closest-mixture problem becomes a moment-SOS hierarchy of SDPs that converges globally and can recover the mixture or initialize clustering.",
+   "topics": [
+    "mixture models",
+    "semidefinite programming",
+    "moment-sos hierarchy",
+    "optimal transport",
+    "clustering"
+   ],
+   "n_slides": 12,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Mixtures closest to a given measure via semidefinite programming.",
+     "summary": "Title slide with authors, date and logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "question",
+     "headline": "Which admissible mixture from a parametric family is closest to a target measure in W2 or TV distance?",
+     "summary": "A target density and candidate mixture with a question mark, plus definitions of family, mixing measure and induced mixture.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "The problem is a regularized infimum over mixing measures where order, component parameters and family are not fixed beforehand.",
+     "summary": "Boxed formal objective, regularization and parameter-space definitions, and a list of what is not fixed.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "method",
+     "headline": "For families whose moments are polynomial in the parameters, mixture moments are linear in the unknown moments of the mixing measure.",
+     "summary": "The moment property with Gaussian and Poisson examples and the Riesz functional, ending with a verdict line.",
+     "devices": [
+      "takeaway_line",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "overview",
+     "headline": "The pipeline moves from an intractable measure formulation through moment reformulation to a tractable SDP relaxation hierarchy.",
+     "summary": "A five-stage pipeline strip with tractability marks above a generic SDP hierarchy with labelled constraint groups.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "method",
+     "headline": "Choosing W2 or TV only changes the auxiliary variables and linear equations; the moment-SOS machinery stays the same.",
+     "summary": "Two parallel columns derive the decision vectors and moment constraints for W2 and TV.",
+     "devices": [
+      "parallel_columns",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "theory",
+     "headline": "The SDP hierarchy converges globally and is exact under flatness, recovering the mixture order, components and weights.",
+     "summary": "Two result panels: globally convergent hierarchy and finite recovery under flatness, with a closing line on certificates.",
+     "devices": [
+      "parallel_columns",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "In practice the SDP solution either gives the full cluster configuration or initializes k-means or EM.",
+     "summary": "A numbered algorithm box and an arrow chain from atoms to globally informed initialization.",
+     "devices": []
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "results",
+     "headline": "SDP-based initialization reduces iterations by 14-37% relative to random starts on synthetic mixtures.",
+     "summary": "Iteration-count curves for W2, TV and random starts with four percentage reductions set large and a verdict line.",
+     "devices": [
+      "big_number",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "results",
+     "headline": "On MNIST digits the SDP initialization lowers the number of iterations at the same k-means objective.",
+     "summary": "Histograms of iteration counts for two digit subsets with a verdict line.",
+     "devices": [
+      "takeaway_line",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "gap",
+     "headline": "The classical route fixes decisions early and is sensitive to initialization, while this route puts global information first.",
+     "summary": "Two flow columns contrast classical EM/k-means with the moment-SOS route.",
+     "devices": [
+      "side_by_side",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "recap",
+     "headline": "A global mixture-approximation problem with minimal assumptions becomes an efficient moment-SOS scheme with recovery and initialization by-products.",
+     "summary": "Four numbered summary boxes, thanks and poster location.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2026-oral-71053",
+   "contribution": "theory",
+   "archetype": "theory_first",
+   "archetype_secondary": "problem_gap_fix",
+   "hook": "Explains why fine-tuning matters and introduces LoRA as an efficient low-rank fine-tuning algorithm.",
+   "takeaway": "Without assuming bounded parameters, LoRA gradient descent with adaptive learning rates converges at rate O(1/log T) on general nonconvex smooth losses, recovering O(1/T) when norms are bounded.",
+   "topics": [
+    "lora",
+    "optimization theory",
+    "convergence rate",
+    "nonconvex optimization",
+    "fine-tuning"
+   ],
+   "n_slides": 21,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "On the convergence rate of LoRA gradient descent.",
+     "summary": "Title slide with authors and logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Foundation models are pretrained once and fine-tuned for many downstream tasks, so fine-tuning must be efficient.",
+     "summary": "Diagram of a pretraining dataset feeding a foundation model that is fine-tuned on several datasets.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 5,
+     "role": "context",
+     "headline": "LoRA reparameterizes the weight update as a low-rank product BA trained by gradient descent.",
+     "summary": "Definition bullets, the fine-tuning minimization problem and the BA reparameterization with update equations.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Existing LoRA analyses cover specific settings, leaving open how the low-rank reparameterization affects the convergence rate on general nonconvex functions.",
+     "summary": "Background bullets ending with the question the work addresses.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "context",
+     "headline": "The analysis only assumes a Lipschitz-smooth and lower-bounded loss.",
+     "summary": "Two assumption boxes.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "gap",
+     "headline": "The reparameterized loss is not Lipschitz smooth in A and B, and prior work bypasses this by assuming bounded parameter norms.",
+     "summary": "Bullets with chain-rule gradient expressions and the drawback of the bounded-norm assumption.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "signpost",
+     "headline": "Convergence analysis.",
+     "summary": "Section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "Stacking B and A into one variable V turns LoRA into gradient descent on J(V)=L(E1 V V^T E2).",
+     "summary": "Definitions of V, VV^T, extractor matrices and the function J.",
+     "devices": []
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "example",
+     "headline": "Replacing x with x squared turns a smooth strongly convex function into a non-smooth one with a stationary point at the origin.",
+     "summary": "Two 1-D plots compare f(x) and f(x^2).",
+     "devices": [
+      "toy_example",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "theory",
+     "headline": "A descent lemma holds for J despite non-smoothness, with higher-order terms scaled by parameter and gradient norms.",
+     "summary": "Gradient of J and a lemma box with the descent inequality.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 14,
+     "role": "theory",
+     "headline": "Choosing the learning rate small relative to parameter and gradient norms guarantees descent, and the learning-rate sum still diverges as log T.",
+     "summary": "A lemma box for the adaptive learning rate, then the gradient-norm bound and the harmonic-series lower bound.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "theory",
+     "headline": "LoRA gradient descent reaches min gradient norm O(1/log T), and O(1/T) if parameter norms are bounded.",
+     "summary": "Main theorem box.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "results",
+     "headline": "Adaptive learning rates converge faster than constant ones on small-scale logistic regression and embedding tasks.",
+     "summary": "Loss, learning-rate and parameter-norm curves with the adaptive learning-rate formulas.",
+     "devices": [
+      "small_multiples",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 18,
+     "role": "analysis",
+     "headline": "Parameter norms can keep growing unbounded on logistic regression but flatten when iterates reach a global minimum on ResNet-18.",
+     "summary": "Extended 1000-epoch logistic regression curves and mid-scale ResNet-18 loss, learning-rate and norm curves.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "results",
+     "headline": "On TinyLlama-1.1B the adaptive rates help with small initialization but the advantage vanishes with large initialization.",
+     "summary": "Four LLM loss and learning-rate plots for small and large initialization.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "recap",
+     "headline": "LoRA gradient descent converges at O(1/log T), and the reparameterization slows convergence as iterates move away from the origin.",
+     "summary": "Conclusion bullets including future directions.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "closing",
+     "headline": "Thanks, with links to the speaker's website and the paper.",
+     "summary": "Thank-you slide with two QR codes.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "non_content",
+     "headline": "ICML venue bumper.",
+     "summary": "Conference bumper during Q&A.",
+     "devices": []
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "backup",
+     "headline": "The learning-rate step slide is revisited to answer how parameter norms grow at most linearly.",
+     "summary": "Step 3 slide shown again during Q&A.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2026-oral-71054",
+   "contribution": "theory",
+   "archetype": "theory_first",
+   "hook": "Defines discrete repeated first-price auctions as used in ad markets and asks how bidders should update their bids.",
+   "takeaway": "Any epsilon-approximate correlated equilibrium of a discrete first-price auction yields revenue at least v2 - O(k^2 epsilon), so no-swap-regret bidders quickly guarantee near second-highest-value revenue.",
+   "topics": [
+    "auctions",
+    "no-regret learning",
+    "correlated equilibrium",
+    "algorithmic game theory",
+    "linear programming duality"
+   ],
+   "n_slides": 11,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Revenue guarantees of no-swap-regret dynamics in first-price auctions.",
+     "summary": "Title slide with authors and affiliation.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "context",
+     "headline": "In a discrete first-price auction the highest bidder wins and pays their bid.",
+     "summary": "Bullets build the single-item auction setup, discrete bids and the utility function.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "context",
+     "headline": "Repeated first-price auctions, as at Meta and Google Ads, require bidders to update bids each round.",
+     "summary": "An algorithm box for the repeated auction, ending with the question of how bidders should update.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 9,
+     "role": "context",
+     "headline": "No-swap-regret dynamics converge to an epsilon-approximate correlated equilibrium, so revenue can be studied at such equilibria.",
+     "summary": "Bullets build the no-swap-regret definition, the folklore theorem and its consequence.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 13,
+     "role": "theory",
+     "headline": "Any epsilon-approximate correlated equilibrium has expected revenue at least v2 - O(k^2 epsilon), extending the exact-equilibrium v2 guarantee.",
+     "summary": "Bullets build the known exact guarantee, the gap to epsilon-CE, the main result and a corollary on rounds needed.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 16,
+     "role": "method",
+     "headline": "The revenue lower bound is the optimum of a linear program minimizing revenue over epsilon-CE distributions.",
+     "summary": "A guiding question in colour, then the LP and the statement that its optimum is the lowest expected revenue.",
+     "devices": [
+      "progressive_build",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 18,
+     "role": "theory",
+     "headline": "The LP optimum lower-bounds the expected revenue of every epsilon-correlated equilibrium.",
+     "summary": "The rewritten LP followed by a corollary statement.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 20,
+     "role": "method",
+     "headline": "By weak duality, any feasible dual solution lower-bounds the revenue.",
+     "summary": "The dual LP and a chain of inequalities.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 22,
+     "role": "theory",
+     "headline": "A dual-fitting assignment that only uses the top two bidders is dual feasible, giving revenue at least v2 - O(k^2 epsilon).",
+     "summary": "Dual variable assignment, then the main technical contribution and the inequality chain.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 24,
+     "role": "outlook",
+     "headline": "It is open whether the O(k^2) dependence can be removed, since the worst example only loses Theta(epsilon).",
+     "summary": "Open-question slide built with the proved bound and the worst-case example.",
+     "devices": [
+      "question_slide",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "closing",
+     "headline": "Poster session details and paper preprint link.",
+     "summary": "More information slide with QR code.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "non_content",
+     "headline": "ICML venue bumper.",
+     "summary": "Conference bumper during Q&A.",
+     "devices": []
+    },
+    {
+     "page_start": 27,
+     "page_end": 32,
+     "role": "backup",
+     "headline": "Earlier dual-fitting, duality, auction and no-swap-regret slides are revisited to answer questions.",
+     "summary": "Slides shown again during Q&A about CCE and bid discretization.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2026-oral-71055",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Frames LLM training as two pillars, convergence speed and measurable stability.",
+   "takeaway": "The Spectral Sphere Optimizer constrains both weights and updates to a spectral sphere (Muon plus a rank-1 tangent correction and a retraction), giving faster and more stable LLM training than AdamW and Muon.",
+   "topics": [
+    "llm pretraining",
+    "optimizers",
+    "muon",
+    "maximal update parameterization",
+    "spectral norm"
+   ],
+   "n_slides": 28,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Controlled LLM training on the spectral sphere.",
+     "summary": "Title slide with authors and QR codes.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "LLM training pursues convergence speed grounded in the necessity of stability.",
+     "summary": "Two pillar cards for convergence speed (steepest descent under a good norm) and stability (muP condition) with a bottom line.",
+     "devices": [
+      "metaphor_figure",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Common optimizers are steepest descent under different norms, with Muon being steepest descent under the spectral norm.",
+     "summary": "An iceberg of optimizers, then the steepest-descent derivation with Frobenius, l-infinity and spectral columns mapping to SGD, Adam and Muon.",
+     "devices": [
+      "metaphor_figure",
+      "parallel_columns",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "context",
+     "headline": "The spectral muP condition requires both the weight and its update to have spectral norm Theta(sqrt(dout/din)).",
+     "summary": "A layer diagram defines forward stability, then the weight and update conditions combine into the boxed spectral muP condition.",
+     "devices": [
+      "boxed_formula",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "Muon controls the update norm but not the weight norm, so the effective step drifts and attention logits blow up.",
+     "summary": "Check and cross lines for what Muon controls, consequence arrows, and an attention-activation curve comparing AdamW, Muon and Spectral Sphere.",
+     "devices": [
+      "problem_solution_pair",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "question",
+     "headline": "Can one optimizer satisfy both the steepest-descent property and the strict muP constraints?",
+     "summary": "A single question in a centred box.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 11,
+     "role": "method",
+     "headline": "SSO pins both the weight and its update to a spectral sphere of radius R while maximizing alignment with the gradient.",
+     "summary": "The objective is built term by term: the inner product, the unit spectral-norm step and the stay-on-sphere constraint.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 15,
+     "role": "method",
+     "headline": "A first-order expansion turns the sphere constraint into a tangent constraint orthogonal to the top singular pair.",
+     "summary": "Steps build from the spectral-norm gradient through the Taylor expansion to the collapsed constrained problem.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 19,
+     "role": "method",
+     "headline": "The solution is msign of the gradient plus a rank-1 correction, which reduces to Muon when lambda is zero.",
+     "summary": "Lagrangian, msign optimum and root condition built line by line, ending with a callout connecting to Muon.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 22,
+     "role": "method",
+     "headline": "The multiplier is found by a cheap 1-D bisection because h(lambda) is monotone and its root is localized.",
+     "summary": "Monotone and localized property cards build up, then a bracketing rule and a plot of h(lambda) with a zoom inset.",
+     "devices": [
+      "progressive_build",
+      "zoom_inset"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 25,
+     "role": "method",
+     "headline": "A one-line retraction restores the spectral norm for free, bounds the weights and removes weight decay.",
+     "summary": "The retraction formula, then cards for free and bounded, and a bottom bar on dropping weight decay.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "overview",
+     "headline": "Geometrically, SSO steps stay on the spectral sphere where Muon and MuonSphere drift.",
+     "summary": "A sphere illustration with weight trajectories for Muon, MuonSphere and Spectral Sphere.",
+     "devices": [
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "results",
+     "headline": "System optimizations bring SSO's step time close to AdamW and Muon.",
+     "summary": "A stage-by-stage timing table, an overhead-ratio chart across matrix shapes and a timing callout.",
+     "devices": [
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "ablation",
+     "headline": "Spectral-manifold optimization needs a learning-rate scaler calibrated to the spectral norm.",
+     "summary": "Equation for the unified scaler, three scaler cards and loss curves comparing them.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "ablation",
+     "headline": "A moderate spectral radius constant around 2 works best and directly controls branch output scale.",
+     "summary": "Learning-rate sweep, FFN AbsMax and FFN RMS plots for different c with a bottom bar.",
+     "devices": [
+      "small_multiples",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "ablation",
+     "headline": "Splitting fused QKV per head and FFN gate/up gives the best granularity.",
+     "summary": "Loss curves for split variants and a diagram of fused tensors.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 31,
+     "role": "setup",
+     "headline": "SSO is tested on 100B-token pre-training across width scaling, dense, MoE and 200-layer DeepNet settings.",
+     "summary": "Setup banner and four cards for the test settings with a bottom bar.",
+     "devices": [
+      "parallel_columns",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 32,
+     "role": "results",
+     "headline": "On Dense 1.8B, SSO reaches AdamW's loss 1.24x faster.",
+     "summary": "Validation-loss curves with speed-up annotations and callouts.",
+     "devices": [
+      "chart_annotation",
+      "takeaway_line",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 33,
+     "role": "results",
+     "headline": "SSO keeps the optimal learning rate stable across widths, unlike Muon.",
+     "summary": "Learning-rate sweeps for Muon and SSO across four widths with callouts.",
+     "devices": [
+      "side_by_side",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 34,
+     "role": "results",
+     "headline": "SSO keeps hidden activations bounded while AdamW reaches about 100x larger magnitudes.",
+     "summary": "Attention AbsMax and FFN RMS curves for AdamW, Muon and Spectral Sphere with callouts.",
+     "devices": [
+      "semantic_color",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 35,
+     "role": "results",
+     "headline": "On MoE 8B-A1B, SSO has the lowest validation loss and best router balance.",
+     "summary": "Validation loss and router MaxVio curves with a bottom bar.",
+     "devices": [
+      "takeaway_line",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 36,
+     "role": "results",
+     "headline": "Under a 200-layer depth stress test, SSO is the most stable and reaches the lowest loss.",
+     "summary": "Training loss curves with three explanatory callouts.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 37,
+     "role": "gap",
+     "headline": "The spectral sphere balances the too-rigid Stiefel manifold and the too-loose hyperball by bounding only the top singular value.",
+     "summary": "Three columns compare Stiefel, hyperball and spectral sphere constraints with a bottom verdict.",
+     "devices": [
+      "parallel_columns",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 38,
+     "role": "recap",
+     "headline": "SSO is Muon plus a tangent correction and a weight retraction, delivering speed, stability and practicality.",
+     "summary": "Formula banner and three check cards with contact and code link.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 40,
+     "role": "closing",
+     "headline": "Acknowledgements and Q&A with links.",
+     "summary": "Acknowledgement of blog inspiration with reading list, then a Q&A slide with QR codes.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2026-oral-71056",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "States the one-line idea up front: stop the model early when its hidden state has settled, saving a third of compute at over 98% accuracy.",
+   "takeaway": "Exiting when hidden-state updates become small and directionally stable is a training-free, vocabulary-free early-exit rule that saves about a third of compute with a real 1.45x wall-clock speed-up.",
+   "topics": [
+    "efficient inference",
+    "early exit",
+    "large language models",
+    "hidden-state dynamics"
+   ],
+   "n_slides": 11,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Detecting the semantic fixed point gives a vocabulary-free, training-free early-exit criterion.",
+     "summary": "Title slide with tagline and headline numbers (30-35% FLOPs, >98% accuracy, 1.45x speed-up, O(d) per layer); the speaker gives the full idea.",
+     "devices": [
+      "teaser_on_title"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "gap",
+     "headline": "Confidence is the wrong early-exit signal because it can lie and is expensive to check with a large vocabulary.",
+     "summary": "Depth framed as iteration, with boxes for the two flaws of confidence-based exit and the reframing question.",
+     "devices": [
+      "assertion_title",
+      "keyword_color",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "motivating_evidence",
+     "headline": "Hidden-state trajectories show a sharp two-phase structure: large messy updates, then small stable ones, with input-dependent switching.",
+     "summary": "Definitions of step size and direction signals beside pasted heatmaps and distribution plots across layers.",
+     "devices": [
+      "paper_figure_paste",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "method",
+     "headline": "GCEE exits when the normalized step is small and the direction is stable for several consecutive layers, then reads out once.",
+     "summary": "Definitions of the two signals, the convergence predicate and the robust stopping rule, with property tags at the bottom.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "method",
+     "headline": "GCEE costs O(d) per check instead of O(dV), and fits standard inference pipelines with KV cache.",
+     "summary": "Per-layer cost table comparing confidence methods and GCEE, and a prompt-level inference pipeline.",
+     "devices": [
+      "assertion_title",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "results",
+     "headline": "GCEE cuts about 34% of FLOPs while retaining over 98% accuracy across tasks and models.",
+     "summary": "Two results tables against confidence and static baselines with retention numbers highlighted.",
+     "devices": [
+      "assertion_title",
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "analysis",
+     "headline": "Geometric convergence is orthogonal to confidence and GCEE's FLOP savings become 1.45x wall-clock speed-up.",
+     "summary": "Accuracy split by confidence and convergence groups, and a speed-up chart and table.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "ablation",
+     "headline": "Every component, step size, direction, normalization and safeguards, contributes to accuracy retention.",
+     "summary": "Ablation tables of signal components and safeguards with a threshold heatmap.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "theory",
+     "headline": "Geometric decay of updates bounds the remaining tail movement, certifying that the exit decision does not change the output.",
+     "summary": "Model of contracting updates, tail bound and certified-invariance box.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "analysis",
+     "headline": "The two-phase structure appears across architectures at a similar relative depth.",
+     "summary": "Panels of effective rank, intrinsic dimension and trajectories across eight architectures.",
+     "devices": [
+      "small_multiples",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "recap",
+     "headline": "Watching the computation rather than the output gives a cheap, training-free exit rule with real speed-up.",
+     "summary": "Takeaways text with a one-line summary box and headline numbers.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "non_content",
+     "headline": "ICML venue bumper.",
+     "summary": "Conference bumper during Q&A.",
+     "devices": []
+    },
+    {
+     "page_start": 13,
+     "page_end": 14,
+     "role": "backup",
+     "headline": "The cost and method slides are revisited to answer questions on fixed exit depth and step normalization.",
+     "summary": "Slides 5 and 4 shown again during Q&A.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

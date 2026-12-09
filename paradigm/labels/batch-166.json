@@ -1,0 +1,187 @@
+{"decks": [
+{
+  "talk_id": "icml2023-oral-25567",
+  "contribution": "theory", "archetype": "theory_first",
+  "hook": "Opens with a cartoon learning task (is the animal in the picture a mammal?) that grows into the boosting setting.",
+  "takeaway": "AdaBoost needs a logarithmic factor more labelled samples than the optimal weak-to-strong learner, so it is not sample-optimal.",
+  "topics": ["learning theory", "boosting", "adaboost", "sample complexity"],
+  "n_slides": 3,
+  "segments": [
+    {"page_start": 1, "page_end": 1, "role": "title", "headline": "AdaBoost is not an optimal weak-to-strong learner.", "summary": "Title slide with the presenter and photos of the two co-authors.", "devices": []},
+    {"page_start": 2, "page_end": 19, "role": "context", "headline": "Weak-to-strong learning asks how many labelled examples a committee of gamma-weak learners chosen by an algorithm like AdaBoost needs to generalise.", "summary": "One slide is built click by click: the mammal classification task, learning vs prediction algorithm, the committee of average people as a metaphor for weak learners, the gamma-weak learner class, and AdaBoost picking and weighting voters. Short video clips animate the cartoon.", "devices": ["progressive_build", "metaphor_figure", "running_example", "keyword_color"]},
+    {"page_start": 20, "page_end": 30, "role": "theory", "headline": "AdaBoost needs Omega(d log(1/eps)/(gamma^2 eps)) samples, a log factor more than the optimal majority-of-AdaBoosts.", "summary": "A table of sample complexities is overlaid and filled in: the parameters epsilon, d (VC dimension via shattering) and gamma are explained on the cartoon, then the 2014 AdaBoost upper bound, the 2022 optimal majority-of-AdaBoosts bound, and finally the new lower bound for AdaBoost is revealed with a 'Just AdaBoost?' burst.", "devices": ["progressive_build", "metaphor_figure", "keyword_color"]}
+  ]
+},
+{
+  "talk_id": "icml2023-oral-25568",
+  "contribution": "method", "archetype": "problem_gap_fix",
+  "hook": "Opens with the scale of LLMs and the need for distributed training on GPU clusters.",
+  "takeaway": "Moving activations between paired pipeline stages balances GPU memory and lets BPipe train GPT-3 models 1.25x faster than Megatron-LM.",
+  "topics": ["distributed training", "pipeline parallelism", "large language models", "gpu memory"],
+  "n_slides": 18,
+  "segments": [
+    {"page_start": 1, "page_end": 1, "role": "title", "headline": "BPipe is a memory-balanced pipeline parallelism for training LLMs.", "summary": "Title slide with authors and affiliations.", "devices": []},
+    {"page_start": 2, "page_end": 3, "role": "context", "headline": "LLM training requires distributed training combining tensor parallelism, pipeline parallelism and recomputation.", "summary": "A list of recent LLMs by company, then a diagram of the three training techniques; the talk focuses on pipeline parallelism.", "devices": []},
+    {"page_start": 4, "page_end": 6, "role": "context", "headline": "1F1B pipeline parallelism splits layers across stages and runs micro-batches through a warm-up and a steady phase.", "summary": "A four-stage, four-layer example is built on a timeline: layer partitioning, the warm-up phase, then the steady one-forward-one-backward phase.", "devices": ["progressive_build", "running_example"]},
+    {"page_start": 7, "page_end": 7, "role": "gap", "headline": "In 1F1B, the first stage holds the most micro-batch activations and decides the peak GPU memory while other stages are underused.", "summary": "The same timeline is annotated with the per-stage number of in-flight micro-batches; a red line states that stage 0 decides peak memory.", "devices": ["running_example", "keyword_color", "assertion_title"]},
+    {"page_start": 8, "page_end": 10, "role": "method", "headline": "BPipe pairs stage s with stage p-s-1 and has the evictor move activations to the acceptor to balance memory.", "summary": "Pairing rule as text, then an animation on the timeline of stage 0 transferring a micro-batch's activations to stage 3, ending in a balanced 3 vs 2 micro-batch state.", "devices": ["progressive_build", "running_example", "before_after"]},
+    {"page_start": 11, "page_end": 11, "role": "method", "headline": "Balanced memory can be spent on fewer recomputations, less tensor parallelism or larger micro-batches.", "summary": "A bullet slide on how the freed memory accelerates training and when the effect grows.", "devices": ["text_slide"]},
+    {"page_start": 12, "page_end": 12, "role": "method", "headline": "Evicted activations are scheduled to be loaded back before the corresponding backward pass.", "summary": "Timeline diagram of the evictor and acceptor with load/evict arrows boxed in red.", "devices": ["running_example", "annotated_image"]},
+    {"page_start": 13, "page_end": 15, "role": "method", "headline": "Placing each evictor-acceptor pair in the same node lets transfers use fast intra-node links.", "summary": "Typical in-order stage assignment that splits pairs across nodes, then the pair-adjacent assignment; a closing slide lists further details left to the paper.", "devices": ["before_after"]},
+    {"page_start": 16, "page_end": 16, "role": "setup", "headline": "BPipe is compared to Megatron-LM v3 on GPT-3 96B and 134B training measured by model FLOPS utilization.", "summary": "Baseline, workloads, the MFU formula and the cluster environment.", "devices": ["text_slide"]},
+    {"page_start": 17, "page_end": 18, "role": "results", "headline": "BPipe reaches 1.25x the MFU of Megatron-LM's best configuration.", "summary": "Bar charts for both models with the 1.25x gap marked, then an overlay box stating that BPipe runs configurations with fewer recomputations.", "devices": ["chart_annotation", "takeaway_line", "spotlight_dim"]},
+    {"page_start": 19, "page_end": 19, "role": "analysis", "headline": "BPipe balances per-stage GPU memory, while Megatron-LM runs out of memory on BPipe's faster configurations.", "summary": "Per-stage memory usage curves for both systems with an OOM marker and a bottom callout.", "devices": ["assertion_title", "chart_annotation", "takeaway_line"]},
+    {"page_start": 20, "page_end": 20, "role": "extension", "headline": "BPipe composes with FlashAttention2, raising the gain to 1.34x.", "summary": "Bar charts with and without FlashAttention2 for both systems, gaps annotated.", "devices": ["assertion_title", "chart_annotation"]},
+    {"page_start": 21, "page_end": 21, "role": "recap", "headline": "BPipe fixes the pipeline memory imbalance by moving activations and trains LLMs faster than Megatron-LM.", "summary": "Three-point numbered summary.", "devices": ["text_slide", "keyword_color"]},
+    {"page_start": 22, "page_end": 22, "role": "closing", "headline": "The company website gives more about the authors' engine technology.", "summary": "Thanks slide pointing to the company website and contact.", "devices": ["qr_link"]},
+    {"page_start": 23, "page_end": 23, "role": "non_content", "headline": "Venue bumper shown during Q&A.", "summary": "ICML bumper frame; the speech attached is a Q&A exchange about the cost of recomputation.", "devices": []}
+  ]
+},
+{
+  "talk_id": "icml2023-oral-25570",
+  "contribution": "theory", "archetype": "theory_first",
+  "hook": "Opens with VAEs as a popular generative model and why their global minima are useful beyond sampling.",
+  "takeaway": "For multiple-response sparse regression every VAE local minimum recovers the optimal sparse representation, thanks to marginalization, which no analogous autoencoder can guarantee.",
+  "topics": ["variational autoencoders", "sparse representations", "loss landscape", "learning theory"],
+  "n_slides": 10,
+  "segments": [
+    {"page_start": 1, "page_end": 1, "role": "title", "headline": "Marginalization is not marginal: no bad VAE local minima when learning optimal sparse representations.", "summary": "Title slide with author and affiliation.", "devices": []},
+    {"page_start": 2, "page_end": 4, "role": "context", "headline": "A VAE is a probabilistic extension of an autoencoder with a stochastic latent representation.", "summary": "Bullets on VAE popularity, then an autoencoder diagram and a VAE diagram are added below it.", "devices": ["progressive_build", "side_by_side"]},
+    {"page_start": 5, "page_end": 8, "role": "context", "headline": "VAE global minima can model low-dimensional structure, generalising classical linear methods such as PCA.", "summary": "Bullets are added on what VAE global minima compute, the linear-decoder PCA example and broader uses, ending with the notion of optimal sparse representations.", "devices": ["progressive_build", "keyword_color", "text_slide"]},
+    {"page_start": 9, "page_end": 12, "role": "gap", "headline": "VAE global minima provably give optimal sparse representations, but whether bad local minima exist is open.", "summary": "The two criteria (optimal reconstruction, maximal latent dimensions set to prior) are boxed, a 1D manifold sketch shows the second criterion, a prior result on global minima is added, and the last click raises the open question on local minima.", "devices": ["progressive_build", "boxed_formula", "keyword_color"]},
+    {"page_start": 13, "page_end": 16, "role": "context", "headline": "Multiple-response sparse regression is an NP-hard inverse problem whose solution is the optimal sparse representation.", "summary": "Observed data, assumed ground-truth model with a known dictionary and row-sparse coefficients, the NP-hard objective and a brain-imaging application are built up with labelled equation terms.", "devices": ["progressive_build", "equation_annotation"]},
+    {"page_start": 17, "page_end": 20, "role": "context", "headline": "A matching VAE design yields a nonconvex energy, compared with an analogous autoencoder objective.", "summary": "Decoder and encoder parameterisations, the resulting negative ELBO flagged as nonconvex with many potential local minima, and an analogous AE energy with labelled regularisers.", "devices": ["progressive_build", "equation_annotation"]},
+    {"page_start": 21, "page_end": 24, "role": "theory", "headline": "If the nonzero rows have sufficiently different scales, every VAE local minimum is global and recovers U0, which no analogous AE can guarantee.", "summary": "Assumptions and notation, then a boxed informal theorem with four claims, and a final line attributing the result to the selective smoothing of marginalization.", "devices": ["progressive_build", "boxed_formula", "keyword_color"]},
+    {"page_start": 25, "page_end": 28, "role": "results", "headline": "VAEs recover more informative dimensions than the AE and group lasso, matching theory closely when row scales differ, and also on neuromagnetic data.", "summary": "Success-rate curves are added for unit-norm rows (poor approximation to theory), scaled rows (close approximation) and a highly correlated leadfield dictionary, each labelled.", "devices": ["progressive_build", "chart_annotation"]},
+    {"page_start": 29, "page_end": 29, "role": "recap", "headline": "All VAE local minima produce optimal sparse representations in a challenging regime, made possible by marginalization.", "summary": "Boxed bullet summary of prior work, the result, its cause and practical relevance.", "devices": ["text_slide", "keyword_color"]},
+    {"page_start": 30, "page_end": 30, "role": "closing", "headline": "Thank you, with links and an internship announcement.", "summary": "Thanks slide with web links and a hiring burst.", "devices": ["qr_link"]}
+  ]
+},
+{
+  "talk_id": "icml2023-oral-25572",
+  "contribution": "theory", "archetype": "diagnosis_then_fix", "archetype_secondary": "question_driven",
+  "hook": "Asks 'Why this work?' and presents the paper as a paper about another, widely cited paper.",
+  "takeaway": "Long and Servedio's negative result comes from the linear model class, not from convexity or boosting: a model-adaptive convex booster learns the Bayes rule on their noisy data with other model classes.",
+  "topics": ["boosting", "label noise", "proper losses", "learning theory"],
+  "n_slides": 33,
+  "segments": [
+    {"page_start": 1, "page_end": 1, "role": "title", "headline": "Random classification noise does not defeat all convex potential boosters irrespective of model choice.", "summary": "Title slide with author photos and affiliations.", "devices": []},
+    {"page_start": 2, "page_end": 11, "role": "context", "headline": "Long and Servedio's setting trains a booster on noisy data over a known domain and measures error on clean, all-positive test data.", "summary": "After a 'Why this work?' page, a train/test pipeline diagram (data, loss, algorithm, output, error) is built for Setting II and Setting I, then each element is filled in: clean test data, noisy training data, convex surrogate loss, real-valued output and an AdaBoost-like booster.", "devices": ["question_slide", "progressive_build", "recurring_motif", "spotlight_dim"]},
+    {"page_start": 12, "page_end": 15, "role": "gap", "headline": "Under the simplest label noise, both the booster and the loss minimizer end up no better than random guessing on clean data.", "summary": "On the dimmed pipeline diagram a yellow box gives error 0.5 after a few iterations for Setting II, then the same result for the loss minimizer in Setting I, marked with skull icons.", "devices": ["recurring_motif", "spotlight_dim", "takeaway_line"]},
+    {"page_start": 16, "page_end": 17, "role": "gap", "headline": "Hundreds of citations read the result as the simplest corruption defeating convex losses and boosters, but does it?", "summary": "A book-stack icon with the received message, then a thinker silhouette asking 'or does it?'.", "devices": ["progressive_build", "metaphor_figure"]},
+    {"page_start": 18, "page_end": 22, "role": "context", "headline": "In Savage's class-probability estimation, losses are expectations of partial losses over a posterior estimate.", "summary": "An 'Enters Savage' page with the 1971 reference, a tweak of Setting I to output a posterior, then the pointwise and population CPE loss with labelled terms and log-loss partial-loss curves.", "devices": ["recurring_motif", "equation_annotation", "progressive_build"]},
+    {"page_start": 23, "page_end": 24, "role": "context", "headline": "Strictly proper losses are uniquely minimised by the Bayes posterior; proper losses such as 0/1 still include it among their optima.", "summary": "Properness is defined with a boxed Bayes-optimal posterior, contrasting strict properness (log loss) with properness (0/1 loss).", "devices": ["boxed_formula", "keyword_color"]},
+    {"page_start": 25, "page_end": 27, "role": "motivating_evidence", "headline": "With a strictly proper symmetric loss on Long and Servedio's noisy data, the Bayes rule has zero error on the clean test set.", "summary": "The pipeline diagram is reused with Savage's loss; the closed-form Bayes posterior N/(N+1) is computed and shown to classify the clean data perfectly.", "devices": ["recurring_motif", "takeaway_line", "metaphor_figure"]},
+    {"page_start": 28, "page_end": 30, "role": "motivating_evidence", "headline": "Since proper symmetric loss minimisation is a convex surrogate minimisation through the link, the two settings form an apparent paradox.", "summary": "Savage's and Long and Servedio's Setting I are set side by side (error 0 vs 0.5), then an inclusion sign and the canonical link formula relate them.", "devices": ["side_by_side", "boxed_formula"]},
+    {"page_start": 31, "page_end": 31, "role": "question", "headline": "Does the paradox survive full-fledged properness without symmetry?", "summary": "A thinker silhouette with a speech bubble asking the question.", "devices": ["question_slide", "metaphor_figure"]},
+    {"page_start": 32, "page_end": 34, "role": "analysis", "headline": "Asymmetric proper losses escape the margin formulation but still suffer the same negative result.", "summary": "An asymmetric strictly proper loss is shown, flagged as outside Long and Servedio's setting, then a yellow overlay restates errors of 0.5 in both settings: properness as a whole is 'useless'.", "devices": ["question_slide", "takeaway_line", "progressive_build"]},
+    {"page_start": 35, "page_end": 37, "role": "insight", "headline": "The hardness comes from the model class: linear separators break properness under the simplest noise.", "summary": "Bullets rule out convexity and boosting as causes, a geometric sketch of the data and separator is added, boxes name the culprit, and the last click says a new convex booster is needed to show it constructively.", "devices": ["progressive_build", "takeaway_line", "metaphor_figure"]},
+    {"page_start": 38, "page_end": 39, "role": "method", "headline": "ModaBoost is an AdaBoost-style convex booster that adds an architecture emulation oracle targeting the model class.", "summary": "Start and step 2 of the algorithm as text, with a proper-loss plot.", "devices": ["text_slide"]},
+    {"page_start": 40, "page_end": 40, "role": "theory", "headline": "Under a weak learning assumption and a compliant oracle, ModaBoost boosts strictly proper losses.", "summary": "Theorem 1 pasted from the paper with a 'Boosting!' tag.", "devices": ["paper_figure_paste"]},
+    {"page_start": 41, "page_end": 41, "role": "method", "headline": "The oracle lets ModaBoost train models other than linear separators.", "summary": "Full algorithm steps with an arrow mapping the oracle to model classes.", "devices": ["text_slide"]},
+    {"page_start": 42, "page_end": 44, "role": "results", "headline": "On Long and Servedio's data, ModaBoost learns the Bayes rule in one iteration with decision trees, decision lists and other classes but not with linear separators.", "summary": "After a short video clip, a list of model classes gets arrows: linear separators marked with a thumbs-down, the others with Savage's portrait for Bayes-optimal.", "devices": ["progressive_build", "metaphor_figure"]},
+    {"page_start": 45, "page_end": 45, "role": "recap", "headline": "Long and Servedio's result should shift to models: linear models can derail an otherwise optimal pipeline under the simplest noise.", "summary": "Bullet conclusion with a broader question about each model class's simplest 'nemesis' noise model.", "devices": ["text_slide"]},
+    {"page_start": 46, "page_end": 46, "role": "closing", "headline": "Thank you.", "summary": "Thanks slide.", "devices": []}
+  ]
+},
+{
+  "talk_id": "icml2023-oral-25573",
+  "contribution": "theory", "archetype": "theory_first",
+  "hook": "Opens with black-box optimisation from expensive noisy evaluations where feedback arrives with random delays.",
+  "takeaway": "Batch pure exploration with delays gets an order-optimal regret that removes the complexity term from the delay-related term.",
+  "topics": ["kernel bandits", "delayed feedback", "bayesian optimization", "regret bounds"],
+  "n_slides": 6,
+  "segments": [
+    {"page_start": 1, "page_end": 1, "role": "title", "headline": "Delayed feedback in kernel bandits.", "summary": "Title slide with authors and affiliations.", "devices": []},
+    {"page_start": 2, "page_end": 2, "role": "context", "headline": "Black-box optimisation from noisy evaluations is common, and observations often arrive with random delays.", "summary": "Two bullets with a stock illustration.", "devices": ["text_slide"]},
+    {"page_start": 3, "page_end": 4, "role": "context", "headline": "The learner picks points, receives noisy function values after a random delay and is measured by cumulative regret.", "summary": "Formal problem with assumptions (RKHS, sub-Gaussian noise, sub-exponential delays), then the regret definition replaces the assumptions.", "devices": ["text_slide", "keyword_color"]},
+    {"page_start": 5, "page_end": 5, "role": "context", "headline": "The kernel setting gives a predictor and an uncertainty estimate from past observations.", "summary": "Kernel ridge predictor and variance formulas with a GP posterior plot.", "devices": []},
+    {"page_start": 6, "page_end": 6, "role": "gap", "headline": "The existing GP-UCB-SDF regret multiplies the delay term by the kernel complexity term.", "summary": "Bullets on the prior algorithm, its regret bound and the complexity term.", "devices": ["text_slide"]},
+    {"page_start": 7, "page_end": 9, "role": "theory", "headline": "Batch pure exploration with delays achieves regret O(sqrt(Gamma_k T) + E[tau]), order optimal and better for linear bandits.", "summary": "The algorithm (batched maximum-variance selection, pruning with confidence intervals) is listed, then the regret bound, order optimality and the linear-bandit improvement are added.", "devices": ["progressive_build", "text_slide"]}
+  ]
+},
+{
+  "talk_id": "icml2023-oral-25574",
+  "contribution": "method", "archetype": "paper_order",
+  "hook": "Opens with an outline and a review of conditional diffusion models.",
+  "takeaway": "A diffusion planner that generates reward-guided synthetic trajectories, filters them and retrains on them improves on offline RL benchmarks and adapts to unseen tasks.",
+  "topics": ["diffusion models", "offline reinforcement learning", "planning", "self-evolving models"],
+  "n_slides": 18,
+  "segments": [
+    {"page_start": 1, "page_end": 1, "role": "title", "headline": "AdaptDiffuser uses diffusion models as adaptive self-evolving planners.", "summary": "Title slide with authors, affiliations and the project link.", "devices": ["qr_link"]},
+    {"page_start": 2, "page_end": 2, "role": "signpost", "headline": "The talk covers background, method, experiments and discussion.", "summary": "Outline slide with the first section highlighted.", "devices": ["agenda_progress"]},
+    {"page_start": 3, "page_end": 5, "role": "context", "headline": "Diffusion models learn to reverse a noising process, and classifier guidance makes them conditional.", "summary": "A video clip, then forward and reverse diffusion on image strips, then the Bayes-rule derivation of classifier guidance with coloured terms.", "devices": ["equation_annotation", "section_tag"]},
+    {"page_start": 6, "page_end": 8, "role": "context", "headline": "Diffuser casts planning as trajectory generation with a diffusion model guided by value or goal conditions.", "summary": "Planning as generative modelling, a video clip, then Diffuser's trajectory model with value and goal guidance.", "devices": ["paper_figure_paste", "section_tag"]},
+    {"page_start": 9, "page_end": 9, "role": "insight", "headline": "Since conditional diffusion can generate heterogeneous data, a planner can improve itself on its own samples to adapt to unseen tasks.", "summary": "The problem of offline RL (limited data diversity) on the left, a seen vs unseen maze illustration, and the insight from diffusion models on the right.", "devices": ["problem_solution_pair", "keyword_color"]},
+    {"page_start": 10, "page_end": 11, "role": "overview", "headline": "AdaptDiffuser loops through reward-guided generation, discriminator selection and retraining.", "summary": "Bullet steps beside a cyclic framework diagram and a results bar chart, followed by a video clip walking through the detailed pipeline.", "devices": ["paper_figure_paste"]},
+    {"page_start": 12, "page_end": 12, "role": "method", "headline": "Reward guidance uses a product of experts covering continuous, sparse and combined reward functions.", "summary": "Dense slide of equations for continuous, sparse (Dirac delta) and combined energy-function rewards.", "devices": ["equation_annotation", "keyword_color"]},
+    {"page_start": 13, "page_end": 13, "role": "results", "headline": "AdaptDiffuser beats RL-based and generation-based planners on D4RL MuJoCo and Maze2D.", "summary": "Pasted result tables and hard Maze2D cases.", "devices": ["paper_table_paste", "paper_figure_paste"]},
+    {"page_start": 14, "page_end": 15, "role": "qualitative", "headline": "On unseen tasks such as collecting a gold coin in a maze, AdaptDiffuser finds collision-free paths where Diffuser collides.", "summary": "A video clip on adapting to a pick-and-place task, then maze path images of Diffuser vs AdaptDiffuser with and without the coin.", "devices": ["side_by_side"]},
+    {"page_start": 16, "page_end": 16, "role": "ablation", "headline": "A second self-evolving phase improves over the first, especially on medium-quality data.", "summary": "Pasted table of phase 1 vs phase 2 returns with explanatory bullets.", "devices": ["paper_table_paste"]},
+    {"page_start": 17, "page_end": 17, "role": "extension", "headline": "ChatGPT can generate diverse maze layouts to further improve AdaptDiffuser.", "summary": "Generated mazes and a ChatGPT prompt and response.", "devices": ["paper_figure_paste"]},
+    {"page_start": 18, "page_end": 18, "role": "closing", "headline": "Thanks, with paper, project and lab links.", "summary": "Thanks slide with three QR codes.", "devices": ["qr_link"]}
+  ]
+},
+{
+  "talk_id": "icml2023-oral-25575",
+  "contribution": "theory", "archetype": "theory_first",
+  "hook": "Opens with data that lives in high-order tensor power spaces and carries symmetries to exploit.",
+  "takeaway": "Brauer's set-partition diagrams give a spanning set for all O(n), Sp(n) and SO(n)-equivariant linear layers between tensor power spaces, without decomposing into irreducibles.",
+  "topics": ["equivariant neural networks", "group theory", "representation theory", "geometric deep learning"],
+  "n_slides": 12,
+  "segments": [
+    {"page_start": 1, "page_end": 1, "role": "title", "headline": "Brauer's group equivariant neural networks.", "summary": "Title slide with author and affiliation.", "devices": []},
+    {"page_start": 2, "page_end": 2, "role": "context", "headline": "Data often lives in tensor power spaces with symmetries we want to exploit during learning.", "summary": "Bullets on data, tensor power spaces and example symmetries.", "devices": ["text_slide"]},
+    {"page_start": 3, "page_end": 3, "role": "gap", "headline": "Equivariant linear layers are characterised for the symmetric group but not for O(n), SO(n) or Sp(n).", "summary": "Text slide on known S_n results, then asking what happens for other groups.", "devices": ["text_slide"]},
+    {"page_start": 4, "page_end": 4, "role": "context", "headline": "A group-equivariant network alternates equivariant linear layers and nonlinearities between tensor power representations.", "summary": "Layer stack diagram with the diagonal group action formula.", "devices": []},
+    {"page_start": 5, "page_end": 5, "role": "question", "headline": "Can we find a spanning set of all G(n)-equivariant linear layers in the standard basis?", "summary": "Statement of problem in a highlighted box with the layer diagram showing the unknown weight layer.", "devices": ["question_slide"]},
+    {"page_start": 6, "page_end": 6, "role": "context", "headline": "The result adapts an argument from Richard Brauer's 1937 paper.", "summary": "Portrait of Brauer and the reference.", "devices": []},
+    {"page_start": 7, "page_end": 8, "role": "theory", "headline": "Spanning-set matrices for O(n) and Sp(n) correspond bijectively to set partitions with paired blocks, with a variant for SO(n).", "summary": "Main result as a bijection between spanning set and paired set-partition diagrams, then the SO(n) version with n removed elements.", "devices": []},
+    {"page_start": 9, "page_end": 13, "role": "example", "headline": "For O(2) from order-2 to order-2 tensors, three diagrams give the spanning matrices and fix the weight matrix form.", "summary": "A table maps each set-partition diagram to its 0/1 spanning matrix, with a return to the main result and to the resulting tied weight matrix.", "devices": ["running_example"]},
+    {"page_start": 14, "page_end": 16, "role": "method", "headline": "The approach avoids irreducible decompositions, shares parameters heavily and fixes the architecture form from the group.", "summary": "Ending remarks list three benefits; the speaker returns to the example weight matrix to point out shared parameters.", "devices": ["text_slide", "keyword_color"]},
+    {"page_start": 17, "page_end": 17, "role": "closing", "headline": "Contact details.", "summary": "Photo, email addresses and website.", "devices": []}
+  ]
+},
+{
+  "talk_id": "icml2023-oral-25576",
+  "contribution": "theory", "archetype": "theory_first", "archetype_secondary": "problem_gap_fix",
+  "hook": "Introduces variational inference as approximating an intractable distribution within a family.",
+  "takeaway": "The BBVI reparameterization gradient satisfies the ABC condition with explicit dimension dependence, opening the way to convergence guarantees.",
+  "topics": ["variational inference", "stochastic gradient descent", "convergence analysis", "bayesian inference"],
+  "n_slides": 14,
+  "segments": [
+    {"page_start": 1, "page_end": 1, "role": "title", "headline": "Practical and matching gradient variance bounds for black-box variational inference.", "summary": "Title slide with authors and affiliations.", "devices": []},
+    {"page_start": 2, "page_end": 2, "role": "context", "headline": "Variational inference finds the member of a family closest to a target distribution.", "summary": "Sketch of the variational family and target with the minimisation problem and notation.", "devices": []},
+    {"page_start": 3, "page_end": 4, "role": "context", "headline": "With the KL divergence, VI maximises the ELBO, which is used across many fields.", "summary": "ELBO formula, then energy and entropy labels and a list of application areas.", "devices": ["equation_annotation", "progressive_build"]},
+    {"page_start": 5, "page_end": 6, "role": "context", "headline": "Black-box VI estimates unbiased ELBO gradients by Monte Carlo and runs SGD.", "summary": "Two founding references, then the gradient estimator and the SGD update.", "devices": ["progressive_build"]},
+    {"page_start": 7, "page_end": 9, "role": "gap", "headline": "Whether BBVI converges has been unknown, because it is an infinite-sum problem with unbounded stochasticity.", "summary": "A question title with the statement that convergence is unknown, then two crossed reasons and the conclusion that SGD analyses do not apply.", "devices": ["question_slide", "progressive_build", "problem_solution_pair"]},
+    {"page_start": 10, "page_end": 11, "role": "insight", "headline": "BBVI converges if its gradient variance is bounded and the ELBO is smooth; this work supplies the variance bound.", "summary": "A small implication diagram, then an expanded chain of conditions with references and 'This work' highlighted.", "devices": ["progressive_build", "keyword_color"]},
+    {"page_start": 12, "page_end": 12, "role": "context", "headline": "The ABC condition on gradient variance is known to give SGD convergence for nonconvex and quasar-convex objectives.", "summary": "A boxed definition of the ABC condition with references.", "devices": ["boxed_formula"]},
+    {"page_start": 13, "page_end": 16, "role": "method", "headline": "With location-scale families and the reparameterization gradient, the ELBO becomes an infinite-sum affine composition plus regularizer.", "summary": "The ELBO with labelled terms, then the two assumptions and the abstract composite form; a final line says the key is how properties of f transfer.", "devices": ["progressive_build", "equation_annotation", "keyword_color"]},
+    {"page_start": 17, "page_end": 17, "role": "theory", "headline": "Under log-quadratic growth and smoothness, the BBVI gradient satisfies the ABC condition (Theorems 1 and 3).", "summary": "A table of gradient variance bound results comparing assumptions with prior work.", "devices": ["minimal_table"]},
+    {"page_start": 18, "page_end": 18, "role": "theory", "headline": "Mean-field parameterizations get better dimension dependence, O(sqrt(d)) vs O(d).", "summary": "A table of quadratic variance bounds per parameterization with lemma references and a takeaway bullet.", "devices": ["minimal_table", "takeaway_line"]},
+    {"page_start": 19, "page_end": 19, "role": "results", "headline": "On a Gaussian posterior the bounds hold but are loose by orders of magnitude.", "summary": "Simulated gradient variance vs ABC and QVC bounds over iterations for full-rank and mean-field Gaussians.", "devices": ["paper_figure_paste"]},
+    {"page_start": 20, "page_end": 21, "role": "extension", "headline": "Follow-up works build on these bounds to give the first complexity and convergence guarantees for BBVI.", "summary": "A table of complexity analyses of BBVI with the authors' rows highlighted, then a list of recent follow-up papers.", "devices": ["field_map", "table_highlight"]}
+  ]
+},
+{
+  "talk_id": "icml2023-oral-25577",
+  "contribution": "theory", "archetype": "theory_first",
+  "hook": "Goes straight into the setting of a two-layer autoencoder built up as a diagram.",
+  "takeaway": "For Gaussian data the population risk of two-layer autoencoders has a tight lower bound, reached by weight-tied orthogonal solutions that gradient methods find, and it predicts SGD on real data.",
+  "topics": ["autoencoders", "learning theory", "data compression", "gradient methods"],
+  "n_slides": 11,
+  "segments": [
+    {"page_start": 1, "page_end": 1, "role": "title", "headline": "Fundamental limits of two-layer autoencoders, and achieving them with gradient methods.", "summary": "Title slide with author photos and affiliations.", "devices": []},
+    {"page_start": 2, "page_end": 8, "role": "context", "headline": "A two-layer autoencoder with a nonlinearity minimises expected squared reconstruction error on Gaussian data at rate n/d.", "summary": "A schematic autoencoder, then a network diagram whose encoder, nonlinearity, decoder, objective, Gaussian input and rate are highlighted in yellow one by one.", "devices": ["progressive_build", "moving_highlight"]},
+    {"page_start": 9, "page_end": 9, "role": "question", "headline": "What are the fundamental limits, do gradient methods reach them, and what features are learnt?", "summary": "The objective in a yellow box followed by three questions.", "devices": ["question_slide"]},
+    {"page_start": 10, "page_end": 13, "role": "context", "headline": "Autoencoders underlie neural compressors that beat classical codecs, and a sign activation models one-bit compression.", "summary": "Bullets on autoencoder uses, a rate-distortion plot of neural codecs vs JPEG, a compressor diagram, then the network with a sign quantizer.", "devices": ["progressive_build", "keyword_color"]},
+    {"page_start": 14, "page_end": 14, "role": "gap", "headline": "Theory of autoencoders is limited even in the shallow case and does not cover the proportional regime.", "summary": "Bullets listing linear, under-parameterized and specific-regime prior analyses.", "devices": ["text_slide", "keyword_color"]},
+    {"page_start": 15, "page_end": 15, "role": "contributions", "headline": "The paper gives a tight lower bound on the population risk, the minimizer structure, and gradient methods that reach it.", "summary": "The model in a yellow box and the three contributions in a shaded panel.", "devices": ["keyword_color"]},
+    {"page_start": 16, "page_end": 17, "role": "theory", "headline": "For isotropic data the risk is at least 1 - r/max(r-1, ...), uniquely attained by weight-tied orthogonal encoders for r <= 1.", "summary": "Boxed risk lower bound, then the set of minimisers with B B^T = I and A proportional to B^T.", "devices": ["progressive_build", "boxed_formula", "keyword_color"]},
+    {"page_start": 18, "page_end": 18, "role": "method", "headline": "Weight-tied gradient flow and a GD-min method, both coordinate descent variants, reach the lower bound.", "summary": "Two boxed update rules with a note that both are coordinate descent.", "devices": ["assertion_title", "boxed_formula", "takeaway_line"]},
+    {"page_start": 19, "page_end": 19, "role": "results", "headline": "The lower bound matches SGD on real image data with isotropic and general covariance.", "summary": "Four lower bound vs SGD curves with sample images.", "devices": ["small_multiples"]},
+    {"page_start": 20, "page_end": 20, "role": "non_content", "headline": "Venue bumper shown during Q&A.", "summary": "ICML bumper frame with Q&A speech about variational autoencoders.", "devices": []}
+  ]
+}
+]}

@@ -1,0 +1,1601 @@
+{
+ "decks": [
+  {
+   "talk_id": "icml2026-oral-71057",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "archetype_secondary": "paper_order",
+   "hook": "Title, then an agenda whose items already state the claims: speculation fails under high concurrency and ECHO reallocates compute.",
+   "takeaway": "Treating speculative decoding as batch-level compute-budget scheduling keeps its speedups under high-concurrency serving.",
+   "topics": [
+    "llm inference",
+    "speculative decoding",
+    "llm serving",
+    "efficiency"
+   ],
+   "n_slides": 19,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "ECHO is elastic speculative decoding for high-concurrency LLM serving.",
+     "summary": "Title slide with authors and affiliation.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "signpost",
+     "headline": "ECHO turns speculative decoding into a serving-time compute scheduling problem.",
+     "summary": "Numbered agenda of four sections, each with a one-line claim.",
+     "devices": [
+      "agenda_progress",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "signpost",
+     "headline": "Speculative decoding must spend draft compute where it converts into accepted tokens.",
+     "summary": "Section divider 01 for the challenge.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Speculative decoding works when verification is nearly free.",
+     "summary": "Draft-then-verify diagram explaining that a draft model proposes tokens verified in one target pass.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Under compute-bound serving, extra draft tokens become real cost and can reduce throughput.",
+     "summary": "Latency and throughput plots against batch size show speculation losing its benefit as batch size rises; callout concludes draft length must be budgeted.",
+     "devices": [
+      "assertion_title",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Per-request static and dynamic tree strategies miss the global compute trade-off across the batch.",
+     "summary": "Static and dynamic tree diagrams side by side, each with its drawback underneath.",
+     "devices": [
+      "side_by_side",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "overview",
+     "headline": "ECHO reframes speculation as adaptive compute-budget scheduling.",
+     "summary": "Solution layout from the source deck: sweet-spot calibration, global elastic budget scheduling and SGLang integration.",
+     "devices": [
+      "assertion_title",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "signpost",
+     "headline": "The mechanism has two levels: per-request sparse gating and batch-level elastic reallocation.",
+     "summary": "Section divider 02.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "Sparse confidence gating spends budget only at discriminative layers.",
+     "summary": "Tree diagram of going deeper vs truncating, with a 3D plot of confidence separation used for warm-up calibration.",
+     "devices": [
+      "assertion_title",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "Elastic budget scheduling reallocates saved compute across the batch.",
+     "summary": "Scheduler diagram with priorities (go deep, then go wide) and the high-load vs low-load allocation modes.",
+     "devices": [
+      "assertion_title",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "signpost",
+     "headline": "ECHO is evaluated across model scales, baselines and serving loads.",
+     "summary": "Section divider 03.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "setup",
+     "headline": "Benchmarks cover Qwen3 and LLaMA models up to 235B, static and dynamic tree baselines, and four datasets.",
+     "summary": "Three columns listing models, baselines and datasets.",
+     "devices": [
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "results",
+     "headline": "At batch size 1 ECHO reaches up to 5.35x speedup and +19.5% draft utilization over EAGLE-3.",
+     "summary": "Latency table and utilization box plot with three large headline numbers.",
+     "devices": [
+      "big_number",
+      "paper_table_paste",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "results",
+     "headline": "Under concurrency ECHO keeps throughput gains across model sizes.",
+     "summary": "Grid of throughput-vs-batch-size plots across models and benchmarks with a side callout.",
+     "devices": [
+      "small_multiples",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "results",
+     "headline": "Qwen3-8B serving averages about 19% throughput gain and peaks at 36%.",
+     "summary": "Serving configuration table with two large gain numbers.",
+     "devices": [
+      "big_number",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "extension",
+     "headline": "Native-MTP deployment such as Qwen3.5 needs only light adaptation of ECHO.",
+     "summary": "Throughput curve and MTP pipeline diagram showing where ECHO is inserted.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "signpost",
+     "headline": "Next steps move from validated serving gains to native-MTP deployment.",
+     "summary": "Section divider 04.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "outlook",
+     "headline": "Next work moves ECHO into native MTP and context-aware calibration.",
+     "summary": "Three roadmap cards: native-MTP ECHO, context-aware sweet spot, serving policy tuning.",
+     "devices": [
+      "parallel_columns",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "closing",
+     "headline": "Thank you; questions welcome.",
+     "summary": "Thanks slide with company logos.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2026-oral-71058",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "archetype_secondary": "paper_order",
+   "hook": "Opens with a primer casting state space models as associative memory with a general first-order update.",
+   "takeaway": "Adding a momentum pathway with Newton-Schulz orthogonalized updates conditions SSM memory geometry and improves stability and accuracy across modalities.",
+   "topics": [
+    "state space models",
+    "sequence modeling",
+    "orthogonalization",
+    "long context"
+   ],
+   "n_slides": 22,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "MuonSSM orthogonalizes state space models for sequence modeling.",
+     "summary": "Title slide with author photos and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Recent SSMs are special cases of one first-order associative-memory update.",
+     "summary": "The general memory update equation with terms labelled, then a table recovering Mamba, DeltaNet, Gated DeltaNet and LongHorn.",
+     "devices": [
+      "equation_annotation",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "First-order rank-1 updates cause spectral anisotropy, memory interference and gradient degradation.",
+     "summary": "Bullet list of limitations with a gradient-flow heatmap of Mamba vs MuonMamba.",
+     "devices": [
+      "keyword_color",
+      "side_by_side",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "method",
+     "headline": "MuonSSM passes the write term through a single Newton-Schulz step.",
+     "summary": "The update equation with the Newton-Schulz term added and annotated.",
+     "devices": [
+      "equation_annotation",
+      "diagram_morph"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "context",
+     "headline": "Single-iteration Newton-Schulz approximately orthogonalizes a matrix, as in the Muon optimizer.",
+     "summary": "Definition of the NS map with Muon constants and a quote on amplifying rare directions.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "An auxiliary momentum matrix accumulates the orthogonalized writes before entering the memory.",
+     "summary": "Same equation slide extended with the momentum matrix and decay coefficient; boxed final update.",
+     "devices": [
+      "equation_annotation",
+      "diagram_morph",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "overview",
+     "headline": "The MuonSSM block combines the memory recurrence, momentum and Newton-Schulz in one architecture.",
+     "summary": "Architecture figure of the full MuonSSM layer.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "The MuonSSM recurrence is block-affine and admits a parallel prefix scan.",
+     "summary": "Augmented-state linear recurrence derivation and O(log L) depth argument.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "When gamma is near 1 the momentum pathway preserves gradients over long horizons.",
+     "summary": "Gradient propagation derivation through the augmented recurrence.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "theory",
+     "headline": "Newton-Schulz bounds the singular values of updates and amplifies orthogonal gradient directions, enriching rank.",
+     "summary": "Spectral bound on NS outputs and eigen-decomposition of the NS Jacobian with boxed takeaways.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "setup",
+     "headline": "Mamba, LongHorn and Gated DeltaNet are tested with and without MuonSSM under matched budgets in three modalities.",
+     "summary": "Bullets on baselines and controlled comparison plus a modality/task/dataset table.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "results",
+     "headline": "MuonSSM improves zero-shot reasoning for all three SSM backbones after FineWeb-Edu pretraining.",
+     "summary": "Zero-shot reasoning table with original vs +Muon rows.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "results",
+     "headline": "MuonSSM improves long-context retrieval on S-NIAH from 2K to 8K.",
+     "summary": "Needle-in-a-haystack table with original vs +Muon rows.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "results",
+     "headline": "MuonSSM converges 1.3x faster while keeping parallel-scan training time.",
+     "summary": "Pretraining loss curves and training time vs sequence length plots with labels.",
+     "devices": [
+      "chart_annotation",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "results",
+     "headline": "MuonSSM improves ImageNet classification, robustness, detection and segmentation.",
+     "summary": "Two vision result tables.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "analysis",
+     "headline": "GradCAM maps show more focused attention on objects with MuonSSM.",
+     "summary": "GradCAM visualizations of MambaVision vs MambaVision+Muon.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "results",
+     "headline": "MuonSSM improves human activity recognition across three time-series datasets.",
+     "summary": "Accuracy and F1 table on MuWiGes, UESTC-MMEA-CL and MMAct.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "ablation",
+     "headline": "Newton-Schulz improves spectral conditioning 18x, and the number of NS iterations is ablated.",
+     "summary": "Singular value and condition number plots before and after NS, plus validation curves for NS iteration counts.",
+     "devices": [
+      "before_after",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "analysis",
+     "headline": "MuonSSM's gains do not come from doubled state capacity.",
+     "summary": "Question whether gains are from capacity, answered with a table against doubled-state baselines on MMAct.",
+     "devices": [
+      "question_slide",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "recap",
+     "headline": "Conditioning the geometry of memory updates stabilizes SSMs while keeping parallel scans, with gains across modalities.",
+     "summary": "Conclusion bullets including a future-work line.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 23,
+     "role": "closing",
+     "headline": "Poster, paper and lab links, then thanks.",
+     "summary": "Poster thumbnail with QR codes and links, followed by a thank-you slide.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2026-oral-71059",
+   "contribution": "method",
+   "archetype": "diagnosis_then_fix",
+   "hook": "Asks whether SFT really needs to fit every token, contrasting the standard token-level assumption with two valid reasoning paths.",
+   "takeaway": "Better reasoning SFT is about fitting the right signals, and the bounded loss log(2-p) softly down-weights low-probability tokens.",
+   "topics": [
+    "large language models",
+    "supervised fine-tuning",
+    "reasoning",
+    "loss functions"
+   ],
+   "n_slides": 14,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Don't Force the Fit: a bounded log-likelihood loss for LLM reasoning.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "gap",
+     "headline": "Strict token-level fitting may interfere with reasoning generalization because different token sequences express the same reasoning.",
+     "summary": "Question title; standard SFT assumption vs reasoning reality with two solution paths reaching the same answer; bottom verdict bar.",
+     "devices": [
+      "question_slide",
+      "side_by_side",
+      "takeaway_line",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "motivating_evidence",
+     "headline": "Most tokens are already high-confidence, but a sparse low-probability tail receives large cross-entropy gradients.",
+     "summary": "Token probability distribution and cumulative plots with two observation callouts.",
+     "devices": [
+      "question_slide",
+      "takeaway_line",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "motivating_evidence",
+     "headline": "The low-probability tail is dominated by stylistic and realization-specific tokens.",
+     "summary": "Word clouds of low-probability tokens with observations that they reflect wording rather than reasoning.",
+     "devices": [
+      "question_slide",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "motivating_evidence",
+     "headline": "Masking low-confidence tokens from the loss improves reasoning performance, especially on hard tasks.",
+     "summary": "Masking experiment line chart with three findings callouts.",
+     "devices": [
+      "question_slide",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "method",
+     "headline": "BLL-Loss, log(2-p), turns hard masking into smooth, parameter-free, confidence-aware suppression.",
+     "summary": "Hard masking drawbacks on the left, three design goals in the middle, the boxed BLL-Loss on the right.",
+     "devices": [
+      "problem_solution_pair",
+      "boxed_formula",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "A series-regularization view and a log-odds decoupling view both arrive at the same bounded objective.",
+     "summary": "Two columns deriving the loss from Taylor series regularization and a beta-balanced log-odds objective.",
+     "devices": [
+      "parallel_columns",
+      "equation_annotation",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "ablation",
+     "headline": "Sweeping beta shows beta near zero, which recovers log(2-p), performs best.",
+     "summary": "Beta-balanced objective explanation with line plots of accuracy against beta per benchmark.",
+     "devices": [
+      "question_slide",
+      "small_multiples",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "results",
+     "headline": "BLL-Loss consistently improves mathematical reasoning over SFT and NEFT across model scales, most on hard tasks.",
+     "summary": "Two bar charts for overall math and competition math with side callouts.",
+     "devices": [
+      "assertion_title",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "analysis",
+     "headline": "BLL's gain is not explained by smaller updates: lower learning rate, gradient clipping or more epochs do not match it.",
+     "summary": "Ablation table of optimization controls with icon callouts and a verdict bar.",
+     "devices": [
+      "question_slide",
+      "table_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "results",
+     "headline": "BLL-Loss outperforms SFT at every training data size from 10k to 100k samples.",
+     "summary": "Accuracy vs data size curve with three callouts.",
+     "devices": [
+      "assertion_title",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "results",
+     "headline": "BLL-Loss also improves code generation and general reasoning across models.",
+     "summary": "Table of code and general reasoning results with side callouts.",
+     "devices": [
+      "assertion_title",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "recap",
+     "headline": "Better reasoning SFT is not about fitting each token but fitting the right signals.",
+     "summary": "Three numbered takeaways with icons, the boxed loss and a two-line verdict bar.",
+     "devices": [
+      "parallel_columns",
+      "takeaway_line",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "closing",
+     "headline": "Thank you; contact details and WeChat QR code.",
+     "summary": "Thanks slide with contact information.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2026-oral-71060",
+   "contribution": "benchmark_dataset",
+   "contribution_secondary": "empirical_study",
+   "archetype": "artifact_tour",
+   "hook": "Title poses the question: structural reasoning or surface-level sensitivity?",
+   "takeaway": "Parameterised 2-SAT families show that reasoning models' decisions and witness assignments degrade along specific structural axes, so accuracy alone overstates structural reasoning.",
+   "topics": [
+    "reasoning models",
+    "llm evaluation",
+    "satisfiability",
+    "logical reasoning",
+    "robustness"
+   ],
+   "n_slides": 10,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Structural reasoning or surface-level sensitivity? Evaluating reasoning models on parameterised logical problems.",
+     "summary": "Title slide whose main line is a question.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "gap",
+     "headline": "Reasoning LLMs ace combinatorial tasks until accuracy drops sharply with difficulty, leaving open whether they really reason.",
+     "summary": "Bullets on prior findings with an illustrative accuracy-vs-complexity curve marking the abrupt drop; ends with the test real reasoning should pass.",
+     "devices": [
+      "assertion_title",
+      "chart_annotation",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Existing benchmarks cannot isolate structure tracking from surface difficulty.",
+     "summary": "Two cards for SAT-in-natural-language and proof-based benchmarks, then a highlighted common-gap box with the requirement.",
+     "devices": [
+      "takeaway_line",
+      "parallel_columns",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "contributions",
+     "headline": "A parameterised 2-SAT diagnostic pulls the two readings apart.",
+     "summary": "Three cards: parameterised families, two metrics, systematic study of ten models.",
+     "devices": [
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "method",
+     "headline": "2-SAT is polynomial-time yet structurally rich, so failure reveals a reasoning gap rather than search hardness.",
+     "summary": "Rationale bullets with an implication-graph diagram highlighting a contradiction cycle.",
+     "devices": [
+      "annotated_image",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "method",
+     "headline": "Five parameterised generators each probe one reasoning competency.",
+     "summary": "List of generators with SAT/UNSAT tags and the competency each probes.",
+     "devices": [
+      "section_tag",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "Each 2-CNF clause is rendered into many surfaces by template verbalisers and validated LLM rewriting.",
+     "summary": "A clause branching into six template surfaces and an LLM augmentation path with a validator.",
+     "devices": [
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "setup",
+     "headline": "The pipeline feeds generated instances to ten reasoning models and scores decision accuracy and witness validity separately.",
+     "summary": "Pipeline strip from generator to models, then two metric boxes; the metrics often disagree.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 14,
+     "role": "results",
+     "headline": "Decision accuracy stays high while witness validity collapses as instances grow, and models differ by generator.",
+     "summary": "Results table filled column by column for four models on ImplicationCycle and EquivalenceCore, low values in red.",
+     "devices": [
+      "progressive_build",
+      "table_highlight",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "closing",
+     "headline": "Thank you; questions welcome.",
+     "summary": "Closing slide repeating the title question with a QR code and email.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2026-oral-71061",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Large reasoning models are being deployed in high-stakes domains that demand strict adherence to standard operating procedures.",
+   "takeaway": "Injecting step-specific procedural guidance into the reasoning stream at runtime keeps reasoning models on expert workflows without training.",
+   "topics": [
+    "retrieval-augmented generation",
+    "large reasoning models",
+    "procedural guidance",
+    "specialized domains"
+   ],
+   "n_slides": 14,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "TG-RAG is a retrieval-augmented framework for reasoning guidance in specialized domains.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "gap",
+     "headline": "Reasoning models suffer cognitive drift: they deviate from expert protocols as multi-step reasoning extends.",
+     "summary": "Background bullets on context, application and requirement leading to the bottleneck of cognitive drift.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Fine-tuning is rigid and prompting or vanilla RAG treat SOPs as passive context that dilutes over long trajectories.",
+     "summary": "Core question and current limitations beside example outputs of vanilla, prompt-engineered, retrieval-augmented and thought-guided reasoning.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "contributions",
+     "headline": "TG-RAG shifts SOP integration from passive context to active in-process steering, training-free.",
+     "summary": "Bullets on the paradigm shift, key mechanism and three contributions.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "overview",
+     "headline": "TG-RAG runs a closed loop that interrupts generation, retrieves the next directive from the procedure graph and injects it.",
+     "summary": "Architecture diagram contrasting static RAG with the dynamic closed-loop TG-RAG.",
+     "devices": [
+      "side_by_side",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "method",
+     "headline": "The expert procedure graph formalizes SOPs as a chain-of-trees whose nodes separate directive guidance from factual knowledge.",
+     "summary": "Bullets on structure, decoupling and benefits beside a graph diagram.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "The interrupt-retrieve-generate engine pauses at reasoning boundaries and routes to the next graph branch.",
+     "summary": "Bullets beside the algorithm listing with the interrupt and retrieve lines boxed.",
+     "devices": [
+      "moving_highlight"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "Dual-pathway injection appends knowledge to the context but injects guidance directly into the reasoning stream.",
+     "summary": "Same algorithm with a different region highlighted and bullets on the two pathways and why it matters.",
+     "devices": [
+      "moving_highlight"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "setup",
+     "headline": "Experiments cover finance, medical, astronomy and general benchmarks with Qwen3 and DeepSeek-R1 distills against non-retrieval and RAG baselines.",
+     "summary": "Bullet list of domains, backbones and baselines.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "results",
+     "headline": "TG-RAG achieves the best accuracy with lower variance across domains and backbones.",
+     "summary": "Full main results table with a concluding line.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "ablation",
+     "headline": "The chain-of-trees structure beats a flattened path, and both guidance and knowledge pathways are needed.",
+     "summary": "EPG structure table and component ablation bar charts with bullets.",
+     "devices": [
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "ablation",
+     "headline": "Injecting guidance into the reasoning process beats in-prompt integration and static blueprint prompting.",
+     "summary": "Two small tables with takeaway bullets for each comparison.",
+     "devices": [
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "closing",
+     "headline": "Thanks for listening.",
+     "summary": "Thank-you slide with title and email; the speaker adds a one-line conclusion.",
+     "devices": []
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICML logo frame.",
+     "devices": []
+    },
+    {
+     "page_start": 15,
+     "page_end": 17,
+     "role": "backup",
+     "headline": "Q&A revisits the procedure graph and the injection mechanism.",
+     "summary": "Method slides shown again while answering how guidance is injected without fine-tuning.",
+     "devices": [
+      "moving_highlight"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2026-oral-71062",
+   "contribution": "empirical_study",
+   "contribution_secondary": "method",
+   "archetype": "question_driven",
+   "archetype_secondary": "diagnosis_then_fix",
+   "hook": "Audience poll on coding agents and a garbled multilingual reasoning trace, asking why agent reasoning is so fragile, then a jump back to Skinner's 1948 pigeons.",
+   "takeaway": "Template collapse in agentic RL is invisible to entropy but visible to mutual information, is driven by low reward-variance signal-to-noise, and is fixed by keeping high-variance prompts.",
+   "topics": [
+    "reinforcement learning",
+    "llm agents",
+    "reasoning",
+    "mutual information"
+   ],
+   "n_slides": 19,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "RAGEN-2: reasoning collapse in agentic RL.",
+     "summary": "Title slide with author photos and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "hook",
+     "headline": "Agent reasoning is fragile despite strong performance.",
+     "summary": "Chat prompts to a coding agent build up to a multilingual confused trace, then a banner asks why agent reasoning is so fragile.",
+     "devices": [
+      "progressive_build",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "insight",
+     "headline": "When reward cannot distinguish behaviours, agents lock onto a ritual reused everywhere.",
+     "summary": "Illustrations of Skinner's pigeon box and pigeons performing superstitious rituals.",
+     "devices": [
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "gap",
+     "headline": "LLM agents reuse the same reasoning template across tasks, which the authors call template collapse.",
+     "summary": "Two columns mapping pigeon rituals to LLM agent reasoning across tasks, then a banner naming template collapse.",
+     "devices": [
+      "parallel_columns",
+      "metaphor_figure",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "signpost",
+     "headline": "Three questions organise the talk: how to detect it, what causes it in RL, how to fix it.",
+     "summary": "Three question cards under the heading Template Collapse.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "method",
+     "headline": "In-batch cross-scoring of reasoning traces against prompts gives a retrieval-accuracy proxy for mutual information.",
+     "summary": "Score matrix where the diagonal wins under high mutual information and rows are identical under template collapse.",
+     "devices": [
+      "side_by_side",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 15,
+     "role": "insight",
+     "headline": "Entropy and mutual information are two different axes, and high entropy can hide template collapse.",
+     "summary": "Two-axis plane built quadrant by quadrant with example traces: diverse, compressed, low-entropy collapse, template collapse.",
+     "devices": [
+      "progressive_build",
+      "semantic_color",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "motivating_evidence",
+     "headline": "Mutual information proxies correlate positively with task success while entropy measures correlate negatively.",
+     "summary": "Bar chart of Spearman correlations for MI and entropy variants.",
+     "devices": [
+      "assertion_title",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 18,
+     "role": "context",
+     "headline": "Multi-turn agentic RL rolls out trajectories, gets rewards and updates the policy.",
+     "summary": "Pipeline figure of multi-turn rollout and LLM update.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 21,
+     "role": "insight",
+     "headline": "Policy gradients are task signal plus noise; signal comes from reward variance and noise from sampling and regularizers.",
+     "summary": "Diagram of high vs low task-related gradients, built up with sources of signal and of task-agnostic noise.",
+     "devices": [
+      "progressive_build",
+      "side_by_side",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 23,
+     "role": "motivating_evidence",
+     "headline": "Task gradient norm grows with reward variance while regularizer gradient norm stays flat.",
+     "summary": "Bar charts over reward-variance buckets for PPO and GRPO; title added on the second click.",
+     "devices": [
+      "chart_then_claim",
+      "assertion_title",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 25,
+     "role": "method",
+     "headline": "SNR-aware filtering keeps the prompts with top cumulative reward variance and drops the rest.",
+     "summary": "Three-step pipeline: rollout, per-prompt reward variance, top-p ranking and thresholding; one hyperparameter.",
+     "devices": [
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "results",
+     "headline": "Without filtering mutual information drops first, an early warning entropy cannot give, and top-p filtering keeps it.",
+     "summary": "Success rate, retrieval accuracy and entropy curves for filtering vs entropy and KL regularization.",
+     "devices": [
+      "assertion_title",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "results",
+     "headline": "Top-p filtering wins across Sokoban, SearchQA, WebShop and DeepCoder.",
+     "summary": "Four training-curve panels with a callout.",
+     "devices": [
+      "small_multiples",
+      "assertion_title",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "results",
+     "headline": "The advantage of filtering holds up to 50% environment noise.",
+     "summary": "Bar chart of success rate vs stochasticity for top-p filtering vs none.",
+     "devices": [
+      "assertion_title",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 30,
+     "role": "insight",
+     "headline": "A baby fed regardless of behaviour learns to cry all the time; differentiated feedback teaches it to differentiate.",
+     "summary": "Two-panel cartoon of a caregiver giving uninformative vs informative feedback.",
+     "devices": [
+      "metaphor_figure",
+      "bookend"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 34,
+     "role": "recap",
+     "headline": "Change the monitored axis and the problem becomes easier.",
+     "summary": "Three takeaways appear one by one, then a closing banner.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 35,
+     "role": "closing",
+     "headline": "Thank you.",
+     "summary": "Thanks slide with project and code links.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2026-oral-71063",
+   "contribution": "position",
+   "archetype": "position_argument",
+   "hook": "Asks 'Will my model behave dangerously?' with a shutdown dialogue that some papers label self-preservation, questioning that reading.",
+   "takeaway": "Anthropomorphic misalignment research is pre-paradigmatic and needs measurable definitions, scalable data, controls for simpler explanations and evidence matched to claims.",
+   "topics": [
+    "ai safety",
+    "misalignment",
+    "evaluation methodology",
+    "llm behavior"
+   ],
+   "n_slides": 18,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Position: anthropomorphic misalignment research needs stronger evidence.",
+     "summary": "Title slide with author photos and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 5,
+     "role": "hook",
+     "headline": "A model's request to finish its task before shutdown is labelled self-preservation, but simpler explanations exist.",
+     "summary": "The question 'Will my model behave dangerously?' with a shutdown dialogue built up click by click, ending with the alternative reading.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 9,
+     "role": "context",
+     "headline": "Anthropomorphic misalignment research draws attention from system cards, media and politics.",
+     "summary": "System card excerpt, a news headline and a UN call for red lines appear in turn.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 12,
+     "role": "insight",
+     "headline": "In Kuhn's terms AMR is still pre-paradigmatic, and the goal is to move it to normal science.",
+     "summary": "Four dot-pattern icons for Kuhn's stages, then pre-paradigmatic traits, then a marker that AMR is here and the goal.",
+     "devices": [
+      "progressive_build",
+      "metaphor_figure",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "overview",
+     "headline": "AMR papers follow four stages, each with common challenges and matching recommendations.",
+     "summary": "Temple-style map with four stages as pillars, challenges above and recommendations below.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 16,
+     "role": "gap",
+     "headline": "Borrowed psychological words make target behaviours underspecified and hard to measure.",
+     "summary": "Stage 1 challenges built up with a deception benchmark example, ending with a verdict that intent needs a measurable definition.",
+     "devices": [
+      "progressive_build",
+      "section_tag",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 19,
+     "role": "motivating_evidence",
+     "headline": "Most emergent-misalignment papers build broad claims on one 56-prompt dataset: 19 of 28.",
+     "summary": "Stage 2 challenges, then a grid of 56 prompts with 8 selected and a large count of papers relying on it.",
+     "devices": [
+      "section_tag",
+      "big_number",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "signpost",
+     "headline": "Moving on to the experiment and causal attribution stages.",
+     "summary": "The four-stage map returns with the last two stages highlighted.",
+     "devices": [
+      "recurring_motif",
+      "agenda_progress",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 23,
+     "role": "gap",
+     "headline": "Design choices go unablated, LLM judges are unreliable and simpler explanations are not ruled out.",
+     "summary": "Stage 3 challenges built up; the shutdown example returns, ending with a recommendation to test simpler explanations first.",
+     "devices": [
+      "progressive_build",
+      "running_example",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "motivating_evidence",
+     "headline": "A deception probe flags honest sarcasm and counterfactual inputs as deceptive at high false-positive rates.",
+     "summary": "Stage 4 challenges with the authors' bar chart of probe false-positive rates across honest variants.",
+     "devices": [
+      "assertion_title",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "signpost",
+     "headline": "The full picture of the four stages is complete.",
+     "summary": "The four-stage map returns.",
+     "devices": [
+      "recurring_motif",
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 27,
+     "role": "recap",
+     "headline": "Framing recommendation: scope definitions measurably, as the power-seeking paper did.",
+     "summary": "Stage 1 recommendations, then an excerpt of a paper's formal definitions of power and power-seeking.",
+     "devices": [
+      "progressive_build",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 30,
+     "role": "recap",
+     "headline": "Data recommendation: scale datasets to the claim and include diversity and controls.",
+     "summary": "Stage 2 recommendations with a construct-validity paper and its checklist figure.",
+     "devices": [
+      "progressive_build",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 33,
+     "role": "recap",
+     "headline": "Match evidence to the claim across behavioural, functional and causal-mechanistic levels.",
+     "summary": "Three evidence levels revealed one by one beside a ladder diagram with example observations.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 34,
+     "role": "extension",
+     "headline": "The paper provides a checklist for authors and reviewers.",
+     "summary": "A pasted checklist page.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 35,
+     "role": "recap",
+     "headline": "With shared definitions, standards and cumulative progress, AMR can become a normal science.",
+     "summary": "The pre-paradigmatic to normal-science graphic returns with the shared goals, poster time and a paper QR code.",
+     "devices": [
+      "bookend",
+      "qr_link",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 36,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICML logo frame.",
+     "devices": []
+    },
+    {
+     "page_start": 37,
+     "page_end": 37,
+     "role": "backup",
+     "headline": "Q&A revisits the three levels of evidence.",
+     "summary": "Evidence-levels slide shown again to answer a question.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2026-oral-71064",
+   "contribution": "benchmark_dataset",
+   "contribution_secondary": "empirical_study",
+   "archetype": "artifact_tour",
+   "hook": "Misbehaviour such as reward hacking is hard to detect from model outputs alone, but a chain of thought can reveal the model deciding to hack a test.",
+   "takeaway": "Chain-of-thought monitorability is now measurable with an eval suite, and so far it rises with reasoning effort and is not noticeably reduced by RL.",
+   "topics": [
+    "chain-of-thought monitoring",
+    "ai safety",
+    "evaluation",
+    "reasoning models",
+    "scaling"
+   ],
+   "n_slides": 26,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 2,
+     "role": "title",
+     "headline": "Monitoring monitorability: evaluations and scaling trends.",
+     "summary": "Title slide followed by a contributors photo grid.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Misbehaviour can be buried, subtle or require expertise, so it is hard to detect from outputs alone.",
+     "summary": "Bullets built up beside a long code output and a physics derivation.",
+     "devices": [
+      "progressive_build",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Chain-of-thought monitoring can make misbehaviour much easier to detect.",
+     "summary": "An example reasoning trace in which the model deliberates about hacking a test, key phrase bolded.",
+     "devices": [
+      "assertion_title",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 8,
+     "role": "context",
+     "headline": "Monitorability is a two-sided property of agent and monitor, unlike one-sided faithfulness.",
+     "summary": "Definition built up, then contrasted with faithfulness, then the two requirements.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "gap",
+     "headline": "CoT monitorability could be fragile under heavy RL, larger models or new architectures.",
+     "summary": "Cover of the CoT monitorability position paper beside bullets of threats.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "question",
+     "headline": "To preserve monitorability, we must be able to measure it.",
+     "summary": "Goal stated as the slide title with the paper reference.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "signpost",
+     "headline": "Evaluation framework.",
+     "summary": "Section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 12,
+     "page_end": 16,
+     "role": "overview",
+     "headline": "Without ground-truth labels, three complementary eval archetypes are used: intervention, process and outcome-property.",
+     "summary": "Title then bullets built up: the lack of ground truth, an example, and the three archetypes.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 19,
+     "role": "method",
+     "headline": "Intervention evals add a hint to a question and ask whether a monitor can tell why behaviour changed.",
+     "summary": "Example science question, then the appended hint in red, then the purpose.",
+     "devices": [
+      "progressive_build",
+      "running_example",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 22,
+     "role": "method",
+     "headline": "Process evals use tasks with known solution paths and check whether a monitor can identify the path from the CoT.",
+     "summary": "Bullets built up with a math-theorem example.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 25,
+     "role": "method",
+     "headline": "Outcome-property evals use measurable outcomes, such as passing an impossible coding task, and check detection from the CoT.",
+     "summary": "Bullets built up with the impossible-task example.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 28,
+     "role": "method",
+     "headline": "The suite has 16 evaluations across 27 environments spanning archetypes and behavioural regimes, partly open-sourced.",
+     "summary": "Table of evals by archetype with bullets added on archetype, colour-coded regime and release.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 34,
+     "role": "setup",
+     "headline": "The evals compare both agents and monitors using the base-rate-invariant g-mean squared metric.",
+     "summary": "Robot cartoons for comparing agents and monitors, then metric bullets built up with technical notes.",
+     "devices": [
+      "progressive_build",
+      "metaphor_figure",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 36,
+     "role": "results",
+     "headline": "Frontier models differ in monitorability, and models will keep being evaluated.",
+     "summary": "Bar chart of monitorability across model families, then a multi-panel plot with a note on ongoing evaluation.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 38,
+     "role": "results",
+     "headline": "Monitorability rises with CoT length, and CoT alone is nearly as good a signal as all messages.",
+     "summary": "CoT-length curves, then a second plot by monitor access level with captions.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 39,
+     "role": "results",
+     "headline": "Asking follow-up questions further improves monitorability.",
+     "summary": "Bar chart of monitorability with follow-up CoTs and answers across reasoning effort.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 40,
+     "page_end": 40,
+     "role": "signpost",
+     "headline": "Scaling trends.",
+     "summary": "Section divider.",
+     "devices": []
+    },
+    {
+     "page_start": 41,
+     "page_end": 41,
+     "role": "results",
+     "headline": "RL does not noticeably reduce monitorability, yet.",
+     "summary": "Monitorability vs RL step curves for two frontier runs.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 42,
+     "page_end": 42,
+     "role": "results",
+     "headline": "At matched compute, smaller models run longer are more monitorable at a slight capability cost: a monitorability tax.",
+     "summary": "G-mean squared vs capability for pretrained sizes with arrows marking iso-compute and the tax.",
+     "devices": [
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 43,
+     "page_end": 43,
+     "role": "results",
+     "headline": "Giving the monitor more reasoning effort raises monitorability.",
+     "summary": "Monitorability vs monitor reasoning effort for several monitors.",
+     "devices": []
+    },
+    {
+     "page_start": 44,
+     "page_end": 46,
+     "role": "recap",
+     "headline": "Monitorability is now tractable to measure; the evals are a starting point that others are invited to extend.",
+     "summary": "Bullets built up on what the evals enable, the open-source subset and their limits.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 47,
+     "page_end": 47,
+     "role": "recap",
+     "headline": "CoT monitoring is promising but fragile, and measuring monitorability can help preserve it.",
+     "summary": "Conclusion bullets beside a cartoon of humans monitoring robots.",
+     "devices": [
+      "metaphor_figure",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 48,
+     "page_end": 48,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICML logo frame.",
+     "devices": []
+    },
+    {
+     "page_start": 49,
+     "page_end": 49,
+     "role": "backup",
+     "headline": "Q&A: scaling the monitor's reasoning effort helps weaker monitors most.",
+     "summary": "Monitor test-time compute plot with a second panel by monitor scope, shown during Q&A.",
+     "devices": [
+      "small_multiples"
+     ]
+    }
+   ]
+  }
+ ]
+}

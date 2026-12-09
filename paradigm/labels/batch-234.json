@@ -1,0 +1,1423 @@
+{
+ "decks": [
+  {
+   "talk_id": "neurips2024-oral-97953",
+   "contribution": "method",
+   "archetype": "diagnosis_then_fix",
+   "hook": "A delegate speaker opens with LoRA background: low-rank updates make fine-tuning cheap.",
+   "takeaway": "An asymmetric LoRA with one shared A matrix and several router-combined B heads closes the gap to full fine-tuning on heterogeneous data with fewer parameters.",
+   "topics": [
+    "parameter-efficient fine-tuning",
+    "lora",
+    "mixture of experts",
+    "large language models"
+   ],
+   "n_slides": 18,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "HydraLoRA is an asymmetric LoRA architecture for efficient fine-tuning.",
+     "summary": "Title slide with authors and affiliations; the speaker notes he presents on behalf of the authors.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "LoRA fine-tunes LLMs by adding a zero-initialised low-rank update BA to frozen weights.",
+     "summary": "Two background slides explain the LoRA decomposition, the parameter reduction and the initialisation of A and B.",
+     "devices": [
+      "equation_annotation",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Restricting tuned parameters makes PEFT fall further behind full fine-tuning as corpus heterogeneity grows.",
+     "summary": "LoRA's 'practical dilemma' is stated as a quote, then a cited plot shows the PEFT-vs-full gap widening with heterogeneity, and the goal of closing it is stated.",
+     "devices": [
+      "keyword_color",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "motivating_evidence",
+     "headline": "Several smaller LoRA heads beat one large LoRA at equal parameter count, indicating task interference.",
+     "summary": "The authors' instruction-tuning table compares vanilla and split LoRA; the next slide enlarges the table and hypothesises intrinsic sub-domain components as the source.",
+     "devices": [
+      "table_highlight",
+      "zoom_inset",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "motivating_evidence",
+     "headline": "When LoRA heads are trained on different domains, A matrices converge while B matrices stay distinct.",
+     "summary": "t-SNE plots of A and B parameters across heads, then a boxed conclusion that A can be shared and B kept separate.",
+     "devices": [
+      "paper_figure_paste",
+      "takeaway_line",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "question",
+     "headline": "What architecture delivers strong performance while keeping PEFT's small parameter footprint?",
+     "summary": "A single slide poses the research question in coloured italic text.",
+     "devices": [
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "insight",
+     "headline": "HydraLoRA shares one A matrix and attaches multiple B heads.",
+     "summary": "Schematic morphing from a single LoRA to split LoRAs to the asymmetric shared-A, multi-B structure.",
+     "devices": [
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 13,
+     "role": "method",
+     "headline": "During fine-tuning HydraLoRA initialises N B heads from clustered intrinsic components and trains them with an MoE router.",
+     "summary": "A build adds the tuning stage to the initialisation diagram: clustering sets N, then a router assigns samples to B heads.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "method",
+     "headline": "At inference a trained router merges the B matrices into one so a single forward pass serves mixed tasks.",
+     "summary": "Inference-stage diagram showing router weights combining B heads.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "results",
+     "headline": "HydraLoRA beats other PEFT methods on single-task benchmarks with fewer tuned parameters.",
+     "summary": "Main table across general, medical, law, math and code with HydraLoRA row and parameter column boxed.",
+     "devices": [
+      "table_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "results",
+     "headline": "HydraLoRA outperforms other merge methods on multi-task Flan-v2/BBH.",
+     "summary": "Multi-task comparison table with the HydraLoRA column and parameter row highlighted.",
+     "devices": [
+      "table_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "results",
+     "headline": "HydraLoRA lowers training energy and latency compared with other LoRA variants.",
+     "summary": "Energy and latency bar charts from the paper with a bold verdict line.",
+     "devices": [
+      "paper_figure_paste",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "recap",
+     "headline": "HydraLoRA combines a shared A matrix with MoE-routed B heads to handle heterogeneous data.",
+     "summary": "Thank-you slide with paper and code QR codes; the speaker gives the summary verbally.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "NeurIPS bumper frame while the audience asks questions.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2024-oral-97954",
+   "contribution": "theory",
+   "archetype": "theory_first",
+   "hook": "Argues that any continuing long-term task (datacenter cooling, not AlphaGo) is average-reward RL and asks how sample complexity relates to MDP structure.",
+   "takeaway": "A simple discounted reduction achieves the optimal SAH/eps^2 sample complexity for average-reward MDPs, and fixed-instance discounted complexity is quadratic, not cubic, in the horizon.",
+   "topics": [
+    "reinforcement learning theory",
+    "average-reward mdps",
+    "sample complexity",
+    "markov decision processes"
+   ],
+   "n_slides": 25,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Span-based optimal sample complexity for weakly communicating and general average-reward MDPs.",
+     "summary": "Text-only title slide with presenter and advisor.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Long-term continuing problems are average-reward RL, and their difficulty depends on MDP structure.",
+     "summary": "Builds AlphaGo (cross) vs datacenter cooling (check) images, then adds the question of how sample complexity relates to MDP structure.",
+     "devices": [
+      "progressive_build",
+      "side_by_side",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 6,
+     "role": "contributions",
+     "headline": "The paper gives the first optimal span-based sample complexity, the first general-MDP analysis, and improved discounted bounds.",
+     "summary": "Contribution bullets build up over three clicks with key terms coloured.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "context",
+     "headline": "A tabular MDP with transition kernel, reward and policy induces a Markov chain.",
+     "summary": "Definition slide of the MDP notation.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "context",
+     "headline": "Discounted value depends on an effective horizon, while average-reward gain only measures long-run performance.",
+     "summary": "Definitions of discounted value, effective horizon, gain and optimal gain.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "context",
+     "headline": "The goal is an epsilon-optimal policy from n generative-model samples per state-action pair.",
+     "summary": "States the learning objectives for both settings and the simulator access model.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "context",
+     "headline": "Average-reward MDPs need an intrinsic complexity measure because no discount factor is given.",
+     "summary": "Short slide contrasting the extrinsic effective horizon with the need for a structural measure.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "context",
+     "headline": "In weakly communicating MDPs the optimal gain is state-independent, in general multichain MDPs it is not.",
+     "summary": "Build adds a two-absorbing-state example of a general MDP next to the weakly communicating definition.",
+     "devices": [
+      "progressive_build",
+      "parallel_columns",
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 14,
+     "role": "gap",
+     "headline": "Diameter and mixing time are incomparable, undefined for multichain MDPs and ignore rewards.",
+     "summary": "Defines prior complexity parameters, then a build lists their shortcomings.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 17,
+     "role": "context",
+     "headline": "The span of the optimal bias function is a sharper, always-finite parameter that couples dynamics and rewards.",
+     "summary": "Build defines the bias function, the optimal span H, then its comparison to diameter and mixing time.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "gap",
+     "headline": "Prior upper bounds for weakly communicating MDPs leave a gap to the SAH/eps^2 lower bound that ours closes.",
+     "summary": "Two-column list of prior upper and lower bounds with our bound below.",
+     "devices": [
+      "field_map",
+      "parallel_columns"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "theory",
+     "headline": "For weakly communicating MDPs, O(SAH/eps^2) samples suffice to learn an epsilon-optimal policy.",
+     "summary": "Boxed main theorem, followed by the question whether the same holds for general MDPs.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "gap",
+     "headline": "The span alone does not capture the complexity of general MDPs because myopic policies fall into traps.",
+     "summary": "Annotated three-state example where action 1 gives short-term reward but leads to a trap.",
+     "devices": [
+      "assertion_title",
+      "toy_example",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "method",
+     "headline": "A bounded transient time parameter B measures how long any policy can stay in transient states.",
+     "summary": "The same example is reused to define B as the remedy.",
+     "devices": [
+      "running_example",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "theory",
+     "headline": "For general MDPs, O(SA(B+H)/eps^2) samples suffice, with a matching lower bound.",
+     "summary": "Boxed general AMDP theorem.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 24,
+     "role": "method",
+     "headline": "The algorithm reduces to a discounted MDP with a tuned effective horizon and solves the empirical model.",
+     "summary": "Four-step algorithm box; a build adds the larger horizon for general MDPs in orange.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "gap",
+     "headline": "Prior reduction analyses use the cubic discounted minimax rate and so get a suboptimal bound.",
+     "summary": "Equation with error and horizon factors boxed and labelled to show why the bound does not cancel.",
+     "devices": [
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "method",
+     "headline": "A discounted complexity quadratic in the horizon would yield the optimal average-reward bound.",
+     "summary": "Working-backwards derivation with annotated factors and the stated goal of quadratic dependence.",
+     "devices": [
+      "equation_annotation",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "theory",
+     "headline": "For discounted weakly communicating MDPs, O(SAH/((1-gamma)^2 delta^2)) samples suffice.",
+     "summary": "Boxed discounted theorem.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "insight",
+     "headline": "Estimating reward over horizon T to error eps is equivalent to horizon 2T to error 2eps, so horizon dependence should be quadratic.",
+     "summary": "Cyclic Markov reward process figure with an 'equivalent' annotation explaining the horizon-error principle.",
+     "devices": [
+      "question_slide",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 30,
+     "role": "theory",
+     "headline": "For general discounted MDPs, O(SA(B+H)/((1-gamma)^2 delta^2)) samples suffice.",
+     "summary": "Boxed general discounted theorem.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 32,
+     "role": "limitations",
+     "headline": "The cubic minimax lower bound picks an adversarial MDP per gamma and does not apply to a fixed instance.",
+     "summary": "Addresses the anticipated contradiction with prior lower bounds; a build adds the realistic fixed-MDP question.",
+     "devices": [
+      "question_slide",
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 33,
+     "role": "recap",
+     "headline": "Average-reward concepts help discounted RL, and discounted minimax bounds mislead for long-horizon problems.",
+     "summary": "Takeaways bullet list.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 34,
+     "role": "closing",
+     "headline": "Thanks for listening.",
+     "summary": "Thank-you slide with a list of references.",
+     "devices": []
+    },
+    {
+     "page_start": 35,
+     "page_end": 35,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "NeurIPS bumper frame while the chair takes questions.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2024-oral-97955",
+   "contribution": "empirical_study",
+   "contribution_secondary": "method",
+   "archetype": "paper_order",
+   "hook": "Opens with a section divider and background on chain-of-thought as the core method for improving LLM reasoning.",
+   "takeaway": "CoT performance is limited by measurable reasoning boundaries that combine by a weighted harmonic mean, and optimisation strategies can be explained and improved by raising boundaries or shortening reasoning paths.",
+   "topics": [
+    "chain-of-thought",
+    "llm reasoning",
+    "reasoning boundary",
+    "large language models"
+   ],
+   "n_slides": 46,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "signpost",
+     "headline": "The first section covers chain-of-thought as the core method to improve reasoning.",
+     "summary": "Section divider slide.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Chain-of-thought and its variants like Tree-of-Thought and Program-of-Thought generate intermediate steps to improve reasoning.",
+     "summary": "Definition of CoT with an example, then extensions such as ToT and PoT.",
+     "devices": [
+      "paper_figure_paste",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "signpost",
+     "headline": "The next section reviews related work on CoT mechanism analysis.",
+     "summary": "Section divider slide.",
+     "devices": []
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Existing CoT mechanism analyses fall into black-box, white-box and theoretical approaches.",
+     "summary": "Three-category taxonomy with icons over a shared base.",
+     "devices": [
+      "field_map"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "context",
+     "headline": "Black-box studies find CoT demonstrations mainly guide the model to the correct reasoning format.",
+     "summary": "Two cited black-box analyses with tables and bar charts and their conclusions.",
+     "devices": [
+      "paper_figure_paste",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "context",
+     "headline": "White-box studies trace attention and neurons to see which parts of the model CoT relies on.",
+     "summary": "Two cited white-box analyses with circuit diagrams.",
+     "devices": [
+      "paper_figure_paste",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "context",
+     "headline": "Theoretical analyses show an upper bound on single-step reasoning that CoT can alleviate.",
+     "summary": "Cited theoretical analysis with bar plots and conclusions.",
+     "devices": [
+      "paper_figure_paste",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "signpost",
+     "headline": "The next section analyses the reasoning-boundary capability of CoT.",
+     "summary": "Section divider slide.",
+     "devices": []
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "gap",
+     "headline": "White-box analysis generalises poorly and theoretical analysis relies on strong assumptions, so the work uses black-box analysis.",
+     "summary": "Three cards mark white-box and theoretical analyses with crosses and black-box with checks.",
+     "devices": [
+      "parallel_columns",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "question",
+     "headline": "When does CoT work or fail, and what is its reasoning upper bound?",
+     "summary": "Two research questions with a schematic of calculations succeeding up to a digit length and failing beyond.",
+     "devices": [
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 16,
+     "role": "motivating_evidence",
+     "headline": "LLMs show an upper bound in multilingual reasoning, mathematical calculation and multi-step planning.",
+     "summary": "Three slides each add a capability to a growing left list with cited evidence charts.",
+     "devices": [
+      "recurring_motif",
+      "paper_figure_paste",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 18,
+     "role": "gap",
+     "headline": "Exceeding the reasoning boundary leads to unsafe stereotyped content and vulnerability to attacks.",
+     "summary": "Two slides with cited figures showing harmful outputs beyond the boundary.",
+     "devices": [
+      "question_slide",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "contributions",
+     "headline": "The work first defines reasoning boundaries, quantifies them and uses them to guide CoT optimisation.",
+     "summary": "Text slide listing problems with existing work and the paper's contributions.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "title",
+     "headline": "Unlocking the capabilities of thought: a reasoning boundary framework to quantify and optimise CoT.",
+     "summary": "Mid-talk title slide with author photos.",
+     "devices": []
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "overview",
+     "headline": "The framework comprises the reasoning boundary hypothesis, a combination law and boundary categories.",
+     "summary": "Framework figure with three labelled parts.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "method",
+     "headline": "A reasoning boundary is the problem difficulty beyond which a model's accuracy falls below a threshold.",
+     "summary": "Definition box and a toy illustration of accuracy dropping as arithmetic gets longer.",
+     "devices": [
+      "toy_example",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 24,
+     "role": "results",
+     "headline": "Calculation and planning accuracy both drop sharply past a model-specific boundary.",
+     "summary": "Scatter and bar plots for calculation and planning tasks with the infeasible region boxed.",
+     "devices": [
+      "chart_annotation",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "method",
+     "headline": "Combined reasoning boundaries are the weighted harmonic mean of the basic boundaries.",
+     "summary": "Definition box and diagram combining calculation and planning boundaries.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 29,
+     "role": "results",
+     "headline": "The combination law fits multi-step math, natural-language math, multi-hop QA and multilingual math.",
+     "summary": "A build adds plots and the fitted formula for each task while a left list of task tags grows.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "setup",
+     "headline": "The study covers open- and closed-source general and math LLMs.",
+     "summary": "Model list table from the paper.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 31,
+     "role": "results",
+     "headline": "Larger reasoning boundaries correlate positively with performance on other in-domain tasks.",
+     "summary": "Boundary plot plus correlation charts.",
+     "devices": [
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 32,
+     "role": "method",
+     "headline": "Reasoning boundaries split into completely feasible, partially feasible and completely infeasible regions.",
+     "summary": "Category figure with the three regions on a boundary plot.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 35,
+     "role": "results",
+     "headline": "Accuracy and self-consistency gains differ by boundary region: high in CFRB, moderate in PFRB, low in CIRB.",
+     "summary": "The same accuracy and self-consistency charts with a red box moving across regions as bullets accumulate.",
+     "devices": [
+      "moving_highlight",
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 36,
+     "role": "analysis",
+     "headline": "Models mostly generate synthetic CoT samples inside their completely feasible region, where they are accurate.",
+     "summary": "Bar and pie charts of accuracy and quantity of self-synthesised samples per region.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 37,
+     "role": "overview",
+     "headline": "CoT optimisation either raises the combinatorial boundary or optimises the question and reasoning path.",
+     "summary": "Diagram mapping existing methods to the two optimisation directions.",
+     "devices": []
+    },
+    {
+     "page_start": 38,
+     "page_end": 38,
+     "role": "analysis",
+     "headline": "Tool usage and PoT raise the calculation boundary to infinity, explaining their gains.",
+     "summary": "Formulas, a boundary chart and a results table.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 41,
+     "role": "analysis",
+     "headline": "Least-to-most prompting lowers planning difficulty per sub-question but adds a global planning boundary.",
+     "summary": "Question-optimisation schematic, the least-to-most example and a build adding pie and bar charts and the extended formula.",
+     "devices": [
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 42,
+     "page_end": 43,
+     "role": "analysis",
+     "headline": "Complex-CoT simplifies single steps but adds so many steps that it exceeds the global planning boundary.",
+     "summary": "Example workflow and table, then a build adds step-count plots with a red callout.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 44,
+     "page_end": 44,
+     "role": "method",
+     "headline": "Minimum acceptable reasoning paths split problems into fewer, boundary-fitting steps.",
+     "summary": "Prompt instruction and before/after example sample.",
+     "devices": [
+      "before_after"
+     ]
+    },
+    {
+     "page_start": 45,
+     "page_end": 45,
+     "role": "results",
+     "headline": "MARP improves accuracy while reducing tokens compared with other optimisation methods.",
+     "summary": "Results table with MARP rows in bold.",
+     "devices": []
+    },
+    {
+     "page_start": 46,
+     "page_end": 46,
+     "role": "results",
+     "headline": "Reasoning boundaries grow with model size following a scaling law.",
+     "summary": "Boundary plot and a line chart of boundary versus parameters.",
+     "devices": []
+    },
+    {
+     "page_start": 47,
+     "page_end": 47,
+     "role": "signpost",
+     "headline": "The final section explores o1.",
+     "summary": "Section divider slide.",
+     "devices": []
+    },
+    {
+     "page_start": 48,
+     "page_end": 48,
+     "role": "context",
+     "headline": "o1 differs from most LLMs by adding reasoning chains, self-training and inference-time scaling.",
+     "summary": "Pipeline schematic comparing standard LLM training with o1.",
+     "devices": []
+    },
+    {
+     "page_start": 49,
+     "page_end": 50,
+     "role": "results",
+     "headline": "Reasoning boundaries expand from GPT-3.5 to GPT-4o to o1-preview, nonlinearly in the feasible region.",
+     "summary": "Three boundary scatter plots, then correlation charts with annotated points.",
+     "devices": [
+      "small_multiples",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 51,
+     "page_end": 51,
+     "role": "closing",
+     "headline": "Thank you and Q&A.",
+     "summary": "Closing slide with contact handles and QR codes for paper, code and dataset.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2024-oral-97956",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Starts with network-quantization background and the basic quantization formula.",
+   "takeaway": "Rotations with outlier priors plus zigzag permutation redistribute both normal and massive activation outliers, giving stronger 4-bit LLMs.",
+   "topics": [
+    "quantization",
+    "large language models",
+    "post-training quantization",
+    "activation outliers"
+   ],
+   "n_slides": 17,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "DuQuant distributes outliers via dual transformation for stronger quantized LLMs.",
+     "summary": "Title slide with authors, affiliations and code/paper QR codes.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Post-training quantization maps weights and activations to low-bit integers via scale and zero point.",
+     "summary": "Background on what to quantize and the quantization formula.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "motivating_evidence",
+     "headline": "Massive outliers occur at the FFN down-projection, which the authors are first to identify.",
+     "summary": "Activation plots contrast normal and massive outliers; a build adds the authors' observation with plots.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "SmoothQuant and optimisation-based methods fail on massive outliers, raising how to remove both kinds.",
+     "summary": "Plots of SmoothQuant creating new weight outliers and loss explosion, ending with a large question.",
+     "devices": [
+      "progressive_build",
+      "annotated_image",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "overview",
+     "headline": "DuQuant applies rotation, zigzag permutation and a second rotation to spread outliers.",
+     "summary": "Paper overview figure of outlier activations after each transformation.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 12,
+     "role": "method",
+     "headline": "A greedy rotation built from the outlier channel index spreads outliers, applied block-wise for efficiency.",
+     "summary": "Builds through smoothing, ideal rotation, prior-knowledge rotation construction, greedy search and block-wise rotation.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 14,
+     "role": "method",
+     "headline": "Channel permutation balances outlier magnitude across blocks before a second rotation.",
+     "summary": "Limitation of block-wise rotation (variance across blocks), then the permutation solution is added.",
+     "devices": [
+      "progressive_build",
+      "problem_solution_pair"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "method",
+     "headline": "Zigzag permutation assigns the largest channels to blocks back and forth to balance them.",
+     "summary": "Zigzag illustration with a small table comparing permutation strategies.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "overview",
+     "headline": "The full transform is smoothing, rotation, permutation and rotation, which flattens both outlier types.",
+     "summary": "Combined equation with underbraced G, plus activation visualisations after DuQuant.",
+     "devices": [
+      "equation_annotation",
+      "before_after"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "theory",
+     "headline": "The rotation bounds the maximum outlier per block, and zigzag permutation gives a balanced upper bound across blocks.",
+     "summary": "Two theorems from the paper.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "results",
+     "headline": "DuQuant gives the lowest W4A4 perplexity across LLaMA models.",
+     "summary": "Setup bullets and a PPL table with DuQuant rows highlighted.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "results",
+     "headline": "DuQuant matches FP16 on LongBench and wins MT-Bench comparisons.",
+     "summary": "Long-context table and MT-Bench win/tie/loss bars.",
+     "devices": [
+      "table_highlight"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "results",
+     "headline": "DuQuant speeds up prefill and cuts decoding memory with about 10% overhead over W4A4 RTN.",
+     "summary": "Speedup and memory tables with an overhead bar chart.",
+     "devices": [
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "results",
+     "headline": "DuQuant outperforms QuaRot with better rotation, permutation and no need for GPTQ.",
+     "summary": "Three differences listed with comparison tables.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "closing",
+     "headline": "Thanks; see the poster.",
+     "summary": "Title layout repeated with Thanks, poster location and QR codes.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "NeurIPS bumper frame while questions are taken.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2024-oral-97957",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "A delegate speaker opens with the history of A* search since 1968.",
+   "takeaway": "Sampling a candidate subset of the open set before choosing the lowest-f node adds exploration that makes A* more efficient under inaccurate heuristics.",
+   "topics": [
+    "heuristic search",
+    "a* search",
+    "planning",
+    "retrosynthesis",
+    "logic synthesis"
+   ],
+   "n_slides": 17,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "SeeA*: efficient exploration-enhanced A* search by selective sampling.",
+     "summary": "Title slide over a university gate photo.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "A* expands the open node with lowest f = g + h.",
+     "summary": "History and mechanics of A* with an open/closed-set tree.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Deep learning revived A* via learned f, better estimates and search under inaccurate estimates.",
+     "summary": "Bullets on three lines of recent A* improvements.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "context",
+     "headline": "A* is optimal under an admissible heuristic but its efficiency depends on the heuristic's accuracy.",
+     "summary": "Optimality conditions and an example heuristic exact only on the optimal path.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "With an inaccurate heuristic A* expands huge suboptimal branches before the optimal path.",
+     "summary": "Annotated search-tree example where the optimal branch waits for 200 suboptimal expansions.",
+     "devices": [
+      "annotated_image",
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "method",
+     "headline": "SeeA* samples a candidate set from the open set and expands its lowest-f node, enabling exploration.",
+     "summary": "Steps of SeeA* with side-by-side open set diagrams for A* and SeeA*.",
+     "devices": [
+      "side_by_side",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "Candidates are chosen by uniform, clustering or UCT-like sampling.",
+     "summary": "Three sampling strategies with a clustering illustration.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 10,
+     "role": "method",
+     "headline": "Under a uniform-error model SeeA* expands the optimal node with higher probability than A* when the heuristic is inaccurate.",
+     "summary": "Derivation of expansion probabilities, the condition for SeeA* to beat A* and the optimal candidate size K.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "setup",
+     "headline": "Evaluation uses retrosynthetic planning and logic synthesis, where learned heuristics overfit.",
+     "summary": "Description of the two real-world applications.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "results",
+     "headline": "SeeA* with clustering sampling solves the most molecules in retrosynthetic planning.",
+     "summary": "Bullets and a results table with the best values in colour.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "results",
+     "headline": "SeeA* with clustering reaches 23.5% ADP reduction in logic synthesis, beating ABC-RL's 20.9%.",
+     "summary": "Results table with SeeA* values coloured.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "results",
+     "headline": "With an unreliable heuristic SeeA* finds shorter paths than A* in path finding.",
+     "summary": "Path-finding setup and a small table under accurate and noisy heuristics.",
+     "devices": [
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "analysis",
+     "headline": "SeeA* explores a few branches, balancing A*'s single branch and MCTS's broad expansion.",
+     "summary": "Search trees of A*, SeeA* and MCTS side by side.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "recap",
+     "headline": "SeeA* is more efficient than A* in theory and experiments, and smaller errors or K can improve it further.",
+     "summary": "Summary bullets including future directions.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "NeurIPS bumper frame while questions are taken.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2024-oral-97959",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "archetype_secondary": "contribution_walkthrough",
+   "hook": "Opens with an agenda and AI alignment background (3H standard).",
+   "takeaway": "A small model trained to correct an upstream model's answers aligns any LLM cheaply, because correction is easier than generation.",
+   "topics": [
+    "llm alignment",
+    "rlhf",
+    "post-training",
+    "weak-to-strong generalization",
+    "large language models"
+   ],
+   "n_slides": 23,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Aligner: efficient alignment by learning to correct.",
+     "summary": "Title slide with authors and institution.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "signpost",
+     "headline": "The talk covers background, motivation, Aligner and its features.",
+     "summary": "Agenda listing sections and which speaker presents each.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "AI alignment aims for helpful, harmless and honest models.",
+     "summary": "Alignment background with a survey figure.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Post-training brings large gains at small compute compared with pre-training.",
+     "summary": "Pre-training vs post-training bullets with cited chart and report excerpt.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "RLHF needs model parameters, extra models and full-parameter tuning, and its reward models generalise poorly.",
+     "summary": "Bulleted list of RLHF limitations next to the RLHF pipeline figure.",
+     "devices": [
+      "text_slide",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "question",
+     "headline": "How do we design fast, cheap patches for large models as patches fix Windows?",
+     "summary": "Two columns compare Windows bugs and patches with LLM failures, ending in a red question.",
+     "devices": [
+      "metaphor_figure",
+      "parallel_columns",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "insight",
+     "headline": "Correction is easier than generation, so a lightweight model can learn the residual to an aligned answer.",
+     "summary": "Key insight with Aligner diagram and semantic-space illustration, plus efficiency figures.",
+     "devices": [
+      "metaphor_figure",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "Aligner is trained like SFT on query, original answer and corrected answer.",
+     "summary": "Training objective equations next to pseudocode.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "Identity-mapping pairs teach Aligner to copy good answers and correct only bad ones.",
+     "summary": "Question band, copy/correction explanation and paper figures.",
+     "devices": [
+      "question_slide",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "results",
+     "headline": "A 2B Aligner raises helpfulness by 36.4% and GPT-4 safety by 21.5% across 11 upstream models.",
+     "summary": "Bullets with headline gains and a large results table.",
+     "devices": [
+      "keyword_color",
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "results",
+     "headline": "Larger Aligners give larger gains, following a scaling trend.",
+     "summary": "Text plus tables for small and large Aligners.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "results",
+     "headline": "Aligner outperforms in-context methods and RLHF/DPO trained on the same preference data.",
+     "summary": "Two comparison tables.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "signpost",
+     "headline": "The second speaker now covers Aligner's features.",
+     "summary": "The agenda returns with the Features section highlighted.",
+     "devices": [
+      "agenda_progress",
+      "checklist_callback"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 20,
+     "role": "extension",
+     "headline": "Aligner makes alignment debuggable because its seq2seq training data directly determines its behaviour.",
+     "summary": "A build lists RLHF's hard-to-locate failure sources, then adds Aligner's side with pseudocode marked easy to debug.",
+     "devices": [
+      "progressive_build",
+      "side_by_side",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 24,
+     "role": "gap",
+     "headline": "Synthesising preference data with GPT-4 risks hallucination and self-refinement risks collapse.",
+     "summary": "A title-only page builds into two pipelines, each with a failure illustration.",
+     "devices": [
+      "progressive_build",
+      "side_by_side",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 28,
+     "role": "extension",
+     "headline": "Aligner amplifies human preference by correcting upstream answers into preference pairs.",
+     "summary": "Numbered steps build in sync with a pipeline diagram.",
+     "devices": [
+      "step_synced_diagram",
+      "progressive_build",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 31,
+     "role": "analysis",
+     "headline": "Copy and correction differ in Aligner's representations, and steering adjusts the degree of correction.",
+     "summary": "A title-only transition, then representation heatmaps with a steering curve added.",
+     "devices": [
+      "progressive_build",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 32,
+     "role": "extension",
+     "headline": "Iterating Aligner-corrected preference data improves the model across rounds within a trust region.",
+     "summary": "Five-step list with a three-round pipeline diagram.",
+     "devices": [
+      "step_synced_diagram",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 34,
+     "role": "gap",
+     "headline": "RLHF fails once models surpass human experts, raising how to supervise smarter systems.",
+     "summary": "Capability-over-time chart marking where RLHF fails, then a build adds scalable oversight.",
+     "devices": [
+      "question_slide",
+      "chart_annotation",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 37,
+     "role": "extension",
+     "headline": "As a weak supervisor that corrects, Aligner can enable weak-to-strong generalisation.",
+     "summary": "Cartoon supervisor-student figures build to Aligner standing on strong models, with a Newton quote.",
+     "devices": [
+      "metaphor_figure",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 39,
+     "role": "outlook",
+     "headline": "Could a golden Aligner enable unbounded model improvement?",
+     "summary": "Open question on a perpetual-improvement machine, with a stacked-robots cartoon added.",
+     "devices": [
+      "question_slide",
+      "metaphor_figure",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 40,
+     "page_end": 40,
+     "role": "closing",
+     "headline": "Thanks.",
+     "summary": "Plain thank-you slide.",
+     "devices": []
+    },
+    {
+     "page_start": 41,
+     "page_end": 41,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "NeurIPS bumper frame while questions are taken.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

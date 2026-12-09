@@ -1,0 +1,794 @@
+{
+ "decks": [
+  {
+   "talk_id": "iclr2023-oral-12750",
+   "contribution": "method",
+   "contribution_secondary": "theory",
+   "archetype": "paper_order",
+   "archetype_secondary": "problem_gap_fix",
+   "hook": "Frames offline sequential decision making and return-conditioned supervised learning (Decision Transformer) as an alternative to offline RL.",
+   "takeaway": "Conditioning a policy on a latent future that carries no information about environment stochasticity makes return-conditioned supervised learning consistent in stochastic environments.",
+   "topics": [
+    "offline reinforcement learning",
+    "return-conditioned supervised learning",
+    "decision transformer",
+    "stochastic environments",
+    "mutual information"
+   ],
+   "n_slides": 15,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Dichotomy of Control separates what a policy can control from what it cannot.",
+     "summary": "Title slide with authors, affiliations and an ICLR 2023 notable-top-5% badge.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Return-conditioned supervised learning imitates actions conditioned on future returns and is prompted with a high return at inference.",
+     "summary": "Bullets on offline RL and RCSL build up, then a trajectory diagram shows return conditioning in training and inference.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 12,
+     "role": "gap",
+     "headline": "RCSL fails in stochastic environments because it conditions on high returns that came from lucky environment transitions.",
+     "summary": "A two-trajectory toy MDP is built up click by click, greying out paths, to show RCSL picking the risky action; the last state labels controllable vs uncontrollable stochasticity.",
+     "devices": [
+      "toy_example",
+      "progressive_build",
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 14,
+     "role": "insight",
+     "headline": "The policy should maximise over controllable actions and take expectations over uncontrollable environment transitions.",
+     "summary": "The same toy diagram is annotated with 'maximize over controllable' and 'take expectation over uncontrollable', followed by a Stoic philosophy quote that names the idea.",
+     "devices": [
+      "running_example",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "signpost",
+     "headline": "The talk proceeds through formal setup, objective, consistency guarantees and experiments.",
+     "summary": "Outline slide listing the four sections.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 22,
+     "role": "gap",
+     "headline": "RCSL is inconsistent, and conditioning on a stochastic latent with a KL regulariser does not fix it because z still encodes the whole trajectory.",
+     "summary": "Equations for RCSL are built up, inconsistency is defined and illustrated on the toy example, then the VAE-style attempt is shown with a red box marking that z still contains the entire trajectory.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 25,
+     "role": "method",
+     "headline": "The DoC objective replaces the KL term with mutual-information constraints so z cannot predict future rewards or transitions, implemented contrastively.",
+     "summary": "The VAE attempt and the DoC objective are stacked; the MI constraint is boxed and then rewritten as a contrastive loss.",
+     "devices": [
+      "equation_annotation",
+      "boxed_formula",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 29,
+     "role": "method",
+     "headline": "At inference DoC samples candidate latents from a learned prior and picks the one with the highest learned value.",
+     "summary": "Inference steps are listed, an auxiliary prior/value loss is added, and arrows link each step to lines of the algorithm box.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "signpost",
+     "headline": "Next section: consistency guarantees.",
+     "summary": "Outline slide with the current section highlighted.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 35,
+     "role": "theory",
+     "headline": "Under data-environment agreement and no approximation error, DoC with the MI constraints yields a consistent policy and value function, in both non-Markovian and Markovian settings.",
+     "summary": "Definition of consistency, assumptions and two theorems are revealed one by one in paper typesetting.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 36,
+     "role": "results",
+     "headline": "On a stochastic Bernoulli bandit DoC selects the better arm while RCSL chooses both arms equally.",
+     "summary": "Paper figure with the bandit diagram and average reward vs. p for DoC and baselines.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 37,
+     "role": "results",
+     "headline": "On stochastic FrozenLake DoC outperforms Decision Transformer and a future-conditioned VAE, most clearly when data is suboptimal.",
+     "summary": "Paper figure of the gridworld and performance curves across stochasticity levels.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 38,
+     "role": "recap",
+     "headline": "RCSL is inconsistent in stochastic environments and DoC's mutual-information-constrained objective fixes it in theory and practice.",
+     "summary": "Three-line recap with a coloured verdict on each line.",
+     "devices": [
+      "keyword_color",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 39,
+     "role": "outlook",
+     "headline": "Open questions include stitching, real-world stochastic settings such as dialogue, and scaling DoC to foundation models for decision making.",
+     "summary": "Questions with coloured short answers, followed by thanks and the poster session time.",
+     "devices": [
+      "question_slide",
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12751",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Opens directly on the Bellman max operator and why it is intractable in continuous action spaces.",
+   "takeaway": "Fitting Bellman errors with a Gumbel regression loss estimates soft-optimal values directly, without sampling the policy, avoiding out-of-distribution actions online and offline.",
+   "topics": [
+    "reinforcement learning",
+    "maximum entropy rl",
+    "offline reinforcement learning",
+    "extreme value theory",
+    "q-learning"
+   ],
+   "n_slides": 22,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Extreme Q-Learning does MaxEnt RL without entropy.",
+     "summary": "Title slide with a Venn diagram placing XQL at the intersection of conservative, no-OOD-sampling and maximum-entropy RL.",
+     "devices": [
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 8,
+     "role": "gap",
+     "headline": "The max in the Bellman operator is intractable in continuous spaces, and approximating it with the policy's action leads to out-of-distribution errors.",
+     "summary": "The Bellman operator is underlined as intractable, then a cartoon robot branching diagram shows the policy action going to a failure state outside the training distribution.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 14,
+     "role": "gap",
+     "headline": "Both the hard max and the max-entropy log-sum-exp in Bellman equations are intractable in continuous control, which this work sets out to solve.",
+     "summary": "Bellman and soft Bellman equations are built up with red 'discontinuous & intractable' marks; the last click strikes 'intractable' and adds 'We solve this!'.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 19,
+     "role": "motivating_evidence",
+     "headline": "Repeated Bellman backups take a nested max over errors, so by extreme value theory the errors tend to be Gumbel distributed.",
+     "summary": "A 'How?' slide reveals a Gumbel PDF plot, then the bootstrapped target is expanded to show errors aggregating under max.",
+     "devices": [
+      "question_slide",
+      "keyword_color",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 22,
+     "role": "motivating_evidence",
+     "headline": "Measured Bellman errors during RL training follow a Gumbel rather than Gaussian distribution, while existing methods suffer from OOD actions.",
+     "summary": "Two video clips (empirical error histograms per the speech) frame a slide repeating the train/test-distribution OOD figure.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 28,
+     "role": "method",
+     "headline": "The MaxEnt RL optimal value and the maximum-likelihood fit of Gumbel errors are both a log-sum-exp, so Gumbel regression recovers soft-optimal values.",
+     "summary": "The KL-regularised objective and its optimal solution are set beside Gumbel MLE; both solutions are boxed in green with the caption 'Both solutions are the LogSumExp'.",
+     "devices": [
+      "parallel_columns",
+      "equation_annotation",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "method",
+     "headline": "Gumbel regression (the linex loss) estimates a soft maximum controlled by temperature beta.",
+     "summary": "Loss and estimator equations next to a 1-D scatter plot with fitted curves for several beta values.",
+     "devices": [
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 36,
+     "role": "overview",
+     "headline": "XQL learns V* with Gumbel regression and then Q with a standard Bellman L2 loss, never needing access to the policy.",
+     "summary": "The two-step algorithm is built up, then the OOD diagram and Gumbel-vs-Gaussian error histogram are added with green benefit lines; a short video clip follows.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 40,
+     "role": "method",
+     "headline": "Online, choosing the previous policy as reference makes XQL a trust-region update on the value function.",
+     "summary": "A blue circle around pi^{k-1} with inward arrows grows step by step with the XQL losses and policy extraction.",
+     "devices": [
+      "progressive_build",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 41,
+     "page_end": 41,
+     "role": "demo",
+     "headline": "Extreme TD3 learns a faster, more efficient quadruped gait than TD3.",
+     "summary": "Video clip comparing learned behaviours.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 42,
+     "page_end": 42,
+     "role": "results",
+     "headline": "X-TD3 gives modest gains over TD3 on some DM Control tasks and parity on others.",
+     "summary": "Four learning-curve panels for TD3 vs X-TD3.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 43,
+     "page_end": 46,
+     "role": "method",
+     "headline": "Offline, choosing the dataset as reference gives an implicit KL constraint to the data, and the policy is extracted by weighted imitation.",
+     "summary": "The offline/test distribution blob with inward arrows is built up with the XQL losses and the policy-extraction objective.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 47,
+     "page_end": 47,
+     "role": "results",
+     "headline": "On D4RL, XQL outperforms IQL, most clearly on kitchen tasks.",
+     "summary": "Three learning-curve panels for XQL vs IQL.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 48,
+     "page_end": 48,
+     "role": "demo",
+     "headline": "XQL completes more of the kitchen task sequence than IQL.",
+     "summary": "Video clip comparing the two policies.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 49,
+     "page_end": 49,
+     "role": "results",
+     "headline": "Tuned XQL performs best, while XQL with shared hyperparameters across tasks is less consistent.",
+     "summary": "Learning curves for XQL, tuned XQL and consistent-hyperparameter XQL.",
+     "devices": [
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 50,
+     "page_end": 53,
+     "role": "method",
+     "headline": "Because the Gumbel loss has an exponential term that can explode, the implementation clips the loss and rescales gradients.",
+     "summary": "The loss is annotated as exponential, a Q-loss plot reaching 1e11 is boxed, and PyTorch code is annotated with 'explicit loss clipping' and 'gradient rescaling'.",
+     "devices": [
+      "equation_annotation",
+      "chart_annotation",
+      "annotated_image",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 54,
+     "page_end": 57,
+     "role": "recap",
+     "headline": "XQL solves for V* via Gumbel regression, yielding online trust-region updates and offline conservatism without OOD actions.",
+     "summary": "Summary builds the loss, green benefit bullets, the two distribution diagrams and a list of follow-up works.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 58,
+     "page_end": 58,
+     "role": "non_content",
+     "headline": "ICLR bumper.",
+     "summary": "Venue logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12752",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Large models are expensive to train and deploy; conditional computation activates only part of the model per input.",
+   "takeaway": "Constraining optimal transport plans to at most k nonzeros per column gives a tractable, controllable sparse matching that improves mixture-of-experts routing.",
+   "topics": [
+    "optimal transport",
+    "sparsity",
+    "mixture of experts",
+    "convex optimization",
+    "routing"
+   ],
+   "n_slides": 14,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Sparsity-constrained optimal transport.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Large models are expensive, and conditional computation activates only a small part of the model per input.",
+     "summary": "Server-room photo with a coloured cause-effect line, then conditional computation added.",
+     "devices": [
+      "keyword_color",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Sparse MoE routers must assign tokens to experts without exceeding each expert's buffer capacity.",
+     "summary": "Video clip explaining vision MoE token routing and buffer capacity.",
+     "devices": []
+    },
+    {
+     "page_start": 5,
+     "page_end": 9,
+     "role": "context",
+     "headline": "Optimal transport matches source to target points by finding a transportation matrix with minimal inner product with a cost matrix.",
+     "summary": "A 2-D toy point-matching problem is built up with cost matrix, constrained objective and resulting plan, ending in the general unregularized OT definition.",
+     "devices": [
+      "toy_example",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 13,
+     "role": "gap",
+     "headline": "Entropy-regularized OT gives dense plans and quadratic OT gives uncontrolled sparsity, whereas the proposed formulation caps nonzeros per column.",
+     "summary": "Formulations are added column by column, each with the same toy matching and plan matrix; the last column introduces sparsity-constrained OT with k=2.",
+     "devices": [
+      "parallel_columns",
+      "running_example",
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 18,
+     "role": "method",
+     "headline": "The sparsity-constrained OT regulariser is non-convex but admits convex-relaxation, dual and semi-dual approximations that turn out to be equivalent.",
+     "summary": "Objective with the red 'non-convex, hard to optimize' note, then three tractable approaches listed with a closing 'Big surprise! equivalent' line.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 22,
+     "role": "method",
+     "headline": "k interpolates between unregularized OT (k=1) and quadratically regularized OT (large k), offering a middle ground.",
+     "summary": "An axis over k is annotated with the two endpoint formulations and their solving cost, then the general-k middle ground.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 27,
+     "role": "gap",
+     "headline": "Top-k and Sinkhorn MoE routers need a non-differentiable row sort to get sparsity, whereas sparsity-constrained OT gives at most k nonzeros per column directly.",
+     "summary": "Router matrices are added side by side with red 'row sort!' bars, ending with the sparse-constrained router.",
+     "devices": [
+      "parallel_columns",
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "results",
+     "headline": "The sparsity-constrained router beats Top-K and S-BASE on JFT pretraining and ImageNet few-shot for V-MoE B/32 and B/16.",
+     "summary": "Small results table with best numbers in bold.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "extension",
+     "headline": "The formulation also applies to color transfer, supply-demand transportation and balanced clustering.",
+     "summary": "Paper figures and a clustering table pasted on one slide.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 30,
+     "role": "recap",
+     "headline": "Sparsity-constrained OT is tractable via approximations, recovers known OT formulations and improves MoE routing.",
+     "summary": "Summary bullets with thanks, poster number and a QR code.",
+     "devices": [
+      "text_slide",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 31,
+     "role": "non_content",
+     "headline": "ICLR bumper.",
+     "summary": "Venue logo frame.",
+     "devices": []
+    },
+    {
+     "page_start": 32,
+     "page_end": 33,
+     "role": "backup",
+     "headline": "Toy example and formulation comparison shown again after the talk.",
+     "summary": "Repeats of the OT toy example and the formulations comparison slide.",
+     "devices": [
+      "recurring_motif"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12754",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "archetype_secondary": "contribution_walkthrough",
+   "hook": "A correctly classified kitten image is misclassified after imperceptible noise or simple geometric transformations.",
+   "takeaway": "GPU-parallel interval interpolation plus a training loss over small sampled parameter regions makes deterministic certified geometric robustness fast and scalable beyond CIFAR-10.",
+   "topics": [
+    "certified robustness",
+    "geometric transformations",
+    "interval bound propagation",
+    "adversarial robustness",
+    "verification"
+   ],
+   "n_slides": 26,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Provable defense against geometric transformations.",
+     "summary": "Title slide with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Neural networks are fooled by small l_p noise and by geometric transformations such as rotation, scaling and contrast.",
+     "summary": "A kitten image is shown correctly classified and then perturbed by l_p noise and five geometric transformations.",
+     "devices": [
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 7,
+     "role": "context",
+     "headline": "Certification asks whether all perturbed inputs keep the correct class, or yields output bounds for regression.",
+     "summary": "Pipeline from perturbed image sets through a network to a 'provably correct?' condition, then the regression variant for steering.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "gap",
+     "headline": "Deterministic geometric verifiers have no inference overhead but scale only to CIFAR-10 and only verify networks not trained to be provably robust.",
+     "summary": "Table contrasting probabilistic and deterministic verification, the deterministic column highlighted and a red verdict bar.",
+     "devices": [
+      "field_map",
+      "table_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "context",
+     "headline": "Provable defenses jointly minimise the loss on clean inputs and a verification objective on perturbed inputs.",
+     "summary": "Diagram of the training objective with two loss arrows.",
+     "devices": []
+    },
+    {
+     "page_start": 11,
+     "page_end": 16,
+     "role": "gap",
+     "headline": "Interval bound propagation is built for perturbations with simple closed-form bounds such as x plus or minus epsilon.",
+     "summary": "The IBP pipeline is built layer by layer with classification and regression certificates, ending in a red bar stating that existing works only handle simple perturbation formulas.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 19,
+     "role": "gap",
+     "headline": "Computing geometric perturbation bounds takes tens of seconds on CPU versus milliseconds to propagate them, so a faster GPU method is needed.",
+     "summary": "A timing table is added under the IBP diagram, the perturbation stage boxed and slow times in red, then a red verdict bar.",
+     "devices": [
+      "table_highlight",
+      "takeaway_line",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 25,
+     "role": "gap",
+     "headline": "Geometric certification splits the parameter range into sub-intervals, so training must account for splitting.",
+     "summary": "Transformation and splits are built up with kitten images and certification conditions, ending with a red bar on the training gap.",
+     "devices": [
+      "progressive_build",
+      "running_example",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 29,
+     "role": "contributions",
+     "headline": "CGT contributes a fast GPU geometric verifier and the first provable training for deterministic geometric robustness, certifying 60-42,000x faster and scaling to Tiny ImageNet and Udacity.",
+     "summary": "Contribution and key-result bullets are revealed one at a time with numbers in red.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 36,
+     "role": "context",
+     "headline": "A geometric transformation maps each output pixel back to non-integer coordinates and bilinearly interpolates nearby pixels.",
+     "summary": "The kitten scale-up example zooms into a pixel grid; the interpolation equation is annotated with vertical/horizontal distances, ending with the question of interval parameter ranges.",
+     "devices": [
+      "running_example",
+      "zoom_inset",
+      "equation_annotation",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 39,
+     "role": "gap",
+     "headline": "With interval parameters each pixel's interpolation region has a different size, so interval interpolation is not GPU-parallelizable.",
+     "summary": "Interval regions on two pixel grids are shown side by side, then a red verdict bar.",
+     "devices": [
+      "side_by_side",
+      "annotated_image",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 40,
+     "page_end": 47,
+     "role": "method",
+     "headline": "FGV decomposes the interpolation sum over all pixels and precomputes the interpolation-distance matrix for each output pixel, though dense storage costs prohibitive memory.",
+     "summary": "The full-image sum is written, distance terms are underbraced in green and stored as a mostly-zero grid multiplied elementwise with the image, ending in a red 'prohibitive memory' note.",
+     "devices": [
+      "equation_annotation",
+      "progressive_build",
+      "running_example",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 48,
+     "page_end": 49,
+     "role": "method",
+     "headline": "A custom sparse tensor stores only nonzero distances, avoiding multiplying pixel values with zero distances.",
+     "summary": "The dense product is rewritten as a product of gathered pixel and distance vectors, with a green verdict band.",
+     "devices": [
+      "takeaway_line",
+      "section_tag"
+     ]
+    },
+    {
+     "page_start": 50,
+     "page_end": 56,
+     "role": "method",
+     "headline": "The robust geometric loss takes the worst case over small sampled parameter regions instead of the entire range, to match certification with splitting.",
+     "summary": "Existing worst-case loss is contrasted with the authors' formulation in a grey panel, with the sampled interval drawn on a parameter axis.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 57,
+     "page_end": 57,
+     "role": "method",
+     "headline": "For regression the loss averages the losses of the certified lower and upper output bounds.",
+     "summary": "One equation with arrows labelling the lower and upper bound terms.",
+     "devices": [
+      "equation_annotation",
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 58,
+     "page_end": 59,
+     "role": "results",
+     "headline": "On MNIST and CIFAR-10, CGT gets higher or comparable certified accuracy than DeepG with comparable clean accuracy and orders-of-magnitude faster certification.",
+     "summary": "Three bar-chart panels per dataset with speedup values labelled.",
+     "devices": [
+      "small_multiples",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 60,
+     "page_end": 60,
+     "role": "results",
+     "headline": "CGT gives the first deterministic certified geometric robustness results on Tiny ImageNet.",
+     "summary": "Table per transformation with a green verdict band and a comparison note to l-infinity results.",
+     "devices": [
+      "takeaway_line",
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 61,
+     "page_end": 61,
+     "role": "setup",
+     "headline": "The Udacity task predicts steering angle from driving images under plus/minus 2 degree rotation with a 9-layer CNN.",
+     "summary": "Task, network and transformation bullets with an annotated driving frame.",
+     "devices": [
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 62,
+     "page_end": 62,
+     "role": "demo",
+     "headline": "The network's prediction stays within its certified bound while driving.",
+     "summary": "Video clip of the driving scene with ground truth, prediction and certified bound overlays.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 63,
+     "page_end": 63,
+     "role": "results",
+     "headline": "On Udacity, certified training improves both MAE and certified MAE over regular and dropout training.",
+     "summary": "Table with the authors' row in green and a verdict band.",
+     "devices": [
+      "table_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 64,
+     "page_end": 64,
+     "role": "recap",
+     "headline": "The robust geometric loss and fast geometric verifier together form the defense.",
+     "summary": "Two icons summarise the contributions, with poster session details and a code QR code.",
+     "devices": [
+      "recurring_motif",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 65,
+     "page_end": 65,
+     "role": "non_content",
+     "headline": "ICLR bumper.",
+     "summary": "Venue logo frame.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

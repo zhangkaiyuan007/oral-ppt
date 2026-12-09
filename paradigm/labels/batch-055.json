@@ -1,0 +1,673 @@
+{
+ "decks": [
+  {
+   "talk_id": "rss2020-oral-69",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "A dashcam video of an unsignaled cut-in by a truck, over speech on pervasive uncertainty in driving and intractable POMDPs.",
+   "takeaway": "Optimising a trajectory tree over discrete latent-state contingencies (PODDP) yields plans that explore and stay robust under cost, dynamics and intent uncertainty, beating maximum-likelihood and probability-weighted DDP.",
+   "topics": [
+    "motion planning",
+    "pomdp",
+    "belief space planning",
+    "trajectory optimization",
+    "autonomous driving"
+   ],
+   "n_slides": 5,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents latent belief space motion planning under cost, dynamics and intent uncertainty.",
+     "summary": "Title slide with the three authors' photos and the company logo.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "hook",
+     "headline": "Uncertainty about other drivers' intent is pervasive in driving, and POMDPs that model it are intractable to solve in general.",
+     "summary": "A fullscreen dashcam video of an unsignaled cut-in plays while the speaker frames the three kinds of uncertainty the method handles.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "method",
+     "headline": "PODDP optimises all contingency plans of a trajectory tree, branched on each latent intent, at once by backpropagating the value gradient.",
+     "summary": "A lane-change scene against an aggressive opponent is joined by the same scene against a nice opponent; the speaker explains branching on maximum-likelihood observations per latent value and contrasts prior belief-space planners.",
+     "devices": [
+      "progressive_build",
+      "side_by_side",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 8,
+     "role": "setup",
+     "headline": "Three scenarios test intent uncertainty (lane change), goal/hazard uncertainty (T-maze) and dynamics uncertainty (muddy track).",
+     "summary": "The Experiments slide is filled scenario by scenario with labelled schematic panels.",
+     "devices": [
+      "progressive_build",
+      "parallel_columns",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 11,
+     "role": "qualitative",
+     "headline": "PODDP produces exploratory, robust trajectories in all three scenarios where the ML-DDP and PW-DDP baselines do not.",
+     "summary": "A grid of trajectory plots per scenario is built up row by row for PODDP, ML-DDP and PW-DDP; the speaker adds that PODDP has significantly lower cost and closes.",
+     "devices": [
+      "progressive_build",
+      "qualitative_grid",
+      "small_multiples"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2020-oral-7",
+   "contribution": "method",
+   "archetype": "contribution_walkthrough",
+   "hook": "The speaker announces he will unpack the long title word by word: SO(3) representation, smooth, belief.",
+   "takeaway": "A 4x4 symmetric-matrix rotation representation defined through a differentiable QCQP is smooth, encodes a Bingham belief, and its eigenvalue gap enables training-free out-of-distribution rejection.",
+   "topics": [
+    "rotation representation",
+    "so(3)",
+    "uncertainty estimation",
+    "deep learning",
+    "out-of-distribution detection"
+   ],
+   "n_slides": 10,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents a smooth representation of belief over SO(3) for deep rotation learning with uncertainty.",
+     "summary": "Title slide with the network-to-QCQP pipeline figure, authors and university logos.",
+     "devices": [
+      "teaser_on_title"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "signpost",
+     "headline": "The talk is organised by the title words, starting with SO(3).",
+     "summary": "The title is repeated with numbered markers over its key words; marker 1 over SO(3) is lit.",
+     "devices": [
+      "agenda_progress",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "method",
+     "headline": "A network outputs a 4x4 symmetric matrix that parameterises a QCQP whose eigen-decomposition solution is the rotation.",
+     "summary": "Rotation matrices, Euler angles, unit quaternions and the 6D representation are shown next to the boxed 'our smooth representation'; the speaker derives it from a parametric Wahba problem with an analytic gradient.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "signpost",
+     "headline": "Next: what it means for the representation to be smooth.",
+     "summary": "The numbered title slide returns with marker 2 over 'Smooth' highlighted.",
+     "devices": [
+      "agenda_progress",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "theory",
+     "headline": "The symmetric-matrix representation admits a smooth (continuous and differentiable) global section, Theorem 1.",
+     "summary": "A diagram of the section mapping is paired with the Theorem 1 statement text.",
+     "devices": []
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "results",
+     "headline": "On synthetic point-cloud alignment the representation matches the continuous 6D representation and beats discontinuous quaternions, especially for large rotations.",
+     "summary": "The network diagram is shown, then training curves and error box plots appear with coloured labels for each representation.",
+     "devices": [
+      "progressive_build",
+      "chart_annotation",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "signpost",
+     "headline": "Next: in what sense the representation is a belief.",
+     "summary": "The numbered title slide returns with marker 3 over 'Belief' highlighted.",
+     "devices": [
+      "agenda_progress",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 10,
+     "role": "method",
+     "headline": "The symmetric matrix A defines a Bingham distribution on the unit-quaternion sphere, so it encodes a belief over SO(3).",
+     "summary": "A sphere with antipodal density lobes and the Bingham formula is shown, then a callout box states that A defines a Bingham belief.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "results",
+     "headline": "Thresholding an eigenvalue-gap dispersion coefficient rejects corrupted KITTI images without extra training and beats an autoencoder detector.",
+     "summary": "Pipeline from KITTI images to rotation, error-versus-dispersion scatter plots, and an annotated dispersion coefficient formula.",
+     "devices": [
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 13,
+     "role": "results",
+     "headline": "On MAV indoor/outdoor data the dispersion-threshold OOD detector competes with a separate autoencoder.",
+     "summary": "The MAV dataset pipeline is shown, then outdoor/indoor/transition images and a bar chart are added; the speaker closes with a short summary and code invitation.",
+     "devices": [
+      "progressive_build"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2020-oral-71",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Image rows of a human pose mapped to several humanoid robots, with the task stated as motion generation with feasibility and safety guarantee.",
+   "takeaway": "Glueing per-robot latent spaces with paired MoCap-robot data and regressing robot poses with locally weighted regression in the shared latent space retargets human motion to humanoids.",
+   "topics": [
+    "motion retargeting",
+    "humanoid robots",
+    "latent space",
+    "nonparametric regression"
+   ],
+   "n_slides": 5,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents nonparametric motion retargeting for humanoid robots on a shared latent space.",
+     "summary": "Title slide with authors and affiliations; no speech is recorded.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "The task is generating robot motion from human motion data with feasibility and safety guarantee.",
+     "summary": "Rows of human poses next to matching poses of several humanoid robots, with one bolded sentence below.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "method",
+     "headline": "In training, paired MoCap poses and robot configurations glue the robots' latent spaces into a shared one.",
+     "summary": "A diagram of linked latent manifolds is shown, then the human and robot paired data and a correspondence arrow are added.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "method",
+     "headline": "At execution a MoCap pose is mapped into the shared latent space and the robot pose is computed by locally weighted regression.",
+     "summary": "The same manifold diagram reappears with a given input, then the output robot poses are added.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "method",
+     "headline": "Uniform sampling on imbalanced data leaves much of the latent space covered by a small region of the dataset.",
+     "summary": "Panels of training, latent, encoded and reconstructed data for a balanced dataset, then a second row for an imbalanced one with arrows and bolded captions.",
+     "devices": [
+      "progressive_build",
+      "small_multiples",
+      "chart_annotation"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2020-oral-72",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Defines shared autonomy as the spectrum between full human control and full autonomy, with applications such as surgery and underwater teleoperation.",
+   "takeaway": "A residual policy trained with constrained model-free RL to minimally correct human inputs so that constraints hold improves human success without goal inference.",
+   "topics": [
+    "shared autonomy",
+    "residual policy learning",
+    "reinforcement learning",
+    "human-robot interaction",
+    "teleoperation"
+   ],
+   "n_slides": 3,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "method",
+     "headline": "Instead of inferring the user's goal, a residual policy minimally corrects human actions so that predefined constraints are satisfied.",
+     "summary": "The keyframe shows only the title slide while the whole talk is spoken over it: shared-autonomy background, limits of goal inference, the constrained residual-policy formulation trained with constrained PPO and a behaviour-cloned surrogate human, and user-study success rates on Lunar Lander and drone reaching.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "closing",
+     "headline": "Paper, project page and code are linked for more details.",
+     "summary": "A thanks slide listing arXiv, project page, GitHub and e-mail links.",
+     "devices": [
+      "qr_link",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "non_content",
+     "headline": "The conference sponsor frame follows the talk.",
+     "summary": "Sponsor logo frame of the venue recording.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2020-oral-73",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "A drone icon with its onboard computer zoomed in, stating size, weight and power constraints.",
+   "takeaway": "Fitting Gaussians to locally planar regions found by region growing in image patches builds a hierarchical multi-fidelity map that is more accurate and compact than OctoMap and NDT-Map and runs in real time on a CPU.",
+   "topics": [
+    "3d mapping",
+    "gaussian mixture models",
+    "aerial robots",
+    "surface reconstruction"
+   ],
+   "n_slides": 8,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents efficient parametric multi-fidelity surface mapping.",
+     "summary": "Title slide with authors, venue and university logo.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "Size, weight and power constraints restrict the onboard compute and memory available for mapping on aerial robots.",
+     "summary": "A drone icon is shown, then its onboard computer is zoomed into with an inset.",
+     "devices": [
+      "progressive_build",
+      "zoom_inset",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Voxel grids trade memory against accuracy, and GMM maps fit with EM are expensive and initialisation-dependent.",
+     "summary": "A voxel grid is shown with coloured footprint/accuracy attributes, then coarser grids are added to show the trade-off; the speaker adds GMM/EM drawbacks and states the aim.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "insight",
+     "headline": "Depth measurements lie on object surfaces and can therefore be approximated as locally planar.",
+     "summary": "A depth sensor diagram with one sentence highlighting 'approximated as locally planar'.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 11,
+     "role": "method",
+     "headline": "Region growing in each image patch finds the largest planar region, fits a Gaussian to it, and repeats on larger patches to build hierarchy levels.",
+     "summary": "The patch grid is built click by click: one patch, its planar region as a Gaussian, the level-0 map, then level 1 and level 2 stacked with their reconstructions; the speaker also describes incremental real-time map updates.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 13,
+     "role": "results",
+     "headline": "The approach reconstructs more accurately with a smaller memory footprint than OctoMap and NDT-Map and runs near sensor rate on a CPU.",
+     "summary": "Reconstructions of two real scenes with error-versus-memory plots, then frame-rate plots with a 'typical sensor rate' reference line are added; the speaker summarises.",
+     "devices": [
+      "progressive_build",
+      "chart_annotation",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "closing",
+     "headline": "The talk ends with thanks.",
+     "summary": "The title slide is repeated while the speaker says thank you.",
+     "devices": []
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "non_content",
+     "headline": "The conference sponsor frame follows the talk.",
+     "summary": "Sponsor logo frame of the venue recording.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2020-oral-74",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Motivation slide listing drawbacks of deep networks in closed-loop control and pointing to neuromorphic computing.",
+   "takeaway": "A PID controller built entirely from place-coded spiking neural populations on Intel's Loihi chip controls two robots with performance comparable to a CPU PID controller.",
+   "topics": [
+    "neuromorphic computing",
+    "spiking neural networks",
+    "pid control",
+    "uav"
+   ],
+   "n_slides": 3,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents a spiking neural network based PID controller for a UAV.",
+     "summary": "Title slide with authors, affiliations and logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "gap",
+     "headline": "Deep networks in closed-loop control need cumbersome training, may overfit, and cost latency and power, so small efficient networks are needed.",
+     "summary": "A bulleted Motivation slide ending with neuromorphic computing as the proposed direction.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "method",
+     "headline": "The PID controller is realised as place-coded SNN populations with operation arrays for addition and subtraction on the Loihi chip.",
+     "summary": "The keyframe shows a bulleted slide on SNNs and neuromorphic hardware with chip photos, while the speech continues through place coding, the PID SNN architecture, comparable overshoot/rise/settling times against a CPU PID on two robots, and future on-chip learning.",
+     "devices": [
+      "text_slide"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2020-oral-75",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Distributional RL has driven state-of-the-art results in arcade games, but whether it scales to real-world vision-based grasping is open.",
+   "takeaway": "Learning a return distribution in QT-Opt (Q2-Opt) raises grasp success in simulation and the real world, and risk-averse policies grasp more safely, though no batch-RL gains appear.",
+   "topics": [
+    "distributional reinforcement learning",
+    "robotic grasping",
+    "risk-sensitive control",
+    "vision-based manipulation"
+   ],
+   "n_slides": 2,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents Quantile QT-Opt for risk-aware vision-based robotic grasping.",
+     "summary": "Title slide with authors and university/company logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "results",
+     "headline": "Distributional and especially risk-averse Q2-Opt policies beat QT-Opt in simulation and on real robots and break fewer gripper fingers.",
+     "summary": "The keyframe shows a slide contrasting an Atari game with a grasping robot farm ('from arcade games to robotics'), while the speech covers the motivation, the two quantile variants and risk distortion, then simulated and real-world success rates, risk behaviours and a negative batch-RL result.",
+     "devices": [
+      "side_by_side"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2020-oral-76",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "A sped-up video of a robot manipulating soft and rigid objects while the speaker states why deep RL is hard on real robots.",
+   "takeaway": "Storing all robot experience, labelling it with rewards learned from human reward sketches and training with batch RL scales data-driven robot manipulation, and the resulting dataset is released.",
+   "topics": [
+    "robot manipulation",
+    "batch reinforcement learning",
+    "reward learning",
+    "data-driven robotics"
+   ],
+   "n_slides": 8,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "gap",
+     "headline": "Deep RL on real robots is data hungry and needs a precise reward signal that is rarely available.",
+     "summary": "A fullscreen 3x-speed video of a robot handling objects plays while the speaker names the two difficulties.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "contributions",
+     "headline": "The framework combines never-ending storage of historical data and reward sketching to enable batch RL.",
+     "summary": "Three icons (NeverEnding storage, Reward Sketching, Batch RL) with arrows under the title 'A framework for data-driven robotics'.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "overview",
+     "headline": "Teaching a new task cycles through demonstrations, reward sketching, reward learning, batch RL and evaluation around a never-ending storage.",
+     "summary": "The three icons animate into a numbered five-step cycle around the storage; the speaker walks the block-stacking example through demonstrations, sketches and reward-model labelling.",
+     "devices": [
+      "diagram_morph",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "method",
+     "headline": "Batch RL on the reward-labelled historical data trains a policy without running it on the robot, which is then deployed to collect more data.",
+     "summary": "The cycle sits in a corner with the current step marked red while reward-curve thumbnails feed Batch RL and then a robot policy.",
+     "devices": [
+      "moving_highlight",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "demo",
+     "headline": "After a few iterations the policy stacks robustly under human perturbations and generalises to novel and deformable objects.",
+     "summary": "The cycle is shown with the batch-RL step highlighted, then iteration video stills are added beside it while the speaker describes behaviours.",
+     "devices": [
+      "recurring_motif",
+      "moving_highlight",
+      "video_grid"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 10,
+     "role": "results",
+     "headline": "For USB insertion, online reward sketching trains a policy from scratch to over 80% success within eight hours.",
+     "summary": "A video of USB insertion is shown, then the cycle diagram returns beside it.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "recap",
+     "headline": "Never-ending storage, reward sketching and batch RL together give robust policies, and the reward-annotated dataset is released.",
+     "summary": "The three icons return as a sum, then a robust-performance video is added while the speaker summarises and announces the dataset.",
+     "devices": [
+      "recurring_motif",
+      "bookend"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2020-oral-77",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "The speaker introduces the controller framework directly, starting from an arbitrary robot drawing.",
+   "takeaway": "Assigning modular impedance-based tracking controllers to robot parts and combining them in a stack of tasks gives a passive controller that tracks well on fixed- and floating-base robots with low tuning effort.",
+   "topics": [
+    "robot control",
+    "passivity",
+    "stack of tasks",
+    "humanoid robots",
+    "impedance control"
+   ],
+   "n_slides": 4,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents MPTC, a modular passive tracking controller for stack-of-tasks frameworks.",
+     "summary": "Title slide with authors, institution and venue.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 4,
+     "role": "method",
+     "headline": "Impedance-based controller modules assigned to robot parts are combined into a stack of tasks solved by optimisation, keeping the overall controller passive.",
+     "summary": "A robot drawing is built up: Cartesian and joint modules A-D are attached with red ellipses, then the stack-of-tasks matrices and two concluding bullets are added; the speech also covers a Toro walking video and the spectrum between inverse dynamics and PD+.",
+     "devices": [
+      "progressive_build",
+      "annotated_image",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "results",
+     "headline": "In an over-determined regulation setup the overall Lyapunov function is guaranteed not to grow while subtask functions may.",
+     "summary": "A Lyapunov-function plot with a red-circled curve and the annotation 'guaranteed to not grow!' under a claim title.",
+     "devices": [
+      "chart_annotation",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "results",
+     "headline": "On the floating-base humanoid Toro, MPTC tracks DCM and foot trajectories precisely in simulation and on hardware.",
+     "summary": "Walking-simulation figure with tracking plots; the speaker also describes hardware walking, robustness and safe physical interaction before closing.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "rss2020-oral-78",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Results of the method on six different dynamics models navigating among many obstacles, shown right after the problem is named.",
+   "takeaway": "Minimising goal and time-to-collision costs over a single control with subgradient descent and implicit differentiation gives real-time anticipatory collision avoidance for general robot dynamics.",
+   "topics": [
+    "collision avoidance",
+    "mobile robots",
+    "gradient-based optimization",
+    "multi-robot navigation"
+   ],
+   "n_slides": 3,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "hook",
+     "headline": "The framework produces smooth collision-free trajectories for six dynamics models in a crowded waypoint scenario.",
+     "summary": "The keyframe shows the title slide while the speaker states the local collision-avoidance problem and describes results for velocity, differential-drive and car-like robots.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Given a robot, obstacles with expected trajectories and a goal, find a single valid control that avoids collisions and approaches the goal.",
+     "summary": "A bulleted 'Problem Formalization' slide.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "method",
+     "headline": "The control minimises a goal cost plus a time-to-collision cost, handled with subgradient descent and implicit differentiation.",
+     "summary": "Cost equations next to a cartoon of robot and obstacle propagation; the speaker then describes results with sinusoidal obstacles, multiple robots, real differential-drive robots and a following scenario.",
+     "devices": [
+      "toy_example"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1054 @@
+{
+ "decks": [
+  {
+   "talk_id": "icml2025-oral-47223",
+   "contribution": "theory",
+   "archetype": "question_driven",
+   "archetype_secondary": "theory_first",
+   "hook": "Opens with examples of LLM behaviour flipping over a few tokens (math answers, jailbreaks, an agent browsing photos) and names them critical windows.",
+   "takeaway": "Critical windows in both diffusion models and LLMs are explained by one dimension-free theorem: they are the transition between noise levels where subpopulations become indistinguishable.",
+   "topics": [
+    "generative models",
+    "diffusion",
+    "language models",
+    "learning theory",
+    "critical windows"
+   ],
+   "n_slides": 17,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents a simple theory for feature localization in generative models.",
+     "summary": "Title page with authors and Harvard affiliation.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 6,
+     "role": "hook",
+     "headline": "LLM generations are often decided over a few tokens, and these are critical windows.",
+     "summary": "Built up with three cited examples (Phi-4 reasoning token, jailbreak prefixes, Claude agent browsing Yellowstone) then the definition of critical windows.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 9,
+     "role": "context",
+     "headline": "Critical windows were first observed in diffusion models, for class, colour and background.",
+     "summary": "Bullets of prior observations with a plot of class probability against diffusion step.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "question",
+     "headline": "Why, where and how do critical windows emerge?",
+     "summary": "Question title over the three example plots from reasoning, jailbreaks and diffusion.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 14,
+     "role": "gap",
+     "headline": "Past theories of critical windows are diffusion-specific, rely on strong distributional assumptions and degrade with dimension.",
+     "summary": "Built list of prior-work limits, ending with the italic question of a simple, rigorous, general theory.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 20,
+     "role": "insight",
+     "headline": "A critical window is the transition between two plateaus where the sampler moves from one subpopulation to a narrower one.",
+     "summary": "A schematic step plot of P(orange cat) over sampling time is annotated with sampling regimes, then narrowed to the cat feature and the question of when a feature is specialized to.",
+     "devices": [
+      "progressive_build",
+      "toy_example",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 23,
+     "role": "context",
+     "headline": "Diffusion models pair a Gaussian noising forward process with a denoising reverse process.",
+     "summary": "Refresher built up with a cartoon cat being noised and denoised.",
+     "devices": [
+      "progressive_build",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 27,
+     "role": "method",
+     "headline": "The forward-reverse experiment noises an orange-cat image to time t-hat and denoises it again.",
+     "summary": "Two-step experiment illustrated with the cartoon cat, ending with the question of when both colours of cat come back.",
+     "devices": [
+      "progressive_build",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 29,
+     "role": "method",
+     "headline": "With too little noise the sample stays an orange cat, so t-hat must exceed T0, where orange and brown cats become indistinguishable.",
+     "summary": "Low-noise case shown on the cat example and T0 defined via total variation.",
+     "devices": [
+      "running_example",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 31,
+     "role": "method",
+     "headline": "With too much noise the sample may become a dog, so t-hat must stay below T1, before cats and dogs overlap.",
+     "summary": "High-noise case shown on the cat example and T1 defined via total variation.",
+     "devices": [
+      "running_example",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 33,
+     "role": "theory",
+     "headline": "If t-hat lies between T0 and T1, the forward-reverse experiment samples the whole cat subpopulation up to a dimension-independent epsilon.",
+     "summary": "Main theorem framed in a red box, first with the medium-noise cat illustration, then with the TV bound.",
+     "devices": [
+      "boxed_formula",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 36,
+     "role": "method",
+     "headline": "The theorem is general because it uses only statistical distances and a forward/reverse process, so it covers all stochastic localization samplers.",
+     "summary": "Question title on generalization answered by two arrow-linked bullets built one at a time.",
+     "devices": [
+      "question_slide",
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 37,
+     "role": "context",
+     "headline": "A stochastic localization sampler reverses a Markovian forward process that turns data into noise.",
+     "summary": "Boxed formal definition with a one-line explanation.",
+     "devices": [
+      "boxed_formula",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 40,
+     "role": "method",
+     "headline": "For LLMs the forward process masks the last token and the reverse process is next-token prediction.",
+     "summary": "Question on operationalizing for LLMs answered by a diagram of a sentence being truncated, then the reversing arrow.",
+     "devices": [
+      "question_slide",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 41,
+     "page_end": 41,
+     "role": "analysis",
+     "headline": "LLM critical windows fall on semantically meaningful steps of the reasoning, such as stating the formula to use.",
+     "summary": "A Phi-3 math example next to a plot of consistency against fraction of tokens unmasked showing a jump.",
+     "devices": [
+      "paper_figure_paste",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 42,
+     "page_end": 42,
+     "role": "results",
+     "headline": "Generations with critical windows are markedly less accurate across math and reasoning benchmarks.",
+     "summary": "Bar chart of LLaMA 3.1 8B accuracy with and without critical windows across datasets.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 43,
+     "page_end": 44,
+     "role": "recap",
+     "headline": "The work gives a simple, rigorous, general framework for critical windows, linked to reasoning failures, with future work on statistical physics and dense rewards.",
+     "summary": "Takeaways and future work slide, built with pasted figures from related work on token-level rewards.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 45,
+     "page_end": 45,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame.",
+     "devices": []
+    },
+    {
+     "page_start": 46,
+     "page_end": 46,
+     "role": "backup",
+     "headline": "The generalization slide is revisited to answer a question on window sharpness.",
+     "summary": "Earlier generalization slide shown again during Q&A.",
+     "devices": []
+    },
+    {
+     "page_start": 47,
+     "page_end": 47,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame.",
+     "devices": []
+    },
+    {
+     "page_start": 48,
+     "page_end": 49,
+     "role": "backup",
+     "headline": "Experiment slides are revisited during Q&A.",
+     "summary": "The two LLM experiment slides reappear while answering why critical windows arise.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2025-oral-47224",
+   "contribution": "theory",
+   "contribution_secondary": "empirical_study",
+   "archetype": "question_driven",
+   "hook": "Scaling inference compute is the new frontier: o1 accuracy rises with test-time compute as it did with training compute.",
+   "takeaway": "Aggregate power-law scaling of pass@k arises because the distribution of single-attempt success rates has a power-law left tail of hard problems.",
+   "topics": [
+    "inference scaling",
+    "scaling laws",
+    "language models",
+    "jailbreaking",
+    "repeated sampling"
+   ],
+   "n_slides": 19,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk asks how large language monkeys get their power laws.",
+     "summary": "Title with photos of all collaborators.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Related independent work at ICML 2025 studies a simple model of inference scaling laws.",
+     "summary": "Photo of the other author next to the pasted paper header and figures.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "hook",
+     "headline": "Accuracy improves predictably with test-time compute just as with train-time compute.",
+     "summary": "o1 AIME accuracy plot against train-time compute, then a second plot against test-time compute.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 8,
+     "role": "context",
+     "headline": "The simplest way to scale inference is many independent attempts from a 'language monkey'.",
+     "summary": "Cartoon monkey at a keyboard receives a problem and emits attempts, most wrong and one right.",
+     "devices": [
+      "progressive_build",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 11,
+     "role": "context",
+     "headline": "Inference scaling is measured by per-problem pass_i@k and its dataset average pass_D@k.",
+     "summary": "Question title with the two definitions added one at a time.",
+     "devices": [
+      "question_slide",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 14,
+     "role": "context",
+     "headline": "Prior work finds that pass_D@k follows a power law in k on both math and jailbreaking.",
+     "summary": "Log-log plots from Large Language Monkeys and Best-of-N jailbreaking added in turn.",
+     "devices": [
+      "progressive_build",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 20,
+     "role": "gap",
+     "headline": "Per-problem pass rates must fall exponentially in k, yet the dataset average falls as a power law.",
+     "summary": "Question title over a derivation built line by line from pass_i@k to const^k, contrasted with k^-const for the average.",
+     "devices": [
+      "question_slide",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 22,
+     "role": "motivating_evidence",
+     "headline": "Across models, individual problems scale exponentially while their average follows a power law.",
+     "summary": "Grids of per-problem curves (coloured) with the aggregate in black, for math then jailbreaking.",
+     "devices": [
+      "small_multiples",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "question",
+     "headline": "How can exponential per-problem scaling coexist with polynomial aggregate scaling?",
+     "summary": "Standalone question slide naming the paradox.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 28,
+     "role": "method",
+     "headline": "Many distributions of single-attempt pass rates yield power-law aggregate scaling, but not all.",
+     "summary": "Closed-form results added row by row for uniform, beta, Kumaraswamy and continuous Bernoulli (checked) and reciprocal (crossed).",
+     "devices": [
+      "progressive_build",
+      "failure_gallery"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 32,
+     "role": "insight",
+     "headline": "The distribution of single-attempt pass rates must have a power-law left tail for the two observations to coincide.",
+     "summary": "Three schematic plots added in turn: aggregate polynomial scaling, per-problem exponential scaling, and the power-law left tail.",
+     "devices": [
+      "progressive_build",
+      "assertion_title",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 38,
+     "role": "theory",
+     "headline": "A power-law left tail is both sufficient and necessary for aggregate power-law scaling.",
+     "summary": "The two theorems are presented in pictures, assembling the three schematic plots with arrows for sufficiency then necessity.",
+     "devices": [
+      "progressive_build",
+      "assertion_title",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 41,
+     "role": "results",
+     "headline": "Fitted beta distributions show heavy left tails in real single-attempt pass rates for math, coding and jailbreaking.",
+     "summary": "Histograms per model with fitted beta densities for Large Language Monkeys and Best-of-N jailbreaking.",
+     "devices": [
+      "assertion_title",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 42,
+     "page_end": 44,
+     "role": "analysis",
+     "headline": "Llama 3 8B lacks the heavy left tail, which explains why its jailbreak success does not follow a power law.",
+     "summary": "The jailbreaking scaling plot with the deviating model, then its pass-rate histogram without the tail.",
+     "devices": [
+      "assertion_title",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 45,
+     "page_end": 48,
+     "role": "method",
+     "headline": "Fitting the left tail of the pass-rate distribution gives a new distributional estimator of the scaling exponent.",
+     "summary": "Pipeline figure built from score samples to the least-squares estimator, then the distributional estimator branch.",
+     "devices": [
+      "progressive_build",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 49,
+     "page_end": 49,
+     "role": "results",
+     "headline": "The distributional estimator closely matches the least-squares exponent when all data are used.",
+     "summary": "Scatter plots of exponents from the two estimators for math and jailbreaking.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 50,
+     "page_end": 50,
+     "role": "results",
+     "headline": "The distributional estimator is more sample efficient with fewer problems or samples.",
+     "summary": "Relative error curves against samples per problem for several true distributions.",
+     "devices": [
+      "assertion_title",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 51,
+     "page_end": 51,
+     "role": "recap",
+     "headline": "Predictable inference scaling is crucial, and power-law left tails of hard problems induce power-law scaling.",
+     "summary": "Numbered list of three takeaways.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 52,
+     "page_end": 52,
+     "role": "closing",
+     "headline": "Thanks to the collaborators.",
+     "summary": "Thank-you page with collaborator photos.",
+     "devices": []
+    },
+    {
+     "page_start": 53,
+     "page_end": 53,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2025-oral-47227",
+   "contribution": "method",
+   "contribution_secondary": "theory",
+   "archetype": "problem_gap_fix",
+   "hook": "A bridge between two fields: the talk promises to connect conformal prediction and Bayesian quadrature.",
+   "takeaway": "Conformal prediction is the posterior mean of a prior-agnostic Bayesian quadrature over the loss quantile function, and the full posterior allows risk control conditional on the calibration set.",
+   "topics": [
+    "uncertainty quantification",
+    "conformal prediction",
+    "bayesian quadrature",
+    "risk control"
+   ],
+   "n_slides": 13,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Conformal Prediction as Bayesian Quadrature received an outstanding paper award.",
+     "summary": "Title page with award badge, authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "hook",
+     "headline": "The talk bridges conformal prediction and Bayesian quadrature.",
+     "summary": "Drawing of a bridge between a conformal band plot and a Bayesian quadrature plot.",
+     "devices": [
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 6,
+     "role": "context",
+     "headline": "Decisions based on AI predictions need uncertainty quantification, which is hard for black-box models.",
+     "summary": "A robot image answers an ambiguous figure as a vase, then as a set of two answers; a collage of UQ papers at the conference.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 10,
+     "role": "context",
+     "headline": "Conformal prediction thresholds calibration residuals to give a coverage guarantee, generalized by conformal risk control.",
+     "summary": "Regression plot with calibration points and residual histogram, building to the coverage and risk-control guarantees.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 13,
+     "role": "gap",
+     "headline": "The guarantee holds only on average over calibration sets, not for the calibration set actually drawn.",
+     "summary": "An animation of repeated calibration runs with per-run risk bars, many above the target, ending with the question of a conditional yet assumption-free reformulation.",
+     "devices": [
+      "failure_gallery",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 15,
+     "role": "method",
+     "headline": "The area under the quantile function of the loss equals the risk.",
+     "summary": "Quantile function plot inside a bounded box, then the shaded area with its integral.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 21,
+     "role": "context",
+     "headline": "Bayesian quadrature puts a prior over functions, conditions on evaluations and yields a distribution over the integral.",
+     "summary": "A toy curve is evaluated at points, posterior samples drawn and integrated; the trapezoidal rule appears as the posterior mean of a GP prior.",
+     "devices": [
+      "progressive_build",
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 23,
+     "role": "gap",
+     "headline": "Naive Bayesian quadrature on quantile functions needs a prior and observed quantile values, neither of which is available.",
+     "summary": "Empty quantile axes, then posterior samples with a risk distribution, introduced as the naive approach.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 27,
+     "role": "method",
+     "headline": "Monotonicity gives a prior-free upper bound, and Dirichlet-distributed quantile spacings yield a posterior over the risk.",
+     "summary": "Step-function bound over the quantile curve, labelled spacings with the Dirichlet distribution, then the resulting risk density with the Contribution 1 callout.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "method",
+     "headline": "The posterior mean of this risk distribution recovers conformal prediction and conformal risk control.",
+     "summary": "Formulas for CP and CRC with the mean term boxed in red next to the risk density, labelled Contribution 2.",
+     "devices": [
+      "keyword_color",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 29,
+     "role": "method",
+     "headline": "Using the whole posterior to choose lambda controls the probability of excessive risk conditional on the calibration set.",
+     "summary": "Posterior densities for several lambda and histograms against a red high-risk region, labelled Contribution 3.",
+     "devices": [
+      "keyword_color",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 30,
+     "page_end": 31,
+     "role": "recap",
+     "headline": "Conformal prediction is a prior-agnostic form of Bayesian quadrature, and the two communities can learn from each other.",
+     "summary": "The opening bridge drawing returns, then with figures crossing it.",
+     "devices": [
+      "bookend",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 33,
+     "role": "recap",
+     "headline": "The paper reformulates CP as Bayesian quadrature, recovers CP from the posterior mean and controls risk better with a small change.",
+     "summary": "Numbered contribution list, then the poster location added.",
+     "devices": [
+      "text_slide",
+      "progressive_build"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2025-oral-47228",
+   "contribution": "method",
+   "contribution_secondary": "theory",
+   "archetype": "paper_order",
+   "hook": "Recent attacks show that trained models leak private information about their training data.",
+   "takeaway": "Auditing f-DP with a reconstruction guessing game gives tighter one-run empirical privacy lower bounds than prior one-run auditing.",
+   "topics": [
+    "differential privacy",
+    "privacy auditing",
+    "membership inference",
+    "dp-sgd"
+   ],
+   "n_slides": 14,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk presents auditing f-differential privacy in one run.",
+     "summary": "Title page with authors and Meta logo.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "hook",
+     "headline": "Trained models leak private information about their training set.",
+     "summary": "Pasted figures of extraction attacks on diffusion and language models with a bottom bar stating the leak.",
+     "devices": [
+      "paper_figure_paste",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "context",
+     "headline": "Differential privacy bounds how much any adversary can infer about one training record.",
+     "summary": "Yellow definition box, then an illustration of neighbouring datasets and an adversary.",
+     "devices": [
+      "boxed_formula",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "context",
+     "headline": "A DP guarantee implies that practical attacks fail with high probability.",
+     "summary": "Diagram from the DP statement in the theory layer to membership, attribute and reconstruction attacks in the practical layer.",
+     "devices": [
+      "progressive_build",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "context",
+     "headline": "Privacy auditing reverses the direction, running attacks to derive lower bounds on DP.",
+     "summary": "The same two-layer diagram flipped, with attacks above and lower bounds on DP derived from them.",
+     "devices": [
+      "diagram_morph",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "context",
+     "headline": "Auditing catches bugs, checks tightness of analysis and yields an empirical privacy metric.",
+     "summary": "Question title with three bullets.",
+     "devices": [
+      "question_slide",
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "gap",
+     "headline": "Classic auditing needs many training runs, which is infeasible for modern models, and only recently became possible in one run.",
+     "summary": "Bulleted prior work with pipeline icons for many-run auditing, then one-run auditing by Steinke et al. added.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "contributions",
+     "headline": "This work tightens one-run auditing, getting closer to the true epsilon of DP-SGD on CIFAR-10.",
+     "summary": "Pasted result plots comparing the empirical lower bounds of Steinke et al. and this paper with theory.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "method",
+     "headline": "The key difference is to audit f-DP, a trade-off-function generalization of (epsilon, delta)-DP.",
+     "summary": "Two yellow boxes with the DP and f-DP definitions.",
+     "devices": [
+      "boxed_formula",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 18,
+     "role": "method",
+     "headline": "In the guessing game one record is sampled per bucket, the model is trained once and the attacker's score is the number of correct reconstructions.",
+     "summary": "Bullets added in step with a diagram of buckets, sampled dataset, mechanism and attack.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "theory",
+     "headline": "Under f-DP, the probability of exactly i correct guesses is bounded recursively by that of i-1 correct guesses.",
+     "summary": "Theorem text from the paper with the two key terms labelled in callouts below.",
+     "devices": [
+      "equation_annotation",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "results",
+     "headline": "On the Gaussian mechanism the method closes the gap left by Steinke et al. and converges to the true privacy.",
+     "summary": "Pasted plots of empirical epsilon against number of canaries for two noise levels.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "ablation",
+     "headline": "More records per bucket gives tighter privacy estimates without more canaries.",
+     "summary": "Pasted plots of the lower bound against bucket size.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "closing",
+     "headline": "Thanks and pointer to the poster.",
+     "summary": "Thank-you slide with poster number.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "icml2025-oral-47229",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "archetype_secondary": "contribution_walkthrough",
+   "hook": "Starts from the attention mechanism and its quadratic memory cost.",
+   "takeaway": "A Halley-bisection solver and a sparsity-aware Triton kernel make alpha-entmax attention scale to long contexts with efficiency close to FlashAttention and better task performance.",
+   "topics": [
+    "sparse attention",
+    "entmax",
+    "gpu kernels",
+    "transformers",
+    "efficient attention"
+   ],
+   "n_slides": 28,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "AdaSplash: Adaptive Sparse Flash Attention.",
+     "summary": "Title page with authors and affiliations.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Attention maps query-key scores to a probability distribution that weights the values.",
+     "summary": "Diagram of Q, K, V, S, P and O matrices.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "gap",
+     "headline": "The score and probability matrices grow quadratically in memory with sequence length.",
+     "summary": "Attention heat map with the formula and a crossed problem line.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "context",
+     "headline": "FlashAttention computes exact softmax attention without materializing the quadratic matrices.",
+     "summary": "The attention diagram with S and P boxed and a check-marked note on linear memory.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "gap",
+     "headline": "Softmax gives every token non-zero probability, leading to attention dispersion on long sequences.",
+     "summary": "Attention heat map with the softmax formula and an attention dispersion warning.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "context",
+     "headline": "Alpha-entmax produces input-dependent sparse distributions, interpolating between softmax and argmax.",
+     "summary": "Entmax formula and bullets, then three bar charts for softmax, 1.5-entmax and argmax with dense/sparse and differentiable marks.",
+     "devices": [
+      "parallel_columns",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "gap",
+     "headline": "Current entmax implementations are slow, unscalable and lack a fused GPU kernel like FlashAttention.",
+     "summary": "Bullets on strengths and challenges next to a FlashAttention kernel diagram.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "contributions",
+     "headline": "The paper contributes Halley-bisection for computing entmax and the AdaSplash fused GPU kernel.",
+     "summary": "Numbered list of two contributions.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "context",
+     "headline": "Computing entmax reduces to finding the threshold tau as the root of a univariate function.",
+     "summary": "Entmax formula and the root-finding equation.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "gap",
+     "headline": "Bisection needs about 20 iterations, each reloading the input from memory.",
+     "summary": "Memory/computation timeline of bisection with the repeated update loop called out as the main problem.",
+     "devices": [
+      "annotated_image",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "method",
+     "headline": "Derivatives of the root function are cheap shifted powers of the function itself.",
+     "summary": "Question title over the function and its m-th derivative with braces and labels.",
+     "devices": [
+      "question_slide",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 15,
+     "role": "method",
+     "headline": "Householder methods use derivatives for order m+1 convergence, and Halley's method (m=2) converges cubically.",
+     "summary": "Householder update, then a box with Halley's update formula.",
+     "devices": [
+      "boxed_formula",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 17,
+     "role": "method",
+     "headline": "Halley-bisection takes Halley's step inside bracketing bounds and falls back to bisection otherwise, so it always converges.",
+     "summary": "Description next to the pseudo-code, with the two branches highlighted in the algorithm.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "results",
+     "headline": "Halley-bisection needs 7x fewer iterations than bisection, giving about 15x speed-up.",
+     "summary": "Error-against-iterations plot for both methods with bullets on the gains.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 27,
+     "role": "method",
+     "headline": "AdaSplash tiles Q, K and V so that each thread block streams tiles to compute the threshold and then the output without materializing the attention matrix.",
+     "summary": "Tiled matrices animated tile by tile, first accumulating f and its derivatives for the Halley-bisection update, then accumulating PV; ends on the forward-pass algorithm.",
+     "devices": [
+      "progressive_build",
+      "step_synced_diagram",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 31,
+     "role": "method",
+     "headline": "Zero blocks of the sparse probability matrix are tracked and skipped, enabling a sub-quadratic backward pass.",
+     "summary": "Question about exploiting sparsity, a sparse probability matrix split into tiles with checks and crosses, then the tile diagram with skipped K and V blocks crossed out.",
+     "devices": [
+      "question_slide",
+      "annotated_image",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 34,
+     "role": "results",
+     "headline": "AdaSplash avoids out-of-memory at long contexts and is competitive with FlashAttention-2, surpassing it given enough sparsity.",
+     "summary": "Runtime bar chart against context length, with numbered findings added below.",
+     "devices": [
+      "progressive_build",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 35,
+     "page_end": 35,
+     "role": "results",
+     "headline": "Entmax attention outperforms softmax attention on retrieval tasks.",
+     "summary": "Table of ModernBERT retrieval scores with a one-line finding.",
+     "devices": [
+      "paper_table_paste",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 36,
+     "role": "results",
+     "headline": "Sparse GPT-2 slightly beats GPT-2 at matched runtime and memory.",
+     "summary": "Table and validation loss curves with two findings.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 37,
+     "role": "analysis",
+     "headline": "Entmax attention reaches very high sparsity while still outperforming softmax.",
+     "summary": "Heat maps of non-zero ratios per layer and head with dense/sparse arrows.",
+     "devices": [
+      "annotated_image",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 38,
+     "role": "recap",
+     "headline": "The work delivers Halley-bisection, the AdaSplash kernel and strong empirical performance, with ongoing work on length generalization.",
+     "summary": "Bulleted conclusion.",
+     "devices": [
+      "text_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 39,
+     "role": "closing",
+     "headline": "The code is available on GitHub and as a Python package.",
+     "summary": "Thank-you slide with QR code and pip install snippet.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 40,
+     "page_end": 40,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame.",
+     "devices": []
+    },
+    {
+     "page_start": 41,
+     "page_end": 41,
+     "role": "backup",
+     "headline": "The retrieval results slide is revisited to answer an accuracy question.",
+     "summary": "Retrieval table shown again during Q&A.",
+     "devices": []
+    },
+    {
+     "page_start": 42,
+     "page_end": 42,
+     "role": "non_content",
+     "headline": "Venue bumper during Q&A.",
+     "summary": "ICML bumper frame.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

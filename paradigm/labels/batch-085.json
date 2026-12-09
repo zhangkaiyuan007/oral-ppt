@@ -1,0 +1,1222 @@
+{
+ "decks": [
+  {
+   "talk_id": "iclr2023-oral-12642",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Opens with a primer on quantum annealing as a metaheuristic for QUBO problems and the D-Wave hardware.",
+   "takeaway": "Instead of hand-deriving QUBO coupling matrices per problem, a neural network can learn to output them, and this works on a real quantum annealer for graph matching and rotation estimation.",
+   "topics": [
+    "quantum annealing",
+    "combinatorial optimization",
+    "qubo",
+    "graph matching",
+    "point set registration"
+   ],
+   "n_slides": 16,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "QuAnt learns the couplings of a quantum annealer instead of deriving them by hand.",
+     "summary": "Title and author page with affiliations and the ICLR logo.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 6,
+     "role": "context",
+     "headline": "Quantum annealing solves QUBO problems argmin x^T A x by slowly evolving a quantum system from a known ground state.",
+     "summary": "Bullets build up the QUBO definition, the adiabatic-theorem idea and the D-Wave implementation with superconducting niobium loops.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 10,
+     "role": "context",
+     "headline": "Quantum annealing can tunnel through narrow energy spikes and D-Wave hardware now offers over 5000 qubits via the cloud.",
+     "summary": "Bullets compare quantum annealing with simulated annealing on an energy-landscape cartoon and note experimental progress and free cloud access.",
+     "devices": [
+      "progressive_build",
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "gap",
+     "headline": "Prior quantum computer-vision methods each require hand-deriving the coupling matrix, which takes a lot of effort.",
+     "summary": "Four prior QA applications (shape matching, motion segmentation, tracking, rotation estimation) are shown; a red callout states that deriving A per problem type is laborious.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 14,
+     "role": "overview",
+     "headline": "An MLP maps an encoded problem instance to a coupling matrix, the QUBO is solved on the annealer, and losses update the MLP.",
+     "summary": "The full pipeline diagram (encode, regress couplings, set up QUBO, anneal, compute losses, backpropagate) is shown, then the three target tasks are named.",
+     "devices": [
+      "progressive_build",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 19,
+     "role": "method",
+     "headline": "The loss combines an accuracy term making the ground truth the minimiser, a uniqueness term against the second-best solution, and a sparsity term.",
+     "summary": "The loss equation is built term by term in shaded boxes, with red annotations explaining what each term enforces.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 23,
+     "role": "method",
+     "headline": "Since backpropagating through the annealer is infeasible, the term involving the derivative of x_min is ignored, which is zero almost everywhere.",
+     "summary": "The gradient of the accuracy loss is shown with the dropped term highlighted in red and an underbrace; the speaker notes experiments confirm the approximation.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 27,
+     "role": "setup",
+     "headline": "Graph matching is cast as a quadratic assignment problem with feature and geometric weights and trained in parallel on the D-Wave Advantage hardware graph.",
+     "summary": "A keypoint matching example on Willow images, the QAP formulation with the weight matrix, and the coloured hardware graph used for parallel embedding.",
+     "devices": [
+      "progressive_build",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "results",
+     "headline": "QuAnt finds the correct permutation in 69% of graph-matching cases versus 53% and 90% for the Diag and Pure baselines.",
+     "summary": "The three baselines are defined in bullets and a small accuracy table on Willow is shown.",
+     "devices": [
+      "minimal_table"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 30,
+     "role": "setup",
+     "headline": "Point set registration and 3D rotation estimation are formulated as recovering rotation, translation and correspondences, with Euler angles predicted consecutively.",
+     "summary": "The registration objective is shown with a bunny point cloud, then the consecutive alpha/beta/gamma rotation figure.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 31,
+     "role": "results",
+     "headline": "Exhaustive search, quantum annealing and simulated annealing give similar rotation-error distributions as QUBO solvers.",
+     "summary": "A grouped histogram of rotation errors for the three solvers.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 32,
+     "role": "results",
+     "headline": "QuAnt yields lower rotation-estimation errors than the Diag and Pure baselines for most network sizes.",
+     "summary": "A table of mean errors and standard deviations over three runs for four architectures.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 33,
+     "page_end": 36,
+     "role": "recap",
+     "headline": "Quantum annealing can serve computer vision and QUBO encodings can be learned by neural networks, as first experiments on a real annealer show.",
+     "summary": "Summary bullets build up one by one, ending with possible extensions to other architectures and problems.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 37,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12643",
+   "contribution": "method",
+   "archetype": "problem_gap_fix",
+   "hook": "Opens with high-stakes time-dependent physical systems (weather, wildfires, rogue waves) that are costly to simulate with PDE solvers.",
+   "takeaway": "Encoding fields once into the weights of a tailored ansatz and regularising for consistency yields smooth latent trajectories that make latent ODE prediction accurate and efficient.",
+   "topics": [
+    "scientific machine learning",
+    "pde surrogate",
+    "latent dynamics",
+    "neural ode",
+    "implicit neural representation"
+   ],
+   "n_slides": 14,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 2,
+     "role": "title",
+     "headline": "The talk presents learning smooth latent dynamics for advection-dominated systems from Google Research.",
+     "summary": "Title slide followed by a collaborators slide with photos and the team mission statement.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "The task is predicting the future state of complex physical systems from data while keeping physics-based inductive biases and inference efficiency.",
+     "summary": "Photos of atmosphere, wildfire and waves beside the prediction problem, its assumption (no exact PDE model) and the emphases of the work.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "Encode-process-decode models assume uniform time steps and return to physical space at every step, which costs time and becomes unstable.",
+     "summary": "An autoregressive encode-process-decode diagram is built step by step between physical and latent space, ending with three limitation bullets.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "overview",
+     "headline": "The framework encodes once into network weights, evolves them with a neural ODE, and decodes continuously in space and time.",
+     "summary": "A diagram of encoder, latent ODE and decoder replaces the rollout chain, with bullets on the framework's properties and its three components.",
+     "devices": [
+      "progressive_build",
+      "diagram_morph"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 12,
+     "role": "method",
+     "headline": "Latent states are the weights of a fixed representation network that decodes the field at any spatial coordinate.",
+     "summary": "Coordinates pass through the ansatz network to a snapshot while a marker moves along the latent time axis; bullets note tailoring and slight over-parameterisation.",
+     "devices": [
+      "progressive_build",
+      "moving_highlight"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "method",
+     "headline": "A nonlinear Fourier ansatz combines sinusoidal basis functions with an MLP envelope for advection-dominated problems.",
+     "summary": "The ansatz equation and its network diagram, with bullets on built-in periodic boundaries and applicability.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 17,
+     "role": "insight",
+     "headline": "A less compressed but smoother latent trajectory is preferable to a maximally compressed jagged one because it permits larger integration steps.",
+     "summary": "Cartoon trajectories are added: a physical curve, a highly compressed oscillating latent path and a smoother, less compressed path, ending with bullets on the trade-off.",
+     "devices": [
+      "progressive_build",
+      "toy_example",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 19,
+     "role": "method",
+     "headline": "Training the encoder on whole trajectories with a consistency loss makes the encode-decode diagram commute.",
+     "summary": "A commuting diagram along the trajectory is shown, then the reconstruction plus consistency loss with labelled terms.",
+     "devices": [
+      "progressive_build",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 21,
+     "role": "ablation",
+     "headline": "Increasing the consistency regularisation smooths latent trajectories and also lowers reconstruction error.",
+     "summary": "Latent trajectories for increasing regularisation strengths in a row of panels, then plots of total variation and reconstruction error versus strength.",
+     "devices": [
+      "small_multiples",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "method",
+     "headline": "The latent dynamics are learned with a multi-scale U-Net-like neural ODE on a frozen encoder using a multi-step MSE loss.",
+     "summary": "The loss and the multi-scale architecture defined over the ansatz's computational graph.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "results",
+     "headline": "On dissipative, chaotic and dispersive systems the model matches ground truth and achieves the best short- and long-term metrics in almost every case.",
+     "summary": "Sample rollouts versus ground truth for Burgers, KS and KdV next to error and energy-ratio curves for all methods.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 25,
+     "role": "results",
+     "headline": "Smooth latent trajectories need far fewer function evaluations with an adaptive solver, making inference efficient.",
+     "summary": "A wall-clock and NFE table with the authors' row boxed, then a red callout explaining the low NFE counts.",
+     "devices": [
+      "table_highlight",
+      "takeaway_line",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "recap",
+     "headline": "A physically pertinent ansatz plus consistency regularisation gives accurate compression, smooth latent trajectories and efficient stable inference.",
+     "summary": "Conclusion bullets with a pointer to the arXiv preprint.",
+     "devices": [
+      "text_slide"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12644",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "archetype_secondary": "problem_gap_fix",
+   "hook": "Opens with the general problem of unpaired domain translation that motivated the study.",
+   "takeaway": "A saddle-point reformulation of the OT dual lets neural networks learn deterministic or stochastic optimal transport maps from samples, giving controllable unpaired translation.",
+   "topics": [
+    "optimal transport",
+    "unpaired image translation",
+    "generative models",
+    "neural networks"
+   ],
+   "n_slides": 17,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Neural Optimal Transport learns stochastic transport maps between distributions with neural networks.",
+     "summary": "Title slide with a schematic of a stochastic map T(x, z) between distributions P and Q.",
+     "devices": [
+      "teaser_on_title"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Domain translation learns a map between two data domains, and in the unpaired setting only independent samples are available.",
+     "summary": "The translation task with super-resolution and style examples, then paired versus unpaired formulations side by side.",
+     "devices": [
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Unpaired translation is ambiguous: many maps fit, and the learner must choose one that preserves content and possibly offers diverse outputs.",
+     "summary": "Bad versus good content-preserving solutions and the one-to-many choice are illustrated, with a boxed line that the paper uses optimal transport maps.",
+     "devices": [
+      "parallel_columns",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 6,
+     "role": "context",
+     "headline": "Strong OT seeks a cost-minimising map while weak OT allows a conditional distribution per point, representable by a stochastic function.",
+     "summary": "Monge and weak OT formulations side by side with the weak quadratic cost, then the noise-outsourcing representation of plans via stochastic maps.",
+     "devices": [
+      "side_by_side",
+      "equation_annotation"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "context",
+     "headline": "The continuous OT task is to recover the OT map between P and Q from empirical samples only.",
+     "summary": "Formal input and desired output of the continuous OT problem with a boxed statement of the paper's aim.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "theory",
+     "headline": "The OT dual can be rewritten as a minimax problem whose solutions include the stochastic OT maps.",
+     "summary": "Two framed lemmas: the minimax reformulation of the dual and the statement that optimal stochastic maps solve it.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 9,
+     "role": "method",
+     "headline": "NOT alternates stochastic gradient steps on the potential and the transport map, like a GAN.",
+     "summary": "Pseudocode of the Neural Optimal Transport algorithm.",
+     "devices": []
+    },
+    {
+     "page_start": 10,
+     "page_end": 10,
+     "role": "setup",
+     "headline": "Experiments use a UNet transport map and a ResNet potential on 64x64 and 128x128 RGB image datasets with a held-out test split.",
+     "summary": "General details: networks, datasets, gamma-weak quadratic cost, train-test split and compute.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "analysis",
+     "headline": "The parameter gamma controls output diversity, with no diversity at gamma = 0.",
+     "summary": "Handbags-to-shoes outputs in a grid for four gamma values.",
+     "devices": [
+      "small_multiples",
+      "qualitative_grid"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 14,
+     "role": "qualitative",
+     "headline": "Learned deterministic and stochastic maps preserve colour and texture of the input across several translation tasks.",
+     "summary": "Grids of translated images for celeba-to-anime, outdoor-to-church and handbags-shoes, deterministic and stochastic.",
+     "devices": [
+      "qualitative_grid"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "recap",
+     "headline": "NOT learns OT plans as generative mappings, rests on OT theory, controls stochasticity and applies to unpaired learning.",
+     "summary": "Numbered conclusion list under the method schematic.",
+     "devices": [
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 17,
+     "role": "closing",
+     "headline": "Code is on GitHub and a sequel paper, Kernel Neural Optimal Transport, is presented at the poster session.",
+     "summary": "Thank-you slide with the GitHub link, then a pointer to the sequel paper and its repository.",
+     "devices": [
+      "qr_link",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12645",
+   "contribution": "empirical_study",
+   "archetype": "question_driven",
+   "hook": "Opens by asking what the geometry of the error landscape reveals about how IMP finds lottery tickets and how sparse they can be.",
+   "takeaway": "IMP succeeds because pruning at the end of training finds sparse subspaces intersecting the connected set of matching networks, and loss curvature sets how much can be pruned per level.",
+   "topics": [
+    "lottery ticket hypothesis",
+    "network pruning",
+    "loss landscape",
+    "sparsity"
+   ],
+   "n_slides": 13,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "The talk asks what is encoded in a winning lottery ticket's mask.",
+     "summary": "Title with author photos, venue and a QR code to the arXiv paper.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "question",
+     "headline": "What does the structure and geometry of the error landscape tell us about how IMP finds lottery tickets?",
+     "summary": "An overview slide states the object of study and then reveals the research question with coloured keywords.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 6,
+     "role": "context",
+     "headline": "The lottery ticket hypothesis posits that early-training dense networks contain sparse subnetworks that train to the same accuracy.",
+     "summary": "A diagram of initialization, early step and converged networks is built with the prune and sparse-train path.",
+     "devices": [
+      "progressive_build",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 11,
+     "role": "context",
+     "headline": "IMP trains, prunes 20% of smallest weights, rewinds and retrains, finding matching networks up to 83% sparsity.",
+     "summary": "The IMP loop is drawn step by step alongside numbered steps, ending with a test-error-versus-level plot.",
+     "devices": [
+      "step_synced_diagram",
+      "progressive_build",
+      "semantic_color"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 16,
+     "role": "question",
+     "headline": "IMP raises two puzzles: what end-of-training information helps find tickets, and what limits how much can be pruned per level.",
+     "summary": "Q1 and Q2 are revealed with their one-line answers (a sparse subspace containing matching networks; loss curvature).",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 18,
+     "role": "motivating_evidence",
+     "headline": "There are no error barriers on linear paths between successive matching IMP solutions.",
+     "summary": "The IMP diagram returns with a linear-interpolation error curve staying below the dense error, suggesting a geometric mechanism.",
+     "devices": [
+      "assertion_title",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 20,
+     "role": "context",
+     "headline": "Magnitude pruning projects onto the closest axial subspace, and matching networks form a linearly connected sublevel set around the dense network.",
+     "summary": "Two schematic concepts are introduced: axial subspaces and the LCS-set of matching networks.",
+     "devices": [
+      "progressive_build",
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 24,
+     "role": "insight",
+     "headline": "Magnitude pruning a matching network at the end of training finds an axial subspace that intersects its LCS-set, and iterating gives nested sparser subspaces.",
+     "summary": "A weight-space cartoon is built: training trajectory, LCS-set, pruning plane intersecting it, then nested planes for successive levels.",
+     "devices": [
+      "progressive_build",
+      "assertion_title",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 25,
+     "page_end": 25,
+     "role": "question",
+     "headline": "For a given pruning ratio, does the axial subspace from magnitude pruning intersect the LCS-set?",
+     "summary": "The second puzzle is reformulated as an intersection question next to the subspace cartoon.",
+     "devices": [
+      "question_slide",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 31,
+     "role": "context",
+     "headline": "Threshold-dimension theory predicts a sharp intersection transition in distance and pruning ratio, steeper for higher loss curvature.",
+     "summary": "An empty plot is filled step by step with the threshold-dimension curve and annotations on curvature, citing Larsen et al.",
+     "devices": [
+      "progressive_build",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 36,
+     "role": "results",
+     "headline": "At level 6, pruned networks inside the predicted intersection regime train back into the LCS-set and those outside do not.",
+     "summary": "Random and magnitude pruning outcomes are added as circles and crosses over the theory curve, ending with the line that curvature sets the maximum pruning ratio.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 38,
+     "role": "results",
+     "headline": "At the last matching level the landscape is sharper, so even 20% pruning leaves the intersection regime.",
+     "summary": "The same plot for level 8 with a steeper curve and a bottom line that sharper landscapes limit further pruning.",
+     "devices": [
+      "takeaway_line",
+      "recurring_motif"
+     ]
+    },
+    {
+     "page_start": 39,
+     "page_end": 41,
+     "role": "recap",
+     "headline": "IMP finds tickets inside one connected error sublevel set, and landscape curvature sets how sparse they can be.",
+     "summary": "Summary statements built next to the LCS-set schematic, with a poster number, paper QR code and pointers to additional results.",
+     "devices": [
+      "progressive_build",
+      "qr_link",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 42,
+     "page_end": 42,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12646",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Opens by noting that hyperparameters determine several model metrics at once, such as accuracy, prediction time and size.",
+   "takeaway": "Formulating multi-objective HPO with relaxed lexicographic preferences (tolerances and goals) and solving it with LexiFlow targets the solutions users actually want.",
+   "topics": [
+    "hyperparameter optimization",
+    "multi-objective optimization",
+    "lexicographic preferences",
+    "automl"
+   ],
+   "n_slides": 12,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Targeted hyperparameter optimization with lexicographic preferences over multiple objectives.",
+     "summary": "Title, authors, affiliations and institution logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Tuning hyperparameters of ML libraries affects several objectives such as accuracy, prediction time and model size.",
+     "summary": "Library logos around a tuning box with a list of objectives.",
+     "devices": []
+    },
+    {
+     "page_start": 3,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Two use cases are poorly served: objectives with a priority order, and a target objective that is inaccessible during optimisation.",
+     "summary": "Bullets introduce gene-expression prediction with prioritised objectives and overfitting avoidance via a feature-number proxy.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 7,
+     "role": "gap",
+     "headline": "Single-objective HPO optimises one metric and multi-objective HPO finds a Pareto front, neither respecting a priority order among objectives.",
+     "summary": "A ladder from single-objective to multi-objective to prioritised multi-objective HPO is built with matching scatter-plot cartoons.",
+     "devices": [
+      "progressive_build",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "method",
+     "headline": "HPO with lexicographic preferences orders configurations by comparing objectives in priority order.",
+     "summary": "The vector objective and the strict lexicographic relations are defined in a framed block.",
+     "devices": [
+      "boxed_formula"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 10,
+     "role": "example",
+     "headline": "In gene-expression prediction users tolerate small loss differences and treat 500 features as small enough, which strict lexicographic order cannot express.",
+     "summary": "The three prioritised objectives of the bioinformatics example are listed with their tolerances and goals.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 11,
+     "role": "method",
+     "headline": "The relaxed formulation adds user-given tolerances and goals per objective.",
+     "summary": "Definitions of the objective vector, tolerance and goal.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "method",
+     "headline": "LexiFlow is a randomized direct search that approximates lexi-targets from history and compares configurations with targeted lexicographic relations.",
+     "summary": "Two key steps with equations beside the search loop, where all but the compare step are greyed.",
+     "devices": [
+      "spotlight_dim"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 14,
+     "role": "results",
+     "headline": "With prioritised objectives LexiFlow matches others on the first objective and is best on the lower-priority ones across three tasks.",
+     "summary": "Plots and a table for neural-network tuning, fair gradient boosting and bioinformatics feature selection are added one by one.",
+     "devices": [
+      "progressive_build",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "results",
+     "headline": "Using feature number as a second proxy objective, LexiFlow achieves the best test performance on most datasets.",
+     "summary": "Use case 2 setup and a results table across datasets.",
+     "devices": [
+      "paper_table_paste"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 20,
+     "role": "recap",
+     "headline": "The paper contributes a general targeted multi-objective HPO formulation and an effective algorithm, with open questions on applications, tolerance tuning and parallel search.",
+     "summary": "Two contribution bullets followed by future-work questions revealed one at a time.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "closing",
+     "headline": "Thanks.",
+     "summary": "A thank-you slide.",
+     "devices": []
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR logo frame.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12647",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "archetype_secondary": "problem_gap_fix",
+   "hook": "Opens by observing that language models improved at reasoning and at acting, but in separate lines of work.",
+   "takeaway": "Letting language models interleave reasoning traces and actions makes them outperform reason-only and act-only prompting while staying interpretable and controllable.",
+   "topics": [
+    "large language models",
+    "prompting",
+    "reasoning",
+    "language agents",
+    "decision making"
+   ],
+   "n_slides": 18,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "ReAct synergizes reasoning and acting in language models.",
+     "summary": "Title with authors, project link and a diagram of an LM looping between reasoning traces and an environment.",
+     "devices": [
+      "teaser_on_title"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 7,
+     "role": "insight",
+     "headline": "Language models improved at reasoning and acting separately, so ReAct lets them generate both reasoning traces and actions.",
+     "summary": "Reason-only (chain of thought) and act-only (SayCan, shown with a video) diagrams are added side by side, then merged into one ReAct loop.",
+     "devices": [
+      "progressive_build",
+      "diagram_morph",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "insight",
+     "headline": "Inserting a reasoning step between observation and action helps generalization and alignment.",
+     "summary": "A cooking-agent trajectory of observations and actions gets a green reasoning bubble added, with benefits listed.",
+     "devices": [
+      "progressive_build",
+      "toy_example"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 11,
+     "role": "insight",
+     "headline": "Acting lets the model obtain and update knowledge, countering hallucination from outdated internal knowledge.",
+     "summary": "A chatbot answer with outdated knowledge, then a robot querying Wikipedia with the benefits listed.",
+     "devices": [
+      "progressive_build",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "contributions",
+     "headline": "ReAct is tested across QA, fact verification, text games and web interaction with prompting and finetuning, showing usage, performance and alignment benefits.",
+     "summary": "Overview bullets of tasks, learning setups, models and the three claimed benefits.",
+     "devices": [
+      "keyword_color",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 15,
+     "role": "setup",
+     "headline": "ReAct prompts are compared with controlled reason-only, act-only and standard prompts derived from the same trajectories.",
+     "summary": "A ReAct prompt is shown and the ablated baseline prompts are stacked below it.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 17,
+     "role": "setup",
+     "headline": "HotpotQA and FEVER are run in an open-domain setup where the model interacts with a Wikipedia API.",
+     "summary": "Examples from both datasets, then the supporting evidence greyed out with a note on the open-domain setup.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "results",
+     "headline": "ReAct-based methods achieve state-of-the-art few-shot results on HotpotQA and FEVER.",
+     "summary": "A table of standard, reason-only, act-only and best ReAct methods against supervised SoTA, with a red takeaway line.",
+     "devices": [
+      "minimal_table",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 21,
+     "role": "qualitative",
+     "headline": "Without acting, standard and reason-only prompting give wrong answers, the latter through hallucinated facts.",
+     "summary": "One HotpotQA question with the standard answer marked wrong and a chain-of-thought trace with the misinformation highlighted in red.",
+     "devices": [
+      "running_example",
+      "keyword_color",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 22,
+     "page_end": 25,
+     "role": "qualitative",
+     "headline": "ReAct answers the same question correctly through interpretable, fact-grounded search steps.",
+     "summary": "The ReAct thought-action-observation trace is revealed step by step with retrieved evidence highlighted in green.",
+     "devices": [
+      "running_example",
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 26,
+     "page_end": 26,
+     "role": "qualitative",
+     "headline": "Act-only prompting retrieves the same evidence but cannot reason to the answer.",
+     "summary": "The act-only trajectory for the same question, marked wrong.",
+     "devices": [
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 27,
+     "role": "setup",
+     "headline": "ALFWorld and WebShop are turned into text interfaces for interactive decision making.",
+     "summary": "A video clip introducing the household and web-navigation tasks.",
+     "devices": [
+      "fullscreen_video"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 28,
+     "role": "results",
+     "headline": "ReAct beats imitation-learning SoTA trained on 10^4 to 10^5 times more data on ALFWorld and WebShop.",
+     "summary": "A success-rate table of act-only, ReAct and imitation learning, with a red takeaway line.",
+     "devices": [
+      "minimal_table",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 31,
+     "role": "qualitative",
+     "headline": "Reasoning is key to long-horizon acting: act-only loops and hallucinates while sparse thoughts guide ReAct to success.",
+     "summary": "An ALFWorld task with the act-only trajectory marked failed, then the ReAct trajectory with highlighted thoughts marked successful.",
+     "devices": [
+      "assertion_title",
+      "side_by_side",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 33,
+     "role": "analysis",
+     "headline": "Humans can diagnose a ReAct failure and fix the policy by editing one thought.",
+     "summary": "A failed ReAct trajectory with a hallucinated thought, then the same task after a human thought edit succeeds.",
+     "devices": [
+      "before_after",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 34,
+     "page_end": 37,
+     "role": "results",
+     "headline": "Finetuned small ReAct models outperform prompted large models and beat other finetuning formats across sizes.",
+     "summary": "Bullets and grouped bar charts for prompting versus finetuning, with boxes moving to the key comparisons.",
+     "devices": [
+      "assertion_title",
+      "chart_annotation",
+      "moving_highlight"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 40,
+     "role": "results",
+     "headline": "LangChain adopted zero-shot ReAct as its agent backbone.",
+     "summary": "LangChain code defining tools and a zero-shot ReAct agent, followed by its execution trace and a list of available tools.",
+     "devices": [
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 41,
+     "page_end": 41,
+     "role": "recap",
+     "headline": "ReAct lets LMs generate reasoning and actions that synergise, giving flexibility, generalization and alignment and a foundation for language agents.",
+     "summary": "Summary bullets with poster number, team photos and project link.",
+     "devices": [
+      "qr_link",
+      "text_slide"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "iclr2023-oral-12648",
+   "contribution": "method",
+   "contribution_secondary": "theory",
+   "archetype": "problem_gap_fix",
+   "hook": "Opens by stating that existing subgraph-wise sampling methods may converge to sub-optimal solutions and LMC is the first such method with provable convergence.",
+   "takeaway": "Compensating discarded messages with historical one-hop information in both forward and backward passes gives subgraph-wise GNN training that provably converges and runs faster.",
+   "topics": [
+    "graph neural networks",
+    "subgraph sampling",
+    "scalable training",
+    "convergence analysis"
+   ],
+   "n_slides": 19,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "LMC trains GNNs fast via subgraph sampling with provable convergence.",
+     "summary": "Title, authors, presenter and lab logos.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Many data are graphs, and GNNs update node embeddings by aggregating messages from local neighbours.",
+     "summary": "A grid of graph data types, then a citation-network example with its two-layer message-passing computation graph and a key-idea bar.",
+     "devices": [
+      "takeaway_line",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 4,
+     "role": "gap",
+     "headline": "Because node representations depend on k-hop neighbours, SGD on large graphs suffers neighbour explosion.",
+     "summary": "Loss, GNN and MLP computation graphs side by side, with a bottom bar stating that dependence prevents data-parallel SGD.",
+     "devices": [
+      "parallel_columns",
+      "takeaway_line",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 5,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Subgraph-wise sampling clusters the graph to minimise inter-cluster edges and passes messages only within sampled subgraphs.",
+     "summary": "Cluster-GCN's two steps illustrated on a small graph.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 6,
+     "role": "gap",
+     "headline": "Subgraph-wise sampling is fast but ignores useful edges, converging to sub-optimal solutions.",
+     "summary": "Advantages and weaknesses of subgraph-wise sampling listed beside the clustered graph, with the weakness in the bottom bar.",
+     "devices": [
+      "takeaway_line",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "question",
+     "headline": "Can we develop a subgraph-wise sampling method with a convergence guarantee?",
+     "summary": "A graph split into a subgraph with its missing neighbours circled and a puzzled emoji, with the research question in the bottom bar.",
+     "devices": [
+      "question_slide",
+      "annotated_image",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "insight",
+     "headline": "Overlapping subgraphs with 1-hop neighbours can recover the message passing lost between subgraphs.",
+     "summary": "A graph equation decomposing it into a subgraph plus compensation messages in forward and backward passes.",
+     "devices": [
+      "takeaway_line",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 11,
+     "role": "method",
+     "headline": "Backward SGD samples in the parameter-gradient step, giving an unbiased baseline whose bottleneck is computing auxiliary variables.",
+     "summary": "The gradient is split into two steps with auxiliary variables, then the sampling schemes of standard and backward SGD are drawn on layered graphs; an overlay points to the paper's equations and Theorem 1.",
+     "devices": [
+      "equation_annotation",
+      "takeaway_line",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 12,
+     "role": "method",
+     "headline": "LMC approximates auxiliary variables with historical information from previous iterations.",
+     "summary": "A layered graph is turned into a mini-batch computation using historical auxiliary variables.",
+     "devices": [
+      "takeaway_line",
+      "annotated_image"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "method",
+     "headline": "Unlike Cluster-GCN and GAS, LMC compensates messages in both forward and backward passes.",
+     "summary": "Forward and backward computation graphs of Cluster-GCN, GAS and base LMC in parallel columns.",
+     "devices": [
+      "parallel_columns",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "method",
+     "headline": "Adding message passing among one-hop neighbours improves the accuracy of historical information.",
+     "summary": "Base LMC and full LMC computation graphs before and after the addition.",
+     "devices": [
+      "before_after",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 15,
+     "role": "theory",
+     "headline": "Backward SGD gradients are unbiased, LMC gradients are close to them, and LMC converges to first-order stationary points.",
+     "summary": "Three informal theorems with pasted formal statements and a bottom bar on shared convergence behaviour.",
+     "devices": [
+      "takeaway_line",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 17,
+     "role": "results",
+     "headline": "LMC converges faster than Cluster-GCN and GAS and reaches full-batch accuracy up to 2x faster on Reddit.",
+     "summary": "Training loss and test accuracy curves versus runtime on three datasets, then a runtime bar chart.",
+     "devices": [
+      "small_multiples",
+      "takeaway_line",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "analysis",
+     "headline": "LMC estimates mini-batch gradients with the smallest relative error.",
+     "summary": "Bar charts of gradient estimation error per layer on three datasets.",
+     "devices": [
+      "takeaway_line",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "results",
+     "headline": "LMC keeps prediction performance at small batch sizes better than GAS.",
+     "summary": "A batch-size table on ogbn-arxiv with the batch-size-1 row boxed.",
+     "devices": [
+      "table_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "closing",
+     "headline": "Code is available on GitHub and the authors can be contacted by email.",
+     "summary": "GitHub link and author contact addresses.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 21,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR logo frame.",
+     "devices": []
+    },
+    {
+     "page_start": 22,
+     "page_end": 22,
+     "role": "backup",
+     "headline": "Backward SGD is unbiased; details are in the paper's equations and Theorem 1.",
+     "summary": "The backward SGD slide revisited after the talk.",
+     "devices": []
+    },
+    {
+     "page_start": 23,
+     "page_end": 23,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "ICLR logo frame.",
+     "devices": []
+    },
+    {
+     "page_start": 24,
+     "page_end": 24,
+     "role": "backup",
+     "headline": "Message passing among one-hop neighbours is useful.",
+     "summary": "The historical-information accuracy slide revisited after the talk.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}

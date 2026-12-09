@@ -1,0 +1,789 @@
+{
+ "decks": [
+  {
+   "talk_id": "neurips2025-oral-116232",
+   "contribution": "empirical_study",
+   "archetype": "question_driven",
+   "archetype_secondary": "paper_order",
+   "hook": "Opens with motivation that tactile perception is under-explored in neuroscience and robotics while animals excel with low-resolution whisker sensing.",
+   "takeaway": "Task-optimized ConvRNNs, notably a self-supervised one, outperform feedforward and state-space models on tactile shape recognition and best match mouse barrel cortex responses.",
+   "topics": [
+    "neuroai",
+    "tactile sensing",
+    "recurrent neural networks",
+    "neural alignment",
+    "self-supervised learning"
+   ],
+   "n_slides": 21,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Task-optimized convolutional recurrent networks align with tactile processing in the rodent brain.",
+     "summary": "Title slide with authors and affiliations; the speaker states the title claim.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 6,
+     "role": "context",
+     "headline": "Tactile processing is under-explored, and whisking animals show that low-resolution touch sensors suffice for recognition.",
+     "summary": "Motivation bullets are built up with robot-hand and mouse photos, ending with the question of which architectures are brain-like for tactile data.",
+     "devices": [
+      "progressive_build",
+      "question_slide",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 8,
+     "role": "signpost",
+     "headline": "The question is answered in four steps: dataset, architecture search, task evaluation, comparison to mouse brain data.",
+     "summary": "A numbered methodology plan under the research question; it returns later with the current step highlighted.",
+     "devices": [
+      "agenda_progress",
+      "progressive_build",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 12,
+     "role": "setup",
+     "headline": "A simulated whisker array sweeps about 10,000 ShapeNet objects with speed, height, rotation and distance augmentations to form the categorization task.",
+     "summary": "A video of the biophysical whisker simulation and slides showing the object set and sweep augmentations; a side navigation strip shows the four stages.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "motivating_evidence",
+     "headline": "A simple SVM classifies whisk sweeps above chance, confirming the dataset carries category information.",
+     "summary": "Bar chart of SVM accuracy for 2-4 classes on two dataset variants as a sanity check.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 14,
+     "role": "signpost",
+     "headline": "Next step: search over model architectures.",
+     "summary": "Methodology agenda with step 2 highlighted.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 15,
+     "page_end": 23,
+     "role": "method",
+     "headline": "An encoder-attender-decoder framework builds 64 temporal models by swapping ConvRNN/ResNet/S4 encoders, GPT/Mamba attenders and losses.",
+     "summary": "The EAD diagram is built up and each module highlighted in turn, with the ConvRNN update rule and a link to the released PyTorchTNN library.",
+     "devices": [
+      "progressive_build",
+      "spotlight_dim",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 24,
+     "page_end": 28,
+     "role": "method",
+     "headline": "Image augmentations prevent learning on tactile data, so tactile-specific flips are used, raising task performance and neural fit.",
+     "summary": "Built diagram contrasting image augmentations with vertical, horizontal and temporal tactile flips, ending with a bar chart of the gain.",
+     "devices": [
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 30,
+     "role": "signpost",
+     "headline": "Next step: evaluate models on the tactile recognition task.",
+     "summary": "Methodology agenda advancing from step 2 to step 3.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 35,
+     "role": "results",
+     "headline": "ConvRNNs outperform non-recurrent architectures on the tactile recognition task.",
+     "summary": "Bar plot of task accuracy per model grouped by loss; boxes move to the supervised ConvRNN variants and a red takeaway line states the result.",
+     "devices": [
+      "moving_highlight",
+      "chart_annotation",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 36,
+     "role": "signpost",
+     "headline": "Next step: compare models against real mouse brain data.",
+     "summary": "Methodology agenda with step 4 highlighted.",
+     "devices": [
+      "agenda_progress"
+     ]
+    },
+    {
+     "page_start": 37,
+     "page_end": 39,
+     "role": "context",
+     "headline": "The NeuroAI Turing test extends behavioural comparison to matching internal representations against animal-to-animal consistency.",
+     "summary": "Cartoon of the Turing test is extended to brain-to-brain similarity of internal representations.",
+     "devices": [
+      "progressive_build",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 40,
+     "page_end": 45,
+     "role": "setup",
+     "headline": "Model-brain alignment is measured with noise-corrected RSA relative to the animal-to-animal ceiling.",
+     "summary": "Equations for RSA, animal-to-animal consistency, model substitution and Spearman-Brown correction are added one at a time.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 46,
+     "page_end": 46,
+     "role": "setup",
+     "headline": "The neural data are about 1,000 barrel-cortex units from 11 mice discriminating concave versus convex shapes, recreated in simulation.",
+     "summary": "Video clip while the speaker describes the Rodgers 2022 recordings and the simulated replication of the experiment.",
+     "devices": []
+    },
+    {
+     "page_start": 47,
+     "page_end": 52,
+     "role": "results",
+     "headline": "Self-supervised intersection ConvRNNs saturate the inter-animal noise ceiling and best predict somatosensory cortex responses.",
+     "summary": "Neural-fit bar plot per model with trained vs untrained bars; highlights move to the ceiling and top models, per-layer fits are added and a takeaway line states the result.",
+     "devices": [
+      "moving_highlight",
+      "chart_annotation",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 53,
+     "page_end": 57,
+     "role": "recap",
+     "headline": "ConvRNNs are the brain-like architecture for tactile forces, and contrastive SSL matches supervised neural alignment.",
+     "summary": "The opening question returns and is answered 'ConvRNNs!', followed by summary bullets.",
+     "devices": [
+      "bookend",
+      "question_slide",
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 58,
+     "page_end": 62,
+     "role": "outlook",
+     "headline": "Future work should use neural data with more stimuli, other tactile sensors and multimodal fusion.",
+     "summary": "Limitations and future-work bullets built one at a time.",
+     "devices": [
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 63,
+     "page_end": 64,
+     "role": "closing",
+     "headline": "Thank you; come to the poster.",
+     "summary": "Thanks slide with poster number, QR code to the paper and illustrative images.",
+     "devices": [
+      "qr_link"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2025-oral-116345",
+   "contribution": "method",
+   "archetype": "paper_order",
+   "hook": "Opens with the slow training convergence of diffusion transformers and its GPU-hour cost.",
+   "takeaway": "Entangling a single noised DINOv2 class token with image latents during denoising speeds up diffusion transformer training by over an order of magnitude at negligible cost.",
+   "topics": [
+    "diffusion models",
+    "image generation",
+    "representation alignment",
+    "training efficiency"
+   ],
+   "n_slides": 18,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Representation entanglement makes training diffusion transformers much easier.",
+     "summary": "Title slide with authors, arXiv and GitHub links with QR codes.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "gap",
+     "headline": "Diffusion transformers need millions of steps and thousands of GPU hours to converge.",
+     "summary": "Sample grids over training iterations, a table with GPU hours boxed and FID-vs-steps curves.",
+     "devices": [
+      "table_highlight",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 3,
+     "role": "context",
+     "headline": "Recent work speeds up diffusion training via architectures, vision-encoder alignment, tokenizers and fewer steps.",
+     "summary": "Timeline of diffusion models from DiT to 2025 with thumbnail figures.",
+     "devices": [
+      "field_map"
+     ]
+    },
+    {
+     "page_start": 4,
+     "page_end": 6,
+     "role": "context",
+     "headline": "REPA aligns diffusion features with a pretrained encoder, improving semantics and convergence, and is widely adopted.",
+     "summary": "REPA framework figure, its analysis plots and screenshots of models that adopted it.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 7,
+     "page_end": 7,
+     "role": "method",
+     "headline": "REG concatenates a DINOv2 class token with the latent, noises both and denoises them jointly, so semantics are available at inference.",
+     "summary": "REPA vs REG training and inference diagrams with convergence curves; speaker states REPA's alignment is unused at inference, then explains REG.",
+     "devices": [
+      "side_by_side",
+      "keyword_color",
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "insight",
+     "headline": "A generative model must understand its input before generating, and the class token supplies that understanding.",
+     "summary": "Same diagram with bullets explaining why REG works.",
+     "devices": [
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 10,
+     "role": "results",
+     "headline": "REG improves FID over SiT and REPA across settings and resolutions on ImageNet.",
+     "summary": "Comparison tables with REG rows boxed and a one-line takeaway.",
+     "devices": [
+      "table_highlight",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 11,
+     "page_end": 12,
+     "role": "ablation",
+     "headline": "Only discriminative semantic tokens help; target representation, depth and loss weight are studied.",
+     "summary": "Ablation tables with class-token variants and alignment settings; red boxes added on the second state.",
+     "devices": [
+      "table_highlight",
+      "moving_highlight"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 13,
+     "role": "analysis",
+     "headline": "REG yields higher discriminative CKNNA scores than REPA across training steps, layers and timesteps.",
+     "summary": "Three plots of semantic score versus FID, layer and timestep.",
+     "devices": [
+      "paper_figure_paste",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 14,
+     "page_end": 15,
+     "role": "results",
+     "headline": "REG reaches the same quality with about 95-98% less training time at negligible extra compute.",
+     "summary": "Tables of FLOPs, latency and GPU hours with REG rows boxed; second table added.",
+     "devices": [
+      "table_highlight",
+      "keyword_color",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 16,
+     "role": "ablation",
+     "headline": "Aligning with DINOv2-B at a suitable depth works better than DINOv2-L.",
+     "summary": "Tables justifying the chosen alignment model and depth with highlighted losses.",
+     "devices": [
+      "table_highlight",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 17,
+     "page_end": 17,
+     "role": "analysis",
+     "headline": "REG recovers the class-token semantics from noise during inference.",
+     "summary": "Inference diagrams and bar chart of similarity to the DINOv2 class token.",
+     "devices": [
+      "paper_figure_paste"
+     ]
+    },
+    {
+     "page_start": 18,
+     "page_end": 18,
+     "role": "qualitative",
+     "headline": "REG generates high-quality ImageNet samples.",
+     "summary": "Grid of generated images.",
+     "devices": [
+      "qualitative_grid"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 19,
+     "role": "non_content",
+     "headline": "The team is launching a technology information platform next year.",
+     "summary": "Announcement slide for the team's platform, unrelated to the paper.",
+     "devices": []
+    },
+    {
+     "page_start": 20,
+     "page_end": 20,
+     "role": "closing",
+     "headline": "Thank you; the author is seeking internships.",
+     "summary": "Thanks slide with poster location, email and QR codes; Q&A begins.",
+     "devices": [
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 21,
+     "page_end": 23,
+     "role": "backup",
+     "headline": "Efficiency, mechanism and ablation slides are revisited to answer questions.",
+     "summary": "Earlier slides shown again during Q&A on scaling and token choice.",
+     "devices": [
+      "table_highlight"
+     ]
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2025-oral-116347",
+   "contribution": "empirical_study",
+   "contribution_secondary": "theory",
+   "archetype": "question_driven",
+   "archetype_secondary": "empirical_study",
+   "hook": "Opens with the question 'Why are large language models large?' over Kaplan scaling-law plots.",
+   "takeaway": "Under strong superposition, the geometry of overlapping representations makes loss scale robustly as one over model width, which matches observed LLM width scaling.",
+   "topics": [
+    "neural scaling laws",
+    "superposition",
+    "representation geometry",
+    "toy models",
+    "large language models"
+   ],
+   "n_slides": 16,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Superposition yields robust neural scaling through a geometric constraint of representations.",
+     "summary": "Title slide with a bridge cartoon linking superposition and scaling laws, poster info and QR code.",
+     "devices": [
+      "teaser_on_title",
+      "qr_link",
+      "metaphor_figure"
+     ]
+    },
+    {
+     "page_start": 2,
+     "page_end": 5,
+     "role": "context",
+     "headline": "Loss follows power laws in compute, dataset size and parameters, so larger is better.",
+     "summary": "Kaplan scaling plots under the question title, with icons added per axis.",
+     "devices": [
+      "question_slide",
+      "progressive_build",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "context",
+     "headline": "Neural scaling laws fit training data and predict larger models' performance.",
+     "summary": "GPT-4 report plot of predicted versus observed loss.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 8,
+     "page_end": 8,
+     "role": "question",
+     "headline": "We need to understand when loss is a power law and what determines the exponent.",
+     "summary": "Text-only slide stating the two questions after noting scaling laws are empirical.",
+     "devices": [
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 9,
+     "page_end": 11,
+     "role": "context",
+     "headline": "Loss due to representation is natural in LLMs, which pack millions of features into a few thousand dimensions.",
+     "summary": "Anthropic Golden Gate Bridge feature example and feature map.",
+     "devices": [
+      "assertion_title",
+      "paper_figure_paste",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 12,
+     "page_end": 15,
+     "role": "gap",
+     "headline": "Superposition naturally causes loss but has not been studied in the context of width scaling laws.",
+     "summary": "Statement built up with a width-scaling label and parameter icon, ending with the narrowed question.",
+     "devices": [
+      "progressive_build",
+      "keyword_color",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 18,
+     "role": "setup",
+     "headline": "Controlled experiments on a toy model with only embedding and unembedding stand in for a real LLM.",
+     "summary": "A real cow labelled as an LLM next to a spherical cow cartoon for the toy model.",
+     "devices": [
+      "metaphor_figure",
+      "assertion_title",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 27,
+     "role": "context",
+     "headline": "The toy model is an autoencoder y = ReLU(WW^T x + b) recovering sparse features, with feature frequencies p_i as a knob.",
+     "summary": "Diagram built step by step with equations, a single-feature example walkthrough and a frequency plot.",
+     "devices": [
+      "progressive_build",
+      "toy_example",
+      "running_example"
+     ]
+    },
+    {
+     "page_start": 28,
+     "page_end": 30,
+     "role": "context",
+     "headline": "The model either represents only the top features orthogonally or superposes all features with overlaps.",
+     "summary": "No-superposition and superposition vector configurations with WW^T matrices side by side.",
+     "devices": [
+      "progressive_build",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 31,
+     "page_end": 31,
+     "role": "method",
+     "headline": "Weight decay, and negative weight decay, controls the degree of superposition.",
+     "summary": "Two configurations placed on a weight decay to weight growth axis.",
+     "devices": [
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 32,
+     "page_end": 35,
+     "role": "results",
+     "headline": "Without superposition, power-law feature frequencies give a power-law loss with exponent alpha minus one.",
+     "summary": "Tail-integral sketch over feature frequencies with hand annotations, then a plot confirming alpha_m = alpha - 1.",
+     "devices": [
+      "assertion_title",
+      "progressive_build",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 39,
+     "role": "results",
+     "headline": "Strong superposition yields a power law with the same exponent for linear, exponential and power-law frequencies.",
+     "summary": "Loss-vs-dimension plots without and with superposition for three frequency distributions.",
+     "devices": [
+      "assertion_title",
+      "progressive_build",
+      "side_by_side"
+     ]
+    },
+    {
+     "page_start": 40,
+     "page_end": 44,
+     "role": "analysis",
+     "headline": "The power law emerges because trained representations form near equiangular frames whose squared overlap scales as 1/m.",
+     "summary": "Vector diagram, random-vector and equiangular-frame boxes, then a 1/m loss plot.",
+     "devices": [
+      "assertion_title",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 45,
+     "page_end": 49,
+     "role": "results",
+     "headline": "1/m scaling is robust for flat feature frequencies but depends on the data exponent when frequencies are skewed.",
+     "summary": "Model exponent versus data exponent with isotropic and frequency-dependent geometry sketches added.",
+     "devices": [
+      "assertion_title",
+      "progressive_build",
+      "chart_annotation"
+     ]
+    },
+    {
+     "page_start": 50,
+     "page_end": 55,
+     "role": "results",
+     "headline": "LLM token embeddings show 1/m overlap and the fitted width exponent is 0.98.",
+     "summary": "Naive token mapping and Zipf prediction, overlap and loss plots across LLM families, then a large loss formula with width and depth terms.",
+     "devices": [
+      "progressive_build",
+      "boxed_formula",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 56,
+     "page_end": 61,
+     "role": "recap",
+     "headline": "Superposition yields robust neural scaling; speedups or breakdowns seem far off.",
+     "summary": "Summary slide built from the key plot and the title bridge figure, with open questions, poster info and a to-be-continued arrow.",
+     "devices": [
+      "bookend",
+      "progressive_build",
+      "qr_link"
+     ]
+    },
+    {
+     "page_start": 62,
+     "page_end": 62,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "NeurIPS bumper frame.",
+     "devices": []
+    },
+    {
+     "page_start": 63,
+     "page_end": 63,
+     "role": "backup",
+     "headline": "The no-superposition configuration is revisited during Q&A.",
+     "summary": "An earlier slide shown again while answering questions.",
+     "devices": []
+    }
+   ]
+  },
+  {
+   "talk_id": "neurips2025-oral-116379",
+   "contribution": "empirical_study",
+   "archetype": "question_driven",
+   "hook": "Opens with the paradox that flow matching should mathematically only memorize yet generalizes in practice.",
+   "takeaway": "Target stochasticity is not what makes flow matching generalize; the network's failure to fit the closed-form velocity at specific times does.",
+   "topics": [
+    "flow matching",
+    "diffusion models",
+    "generalization",
+    "memorization",
+    "generative models"
+   ],
+   "n_slides": 15,
+   "segments": [
+    {
+     "page_start": 1,
+     "page_end": 1,
+     "role": "title",
+     "headline": "Generalization in flow matching does not arise from target stochasticity.",
+     "summary": "Title slide with logos and authors; speaker frames the paradox of generalization.",
+     "devices": []
+    },
+    {
+     "page_start": 2,
+     "page_end": 2,
+     "role": "context",
+     "headline": "Deep generative models both memorize and generalize.",
+     "summary": "Bullets citing memorization and generalization evidence with a generated cat image.",
+     "devices": [
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 3,
+     "page_end": 5,
+     "role": "contributions",
+     "headline": "Among competing hypotheses, this work challenges target stochasticity and advocates inductive bias.",
+     "summary": "Question title, then a list of hypotheses, then the paper's two claims.",
+     "devices": [
+      "question_slide",
+      "progressive_build",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 6,
+     "page_end": 7,
+     "role": "context",
+     "headline": "Flow models generate by integrating a learned velocity field that pushes noise to data.",
+     "summary": "Push-forward diagram with distributions and a video of the sampling flow.",
+     "devices": []
+    },
+    {
+     "page_start": 8,
+     "page_end": 9,
+     "role": "context",
+     "headline": "The conditional flow matching loss has a closed-form minimizer.",
+     "summary": "CFM objective with interpolation images, then a boxed closed-form solution.",
+     "devices": [
+      "boxed_formula",
+      "progressive_build"
+     ]
+    },
+    {
+     "page_start": 10,
+     "page_end": 12,
+     "role": "gap",
+     "headline": "With finite data, the exact minimizer can only reproduce training samples, so why does flow matching generalize?",
+     "summary": "Closed-form velocity for finite data with notes that it blows up and only generates training points, ending with a boxed question.",
+     "devices": [
+      "assertion_title",
+      "progressive_build",
+      "question_slide"
+     ]
+    },
+    {
+     "page_start": 13,
+     "page_end": 15,
+     "role": "results",
+     "headline": "Stochastic and closed-form targets become highly aligned in higher dimension.",
+     "summary": "The two losses side by side, then histograms of cosine similarity over t for two moons and CIFAR-10.",
+     "devices": [
+      "progressive_build",
+      "small_multiples"
+     ]
+    },
+    {
+     "page_start": 16,
+     "page_end": 18,
+     "role": "results",
+     "headline": "As dimension grows, the stochastic target matches the closed form from very small t.",
+     "summary": "Percentage of high cosine similarity over time with curves added for increasing image dimension.",
+     "devices": [
+      "progressive_build",
+      "assertion_title"
+     ]
+    },
+    {
+     "page_start": 19,
+     "page_end": 26,
+     "role": "results",
+     "headline": "Networks generalize exactly when they fail to approximate the closed-form velocity, at t near 0.2 and 0.9.",
+     "summary": "Approximation error over t is built up per training-set size, then FID and nearest-neighbour distance bars, ending with two takeaway bullets.",
+     "devices": [
+      "progressive_build",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 27,
+     "page_end": 28,
+     "role": "results",
+     "headline": "Generalization arrives early: high-level features are fixed by about t = 0.2.",
+     "summary": "Video of the switching experiment, then distance-to-training curves and face/CIFAR image rows across switching times with a callout.",
+     "devices": [
+      "qualitative_grid",
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 29,
+     "page_end": 35,
+     "role": "results",
+     "headline": "Training against the closed-form target does not degrade performance and can be slightly better, faster and unbiased.",
+     "summary": "CFM vs EFM losses with the changed term in red, FID curves with zoomed views, and callouts.",
+     "devices": [
+      "progressive_build",
+      "zoom_inset",
+      "takeaway_line",
+      "keyword_color"
+     ]
+    },
+    {
+     "page_start": 36,
+     "page_end": 37,
+     "role": "recap",
+     "headline": "Target stochasticity does not drive generalization; failing to learn the closed form at small and large t does.",
+     "summary": "Summary bullets with QR code and paper reference, then thanks, poster and hiring note added.",
+     "devices": [
+      "qr_link",
+      "text_slide"
+     ]
+    },
+    {
+     "page_start": 38,
+     "page_end": 38,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "NeurIPS bumper frame.",
+     "devices": []
+    },
+    {
+     "page_start": 39,
+     "page_end": 42,
+     "role": "backup",
+     "headline": "Earlier result slides are revisited to answer questions on inductive bias and stochasticity.",
+     "summary": "EFM curves, inductive bias plots and the dimension plot with a new callout, shown during Q&A.",
+     "devices": [
+      "takeaway_line"
+     ]
+    },
+    {
+     "page_start": 43,
+     "page_end": 43,
+     "role": "non_content",
+     "headline": "Venue bumper.",
+     "summary": "NeurIPS bumper frame during the final question.",
+     "devices": []
+    }
+   ]
+  }
+ ]
+}
